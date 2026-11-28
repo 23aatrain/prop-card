@@ -1,7 +1,10 @@
 name: Bet alerts (Discord)
+# GitHub starts scheduled runs late (often 45+ minutes apart), so each run stays alive for almost 6 hours and checks every
+# 90 seconds itself. The hourly schedule only makes sure a new run is queued to take over when one ends (the concurrency
+# group lets one wait while another runs). Public repo, so the minutes are free.
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -14,20 +17,33 @@ concurrency:
 jobs:
   alerts:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
-      - name: Scoring plays and finals for games on the CFB and NFL bet cards
+      - name: Scoring plays and finals for games on the CFB and NFL bet cards (every 90 s for ~5h45m)
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/bet-alerts-data/state.json?t=$(date +%s)" -o /tmp/prev.json || echo '{}' > /tmp/prev.json
-          python3 tools/bet_alerts.py /tmp/prev.json /tmp/state.json
-      - name: Save what has been sent (bet-alerts-data branch)
-        run: |
-          cd /tmp && rm -rf pub && mkdir pub && cd pub
-          git init -q -b bet-alerts-data
-          cp /tmp/state.json .
-          git -c user.name="bet-alerts-bot" -c user.email="actions@users.noreply.github.com" add state.json
-          git -c user.name="bet-alerts-bot" -c user.email="actions@users.noreply.github.com" commit -qm "bet alerts state $(date -u +%FT%TZ)"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" bet-alerts-data
+          save() {
+            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/state.json /tmp/pub/ && cd /tmp/pub
+            git init -q -b bet-alerts-data
+            git -c user.name="bet-alerts-bot" -c user.email="actions@users.noreply.github.com" add state.json
+            git -c user.name="bet-alerts-bot" -c user.email="actions@users.noreply.github.com" commit -qm "bet alerts state $(date -u +%FT%TZ)"
+            git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" bet-alerts-data || echo "state save failed"
+            cd "$GITHUB_WORKSPACE"
+          }
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/bet-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
+          end=$((SECONDS + 345*60))
+          while [ $SECONDS -lt $end ]; do
+            # pick up any change to the alert script pushed while this run is going
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/bet_alerts.py || true
+            if python3 tools/bet_alerts.py /tmp/state.json /tmp/next.json; then
+              same=$(python3 -c "import json,sys;a,b=(json.load(open(f)) for f in sys.argv[1:]);[d.pop('updated',None) for d in (a,b)];print(int(a==b))" /tmp/state.json /tmp/next.json 2>/dev/null || echo 0)
+              mv /tmp/next.json /tmp/state.json
+              if [ "$same" != "1" ] || [ $((SECONDS - ${last_save:-0})) -gt 1800 ]; then save; last_save=$SECONDS; fi
+            else
+              echo "check failed at $(date -u +%T); trying again next loop"
+            fi
+            sleep 90
+          done

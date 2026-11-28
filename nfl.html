@@ -349,6 +349,7 @@ function scoreBox(g) {
   if (si.dd || si.spot) box.append(h('div', 'sbd' + (si.rz ? ' rz' : ''), [si.dd, si.spot ? 'at ' + si.spot : ''].filter(Boolean).join(' ')));
   box.append(h('div', 'sbf', g.detail || '')); return box;
 }
+const half = ty => /halftime/i.test((ty || {}).name || '') || /^(half|end of (the )?2nd)/i.test((ty || {}).shortDetail || (ty || {}).detail || '');   // halftime or 'End of 2nd'
 function readGame(ev) {
   const st = ev.status || {}, ty = st.type || {}, c = ev.competitions[0], cs = c.competitors || [];
   const side = ha => (cs.find(x => x.homeAway === ha) || { team: {} }).team.abbreviation;
@@ -360,7 +361,7 @@ function readGame(ev) {
     tv: (c.broadcasts || []).map(b => ({ market: b.market, names: b.names || [] })),
     // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
     sit: (si => ({ poss: (cs.find(x => String(x.team.id) === String(si.possession || '')) || { team: {} }).team.abbreviation || '', dd: si.shortDownDistanceText || '', spot: si.possessionText || '', rz: !!si.isRedZone,
-      to: { [side('home')]: si.homeTimeouts, [side('away')]: si.awayTimeouts } }))(c.situation || {}),
+      to: half(ty) ? { [side('home')]: 3, [side('away')]: 3 } : { [side('home')]: si.homeTimeouts, [side('away')]: si.awayTimeouts } }))(c.situation || {}),   // Nov 28 2026: timeouts reset to 3 at halftime
     gamecast: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || ('https://www.espn.com/nfl/game/_/gameId/' + ev.id) };
 }
 const num = x => parseFloat(String(x == null ? '' : x)) || 0;

@@ -324,6 +324,7 @@ function watchRow(tv, link, linkText, who) {   // who: the game's name, on parla
   const g = h('a', null, linkText + ' ↗'); g.href = link; g.target = '_blank'; g.rel = 'noopener'; w.append(g);
   return w;
 }
+const half = ty => /halftime/i.test((ty || {}).name || '') || /^(half|end of (the )?2nd)/i.test((ty || {}).shortDetail || (ty || {}).detail || '');   // halftime or 'End of 2nd'
 async function loadLive() {
   if (!feed) return;
   // ESPN's date lookup sometimes comes back empty, so also ask for the current week, and keep games already found.
@@ -340,7 +341,7 @@ async function loadLive() {
         // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
         const si = c.situation || {}, hid = String((side('home').team || {}).id || ''), aid = String((side('away').team || {}).id || '');
         const sit = { poss: String(si.possession || '') === hid ? 'home' : String(si.possession || '') === aid ? 'away' : '', dd: si.shortDownDistanceText || '', spot: si.possessionText || '',
-          rz: !!si.isRedZone, to: { home: si.homeTimeouts, away: si.awayTimeouts } };
+          rz: !!si.isRedZone, to: half(ty) ? { home: 3, away: 3 } : { home: si.homeTimeouts, away: si.awayTimeouts } };   // Nov 28 2026: timeouts reset to 3 at halftime (ESPN keeps the 1st-half count)
         all.push({ id: ev.id, start: Date.parse(ev.date) || null, per: +(ev.status || {}).period || 0, state: ty.state, detail: ty.shortDetail || ty.detail || '', sit, home: tm(side('home')), away: tm(side('away')), tv: tvOf(c),
           link: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || 'https://www.espn.com/college-football/game/_/gameId/' + ev.id });
       }

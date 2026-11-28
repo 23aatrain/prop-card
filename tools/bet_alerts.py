@@ -286,7 +286,11 @@ def main(sp, op):
 
                 # ----- scoring plays -----
                 if plays is not None:
-                    if s['plays'] is None: s['plays'] = max(0, len(plays) - 2) if hook == 'dry' else len(plays)   # first look: no backlog
+                    if s['plays'] is None:
+                        # first look: skip old scores only when the game is past the 1st quarter (a job starting mid-game);
+                        # a game first seen in the 1st quarter gets every score so far (ESPN's scoreboard can still say
+                        # "pre" for a while after kickoff, which made the NIU touchdown on Nov 28 2026 count as backlog)
+                        s['plays'] = max(0, len(plays) - 2) if hook == 'dry' else (0 if period <= 1 else len(plays))
                     for i, p in enumerate(plays[s['plays']:]):
                         # a touchdown waits for its extra point / two-point try (Aidan, Nov 28 2026), unless a later play is
                         # already in, the game is over, or it has waited 5 minutes
@@ -330,6 +334,7 @@ def main(sp, op):
                             clock = f"Q{pp} {(p.get('clock') or {}).get('displayValue', '')}".strip()
                             msg = f"\U0001F3C8 **{kind} {tm}** ({clock})\n**{an} {a_pts}, {hn} {h_pts}**\n_{p.get('text', '')}_\n" + '\n'.join(lines)
                             if post(hook, msg): sent += 1
+                            else: break   # Discord didn't take it: try this play again next check instead of losing it
                         s['plays'] += 1
 
                 # ----- props that cleared the line (or busted an under) -----

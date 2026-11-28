@@ -291,15 +291,26 @@ def main(sp, op):
                         # a game first seen in the 1st quarter gets every score so far (ESPN's scoreboard can still say
                         # "pre" for a while after kickoff, which made the NIU touchdown on Nov 28 2026 count as backlog)
                         s['plays'] = max(0, len(plays) - 2) if hook == 'dry' else (0 if period <= 1 else len(plays))
-                    for i, p in enumerate(plays[s['plays']:]):
+                    while s['plays'] < len(plays):
+                        idx = s['plays']; p = plays[idx]; nxt = plays[idx + 1] if idx + 1 < len(plays) else None
                         # a touchdown waits for its extra point / two-point try (Aidan, Nov 28 2026), unless a later play is
                         # already in, the game is over, or it has waited 5 minutes
-                        if (is_td(p) and not pat_done(p.get('text', '')) and s['plays'] + i == len(plays) - 1
+                        if (is_td(p) and not pat_done(p.get('text', '')) and nxt is None
                                 and not st.get('completed') and hook != 'dry'):
-                            hk = f"{s['plays'] + i}|{p.get('id', '')}"
+                            hk = f"{idx}|{p.get('id', '')}"
                             if (s.get('hold') or {}).get('k') != hk: s['hold'] = {'k': hk, 't': time.time()}
                             if time.time() - s['hold']['t'] < 300: break
                         s.pop('hold', None)
+                        step = 1
+                        # ESPN sometimes posts the try as its own scoring play right after the touchdown (Kennesaw State,
+                        # Nov 28 2026): one alert for both, with the score after the try
+                        if is_td(p) and not pat_done(p.get('text', '')) and nxt is not None:
+                            gain = (int(nxt.get('awayScore', 0)) + int(nxt.get('homeScore', 0))) - (int(p.get('awayScore', 0)) + int(p.get('homeScore', 0)))
+                            if gain in (1, 2) and str((nxt.get('team') or {}).get('id', '')) == str((p.get('team') or {}).get('id', '')):
+                                tries = re.findall(r'\(([^)]*)\)', nxt.get('text', ''))
+                                p = dict(p, awayScore=nxt.get('awayScore'), homeScore=nxt.get('homeScore'),
+                                         text=f"{p.get('text', '')} ({tries[-1] if tries else ('extra point good' if gain == 1 else 'two-point try good')})")
+                                step = 2
                         tid = str((p.get('team') or {}).get('id', ''))
                         pside = 'away' if tid and tid == str(ca['team'].get('id')) else 'home' if tid and tid == str(ch['team'].get('id')) else None
                         pp = int((p.get('period') or {}).get('number') or 0)
@@ -335,7 +346,7 @@ def main(sp, op):
                             msg = f"\U0001F3C8 **{kind} {tm}** ({clock})\n**{an} {a_pts}, {hn} {h_pts}**\n_{p.get('text', '')}_\n" + '\n'.join(lines)
                             if post(hook, msg): sent += 1
                             else: break   # Discord didn't take it: try this play again next check instead of losing it
-                        s['plays'] += 1
+                        s['plays'] += step
 
                 # ----- props that cleared the line (or busted an under) -----
                 if sport == 'nfl' and box:

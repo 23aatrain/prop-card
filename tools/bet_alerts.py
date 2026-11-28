@@ -227,6 +227,18 @@ def prop_value(stat, box, player):
     return total if found else None
 
 
+def is_td(p):
+    return 'touchdown' in norm(((p.get('type') or {}).get('text')) or '')
+
+
+PAT_RE = re.compile(r'\((?=[^)]*\b(kick|pat|conversion|two point|two-point|2pt|2-pt|failed|blocked|no good|missed|good)\b)[^)]*\)', re.I)
+
+
+def pat_done(text):
+    """the play text already has the try after the touchdown, e.g. "(Jayden Fielding Kick)" or "(Two-Point Pass Conversion Failed)"."""
+    return bool(PAT_RE.search(text or ''))
+
+
 def atd_scored(b, box, plays):
     if any(scored_by(b['player'], p.get('text', '')) and 'touchdown' in norm(((p.get('type') or {}).get('text')) or 'touchdown') for p in plays or []): return True
     return False
@@ -275,7 +287,15 @@ def main(sp, op):
                 # ----- scoring plays -----
                 if plays is not None:
                     if s['plays'] is None: s['plays'] = max(0, len(plays) - 2) if hook == 'dry' else len(plays)   # first look: no backlog
-                    for p in plays[s['plays']:]:
+                    for i, p in enumerate(plays[s['plays']:]):
+                        # a touchdown waits for its extra point / two-point try (Aidan, Nov 28 2026), unless a later play is
+                        # already in, the game is over, or it has waited 5 minutes
+                        if (is_td(p) and not pat_done(p.get('text', '')) and s['plays'] + i == len(plays) - 1
+                                and not st.get('completed') and hook != 'dry'):
+                            hk = f"{s['plays'] + i}|{p.get('id', '')}"
+                            if (s.get('hold') or {}).get('k') != hk: s['hold'] = {'k': hk, 't': time.time()}
+                            if time.time() - s['hold']['t'] < 300: break
+                        s.pop('hold', None)
                         tid = str((p.get('team') or {}).get('id', ''))
                         pside = 'away' if tid and tid == str(ca['team'].get('id')) else 'home' if tid and tid == str(ch['team'].get('id')) else None
                         pp = int((p.get('period') or {}).get('number') or 0)

@@ -314,6 +314,7 @@ def main(sp, op):
                                     if b['key'] not in s['prop_hit']: s['prop_hit'].append(b['key'])
                             else:
                                 if not in_window(b['per'], pp): continue
+                                if typ in ('Total', 'Team Total') and b['key'] in s['crossed']: continue   # already went over: no more alerts for it
                                 if typ == 'Team Total' and side_of(ev, b['side'], sport) != pside: continue
                                 ln, ov = line_of(b), over_of(b)
                                 r, txt = stand(typ, b['side'], ln, ov, ev, sport, a_pts, h_pts)

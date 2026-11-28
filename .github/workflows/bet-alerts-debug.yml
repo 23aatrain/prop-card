@@ -1,0 +1,14 @@
+name: Bet alerts debug (temporary)
+on: workflow_dispatch
+jobs:
+  dbg:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - <<'PY'
+          import sys, json; sys.path.insert(0, 'tools'); import bet_alerts as b
+          s = b.get(b.ESPN['cfb'] + '/summary?event=401870804')
+          for p in s.get('scoringPlays') or []: print('PLAY', json.dumps({k: p.get(k) for k in ('id','text','period','clock','awayScore','homeScore','modified','wallclock')}), (p.get('type') or {}).get('text'), b.is_td(p), b.pat_done(p.get('text','')))
+          PY
+          curl -sL "https://raw.githubusercontent.com/${{ github.repository }}/bet-alerts-data/state.json" | python3 -c "import json,sys;d=json.load(sys.stdin);print('STATE', d.get('updated'), d['events'].get('cfb:401870804'))"

@@ -343,9 +343,19 @@ def main(sp, op):
                             if typ == 'Parlay':
                                 for (lt, lper, ltyp, lteam, lln, lov) in legs_here(b, ev, sport):
                                     if not in_window(lper, pp): continue
+                                    lk = b['key'] + '|' + lt
+                                    # Nov 28 2026 (Aidan): a team total leg only updates on that team's scores, and a total or
+                                    # team total leg stops updating once it has gone over its line
+                                    if ltyp in ('Total', 'Team Total') and lk in s['crossed']: continue
+                                    if ltyp == 'Team Total' and side_of(ev, lteam, sport) != pside: continue
                                     r, txt = stand(ltyp, lteam, lln, lov, ev, sport, a_pts, h_pts)
                                     ic = '\u23F3' if ltyp in ('Total', 'Team Total') and lov and r == 'L' else ICON.get(r, chr(0x2022))   # an over still in play isn't lost yet
                                     lines.append(f"{ic} {b['text']} — {lt} leg {txt}")
+                                    if ltyp in ('Total', 'Team Total') and lln is not None:
+                                        t = a_pts + h_pts if ltyp == 'Total' else (a_pts if side_of(ev, lteam, sport) == 'away' else h_pts)
+                                        if t > lln:
+                                            s['crossed'].append(lk)
+                                            lines.append(f"\U0001F6A8 **{lt} leg {'hit' if lov else 'lost'}: it went over {lln:g}**")
                             elif typ == 'Prop':
                                 if is_atd(b) and scored_by(b['player'], p.get('text', '')):
                                     lines.append(f"{ICON['W']} {b['text']} — scored \U0001F389")
@@ -409,6 +419,7 @@ def main(sp, op):
                         if typ == 'Parlay':
                             for (lt, lper, ltyp, lteam, lln, lov) in legs_here(b, ev, sport):
                                 if lper: continue   # reported at the half / quarter
+                                if b['key'] + '|' + lt in s['crossed']: continue   # already pinged when it went over
                                 r, _ = stand(ltyp, lteam, lln, lov, ev, sport, ev['away_score'], ev['home_score'])
                                 lines.append(f"{ICON.get(r, chr(0x2022))} {b['text']} — {lt} leg {'won' if r == 'W' else 'lost' if r == 'L' else 'pushed'}")
                         elif typ == 'Prop':

@@ -6,7 +6,11 @@ an analyst is kept if their record is profitable (units > 0) in CFB, NFL or UFC 
 or if CFB + NFL + UFC added together is profitable on at least MIN picks. Everyone else, and any analyst
 not in the list (no record found), is left off the pages.
 
-usage: python3 -I tools/build_experts.py tools/experts_raw.json experts.json [tools/nfl_prop_records.json [tools/nfl_ml_records.json [tools/cfb_records.json [tools/bettype_records.json [tools/propstat_records.json]]]]]
+usage: python3 -I tools/build_experts.py tools/experts_raw.json experts.json [tools/nfl_prop_records.json [tools/nfl_ml_records.json [tools/cfb_records.json [tools/bettype_records.json [tools/propstat_records.json [tools/cbb_records.json]]]]]]
+
+College basketball (Aidan, Nov 29 2026: "Yes add it", after a CBB analyst check): CBB picks on the Line Shop use their own list from each
+analyst's CBB record alone (tools/cbb_records.json: Action Network all-time NCAAB profile records, SportsLine every graded CBB pick
+since Nov 2025), kept if up in units on at least CBB_MIN graded CBB picks. experts.js expertCbbOk(src, name, user).
 
 NFL player props by prop type (Aidan, Nov 27 2026: "prop-type record only"): tools/propstat_records.json, each analyst's Action
 Network record on that prop type alone (receiving yards, receptions, TDs, ...), kept if up in units on at least 50 graded picks of
@@ -44,6 +48,7 @@ MIN = 20
 PROP_MIN = 50
 ML_MIN = 50
 CFB_MIN = 50
+CBB_MIN = 50
 SPORTS = ('cfb', 'nfl', 'ufc')
 
 
@@ -66,7 +71,7 @@ def judge(rec):
     return (bool(good) or combo), good, round(tot_u, 2), tot_n
 
 
-def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None):
+def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None, cbbf=None):
     raw = json.load(open(src))
     out = {'updated': raw['pulled'], 'min_picks': MIN,
            'rule': f'Kept if profitable in CFB, NFL or UFC (at least {MIN} graded picks), or across the three combined. '
@@ -104,6 +109,14 @@ def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None):
         for k in ('an', 'sl'):
             for name, r in cf[k].items():
                 out['cfb'][k][norm(name)] = {'name': name, 'ok': r[0] + r[1] >= CFB_MIN and r[3] > 0, 'rec': r}
+    if cbbf and cbbf != '-':
+        cb = json.load(open(cbbf))
+        out['cbb'] = {'through': cb['through'], 'min_picks': CBB_MIN, 'notes': cb.get('notes', ''),
+                      'rule': f'College basketball: kept if up in units on at least {CBB_MIN} graded CBB picks (records through {cb["through"]}).',
+                      'an': {}, 'sl': {}, 'an_users': {u.lower(): norm(n) for u, n in cb.get('an_users', {}).items()}}
+        for k in ('an', 'sl'):
+            for name, r in cb[k].items():
+                out['cbb'][k][norm(name)] = {'name': name, 'ok': r[0] + r[1] >= CBB_MIN and r[3] > 0, 'rec': r}
     if btf:
         bt = json.load(open(btf))
         out['bytype'] = {'through': bt['through'], 'min_picks': bt['min_picks'], 'rules': bt['rules'], 'backtest': bt['backtest'], 'lists': {}}
@@ -136,6 +149,9 @@ def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None):
     if 'cfb' in out:
         keep['cfb'] = {k: {n: int(v['ok']) for n, v in out['cfb'][k].items()} for k in ('an', 'sl')}
         keep['cfb']['users'] = out['cfb']['an_users']
+    if 'cbb' in out:
+        keep['cbb'] = {k: {n: int(v['ok']) for n, v in out['cbb'][k].items()} for k in ('an', 'sl')}
+        keep['cbb']['users'] = out['cbb']['an_users']
     if 'bytype' in out:
         keep['bytype'] = {'rules': out['bytype']['rules'], 'lists': {ln: {'an': {n: int(v['ok']) for n, v in L['an'].items()}, 'sl': {n: int(v['ok']) for n, v in L['sl'].items()}, 'users': L['an_users']}
                                                                      for ln, L in out['bytype']['lists'].items()}}
@@ -178,6 +194,16 @@ def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None):
           "// College football only (Aidan, Nov 27 2026): analysts up on their own CFB record (50+ picks). Unknown analysts are left off.\n"
           "window.expertCfbOk = (src, name, user) => {\n"
           "  const P = (window.EXPERTS || {}).cfb; if (!P) return window.expertOk(src, name, user);\n"
+          "  let n = String(name || ''); const m = /\\s*\\((Action Network|SportsLine)\\)\\s*$/.exec(n);\n"
+          "  if (m) { src = src || m[1]; n = n.slice(0, m.index); }\n"
+          "  const s = /^(an|action)/i.test(src || '') ? 'an' : /^(sl|sports)/i.test(src || '') ? 'sl' : '';\n"
+          "  const k = window.expertNorm(n), u = String(user || '').toLowerCase();\n"
+          "  if ((!s || s === 'an') && u && P.users[u] && P.an[P.users[u]] != null) return !!P.an[P.users[u]];\n"
+          "  return (s ? [s] : ['an', 'sl']).some(x => !!P[x][k]);\n"
+          "};\n"
+          "// College basketball only (Aidan, Nov 29 2026): analysts up on their own CBB record (50+ picks). Unknown analysts are left off.\n"
+          "window.expertCbbOk = (src, name, user) => {\n"
+          "  const P = (window.EXPERTS || {}).cbb; if (!P) return true;\n"
           "  let n = String(name || ''); const m = /\\s*\\((Action Network|SportsLine)\\)\\s*$/.exec(n);\n"
           "  if (m) { src = src || m[1]; n = n.slice(0, m.index); }\n"
           "  const s = /^(an|action)/i.test(src || '') ? 'an' : /^(sl|sports)/i.test(src || '') ? 'sl' : '';\n"
@@ -242,4 +268,4 @@ def main(src, dst, propf=None, mlf=None, cfbf=None, btf=None, psf=None):
 
 
 if __name__ == '__main__':
-    main(*sys.argv[1:8])
+    main(*sys.argv[1:9])

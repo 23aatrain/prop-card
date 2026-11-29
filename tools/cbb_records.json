@@ -1,0 +1,507 @@
+{
+"through": "2026-11-29",
+"min_picks": 50,
+"notes": "College basketball: Action Network = each analyst's all-time NCAAB record from their AN profile (units, includes props and totals; Ryan Minion left out, his AN totals are corrupted). SportsLine = every graded CBB pick SportsLine lists, Nov 2025 - Nov 2026 (1 unit at the posted price). Full-history records, not walk-forward.",
+"an": {
+"Nick Giffen": [
+467,
+408,
+8,
+96.3
+],
+"Brandon Anderson": [
+185,
+256,
+5,
+80.82
+],
+"Mjaybrod": [
+1586,
+1466,
+32,
+66.58
+],
+"The Pick Don": [
+194,
+140,
+6,
+52.52
+],
+"Anders": [
+814,
+784,
+24,
+42.35
+],
+"Gilles Gallant": [
+213,
+175,
+0,
+41.75
+],
+"Anthony Dabbundo": [
+1047,
+951,
+42,
+41.74
+],
+"Topper": [
+990,
+926,
+11,
+32.56
+],
+"YBB SportsData": [
+115,
+72,
+0,
+32.09
+],
+"Sean Koerner": [
+313,
+254,
+3,
+31.47
+],
+"Babs .": [
+333,
+272,
+3,
+31.23
+],
+"Sam": [
+70,
+60,
+1,
+28.05
+],
+"Lock & Cash": [
+103,
+83,
+0,
+25.37
+],
+"Stuck": [
+2182,
+2031,
+92,
+23.74
+],
+"Colby Marchio": [
+851,
+816,
+16,
+19.47
+],
+"Allan Lem": [
+210,
+159,
+1,
+15.1
+],
+"Bet Labs": [
+81,
+62,
+0,
+12.96
+],
+"RoyalsProps": [
+355,
+303,
+8,
+10.96
+],
+"Picks Office": [
+465,
+409,
+12,
+8.28
+],
+"DeadPresPicks": [
+114,
+104,
+2,
+7.85
+],
+"Mike McNamara": [
+344,
+354,
+5,
+5.03
+],
+"The Degenerates": [
+702,
+657,
+8,
+2.45
+],
+"Nick Griffith": [
+38,
+34,
+0,
+1.83
+],
+"JMann": [
+136,
+141,
+1,
+1.27
+],
+"Joe Dellera": [
+58,
+57,
+0,
+0.66
+],
+"nbaWatts": [
+84,
+86,
+0,
+0.34
+],
+"Jeremiah Rose": [
+529,
+481,
+22,
+-2.05
+],
+"Dan Gaspar": [
+204,
+202,
+2,
+-2.23
+],
+"Cam Is Money": [
+380,
+363,
+9,
+-3.45
+],
+"Vegas Refund": [
+1458,
+1340,
+36,
+-3.99
+],
+"Alex Hinton": [
+25,
+30,
+0,
+-5.94
+],
+"Dale Tanhardt": [
+30,
+28,
+2,
+-7.98
+],
+"Kody Malstrom": [
+929,
+944,
+31,
+-8.29
+],
+"Kevin Thomas": [
+48,
+52,
+0,
+-8.41
+],
+"Brandon Kravitz": [
+48,
+67,
+2,
+-8.76
+],
+"Matt Moore": [
+73,
+103,
+1,
+-8.79
+],
+"Greg Matherne": [
+319,
+302,
+12,
+-14.75
+],
+"Three Man Weave": [
+190,
+187,
+1,
+-15.49
+],
+"Collin Whitchurch": [
+782,
+825,
+7,
+-17.17
+],
+"Parlay Express": [
+84,
+584,
+0,
+-17.72
+],
+"Scott Rickenbach": [
+336,
+329,
+6,
+-21.24
+],
+"YBK Picks.com": [
+216,
+210,
+1,
+-21.63
+],
+"Sandy Plashkes": [
+297,
+300,
+9,
+-22.32
+],
+"John Feltman": [
+164,
+165,
+4,
+-22.55
+],
+"Sean Zerillo": [
+642,
+654,
+17,
+-29.78
+],
+"Duck": [
+791,
+747,
+8,
+-30.02
+],
+"Mike Calabrese": [
+1062,
+1168,
+31,
+-37.98
+],
+"Austin Pendergrass": [
+174,
+234,
+0,
+-50.18
+],
+"Tyler Shoemaker": [
+2938,
+2762,
+24,
+-53.85
+],
+"Player Prop Savant": [
+320,
+323,
+1,
+-54.29
+],
+"Jake": [
+422,
+495,
+7,
+-55.82
+],
+"OldSchool0909": [
+5193,
+4699,
+135,
+-57.3
+],
+"Wags Wins": [
+676,
+685,
+6,
+-77.51
+],
+"Doug Ziefel": [
+2618,
+2492,
+28,
+-87.14
+],
+"Collin Wilson": [
+1194,
+1199,
+41,
+-88.81
+],
+"Sir Lockselot": [
+120,
+212,
+0,
+-89.2
+],
+"Brian Bitler": [
+424,
+440,
+5,
+-144.07
+],
+"Will Brinson": [
+652,
+747,
+23,
+-154.53
+]
+},
+"an_users": {
+"nick_giffen": "Nick Giffen",
+"wheatonbrando": "Brandon Anderson",
+"mjaybrxd": "Mjaybrod",
+"thepickdon": "The Pick Don",
+"anderspicks": "Anders",
+"gdawg5000": "Gilles Gallant",
+"anthonydabbundo": "Anthony Dabbundo",
+"topshelfaction": "Topper",
+"ybbsportsdata_": "YBB SportsData",
+"the_oddsmaker": "Sean Koerner",
+"theotherbabs": "Babs .",
+"themodelmansam": "Sam",
+"lcsports": "Lock & Cash",
+"stuckey2": "Stuck",
+"colbymbets": "Colby Marchio",
+"allanlemdfs": "Allan Lem",
+"bet_labs": "Bet Labs",
+"royalsprops": "RoyalsProps",
+"picksoffice": "Picks Office",
+"deadprespicks": "DeadPresPicks",
+"mikemcnamara33": "Mike McNamara",
+"the_degenerates": "The Degenerates",
+"nickgriffith": "Nick Griffith",
+"jmannstakes": "JMann",
+"joedellera": "Joe Dellera",
+"nbawatts": "nbaWatts",
+"croweradio": "Jeremiah Rose",
+"mrtuttle05": "Dan Gaspar",
+"camismoney18": "Cam Is Money",
+"vegasrefund": "Vegas Refund",
+"alhinton_23": "Alex Hinton",
+"daletanhardt": "Dale Tanhardt",
+"kmalstrom": "Kody Malstrom",
+"bettingyoda": "Kevin Thomas",
+"bkpicks": "Brandon Kravitz",
+"hpbasketball": "Matt Moore",
+"gregmatherne84": "Greg Matherne",
+"3mw_cbb": "Three Man Weave",
+"cowhitchurch": "Collin Whitchurch",
+"parlayexpress": "Parlay Express",
+"scott_rickenbach": "Scott Rickenbach",
+"ybk": "YBK Picks.com",
+"sandyplashkes": "Sandy Plashkes",
+"johnfeltmanli_": "John Feltman",
+"zerillo": "Sean Zerillo",
+"joshua_nunn": "Duck",
+"breese": "Mike Calabrese",
+"abonaroll": "Austin Pendergrass",
+"tshoeindex": "Tyler Shoemaker",
+"playerpropsavant": "Player Prop Savant",
+"moneybadger24_": "Jake",
+"helpandrecover": "OldSchool0909",
+"wagsischasing": "Wags Wins",
+"dziefel7": "Doug Ziefel",
+"_collin1": "Collin Wilson",
+"sirlockselot_": "Sir Lockselot",
+"brianbitlerwins": "Brian Bitler",
+"brinson": "Will Brinson"
+},
+"sl": {
+"Bob Konarski": [
+101,
+76,
+0,
+16.21
+],
+"Micah Roberts": [
+82,
+60,
+0,
+14.62
+],
+"Thomas Casale": [
+56,
+42,
+0,
+6.89
+],
+"Jeff Hochman": [
+13,
+9,
+0,
+2.93
+],
+"Eric Cohen": [
+46,
+41,
+0,
+1.38
+],
+"Mike McClure": [
+2,
+2,
+0,
+-0.2
+],
+"Sia Nejad": [
+1,
+2,
+0,
+-1.09
+],
+"Chip Patterson": [
+43,
+40,
+0,
+-1.32
+],
+"Mike Tierney": [
+32,
+30,
+1,
+-1.58
+],
+"Zack Cimini": [
+74,
+68,
+1,
+-1.59
+],
+"David Bearman": [
+0,
+2,
+0,
+-2.0
+],
+"Josh Nagel": [
+1,
+3,
+0,
+-2.13
+],
+"Larry Hartstein": [
+108,
+108,
+2,
+-11.07
+],
+"Matt Severance": [
+90,
+100,
+0,
+-35.66
+],
+"Bruce Marshall": [
+205,
+251,
+1,
+-65.35
+]
+}
+}

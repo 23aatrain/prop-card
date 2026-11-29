@@ -7851,6 +7851,806 @@
 "betfefa": "stefanofusaro"
 }
 },
+"cbb": {
+"through": "2026-11-29",
+"min_picks": 50,
+"notes": "College basketball: Action Network = each analyst's all-time NCAAB record from their AN profile (units, includes props and totals; Ryan Minion left out, his AN totals are corrupted). SportsLine = every graded CBB pick SportsLine lists, Nov 2025 - Nov 2026 (1 unit at the posted price). Full-history records, not walk-forward.",
+"rule": "College basketball: kept if up in units on at least 50 graded CBB picks (records through 2026-11-29).",
+"an": {
+"nickgiffen": {
+"name": "Nick Giffen",
+"ok": true,
+"rec": [
+467,
+408,
+8,
+96.3
+]
+},
+"brandonanderson": {
+"name": "Brandon Anderson",
+"ok": true,
+"rec": [
+185,
+256,
+5,
+80.82
+]
+},
+"mjaybrod": {
+"name": "Mjaybrod",
+"ok": true,
+"rec": [
+1586,
+1466,
+32,
+66.58
+]
+},
+"thepickdon": {
+"name": "The Pick Don",
+"ok": true,
+"rec": [
+194,
+140,
+6,
+52.52
+]
+},
+"anders": {
+"name": "Anders",
+"ok": true,
+"rec": [
+814,
+784,
+24,
+42.35
+]
+},
+"gillesgallant": {
+"name": "Gilles Gallant",
+"ok": true,
+"rec": [
+213,
+175,
+0,
+41.75
+]
+},
+"anthonydabbundo": {
+"name": "Anthony Dabbundo",
+"ok": true,
+"rec": [
+1047,
+951,
+42,
+41.74
+]
+},
+"topper": {
+"name": "Topper",
+"ok": true,
+"rec": [
+990,
+926,
+11,
+32.56
+]
+},
+"ybbsportsdata": {
+"name": "YBB SportsData",
+"ok": true,
+"rec": [
+115,
+72,
+0,
+32.09
+]
+},
+"seankoerner": {
+"name": "Sean Koerner",
+"ok": true,
+"rec": [
+313,
+254,
+3,
+31.47
+]
+},
+"babs": {
+"name": "Babs .",
+"ok": true,
+"rec": [
+333,
+272,
+3,
+31.23
+]
+},
+"sam": {
+"name": "Sam",
+"ok": true,
+"rec": [
+70,
+60,
+1,
+28.05
+]
+},
+"lockcash": {
+"name": "Lock & Cash",
+"ok": true,
+"rec": [
+103,
+83,
+0,
+25.37
+]
+},
+"stuck": {
+"name": "Stuck",
+"ok": true,
+"rec": [
+2182,
+2031,
+92,
+23.74
+]
+},
+"colbymarchio": {
+"name": "Colby Marchio",
+"ok": true,
+"rec": [
+851,
+816,
+16,
+19.47
+]
+},
+"allanlem": {
+"name": "Allan Lem",
+"ok": true,
+"rec": [
+210,
+159,
+1,
+15.1
+]
+},
+"betlabs": {
+"name": "Bet Labs",
+"ok": true,
+"rec": [
+81,
+62,
+0,
+12.96
+]
+},
+"royalsprops": {
+"name": "RoyalsProps",
+"ok": true,
+"rec": [
+355,
+303,
+8,
+10.96
+]
+},
+"picksoffice": {
+"name": "Picks Office",
+"ok": true,
+"rec": [
+465,
+409,
+12,
+8.28
+]
+},
+"deadprespicks": {
+"name": "DeadPresPicks",
+"ok": true,
+"rec": [
+114,
+104,
+2,
+7.85
+]
+},
+"mikemcnamara": {
+"name": "Mike McNamara",
+"ok": true,
+"rec": [
+344,
+354,
+5,
+5.03
+]
+},
+"thedegenerates": {
+"name": "The Degenerates",
+"ok": true,
+"rec": [
+702,
+657,
+8,
+2.45
+]
+},
+"nickgriffith": {
+"name": "Nick Griffith",
+"ok": true,
+"rec": [
+38,
+34,
+0,
+1.83
+]
+},
+"jmann": {
+"name": "JMann",
+"ok": true,
+"rec": [
+136,
+141,
+1,
+1.27
+]
+},
+"joedellera": {
+"name": "Joe Dellera",
+"ok": true,
+"rec": [
+58,
+57,
+0,
+0.66
+]
+},
+"nbawatts": {
+"name": "nbaWatts",
+"ok": true,
+"rec": [
+84,
+86,
+0,
+0.34
+]
+},
+"jeremiahrose": {
+"name": "Jeremiah Rose",
+"ok": false,
+"rec": [
+529,
+481,
+22,
+-2.05
+]
+},
+"dangaspar": {
+"name": "Dan Gaspar",
+"ok": false,
+"rec": [
+204,
+202,
+2,
+-2.23
+]
+},
+"camismoney": {
+"name": "Cam Is Money",
+"ok": false,
+"rec": [
+380,
+363,
+9,
+-3.45
+]
+},
+"vegasrefund": {
+"name": "Vegas Refund",
+"ok": false,
+"rec": [
+1458,
+1340,
+36,
+-3.99
+]
+},
+"alexhinton": {
+"name": "Alex Hinton",
+"ok": false,
+"rec": [
+25,
+30,
+0,
+-5.94
+]
+},
+"daletanhardt": {
+"name": "Dale Tanhardt",
+"ok": false,
+"rec": [
+30,
+28,
+2,
+-7.98
+]
+},
+"kodymalstrom": {
+"name": "Kody Malstrom",
+"ok": false,
+"rec": [
+929,
+944,
+31,
+-8.29
+]
+},
+"kevinthomas": {
+"name": "Kevin Thomas",
+"ok": false,
+"rec": [
+48,
+52,
+0,
+-8.41
+]
+},
+"brandonkravitz": {
+"name": "Brandon Kravitz",
+"ok": false,
+"rec": [
+48,
+67,
+2,
+-8.76
+]
+},
+"mattmoore": {
+"name": "Matt Moore",
+"ok": false,
+"rec": [
+73,
+103,
+1,
+-8.79
+]
+},
+"gregmatherne": {
+"name": "Greg Matherne",
+"ok": false,
+"rec": [
+319,
+302,
+12,
+-14.75
+]
+},
+"threemanweave": {
+"name": "Three Man Weave",
+"ok": false,
+"rec": [
+190,
+187,
+1,
+-15.49
+]
+},
+"collinwhitchurch": {
+"name": "Collin Whitchurch",
+"ok": false,
+"rec": [
+782,
+825,
+7,
+-17.17
+]
+},
+"parlayexpress": {
+"name": "Parlay Express",
+"ok": false,
+"rec": [
+84,
+584,
+0,
+-17.72
+]
+},
+"scottrickenbach": {
+"name": "Scott Rickenbach",
+"ok": false,
+"rec": [
+336,
+329,
+6,
+-21.24
+]
+},
+"ybkpickscom": {
+"name": "YBK Picks.com",
+"ok": false,
+"rec": [
+216,
+210,
+1,
+-21.63
+]
+},
+"sandyplashkes": {
+"name": "Sandy Plashkes",
+"ok": false,
+"rec": [
+297,
+300,
+9,
+-22.32
+]
+},
+"johnfeltman": {
+"name": "John Feltman",
+"ok": false,
+"rec": [
+164,
+165,
+4,
+-22.55
+]
+},
+"seanzerillo": {
+"name": "Sean Zerillo",
+"ok": false,
+"rec": [
+642,
+654,
+17,
+-29.78
+]
+},
+"duck": {
+"name": "Duck",
+"ok": false,
+"rec": [
+791,
+747,
+8,
+-30.02
+]
+},
+"mikecalabrese": {
+"name": "Mike Calabrese",
+"ok": false,
+"rec": [
+1062,
+1168,
+31,
+-37.98
+]
+},
+"austinpendergrass": {
+"name": "Austin Pendergrass",
+"ok": false,
+"rec": [
+174,
+234,
+0,
+-50.18
+]
+},
+"tylershoemaker": {
+"name": "Tyler Shoemaker",
+"ok": false,
+"rec": [
+2938,
+2762,
+24,
+-53.85
+]
+},
+"playerpropsavant": {
+"name": "Player Prop Savant",
+"ok": false,
+"rec": [
+320,
+323,
+1,
+-54.29
+]
+},
+"jake": {
+"name": "Jake",
+"ok": false,
+"rec": [
+422,
+495,
+7,
+-55.82
+]
+},
+"oldschool0909": {
+"name": "OldSchool0909",
+"ok": false,
+"rec": [
+5193,
+4699,
+135,
+-57.3
+]
+},
+"wagswins": {
+"name": "Wags Wins",
+"ok": false,
+"rec": [
+676,
+685,
+6,
+-77.51
+]
+},
+"dougziefel": {
+"name": "Doug Ziefel",
+"ok": false,
+"rec": [
+2618,
+2492,
+28,
+-87.14
+]
+},
+"collinwilson": {
+"name": "Collin Wilson",
+"ok": false,
+"rec": [
+1194,
+1199,
+41,
+-88.81
+]
+},
+"sirlockselot": {
+"name": "Sir Lockselot",
+"ok": false,
+"rec": [
+120,
+212,
+0,
+-89.2
+]
+},
+"brianbitler": {
+"name": "Brian Bitler",
+"ok": false,
+"rec": [
+424,
+440,
+5,
+-144.07
+]
+},
+"willbrinson": {
+"name": "Will Brinson",
+"ok": false,
+"rec": [
+652,
+747,
+23,
+-154.53
+]
+}
+},
+"sl": {
+"bobkonarski": {
+"name": "Bob Konarski",
+"ok": true,
+"rec": [
+101,
+76,
+0,
+16.21
+]
+},
+"micahroberts": {
+"name": "Micah Roberts",
+"ok": true,
+"rec": [
+82,
+60,
+0,
+14.62
+]
+},
+"thomascasale": {
+"name": "Thomas Casale",
+"ok": true,
+"rec": [
+56,
+42,
+0,
+6.89
+]
+},
+"jeffhochman": {
+"name": "Jeff Hochman",
+"ok": false,
+"rec": [
+13,
+9,
+0,
+2.93
+]
+},
+"ericcohen": {
+"name": "Eric Cohen",
+"ok": true,
+"rec": [
+46,
+41,
+0,
+1.38
+]
+},
+"mikemcclure": {
+"name": "Mike McClure",
+"ok": false,
+"rec": [
+2,
+2,
+0,
+-0.2
+]
+},
+"sianejad": {
+"name": "Sia Nejad",
+"ok": false,
+"rec": [
+1,
+2,
+0,
+-1.09
+]
+},
+"chippatterson": {
+"name": "Chip Patterson",
+"ok": false,
+"rec": [
+43,
+40,
+0,
+-1.32
+]
+},
+"miketierney": {
+"name": "Mike Tierney",
+"ok": false,
+"rec": [
+32,
+30,
+1,
+-1.58
+]
+},
+"zackcimini": {
+"name": "Zack Cimini",
+"ok": false,
+"rec": [
+74,
+68,
+1,
+-1.59
+]
+},
+"davidbearman": {
+"name": "David Bearman",
+"ok": false,
+"rec": [
+0,
+2,
+0,
+-2.0
+]
+},
+"joshnagel": {
+"name": "Josh Nagel",
+"ok": false,
+"rec": [
+1,
+3,
+0,
+-2.13
+]
+},
+"larryhartstein": {
+"name": "Larry Hartstein",
+"ok": false,
+"rec": [
+108,
+108,
+2,
+-11.07
+]
+},
+"mattseverance": {
+"name": "Matt Severance",
+"ok": false,
+"rec": [
+90,
+100,
+0,
+-35.66
+]
+},
+"brucemarshall": {
+"name": "Bruce Marshall",
+"ok": false,
+"rec": [
+205,
+251,
+1,
+-65.35
+]
+}
+},
+"an_users": {
+"nick_giffen": "nickgiffen",
+"wheatonbrando": "brandonanderson",
+"mjaybrxd": "mjaybrod",
+"thepickdon": "thepickdon",
+"anderspicks": "anders",
+"gdawg5000": "gillesgallant",
+"anthonydabbundo": "anthonydabbundo",
+"topshelfaction": "topper",
+"ybbsportsdata_": "ybbsportsdata",
+"the_oddsmaker": "seankoerner",
+"theotherbabs": "babs",
+"themodelmansam": "sam",
+"lcsports": "lockcash",
+"stuckey2": "stuck",
+"colbymbets": "colbymarchio",
+"allanlemdfs": "allanlem",
+"bet_labs": "betlabs",
+"royalsprops": "royalsprops",
+"picksoffice": "picksoffice",
+"deadprespicks": "deadprespicks",
+"mikemcnamara33": "mikemcnamara",
+"the_degenerates": "thedegenerates",
+"nickgriffith": "nickgriffith",
+"jmannstakes": "jmann",
+"joedellera": "joedellera",
+"nbawatts": "nbawatts",
+"croweradio": "jeremiahrose",
+"mrtuttle05": "dangaspar",
+"camismoney18": "camismoney",
+"vegasrefund": "vegasrefund",
+"alhinton_23": "alexhinton",
+"daletanhardt": "daletanhardt",
+"kmalstrom": "kodymalstrom",
+"bettingyoda": "kevinthomas",
+"bkpicks": "brandonkravitz",
+"hpbasketball": "mattmoore",
+"gregmatherne84": "gregmatherne",
+"3mw_cbb": "threemanweave",
+"cowhitchurch": "collinwhitchurch",
+"parlayexpress": "parlayexpress",
+"scott_rickenbach": "scottrickenbach",
+"ybk": "ybkpickscom",
+"sandyplashkes": "sandyplashkes",
+"johnfeltmanli_": "johnfeltman",
+"zerillo": "seanzerillo",
+"joshua_nunn": "duck",
+"breese": "mikecalabrese",
+"abonaroll": "austinpendergrass",
+"tshoeindex": "tylershoemaker",
+"playerpropsavant": "playerpropsavant",
+"moneybadger24_": "jake",
+"helpandrecover": "oldschool0909",
+"wagsischasing": "wagswins",
+"dziefel7": "dougziefel",
+"_collin1": "collinwilson",
+"sirlockselot_": "sirlockselot",
+"brianbitlerwins": "brianbitler",
+"brinson": "willbrinson"
+}
+},
 "bytype": {
 "through": "2026-11-27",
 "min_picks": 50,

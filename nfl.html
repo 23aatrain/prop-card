@@ -64,7 +64,7 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 .slip .game .clock{margin-left:auto}
 .slip .game .state.mini{display:none;margin-left:0;font-size:12px;padding:1px 8px}
 .slip.fold .game .state.mini{display:inline-block}
-.slip.fold>:not(.game):not(.player):not(.bet):not(.price):not(.stamp):not(.celebrate):not(.watch):not(.sb){display:none}
+.slip.fold>:not(.game):not(.player):not(.bet):not(.price):not(.stamp):not(.celebrate):not(.watch):not(.sb):not(.plegs){display:none}
 .slip .sb{grid-column:1;align-self:start;display:grid;gap:4px;margin-top:10px;padding:8px 10px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:12px;background:var(--bg);max-width:260px}
 .slip .sbr{display:grid;grid-template-columns:22px 1fr auto auto;align-items:center;gap:8px;color:var(--muted);font:700 14px var(--cond);letter-spacing:.06em;text-transform:uppercase}
 .slip .sbr .sbl{width:22px;height:22px} .slip .sbr b{font:400 24px/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums} .slip .sbr.lead .sbn{color:var(--fg)}
@@ -106,6 +106,19 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 .pg .gname .tlg{width:26px;height:26px;vertical-align:-5px}
 .slip .player .tm{font-family:var(--cond);font-weight:600;color:var(--muted);font-size:.5em;letter-spacing:.08em}
 .slip .bet{font-size:17px;font-weight:600}
+.plegs{grid-column:1/-1;display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.slip.fold .plegs{display:flex}
+.pleg{display:flex;align-items:center;gap:10px;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.plg{display:flex;align-items:center;flex:none;min-width:40px}.plg .tlg{margin-right:2px}.plg .tlg.big{width:36px;height:36px;margin:0;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.pcol{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.plt{font-family:var(--display);font-size:24px;line-height:1.05;letter-spacing:.02em;overflow-wrap:anywhere}
+.pmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;font-size:12.5px;color:var(--muted)}
+.pmeta .pscore{display:inline-flex;align-items:baseline;gap:5px;font:600 13px var(--cond);letter-spacing:.06em;color:var(--fg);margin-right:4px}
+.pmeta .pscore b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1;font-variant-numeric:tabular-nums}.pmeta .pscore b.up{color:var(--accent)}
+.pmeta .ptime{font-variant-numeric:tabular-nums;margin-right:2px}.pmeta .ptime.on{color:var(--accent);font-weight:600}
+.pmeta a{display:inline-flex;align-items:center;min-height:28px;padding:0 10px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--fg);font-weight:600;text-decoration:none;white-space:nowrap}
+.pmeta a:hover,.pmeta a:focus-visible{border-color:var(--accent);outline:none}
+.pst{font:700 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}.pst.win{color:var(--win)}.pst.loss{color:var(--loss)}.pst.live{color:var(--accent)}
 .side{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-radius:6px;padding:1px 7px;margin-right:2px}
 .side.Over{color:var(--over);background:color-mix(in srgb,var(--over) 15%,transparent)} .side.Under{color:var(--under);background:color-mix(in srgb,var(--under) 15%,transparent)}
 .slip .price{grid-row:2/4;grid-column:2;align-self:center;text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
@@ -668,7 +681,61 @@ function evalLine(p) {
   }
   return { g, P: null, st: { k: 'gl', short, get: () => cur }, state, cur, res, label, pace: null };
 }
+// Nov 29 2026 (Aidan): parlays. Sheet row: stat "Parlay", player "Parlay: HOU ML + IND +10.5 + JAX ML", game "BAL @ HOU + NYG @ IND + TEN @ JAX".
+// Each leg is graded like a game line (ML, spread, game total "BAL @ HOU Over 44.5", team total "HOU Over 24.5").
+const isParlay = p => /^parlay/i.test(String(p.stat || ''));
+function parlayLegs(p) {
+  const games = String(p.game || '').split(/\s+\+\s+/);
+  return String(p.player || '').replace(/^\s*parlay\s*:?\s*/i, '').split(/\s+\+\s+/).map(t => t.trim()).filter(Boolean).map(t => {
+    let m;
+    if ((m = /^([A-Z]{2,3})\s+ML$/i.exec(t))) return { text: t, stat: 'Moneyline', team: tm(m[1]), side: tm(m[1]), line: 0 };
+    if ((m = /^([A-Z]{2,3})\s+([+-]\d+(?:\.\d+)?|pk)$/i.exec(t))) return { text: t, stat: 'Spread', team: tm(m[1]), side: tm(m[1]), line: /pk/i.test(m[2]) ? 0 : +m[2] };
+    if ((m = /^([A-Z]{2,3})\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) return { text: t, stat: 'Team Total', team: tm(m[1]), side: /^o/i.test(m[2]) ? 'Over' : 'Under', line: +m[3] };
+    if ((m = /^([A-Z]{2,3})\s*@\s*([A-Z]{2,3})\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) return { text: t, stat: 'Total', team: tm(m[2]), side: /^o/i.test(m[3]) ? 'Over' : 'Under', line: +m[4] };
+    return { text: t, stat: '', team: '', side: '', line: NaN };
+  }).map((l, i) => Object.assign(l, { game: games[i] || '' }));
+}
+function evalParlay(p) {
+  const legs = parlayLegs(p).map(l => Object.assign(l, { e: l.stat ? evalLine(l) : { g: null, state: 'pre', res: 'idle', label: 'Check by hand' } }));
+  legs.forEach(l => { if (l.stat === 'Moneyline' && l.e.label === 'Covering') l.e.label = 'Leading'; if (l.e.label === 'Even') l.e.label = ''; });   // ML says Leading; no label while level
+  const es = legs.map(l => l.e), gs = es.map(e => e.g).filter(Boolean);
+  const g = gs.find(x => x.state === 'in') || gs.sort((a, b) => String(a.date).localeCompare(String(b.date)))[0] || null;
+  const won = es.filter(e => e.res === 'win').length, lost = es.some(e => e.res === 'loss'), live = es.some(e => e.state === 'in'), allDone = es.every(e => e.state === 'post');
+  let res = 'idle', label = 'Not started';
+  if (lost) { res = 'loss'; label = 'Lost'; }
+  else if (allDone && es.every(e => e.res === 'win' || e.res === 'push')) { res = es.every(e => e.res === 'push') ? 'push' : 'win'; label = res === 'win' ? 'Won' : 'Push'; }
+  else if (live || won) { res = 'live'; label = won + ' of ' + legs.length + ' won'; }
+  return { g, P: null, st: { k: 'parlay', short: '', get: () => null }, state: live ? 'in' : allDone ? 'post' : es.some(e => e.state !== 'pre') ? 'in' : 'pre', cur: null, res, label, pace: null, legs };
+}
+// One leg row: team logo, the leg, its game's score or kickoff, TV and Gamecast, and the leg's status.
+function parlayLegRow(l) {
+  const e = l.e, g = e.g, row = h('div', 'pleg'), ic = h('span', 'plg');
+  if (l.stat === 'Total') { const ab = l.game.match(/\b[A-Z]{2,3}\b/g) || []; ab.forEach(t => { const x = teamLogo(t); if (x) ic.append(x); }); }
+  else { const x = teamLogo(l.team, 'big'); if (x) ic.append(x); }
+  const col = h('div', 'pcol'), meta = h('div', 'pmeta');
+  col.append(h('span', 'plt', l.text + (l.stat === 'Total' || !g ? '' : '')), meta);
+  if (!g) meta.append(h('span', 'ptime', l.game || ''));
+  else if (g.state === 'pre') meta.append(h('span', 'ptime', g.date ? new Date(g.date).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : ''));
+  else {
+    const sc = h('span', 'pscore'), a = g.score[g.away], hm = g.score[g.home];
+    sc.append(h('span', null, g.away), h('b', a > hm ? 'up' : null, String(a)), h('span', null, '\u2013'), h('b', hm > a ? 'up' : null, String(hm)), h('span', null, g.home));
+    meta.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final'));
+  }
+  if (g) {
+    const link = (txt, url) => { const x = h('a', null, txt + ' ↗'); x.href = url; x.target = '_blank'; x.rel = 'noopener'; meta.append(x); };
+    const names = g.tv.flatMap(b => b.names);
+    names.map(ytvLink).filter((x, i, arr) => x && arr.findIndex(y => y && y.url === x.url) === i).forEach(x => link(x.name + ' on YouTube TV', x.url));
+    if (names.some(n => /prime/i.test(n))) link('Prime Video', 'https://www.primevideo.com/');
+    if (names.some(n => /netflix/i.test(n))) link('Netflix', 'https://www.netflix.com/');
+    const other = names.filter(n => !ytvLink(n) && !/prime|netflix/i.test(n)); if (other.length) meta.append(h('span', null, other.join(', ')));
+    link('Gamecast', g.gamecast);
+  }
+  row.append(ic, col);
+  if (e.label && (e.state !== 'pre' || e.res !== 'idle')) row.append(h('span', 'pst ' + e.res, e.label));
+  return row;
+}
 function evalPick(p) {
+  if (isParlay(p)) return evalParlay(p);
   if (GAMELINE.test(p.stat)) return evalLine(p);
   const P = findPlayer(p.player), g = (P && NFL.games[P.gid]) || gameOf(p.team) || gameOf(String(p.game).split('@').pop());
   const st = statOf(p.stat), state = g ? g.state : 'pre';
@@ -711,15 +778,27 @@ function render() {
     const a = h('article', 'slip ' + (e.res === 'win' ? 'win' : e.res === 'loss' ? 'loss' : e.state === 'in' ? 'live' : '') + (folded ? ' fold' : '') + (p.local ? ' added' : ''));
     a.dataset.k = fk;
     const gm = h('div', 'game');
-    const sc = g && e.state !== 'pre';
+    const sc = g && e.state !== 'pre' && !e.legs;   // a parlay's header is its games, not one score
     const kick = g && g.date ? new Date(g.date).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) : (p.kick || '');
     { const gt = sc ? g.away + ' ' + g.score[g.away] + ' – ' + g.home + ' ' + g.score[g.home] : (p.game || (g ? g.away + ' @ ' + g.home : ''));
-      const ab = g ? [g.away, g.home] : (String(p.game || '').match(/\b[A-Z]{2,3}\b/g) || []);
+      const ab = e.legs ? [] : g ? [g.away, g.home] : (String(p.game || '').match(/\b[A-Z]{2,3}\b/g) || []);
       gm.append(gameLabel(sc ? 'score' : null, ab[0], ab[1], gt)); }
-    gm.append(h('span', 'clock' + (e.state === 'in' ? ' live' : ''), e.state === 'pre' || !g ? kick : g.detail));
+    gm.append(h('span', 'clock' + (e.state === 'in' ? ' live' : ''), e.legs ? (e.state === 'pre' ? kick : e.state === 'in' ? 'Live' : 'Final') : e.state === 'pre' || !g ? kick : g.detail));
     const fb = h('button', 'foldbtn'); fb.type = 'button'; fb.setAttribute('aria-expanded', String(!folded)); fb.setAttribute('aria-label', (folded ? 'Show' : 'Hide') + ' details for ' + p.player); gm.append(h('span', 'state mini ' + e.res, e.label));
     if (nflConnected() && !p.local && e.res !== 'win' && e.res !== 'loss' && e.state !== 'post') gm.append(bellBtn(p, fk));
     gm.append(fb);
+    if (e.legs) {   // parlay card: header, leg rows, price
+      const pl = h('div', 'player'); pl.append(h('span', 'nm', e.legs.length + '-leg parlay'));
+      const bet = h('div', 'bet'); bet.append(h('span', 'side Over', 'Parlay'));
+      const pr = h('div', 'price');
+      if (!isNaN(p.odds)) pr.append(h('span', 'odds', amer(p.odds)), h('small', 'pct', pct(p.odds)));
+      pr.append(h('small', null, p.book));
+      if (!isNaN(p.stake) && !isNaN(p.odds)) { const w = p.stake * (p.odds > 0 ? p.odds / 100 : 100 / -p.odds); pr.append(h('small', 'worst', unitTxt(w) || (p.stake / 100).toFixed(2) + 'u to win ' + (w / 100).toFixed(2) + 'u')); }
+      const legs = h('div', 'plegs'); e.legs.forEach(l => legs.append(parlayLegRow(l)));
+      a.append(gm, pl, bet, pr, legs);
+      const wb = whyBox(whyKey(p.date, p.player, p.side, p.line)); if (wb) a.append(wb);
+      slips.append(a); continue;
+    }
     const pl = h('div', 'player');
     // Nov 26 2026 (Aidan): game over/unders (stat Total) show both teams' logos and names, not just the home team.
     const both = /^total$/i.test(p.stat) ? (g ? [g.away, g.home] : (String(p.game || '').match(/\b[A-Z]{2,3}\b/g) || []).map(tm)) : null;

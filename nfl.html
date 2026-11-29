@@ -1378,7 +1378,9 @@ start();
     const on = window.nflConnected && window.nflConnected();
     box.insertAdjacentHTML('beforeend', `<details class="conn"><summary>Sheet connection: ${on ? 'connected, bets you add are logged automatically' : 'not connected, bets you add stay on this device'}</summary><div class="inner">` +
       `<p class="sub">Uses the same Apps Script web app as the Line Shop's College football card (tools/cfb_add_bet.gs, updated Nov 23 2026 for NFL). The URL and key are saved only in this browser.</p>` +
-      `<div class="row"><input id="pgUrl" placeholder="Web app URL (https://script.google.com/macros/s/…/exec)"><input id="pgKey" placeholder="Key"><button type="button" class="xall" id="pgSave">Save</button></div><p class="sub" id="pgMsg"></p></div></details>`);
+      `<div class="row"><input id="pgUrl" placeholder="Web app URL (https://script.google.com/macros/s/…/exec)"><input id="pgKey" placeholder="Key"><button type="button" class="xall" id="pgSave">Save</button></div>` +
+      (on ? `<div class="row"><button type="button" class="xall" id="pgLink">Copy connect link for another device</button></div><p class="sub">Open the copied link once on your phone (or any device) and it's connected too. Keep it private: it holds your sheet key.</p>` : '') +
+      `<p class="sub" id="pgMsg"></p></div></details>`);
     box.hidden = false; box.dataset.done = 1;
   }
   // Aidan, Nov 25 2026: game lines 1 unit = to win $100; player props half a unit = to win $50 (was to win $25 for everything)
@@ -1462,6 +1464,13 @@ start();
   box.addEventListener('input', e => { const f = e.target.closest('.addform'); if (!f) return; if (e.target.name === 'stake') e.target.dataset.touched = 1; upd(f, e.target.name); });
   document.addEventListener('nfl-bets-changed', draw);
   box.addEventListener('click', e => {
+    if (e.target.id === 'pgLink') {   // Nov 29 2026: one-tap connect link for his other devices (read by units.js)
+      let u = '', k = ''; try { u = JSON.parse(localStorage.getItem('lineshop.cfbUrl') || '""'); k = JSON.parse(localStorage.getItem('lineshop.cfbKey') || '""'); } catch (x) {}
+      const link = location.origin + location.pathname + '#connect=' + btoa(JSON.stringify({ u, k })).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const m = box.querySelector('#pgMsg');
+      navigator.clipboard.writeText(link).then(() => { m.textContent = 'Copied. Send it to your phone (a note to yourself works) and open it there once.'; }, () => { m.textContent = link; });
+      return;
+    }
     if (e.target.id !== 'pgSave') return;
     const u = box.querySelector('#pgUrl').value.trim(), k = box.querySelector('#pgKey').value.trim();
     if (!/^https:\/\/script\.google\.com\//.test(u) || !k) { box.querySelector('#pgMsg').textContent = 'Paste the web app URL (starts with https://script.google.com/) and the key.'; return; }

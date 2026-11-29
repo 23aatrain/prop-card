@@ -592,6 +592,31 @@ def spread_grade(model_home, side_home, H, odds, T):
     return grade(p, odds, note, model=model_home)
 
 
+# Nov 29 2026 (Aidan: "Yes, including today", when asked to put his team model's own B-and-better spread picks on the board): every
+# game on the board whose bets.csv grade is A or B gets a spread row from "Your team model" (src "Team model"), after the analyst
+# filter (no analyst list is used for spreads). It is graded here at -110 on the bets.csv line; the board page re-prices it live
+# at Novig and his books with the same tiers (spreadP), so the shown price is the best one he can get.
+MODEL_SRC = 'Team model'
+def add_model_spreads(B, betsf, T, games):
+    rows = {r['matchup'].replace(' ', ''): r for r in csv.DictReader(open(betsf))}
+    n = 0
+    for g in games:
+        r = rows.get(f"{g['away']}@{g['home']}".replace(' ', '')) or rows.get(f"{tm(g['away'])}@{tm(g['home'])}")
+        if not r or r.get('grade') not in ('A', 'B'): continue
+        try: mh, line = float(r['model_home']), float(r['line'])
+        except (ValueError, KeyError): continue
+        side = tm(r['side']); side_home = side == tm(g['home'])
+        if not side_home and side != tm(g['away']): continue
+        g['lines'] = [l for l in g.get('lines', []) if l.get('src') != MODEL_SRC]
+        H = line if side_home else -line
+        gr = spread_grade(mh, side_home, H, -110.0, T)
+        gr['note'] = (gr.get('note') or '') + ' Graded at -110 here; the board re-prices it at Novig and your books.'
+        g['lines'].insert(0, dict(src=MODEL_SRC, expert='Your team model', user='', market='spread', side=side, value=line,
+                                  play=f"{side} {'+' if line > 0 else ''}{line:g}", odds=-110, units=1, record='', note='', grade=gr, model_pick=True, tier=r['grade']))
+        n += 1
+    return n
+
+
 STAT = {'atd': 'Anytime TD', 'td2': 'Touchdowns', 'ptd': 'Passing TDs', 'pyds': 'Passing Yards', 'ryds': 'Rushing Yards', 'recyds': 'Receiving Yards',
         'rr': 'Rush + Rec Yards', 'patt': 'Pass Attempts'}
 SL_AN = {'TOTAL_PASSING_TOUCHDOWNS': 'core_bet_type_11_passing_tds', 'TOTAL_PASSING_ATTEMPTS': 'core_bet_type_30_passing_attempts',
@@ -695,6 +720,8 @@ def main(boardf, anf, slf, s1, s2, bandsf, betsf, tiersf, nvf='novig_offers.json
     print(f'left off {ns} player props where analysts disagree', file=sys.stderr)
     nd = filter_board(B, load_experts())
     print(f'left off {nd} picks from analysts who are not profitable', file=sys.stderr)
+    try: print(f'added {add_model_spreads(B, betsf, T, B.get("games", []))} team model spread picks (grade A or B)', file=sys.stderr)
+    except Exception as e: print(f'team model spreads failed ({e})', file=sys.stderr)
     B['games'] = sorted(held + B.get('games', []), key=lambda g: (g.get('start', ''), g.get('game', '')))
     B['tiers'] = {k: v for k, v in T.items()}
     B['grades_note'] = ("Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. "

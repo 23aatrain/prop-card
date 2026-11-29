@@ -622,6 +622,30 @@
    ],
    "lines": [
     {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "HOU",
+     "value": -6.5,
+     "play": "HOU -6.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.541,
+      "be": 0.524,
+      "edge": 0.017,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.3 points (grade B: its side covered 54.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": 9.8
+     },
+     "model_pick": true,
+     "tier": "B"
+    },
+    {
      "src": "Action Network",
      "expert": "Anthony Dabbundo",
      "user": "AnthonyDabbundo",
@@ -1127,7 +1151,32 @@
      }
     }
    ],
-   "lines": [],
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "IND",
+     "value": 4.5,
+     "play": "IND +4.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.541,
+      "be": 0.524,
+      "edge": 0.017,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.0 points (grade B: its side covered 54.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -1.5
+     },
+     "model_pick": true,
+     "tier": "B"
+    }
+   ],
    "model_home": -1.5
   },
   {
@@ -1548,7 +1597,32 @@
      "bet": null
     }
    ],
-   "lines": [],
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "MIA",
+     "value": 6.5,
+     "play": "MIA +6.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.541,
+      "be": 0.524,
+      "edge": 0.017,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.3 points (grade B: its side covered 54.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -3.2
+     },
+     "model_pick": true,
+     "tier": "B"
+    }
+   ],
    "model_home": -3.2
   },
   {

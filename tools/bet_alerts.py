@@ -137,11 +137,14 @@ def load_bets():
                 continue
             m = re.match(r'^(\S+) @ (\S+)$', gm)
             if not m: continue
-            typ = {'Moneyline': 'Moneyline', 'Total': 'Total', 'Spread': 'Spread', 'Team Total': 'Team Total'}.get(stat, 'Prop')
+            # Nov 29 2026: 1H / 1Q / 2H game lines (stat "1H Spread", or the bet written "1H ...") get period alerts like CFB
+            per = (re.match(PER_RE, stat) or re.match(PER_RE, player) or [None, ''])[1]
+            typ = {'Moneyline': 'Moneyline', 'ML': 'Moneyline', 'Total': 'Total', 'Spread': 'Spread', 'Team Total': 'Team Total'}.get(re.sub(PER_RE, '', stat), 'Prop')
+            if typ == 'Prop': per = ''
             if typ == 'Prop': txt = f"{player} {side} {line} {stat}".replace('Over 0.5 Anytime TD', 'anytime TD')
-            elif typ == 'Total': txt = f"{side} {line}"
+            elif typ == 'Total': txt = (per + ' ' if per else '') + f"{side} {line}"
             else: txt = player
-            out.append(('nfl', m.group(1), m.group(2), {'key': f"nfl|{r.get('date')}|{player}|{side}|{stat}", 'text': txt.strip(), 'type': typ, 'per': '',
+            out.append(('nfl', m.group(1), m.group(2), {'key': f"nfl|{r.get('date')}|{player}|{side}|{stat}", 'text': txt.strip(), 'type': typ, 'per': per,
                         'side': (r.get('team') or side) if typ in ('Moneyline', 'Spread', 'Team Total') else side, 'line': line,
                         'ou': side.lower() if side.lower() in ('over', 'under') else 'over', 'player': player if typ == 'Prop' else '', 'stat': stat}))
     except Exception as e:

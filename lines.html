@@ -1458,8 +1458,10 @@ async function renderGames(){
       const time = st.toLocaleTimeString('en-US',{...ET,hour:'numeric',minute:'2-digit'});
       const head = day !== lastDay ? `<div class="gday">${esc(day)}</div>` : ''; lastDay = day;
       const tags = [];
-      const c = g.ufc ? {} : consensus(g);
-      const m = MODEL_FILE[lg] ? findModel(g, lg) : null;
+      // Nov 28 2026 (Aidan): no live in-game lines on the games list once a game has started
+      const begun = Date.now() >= Date.parse(g.start_time);
+      const c = g.ufc || begun ? {} : consensus(g);
+      const m = MODEL_FILE[lg] && !begun ? findModel(g, lg) : null;
       if (m){ const sg = c.home!=null ? Math.abs(c.home - m.model_home) : 0, tg = c.total!=null && m.model_total!=null ? Math.abs(m.model_total - c.total) : 0;
         // Nov 28 2026: grade A-C shown on the games list (D = no edge, left off)
         const sgr = betGrade(lg, 'spread', sg), tgr = betGrade(lg, 'total', tg);
@@ -1477,10 +1479,10 @@ async function renderGames(){
       const shortP = p => { const lgs = legsHere(p); return lgs && lgs.length ? 'Parlay: ' + lgs.map(trimT).join(' + ') : trimT(p.text); };
       const mine = placedFor(g, lg);
       const mineOf = home => { const xs = mine.filter(p => home ? teamOfP(p) : !teamOfP(p)); return xs.length ? `<span class="gmine" title="Your bet${xs.length > 1 ? 's' : ''}: ${esc(xs.map(placedTxt).join(' · '))}">${esc(xs.length > 1 ? xs.length + ' bets' : shortP(xs[0]))}</span>` : '<span></span>'; };
-      const np = (pmap[g.id] || []).length; if (np) tags.push(`<span class="tag">${np} analyst pick${np>1?'s':''}</span>`);
+      const np = begun ? 0 : (pmap[g.id] || []).length; if (np) tags.push(`<span class="tag">${np} analyst pick${np>1?'s':''}</span>`);
       const side = (t, line, home) => `<div class="gteam">${tlogo(t, lg) || '<span class="nologo"></span>'}<span class="nm">${home ? `<span class="at">${g.ufc?'vs':'@'}</span>` : ''}${esc(t ? t.display_name : '?')}</span>${mineOf(home)}<span class="ln${line != null && line < 0 ? ' fav' : ''}">${ln(line)}</span></div>`;
       const sq = esc(g.teams.flatMap(t => [...teamNames(t), norm(t.abbr)]).filter(Boolean).join('|'));
-      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${esc(time)}</span><span class="gteams">${side(a, c.home == null ? null : -c.home, false)}${side(h, c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>';
+      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, c.home == null ? null : -c.home, false)}${side(h, c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>';
   }catch(e){ el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   filterGames();
 }

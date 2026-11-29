@@ -1,6 +1,8 @@
 [
  {
   "kind": "current",
+  "date": "2026-11-29",
+  "start": "2026-11-29T14:00:00-05:00",
   "time": "Sun Nov 29 2:00 PM",
   "home": "New Mexico",
   "away": "Utah State",
@@ -18,6 +20,8 @@
  },
  {
   "kind": "open",
+  "date": "2026-11-29",
+  "start": "2026-11-29T15:00:00-05:00",
   "time": "Sun Nov 29 3:00 PM",
   "home": "Longwood",
   "away": "Maryland Eastern Shore",
@@ -35,6 +39,8 @@
  },
  {
   "kind": "open",
+  "date": "2026-11-29",
+  "start": "2026-11-29T16:00:00-05:00",
   "time": "Sun Nov 29 4:00 PM",
   "home": "Stanford",
   "away": "Portland",

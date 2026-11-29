@@ -548,7 +548,7 @@ async function sheetCall(action, b, why) {
   if (!j.ok) throw new Error(j.error || 'not saved'); return j;
 }
 window.nflAddBet = async (b, why) => {
-  let logged = false, err = '';
+  let logged = false, err = ''; b = Object.assign({}, b, { why: why || '' });   // the reason is kept so a later automatic log includes it
   if (nflConnected()) { try { await sheetCall('add', b, why); logged = true; } catch (e) { err = e.message; } }
   lsSet(ADDED_KEY, addedBets().filter(x => !sameBet(x, b)).concat([Object.assign({ added: Date.now(), logged }, b)]));
   if (feed) tick();
@@ -767,6 +767,8 @@ function render() {
   const anyLive = ev.some(e => e.state === 'in');
   $('dot').className = 'dot' + (anyLive ? ' on' : '');
   if (NFL.err) { $('status').textContent = "Couldn't reach ESPN just now" + (NFL.last ? '; showing ' + tET(NFL.last) : '') + '. Retrying.'; $('status').className = 'warn'; }
+  else if (picks.some(p => p.local && !p.logged)) { const n = picks.filter(p => p.local && !p.logged).length;
+    $('status').textContent = (n === 1 ? '1 bet is' : n + ' bets are') + ' only on this device: not logged to your sheet, so no Discord alerts. ' + (nflConnected() ? 'Trying to log ' + (n === 1 ? 'it' : 'them') + ' again every minute.' : 'Connect this device ("Sheet connection" on the pre-game board, or your connect link) and ' + (n === 1 ? 'it logs' : 'they log') + ' automatically.'); $('status').className = 'warn'; }
   else if (!picks.length) { $('status').textContent = 'No plays yet this week. Bets show up here as they are placed (player props half a unit, game lines 1 unit).'; $('status').className = ''; }
   else { $('status').textContent = (anyLive ? 'Live' : ev.every(e => e.state === 'post') ? 'All games final' : 'Waiting for kickoff') + (NFL.last ? ' · updated ' + tET(NFL.last) : '') + ' · ' + risk.toFixed(2) + ' units at risk · bets as of ' + feed.updated; $('status').className = ''; }
 
@@ -884,7 +886,22 @@ async function loadPast() {
   } catch (e) { box.hidden = true; }
 }
 
-async function tick() { if (feed) { const ps = allPicks(); await loadNFL(ps.length ? ps.map(p => p.date) : [new Date().toISOString().slice(0, 10)]); loadMarket(ps); } render(); }
+// Nov 29 2026 (Aidan: "make sure bets here end up being logged"): a bet added on a device that wasn't connected to the sheet
+// only lived on that device, so the Discord alert job never saw it. Now any such bet is logged as soon as this device is connected.
+let syncing = false;
+async function syncUnlogged() {
+  if (syncing || !nflConnected()) return; syncing = true;
+  try {
+    const fp = feed ? feed.picks : [], list = lsGet(ADDED_KEY, []); let changed = false;
+    for (const b of list) {
+      if (b.logged) continue;
+      if (fp.some(p => sameBet(p, b))) { b.logged = true; changed = true; continue; }   // already in the sheet (logged another way)
+      try { await sheetCall('add', b, b.why || ''); b.logged = true; changed = true; } catch (e) {}
+    }
+    if (changed) lsSet(ADDED_KEY, list);
+  } finally { syncing = false; }
+}
+async function tick() { await syncUnlogged(); if (feed) { const ps = allPicks(); await loadNFL(ps.length ? ps.map(p => p.date) : [new Date().toISOString().slice(0, 10)]); loadMarket(ps); } render(); }
 // Fold / unfold a bet card by tapping its top row; the choice is remembered on this device.
 $('slips').addEventListener('click', ev => {
   const row = ev.target.closest('.slip .game'); if (!row || ev.target.closest('a')) return;

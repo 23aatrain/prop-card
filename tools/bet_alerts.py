@@ -124,9 +124,19 @@ def load_bets():
         for r in csv.DictReader(io.StringIO(get(NFL_FEED, js=False))):
             gm = (r.get('game') or '').strip()
             if not gm or (r.get('result') or '').strip() or (r.get('alerts') or '').strip().lower() == 'off': continue
+            stat, player, side, line = (r.get('stat') or '').strip(), (r.get('player') or '').strip(), (r.get('side') or '').strip(), (r.get('line') or '').strip()
+            if ' + ' in gm or side == 'Parlay' or stat == 'Parlay' or player.startswith('Parlay'):
+                # Nov 29 2026: NFL parlays ("BAL @ HOU + NYG @ IND + TEN @ JAX") were skipped, so his NFL parlay sent nothing
+                txt = player if player.startswith('Parlay') else 'Parlay: ' + player
+                parts = [g.strip() for g in gm.split(' + ')]
+                for part in parts:
+                    pm = re.match(r'^(\S+) @ (\S+)$', part)
+                    if not pm: continue
+                    out.append(('nfl', pm.group(1), pm.group(2), {'key': f"nfl|{r.get('date')}|{player}|Parlay", 'text': txt, 'games': parts, 'type': 'Parlay', 'per': '',
+                                'side': '', 'line': '', 'ou': 'over', 'player': '', 'stat': ''}))
+                continue
             m = re.match(r'^(\S+) @ (\S+)$', gm)
             if not m: continue
-            stat, player, side, line = (r.get('stat') or '').strip(), (r.get('player') or '').strip(), (r.get('side') or '').strip(), (r.get('line') or '').strip()
             typ = {'Moneyline': 'Moneyline', 'Total': 'Total', 'Spread': 'Spread', 'Team Total': 'Team Total'}.get(stat, 'Prop')
             if typ == 'Prop': txt = f"{player} {side} {line} {stat}".replace('Over 0.5 Anytime TD', 'anytime TD')
             elif typ == 'Total': txt = f"{side} {line}"
@@ -188,7 +198,7 @@ def legs_here(b, ev, sport):
         if m:
             here = side_of(ev, m.group(2), sport) if m.group(2) else None
             if not m.group(2) and k < len(games):
-                g = re.match(r'^(.*?) (?:at|vs\.?) (.*)$', games[k])
+                g = re.match(r'^(.*?) (?:at|vs\.?|@) (.*)$', games[k])
                 here = g and side_of(ev, g.group(1), sport) and side_of(ev, g.group(2), sport)
             if here:
                 out.append((leg, (m.group(1) or '').upper(), 'Total', '', fnum(m.group(4)), m.group(3).lower().startswith('o')))

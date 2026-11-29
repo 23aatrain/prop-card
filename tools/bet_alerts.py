@@ -116,7 +116,7 @@ def load_bets():
             for part in mu.split(' + '):
                 m = re.match(r'^(.*?) (?:at|vs\.?) (.*)$', part.strip())
                 if not m: continue
-                out.append(('cfb', m.group(1), m.group(2), {'key': 'cfb|' + mu + '|' + txt, 'text': txt, 'type': base, 'per': per, 'side': r.get('side') or '',
+                out.append(('cfb', m.group(1), m.group(2), {'key': 'cfb|' + mu + '|' + txt, 'text': txt, 'games': [g.strip() for g in mu.split(' + ')], 'type': base, 'per': per, 'side': r.get('side') or '',
                             'line': r.get('line') or '', 'ou': 'under' if re.search(r'\bunder\b', txt, re.I) else 'over', 'player': '', 'stat': ''}))
     except Exception as e:
         print('CFB feed failed', e)
@@ -167,13 +167,35 @@ def game_status(typ, side_pts, opp_pts, total, ln, over, team_pts=None):
     return r, (f"{t:g} {lbl}, {ln - t:g} under" if t < ln else f"{t:g} {lbl}, over by {t - ln:g}")
 
 
+TT_LEG = re.compile(r'^(?:(1H|1Q|2H)\s+)?(.+?)\s+(?:team total|TT)\s+(Over|Under|o|u)\s*(\d+(?:\.\d+)?)$', re.I)
+TOT_LEG = re.compile(r'^(?:(1H|1Q|2H)\s+)?(?:(.+?)\s+)?(Over|Under|o|u)\s*(\d+(?:\.\d+)?)$', re.I)
+
+
 def legs_here(b, ev, sport):
-    """parlay legs in this game: [(text, per, typ, team, line)]"""
+    """parlay legs in this game: [(text, per, typ, team, line, over)]. Moneyline, spread, team total and game total legs
+    (Nov 28 2026: team totals and totals were missed, so Indiana's scores in his parlay sent nothing). A total leg with no
+    team named belongs to the parlay's game in the same position."""
     out = []
-    for leg in re.sub(r'^Parlay:\s*', '', b['text']).split(' + '):
-        m = LEG_RE.match(leg.strip())
+    games = b.get('games') or []
+    for k, leg in enumerate(re.sub(r'^Parlay:\s*', '', b['text']).split(' + ')):
+        leg = leg.strip()
+        m = TT_LEG.match(leg)
+        if m:
+            if side_of(ev, m.group(2), sport):
+                out.append((leg, (m.group(1) or '').upper(), 'Team Total', m.group(2), fnum(m.group(4)), m.group(3).lower().startswith('o')))
+            continue
+        m = TOT_LEG.match(leg)
+        if m:
+            here = side_of(ev, m.group(2), sport) if m.group(2) else None
+            if not m.group(2) and k < len(games):
+                g = re.match(r'^(.*?) (?:at|vs\.?) (.*)$', games[k])
+                here = g and side_of(ev, g.group(1), sport) and side_of(ev, g.group(2), sport)
+            if here:
+                out.append((leg, (m.group(1) or '').upper(), 'Total', '', fnum(m.group(4)), m.group(3).lower().startswith('o')))
+            continue
+        m = LEG_RE.match(leg)
         if m and side_of(ev, m.group(2), sport):
-            out.append((leg.strip(), m.group(1) or '', 'Moneyline' if m.group(3) == 'ML' else 'Spread', m.group(2), None if m.group(3) == 'ML' else fnum(m.group(3))))
+            out.append((leg, m.group(1) or '', 'Moneyline' if m.group(3) == 'ML' else 'Spread', m.group(2), None if m.group(3) == 'ML' else fnum(m.group(3)), True))
     return out
 
 
@@ -319,10 +341,11 @@ def main(sp, op):
                         for b in eb:
                             typ = b['type']
                             if typ == 'Parlay':
-                                for (lt, lper, ltyp, lteam, lln) in legs_here(b, ev, sport):
+                                for (lt, lper, ltyp, lteam, lln, lov) in legs_here(b, ev, sport):
                                     if not in_window(lper, pp): continue
-                                    r, txt = stand(ltyp, lteam, lln, True, ev, sport, a_pts, h_pts)
-                                    lines.append(f"{ICON.get(r, chr(0x2022))} {b['text']} — {lt} leg {txt}")
+                                    r, txt = stand(ltyp, lteam, lln, lov, ev, sport, a_pts, h_pts)
+                                    ic = '\u23F3' if ltyp in ('Total', 'Team Total') and lov and r == 'L' else ICON.get(r, chr(0x2022))   # an over still in play isn't lost yet
+                                    lines.append(f"{ic} {b['text']} — {lt} leg {txt}")
                             elif typ == 'Prop':
                                 if is_atd(b) and scored_by(b['player'], p.get('text', '')):
                                     lines.append(f"{ICON['W']} {b['text']} — scored \U0001F389")
@@ -333,7 +356,8 @@ def main(sp, op):
                                 if typ == 'Team Total' and side_of(ev, b['side'], sport) != pside: continue
                                 ln, ov = line_of(b), over_of(b)
                                 r, txt = stand(typ, b['side'], ln, ov, ev, sport, a_pts, h_pts)
-                                lines.append(f"{ICON.get(r, chr(0x2022))} {b['text']} — {txt}")
+                                ic = '\u23F3' if typ in ('Total', 'Team Total') and ov and r == 'L' else ICON.get(r, chr(0x2022))
+                                lines.append(f"{ic} {b['text']} — {txt}")
                                 if typ in ('Total', 'Team Total') and ln is not None and b['key'] not in s['crossed']:
                                     t = a_pts + h_pts if typ == 'Total' else (a_pts if side_of(ev, b['side'], sport) == 'away' else h_pts)
                                     if t > ln:
@@ -367,9 +391,9 @@ def main(sp, op):
                     lines = []
                     for b in eb:
                         if b['type'] == 'Parlay':
-                            for (lt, lper, ltyp, lteam, lln) in legs_here(b, ev, sport):
+                            for (lt, lper, ltyp, lteam, lln, lov) in legs_here(b, ev, sport):
                                 if lper != per: continue
-                                r, _ = stand(ltyp, lteam, lln, True, ev, sport, a_p, h_p)
+                                r, _ = stand(ltyp, lteam, lln, lov, ev, sport, a_p, h_p)
                                 lines.append(f"{ICON.get(r, chr(0x2022))} {b['text']} — {lt} leg {'won' if r == 'W' else 'lost' if r == 'L' else 'pushed'}")
                         elif b['per'] == per:
                             r, _ = stand(b['type'], b['side'], line_of(b), over_of(b), ev, sport, a_p, h_p)
@@ -383,9 +407,9 @@ def main(sp, op):
                     for b in eb:
                         typ = b['type']
                         if typ == 'Parlay':
-                            for (lt, lper, ltyp, lteam, lln) in legs_here(b, ev, sport):
+                            for (lt, lper, ltyp, lteam, lln, lov) in legs_here(b, ev, sport):
                                 if lper: continue   # reported at the half / quarter
-                                r, _ = stand(ltyp, lteam, lln, True, ev, sport, ev['away_score'], ev['home_score'])
+                                r, _ = stand(ltyp, lteam, lln, lov, ev, sport, ev['away_score'], ev['home_score'])
                                 lines.append(f"{ICON.get(r, chr(0x2022))} {b['text']} — {lt} leg {'won' if r == 'W' else 'lost' if r == 'L' else 'pushed'}")
                         elif typ == 'Prop':
                             if is_atd(b):

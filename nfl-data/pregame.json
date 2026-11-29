@@ -1,7 +1,7 @@
 {
- "updated": "2026-11-29T12:21-05:00",
- "updated_et": "Sun Nov 29, 12:21 PM ET",
- "note": "Team grades as of Sun Nov 29 2026, 12:25 PM ET, automatic: new Madden ratings, game-day weather. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-11-29T15:21-05:00",
+ "updated_et": "Sun Nov 29, 3:21 PM ET",
+ "note": "Team grades as of Sun Nov 29 2026, 12:25 PM ET, automatic: new Madden ratings, game-day weather. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): NE / LAC moneyline.",
  "games": [
   {
    "id": 291000,
@@ -61,7 +61,7 @@
      "side": "Under",
      "expert_line": 1.5,
      "experts": [
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 1,
      "model_proj": 2.0,
@@ -77,7 +77,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Sean Koerner🔮: Jones typically only runs a route on around 24% of dropbacks when Mason is active, and both DeeJay Dallas and Max Bredeson have quietly been getting more involved, which chips away at Jones’ passing-game usage even more.\n\nCousins also just hasn’t been checking down to him much. Jones’ target rate has dropped to 10% in Cousins’ two starts.\n\nAnd in a game where Minnesota is more likel"
+      "Sean Koerner\ud83d\udd2e: Jones typically only runs a route on around 24% of dropbacks when Mason is active, and both DeeJay Dallas and Max Bredeson have quietly been getting more involved, which chips away at Jones\u2019 passing-game usage even more.\n\nCousins also just hasn\u2019t been checking down to him much. Jones\u2019 target rate has dropped to 10% in Cousins\u2019 two starts.\n\nAnd in a game where Minnesota is more likel"
      ],
      "venues": {
       "novig": {
@@ -131,7 +131,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Prop Bet Guy: FanDuel. That’s what I’m seeing today for Tai Felton. The second-year receiver has carved out a significant role in the Vikings offense with Jordan Addison injured. Without Addison, Felton has cleared this line in each of his three games. \n\nI like the spot against the Falcons who allow the sixth most yards to opposing wide receivers. The Falcons pass defense is their weakness, and te",
+      "Prop Bet Guy: FanDuel. That\u2019s what I\u2019m seeing today for Tai Felton. The second-year receiver has carved out a significant role in the Vikings offense with Jordan Addison injured. Without Addison, Felton has cleared this line in each of his three games. \n\nI like the spot against the Falcons who allow the sixth most yards to opposing wide receivers. The Falcons pass defense is their weakness, and te",
       "Sia Nejad: This line just moved up a couple of yards before I could put the play in, but I still like it south of 25 yards.  In fact, I think this has some ladder potential as well.  Yes, it does feel like I'm chasing last week's targets (6 receptions on 12 targets for 42 yards) but it also seems pretty clear that Felton has as solid role in the passing attack as long as Jordan Addison is out.  Co"
      ],
      "venues": {
@@ -163,7 +163,7 @@
      "experts": [
       "Allan Lem (Action Network)",
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 3,
      "model_proj": 8.17,
@@ -172,7 +172,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Sean Koerner🔮: Daniels has been a tackle machine over the last 4 games with Divine Deablo out and Daniels wearing the green dot.\n\nBut Deablo is set to return this week, so there’s some uncertainty with how the Daniels/Deablo/Perkins snaps shake out. Worst case, Daniels just stays at a 100% snap rate and I’d basically be in line with the market, with 8.5 close to a coin flip.\n\nWhen Deablo returned ",
+      "Sean Koerner\ud83d\udd2e: Daniels has been a tackle machine over the last 4 games with Divine Deablo out and Daniels wearing the green dot.\n\nBut Deablo is set to return this week, so there\u2019s some uncertainty with how the Daniels/Deablo/Perkins snaps shake out. Worst case, Daniels just stays at a 100% snap rate and I\u2019d basically be in line with the market, with 8.5 close to a coin flip.\n\nWhen Deablo returned ",
       "Allan Lem: Tailing @The_Oddsmaker"
      ],
      "model_proj_old": 7.7,
@@ -189,10 +189,10 @@
    "other_props": [
     {
      "src": "Action Network",
-     "expert": "Sean Koerner🔮",
+     "expert": "Sean Koerner\ud83d\udd2e",
      "play": "B.Collins 30+ Receiving Yards Yes",
      "odds": 329,
-     "note": "I was high on Jahan Dotson coming into this game as a sneaky long reception bet because I think Penix will take a few downfield shots against this aggressive Vikings defense.\n\nWith Dotson and Branch out, I’m expecting Collins/Blair to fill that role, and I think Collins is the better bet to potentially see 1-2 downfield shots.\n\nThat’s why I’m not really interested in his median prop. A 0/0/0 game ",
+     "note": "I was high on Jahan Dotson coming into this game as a sneaky long reception bet because I think Penix will take a few downfield shots against this aggressive Vikings defense.\n\nWith Dotson and Branch out, I\u2019m expecting Collins/Blair to fill that role, and I think Collins is the better bet to potentially see 1-2 downfield shots.\n\nThat\u2019s why I\u2019m not really interested in his median prop. A 0/0/0 game ",
      "grade": {
       "status": "no model",
       "note": "Player not found in this season's stats."
@@ -737,7 +737,7 @@
      "side": "Over",
      "expert_line": 18.5,
      "experts": [
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 1,
      "model_proj": 31.7,
@@ -746,7 +746,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Sean Koerner🔮: We’ve seen a lot more of the “Taysom Shough” I was expecting from Tyler this season since the bye week, as he’s cleared this number in all 3 games since.\n\nNot only do the Bengals allow a ton of scrambles, but they also have the league’s lowest blitz rate. Shough’s scramble rate jumps 4.5% when facing 4 or fewer pass rushers, the 4th-largest increase among qualified QBs.\n\nThe forecas"
+      "Sean Koerner\ud83d\udd2e: We\u2019ve seen a lot more of the \u201cTaysom Shough\u201d I was expecting from Tyler this season since the bye week, as he\u2019s cleared this number in all 3 games since.\n\nNot only do the Bengals allow a ton of scrambles, but they also have the league\u2019s lowest blitz rate. Shough\u2019s scramble rate jumps 4.5% when facing 4 or fewer pass rushers, the 4th-largest increase among qualified QBs.\n\nThe forecas"
      ],
      "venues": {
       "novig": null,
@@ -811,7 +811,7 @@
      "expert": "Brandon Anderson",
      "play": "C.Olave 100+ Receiving Yards Yes",
      "odds": 350,
-     "note": "Week 12 playground show 🎙️ ",
+     "note": "Week 12 playground show \ud83c\udf99\ufe0f ",
      "grade": {
       "p": 0.229,
       "be": 0.222,
@@ -839,7 +839,7 @@
      "expert": "Prop Bet Guy",
      "play": "Chris Olave Under 24.5 -122",
      "odds": -122,
-     "note": "FanDuel. Chris Olave is under this line in 7/10 games this season, including all three of the games the Saints have played outside. They’ll be outdoors on Sunday, with rain and wind expected - plus, the matchup for Olave is less than ideal. They’ll Saints top wideout is likely to be shadowed by DJ Turner who has only allowed three 25+ yard catches this season. And in general, the Bengals have shut",
+     "note": "FanDuel. Chris Olave is under this line in 7/10 games this season, including all three of the games the Saints have played outside. They\u2019ll be outdoors on Sunday, with rain and wind expected - plus, the matchup for Olave is less than ideal. They\u2019ll Saints top wideout is likely to be shadowed by DJ Turner who has only allowed three 25+ yard catches this season. And in general, the Bengals have shut",
      "grade": {
       "status": "no model",
       "note": "No model for this market."
@@ -867,7 +867,7 @@
      "experts": [
       "Allan Lem (Action Network)",
       "Nick Giffen (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 3,
      "model_proj": 4.4,
@@ -883,7 +883,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Sean Koerner🔮: I was originally going to play Warren Under 30.5 receiving yards, but after thinking through the Anthony Richardson fit more, I’m actually pivoting to Under 3.5 receptions at +119.\n\nWarren has been more of a checkdown merchant this year, and ARich is much less likely than Daniel Jones to take the easy underneath throw. He’s more likely to hold it, hunt downfield or just take off and",
+      "Sean Koerner\ud83d\udd2e: I was originally going to play Warren Under 30.5 receiving yards, but after thinking through the Anthony Richardson fit more, I\u2019m actually pivoting to Under 3.5 receptions at +119.\n\nWarren has been more of a checkdown merchant this year, and ARich is much less likely than Daniel Jones to take the easy underneath throw. He\u2019s more likely to hold it, hunt downfield or just take off and",
       "Allan Lem: Tailing @The_Oddsmaker"
      ],
      "venues": {
@@ -973,7 +973,7 @@
      "injury": "",
      "status": "no model",
      "why": [
-      "Prop Bet Guy: DraftKings. Anthony Richardson starts for the Colts on Sunday - it’s likely an ownership-driven decision wanting to see what they have in the former first round pick one last time after cutting Daniel Jones. Richardson has not shown much ability as a passer, but he does run, clearing this line in 7/10 games he’s played more than 25% of snaps in his career. The Giants have been expose"
+      "Prop Bet Guy: DraftKings. Anthony Richardson starts for the Colts on Sunday - it\u2019s likely an ownership-driven decision wanting to see what they have in the former first round pick one last time after cutting Daniel Jones. Richardson has not shown much ability as a passer, but he does run, clearing this line in 7/10 games he\u2019s played more than 25% of snaps in his career. The Giants have been expose"
      ],
      "venues": {
       "novig": {
@@ -1003,7 +1003,7 @@
      "expert_line": 3.5,
      "experts": [
       "Allan Lem (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": null,
@@ -1083,7 +1083,7 @@
      "expert": "Ryan Minion",
      "play": "A.Richardson Anytime TD Scorer Yes",
      "odds": 260,
-     "note": "https://discord.gg/hqQVQy8f7 🐊🐊",
+     "note": "https://discord.gg/hqQVQy8f7 \ud83d\udc0a\ud83d\udc0a",
      "grade": {
       "status": "no model",
       "note": "Player not found in this season's stats."
@@ -1195,7 +1195,7 @@
      "expert_line": 5.5,
      "experts": [
       "Allan Lem (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 5.56,
@@ -1656,7 +1656,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There is a value opportunity on Tony Pollard's rush attempts prop. THE BLITZ is projecting 19.25 rush attempts for him with a 73% chance that he exceeds 13.5 rush attempts. If you can get the over at -115 or better, there is some great value here. This play is good down to at least -175.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalytic"
+      "Derek Carty: There is a value opportunity on Tony Pollard's rush attempts prop. THE BLITZ is projecting 19.25 rush attempts for him with a 73% chance that he exceeds 13.5 rush attempts. If you can get the over at -115 or better, there is some great value here. This play is good down to at least -175.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Analytics: https://evanalytic"
      ],
      "venues": {
       "novig": {
@@ -1708,7 +1708,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Prop Bet Guy: FanDuel. I took Chimere Dike’s receiving yards in this same spot two weeks ago, and he only put up 16 yards. But he’s sandwiched that game with 71 and 69 receiving yards, the latter with Carnell Tate active. With Wan’Dale Robinson out, Dike is jumped all the way up to WR2 on the depth chart. Facing a Jaguars defense that’s essentially good at everything except covering wide receivers"
+      "Prop Bet Guy: FanDuel. I took Chimere Dike\u2019s receiving yards in this same spot two weeks ago, and he only put up 16 yards. But he\u2019s sandwiched that game with 71 and 69 receiving yards, the latter with Carnell Tate active. With Wan\u2019Dale Robinson out, Dike is jumped all the way up to WR2 on the depth chart. Facing a Jaguars defense that\u2019s essentially good at everything except covering wide receivers"
      ],
      "venues": {
       "novig": {
@@ -1787,7 +1787,7 @@
      "side": "Over",
      "expert_line": 6.5,
      "experts": [
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 1,
      "model_proj": 4.8,
@@ -1796,7 +1796,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Sean Koerner🔮: Adams has been a tackle machine when he’s been on the field, and with Amani Hooker gone, plus Simmons gone allowing more runs to reach the 2nd level, both his playing time and tackle rate could be up here now that he’s finally healthy and potentially back in a full-time role.\n\nThere’s still enough uncertainty with the role that I’d rather just take the alt over one tackle higher ins"
+      "Sean Koerner\ud83d\udd2e: Adams has been a tackle machine when he\u2019s been on the field, and with Amani Hooker gone, plus Simmons gone allowing more runs to reach the 2nd level, both his playing time and tackle rate could be up here now that he\u2019s finally healthy and potentially back in a full-time role.\n\nThere\u2019s still enough uncertainty with the role that I\u2019d rather just take the alt over one tackle higher ins"
      ],
      "venues": {
       "novig": null,
@@ -1931,6 +1931,643 @@
     }
    ],
    "model_home": 14.0
+  },
+  {
+   "id": 291006,
+   "game": "NE @ LAC",
+   "away": "NE",
+   "home": "LAC",
+   "start": "2026-11-29T21:05:00.000Z",
+   "kick_et": "Sun Nov 29, 4:05 PM ET",
+   "props": [
+    {
+     "player": "Kimani Vidal",
+     "team": "LAC",
+     "stat": "rushing yards",
+     "side": "Over",
+     "expert_line": 21.5,
+     "experts": [
+      "Sean Koerner\ud83d\udd2e (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 27.8,
+     "best": {
+      "book": "FanDuel",
+      "line": 22.5,
+      "odds": -113,
+      "edge": -0.067,
+      "p": 0.464,
+      "stake": 56.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Sean Koerner\ud83d\udd2e: Last week I was on Keaton Mitchell\u2019s over, and he got hurt on his 2nd play of the game and didn\u2019t return. Vidal ended up seeing a huge uptick in work, and with Keaton out this week I think he takes over at least some of that role.\n\nHampton should obviously be much more of a workhorse, and we could see Amar Johnson get called up from the practice squad, but I\u2019m expecting the Chargers"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 22.5,
+       "odds": -113,
+       "edge": -0.067,
+       "p": 0.464,
+       "stake": 56.5
+      }
+     }
+    },
+    {
+     "player": "Corey Kiner",
+     "team": "NE",
+     "stat": "rushing yards",
+     "side": "Over",
+     "expert_line": 27.5,
+     "experts": [
+      "Prop Bet Guy (SportsLine)"
+     ],
+     "n_experts": 1,
+     "model_proj": 30.5,
+     "best": {
+      "book": "Caesars",
+      "line": 28.5,
+      "odds": -111,
+      "edge": -0.132,
+      "p": 0.394,
+      "stake": 55.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Prop Bet Guy: FanDuel. While I expect Rhamondre Stevenson to assume his 1A duties, Corey Kiner has more than proven he\u2019s a capable 1B in an offense that features two running backs. Kiner is leading the Pats running backs with 4.5 yards per carry as is - and Stevenson has been battling knee issues. The Chargers run defense is exploitable, ranking 26th in DVOA. Plus, I don\u2019t expect LA\u2019s offense to b"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": {
+       "book": "Caesars",
+       "line": 28.5,
+       "odds": -111,
+       "edge": -0.132,
+       "p": 0.394,
+       "stake": 55.5
+      }
+     }
+    },
+    {
+     "player": "Cam Hart",
+     "team": "LAC",
+     "stat": "tackles + assists",
+     "side": "Under",
+     "expert_line": 4.5,
+     "experts": [
+      "Sean Koerner\ud83d\udd2e (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 4.16,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [
+      "Sean Koerner\ud83d\udd2e: Tackle props are pretty sharp for tomorrow (thanks Acho! \ud83d\ude02). There are a handful I might lock in tomorrow morning, but this is a game I just saw posted and I\u2019d rather just grab this tonight.\n\nHart has a very high floor and has landed on exactly 4 tackles in 5 games this year, but he\u2019s only cleared 5+ in 30% of his games.\n\nHe leads the Chargers in tackles on pass plays, so a matchup "
+     ],
+     "model_proj_old": 4.1,
+     "model_proj_snap": 4.22,
+     "band_key": "tkl_u_DB",
+     "tkl_note": "blend: current 4.1, snap share 4.2 (0.077 a snap x 88% x 62 snaps)",
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     }
+    }
+   ],
+   "other_props": [],
+   "lines": [],
+   "model_home": -2.4,
+   "split": [
+    {
+     "player": "NE / LAC",
+     "stat": "moneyline",
+     "over": [
+      "NE"
+     ],
+     "under": [
+      "LAC"
+     ]
+    }
+   ]
+  },
+  {
+   "id": 291005,
+   "game": "SEA @ SF",
+   "away": "SEA",
+   "home": "SF",
+   "start": "2026-11-29T21:25:00.000Z",
+   "kick_et": "Sun Nov 29, 4:25 PM ET",
+   "props": [
+    {
+     "player": "Christian McCaffrey",
+     "team": "SF",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 3.5,
+     "experts": [
+      "Prop Bet Guy (SportsLine)"
+     ],
+     "n_experts": 1,
+     "model_proj": 4.6,
+     "best": {
+      "book": "Novig",
+      "line": 3.5,
+      "odds": -147,
+      "edge": -0.017,
+      "p": 0.579,
+      "stake": 73.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Prop Bet Guy: FanDuel. Christian McCaffery has cleared this line in 6/10 games this season, averaging 4.2 receptions per game. His receiving totals have leveled off from last season, as the 49ers receiving corps is improved and Brock Purdy has been performing at an MVP level. However, Mac Jones will start Sunday, and he gets a brutal test against the Seahawks. Seattle allows the most running back "
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 3.5,
+       "odds": -147,
+       "edge": -0.017,
+       "p": 0.579,
+       "stake": 73.5
+      },
+      "kalshi": null,
+      "book": null
+     }
+    },
+    {
+     "player": "Tory Horton",
+     "team": "SEA",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 0.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 1.8,
+     "best": {
+      "book": "Novig",
+      "line": 0.5,
+      "odds": -108,
+      "edge": -0.292,
+      "p": 0.227,
+      "stake": 54.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There may be some value on the receptions prop for Tory Horton. THE BLITZ is projecting him to record 0.56 receptions, and the oddsmakers are implying 1.04. The model believes there is a 56% chance he records fewer than 0.5 receptions.  If you can get the under at +139 or better, there is some great value here. This play is good down to at least +106.\n\nLove THE BLITZ? Get all of Carty"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 0.5,
+       "odds": -108,
+       "edge": -0.292,
+       "p": 0.227,
+       "stake": 54.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 0.5,
+       "odds": -112,
+       "edge": -0.301,
+       "p": 0.227,
+       "stake": 56.0
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 0.5,
+       "odds": -114,
+       "edge": -0.306,
+       "p": 0.227,
+       "stake": 57.0
+      }
+     }
+    },
+    {
+     "player": "Christian McCaffrey",
+     "team": "SF",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 31.5,
+     "experts": [
+      "Alex Hinton (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 45.4,
+     "best": {
+      "book": "Novig",
+      "line": 31.5,
+      "odds": 115,
+      "edge": 0.103,
+      "p": 0.569,
+      "stake": 43.48
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 31.5,
+       "odds": 115,
+       "edge": 0.103,
+       "p": 0.569,
+       "stake": 43.48
+      },
+      "kalshi": null,
+      "book": {
+       "book": "BetMGM",
+       "line": 31.5,
+       "odds": -110,
+       "edge": 0.045,
+       "p": 0.569,
+       "stake": 55.0
+      }
+     },
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "J.Smith-Njigba Anytime TD Scorer Yes",
+     "odds": 120,
+     "note": "https://discord.gg/wA7wc4GA3",
+     "grade": {
+      "p": 0.457,
+      "be": 0.455,
+      "edge": 0.002,
+      "odds": 120.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.82 rush + rec TDs a game (weighted), opponent factor 1.13; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241855,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jaxon Smith-Njigba",
+      "team": "SEA"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Collin Whitchurch",
+     "play": "D.Samuel Anytime TD Scorer Yes",
+     "odds": 425,
+     "note": "",
+     "grade": {
+      "p": 0.279,
+      "be": 0.19,
+      "edge": 0.088,
+      "odds": 425.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.58 rush + rec TDs a game (weighted), opponent factor 0.72; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 110810,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Deebo Samuel",
+      "team": "SF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Nick Giffen",
+     "play": "D.Samuel 1st SF TD",
+     "odds": 1100,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Nick Giffen",
+     "play": "D.Samuel Anytime TD Scorer Yes",
+     "odds": 420,
+     "note": "",
+     "grade": {
+      "p": 0.279,
+      "be": 0.192,
+      "edge": 0.087,
+      "odds": 420.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.58 rush + rec TDs a game (weighted), opponent factor 0.72; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 110810,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Deebo Samuel",
+      "team": "SF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "J.Smith-Njigba Anytime TD Scorer Yes",
+     "odds": 120,
+     "note": "@GDAWG5000 https://www.youtube.com/live/yRmmdfu2Bc0?is=DQnK-O7Gnd5odrRC",
+     "grade": {
+      "p": 0.457,
+      "be": 0.455,
+      "edge": 0.002,
+      "odds": 120.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.82 rush + rec TDs a game (weighted), opponent factor 1.13; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241855,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jaxon Smith-Njigba",
+      "team": "SEA"
+     }
+    }
+   ],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Vegas Refund",
+     "user": "VegasRefund",
+     "market": "moneyline",
+     "side": "SEA",
+     "value": -115,
+     "play": "SEA -115",
+     "odds": -115,
+     "units": 1.15,
+     "record": "16-21-1",
+     "note": "",
+     "grade": {
+      "p": 0.589,
+      "be": 0.535,
+      "edge": 0.054,
+      "odds": -115.0,
+      "status": "profitable",
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has SEA by 2.5, so this side wins about 59% of the time (spread turned into a win chance).",
+      "model": -2.5
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "user": "VegasMinion",
+     "market": "moneyline",
+     "side": "SEA",
+     "value": -115,
+     "play": "SEA -115",
+     "odds": -115,
+     "units": 2.3,
+     "record": "82-67-4",
+     "note": "",
+     "grade": {
+      "p": 0.589,
+      "be": 0.535,
+      "edge": 0.054,
+      "odds": -115.0,
+      "status": "profitable",
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has SEA by 2.5, so this side wins about 59% of the time (spread turned into a win chance).",
+      "model": -2.5
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "user": "VegasMinion",
+     "market": "moneyline",
+     "side": "SEA",
+     "value": 150,
+     "play": "SEA +150",
+     "odds": 150,
+     "units": 1,
+     "record": "82-67-4",
+     "note": "",
+     "grade": {
+      "p": 0.589,
+      "be": 0.4,
+      "edge": 0.189,
+      "odds": 150.0,
+      "status": "profitable",
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has SEA by 2.5, so this side wins about 59% of the time (spread turned into a win chance).",
+      "model": -2.5
+     }
+    }
+   ],
+   "model_home": -2.5
+  },
+  {
+   "id": 291004,
+   "game": "WAS @ ARI",
+   "away": "WAS",
+   "home": "ARI",
+   "start": "2026-11-29T21:25:00.000Z",
+   "kick_et": "Sun Nov 29, 4:25 PM ET",
+   "props": [
+    {
+     "player": "Antonio Williams",
+     "team": "WAS",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 41.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 51.4,
+     "best": {
+      "book": "FanDuel",
+      "line": 43.5,
+      "odds": -113,
+      "edge": -0.022,
+      "p": 0.509,
+      "stake": 56.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 43.5,
+       "odds": -113,
+       "edge": -0.022,
+       "p": 0.509,
+       "stake": 56.5
+      },
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 43.5,
+       "odds": -113,
+       "edge": -0.022,
+       "p": 0.509,
+       "stake": 56.5
+      }
+     }
+    },
+    {
+     "player": "Jacory Croskey-Merritt",
+     "team": "WAS",
+     "stat": "rushing yards",
+     "side": "Over",
+     "expert_line": 53.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 55.0,
+     "best": {
+      "book": "Novig",
+      "line": 54.5,
+      "odds": -104,
+      "edge": -0.071,
+      "p": 0.439,
+      "stake": 52.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 54.5,
+       "odds": -104,
+       "edge": -0.071,
+       "p": 0.439,
+       "stake": 52.0
+      },
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 54.5,
+       "odds": -113,
+       "edge": -0.092,
+       "p": 0.439,
+       "stake": 56.5
+      }
+     }
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "S.Diggs Anytime TD Scorer Yes",
+     "odds": 155,
+     "note": "https://discord.gg/Fex8KnY7y",
+     "grade": {
+      "p": 0.359,
+      "be": 0.392,
+      "edge": -0.033,
+      "odds": 155.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.53 rush + rec TDs a game (weighted), opponent factor 1.19; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 1703,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Stefon Diggs",
+      "team": "WAS"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "J.Daniels Anytime TD Scorer Yes",
+     "odds": 260,
+     "note": "https://discord.gg/kh5uhc8NT",
+     "grade": {
+      "p": 0.234,
+      "be": 0.278,
+      "edge": -0.044,
+      "odds": 260.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.23 rush + rec TDs a game (weighted), opponent factor 1.34; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 277039,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jayden Daniels",
+      "team": "WAS"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Gilles Gallant",
+     "play": "J.Daniels o0.5 Int",
+     "odds": 178,
+     "note": "NFL INT PICKS - W12",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    }
+   ],
+   "lines": [],
+   "model_home": -7.9
   }
  ],
  "season": 2026,

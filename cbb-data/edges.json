@@ -1,0 +1,53 @@
+[
+ {
+  "kind": "current",
+  "time": "Sun Nov 29 2:00 PM",
+  "home": "New Mexico",
+  "away": "Utah State",
+  "neutral": false,
+  "book_home_line": -2.5,
+  "model_home_line": 4.5,
+  "edge": 6.8,
+  "side": "Utah State",
+  "side_line": 2.5,
+  "mine_line": 3.6,
+  "tv_line": 5.0,
+  "an_kept_on_game": [],
+  "against": [],
+  "agree": false
+ },
+ {
+  "kind": "open",
+  "time": "Sun Nov 29 3:00 PM",
+  "home": "Longwood",
+  "away": "Maryland Eastern Shore",
+  "neutral": false,
+  "book_home_line": -15,
+  "model_home_line": -9.5,
+  "edge": 5.5,
+  "side": "Maryland Eastern Shore",
+  "side_line": 15,
+  "mine_line": -9.5,
+  "tv_line": null,
+  "an_kept_on_game": [],
+  "against": [],
+  "agree": false
+ },
+ {
+  "kind": "open",
+  "time": "Sun Nov 29 4:00 PM",
+  "home": "Stanford",
+  "away": "Portland",
+  "neutral": false,
+  "book_home_line": -16.5,
+  "model_home_line": -12.5,
+  "edge": 4.1,
+  "side": "Portland",
+  "side_line": 16.5,
+  "mine_line": -13.5,
+  "tv_line": -11.2,
+  "an_kept_on_game": [],
+  "against": [],
+  "agree": false
+ }
+]

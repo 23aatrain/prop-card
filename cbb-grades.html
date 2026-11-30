@@ -208,12 +208,16 @@ if(window.GH){
  const sm=(a,b)=>{a=Nn(a);b=Nn(b);return !!a&&!!b&&(a===b||a.startsWith(b)||b.startsWith(a));};
  const tmm=(t,x)=>t&&[t.location,t.display_name,t.full_name,t.short_name,t.abbr].some(v=>sm(v,x));
  const dt=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};
- const pull=async()=>{const gs=[];for(const d of [0,1,2]){try{const j=await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30&division=D1&date='+dt(d))).json();gs.push(...(j.games||[]))}catch(e){}}
+ const pull=async()=>{const gs=[];for(const d of [0,1,2]){try{const j=await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988,4616&division=D1&periods=event&date='+dt(d))).json();gs.push(...(j.games||[]))}catch(e){}}
   if(!gs.length)return;
   for(const x of U){const g=gs.find(g=>{const T=Object.fromEntries((g.teams||[]).map(t=>[t.id,t]));return tmm(T[g.home_team_id],x.h)&&tmm(T[g.away_team_id],x.a)||tmm(T[g.home_team_id],x.a)&&tmm(T[g.away_team_id],x.h)});if(!g)continue;
-   const T=Object.fromEntries(g.teams.map(t=>[t.id,t])),flip=!tmm(T[g.home_team_id],x.h),ev=(g.markets&&g.markets['15']&&g.markets['15'].event)||{};
-   const sp=(ev.spread||[]).find(o=>!o.is_live&&o.side==='home'),to=(ev.total||[]).find(o=>!o.is_live&&o.side==='over');
-   if(sp&&sp.value!=null)x.cl=flip?-sp.value:sp.value; if(to&&to.value!=null)x.ct=to.value;}
+   const T=Object.fromEntries(g.teams.map(t=>[t.id,t])),flip=!tmm(T[g.home_team_id],x.h),M=g.markets||{};
+   // consensus (book 15) when the feed has it, otherwise the median of the books it returns (same books as the Line Shop)
+   const pick=(k,side)=>{const one=b=>((M[b]&&M[b].event&&M[b].event[k])||[]).find(o=>!o.is_live&&o.side===side&&o.value!=null);
+    if(one('15'))return one('15').value;const v=Object.keys(M).filter(b=>b!=='30').map(one).filter(Boolean).map(o=>o.value).sort((a,b)=>a-b);
+    return v.length?(v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2):null};
+   const sp=pick('spread','home'),to=pick('total','over');
+   if(sp!=null)x.cl=flip?-sp:sp; if(to!=null)x.ct=to;}
   slate();};
  pull();setInterval(pull,5*60*1000);
 }

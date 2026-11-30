@@ -349,7 +349,7 @@ def main(sp, op):
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind=kind, side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2), edge=round(abs(model - ln_), 1),
                                         mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, upgrade=bool(prev_u),
-                                        best_book=best[0] if best else None, best_line=(best[1] if best else None), site=st, venue=at,
+                                        best_book=best[0] if best else None, best_line=(best[1] if best else None), best_odds=(best[2] if best else None), site=st, venue=at,
                                         venues=[f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues], with_=with_, against=against))
             sent += 1
     state['updated'] = now.isoformat()

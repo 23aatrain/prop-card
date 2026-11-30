@@ -167,7 +167,9 @@ def main(sp, op):
     if not hook:
         json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
     try: ML = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_lines.json')))
-    except Exception: ML = []
+    except Exception:   # a job started before model_lines.json existed doesn't check it out; read it from the repo instead
+        try: ML = get('https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/model_lines.json?t=' + str(int(time.time())))
+        except Exception as e: print('model lines unavailable', e); ML = []
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
     if not ML:
         json.dump(state, open(op, 'w')); print('no upcoming model lines'); return

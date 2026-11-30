@@ -16,6 +16,7 @@ from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = timezone(timedelta(hours=-5))
 AN_PICKS = 'https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaab?date={}'
+AN_BOARD = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?date={}'   # full slate (the picks feed lists only games with AN picks)
 PAGE = 'https://aatrain23.github.io/prop-card/cbb-grades.html#edges'
 ALIAS = {'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'uconn': 'connecticut', 'umass': 'massachusetts',
          'unc greensboro': 'north carolina greensboro', 'uic': 'illinois chicago', 'ole miss': 'mississippi', 'pitt': 'pittsburgh',
@@ -100,6 +101,12 @@ def fetch_picks(now):
                     if p.get('period') and p['period'] != 'game': continue
                     if g.get('start_time') and p.get('created_at') and p['created_at'] > g['start_time']: continue
                     if T.get(p.get('side_id')): picks.append((g['id'], name + ' (AN)', T[p['side_id']]))
+        # add the rest of the day's games, so SportsLine picks and model edges on games without AN picks can still be matched
+        try:
+            have = {g['id'] for g in games}
+            for g in get(AN_BOARD.format(day)).get('games') or []:
+                if g.get('id') not in have and g.get('teams'): games.append(g)
+        except Exception as e: print('AN scoreboard failed', day, e)
     sl_url, sl_key = os.environ.get('SL_URL', '').strip(), os.environ.get('SL_KEY', '').strip()
     if sl_url and sl_key:
         try:

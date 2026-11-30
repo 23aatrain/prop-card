@@ -18,3 +18,9 @@ jobs:
           SL_URL: ${{ secrets.SL_URL }}
           SL_KEY: ${{ secrets.SL_KEY }}
         run: python3 tools/cbb_bet_alerts.py --test
+      - name: Dry run of the live bet check (prints, posts nothing)
+        env:
+          DRY_RUN: '1'
+          SL_URL: ${{ secrets.SL_URL }}
+          SL_KEY: ${{ secrets.SL_KEY }}
+        run: echo '{}' > /tmp/s.json && python3 tools/cbb_bet_alerts.py /tmp/s.json /tmp/o.json

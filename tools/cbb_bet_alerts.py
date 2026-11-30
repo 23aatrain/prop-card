@@ -243,7 +243,8 @@ def best_prices(g, team, side_is_an_home, K, NL):
         if not ex: continue
         if top is None: out.append(max(ex, key=lambda o: (-abs(o['odds'] + 110), o['line']))); continue
         same = [o for o in ex if abs(o['line'] - top['line']) < 1e-9]
-        out.append(max(same, key=lambda o: o['odds']) if same else min(ex, key=lambda o: (abs(o['line'] - top['line']), -o['odds'])))
+        near = [o for o in ex if abs(o['line'] - top['line']) <= 1.5]
+        if same or near: out.append(max(same, key=lambda o: o['odds']) if same else min(near, key=lambda o: (abs(o['line'] - top['line']), -o['odds'])))
     if top:
         same = sorted([o for o in out if abs(o['line'] - top['line']) < 1e-9], key=lambda o: -o['odds'])
         out = same + [o for o in out if abs(o['line'] - top['line']) >= 1e-9]

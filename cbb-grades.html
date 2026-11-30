@@ -178,7 +178,7 @@ async function loadExchanges(){if(PX.busy)return;PX.busy=true;try{
 }finally{PX.busy=false}if(window.__FE)renderEdges(window.__FE,window.__FEmsg||'')}
 function bestOf(x){const bk=bookOffers(x).filter(o=>o.odds>=-200&&o.odds<=200);const top=bk.sort((a,b)=>b.line-a.line||b.odds-a.odds)[0]||null;const out=top?[top]:[];
  for(const f of [novigOffers,kalshiOffers]){const ex=f(x).filter(o=>o.odds>=-200&&o.odds<=200);if(!ex.length)continue;if(!top){out.push(ex.sort((a,b)=>Math.abs(a.odds+110)-Math.abs(b.odds+110))[0]);continue}
-  const same=ex.filter(o=>Math.abs(o.line-top.line)<1e-9);out.push(same.length?same.sort((a,b)=>b.odds-a.odds)[0]:ex.sort((a,b)=>Math.abs(a.line-top.line)-Math.abs(b.line-top.line)||b.odds-a.odds)[0])}
+  const same=ex.filter(o=>Math.abs(o.line-top.line)<1e-9);const near=ex.filter(o=>Math.abs(o.line-top.line)<=1.5);if(same.length||near.length)out.push(same.length?same.sort((a,b)=>b.odds-a.odds)[0]:near.sort((a,b)=>Math.abs(a.line-top.line)-Math.abs(b.line-top.line)||b.odds-a.odds)[0])}
  if(top){const s=out.filter(o=>Math.abs(o.line-top.line)<1e-9).sort((a,b)=>b.odds-a.odds);return s.concat(out.filter(o=>Math.abs(o.line-top.line)>=1e-9))}return out}
 const bestCell=x=>{if(!window.GH)return '<span class="mut">GitHub page</span>';const b=bestOf(x);if(!b.length)return '<span class="mut">no price yet</span>';
  return `<b>${esc(b[0].book)} ${esc(ln(b[0].line))} (${fmtO(b[0].odds)})</b>`+(b.length>1?`<br><span class="mut" style="font-size:12px">${b.slice(1).map(o=>esc(o.book)+' '+esc(ln(o.line))+' ('+fmtO(o.odds)+')').join(' · ')}</span>`:'')};
@@ -198,6 +198,8 @@ document.addEventListener('click',async ev=>{const btn=ev.target.closest&&ev.tar
  const why=`Model edge ${(+x.edge).toFixed(1)} pts vs the ${x.kind==='open'?'opener':'current line'} ${ln(x.book_home_line)} on ${x.home}. Model line ${x.home} ${ln(x.model_home_line)} (mine ${ln(x.mine_line)}, Torvik ${x.tv_line==null?'–':ln(x.tv_line)}). `
   +(x.agree?`To win 2 units: ${(x.an_kept_on_game||[]).join(', ')} on the same side.`:'To win 1 unit: no profitable analyst on it yet.')+((x.against||[]).length?` Against: ${x.against.join(', ')}.`:'');
  btn.disabled=true;btn.textContent='Adding…';
+ // the Apps Script must be the version that sends college basketball to the CBB sheet (else it would land on the CFB card)
+ try{const v=await (await fetch(lsGet('lineshop.cfbUrl'))).json();if(!v||!v.cbb){btn.disabled=false;btn.textContent='Update Apps Script first';btn.title='Paste the new tools/cfb_add_bet.gs into your Apps Script and deploy a new version, so college basketball bets go to the CBB card (not the CFB one).';return}}catch(e){btn.disabled=false;btn.textContent='Retry';btn.title='Couldn\u2019t reach your Apps Script';return}
  try{const r=await fetch(lsGet('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:lsGet('lineshop.cfbKey'),date:t.date,kickoff:t.kickoff,matchup:`${x.away} ${x.neutral?'vs':'at'} ${x.home}`,away:x.away,home:x.home,
    bet:`${x.side} ${ln(b.line)}`,type:'spread',side:x.side,line:ln(b.line),odds:fmtO(b.odds),book:b.book,note:`risk ${risk.toFixed(2)}u to win ${u.toFixed(2)}u`,why})});
   const j=await r.json();if(!j.ok)throw new Error(j.error||'not added');

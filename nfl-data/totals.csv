@@ -1,5 +1,3 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-12,2026-11-29,LV @ CLE,43.3,37.5,Over,5.8,A,18.4,24.9,"48F, wind 12 mph",1.2
-12,2026-11-29,WAS @ ARI,47.3,41.5,Over,5.8,A,27.6,19.7,indoors,1.7
-12,2026-11-30,CAR @ TB,46.5,43.5,Over,3.0,C,22.7,23.8,"62F, wind 6 mph",1.1
-12,2026-11-29,SEA @ SF,42.2,40.5,Over,1.7,C,22.3,19.8,"67F, wind 13 mph",1.4
+12,2026-11-29,LV @ CLE,43.7,37.5,Over,6.2,A,18.6,25.1,"47F, wind 6 mph",1.2
+12,2026-11-30,CAR @ TB,46.4,43.5,Over,2.9,C,22.6,23.7,"64F, wind 5 mph",1.1

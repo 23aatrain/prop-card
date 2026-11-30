@@ -1,0 +1,20 @@
+name: CBB bet alerts - send a test message
+# Aidan, Nov 30 2026: "Can you also send a test alert". Run by hand (Actions tab > this workflow > Run workflow). Posts one message marked
+# TEST to the same Discord webhook as cbb-alerts.yml, with a live count of the profitable analysts' picks the alert job can see right now.
+# Separate from cbb-alerts.yml so it doesn't wait behind (or replace) that workflow's long-running job.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post a test alert to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          SL_URL: ${{ secrets.SL_URL }}
+          SL_KEY: ${{ secrets.SL_KEY }}
+        run: python3 tools/cbb_bet_alerts.py --test

@@ -8,7 +8,8 @@ feed the Line Shop reads) and, if the SL_URL and SL_KEY secrets are set, SportsL
 Script. One Discord message per new bet, only before tip-off, never repeated. Units only, no dollars.
 Run every 5 minutes by .github/workflows/cbb-alerts.yml.
 
-usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)"""
+usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
+       python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
 import json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 
@@ -77,22 +78,10 @@ def ekey(s):
     return re.sub(r'[^a-z0-9]', '', s.lower())
 
 
-def main(sp, op):
-    hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
-    try: state = json.load(open(sp))
-    except Exception: state = {}
-    state.setdefault('sent', {})
-    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'edges.json')))
-    except Exception: edges = []
-    now = datetime.now(timezone.utc)
-    today = now.astimezone(ET).strftime('%Y-%m-%d')
-    # keep sent keys for a week
-    state['sent'] = {k: v for k, v in state['sent'].items() if v >= (now - timedelta(days=7)).strftime('%Y-%m-%d')}
-    if not hook:
-        json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
-    if not edges:
-        json.dump(state, open(op, 'w')); print('no model edges'); return
+def fetch_picks(now):
+    """Profitable analysts' spread picks for today and tomorrow: (games, picks, sl_status)."""
     ok, users = expert_names()
+    sl_status = 'not set up'
     games, picks = [], []
     for d in (0, 1):
         day = (now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d')
@@ -121,7 +110,27 @@ def main(sp, op):
                 g = next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
                 side = g and next((t for t in g['teams'] if team_is(t, m.group(1))), None)
                 if side: picks.append((g['id'], p['expert'] + ' (SL)', side))
-        except Exception as e: print('SL picks failed', e)
+            sl_status = 'ok'
+        except Exception as e: print('SL picks failed', e); sl_status = f'failed ({type(e).__name__})'
+    return games, picks, sl_status
+
+
+def main(sp, op):
+    hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
+    try: state = json.load(open(sp))
+    except Exception: state = {}
+    state.setdefault('sent', {})
+    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'edges.json')))
+    except Exception: edges = []
+    now = datetime.now(timezone.utc)
+    today = now.astimezone(ET).strftime('%Y-%m-%d')
+    # keep sent keys for a week
+    state['sent'] = {k: v for k, v in state['sent'].items() if v >= (now - timedelta(days=7)).strftime('%Y-%m-%d')}
+    if not hook:
+        json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
+    if not edges:
+        json.dump(state, open(op, 'w')); print('no model edges'); return
+    games, picks, sl_status = fetch_picks(now)
     sent = 0
     for x in edges:
         g = next((g for g in games if (lambda T: T.get(g['away_team_id']) and T.get(g['home_team_id']) and (
@@ -147,5 +156,28 @@ def main(sp, op):
     print(f'{len(edges)} model edges; {len(picks)} profitable-analyst spread picks; {sent} alerts sent')
 
 
+def test_alert():
+    """Post one clearly-labelled test message, with a live count of the picks the alert job can see right now."""
+    hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
+    if not hook: print('DISCORD_WEBHOOK secret is not set'); sys.exit(1)
+    now = datetime.now(timezone.utc)
+    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'edges.json')))
+    except Exception: edges = []
+    games, picks, sl_status = fetch_picks(now)
+    an = [n for _, n, _ in picks if n.endswith('(AN)')]; sl = [n for _, n, _ in picks if n.endswith('(SL)')]
+    who = sorted(set(an + sl))
+    text = (f"**TEST: CBB bet alerts are connected** (not a bet)\n"
+            f"Live check {now.astimezone(ET).strftime('%-I:%M %p ET')}: {len(games)} games in the Action Network feed today/tomorrow; "
+            f"{len(an)} Action Network and {len(sl)} SportsLine spread picks by profitable analysts"
+            f"{' (' + ', '.join(who[:8]) + ')' if who else ''}. SportsLine sheet: {sl_status}. "
+            f"Model edges today: {len(edges)}. {PAGE}")
+    ok = post(hook, text)
+    print(text); print('posted' if ok else 'POST FAILED')
+    sys.exit(0 if ok else 1)
+
+
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2])
+    if len(sys.argv) > 1 and sys.argv[1] == '--test':
+        test_alert()
+    else:
+        main(sys.argv[1], sys.argv[2])

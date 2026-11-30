@@ -6,7 +6,7 @@ T-Rank) is compared with Action Network's opener (book 30) and consensus (book 1
 opener or 5+ off the consensus, spread under 20 (the CBB Team Grades rule). 1 unit on every model edge; 2 units when a profitable CBB
 analyst (experts.json "cbb": Action Network, plus SportsLine from his private sheet if SL_URL/SL_KEY are set) has a spread pick on the
 same side and none is on the other. One message per new bet, one more if it moves up to 2 units, only before tip-off. Each alert is
-also kept in state.json "alerts" so the morning run can log and grade it. Units only, no dollars.
+also kept in state.json "alerts" so the morning run can log and grade it. 1 unit = $25 (Aidan, Nov 30 2026: "use $25 as one unit for now").
 Run by .github/workflows/cbb-alerts.yml.
 
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
@@ -139,6 +139,7 @@ def fetch_picks(now):
     return games, picks, sl_status
 
 
+UNIT_DOLLARS = 25   # Aidan, Nov 30 2026: "Let's use $25 as one unit for now"
 BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics', 4620: 'theScore Bet'}   # the books on his NFL board (plus Novig and Kalshi below)
 AN_LINES = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988,4620&division=D1&periods=event&date={}'
 KALSHI_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json'   # refreshed every 10 min by kalshi.yml
@@ -316,7 +317,8 @@ def main(sp, op):
         L = lambda v: 'PK' if v == 0 else f"{v:+g}"
         side_line = ln_ if side_home else -ln_
         tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
-        head = 'UPGRADE to 2 units' if prev_u else f"{units} unit{'s' if units > 1 else ''}"
+        head = (f'UPGRADE to 2 units (${2 * UNIT_DOLLARS}): add ${UNIT_DOLLARS}' if prev_u
+                else f"{units} unit{'s' if units > 1 else ''}, ${units * UNIT_DOLLARS}")
         # where the game is (Aidan, Nov 30 2026: "make sure that the home team is actually home for each bet"); site comes from the
         # morning run's check of ESPN's flags against each team's regular home arenas
         at = ', '.join(x for x in (m.get('venue'), m.get('city')) if x) or 'venue not listed'
@@ -335,13 +337,13 @@ def main(sp, op):
                 f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
                 + site_txt + "\n"
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n") if venues else 'No price at your books yet.\n')
-                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; 2 units if one joins.')
+                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else f'No profitable analyst on it yet; 2 units (${2 * UNIT_DOLLARS}) if one joins.')
                 + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind=kind, side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2), edge=round(abs(model - ln_), 1),
-                                        mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, upgrade=bool(prev_u),
+                                        mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, dollars=units * UNIT_DOLLARS, upgrade=bool(prev_u),
                                         best_book=best[0] if best else None, best_line=(best[1] if best else None), site=st, venue=at,
                                         venues=[f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues], with_=with_, against=against))
             sent += 1

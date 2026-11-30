@@ -763,7 +763,11 @@ function render() {
   const risk = picks.reduce((a, p) => a + (isNaN(p.odds) ? 0 : (p.odds < 0 ? -p.odds / 100 : 100 / p.odds)), 0);
   tile(String(picks.length), picks.length === 1 ? 'Play' : 'Plays');
   tile(W + '-' + L, 'This week');
-  const r = feed.rec; tile(r.w + '-' + r.l + (r.p ? '-' + r.p : ''), 'Season ' + (r.u >= 0 ? '+' : '−') + Math.abs(r.u).toFixed(2) + ' units');
+  // Nov 29 2026 (Aidan): third tile shows this week's units (was season record + units). Unit = $100; won bets pay stake x odds, lost bets lose the stake.
+  const wkU = ev.reduce((a, e, i) => { const p = picks[i], o = p.odds; if (isNaN(o) || (e.res !== 'win' && e.res !== 'loss')) return a;
+    const st = !isNaN(p.stake) && p.stake > 0 ? p.stake / 100 : (o < 0 ? -o / 100 : 100 / o), pay = o > 0 ? o / 100 : 100 / -o;
+    return a + (e.res === 'win' ? st * pay : -st); }, 0);
+  tile((wkU >= 0 ? '+' : '−') + Math.abs(wkU).toFixed(2), 'Units this week');
   const anyLive = ev.some(e => e.state === 'in');
   $('dot').className = 'dot' + (anyLive ? ' on' : '');
   if (NFL.err) { $('status').textContent = "Couldn't reach ESPN just now" + (NFL.last ? '; showing ' + tET(NFL.last) : '') + '. Retrying.'; $('status').className = 'warn'; }

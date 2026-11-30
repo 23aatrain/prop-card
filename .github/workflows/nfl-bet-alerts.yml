@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: New profitable NFL pre-game board plays to Discord, every 5 min for ~5h45m
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_NFL_BETS || secrets.DISCORD_WEBHOOK }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           save() {

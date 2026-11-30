@@ -1,11 +1,9 @@
 name: Discord channels - send a test message
 # Aidan, Nov 30 2026: test that each alert type posts to its own Discord channel. Posts one TEST message through each of the
-# DISCORD_WEBHOOK_CBB, DISCORD_WEBHOOK_NFL and DISCORD_WEBHOOK_CFB secrets (the same ones the alert jobs use).
-# Run by hand: Actions tab > this workflow > Run workflow. Also runs once when this file changes.
+# DISCORD_WEBHOOK_CBB, DISCORD_WEBHOOK_NFL, DISCORD_WEBHOOK_CFB and DISCORD_WEBHOOK_NFL_BETS secrets (the same ones the alert jobs use).
+# Run by hand: Actions tab > this workflow > Run workflow.
 on:
   workflow_dispatch:
-  push:
-    paths: ['.github/workflows/discord-channel-test.yml']
 permissions:
   contents: read
 jobs:
@@ -18,10 +16,11 @@ jobs:
           CBB: ${{ secrets.DISCORD_WEBHOOK_CBB }}
           NFL: ${{ secrets.DISCORD_WEBHOOK_NFL }}
           CFB: ${{ secrets.DISCORD_WEBHOOK_CFB }}
+          NFL_BETS: ${{ secrets.DISCORD_WEBHOOK_NFL_BETS }}
         run: |
           fail=0
-          for k in CBB NFL CFB; do
-            case $k in CBB) what='CBB bet alerts';; NFL) what='NFL game updates';; CFB) what='CFB game updates';; esac
+          for k in CBB NFL CFB NFL_BETS; do
+            case $k in CBB) what='CBB bet alerts';; NFL) what='NFL game updates';; CFB) what='CFB game updates';; NFL_BETS) what='New profitable NFL bet alerts';; esac
             hook="${!k}"
             if [ -z "$hook" ]; then echo "DISCORD_WEBHOOK_$k is not set"; fail=1; continue; fi
             code=$(curl -s -o /dev/null -w '%{http_code}' -H 'Content-Type: application/json' \

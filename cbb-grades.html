@@ -147,7 +147,24 @@ const edgeOf=x=>{if(x.st&&new Date(x.st)<=new Date())return null;const lm=x.lm!=
 const futureEdges=()=>{const k=e=>e.away+'|'+e.home,out=new Map(),now=new Date();
  for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;out.set(k(e),e)}
  for(const x of (D.u||[])){const e=edgeOf(x);if(e&&!out.has(k(e)))out.set(k(e),e)}
+ // KEEP BETS ON THE CARD (Aidan, Nov 30 2026: "If the bet was selected and added to our card, can you keep it in future edges"): any bet on
+ // the CBB card (its published sheet, so it works on every device) stays listed until tip-off, even after the line moves and the edge is gone
+ for(const c of (window.CARD||[])){const nn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const u=(D.u||[]).find(u=>nn(u.h)===nn(c.home)&&nn(u.a)===nn(c.away))||(D.u||[]).find(u=>nn(u.h)===nn(c.away)&&nn(u.a)===nn(c.home));
+  if(!u||(u.st&&new Date(u.st)<=now))continue;const key=u.a+'|'+u.h;
+  if(!out.has(key)){const line=parseFloat(String(c.line).replace('PK','0'));if(isNaN(line))continue;const sideHome=nn(c.side)===nn(u.h),hl=sideHome?line:-line,lm=u.lm!=null?u.lm:u.ln;
+   out.set(key,{kind:'card',start:u.st,time:u.tm,home:u.h,away:u.a,neutral:u.n,site:u.site,venue:u.venue,city:u.city,host:u.host,model_home_line:u.ln,mine_line:u.mi,tv_line:u.tv,
+    edge:Math.round(Math.abs(lm-hl)*10)/10,side:sideHome?u.h:u.a,side_line:line,book_home_line:hl,agree:false,an_kept_on_game:[],against:[],kept:true})}
+  const e=out.get(key);e.card=(e.card||[]).concat(c)}
  return [...out.values()].sort((a,b)=>String(a.start||'').localeCompare(String(b.start||'')))};
+// the card's bets, read from its published sheet (same feed as cbb.html), every 5 minutes
+window.CARD=[];
+const CARD_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv';
+const csvRows=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+ else if(c==='\n'||c==='\r'){if(c==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}if(f!==''||row.length){row.push(f);rows.push(row)}return rows};
+async function loadCard(){if(!window.GH)return;try{const rows=csvRows(await (await fetch(CARD_URL+'&t='+Date.now(),{cache:'no-store'})).text()).filter(r=>r.some(c=>c.trim()));const hd=rows.shift().map(c=>c.trim());
+ window.CARD=rows.map(r=>Object.fromEntries(hd.map((k,i)=>[k,(r[i]||'').trim()]))).filter(r=>r.bet&&!r.result);if(window.__relive)window.__relive();else renderEdges(futureEdges(),window.__FEmsg||'')}catch(e){}}
+if(window.GH){setTimeout(loadCard,0);setInterval(loadCard,5*60*1000)}
 // BEST NOW + ADD TO CARD (GitHub copy; Aidan, Nov 30 2026: "in future edges show the current best line and allow for the option of adding a bet
 // directly to the card"). Best line for the bet's side at his books (from the live Action Network feed), then Novig's and Kalshi's price at
 // that same number (or their nearest one); prices are only compared at the same number. Add posts the bet to the CBB Bet Card feed sheet
@@ -192,7 +209,8 @@ const addedList=k=>{const v=addedMap()[k];return v==null?[]:Array.isArray(v)?v:[
 // with the best book's line and price filled in; pick another book (or type one), change the line and price to what you got, then Save.
 const BOOKS_ALL=['FanDuel','DraftKings','BetMGM','Caesars','Fanatics','theScore Bet','bet365','BetRivers','Hard Rock Bet','Novig','Kalshi'];
 const FORM={};
-const addCell=x=>{if(!window.GH)return '';const k=ekey(x),done=addedList(k),f=FORM[k];
+const cardTxt=c=>{const m=/to\s+win\s+([\d.]+)u/i.exec(c.note||'');return `${m?+m[1]:1}u ${c.bet} ${c.odds} ${c.book}`.replace(/\s+/g,' ').trim()};
+const addCell=x=>{if(!window.GH)return '';const k=ekey(x),f=FORM[k],done=[...new Set((x.card||[]).map(cardTxt).concat((x.card||[]).length?[]:addedList(k)))];
  const onCard=done.length?`<span class="mut" style="font-size:13px">On card: ${done.map(esc).join('; ')}</span>`:'';
  if(!lsGet('lineshop.cfbUrl')||!lsGet('lineshop.cfbKey'))return onCard||'<span class="mut" style="font-size:12px">connect this device in the Line Shop to add</span>';
  // Aidan, Nov 30 2026: "add option of adding another unit at same sportsbook or a different one"
@@ -264,7 +282,7 @@ function calc(){const h=byT[hm.value],a=byT[aw.value];if(!h||!a)return;
 [hm,aw,neu,book].forEach(el=>el.addEventListener('input',calc));calc();
 const renderEdges=(EA,live)=>{window.__FE=EA;window.__FEmsg=live;const E=EA, NM=EA.filter(x=>x.agree).length;
 document.getElementById('emeta').textContent=(E.length?`${E.length} bet${E.length>1?'s':''} in the next 3 days: ${NM} at 2 units (a profitable analyst agrees), ${E.length-NM} at 1 unit (model only).`:(D.m.odds?'No bets in the next 3 days yet.':'Lines could not be read this run.'))+(live?' '+live:'');
-document.getElementById('eb').innerHTML=E.map(x=>`<tr><td>${esc(x.time)}</td><td>${lg(x.away)}${esc(x.away)} ${x.neutral?'vs':'@'} ${lg(x.home)}${esc(x.home)}${siteNote(x)}</td><td><b>${esc(x.side)} ${esc(ln(x.side_line))}</b></td><td>${bestCell(x)}</td><td class="r num"><b style="color:${x.agree?'var(--good)':'inherit'}">${x.agree?2:1}u</b><br><span class="mut" style="font-size:12px">to win</span></td><td class="r num">${(+x.edge).toFixed(1)}</td><td>${x.kind==='open'?'Opener':'Current'}</td><td class="r">${esc(ln(x.model_home_line))}</td><td class="r">${esc(ln(x.mine_line))} / ${x.tv_line==null?'–':esc(ln(x.tv_line))}</td><td>${(x.an_kept_on_game||[]).map(esc).join(', ')||'<span class="mut">none</span>'}${(x.against||[]).length?` <span class="mut">· against: ${(x.against||[]).map(esc).join(', ')}</span>`:''}</td><td>${addCell(x)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">No bets in the next 3 days yet.</td></tr>';};
+document.getElementById('eb').innerHTML=E.map(x=>`<tr><td>${esc(x.time)}</td><td>${lg(x.away)}${esc(x.away)} ${x.neutral?'vs':'@'} ${lg(x.home)}${esc(x.home)}${siteNote(x)}</td><td><b>${esc(x.side)} ${esc(ln(x.side_line))}</b></td><td>${bestCell(x)}</td><td class="r num"><b style="color:${x.agree?'var(--good)':'inherit'}">${x.agree?2:1}u</b><br><span class="mut" style="font-size:12px">to win</span></td><td class="r num">${(+x.edge).toFixed(1)}</td><td>${x.kind==='open'?'Opener':x.kind==='card'?'<span class="mut">On card (no edge at today’s line)</span>':'Current'}</td><td class="r">${esc(ln(x.model_home_line))}</td><td class="r">${esc(ln(x.mine_line))} / ${x.tv_line==null?'–':esc(ln(x.tv_line))}</td><td>${(x.an_kept_on_game||[]).map(esc).join(', ')||'<span class="mut">none</span>'}${(x.against||[]).length?` <span class="mut">· against: ${(x.against||[]).map(esc).join(', ')}</span>`:''}</td><td>${addCell(x)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">No bets in the next 3 days yet.</td></tr>';};
 renderEdges(futureEdges(),'');
 // GitHub copy only (Aidan, Nov 29 2026: "Can today's edges be fluid and add it if there's a pick?"): re-check the model edges against
 // the profitable CBB analysts' picks live, every time the page is open (Action Network's public picks, as the Line Shop reads them, and

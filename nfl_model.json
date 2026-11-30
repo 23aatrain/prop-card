@@ -1,26 +1,9 @@
 {
  "label": "Week 12 grades",
  "week": 12,
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "league_home_edge": 1.64,
  "games": [
-  {
-   "away": "LV",
-   "home": "CLE",
-   "date": "2026-11-29",
-   "grade": "D",
-   "model_home": -6.5,
-   "tue_home": -6.5,
-   "model_total": 43.7,
-   "tue_total": 37.5,
-   "total_grade": "A",
-   "proj_away": 18.6,
-   "proj_home": 25.1,
-   "weather": "47F, wind 6 mph",
-   "home_field": 1.2,
-   "home_qb": "Deshaun Watson",
-   "away_qb": "Fernando Mendoza"
-  },
   {
    "away": "CAR",
    "home": "TB",
@@ -28,7 +11,7 @@
    "grade": "C",
    "model_home": -1.1,
    "tue_home": -3.5,
-   "model_total": 46.4,
+   "model_total": 46.2,
    "tue_total": 43.5,
    "total_grade": "C",
    "proj_away": 22.6,

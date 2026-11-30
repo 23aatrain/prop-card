@@ -82,6 +82,7 @@ def fetch_picks(now):
     """Profitable analysts' spread picks for today and tomorrow: (games, picks, sl_status)."""
     ok, users = expert_names()
     sl_status = 'not set up'
+    slc = {'rows': 0, 'ncaab_spread': 0, 'kept_expert': 0, 'parsed': 0, 'game_found': 0}
     games, picks = [], []
     for d in (0, 1):
         day = (now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d')
@@ -104,14 +105,21 @@ def fetch_picks(now):
         try:
             j = get(sl_url + ('&' if '?' in sl_url else '?') + 'action=sl&key=' + urllib.parse.quote(sl_key))
             for p in j.get('picks') or []:
-                if p.get('league') != 'ncaab' or p.get('market') != 'Point Spread' or ekey(p.get('expert')) not in ok['sl']: continue
+                slc['rows'] += 1
+                if p.get('league') != 'ncaab' or p.get('market') != 'Point Spread': continue
+                slc['ncaab_spread'] += 1
+                if ekey(p.get('expert')) not in ok['sl']: continue
+                slc['kept_expert'] += 1
                 m = re.match(r'^(.*?)\s+([+-]\d+(?:\.\d+)?|PK)\s+[+-]\d{3,}$', p.get('pick') or '', re.I)
                 if not m: continue
+                slc['parsed'] += 1
                 g = next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
+                if g: slc['game_found'] += 1
                 side = g and next((t for t in g['teams'] if team_is(t, m.group(1))), None)
                 if side: picks.append((g['id'], p['expert'] + ' (SL)', side))
             sl_status = 'ok'
         except Exception as e: print('SL picks failed', e); sl_status = f'failed ({type(e).__name__})'
+    fetch_picks.sl_counts = slc
     return games, picks, sl_status
 
 
@@ -170,7 +178,7 @@ def test_alert():
             f"Live check {now.astimezone(ET).strftime('%-I:%M %p ET')}: {len(games)} games in the Action Network feed today/tomorrow; "
             f"{len(an)} Action Network and {len(sl)} SportsLine spread picks by profitable analysts"
             f"{' (' + ', '.join(who[:8]) + ')' if who else ''}. SportsLine sheet: {sl_status}. "
-            f"Model edges today: {len(edges)}. {PAGE}")
+            f"SportsLine funnel: {getattr(fetch_picks, 'sl_counts', {})}. Model edges today: {len(edges)}. {PAGE}")
     ok = post(hook, text)
     print(text); print('posted' if ok else 'POST FAILED')
     sys.exit(0 if ok else 1)

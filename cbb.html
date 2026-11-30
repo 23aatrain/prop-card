@@ -244,7 +244,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 <script>
 // CBB Bet Card (Aidan, Nov 30 2026: "create a bet card similar to what we do for CFB"), adapted from cfb.html for college basketball.
 // The bets: the "CBB Bet Card feed" Google Sheet, published to the web as CSV. Paste its link here.
-const FEED_URL = "__CBB_FEED_URL__";
+const FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv";
 const ESPN = "https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?groups=50&limit=400&dates=";
 
 const $ = id => document.getElementById(id);

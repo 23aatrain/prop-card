@@ -225,21 +225,23 @@ def eq_line(o):
 
 
 def best_prices(g, team, side_is_an_home, K, NL):
-    """Best price for one side at each venue (his sportsbooks, Novig, Kalshi), alt lines compared as an equivalent line at -110;
-    best first. Offers past -200 or +200, and exchange lines more than 1.5 points from the best book number, are skipped."""
+    """Best price for one side: the best sportsbook number (FanDuel, BetMGM, Caesars, Fanatics, theScore Bet; best line, then price),
+    then Novig's and Kalshi's price at that same number (or, if they don't list it, their nearest number). Same-number prices first,
+    best price first; prices are only compared at the same number. Offers past -200 or +200 are skipped."""
     offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [spread(g, b, 'home' if side_is_an_home else 'away')] if v and v[1] is not None]
+    top = max(offs, key=lambda o: (o['line'], o['odds']), default=None)
+    out = [top] if top else []
     for f, src in ((novig_offers, NL), (kalshi_offers, K)):
-        try: offs += f(src, g, team)
-        except Exception as e: print(f.__name__, 'failed', e)
-    offs = [o for o in offs if -200 <= o['odds'] <= 200]
-    bl = [o['line'] for o in offs if o['book'] in BOOKS.values()]
-    if bl:   # exchange alt lines only near the books' number (the 3%-a-point rule of thumb is rough further out)
-        ref = max(bl); offs = [o for o in offs if o['book'] in BOOKS.values() or abs(o['line'] - ref) <= 1.5]
-    top = {}
-    for o in offs:
-        k = 'book' if o['book'] in BOOKS.values() else o['book']
-        if k not in top or eq_line(o) > eq_line(top[k]): top[k] = o
-    return sorted(top.values(), key=eq_line, reverse=True)
+        try: ex = [o for o in f(src, g, team) if -200 <= o['odds'] <= 200]
+        except Exception as e: print(f.__name__, 'failed', e); ex = []
+        if not ex: continue
+        if top is None: out.append(max(ex, key=lambda o: (-abs(o['odds'] + 110), o['line']))); continue
+        same = [o for o in ex if abs(o['line'] - top['line']) < 1e-9]
+        out.append(max(same, key=lambda o: o['odds']) if same else min(ex, key=lambda o: (abs(o['line'] - top['line']), -o['odds'])))
+    if top:
+        same = sorted([o for o in out if abs(o['line'] - top['line']) < 1e-9], key=lambda o: -o['odds'])
+        out = same + [o for o in out if abs(o['line'] - top['line']) >= 1e-9]
+    return out
 
 
 def main(sp, op):

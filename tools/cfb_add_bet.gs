@@ -3,6 +3,8 @@
 // Nov 23 2026: also adds / removes NFL player props on the "Props" tab of the "NFL Card feed (props + StackLine)" sheet (sport 'nfl'),
 // from the NFL props page's pre-game board, with a "Why this bet" row on "Props Why".
 // Nov 27 2026: action 'alerts' turns Discord game alerts off/on for one CFB or NFL bet (bell button on the card pages).
+// Nov 30 2026: college basketball (sport 'ncaab') adds, removes and bell toggles go to the "CBB Bet Card feed" sheet (same columns as CFB),
+// from Future edges on CBB Team Grades and the CBB bet card (cbb.html).
 // Nov 24 2026: CFB and UFC bets added from the Line Shop also carry your own "Why this bet" reason into the card's why column (added if the sheet lacks one). Updating: paste this file over the old one
 // but KEEP YOUR OWN KEY line, save, then Deploy > Manage deployments > (pencil) > Version: New version > Deploy (the URL stays the same).
 // Setup (once): in the sheet, Extensions > Apps Script, paste this whole file, save, then
@@ -11,6 +13,7 @@
 const KEY = 'PASTE-YOUR-KEY-HERE';
 const SL_SHEET_ID = '1syDw8VXPgV_8cOwd5Jsw00vmj_6QxioIvj97S3jr3GA';   // SportsLine picks (private)
 const UFC_SHEET_ID = '1yQBNGmSFXWw9lrWt7PYaM6FY324DPrpB5P_Njka-hCQ';  // UFC Bet Card feed (row 1 headers, row 2 event/date/updated/unit, bets from row 3)
+const CBB_SHEET_ID = '1ZFG_9xBmTzxV01yCh01Y-PXgY7LSeyjQbTqdRhp6zIQ'; // CBB Bet Card feed (same layout as the CFB sheet: row 1 headers, row 2 week/record/unit, bets from row 3)
 const NFL_SHEET_ID = '1NFglRlEFzv1eccTJ8Cl2rAZcbEseBTacd2MZqI4p41M'; // NFL Card feed (Props: row 1 headers, row 2 week/updated/record + first bet, more bets below)
 const SL_COLS = ['league','game_time','away_nick','home_nick','market','pick','units','expert','nickname','record','analysis','made','book','pulled_at'];   // the same key goes into the Line Shop settings; change both if you ever want a new one
 
@@ -18,7 +21,7 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
     if (d.key !== KEY) return out({ ok: false, error: 'wrong key' });
-    const sh = SpreadsheetApp.getActive().getSheets()[0];
+    const sh = cardSheet(d);
     const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
     if (d.action === 'sl_put') return slPut(d);
     if (d.action === 'alert_add') return alertAdd(d);
@@ -55,7 +58,7 @@ function setBetAlerts(d) {
   try {
     let sh, first, same;
     if (d.sport === 'nfl') { sh = SpreadsheetApp.openById(NFL_SHEET_ID).getSheetByName('Props'); first = 2; same = (r, ix) => nflSame(r, ix, d); }
-    else { sh = SpreadsheetApp.getActive().getSheets()[0]; first = 3;
+    else { sh = cardSheet(d); first = 3;
       same = (r, ix) => r[ix('matchup')] === d.matchup && r[ix('bet')] === d.bet && r[ix('book')] === (d.book || '') && r[ix('odds')] === String(d.odds || ''); }
     let head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
     if (head.indexOf('alerts') < 0) { sh.getRange(1, head.length + 1).setValue('alerts'); head = head.concat('alerts'); }
@@ -70,6 +73,8 @@ function setBetAlerts(d) {
     return out({ ok: false, error: 'bet not found on the card' });
   } finally { lock.releaseLock(); }
 }
+// The card sheet for a CFB-style bet: college basketball (sport 'ncaab') has its own sheet, college football is this script's own sheet.
+function cardSheet(d) { return d && d.sport === 'ncaab' ? SpreadsheetApp.openById(CBB_SHEET_ID).getSheets()[0] : SpreadsheetApp.getActive().getSheets()[0]; }
 function removeBet(sh, head, d) {
   const last = sh.getLastRow();
   if (last < 3) return out({ ok: false, error: 'bet not found' });
@@ -231,7 +236,7 @@ function doGet(e) {
     const vals = last >= 2 ? sh.getRange(2, 1, last - 1, SL_COLS.length).getDisplayValues() : [];
     return out({ ok: true, picks: vals.map(r => Object.fromEntries(SL_COLS.map((c, i) => [c, r[i]]))) });
   }
-  return out({ ok: true, sheet: SpreadsheetApp.getActive().getName(), ufc: true, alerts: true });
+  return out({ ok: true, sheet: SpreadsheetApp.getActive().getName(), ufc: true, alerts: true, cbb: true });
 }
 // Your own "Why this bet" text: kept as plain text, and a why column is added to the card's header row if there isn't one yet.
 function safeTxt(v) { v = v == null ? '' : String(v); return /^[=+\-@]/.test(v) ? "'" + v : v; }

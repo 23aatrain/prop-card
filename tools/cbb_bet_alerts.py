@@ -105,7 +105,7 @@ def fetch_picks(now):
         try:
             have = {g['id'] for g in games}; bj = get(AN_BOARD.format(day)); bg = bj.get('games') or []
             add = [g for g in bg if g.get('id') not in have and g.get('teams')]; games.extend(add)
-            print('AN scoreboard', day, 'games', len(bg), 'added', len(add), 'keys', list(bj)[:6])
+            print('AN scoreboard', day, len(bg), 'games')
         except Exception as e: print('AN scoreboard failed', day, e)
     sl_url, sl_key = os.environ.get('SL_URL', '').strip(), os.environ.get('SL_KEY', '').strip()
     if sl_url and sl_key:
@@ -122,7 +122,7 @@ def fetch_picks(now):
                 slc['parsed'] += 1
                 g = next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
                 if g: slc['game_found'] += 1
-                else: print('SL pick with no game:', p.get('away_nick'), '@', p.get('home_nick'), '|', sorted({t.get('display_name') for g in games for t in g['teams']})[:40])
+                else: print('SL pick with no game:', p.get('away_nick'), '@', p.get('home_nick'))
                 side = g and next((t for t in g['teams'] if team_is(t, m.group(1))), None)
                 if side: picks.append((g['id'], p['expert'] + ' (SL)', side))
             sl_status = 'ok'

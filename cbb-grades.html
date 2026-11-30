@@ -175,6 +175,8 @@ if(window.GH&&(D.e||[]).length){
     for(const e of (g.experts||[]))for(const p of (e.picks||[])){if(p.game_id!==g.id||p.is_live||!/^spread_/.test(p.type)||(p.period&&p.period!=='game'))continue;
      if(g.start_time&&p.created_at&&new Date(p.created_at)>new Date(g.start_time))continue;const nm=(e.name||e.username||'').trim();
      if(ok('Action Network',nm,e.username))picks.push({g,name:nm+' (AN)',side:T[p.side_id]});}}}catch(e){}}
+  for(const d of [0,1,2]){try{const j=await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30&division=D1&date='+etd(d))).json();const have=new Set(games.map(g=>g.id));
+   for(const g of (j.games||[]))if(!have.has(g.id)&&(g.teams||[]).length)games.push(g);}catch(e){}}  // full D1 slate: the picks feed lists only games with AN picks
   const url=gs('lineshop.cfbUrl'),key=gs('lineshop.cfbKey');let slOk=false;
   if(url&&key){try{const j=await (await fetch(url+(url.includes('?')?'&':'?')+'action=sl&key='+encodeURIComponent(key))).json();slOk=!!j.ok;
    for(const p of (j.picks||[])){if(p.league!=='ncaab'||p.market!=='Point Spread'||!ok('SportsLine',p.expert))continue;

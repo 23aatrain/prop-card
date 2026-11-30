@@ -260,7 +260,7 @@ function alertSheet() {
 }
 function alertRows(sh) {
   const last = sh.getLastRow();
-  return last >= 2 ? sh.getRange(2, 1, last - 1, ALERT_COLS.length).getValues().map(r => Object.fromEntries(ALERT_COLS.map((c, i) => [c, r[i]]))) : [];
+  return last >= 2 ? sh.getRange(2, 1, last - 1, ALERT_COLS.length).getValues().map(r => Object.fromEntries(ALERT_COLS.map((c, i) => [c, c === 'side' ? String(r[i]) : r[i]]))) : [];   // Nov 30 2026: Sheets turns a team id like "455" into the number 455; keep it text so it matches
 }
 const amer = o => (o > 0 ? '+' : '') + Math.round(o);
 const alertDec = a => a > 0 ? 1 + a / 100 : 1 + 100 / Math.abs(a);
@@ -353,6 +353,7 @@ function kalshiGame(a, g, ctx) {
 }
 function alertOffers(a, g, ctx) {
   const out = [], team = a.market === 'total' ? null : g.teams.find(t => String(t.id) === a.side);
+  if (a.market !== 'total' && !team) return out;   // Nov 30 2026: never let one bad alert crash the whole check
   for (const bid in AN_BOOKS_GS) {
     const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
     const arr = (ev[a.market] || []).filter(x => !x.is_live && x.odds != null);

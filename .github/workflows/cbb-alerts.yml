@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: New CBB bets (model edge + profitable analyst) to Discord, every 5 min for ~5h45m
         env:
-          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CBB || secrets.DISCORD_WEBHOOK }}
           SL_URL: ${{ secrets.SL_URL }}
           SL_KEY: ${{ secrets.SL_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

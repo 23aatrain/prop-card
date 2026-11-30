@@ -23,6 +23,8 @@ jobs:
       - name: Scoring plays and finals for games on the CFB and NFL bet cards (every 90 s for ~5h45m)
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          DISCORD_WEBHOOK_CFB: ${{ secrets.DISCORD_WEBHOOK_CFB }}
+          DISCORD_WEBHOOK_NFL: ${{ secrets.DISCORD_WEBHOOK_NFL }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           save() {

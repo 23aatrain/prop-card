@@ -280,7 +280,11 @@ def atd_scored(b, box, plays):
 
 
 def main(sp, op):
-    hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
+    # Nov 30 2026 (Aidan): NFL and CFB game updates each go to their own Discord channel (DISCORD_WEBHOOK_NFL / DISCORD_WEBHOOK_CFB
+    # secrets); a sport with no channel of its own yet still posts to DISCORD_WEBHOOK.
+    base = os.environ.get('DISCORD_WEBHOOK', '').strip()
+    hooks = {sp_: 'dry' if os.environ.get('DRY_RUN') else (os.environ.get('DISCORD_WEBHOOK_' + sp_.upper(), '').strip() or base) for sp_ in ('cfb', 'nfl')}
+    hook = 'dry' if os.environ.get('DRY_RUN') else (base or hooks['cfb'] or hooks['nfl'])
     try: state = json.load(open(sp))
     except Exception: state = {}
     if not hook:   # nothing to send to yet: keep the state as it is so nothing is skipped once the secret is added
@@ -293,6 +297,8 @@ def main(sp, op):
     for sport in ('cfb', 'nfl'):
         mine = [x for x in bets if x[0] == sport]
         if not mine: continue
+        hook = hooks[sport]
+        if not hook: print(sport, 'has no Discord webhook set'); continue
         for day in days:
             try: sb = get(f"{ESPN[sport]}/scoreboard?dates={day}" + ('&groups=80&limit=400' if sport == 'cfb' else ''))
             except Exception as e: print(sport, day, 'scoreboard failed', e); continue

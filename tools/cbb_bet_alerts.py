@@ -317,9 +317,23 @@ def main(sp, op):
         side_line = ln_ if side_home else -ln_
         tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
         head = 'UPGRADE to 2 units' if prev_u else f"{units} unit{'s' if units > 1 else ''}"
+        # where the game is (Aidan, Nov 30 2026: "make sure that the home team is actually home for each bet"); site comes from the
+        # morning run's check of ESPN's flags against each team's regular home arenas
+        at = ', '.join(x for x in (m.get('venue'), m.get('city')) if x) or 'venue not listed'
+        st = m.get('site') or 'home'
+        site_txt = {'home': f"At {at}: {m['home']} home court.",
+                    'neutral': f"Neutral site: {at}. No home court.",
+                    'host': f"Neutral site, but {at} is {m.get('host') or 'one team'}'s regular arena. The model gives no home court; check the crowd.",
+                    'away_home': f"CHECK: ESPN lists {m['home']} at home, but {at} is {m['away']}'s arena. The model gives {m['away']} the home court.",
+                    'check_home': f"CHECK: ESPN lists {m['home']} at home at {at}, where {m['home']} hasn't played home games before. The model gives {m['home']} full home court.",
+                    'unknown': "CHECK: no venue listed for this game."}.get(st, f"At {at}.")
+        if flip and not m.get('neutral'):
+            site_txt += f" CHECK: Action Network lists {m['away']} as the home team."
+
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                 f"Model {m['home']} {L(round(model * 2) / 2)} vs the {'opener' if kind == 'open' else 'current line'} {L(ln_)}: edge {abs(model - ln_):.1f} pts "
                 f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
+                + site_txt + "\n"
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n") if venues else 'No price at your books yet.\n')
                 + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; 2 units if one joins.')
                 + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
@@ -328,7 +342,7 @@ def main(sp, op):
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind=kind, side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2), edge=round(abs(model - ln_), 1),
                                         mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, upgrade=bool(prev_u),
-                                        best_book=best[0] if best else None, best_line=(best[1] if best else None),
+                                        best_book=best[0] if best else None, best_line=(best[1] if best else None), site=st, venue=at,
                                         venues=[f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues], with_=with_, against=against))
             sent += 1
     state['updated'] = now.isoformat()

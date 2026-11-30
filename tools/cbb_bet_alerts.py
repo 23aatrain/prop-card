@@ -16,7 +16,7 @@ from datetime import datetime, timezone, timedelta
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = timezone(timedelta(hours=-5))
 AN_PICKS = 'https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaab?date={}'
-AN_BOARD = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?date={}'   # full slate (the picks feed lists only games with AN picks)
+AN_BOARD = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30&division=D1&date={}'   # full slate (the picks feed lists only games with AN picks)
 PAGE = 'https://aatrain23.github.io/prop-card/cbb-grades.html#edges'
 ALIAS = {'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'uconn': 'connecticut', 'umass': 'massachusetts',
          'unc greensboro': 'north carolina greensboro', 'uic': 'illinois chicago', 'ole miss': 'mississippi', 'pitt': 'pittsburgh',

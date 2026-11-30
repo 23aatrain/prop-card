@@ -1,12 +1,13 @@
-"""Discord alert when a college basketball model edge becomes a bet (Aidan, Nov 29 2026: "have it be in GitHub and send me an alert via
-discord if a new bet is profitable").
+"""Discord alerts for college basketball bets (Aidan, Nov 29-30 2026: "send me an alert via discord if a new bet is profitable";
+"bet without the experts for one unit and add another if they agree").
 
-A BET (CBB Team Grades rule, Nov 29 2026) = one of the morning run's model edges (cbb-data/edges.json: 4+ points off the opener or 5+ off
-the current consensus, spread under 20) where at least one profitable CBB analyst (experts.json "cbb": Action Network and SportsLine,
-up on 50+ CBB picks) has a spread pick on the same side and none is on the other side. Picks: Action Network's public picks (the same
-feed the Line Shop reads) and, if the SL_URL and SL_KEY secrets are set, SportsLine picks from Aidan's private sheet through his Apps
-Script. One Discord message per new bet, only before tip-off, never repeated. Units only, no dollars.
-Run every 5 minutes by .github/workflows/cbb-alerts.yml.
+Every 5 minutes: the morning run's model line for every upcoming game (cbb-data/model_lines.json, the 50/50 blend of his model and
+T-Rank) is compared with Action Network's opener (book 30) and consensus (book 15) as soon as they post. A model edge = 4+ points off the
+opener or 5+ off the consensus, spread under 20 (the CBB Team Grades rule). 1 unit on every model edge; 2 units when a profitable CBB
+analyst (experts.json "cbb": Action Network, plus SportsLine from his private sheet if SL_URL/SL_KEY are set) has a spread pick on the
+same side and none is on the other. One message per new bet, one more if it moves up to 2 units, only before tip-off. Each alert is
+also kept in state.json "alerts" so the morning run can log and grade it. Units only, no dollars.
+Run by .github/workflows/cbb-alerts.yml.
 
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
        python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
@@ -138,45 +139,98 @@ def fetch_picks(now):
     return games, picks, sl_status
 
 
+BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics'}   # his Line Shop books
+AN_LINES = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988&division=D1&periods=event&date={}'
+
+
+def spread(g, book, side='home'):
+    ev = ((g.get('markets') or {}).get(str(book)) or {}).get('event') or {}
+    o = next((o for o in ev.get('spread') or [] if not o.get('is_live') and o.get('side') == side and o.get('value') is not None), None)
+    return None if o is None else (float(o['value']), o.get('odds'))
+
+
 def main(sp, op):
+    """Every 5 minutes (Aidan, Nov 30 2026: "bet without the experts for one unit and add another if they agree"):
+    compare the morning run's model line for every upcoming game (cbb-data/model_lines.json) with Action Network's opener (book 30) and
+    consensus (book 15) as soon as they post. Model edge = 4+ off the opener or 5+ off the consensus, spread under 20.
+    1 unit on every model edge; 2 units when a profitable CBB analyst is on the same side and none on the other.
+    One Discord message per new bet, one more if it later moves up to 2 units. Units only, no dollars."""
     hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
     try: state = json.load(open(sp))
     except Exception: state = {}
-    state.setdefault('sent', {})
-    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'edges.json')))
-    except Exception: edges = []
+    state.setdefault('sent', {}); state.setdefault('alerts', [])
     now = datetime.now(timezone.utc)
     today = now.astimezone(ET).strftime('%Y-%m-%d')
-    # keep sent keys for a week
-    state['sent'] = {k: v for k, v in state['sent'].items() if v >= (now - timedelta(days=7)).strftime('%Y-%m-%d')}
+    wk = (now - timedelta(days=7)).strftime('%Y-%m-%d')
+    state['sent'] = {k: v for k, v in state['sent'].items() if (v.get('day') if isinstance(v, dict) else v) >= wk}
+    state['alerts'] = [a for a in state['alerts'] if a.get('day', '') >= wk]
     if not hook:
         json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
-    if not edges:
-        json.dump(state, open(op, 'w')); print('no model edges'); return
+    try: ML = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_lines.json')))
+    except Exception: ML = []
+    ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
+    if not ML:
+        json.dump(state, open(op, 'w')); print('no upcoming model lines'); return
     games, picks, sl_status = fetch_picks(now)
-    sent = 0
-    for x in edges:
-        g = next((g for g in games if (lambda T: T.get(g['away_team_id']) and T.get(g['home_team_id']) and (
-            (team_is(T[g['away_team_id']], x['away']) and team_is(T[g['home_team_id']], x['home'])) or
-            (team_is(T[g['away_team_id']], x['home']) and team_is(T[g['home_team_id']], x['away']))))({t['id']: t for t in g['teams']})), None)
+    board = {}
+    for d in (0, 1, 2):
+        day = (now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d')
+        try:
+            for g in get(AN_LINES.format(day)).get('games') or []: board[g['id']] = g
+        except Exception as e: print('AN lines failed', day, e)
+    sent = 0; found = 0
+    for m in ML:
+        g = None; flip = False
+        for x in board.values():
+            T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
+            if not h or not a: continue
+            if team_is(h, m['home']) and team_is(a, m['away']): g = x; break
+            if team_is(h, m['away']) and team_is(a, m['home']): g = x; flip = True; break
         if not g or g.get('status') not in (None, 'scheduled'): continue
         if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
+        sg = (lambda v: None if v is None else (-v[0] if flip else v[0], v[1]))
+        model = -float(m['model_margin'])           # model home line (our home team)
+        opn, cur = sg(spread(g, 30)), sg(spread(g, 15))
+        kind = ln_ = None
+        if opn and abs(opn[0]) < 20 and abs(model - opn[0]) >= 4: kind, ln_ = 'open', opn[0]
+        elif cur and abs(cur[0]) < 20 and abs(model - cur[0]) >= 5: kind, ln_ = 'current', cur[0]
+        if not kind: continue
+        found += 1
+        side_home = model < ln_
+        side = m['home'] if side_home else m['away']
+        # best number now at his books for that side
+        best = None
+        for b, nm in BOOKS.items():
+            v = spread(g, b, 'home' if (side_home != flip) else 'away')
+            if v and (best is None or (v[0], v[1] or -999) > (best[1], best[2] or -999)): best = (nm, v[0], v[1])
+        T = {t['id']: t for t in g['teams']}
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
-        with_ = sorted({n for n, t in on if team_is(t, x['side'])}); against = sorted({n for n, t in on if not team_is(t, x['side'])})
-        if not with_ or against: continue
-        key = f"{x.get('date') or today}|{x['away']}|{x['home']}|{x['kind']}"
-        if key in state['sent']: continue
-        ln = lambda v: 'PK' if v == 0 else f"{v:+g}"
-        tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%-I:%M %p ET')
-        text = (f"**CBB bet: {x['side']} {ln(x['side_line'])}** ({x['away']} {'vs' if x.get('neutral') else '@'} {x['home']}, {tip})\n"
-                f"Model edge {x['edge']:.1f} pts vs the {'opener' if x['kind'] == 'open' else 'current line'}; blend line {x['home']} {ln(x['model_home_line'])} "
-                f"(mine {ln(x['mine_line'])}, Torvik {ln(x['tv_line']) if x.get('tv_line') is not None else '-'}).\n"
-                f"With it: {', '.join(with_)}. 1 unit. {PAGE}")
+        with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
+        units = 2 if with_ and not against else 1
+        key = f"{m['date']}|{m['away']}|{m['home']}"
+        prev = state['sent'].get(key)
+        prev_u = prev.get('units', 0) if isinstance(prev, dict) else (2 if prev else 0)
+        if prev_u >= units: continue
+        L = lambda v: 'PK' if v == 0 else f"{v:+g}"
+        side_line = ln_ if side_home else -ln_
+        tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
+        head = 'UPGRADE to 2 units' if prev_u else f"{units} unit{'s' if units > 1 else ''}"
+        text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
+                f"Model {m['home']} {L(round(model * 2) / 2)} vs the {'opener' if kind == 'open' else 'current line'} {L(ln_)}: edge {abs(model - ln_):.1f} pts "
+                f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
+                + (f"Best now: {best[0]} {side} {L(best[1])} ({int(best[2]):+d}).\n" if best and best[2] is not None else (f"Best now: {best[0]} {side} {L(best[1])}.\n" if best else ''))
+                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; 2 units if one joins.')
+                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
         if post(hook, text):
-            state['sent'][key] = today; sent += 1
+            state['sent'][key] = {'units': units, 'day': today}
+            state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
+                                        kind=kind, side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2), edge=round(abs(model - ln_), 1),
+                                        mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, upgrade=bool(prev_u),
+                                        best_book=best[0] if best else None, best_line=(best[1] if best else None), with_=with_, against=against))
+            sent += 1
     state['updated'] = now.isoformat()
     json.dump(state, open(op, 'w'))
-    print(f'{len(edges)} model edges; {len(picks)} profitable-analyst spread picks; {sent} alerts sent')
+    print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
 
 
 def test_alert():
@@ -184,7 +238,7 @@ def test_alert():
     hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
     if not hook: print('DISCORD_WEBHOOK secret is not set'); sys.exit(1)
     now = datetime.now(timezone.utc)
-    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'edges.json')))
+    try: edges = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_lines.json')))
     except Exception: edges = []
     games, picks, sl_status = fetch_picks(now)
     an = [n for _, n, _ in picks if n.endswith('(AN)')]; sl = [n for _, n, _ in picks if n.endswith('(SL)')]
@@ -193,7 +247,7 @@ def test_alert():
             f"Live check {now.astimezone(ET).strftime('%-I:%M %p ET')}: {len(games)} games in the Action Network feed today/tomorrow; "
             f"{len(an)} Action Network and {len(sl)} SportsLine spread picks by profitable analysts"
             f"{' (' + ', '.join(who[:8]) + ')' if who else ''}. SportsLine sheet: {sl_status}. "
-            f"SportsLine funnel: {getattr(fetch_picks, 'sl_counts', {})}. Model edges today: {len(edges)}. {PAGE}")
+            f"SportsLine funnel: {getattr(fetch_picks, 'sl_counts', {})}. Upcoming games with model lines: {len(edges)}. {PAGE}")
     ok = post(hook, text)
     print(text); print('posted' if ok else 'POST FAILED')
     sys.exit(0 if ok else 1)

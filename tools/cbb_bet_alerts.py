@@ -37,7 +37,12 @@ def same(a, b):
 
 
 def team_is(t, name):
-    return any(same(t.get(k), name) for k in ('location', 'display_name', 'full_name', 'abbr', 'short_name'))
+    # exact (normalized) names only, so 'Texas' never matches 'Texas State' or 'Texas Tech'
+    x = norm(name)
+    if not x or not t: return False
+    fn, dn = str(t.get('full_name') or ''), str(t.get('display_name') or '')
+    school = fn[:-len(dn)] if dn and fn.endswith(dn) else ''
+    return any(norm(v) == x for v in (t.get('location'), t.get('display_name'), t.get('full_name'), t.get('abbr'), t.get('short_name'), school))
 
 
 def get(url):
@@ -123,7 +128,9 @@ def fetch_picks(now):
                 g = next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
                 if g: slc['game_found'] += 1
                 else: print('SL pick with no game:', p.get('away_nick'), '@', p.get('home_nick'))
-                side = g and next((t for t in g['teams'] if team_is(t, m.group(1))), None)
+                # pick labels are often abbreviated ("Montana St.", "N. Mex. St."): exact name first, then the looser match between this game's two teams
+                side = g and (next((t for t in g['teams'] if team_is(t, m.group(1))), None)
+                              or next((t for t in g['teams'] if any(same(t.get(k), m.group(1)) for k in ('location', 'short_name', 'abbr', 'full_name'))), None))
                 if side: picks.append((g['id'], p['expert'] + ' (SL)', side))
             sl_status = 'ok'
         except Exception as e: print('SL picks failed', e); sl_status = f'failed ({type(e).__name__})'

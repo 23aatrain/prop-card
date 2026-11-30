@@ -165,7 +165,7 @@ renderEdges(D.e||[],'');
 if(window.GH&&(D.e||[]).length){
  const N=x=>String(x||'').toLowerCase().replace(/&/g,'and').replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st').replace(/[^a-z0-9]/g,'');
  const same=(a,b)=>{a=N(a);b=N(b);return !!a&&!!b&&(a===b||a.startsWith(b)||b.startsWith(a));};
- const tm=(t,x)=>[t.location,t.display_name,t.full_name,t.abbr,t.short_name].some(v=>same(v,x));
+ const tm=(t,x)=>{if(!t)return false;const fx=N(x);if(!fx)return false;const fn=String(t.full_name||''),dn=String(t.display_name||'');const school=dn&&fn.endsWith(dn)?fn.slice(0,fn.length-dn.length):'';return [t.location,t.display_name,t.full_name,t.abbr,t.short_name,school].some(v=>N(v)===fx)};  // exact names only: 'Texas' must not match 'Texas State'
  const etd=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day');};
  const gs=k=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):''}catch(e){return ''}};
  const ok=(src,name,user)=>window.expertCbbOk?window.expertCbbOk(src,name,user):true;
@@ -183,7 +183,7 @@ if(window.GH&&(D.e||[]).length){
    for(const p of (j.picks||[])){if(p.league!=='ncaab'||p.market!=='Point Spread'||!ok('SportsLine',p.expert))continue;
     const m=/^(.*?)\s+([+-]\d+(?:\.\d+)?|PK)\s+[+-]\d{3,}$/i.exec(p.pick||'');if(!m)continue;
     const g=games.find(g=>{const T=Object.fromEntries(g.teams.map(t=>[t.id,t]));return tm(T[g.away_team_id],p.away_nick)&&tm(T[g.home_team_id],p.home_nick);});if(!g)continue;
-    const side=g.teams.find(t=>tm(t,m[1]));if(side)picks.push({g,name:p.expert+' (SL)',side});}}catch(e){}}
+    const side=g.teams.find(t=>tm(t,m[1]))||g.teams.find(t=>[t.location,t.short_name,t.abbr,t.full_name].some(v=>same(v,m[1])));if(side)picks.push({g,name:p.expert+' (SL)',side});}}catch(e){}}
   if(!games.length)return;
   const EA=(D.e||[]).map(x=>{const g=games.find(g=>{const T=Object.fromEntries(g.teams.map(t=>[t.id,t]));const a=T[g.away_team_id],h=T[g.home_team_id];return a&&h&&((tm(a,x.away)&&tm(h,x.home))||(tm(a,x.home)&&tm(h,x.away)));});
    if(!g)return x;const on=picks.filter(p=>p.g===g&&p.side);const w=on.filter(p=>tm(p.side,x.side)).map(p=>p.name),ag=on.filter(p=>!tm(p.side,x.side)).map(p=>p.name);
@@ -206,7 +206,7 @@ uq.addEventListener('input',slate);ud.addEventListener('input',slate);slate();
 if(window.GH){
  const Nn=s=>String(s||'').toLowerCase().replace(/&/g,'and').replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st').replace(/[^a-z0-9]/g,'');
  const sm=(a,b)=>{a=Nn(a);b=Nn(b);return !!a&&!!b&&(a===b||a.startsWith(b)||b.startsWith(a));};
- const tmm=(t,x)=>t&&[t.location,t.display_name,t.full_name,t.short_name,t.abbr].some(v=>sm(v,x));
+ const tmm=(t,x)=>{if(!t)return false;const fx=Nn(x);if(!fx)return false;const fn=String(t.full_name||''),dn=String(t.display_name||'');const school=dn&&fn.endsWith(dn)?fn.slice(0,fn.length-dn.length):'';return [t.location,t.display_name,t.full_name,t.abbr,t.short_name,school].some(v=>Nn(v)===fx)};  // exact names only: 'Texas' must not match 'Texas State'
  const dt=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};
  const pull=async()=>{const gs=[];for(const d of [0,1,2]){try{const j=await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988,4616&division=D1&periods=event&date='+dt(d))).json();gs.push(...(j.games||[]))}catch(e){}}
   if(!gs.length)return;

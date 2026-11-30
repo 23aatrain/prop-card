@@ -139,14 +139,107 @@ def fetch_picks(now):
     return games, picks, sl_status
 
 
-BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics'}   # his Line Shop books
-AN_LINES = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988&division=D1&periods=event&date={}'
+BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics', 4620: 'theScore Bet'}   # the books on his NFL board (plus Novig and Kalshi below)
+AN_LINES = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988,4620&division=D1&periods=event&date={}'
+KALSHI_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json'   # refreshed every 10 min by kalshi.yml
+NOVIG = 'https://api.novig.us/nbx/v1'
+
+
+def american(p):
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+def names_of(t):
+    fn, dn = str(t.get('full_name') or ''), str(t.get('display_name') or '')
+    school = fn[:-len(dn)] if dn and fn.endswith(dn) else ''
+    return {norm(v) for v in (t.get('location'), dn, fn, t.get('short_name'), school) if v}
+
+
+def score(t, name, code=None):
+    # how well an exchange's team name fits one of the game's two teams (same idea as the Line Shop's nvScore)
+    n = norm(re.sub(r'\bSt\.?$', 'State', str(name or '')).replace('St. ', 'State '))
+    if (code and norm(t.get('abbr')) == norm(code)) or n in names_of(t) or norm(name) in names_of(t): return 1000
+    best = max([min(len(x), len(n)) for x in names_of(t) if x and len(n) > 3 and (x.startswith(n) or n.startswith(x))] or [0])
+    return best or (1 if team_is(t, name) else 0)
+
+
+def team_for(g, name, code=None):
+    sc = sorted(((score(t, name, code), i) for i, t in enumerate(g['teams'])), reverse=True)
+    return g['teams'][sc[0][1]] if sc and sc[0][0] > 0 and (len(sc) < 2 or sc[0][0] > sc[1][0]) else None
+
+
+def kalshi_offers(K, g, team):
+    t0 = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')); best = None
+    for x in (K or {}).get('games') or []:
+        if x.get('league') != 'ncaab': continue
+        try: dt = abs((datetime.fromisoformat(x['exp'].replace('Z', '+00:00')) - t0).total_seconds())
+        except Exception: continue
+        if dt > 30 * 3600: continue
+        ents = list((x.get('teams') or {}).items()) or list({(r.get('code'), r.get('team')) for r in x.get('spread') or []})
+        hit = {id(team_for(g, n, c)) for c, n in ents} - {id(None)}
+        if len(hit) == 2 and (best is None or dt < best[0]): best = (dt, x)
+    out = []
+    for r in (best[1].get('spread') or []) if best else []:   # "X wins by over N": Yes = X -N, No = the other team +N
+        mine = team_for(g, r.get('team'), r.get('code')) is team; p = r.get('ya') if mine else r.get('na')
+        if p is None or not (0.02 < p < 0.98): continue
+        out.append(dict(book='Kalshi', line=-r['strike'] if mine else r['strike'], odds=american(min(0.99, p + 0.07 * p * (1 - p)))))
+    return out
+
+
+def novig_offers(NL, g, team):
+    t0 = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')); ev = None
+    for e in NL or []:
+        try: dt = abs((datetime.fromisoformat(str(e.get('scheduledStart')).replace('Z', '+00:00')) - t0).total_seconds())
+        except Exception: continue
+        if dt > 3 * 3600: continue
+        a, h = e.get('awayTeam') or {}, e.get('homeTeam') or {}
+        if {id(team_for(g, a.get('displayName'), a.get('symbol'))), id(team_for(g, h.get('displayName'), h.get('symbol')))} - {id(None)} == {id(x) for x in g['teams']}: ev = e; break
+    if not ev: return []
+    m, st = get(f"{NOVIG}/event-details/{ev['eventId']}/markets"), get(f"{NOVIG}/event-details/{ev['eventId']}/markets/state")
+    flat = [(mk.get('type'), o.get('description'), o.get('competitorId')) for mk in m.get('markets') or [] for o in mk.get('outcomes') or []]
+    avail = ((st.get('outcomes') or {}).get('available')) or []
+    if len(avail) != len(flat): return []
+    comps = m.get('competitors') or {}; out = []
+    for (typ, desc, comp), ask in zip(flat, avail):
+        if typ != 'SPREAD' or ask is None: continue
+        ask = float(ask); c = comps.get(comp) or comps.get(str(comp))
+        if not (0 < ask < 1) or not c or team_for(g, c.get('name'), c.get('symbol') or c.get('shortName')) is not team: continue
+        mm = re.search(r'([+-]?\d+(?:\.\d+)?)\s*$', desc or '')
+        if mm: out.append(dict(book='Novig', line=float(mm.group(1)), odds=american(ask)))
+    return out
 
 
 def spread(g, book, side='home'):
     ev = ((g.get('markets') or {}).get(str(book)) or {}).get('event') or {}
     o = next((o for o in ev.get('spread') or [] if not o.get('is_live') and o.get('side') == side and o.get('value') is not None), None)
     return None if o is None else (float(o['value']), o.get('odds'))
+
+
+def implied(odds):
+    return -odds / (-odds + 100) if odds < 0 else 100 / (odds + 100)
+
+
+def eq_line(o):
+    # the offer as an equivalent line at -110: each point of spread is worth about 3% of cover chance near the middle in college hoops
+    return o['line'] - (implied(o['odds']) - 110 / 210) / 0.03
+
+
+def best_prices(g, team, side_is_an_home, K, NL):
+    """Best price for one side at each venue (his sportsbooks, Novig, Kalshi), alt lines compared as an equivalent line at -110;
+    best first. Offers past -200 or +200, and exchange lines more than 1.5 points from the best book number, are skipped."""
+    offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [spread(g, b, 'home' if side_is_an_home else 'away')] if v and v[1] is not None]
+    for f, src in ((novig_offers, NL), (kalshi_offers, K)):
+        try: offs += f(src, g, team)
+        except Exception as e: print(f.__name__, 'failed', e)
+    offs = [o for o in offs if -200 <= o['odds'] <= 200]
+    bl = [o['line'] for o in offs if o['book'] in BOOKS.values()]
+    if bl:   # exchange alt lines only near the books' number (the 3%-a-point rule of thumb is rough further out)
+        ref = max(bl); offs = [o for o in offs if o['book'] in BOOKS.values() or abs(o['line'] - ref) <= 1.5]
+    top = {}
+    for o in offs:
+        k = 'book' if o['book'] in BOOKS.values() else o['book']
+        if k not in top or eq_line(o) > eq_line(top[k]): top[k] = o
+    return sorted(top.values(), key=eq_line, reverse=True)
 
 
 def main(sp, op):
@@ -180,7 +273,7 @@ def main(sp, op):
         try:
             for g in get(AN_LINES.format(day)).get('games') or []: board[g['id']] = g
         except Exception as e: print('AN lines failed', day, e)
-    sent = 0; found = 0
+    sent = 0; found = 0; K = NL = None
     for m in ML:
         g = None; flip = False
         for x in board.values():
@@ -200,12 +293,17 @@ def main(sp, op):
         found += 1
         side_home = model < ln_
         side = m['home'] if side_home else m['away']
-        # best number now at his books for that side
-        best = None
-        for b, nm in BOOKS.items():
-            v = spread(g, b, 'home' if (side_home != flip) else 'away')
-            if v and (best is None or (v[0], v[1] or -999) > (best[1], best[2] or -999)): best = (nm, v[0], v[1])
         T = {t['id']: t for t in g['teams']}
+        side_team = T[g['away_team_id']] if (side_home == flip) else T[g['home_team_id']]
+        if K is None:
+            try: K = get(KALSHI_URL + '?t=' + str(int(time.time()) // 60))
+            except Exception as e: print('kalshi failed', e); K = {}
+        if NL is None:
+            try: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NL = j if isinstance(j, list) else (j.get('events') or [])
+            except Exception as e: print('novig failed', e); NL = []
+        venues = best_prices(g, side_team, side_home != flip, K, NL)
+        bk = next((o for o in venues if o['book'] in BOOKS.values()), None)
+        best = (bk['book'], bk['line'], bk['odds']) if bk else None
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
         with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
         units = 2 if with_ and not against else 1
@@ -220,7 +318,7 @@ def main(sp, op):
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                 f"Model {m['home']} {L(round(model * 2) / 2)} vs the {'opener' if kind == 'open' else 'current line'} {L(ln_)}: edge {abs(model - ln_):.1f} pts "
                 f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
-                + (f"Best now: {best[0]} {side} {L(best[1])} ({int(best[2]):+d}).\n" if best and best[2] is not None else (f"Best now: {best[0]} {side} {L(best[1])}.\n" if best else ''))
+                + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n") if venues else 'No price at your books yet.\n')
                 + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; 2 units if one joins.')
                 + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
         if post(hook, text):
@@ -228,7 +326,8 @@ def main(sp, op):
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind=kind, side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2), edge=round(abs(model - ln_), 1),
                                         mine_line=m.get('mine_line'), tv_line=m.get('tv_line'), units=units, upgrade=bool(prev_u),
-                                        best_book=best[0] if best else None, best_line=(best[1] if best else None), with_=with_, against=against))
+                                        best_book=best[0] if best else None, best_line=(best[1] if best else None),
+                                        venues=[f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues], with_=with_, against=against))
             sent += 1
     state['updated'] = now.isoformat()
     json.dump(state, open(op, 'w'))
@@ -250,6 +349,17 @@ def test_alert():
             f"{len(an)} Action Network and {len(sl)} SportsLine spread picks by profitable analysts"
             f"{' (' + ', '.join(who[:8]) + ')' if who else ''}. SportsLine sheet: {sl_status}. "
             f"SportsLine funnel: {getattr(fetch_picks, 'sl_counts', {})}. Upcoming games with model lines: {len(edges)}. {PAGE}")
+    # price check (log only): best numbers at the sportsbooks, Novig and Kalshi for a few games with lines
+    try:
+        K = get(KALSHI_URL + '?t=' + str(int(time.time()) // 60)); j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NL = j if isinstance(j, list) else (j.get('events') or [])
+        n = 0
+        for d in (0, 1):
+            for g in get(AN_LINES.format((now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d'))).get('games') or []:
+                if n >= 4 or g.get('status') != 'scheduled' or not spread(g, 15): continue
+                T = {t['id']: t for t in g['teams']}; h = T[g['home_team_id']]
+                print('PRICES', T[g['away_team_id']]['location'], '@', h['location'], '| home side:', best_prices(g, h, True, K, NL)); n += 1
+        print('PRICES kalshi ncaab games', sum(1 for x in K.get('games') or [] if x.get('league') == 'ncaab'), '| novig ncaab events', len(NL))
+    except Exception as e: print('PRICES check failed', e)
     ok = post(hook, text)
     print(text); print('posted' if ok else 'POST FAILED')
     sys.exit(0 if ok else 1)

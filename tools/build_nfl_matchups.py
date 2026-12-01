@@ -41,6 +41,65 @@ def team_games(d):
     return g.dropna(subset=list(MET))
 
 
+# Season team stats and ranks for the NFL Team Grades page's team panel (Aidan, Dec 1 2026: "I just want their team stats and rankings").
+# Raw season numbers per team on offense and on defense (what it allowed), ranked 1-32 (1 = best), plus the opponent-adjusted rank for the
+# play stats rated above. Same play filter as team_games (runs and dropbacks with an EPA); points from nflverse's final scores.
+TS_COLS = ['game_id', 'season', 'week', 'posteam', 'defteam', 'play_type', 'pass', 'epa', 'yards_gained', 'sack', 'success',
+           'interception', 'fumble_lost', 'third_down_converted', 'third_down_failed']
+TS_GOOD = {'ppg': True, 'ypp': True, 'epa': True, 'rush_epa': True, 'pass_epa': True, 'sr': True, 'expl': True, 'stuff': False,
+           'sack_rate': False, 'to_pg': False, 'third': True, 'plays': None, 'pass_rate': None}
+
+
+def team_stats(wd, Y, R, t):
+    f = os.path.join(wd, f'pbp_{Y}.parquet'); d = pd.read_parquet(f, columns=TS_COLS)
+    d = d[(d.season == Y) & d.play_type.isin(['pass', 'run']) & d.epa.notna() & d.posteam.notna()].copy()
+    for c in ('posteam', 'defteam'): d[c] = d[c].replace(FR)
+    p = d['pass'] == 1; r = ~p
+    d['re'] = d.epa.where(r); d['pe'] = d.epa.where(p)
+    d['ex'] = ((r & (d.yards_gained >= 10)) | (p & (d.yards_gained >= 20))).astype(float)
+    d['st'] = (d.yards_gained <= 0).where(r).astype(float); d['sk'] = d.sack.fillna(0).where(p); d['p'] = p.astype(float)
+    d['to'] = d.interception.fillna(0) + d.fumble_lost.fillna(0); d['t3'] = d.third_down_converted.fillna(0); d['t3n'] = d.third_down_converted.fillna(0) + d.third_down_failed.fillna(0)
+    gp = os.path.join(wd, 'games.csv')
+    gm = pd.read_csv(gp if os.path.exists(gp) else 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv', low_memory=False)
+    gm = gm[(gm.season == Y) & gm.home_score.notna()]
+    for c in ('home_team', 'away_team'): gm[c] = gm[c].replace(FR)
+    pf = pd.concat([gm[['home_team', 'home_score', 'away_score']].set_axis(['team', 'pf', 'pa'], axis=1), gm[['away_team', 'away_score', 'home_score']].set_axis(['team', 'pf', 'pa'], axis=1)])
+    pts = pf.groupby('team').agg(gp=('pf', 'size'), pf=('pf', 'mean'), pa=('pa', 'mean'))
+    def side(k):
+        g = d.groupby(k)
+        out = pd.DataFrame({'ypp': g.yards_gained.mean(), 'epa': g.epa.mean(), 'rush_epa': g.re.mean(), 'pass_epa': g.pe.mean(), 'sr': g.success.mean(),
+                            'expl': g.ex.mean(), 'stuff': g.st.mean(), 'sack_rate': g.sk.mean(), 'pass_rate': g.p.mean(),
+                            'third': g.t3.sum() / g.t3n.sum().clip(lower=1), 'to_n': g.to.sum(), 'n': g.size(), 'games': g.game_id.nunique()})
+        out['to_pg'] = out.to_n / out.games; out['plays'] = out.n / out.games
+        return out
+    O, D = side('posteam'), side('defteam')
+    O['ppg'] = pts.pf; D['ppg'] = pts.pa
+    ADJ = {'rush_epa': 'rush_epa', 'pass_epa': 'pass_epa', 'expl': 'expl', 'stuff': 'stuff', 'sack': None}
+    def rank(df, k, defense):
+        good = TS_GOOD[k]
+        if good is None: return {}
+        asc = (good is False) != defense          # offense: higher is better unless the stat is bad; defense flips it
+        return {tm: i + 1 for i, tm in enumerate(df[k].sort_values(ascending=asc).index)}
+    def adj_rank(m, sd):
+        v = R[m][sd]; good = MET[m]; key = (lambda x: -v[x]) if (good is True) == (sd == 'o') else (lambda x: v[x])
+        return {tm: i + 1 for i, tm in enumerate(sorted(t, key=key))}
+    AR = {(m, sd): adj_rank(m, sd) for m in ('rush_epa', 'pass_epa', 'expl', 'stuff', 'sr_rush', 'sr_pass') for sd in ('o', 'd')}
+    teams = {}
+    for tm in sorted(set(O.index) & set(D.index)):
+        e = {'gp': int(pts.gp.get(tm, 0))}
+        for which, df in (('off', O), ('def', D)):
+            u = {}
+            for k in TS_GOOD:
+                v = df.at[tm, k] if k in df.columns else None
+                if v is None or pd.isna(v): continue
+                rk = rank(df.dropna(subset=[k]), k, which == 'def')
+                u[k] = {'v': round(float(v), 4), **({'rank': rk[tm]} if rk else {})}
+                if k in ('rush_epa', 'pass_epa', 'expl', 'stuff'): u[k]['adj_rank'] = AR[(k, 'o' if which == 'off' else 'd')][tm]
+            e[which] = u
+        teams[tm] = e
+    return teams
+
+
 def rate(L, shrink=4.0):
     t = sorted(set(L.posteam) | set(L.defteam)); ix = {k: i for i, k in enumerate(t)}; n = len(t)
     A = np.zeros((len(L), 2 * n + 2)); r = np.arange(len(L))
@@ -119,7 +178,7 @@ def main():
                'updated': today.isoformat(), 'fbs_teams': len(t), 'pool': 'NFL',
                # spread of results around closing lines, 2023-26: margin, game total, team total
                'sd': {'margin': SD[0], 'total': SD[1], 'team_total': SD[2]},
-               'note': NOTE, 'games': games}, open(out, 'w'), separators=(',', ':'))
+               'note': NOTE, 'games': games, 'teams': team_stats(wd, Y, R, t)}, open(out, 'w'), separators=(',', ':'))
     print(len(games), 'games written of', len(model.get('games', [])), '| through week', int(G.week.max()))
 
 

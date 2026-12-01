@@ -69,13 +69,8 @@ h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:upp
 .tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
 .tp-head .tl{width:34px;height:34px}
 .tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
-.tp-box{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
-.tp-box h5{margin:0 0 6px;font-family:var(--cond);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
-.tp-box p{margin:2px 0}
-table.mu{font-size:13.5px} table.mu th,table.mu td{white-space:normal;vertical-align:top;position:static;background:none}
-.e{font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.04em;padding:0 6px;border-radius:6px;background:var(--chip)}
-.e.up{background:color-mix(in srgb,var(--good) 30%,var(--chip));color:var(--fg)} .e.dn{background:color-mix(in srgb,var(--bad) 30%,var(--chip));color:var(--fg)}
+table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
+@media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:34%} table.ts .rk{min-width:2.5em} table.ts thead th{font-size:11px;letter-spacing:.04em;white-space:normal}} table.ts th,table.ts td{position:static;background:none;padding:5px 6px} table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
 .simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
 .simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 </style>
@@ -115,7 +110,7 @@ table.mu{font-size:13.5px} table.mu th,table.mu td{white-space:normal;vertical-a
 
   <section class="card" id="p-grades">
     <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or QB" aria-label="Search"><span class="hint" id="gCount"></span></div>
-    <p class="hint" style="margin:-4px 0 8px">Tap a team for its game this week: model line, win chance, total, injuries and the unit-vs-unit matchup.</p>
+    <p class="hint" style="margin:-4px 0 8px">Tap a team for its season stats and rankings, offense and defense.</p>
     <div class="scroll"><table id="gTable"></table></div>
   </section>
   <section class="card" id="p-spreads" hidden>
@@ -215,68 +210,33 @@ function drawGrades(){
     {k:'qb',h:'QB'}, {k:'note',h:'Note',f:r=>`<span class="hint">${esc(r.note)}</span>`}
   ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
 }
-// ---------- Team panel (Aidan, Dec 1 2026: "clicking on a team in team grades pulls up relevant info such as what's in Matchup (info only)") ----------
-// Tap a row: a panel opens under it with this week's game from bets.csv / totals.csv, the injuries behind the team's number
-// (injury_detail.csv) and the unit-vs-unit matchup from nfl_matchups.json (the same file and wording as the Line Shop's Matchup panel).
+// ---------- Team panel (Aidan, Dec 1 2026: tap a team for "their team stats and rankings") ----------
+// Season stats from nfl_matchups.json "teams" (built by tools/build_nfl_matchups.py from nflverse play-by-play and final scores):
+// offense and defense (what it allowed), each ranked 1-32 with 1 = best; "adj" = rank after adjusting for the opponents faced.
 let OPEN_TEAM = null, MU = null;
 const ordn = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
-function muTable(x, away, home){
-  const BETTER = {rush_epa:1, pass_epa:1, expl:1, stuff:-1, sack:-1};
-  const edge = (u, k) => { const sdv = (MU.msd || {})[k]; if (!u || !sdv) return ''; const z = BETTER[k] * (u.proj - u.avg) / sdv;
-    const v = Math.abs(z) < 0.35 ? ['', 'Even'] : z > 0 ? ['up', z >= 1 ? 'Big edge offense' : 'Edge offense'] : ['dn', z <= -1 ? 'Big edge defense' : 'Edge defense'];
-    return `<span class="e ${v[0]}">${v[1]}</span>`; };
-  const cell = (u, f, lbl, k) => u ? `${esc(lbl)} O ${ordn(u.o_rank)} vs D ${ordn(u.d_rank)} · ${edge(u, k)}<br><span class="hint">projected ${f(u.proj)} (NFL avg ${f(u.avg)})</span>` : '';
-  const ep = v => (v>0?'+':'') + v.toFixed(2) + ' EPA/play', pc = v => (100*v).toFixed(1) + '%', yd = v => v.toFixed(2) + ' yds/pass';
-  const row = (lbl, k, f) => `<tr><th>${lbl}</th><td>${cell(x.away_off[k], f, away, k)}</td><td>${cell(x.home_off[k], f, home, k)}</td></tr>`;
-  const pr = u => `${Math.round(100*u.pass_rate.proj)}% pass <span class="hint">(usually ${Math.round(100*u.pass_rate.own)}%)</span>`;
-  return `<div class="scroll"><table class="mu"><thead><tr><th></th><th>${logo(away)}${esc(away)} offense</th><th>${logo(home)}${esc(home)} offense</th></tr></thead><tbody>
-    ${row('Rushing', 'rush_epa', ep)}${row('Passing', 'pass_epa', ep)}${row('Explosive plays', 'expl', pc)}${row('Run stuffs', 'stuff', pc)}${row('Sacks', 'sack', yd)}
-    <tr><th>Play mix</th><td>${pr(x.away_off)}</td><td>${pr(x.home_off)}</td></tr>
-    <tr><th>Pace</th><td>${x.away_off.plays.proj.toFixed(0)} plays</td><td>${x.home_off.plays.proj.toFixed(0)} plays <span class="hint">(NFL avg ${x.home_off.plays.avg.toFixed(0)})</span></td></tr></tbody></table></div>
-    <p class="hint" style="margin:4px 0 0">Ranks are out of ${MU.fbs_teams || 32} teams, adjusted for opponents (offense: 1st = best; defense: 1st = best at stopping it). Run stuffs and sacks: the offense rank is how rarely it allows them, the defense rank is how often it makes them. Explosive plays are runs of 10+ and passes of 20+; passing counts sacks and scrambles.</p>`;
-}
+const TS_ROWS = [
+  ['ppg', 'Points per game', v => v.toFixed(1)], ['ypp', 'Yards per play', v => v.toFixed(2)], ['epa', 'EPA per play', v => (v>0?'+':'') + v.toFixed(3)],
+  ['rush_epa', 'Rushing EPA per play', v => (v>0?'+':'') + v.toFixed(3)], ['pass_epa', 'Passing EPA per dropback', v => (v>0?'+':'') + v.toFixed(3)],
+  ['sr', 'Success rate', v => (100*v).toFixed(1) + '%'], ['third', '3rd-down conversions', v => (100*v).toFixed(1) + '%'],
+  ['expl', 'Explosive plays', v => (100*v).toFixed(1) + '%'], ['stuff', 'Runs stuffed', v => (100*v).toFixed(1) + '%'],
+  ['sack_rate', 'Sack rate', v => (100*v).toFixed(1) + '%'], ['to_pg', 'Turnovers per game', v => v.toFixed(2)],
+  ['plays', 'Plays per game', v => v.toFixed(1)], ['pass_rate', 'Pass rate', v => (100*v).toFixed(1) + '%']
+];
+const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
+  if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
+  const c = u.rank <= 8 ? 'up' : u.rank >= 25 ? 'down' : '';
+  return `<td class="n">${f(u.v)} <b class="rk ${c}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
 function teamPanel(team){
   const g = G.find(r => r.team === team); if (!g) return '';
-  const game = S.find(r => r.matchup.split('@').map(x => x.trim()).includes(team));
   let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · QB ${esc(g.qb)}</span>
     <span class="hint">team rating ${pm(g.team_rating)}, QB adj ${pm(g.qb_adj)}, injuries ${pm(g.injuries)}</span></div>`;
-  if (g.note) h += `<p class="hint" style="margin:0 0 8px">${esc(g.note)}</p>`;
-  const boxes = [];
-  if (!game){
-    boxes.push(`<div class="tp-box"><h5>This week</h5><p>No game in this week's model file (bye week).</p></div>`);
-  } else {
-    const [a, hm] = game.matchup.split('@').map(x => x.trim()), isHome = hm === team, opp = isHome ? a : hm;
-    const mh = num(game.model_home), kh = num(game.market_home), og = G.find(r => r.team === opp);
-    const ph = mh == null ? null : PHI(mh / 11.1), pTeam = ph == null ? null : (isHome ? ph : 1 - ph);
-    const sdm = (MU && MU.sd && MU.sd.margin) || 12.3, sdt = (MU && MU.sd && MU.sd.total) || 13.0;
-    const pHomeCov = mh == null || kh == null ? null : 1 - PHI((kh - mh) / sdm);
-    const teamLine = kh == null ? null : (isHome ? -kh : kh), pCov = pHomeCov == null ? null : (isHome ? pHomeCov : 1 - pHomeCov);
-    const ln = v => v === 0 ? 'PK' : (v > 0 ? '+' + v : String(v));
-    const dt = new Date(game.date + 'T12:00:00').toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
-    let b = `<div class="tp-box"><h5>This week · ${esc(dt)}</h5>
-      <p>${isHome ? 'vs' : 'at'} ${logo(opp)}<b>${esc(opp)}</b>${og ? ` <span class="hint">(grade ${esc(og.grade)}, #${esc(og.rank)}, ${esc(og.record)}, QB ${esc(isHome ? game.away_qb : game.home_qb)})</span>` : ''}</p>
-      <p>Model: <b>${esc(fav(game, 'model_home'))}</b> · Market: <b>${esc(fav(game, 'market_home'))}</b></p>`;
-    if (pTeam != null) b += `<p>Win chance: <b>${Math.round(100 * pTeam)}%</b> ${esc(team)} · ${Math.round(100 * (1 - pTeam))}% ${esc(opp)}</p>`;
-    if (pCov != null) b += `<p>${esc(team)} ${esc(ln(teamLine))} covers <b>${Math.round(100 * pCov)}%</b> <span class="hint">(model at the market line)</span></p>`;
-    b += `<p>Model side: ${grade(game.grade)} <b>${esc(game.side)} ${esc(sgn(num(game.line)))}</b>, gap ${esc(game.gap)}</p>`;
-    const lg = M.find(r => r.matchup === game.matchup && String(r.week) === String(game.week));
-    if (lg) b += `<p class="hint">Logged model bet: ${esc(lg.side)} ${esc(sgn(num(lg.line)))} (${esc(lg.grade)}) on ${esc(lg.logged)}</p>`;
-    const t = O.find(r => r.matchup === game.matchup);
-    if (t){
-      const mt = num(t.model_total), kt = num(t.market_total), pO = mt == null || kt == null ? null : 1 - PHI((kt - mt) / sdt);
-      const pr = isHome ? [t.proj_home, t.proj_away] : [t.proj_away, t.proj_home];
-      b += `<p>Total: model <b>${esc(t.model_total)}</b>, market ${esc(t.market_total)}${pO == null ? '' : ` · over ${Math.round(100 * pO)}%`} ${t.grade ? grade(t.grade) + ' ' + esc(t.side) : ''}</p>
-        <p class="hint">Projected score: ${esc(team)} ${esc(pr[0])}, ${esc(opp)} ${esc(pr[1])}${t.weather ? ' · ' + esc(t.weather) : ''}${t.home_field ? ` · home field ${esc(t.home_field)} pts` : ''}</p>`;
-    }
-    b += `<p class="hint">Win chance from the model margin (spread / 11.1, as on This week); cover and over chances use how results have landed around closing lines. Information only.</p></div>`;
-    boxes.push(b);
-    const x = MU && MU.games ? MU.games.find(z => z.away === a && z.home === hm) : null;
-    if (x) boxes.push(`<div class="tp-box" style="grid-column:1/-1"><h5>Matchup (info only)</h5>${muTable(x, a, hm)}<p class="hint" style="margin:4px 0 0">${esc(MU.note || '')} Through week ${esc(MU.through_week)}, updated ${esc(MU.updated || '')}.</p></div>`);
-  }
-  const inj = INJ.filter(r => r.team === team).sort((p, q) => +p.points - +q.points).slice(0, 6);
-  boxes.splice(1, 0, `<div class="tp-box"><h5>Injuries ${pm(g.injuries)}</h5>${inj.length ? inj.map(r => `<p><b>${esc(r.player)}</b> <span class="hint">${esc(r.grp)}, Madden ${esc(r.madden)}</span> ${pm(r.points)}<br><span class="hint">${esc(INJ_ST[r.status] || r.status)}, ${Math.round(100 * +r.chance_to_play)}% to play</span></p>`).join('') : '<p class="hint">Nobody counted this week.</p>'}
-    <p class="hint">Points per player before the model's weight; the full list is on the Injuries tab.</p></div>`);
-  return h + `<div class="tp-grid">${boxes.join('')}</div>`;
+  const ts = MU && MU.teams && MU.teams[team];
+  if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
+  const rows = TS_ROWS.map(([k, lbl, f]) => { const o = ts.off && ts.off[k], d = ts.def && ts.def[k];
+    return `<tr><th>${lbl}</th>${tsCell(o, f)}${tsCell(d, f)}</tr>`; }).join('');
+  return h + `<div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season through week ${esc(MU.through_week)}, ${esc(ts.gp)} games. Defense = what it allowed. Ranks are out of 32, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks and turnovers); <i>adj</i> is the rank after adjusting for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks and scrambles; turnovers = interceptions + lost fumbles.</p>`;
 }
 function openTeam(team, keep){
   const tb = $('#gTable tbody'); if (!tb) return;

@@ -11,7 +11,7 @@ Explosive = a run of 10+ yards or a pass of 20+. Run stuff = a run for no gain o
 import json, sys, os, subprocess, datetime
 import numpy as np, pandas as pd
 
-MET = {'rush_epa': True, 'pass_epa': True, 'sr_rush': True, 'sr_pass': True, 'pass_rate': None,
+MET = {'epa': True, 'rush_epa': True, 'pass_epa': True, 'sr_rush': True, 'sr_pass': True, 'pass_rate': None,
        'plays': None, 'expl': True, 'stuff': False, 'sack': False}
 FR = {'STL': 'LA', 'SD': 'LAC', 'OAK': 'LV', 'LAR': 'LA', 'JAC': 'JAX'}
 COLS = ['game_id', 'season', 'week', 'posteam', 'defteam', 'home_team', 'rush', 'pass', 'epa', 'yards_gained', 'sack', 'success', 'play_type', 'location']
@@ -34,7 +34,7 @@ def team_games(d):
     d['ex'] = ((r & (d.yards_gained >= 10)) | (p & (d.yards_gained >= 20))).astype(float)
     d['st'] = (d.yards_gained <= 0).where(r).astype(float); d['sy'] = np.where(d.sack == 1, -d.yards_gained, 0.); d['p'] = p.astype(float)
     g = d.groupby(['season', 'week', 'game_id', 'posteam', 'defteam', 'home_team', 'location'], as_index=False).agg(
-        rush_epa=('re', 'mean'), pass_epa=('pe', 'mean'), sr_rush=('rs', 'mean'), sr_pass=('ps', 'mean'), pass_rate=('p', 'mean'),
+        epa=('epa', 'mean'), rush_epa=('re', 'mean'), pass_epa=('pe', 'mean'), sr_rush=('rs', 'mean'), sr_pass=('ps', 'mean'), pass_rate=('p', 'mean'),
         plays=('p', 'size'), expl=('ex', 'mean'), stuff=('st', 'mean'), sy=('sy', 'sum'), db=('p', 'sum'))
     g['sack'] = g.sy / g.db.clip(lower=1)
     g['ha'] = np.where(g.location == 'Neutral', 0, np.where(g.posteam == g.home_team, 1, -1))
@@ -83,7 +83,7 @@ def team_stats(wd, Y, R, t):
     def adj_rank(m, sd):
         v = R[m][sd]; good = MET[m]; key = (lambda x: -v[x]) if (good is True) == (sd == 'o') else (lambda x: v[x])
         return {tm: i + 1 for i, tm in enumerate(sorted(t, key=key))}
-    AR = {(m, sd): adj_rank(m, sd) for m in ('rush_epa', 'pass_epa', 'expl', 'stuff', 'sr_rush', 'sr_pass') for sd in ('o', 'd')}
+    AR = {(m, sd): adj_rank(m, sd) for m in ('epa', 'rush_epa', 'pass_epa', 'expl', 'stuff', 'sr_rush', 'sr_pass') for sd in ('o', 'd')}
     teams = {}
     for tm in sorted(set(O.index) & set(D.index)):
         e = {'gp': int(pts.gp.get(tm, 0))}
@@ -94,8 +94,10 @@ def team_stats(wd, Y, R, t):
                 if v is None or pd.isna(v): continue
                 rk = rank(df.dropna(subset=[k]), k, which == 'def')
                 u[k] = {'v': round(float(v), 4), **({'rank': rk[tm]} if rk else {})}
-                if k in ('rush_epa', 'pass_epa', 'expl', 'stuff'): u[k]['adj_rank'] = AR[(k, 'o' if which == 'off' else 'd')][tm]
+                if k in ('epa', 'rush_epa', 'pass_epa', 'expl', 'stuff'): u[k]['adj_rank'] = AR[(k, 'o' if which == 'off' else 'd')][tm]
             e[which] = u
+        e['overall'] = {'off': AR[('epa', 'o')][tm], 'def': AR[('epa', 'd')][tm],
+                        'off_v': round(float(R['epa']['o'][tm] + R['epa']['mu']), 4), 'def_v': round(float(R['epa']['d'][tm] + R['epa']['mu']), 4)}
         teams[tm] = e
     return teams
 

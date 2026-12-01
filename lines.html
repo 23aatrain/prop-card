@@ -1167,8 +1167,14 @@ function matchupPanel(g, m, league = 'ncaaf'){
 // (cbb-grades.html, rebuilt by the daily 10:01 AM run), so it's always the same numbers as that page. ----------
 const cbbN = s => String(s||'').toLowerCase().replace(/&/g,'and').replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st').replace(/[^a-z0-9]/g,'');
 // exact names only (same rule as CBB Team Grades): 'Texas' must not match 'Texas State'
-const cbbTm = (t, x) => { if (!t) return false; const fx = cbbN(x); if (!fx) return false; const fn = String(t.full_name||''), dn = String(t.display_name||'');
-  const school = dn && fn.endsWith(dn) ? fn.slice(0, fn.length - dn.length) : ''; return [t.location, t.display_name, t.full_name, t.abbr, t.short_name, school].some(v => cbbN(v) === fx); };
+// model-page name -> other names Action Network uses for the same school
+const CBB_ALIAS = Object.fromEntries(Object.entries({'UAlbany':['Albany','University at Albany'],'Seattle U':['Seattle'],'IU Indianapolis':['IU Indy','IUPUI'],
+  'Massachusetts':['UMass'],'South Carolina Upstate':['USC Upstate'],'American University':['American'],'Long Island University':['LIU'],
+  'UT Martin':['Tennessee-Martin'],'Miami':['Miami (FL)','Miami FL'],'Nicholls':['Nicholls State'],'Grambling':['Grambling State'],
+  'Hawai\'i':['Hawaii'],'Loyola Chicago':['Loyola (IL)'],'FDU':['Fairleigh Dickinson'],'Miami (OH)':['Miami OH','Miami (Ohio)'],
+  'UConn':['Connecticut'],'Sam Houston':['Sam Houston State'],'App State':['Appalachian State'],'Ole Miss':['Mississippi']}).map(([k, v]) => [cbbN(k), v.map(cbbN)]));
+const cbbTm = (t, x) => { if (!t) return false; const fx = cbbN(x); if (!fx) return false; const fxs = [fx, ...(CBB_ALIAS[fx] || [])]; const fn = String(t.full_name||''), dn = String(t.display_name||'');
+  const school = dn && fn.endsWith(dn) ? fn.slice(0, fn.length - dn.length) : ''; return [t.location, t.display_name, t.full_name, t.abbr, t.short_name, school].some(v => fxs.includes(cbbN(v))); };
 let CBB_LOGOS = null; const cbbLogoMemo = new Map();
 function cbbLogo(t){ if (!t || !CBB_LOGOS) return null; if (cbbLogoMemo.has(t.id)) return cbbLogoMemo.get(t.id);
   const k = Object.keys(CBB_LOGOS).find(n => cbbTm(t, n)); const f = k ? CBB_LOGOS[k] : null; cbbLogoMemo.set(t.id, f); return f; }

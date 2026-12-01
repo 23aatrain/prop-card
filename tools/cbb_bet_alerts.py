@@ -299,6 +299,9 @@ def main(sp, op):
         if opn and abs(opn[0]) < 20 and abs(model - opn[0]) >= 4: kind, ln_ = 'open', opn[0]
         elif cur and abs(cur[0]) < 20 and abs(model - cur[0]) >= 5: kind, ln_ = 'current', cur[0]
         if not kind: continue
+        # NO NOVEMBER BETS (Aidan, Dec 1 2026): 4+ edges vs the opener lost in November in both seasons tested, so games in November
+        # (ET date) get no alerts; model lines now use month weights (Torvik heavier in Nov-Dec and March, his model in Jan-Feb).
+        if str(m.get('date', ''))[5:7] == '11': continue
         found += 1
         side_home = model < ln_
         side = m['home'] if side_home else m['away']

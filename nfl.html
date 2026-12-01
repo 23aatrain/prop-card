@@ -49,6 +49,8 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 #status{margin:0;font-size:13.5px;color:var(--muted)}
 #status.warn{color:var(--warn)}
 .slips{display:flex;flex-direction:column;gap:14px}
+.done{margin:28px 0 8px}
+.done h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;margin:0 0 12px;letter-spacing:.02em}
 .slip{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;min-width:0;overflow:hidden;transition:box-shadow .25s,border-color .25s}
 .slip::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--line)}
 .slip.live{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--glow)} .slip.live::before{background:var(--accent)}
@@ -227,6 +229,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
   </header>
   <div class="slips" id="slips"></div>
   <section class="pg" id="pregame" aria-label="Pre-game board" hidden></section>
+  <!-- Nov 30 2026 (Aidan): "put the pregame board above bets from games that already happened". Bets on final games render here, below the board. -->
+  <section class="done" id="doneWrap" aria-label="Finished games" hidden><h2>Finished games</h2><div class="slips" id="slipsDone"></div></section>
   <section class="past" id="past" aria-label="Past weeks"></section>
   <footer>
     <span>Live stats come from ESPN and refresh every 30 seconds. The tick mark on each bar is the line.</span>
@@ -754,7 +758,7 @@ function evalPick(p) {
 }
 
 function render() {
-  const slips = $('slips'), meta = $('meta'); slips.textContent = ''; meta.textContent = '';
+  const slips = $('slips'), done = $('slipsDone'), meta = $('meta'); slips.textContent = ''; done.textContent = ''; meta.textContent = ''; $('doneWrap').hidden = true;
   if (!feed) { $('status').textContent = feedErr ? "Couldn't load this week's bets. Retrying." : "Loading this week's bets…"; $('status').className = feedErr ? 'warn' : ''; return; }
   $('title').textContent = feed.week ? 'Week ' + feed.week + ' card' : "This week's card";
   const picks = allPicks(), ev = picks.map(evalPick), folds = lsGet(FOLD_KEY, {});
@@ -780,6 +784,7 @@ function render() {
   const order = ev.map((e, i) => i).sort((a, b) => { const k = e => e.state === 'in' ? 0 : e.state === 'pre' ? 1 : 2; return k(ev[a]) - k(ev[b]) || String((ev[a].g || {}).date || '').localeCompare(String((ev[b].g || {}).date || '')); });
   for (const i of order) {
     const p = picks[i], e = ev[i], g = e.g, fk = betKey(p);
+    const slips = e.state === 'post' ? (($('doneWrap').hidden = false), done) : $('slips');   // finished games go below the pre-game board
     const folded = fk in folds ? folds[fk] : e.state !== 'in';   // live bets open, upcoming and finals folded, unless you've toggled it
     const a = h('article', 'slip ' + (e.res === 'win' ? 'win' : e.res === 'loss' ? 'loss' : e.state === 'in' ? 'live' : '') + (folded ? ' fold' : '') + (p.local ? ' added' : ''));
     a.dataset.k = fk;
@@ -907,12 +912,13 @@ async function syncUnlogged() {
 }
 async function tick() { await syncUnlogged(); if (feed) { const ps = allPicks(); await loadNFL(ps.length ? ps.map(p => p.date) : [new Date().toISOString().slice(0, 10)]); loadMarket(ps); } render(); }
 // Fold / unfold a bet card by tapping its top row; the choice is remembered on this device.
-$('slips').addEventListener('click', ev => {
+const onFold = ev => {
   const row = ev.target.closest('.slip .game'); if (!row || ev.target.closest('a')) return;
   const a = row.closest('.slip'), k = a.dataset.k, f = !a.classList.contains('fold'), folds = lsGet(FOLD_KEY, {});
   a.classList.toggle('fold', f); folds[k] = f; const ks = Object.keys(folds); if (ks.length > 150) delete folds[ks[0]]; lsSet(FOLD_KEY, folds);
   const b = row.querySelector('.foldbtn'); if (b) { b.setAttribute('aria-expanded', String(!f)); b.setAttribute('aria-label', (f ? 'Show' : 'Hide') + ' details'); }
-});
+};
+$('slips').addEventListener('click', onFold); $('slipsDone').addEventListener('click', onFold);
 async function start() {
   loadHeadshots().then(() => { render(); document.dispatchEvent(new Event('nfl-bets-changed')); });
   await Promise.all([loadFeed(), loadWhy()]); render(); loadPast(); await tick();
@@ -1001,7 +1007,7 @@ start();
   }
   window.celebrateSlip = celebrate;
   function after() {
-    const slips = [...document.querySelectorAll('#slips .slip')], seen = new Map();
+    const slips = [...document.querySelectorAll('#slips .slip, #slipsDone .slip')], seen = new Map();
     slips.forEach((s, i) => {
       const k = keyOf(s), p = prev.get(k), n = nums(s).map(numVal), win = winOf(s), loss = lossOf(s);
       const total = s.classList.contains('lu') ? numVal(s.querySelector('.price .odds')) : null;
@@ -1020,7 +1026,7 @@ start();
     document.querySelectorAll('#meta b').forEach((b, j) => { const v = numVal(b), pv = prev.get('meta' + j); if (!RM.matches && first && !isNaN(v) && /^\d+$/.test(b.textContent.trim())) roll(b, 0, v); else if (pv != null) roll(b, pv, v); seen.set('meta' + j, v); });
     prev.clear(); seen.forEach((v, k) => prev.set(k, v));
     if (slips.length) first = false;
-    if (location.hash === '#demo' && !after.demoed && slips.length) { after.demoed = true; slips.forEach((s, i) => setTimeout(() => { const cur = document.querySelectorAll('#slips .slip')[i]; if (cur) celebrate(cur); }, 1500 + i * 1600)); }
+    if (location.hash === '#demo' && !after.demoed && slips.length) { after.demoed = true; slips.forEach((s, i) => setTimeout(() => { const cur = document.querySelectorAll('#slips .slip, #slipsDone .slip')[i]; if (cur) celebrate(cur); }, 1500 + i * 1600)); }
   }
   // Run after every render() of the page.
   const wrap = () => { if (typeof render === 'function' && !render.__anim) { const r = render; render = function () { const out = r.apply(this, arguments); try { after(); } catch (e) { console.warn("anim", e); } return out; }; render.__anim = true; } };

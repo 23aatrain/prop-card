@@ -1012,7 +1012,7 @@ async function render(){
 
 
 // ---------- your team-grade models (CFB Team Grades -> cfb_model.json, NFL Team Grades -> nfl_model.json) ----------
-const MODELS = {}, MODEL_FILE = { ncaaf: 'cfb_model.json', nfl: 'nfl_model.json' }, MODEL_LB = { ncaaf: 'CFB', nfl: 'NFL' };
+const MODELS = {}, MODEL_FILE = { ncaaf: 'cfb_model.json', nfl: 'nfl_model.json', ncaab: 'cbb-grades.html' }, MODEL_LB = { ncaaf: 'CFB', nfl: 'NFL', ncaab: 'CBB' };
 let MATCHUPS = null; const MU_ALL = {}, MU_FILE = { ncaaf: 'cfb_matchups.json', nfl: 'nfl_matchups.json' };
 async function loadModel(){
   await Promise.all(Object.entries(MU_FILE).map(async ([lg, f]) => { if (MU_ALL[lg]) return; try{ MU_ALL[lg] = await getJSON(f + '?t=' + Date.now()); }catch(e){ MU_ALL[lg] = {games: []}; } }));
@@ -1020,14 +1020,16 @@ async function loadModel(){
   await loadLogos();
   await Promise.all(Object.entries(MODEL_FILE).map(async ([lg, f]) => {
     if (MODELS[lg]) return;
-    try{ MODELS[lg] = await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
+    try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
   }));
   return MODELS;
 }
 // Nov 28 2026 (Aidan): bet grades, the same A-D scales as his Team Grades pages, from the gap at today's line.
 // CFB: spreads A 7+, B 5+, C 3+ (CFB Team Grades); totals A 10+, B 7+, C 4+. NFL: A 5+, B 3+, C 1.5+ (nfl-data/tiers.csv, total_tiers.csv).
-const GRADE_CUT = { ncaaf: { spread: [7, 5, 3], total: [10, 7, 4] }, nfl: { spread: [5, 3, 1.5], total: [5, 3, 1.5] } };
-const betGrade = (league, market, gap) => { const c = (GRADE_CUT[league] || {})[market]; if (!c || gap == null || gap <= 0) return '';
+// CBB (Dec 1 2026): spreads A 7+, B 5+, C 3+, no grade on spreads of 20+ (CBB Team Grades); totals ungraded (no edge in its backtest).
+const GRADE_CUT = { ncaaf: { spread: [7, 5, 3], total: [10, 7, 4] }, nfl: { spread: [5, 3, 1.5], total: [5, 3, 1.5] }, ncaab: { spread: [7, 5, 3] } };
+const betGrade = (league, market, gap, line) => { const c = (GRADE_CUT[league] || {})[market]; if (!c || gap == null || gap <= 0) return '';
+  if (league === 'ncaab' && line != null && Math.abs(line) >= 20) return '';
   return gap >= c[0] ? 'A' : gap >= c[1] ? 'B' : gap >= c[2] ? 'C' : 'D'; };
 const grChip = g => g ? `<span class="gr ${g}" title="Model grade ${g} (same scale as your Team Grades page)">${g}</span>` : '';
 const lineLabel = lg => lg === 'ncaaf' ? 'Tuesday' : 'at model run';
@@ -1056,8 +1058,10 @@ const nflAbbr = t => { if (!t) return null; for (const nm of [t.full_name, t.dis
   const a = String(t.abbr || '').toUpperCase(), b = NFL_AB[a] || a; return Object.values(NFL_NICK).includes(b) ? b : null; };
 const tlogo = (t, league, cls = 'tlg') => {
   if (league === 'nfl'){ const a = nflAbbr(t); return a ? `<img class="${cls} nfl" src="logos/nfl/${a}.png" alt="" loading="lazy">` : ''; }
+  if (league === 'ncaab'){ const f = cbbLogo(t); return f ? `<img class="${cls}" src="cbb-data/logos/${f}" alt="" loading="lazy">` : ''; }
   if (league !== 'ncaaf') return ''; const f = logoFile(t); return f ? `<img class="${cls}" src="logos/${f}" alt="" loading="lazy">` : ''; };
 function findModel(g, league){
+  if (league === 'ncaab') return findCbbModel(g);
   const M = MODELS[league || 'ncaaf']; if (!M || !M.games) return null;
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
   return M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)) || null;
@@ -1079,10 +1083,11 @@ const fmtSideAb = (g, homeLine) => { const home = g.teams.find(t=>t.id===g.home_
   if (homeLine == null || isNaN(homeLine)) return '—';
   if (homeLine === 0) return 'PK'; return homeLine < 0 ? `${home.abbr} ${homeLine}` : `${away.abbr} -${homeLine}`; };
 function modelGame(g, m, league){
+  if (league === 'ncaab') return cbbModelGame(g, m);
   const c = consensus(g), rows = [], leans = [];
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
   const agree = (same, gap) => gap < 0.5 || same == null ? '' : same ? '<span class="mt-ok">SportsLine agrees</span>' : '<span class="anti">SportsLine disagrees</span>';
-  const lean = (lbl, txt, gap, extra) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(betGrade(league, lbl.toLowerCase(), gap))}<span class="${gap >= 3 ? 'mt-pick flag' : 'mt-pick'}">${txt}</span><span class="mt-gap${gap >= 3 ? ' big' : ''}">gap ${gap.toFixed(1)}</span>${extra.filter(Boolean).map(x=>`<span class="mt-note">${x}</span>`).join('')}</div>`;
+  const lean = (lbl, txt, gap, extra) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(betGrade(league, lbl.toLowerCase(), gap, lbl === 'Spread' ? consensus(g).home : null))}<span class="${gap >= 3 ? 'mt-pick flag' : 'mt-pick'}">${txt}</span><span class="mt-gap${gap >= 3 ? ' big' : ''}">gap ${gap.toFixed(1)}</span>${extra.filter(Boolean).map(x=>`<span class="mt-note">${x}</span>`).join('')}</div>`;
   if (c.home != null && m.model_home != null){
     const diff = c.home - m.model_home;                       // >0: market has home less favored than model -> home is the model side
     const side = diff > 0 ? home : away, sideLine = diff > 0 ? c.home : -c.home, gap = Math.abs(diff);
@@ -1121,6 +1126,7 @@ const ncdf = z => { const t = 1/(1+0.2316419*Math.abs(z)), d = 0.3989423*Math.ex
   const p = d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274)))); return z > 0 ? 1-p : p; };
 const pct = p => Math.round(100*p) + '%';
 function matchupPanel(g, m, league = 'ncaaf'){
+  if (league === 'ncaab') return cbbMatchup(g, m);
   MATCHUPS = MU_ALL[league] || {games: []}; const POOL = MATCHUPS.pool || 'FBS';
   const x = findMatchup(g); if (!x) return '';
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id), N = MATCHUPS.fbs_teams || 136;
@@ -1157,6 +1163,102 @@ function matchupPanel(g, m, league = 'ncaaf'){
   }
   return `<details class="model" style="margin-top:8px"><summary><b>Matchup</b> (info only)</summary>${html}<p class="hint" style="margin:6px 0 0">${esc(MATCHUPS.note || '')} Updated ${esc(MATCHUPS.updated || '')}.</p></details>`;
 }
+// ---------- Dec 1 2026 (Aidan): CBB model + matchup in the Line Shop, like CFB. Read straight from the CBB Team Grades page
+// (cbb-grades.html, rebuilt by the daily 10:01 AM run), so it's always the same numbers as that page. ----------
+const cbbN = s => String(s||'').toLowerCase().replace(/&/g,'and').replace(/\bsaint\b/g,'st').replace(/\bstate\b/g,'st').replace(/[^a-z0-9]/g,'');
+// exact names only (same rule as CBB Team Grades): 'Texas' must not match 'Texas State'
+const cbbTm = (t, x) => { if (!t) return false; const fx = cbbN(x); if (!fx) return false; const fn = String(t.full_name||''), dn = String(t.display_name||'');
+  const school = dn && fn.endsWith(dn) ? fn.slice(0, fn.length - dn.length) : ''; return [t.location, t.display_name, t.full_name, t.abbr, t.short_name, school].some(v => cbbN(v) === fx); };
+let CBB_LOGOS = null; const cbbLogoMemo = new Map();
+function cbbLogo(t){ if (!t || !CBB_LOGOS) return null; if (cbbLogoMemo.has(t.id)) return cbbLogoMemo.get(t.id);
+  const k = Object.keys(CBB_LOGOS).find(n => cbbTm(t, n)); const f = k ? CBB_LOGOS[k] : null; cbbLogoMemo.set(t.id, f); return f; }
+async function loadCbbModel(){
+  try{ CBB_LOGOS = await getJSON('cbb-data/logos.json'); }catch(e){ CBB_LOGOS = {}; }
+  const html = await (await fetch('cbb-grades.html?t=' + Date.now(), {cache: 'no-store'})).text();
+  const i = html.indexOf('const D='), j = html.indexOf('};\n', i); if (i < 0 || j < 0) throw new Error('CBB grades data not found');
+  const D = JSON.parse(html.slice(i + 8, j + 1)), G = D.g;
+  const byT = Object.fromEntries(G.map(x => [x.t, x]));
+  const avgO = G.reduce((s,x)=>s+x.o,0)/G.length, avgP = G.reduce((s,x)=>s+x.p,0)/G.length;
+  const sdOf = k => { const v = G.map(x=>x[k]), mu = v.reduce((a,b)=>a+b,0)/v.length; return Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/v.length); };
+  const rank = (k, asc) => { const r = {}; [...G].sort((a,b)=>asc ? a[k]-b[k] : b[k]-a[k]).forEach((x,n)=>r[x.t]=n+1); return r; };
+  // the blend's average miss in the backtest -> spread of results around the model line (normal: sd = 1.2533 x average miss)
+  const ss = (D.b && D.b.seasons) || [], mae = ss.length ? ss.reduce((s,x)=>s+(x.mae_bl||0),0)/ss.length : 8.9;
+  return { cbb: true, updated: D.m.asof, hca: D.m.hca, torvik: D.m.torvik, byT, avgO, avgP, N: G.length, games: D.u,
+    sdO: sdOf('o'), sdD: sdOf('d'), sdP: sdOf('p'), rk: { o: rank('o'), d: rank('d', true), p: rank('p'), g: rank('g') },
+    sd: { margin: +(1.2533*mae).toFixed(1), total: 16, team_total: 10 } };
+}
+// the model's game, turned around to Action Network's home/away (neutral-site games can be listed the other way)
+function findCbbModel(g){
+  const M = MODELS.ncaab; if (!M || !M.games) return null;
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const x = M.games.find(u => (cbbTm(home, u.h) && cbbTm(away, u.a)) || (cbbTm(home, u.a) && cbbTm(away, u.h))); if (!x) return null;
+  const flip = !cbbTm(home, x.h), H = M.byT[flip ? x.a : x.h], A = M.byT[flip ? x.h : x.a], f = v => v == null ? null : flip ? -v : v;
+  const m = { cbb: true, model_home: f(x.lm), mine_home: f(x.mi), tv_home: f(x.tv), tue_home: f(x.ln), tue_total: x.tot, neutral: !!x.n,
+    venue: x.venue, city: x.city, H, A, home_field: x.n ? 0 : M.hca };
+  if (H && A && m.model_home != null){
+    const poss = H.p + A.p - M.avgP, hp = H.o + A.d - M.avgO, ap = A.o + H.d - M.avgO, tot = poss * (hp + ap) / 100, margin = -m.model_home;
+    m.poss = +poss.toFixed(1); m.ppp_home = hp; m.ppp_away = ap;
+    m.model_total = +tot.toFixed(1); m.proj_home = +((tot + margin)/2).toFixed(1); m.proj_away = +((tot - margin)/2).toFixed(1);
+  }
+  return m;
+}
+function cbbModelGame(g, m){
+  const c = consensus(g), rows = [], leans = [];
+  const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const lean = (lbl, txt, gap, grade, extra) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(grade)}<span class="${gap >= 4 ? 'mt-pick flag' : 'mt-pick'}">${txt}</span><span class="mt-gap${gap >= 4 ? ' big' : ''}">gap ${gap.toFixed(1)}</span>${extra.filter(Boolean).map(x=>`<span class="mt-note">${x}</span>`).join('')}</div>`;
+  const f1 = v => v == null ? '—' : esc(fmtSideAb(g, +(+v).toFixed(1)));
+  if (m.model_home != null){
+    rows.push(`<tr><th>Spread</th><td class="mt-m">${f1(m.model_home)}</td><td>${f1(m.mine_home)}</td><td>${f1(m.tv_home)}</td><td>${f1(m.tue_home)}</td><td class="mt-now">${c.home == null ? '—' : esc(fmtSideAb(g, c.home))}</td></tr>`);
+    if (c.home != null){
+      const diff = c.home - m.model_home, side = diff > 0 ? home : away, sideLine = diff > 0 ? c.home : -c.home, gap = Math.abs(diff);
+      const homeSide = diff > 0, by = v => v == null ? null : ((c.home - v > 0) === homeSide);
+      const mi = by(m.mine_home), tv = by(m.tv_home);
+      const both = gap < 0.5 || mi == null || tv == null ? '' : mi && tv ? '<span class="mt-ok">your model and Torvik both agree</span>' : mi ? '<span class="anti">Torvik disagrees</span>' : tv ? '<span class="anti">your model alone disagrees</span>' : '<span class="anti">both disagree</span>';
+      const mv = m.tue_home != null && c.home !== m.tue_home ? `line moved ${fmtLine('spread', +(c.home - m.tue_home).toFixed(1))} on ${esc(home.abbr)} since this morning` : '';
+      leans.push(lean('Spread', `${esc(side.display_name)} ${esc(fmtLine('spread', sideLine))}`, gap, betGrade('ncaab', 'spread', gap, c.home), [both, Math.abs(c.home) >= 20 ? 'no grade on spreads of 20+' : '', mv]));
+    }
+  }
+  if (m.model_total != null){
+    rows.push(`<tr><th>Total</th><td class="mt-m">${m.model_total}</td><td></td><td></td><td>${m.tue_total ?? '—'}</td><td class="mt-now">${c.total ?? '—'}</td></tr>`);
+    if (c.total != null){ const d = m.model_total - c.total; leans.push(lean('Total', `${d > 0 ? 'Over' : 'Under'} ${c.total}`, Math.abs(d), '', ['reference only: the model total has no edge'])); }
+  }
+  let html = rows.length ? `<table class="mt"><thead><tr><th></th><th>Model</th><th>Mine</th><th>Torvik</th><th>This AM</th><th>Now</th></tr></thead><tbody>${rows.join('')}</tbody></table>` : '';
+  html += leans.length ? `<div class="mt-leans">${leans.join('')}</div>` : '';
+  const tp = teamProj(g, m, 'ncaab'), tc = ttConsensus(g);
+  if (tp){
+    const tr = (t, proj) => { const mk = tc[t.id]; const d = mk == null ? null : proj - mk, gap = d == null ? 0 : Math.abs(d);
+      return `<tr><th>${esc(t.display_name)}</th><td class="mt-m">${proj}</td><td class="mt-now">${mk ?? '—'}</td><td>${d == null ? '' : `<span class="${gap >= 4 ? 'flag' : ''}">${d > 0 ? 'Over' : 'Under'} by ${gap.toFixed(1)}</span>`}</td></tr>`; };
+    html += `<table class="mt mt-tt"><thead><tr><th>Team totals</th><th>Model</th><th>Now</th><th>Lean</th></tr></thead><tbody>${tr(away, tp.away)}${tr(home, tp.home)}</tbody></table>`;
+  }
+  html += `<p class="hint mt-foot">${m.neutral ? `Neutral site${m.venue ? ' (' + esc(m.venue) + (m.city ? ', ' + esc(m.city) : '') + ')' : ''}: no home court in the model line.` : `Home court in the model line: ${MODELS.ncaab.hca.toFixed(1)} points for ${esc(home.display_name)}.`} Bet rule from the backtest: 4+ points off the opener, 5+ off the close.</p>`;
+  return html;
+}
+function cbbMatchup(g, m){
+  const M = MODELS.ncaab; if (!m || !m.H || !m.A) return '';
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id), A = m.A, H = m.H, N = M.N;
+  const ord = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+  // offense vs defense: how far the projected points per 100 sits from the D1 average, in units of how much offenses differ
+  const edge = proj => { const z = (proj - M.avgO) / M.sdO; const v = Math.abs(z) < 0.35 ? ['', 'Even'] : z > 0 ? ['up', z >= 1 ? 'Big edge offense' : 'Edge offense'] : ['dn', z <= -1 ? 'Big edge defense' : 'Edge defense'];
+    return `<span class="e ${v[0]}">${v[1]}</span>`; };
+  const unit = (O, D, proj, oT, dT) => `${esc(oT)} O ${ord(M.rk.o[O.t])} (${O.o.toFixed(1)}) vs ${esc(dT)} D ${ord(M.rk.d[D.t])} (${D.d.toFixed(1)}) · ${edge(proj)}<br><span class="hint">projected ${proj.toFixed(1)} pts/100 (D1 avg ${M.avgO.toFixed(1)})</span>`;
+  const tm = (X, t) => `${esc(t.display_name)} <span class="hint">${X.w}-${X.l} · grade ${X.g.toFixed(1)} (${ord(M.rk.g[X.t])})${X.c ? ' · ' + esc(X.c) : ''}</span>`;
+  const fast = p => p - M.avgP >= M.sdP ? 'fast' : M.avgP - p >= M.sdP ? 'slow' : 'average';
+  let html = `<table class="mu"><thead><tr><th></th><th>${tm(A, away)}</th><th>${tm(H, home)}</th></tr></thead><tbody>
+    <tr><th>Scoring</th><td>${unit(A, H, m.ppp_away, away.abbr, home.abbr)}</td><td>${unit(H, A, m.ppp_home, home.abbr, away.abbr)}</td></tr>
+    <tr><th>Tempo</th><td>${A.p.toFixed(1)} poss/40 (${ord(M.rk.p[A.t])}, ${fast(A.p)})</td><td>${H.p.toFixed(1)} poss/40 (${ord(M.rk.p[H.t])}, ${fast(H.p)})</td></tr>
+    <tr><th>Projected</th><td>${m.proj_away} pts</td><td>${m.proj_home} pts <span class="hint">(${m.poss} possessions; D1 avg ${M.avgP.toFixed(1)})</span></td></tr>
+    <tr><th>Ratings</th><td>Mine ${A.mi.toFixed(1)} · Torvik ${A.tv == null ? '–' : A.tv.toFixed(1)}</td><td>Mine ${H.mi.toFixed(1)} · Torvik ${H.tv == null ? '–' : H.tv.toFixed(1)}</td></tr></tbody></table>
+    <p class="hint" style="margin:2px 0 6px">Offense and defense are points per 100 possessions, adjusted for opponent and venue; ranks are out of ${N} D1 teams (offense: 1st = scores the most; defense: 1st = allows the fewest). Projected score splits the model total by the model line.</p>`;
+  const c = consensus(g), tc = ttConsensus(g), sd = M.sd, out = [];
+  if (c.home != null && m.model_home != null){ const pHome = 1 - ncdf((-c.home - (-m.model_home)) / sd.margin);
+    out.push(`${esc(home.display_name)} ${esc(fmtLine('spread', c.home))} covers ${pct(pHome)} · ${esc(away.display_name)} ${esc(fmtLine('spread', -c.home))} covers ${pct(1-pHome)}`); }
+  if (c.total != null && m.model_total != null){ const pO = 1 - ncdf((c.total - m.model_total) / sd.total); out.push(`Over ${c.total}: ${pct(pO)} · Under: ${pct(1-pO)}`); }
+  for (const [t, proj] of [[away, m.proj_away], [home, m.proj_home]]){ const mk = tc[t.id]; if (mk == null || proj == null) continue;
+    const pO = 1 - ncdf((mk - proj) / sd.team_total); out.push(`${esc(t.display_name)} team total over ${mk}: ${pct(pO)} · under: ${pct(1-pO)}`); }
+  if (out.length) html += `<div><b>Model odds at today's lines</b></div><div>${out.join('<br>')}</div>
+    <p class="hint" style="margin:4px 0 0">Spreads use how far results landed from the blend line in the six-season backtest (about ${sd.margin} points either way); totals and team totals use a rough ${sd.total} and ${sd.team_total} points, since the model total hasn't been backtested for that. About 52.4% is break-even at −110.</p>`;
+  return `<details class="model" style="margin-top:8px"><summary><b>Matchup</b> (info only)</summary>${html}<p class="hint" style="margin:6px 0 0">From your CBB Team Grades page, ${esc(M.updated)} run${M.torvik ? '' : ' (Torvik unavailable that run)'}.</p></details>`;
+}
 // Projected points for each team: CFB uses the model's own team projections; NFL (no totals model) splits the market total by the model spread
 function teamProj(g, m, league){
   if (m.proj_home != null && m.proj_away != null) return { home: m.proj_home, away: m.proj_away, how: 'model' };
@@ -1185,7 +1287,7 @@ function modelBet(g, m, bet, league){
   if (bet.market === 'spread'){
     const fair = bet.side === g.home_team_id ? m.model_home : -m.model_home;    // model's line for the bet team
     const edge = bet.line - fair, slFair = m.sl_home == null ? null : (bet.side === g.home_team_id ? m.sl_home : -m.sl_home);
-    return `<div class="model">${grChip(betGrade(league, 'spread', edge))}Your ${LB} model makes this team ${esc(fmtLine('spread', +fair.toFixed(1)))}${slFair==null?'':` (SportsLine ${esc(fmtLine('spread', slFair))})`}: ` +
+    return `<div class="model">${grChip(betGrade(league, 'spread', edge, bet.line))}Your ${LB} model makes this team ${esc(fmtLine('spread', +fair.toFixed(1)))}${slFair==null?'':` (SportsLine ${esc(fmtLine('spread', slFair))})`}: ` +
       (edge >= 0 ? `<span class="${edge>=3?'flag':''}">${edge.toFixed(1)} points of value at ${esc(fmtLine('spread', bet.line))}</span>` : `<span class="anti">${(-edge).toFixed(1)} points against you at ${esc(fmtLine('spread', bet.line))}; the model is on the other side</span>`) +
       (slFair==null ? '' : (bet.line - slFair >= 0 ? ' · SportsLine agrees' : ' · <span class="anti">SportsLine disagrees</span>')) + '</div>';
   }
@@ -1201,6 +1303,7 @@ function modelBet(g, m, bet, league){
 }
 const modelFoot = lg => { const M = MODELS[lg]; if (!M || !M.updated) return '';
   return lg === 'nfl' ? `<p class="hint">NFL model numbers are from your NFL Team Grades page (${esc(M.label||'')}, ${M.updated} run; it reruns when injury news comes out). Information only: neither the spread model nor the over/under model has beaten closing lines in its backtest.</p>`
+    : lg === 'ncaab' ? `<p class="hint">CBB model numbers are from your CBB Team Grades page (${esc(M.updated)} morning run; the model line is the 50/50 blend of your model and Torvik). Spreads: the backtested edge is against the opener (4+ rule); totals are information only (46–50% against closing totals).</p>`
     : `<p class="hint">CFB model numbers are from your CFB Team Grades page (Week ${M.week}, ${M.updated} run). Information only: the model hasn't proven an edge.</p>`; };
 
 // ---------- game board (every line for one game) ----------
@@ -1397,7 +1500,7 @@ async function openGame(league, gameId){
   body.innerHTML = `<div class="row" style="justify-content:space-between"><div class="game">${esc(LEAGUE_NAME[league])} · ${esc(gameLabel(g))}</div><button class="x" id="dlgClose" aria-label="Close">×</button></div>
     <h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} ${g.ufc ? 'vs' : '@'} ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2>
     ${(await loadPlaced(league), placedFor(g, league)).map(p => `<p class="mine" style="margin:0 0 6px">You already bet this game: ${esc(placedTxt(p))}</p>`).join('')}${Date.now() >= Date.parse(g.start_time) ? '<p class="err" style="margin:0 0 6px">This game has started, so these are live in-game prices. Your bets keep the prices from before kickoff.</p>' : ''}<p class="legend">Green = best price at the most common line. Outlined = a better line than most books. Tap any price to add that bet to your list. Novig and Kalshi "main" is their line closest to even money (all their alt lines show on your bets). Novig prices are the ask with no fee; Kalshi prices are the ask plus its trading fee. Neither shows depth.${nvNote?' '+esc(nvNote):''}</p>
-    ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades for this week.</p>` : ''); })()}
+    ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] || league === 'ncaab' ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades ${league === 'ncaab' ? 'run for today' : 'for this week'}.</p>` : ''); })()}
     ${apk}
     ${g.ufc ? '' : tbl('Spread','sA','sH',away.display_name,home.display_name)}
     ${tbl(g.ufc ? 'Total rounds' : 'Total','tO','tU','Over','Under')}
@@ -1466,7 +1569,7 @@ async function renderGames(){
       const m = MODEL_FILE[lg] && !begun ? findModel(g, lg) : null;
       if (m){ const sg = c.home!=null ? Math.abs(c.home - m.model_home) : 0, tg = c.total!=null && m.model_total!=null ? Math.abs(m.model_total - c.total) : 0;
         // Nov 28 2026: grade A-C shown on the games list (D = no edge, left off)
-        const sgr = betGrade(lg, 'spread', sg), tgr = betGrade(lg, 'total', tg);
+        const sgr = betGrade(lg, 'spread', sg, c.home), tgr = betGrade(lg, 'total', tg);
         if (sgr && sgr !== 'D') tags.push(`<span class="tag${sgr === 'A' || sgr === 'B' ? ' good' : ''}">Spread ${grChip(sgr)}gap ${sg.toFixed(1)}</span>`);
         if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`); }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)

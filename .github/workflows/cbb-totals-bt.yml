@@ -1,0 +1,13 @@
+name: CBB totals backtest (one-off)
+on:
+  push:
+    branches: [cbb-totals-bt]
+permissions:
+  contents: read
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/totals/probe.py

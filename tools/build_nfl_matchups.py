@@ -99,7 +99,44 @@ def team_stats(wd, Y, R, t):
         e['overall'] = {'off': AR[('epa', 'o')][tm], 'def': AR[('epa', 'd')][tm],
                         'off_v': round(float(R['epa']['o'][tm] + R['epa']['mu']), 4), 'def_v': round(float(R['epa']['d'][tm] + R['epa']['mu']), 4)}
         teams[tm] = e
+    st = special_teams(wd, Y)
+    for tm in teams:
+        if tm in st: teams[tm]['st'] = st[tm]
     return teams
+
+
+# Special teams for the team panel (Aidan, Dec 1 2026). nflverse play-by-play: on kickoffs posteam is the receiving team, on punts,
+# field goals and extra points it is the kicking team, and EPA is always from posteam's side, so a team's special-teams EPA is
+# its EPA as posteam minus its opponents' EPA as posteam on those plays. Not used by the spread model.
+ST_COLS = ['game_id', 'season', 'play_type', 'posteam', 'defteam', 'return_team', 'epa', 'kick_distance', 'return_yards', 'touchback',
+           'field_goal_result', 'extra_point_result', 'punt_returner_player_id', 'kickoff_returner_player_name', 'return_touchdown', 'punt_blocked']
+
+
+def special_teams(wd, Y):
+    d = pd.read_parquet(os.path.join(wd, f'pbp_{Y}.parquet'), columns=ST_COLS)
+    d = d[(d.season == Y) & d.play_type.isin(['kickoff', 'punt', 'field_goal', 'extra_point']) & d.posteam.notna()].copy()
+    for c in ('posteam', 'defteam', 'return_team'): d[c] = d[c].replace(FR)
+    gp = pd.concat([d[['game_id', 'posteam']].set_axis(['g', 't'], axis=1), d[['game_id', 'defteam']].set_axis(['g', 't'], axis=1)]).drop_duplicates().groupby('t').size()
+    e = d.dropna(subset=['epa']); epa = (e.groupby('posteam').epa.sum().sub(e.groupby('defteam').epa.sum(), fill_value=0)) / gp
+    fg = d[d.play_type == 'field_goal']; fgp = fg.groupby('posteam').field_goal_result.apply(lambda x: (x == 'made').mean()); fga = fg.groupby('posteam').size()
+    fg50 = fg[fg.kick_distance >= 50].groupby('posteam').field_goal_result.apply(lambda x: f"{int((x == 'made').sum())}/{len(x)}")
+    xp = d[d.play_type == 'extra_point'].groupby('posteam').extra_point_result.apply(lambda x: (x == 'good').mean())
+    pu = d[(d.play_type == 'punt') & d.kick_distance.notna()].copy(); pu['net'] = pu.kick_distance - pu.return_yards.fillna(0) - 20 * pu.touchback.fillna(0)
+    net = pu.groupby('posteam').net.mean()
+    pr = d[(d.play_type == 'punt') & d.punt_returner_player_id.notna()].groupby('return_team').return_yards.mean()
+    kr = d[(d.play_type == 'kickoff') & d.kickoff_returner_player_name.notna() & (d.touchback.fillna(0) == 0)].groupby('return_team').return_yards.mean()
+    krA = d[(d.play_type == 'kickoff') & d.kickoff_returner_player_name.notna() & (d.touchback.fillna(0) == 0)].groupby('defteam').return_yards.mean()
+    prA = d[(d.play_type == 'punt') & d.punt_returner_player_id.notna()].groupby('posteam').return_yards.mean()
+    S = {'st_epa': (epa, True), 'fg_pct': (fgp, True), 'xp_pct': (xp, True), 'punt_net': (net, True), 'kr_avg': (kr, True), 'pr_avg': (pr, True),
+         'kr_allowed': (krA, False), 'pr_allowed': (prA, False)}
+    out = {}
+    for k, (ser, good) in S.items():
+        ser = ser.dropna(); rk = ser.round(4).rank(method='min', ascending=not good).astype(int).to_dict()   # ties share the better rank
+        for tm, v in ser.items(): out.setdefault(tm, {})[k] = {'v': round(float(v), 4), 'rank': rk[tm]}
+    for tm in out:
+        if tm in fga: out[tm]['fga'] = int(fga[tm])
+        if tm in fg50: out[tm]['fg50'] = fg50[tm]
+    return out
 
 
 def rate(L, shrink=4.0):

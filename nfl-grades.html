@@ -69,7 +69,7 @@ h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:upp
 .tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
 .tp-head .tl{width:34px;height:34px}
 .tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
-.ov-tiles{grid-template-columns:repeat(2,minmax(0,150px));margin:0 0 8px}
+.ov-tiles{grid-template-columns:repeat(3,minmax(0,150px));margin:0 0 8px}
 table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
 @media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:34%} table.ts .rk{min-width:2.5em} table.ts thead th{font-size:11px;letter-spacing:.04em;white-space:normal}} table.ts th,table.ts td{position:static;background:none;padding:5px 6px} table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
 .simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
@@ -228,6 +228,15 @@ const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
   if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
   const c = u.rank <= 8 ? 'up' : u.rank >= 25 ? 'down' : '';
   return `<td class="n">${f(u.v)} <b class="rk ${c}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
+function stTable(st){
+  if (!st) return '';
+  const pc = v => (100*v).toFixed(1) + '%', yd = v => v.toFixed(1) + ' yds';
+  const R = [['st_epa', 'Special teams EPA per game', v => (v>0?'+':'') + v.toFixed(2)],
+    ['fg_pct', 'Field goals', v => pc(v) + (st.fga != null ? ` <span class="hint">(${st.fga} att${st.fg50 ? ', 50+: ' + esc(st.fg50) : ''})</span>` : '')],
+    ['xp_pct', 'Extra points', pc], ['punt_net', 'Net punt', yd], ['kr_avg', 'Kick return avg', yd], ['pr_avg', 'Punt return avg', yd],
+    ['kr_allowed', 'Kick return avg allowed', yd], ['pr_allowed', 'Punt return avg allowed', yd]];
+  return `<h3 style="margin:12px 0 4px">Special teams</h3><div class="scroll"><table class="ts"><tbody>${R.filter(([k]) => st[k]).map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(st[k], f)}</tr>`).join('')}</tbody></table></div>`;
+}
 function teamPanel(team){
   const g = G.find(r => r.team === team); if (!g) return '';
   let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · QB ${esc(g.qb)}</span>
@@ -235,11 +244,11 @@ function teamPanel(team){
   const ts = MU && MU.teams && MU.teams[team];
   if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
   if (ts.overall){ const ov = ts.overall, cls = r => r <= 8 ? 'up' : r >= 25 ? 'down' : '';
-    h += `<div class="tiles ov-tiles"><div class="tile"><b class="${cls(ov.off)}">${ordn(ov.off)}</b><span>Overall offense</span></div><div class="tile"><b class="${cls(ov.def)}">${ordn(ov.def)}</b><span>Overall defense</span></div></div>`; }
+    h += `<div class="tiles ov-tiles"><div class="tile"><b class="${cls(ov.off)}">${ordn(ov.off)}</b><span>Overall offense</span></div><div class="tile"><b class="${cls(ov.def)}">${ordn(ov.def)}</b><span>Overall defense</span></div>${ts.st && ts.st.st_epa ? `<div class="tile"><b class="${cls(ts.st.st_epa.rank)}">${ordn(ts.st.st_epa.rank)}</b><span>Special teams</span></div>` : ''}</div>`; }
   const rows = TS_ROWS.map(([k, lbl, f]) => { const o = ts.off && ts.off[k], d = ts.def && ts.def[k];
     return `<tr><th>${lbl}</th>${tsCell(o, f)}${tsCell(d, f)}</tr>`; }).join('');
-  return h + `<div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season through week ${esc(MU.through_week)}, ${esc(ts.gp)} games. Defense = what it allowed. Overall = EPA per play adjusted for the opponents faced (every run and dropback; special teams not included). Ranks are out of 32, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks and turnovers); <i>adj</i> is the rank after adjusting for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks and scrambles; turnovers = interceptions + lost fumbles.</p>`;
+  return h + `<div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>${stTable(ts.st)}
+    <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season through week ${esc(MU.through_week)}, ${esc(ts.gp)} games. Defense = what it allowed. Overall = EPA per play adjusted for the opponents faced (every run and dropback). Special teams = EPA per game on kickoffs, punts, field goals and extra points, both ways (not used by the spread model). Ranks are out of 32, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks and turnovers); <i>adj</i> is the rank after adjusting for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks and scrambles; turnovers = interceptions + lost fumbles.</p>`;
 }
 function openTeam(team, keep){
   const tb = $('#gTable tbody'); if (!tb) return;

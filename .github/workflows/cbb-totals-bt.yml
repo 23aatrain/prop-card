@@ -2,12 +2,19 @@ name: CBB totals backtest (one-off)
 on:
   push:
     branches: [cbb-totals-bt]
+    paths: ['tools/totals/fetch.py', '.github/workflows/cbb-totals-bt.yml']
 permissions:
   contents: read
 jobs:
   bt:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/totals/probe.py
+      - run: python3 tools/totals/fetch.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cbb-totals-data
+          path: out/
+          retention-days: 14

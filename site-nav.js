@@ -19,10 +19,6 @@
     { id: 'cbb', label: 'College BB', icon: '\ud83c\udfc0', pages: [
       { href: 'cbb.html', label: 'Bet card', desc: 'Live CBB bets' },
       { href: 'cbb-grades.html', label: 'Team grades', desc: 'Edges, upcoming games and all D1 grades' } ] },
-    { id: 'nba', label: 'NBA', icon: '\u26f9\ufe0f', pages: [
-      { href: 'nba.html', label: 'Prop card', desc: "Tonight's player props, live" } ] },
-    { id: 'nhl', label: 'NHL', icon: '\ud83c\udfd2', pages: [
-      { href: 'nhl.html', label: 'Prop card', desc: "Tonight's player props, live" } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc-edge.html', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },

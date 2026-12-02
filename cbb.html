@@ -1018,7 +1018,7 @@ tick(); setInterval(tick, 60000);
     if (show != null) { const m = h('div', 'meter'), fill = h('i'), mark = h('u'); fill.style.width = Math.round(show * 100) + '%'; mark.style.left = '50%'; mark.title = 'even chance';
       if (show >= 0.55) fill.style.background = 'var(--win)'; else if (show <= 0.45) fill.style.background = 'var(--loss)'; m.append(fill, mark); box.append(m); }
     const bot = h('div', null); bot.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)';
-    if (p != null) { const e = h('span', null, ''); e.append(h('b', null, Math.round(p * 100) + '%'), ' est. chance to hit' + (live ? ' (on pace' + (p >= 0.5 ? ')' : ': behind)') : '')); e.querySelector('b').style.color = 'var(--fg)'; bot.append(e); }
+    if (p != null) { const e = h('span', null, ''); e.append(h('b', null, Math.round(p * 100) + '%'), ' est. chance to hit' + (live ? (p >= 0.5 ? ' (on pace)' : ' (behind pace)') : '')); e.querySelector('b').style.color = 'var(--fg)'; bot.append(e); }
     if (kp) { const tm = new Date(kp.at); const e = h('span', null, ''); e.append('Kalshi ', h('b', null, Math.round(kp.p * 100) + '%'), ' at your number' + (isNaN(tm) ? '' : ' (' + tm.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET)')); e.querySelector('b').style.color = 'var(--fg)'; bot.append(e); }
     if (bot.childNodes.length) box.append(bot);
     return box;

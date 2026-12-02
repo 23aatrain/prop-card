@@ -328,6 +328,14 @@ function holeSVG(p, yds, L, no) {
     const yc = (b > 1 ? Y(b) - 4 : Y(b)) + Math.min(hgt, k === 'bunker' || k === 'pot' ? 22 : hgt) / 2;
     if (k === 'waste') s += `<path d="${blob(xx, yc, wdt / 2, hgt / 2, .35)}" fill="url(#${id}ws)" stroke="#c9b880" stroke-width="1"/>` + Array.from({ length: Math.max(2, Math.round(hgt / 30)) }, (_, i) => `<circle cx="${(xx + (rnd() - .5) * wdt * .6).toFixed(1)}" cy="${(yc - hgt / 2 + (i + .5) * hgt / Math.max(2, Math.round(hgt / 30))).toFixed(1)}" r="3" fill="#7f9a56" opacity=".85"/>`).join('');
     else if (k === 'mound') s += `<path d="${blob(xx, yc, wdt / 2, hgt / 2, .25)}" fill="url(#${id}mo)" filter="url(#${id}sh)"/><path d="M${xx - wdt / 4} ${yc - hgt / 5} q${wdt / 4} -${hgt / 6} ${wdt / 2} 0" stroke="#c2cf8e" stroke-width="1.4" fill="none" opacity=".7"/>`;
+    else if (k === 'pot' || !greenside) {
+      // fairway bunkers: cut into the fairway's edge, with a grass lip, shadow and rake lines
+      const pot = k === 'pot', rx = pot ? 7 : 15, ry = pot ? 6 : Math.max(9, Math.min(17, hgt / 2 + 3));
+      const ex = pot ? cc + (sd === 'CL' ? -17 : sd === 'CR' ? 17 : 0) : sd === 'L' ? cc - fwW / 2 + 4 : sd === 'R' ? cc + fwW / 2 - 4 : cc, ey = Y((a + b) / 2);
+      s += `<path d="${blob(ex + 1.5, ey + 2.5, rx + 3, ry + 3, .25)}" fill="#163f22" opacity=".55"/><path d="${blob(ex, ey, rx + 2.5, ry + 2.5, .22)}" fill="#3a8a46"/><path d="${blob(ex, ey, rx, ry, .3)}" fill="url(#${id}sd)" stroke="#b9a468" stroke-width="1.2"/>`;
+      s += `<path d="M${(ex - rx * .55).toFixed(1)} ${(ey - ry * .45).toFixed(1)} q${(rx * .55).toFixed(1)} -${(ry * .4).toFixed(1)} ${(rx * 1.1).toFixed(1)} 0" stroke="#fffaf0" stroke-width="1.1" fill="none" opacity=".9"/>`;
+      if (!pot) s += `<path d="M${(ex - rx * .5).toFixed(1)} ${(ey + ry * .1).toFixed(1)} q${(rx * .5).toFixed(1)} 3 ${rx.toFixed(1)} 0 M${(ex - rx * .35).toFixed(1)} ${(ey + ry * .45).toFixed(1)} q${(rx * .35).toFixed(1)} 2.5 ${(rx * .7).toFixed(1)} 0" stroke="#d8c79a" stroke-width=".8" fill="none"/>`;
+    }
     else { const rx = wdt / 2, ry = Math.min(hgt, 22) / 2; s += `<path d="${blob(xx, yc, rx + 2, ry + 2, .3)}" fill="#2a5a33" opacity=".55"/><path d="${blob(xx, yc, rx, ry, .32)}" fill="url(#${id}sd)" stroke="#cbb77c" stroke-width="1"/><path d="M${xx - rx * .55} ${yc - ry * .5} q${rx * .55} -${ry * .45} ${rx * 1.1} 0" stroke="#fffaf0" stroke-width="1" fill="none" opacity=".8"/>`; }
   }
   // green complex

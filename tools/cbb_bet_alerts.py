@@ -10,6 +10,12 @@ also kept in state.json "alerts" so the morning run can log and grade it. Bets a
 units at the best price. Units only on GitHub, no dollar amounts (Aidan, Nov 30 2026).
 Run by .github/workflows/cbb-alerts.yml.
 
+Totals (Aidan, Dec 1 2026: "add it to github. Treat it as same as spread with one unit, and add unit if experts agree"): the totals model
+(tools/totals/model.py, cbb-data/model_totals.json, rebuilt by cbb-totals.yml) is compared with the opening total (book 30). A total bet =
+model 4+ points off the opener, December on, both teams 8+ games, and one of his books still within half a point of the opener (backtest
+2024-25 and 2025-26: 54.2% at the opener, 53.2% half a point worse, 52.1% a point worse, about 50% against the close). 1 unit; 2 when a
+profitable CBB analyst has the same over/under and none has the other side. See totals_alerts().
+
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
        python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
 import json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
@@ -92,6 +98,7 @@ def fetch_picks(now):
     sl_status = 'not set up'
     slc = {'rows': 0, 'ncaab_spread': 0, 'kept_expert': 0, 'parsed': 0, 'game_found': 0}
     games, picks = [], []
+    tot = []   # profitable analysts' full-game over/under picks: (game id, name, 'over' / 'under')
     for d in (0, 1):
         day = (now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d')
         try: j = get(AN_PICKS.format(day))
@@ -104,6 +111,9 @@ def fetch_picks(now):
                 k = users.get(u) or ekey(name)
                 if k not in ok['an']: continue
                 for p in e.get('picks') or []:
+                    if (p.get('game_id') == g['id'] and not p.get('is_live') and p.get('type') in ('over', 'under') and p.get('period') in (None, 'game')
+                            and not (g.get('start_time') and p.get('created_at') and p['created_at'] > g['start_time'])):
+                        tot.append((g['id'], name + ' (AN)', p['type']))
                     if p.get('game_id') != g['id'] or p.get('is_live') or not str(p.get('type', '')).startswith('spread_'): continue
                     if p.get('period') and p['period'] != 'game': continue
                     if g.get('start_time') and p.get('created_at') and p['created_at'] > g['start_time']: continue
@@ -120,7 +130,13 @@ def fetch_picks(now):
             j = get(sl_url + ('&' if '?' in sl_url else '?') + 'action=sl&key=' + urllib.parse.quote(sl_key))
             for p in j.get('picks') or []:
                 slc['rows'] += 1
-                if p.get('league') != 'ncaab' or p.get('market') != 'Point Spread': continue
+                if p.get('league') != 'ncaab': continue
+                if re.sub(r'[^a-z]', '', str(p.get('market') or '').lower()) in ('overunder', 'total', 'totals'):
+                    mt = re.match(r'^\s*(over|under)\s+\d', p.get('pick') or '', re.I)
+                    gt = mt and ekey(p.get('expert')) in ok['sl'] and next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
+                    if gt: tot.append((gt['id'], p['expert'] + ' (SL)', mt.group(1).lower()))
+                    continue
+                if p.get('market') != 'Point Spread': continue
                 slc['ncaab_spread'] += 1
                 if ekey(p.get('expert')) not in ok['sl']: continue
                 slc['kept_expert'] += 1
@@ -137,6 +153,7 @@ def fetch_picks(now):
             sl_status = 'ok'
         except Exception as e: print('SL picks failed', e); sl_status = f'failed ({type(e).__name__})'
     fetch_picks.sl_counts = slc
+    fetch_picks.tot = tot
     return games, picks, sl_status
 
 
@@ -274,6 +291,9 @@ def main(sp, op):
         except Exception as e: print('model lines unavailable', e); ML = []
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
     if not ML:
+        try: totals_alerts(state, now, hook, today, None, None)
+        except Exception as e: print('totals check failed', repr(e))
+        state['updated'] = now.isoformat()
         json.dump(state, open(op, 'w')); print('no upcoming model lines'); return
     games, picks, sl_status = fetch_picks(now)
     board = {}
@@ -356,9 +376,81 @@ def main(sp, op):
                                         best_book=best[0] if best else None, best_line=(best[1] if best else None), best_odds=(best[2] if best else None), site=st, venue=at,
                                         venues=[f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues], with_=with_, against=against))
             sent += 1
+    try: totals_alerts(state, now, hook, today, board, fetch_picks.tot)
+    except Exception as e: print('totals check failed', repr(e))
     state['updated'] = now.isoformat()
     json.dump(state, open(op, 'w'))
     print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
+
+
+TOTALS_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/model_totals.json'
+TOT_EDGE, TOT_REACH = 4.0, 0.5
+
+
+def total_of(g, book, side):
+    ev = ((g.get('markets') or {}).get(str(book)) or {}).get('event') or {}
+    o = next((o for o in ev.get('total') or [] if not o.get('is_live') and o.get('side') == side and o.get('value') is not None), None)
+    return None if o is None else (float(o['value']), o.get('odds'))
+
+
+def totals_alerts(state, now, hook, today, board, tot_picks):
+    """Over/under bets from the totals model (Aidan, Dec 1 2026: "Treat it as same as spread with one unit, and add unit if experts agree").
+    Bet = model total 4+ off the OPENING total (book 30), December on, both teams 8+ games (model_totals.json "ok"), and one of his
+    books still within half a point of the opener: the edge is only against the opener (54.2% there, 52.1% a point worse, ~50% at
+    the close), so a total that has already moved gets no alert. 1 unit; 2 when a profitable CBB analyst agrees and none is against."""
+    try: MT = get(TOTALS_URL + '?t=' + str(int(time.time()) // 60))
+    except Exception:
+        try: MT = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_totals.json')))
+        except Exception as e: print('model totals unavailable', e); return
+    rows = [m for m in MT.get('games') or [] if m.get('ok') and m.get('start') and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now and str(m.get('date', ''))[5:7] != '11']
+    if not rows: print('totals: no eligible upcoming games'); return
+    if board is None:
+        board = {}
+        for d in (0, 1, 2):
+            try:
+                for g in get(AN_LINES.format((now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d'))).get('games') or []: board[g['id']] = g
+            except Exception as e: print('AN lines failed', e)
+    if tot_picks is None:
+        fetch_picks(now); tot_picks = fetch_picks.tot
+    found = moved = sent = 0
+    for m in rows:
+        g = None
+        for x in board.values():
+            T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
+            if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
+        if not g or g.get('status') not in (None, 'scheduled'): continue
+        if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
+        opn = total_of(g, 30, 'over')
+        if not opn or abs(m['total'] - opn[0]) < TOT_EDGE: continue
+        found += 1
+        side = 'over' if m['total'] > opn[0] else 'under'; sg = 1 if side == 'over' else -1
+        offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [total_of(g, b, side)] if v and v[1] is not None and -200 <= v[1] <= 200]
+        offs = sorted([o for o in offs if (o['line'] - opn[0]) * sg <= TOT_REACH + 1e-9], key=lambda o: (o['line'] * sg, -o['odds']))
+        if not offs: moved += 1; continue     # not posted at his books yet, or already more than half a point past the opener
+        on = [(n, t) for gid, n, t in tot_picks if gid == g['id']]
+        with_ = sorted({n for n, t in on if t == side}); against = sorted({n for n, t in on if t != side})
+        units = 2 if with_ and not against else 1
+        key = f"{m['date']}|{m['away']}|{m['home']}|total"
+        prev = state['sent'].get(key); prev_u = prev.get('units', 0) if isinstance(prev, dict) else 0
+        if prev_u >= units: continue
+        best = offs[0]; limit = opn[0] + sg * TOT_REACH
+        tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
+        head = 'UPGRADE: now to win 2 units' if prev_u else f"to win {units} unit{'s' if units > 1 else ''}"
+        text = (f"**CBB total ({head}): {side.capitalize()} {best['line']:g}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
+                f"Model total {m['total']:.1f} vs the opener {opn[0]:g}: edge {abs(m['total'] - opn[0]):.1f} pts.\n"
+                + "Best now: " + ' · '.join(f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs[:4]) + f" (on the {side}).\n"
+                + f"Risk {risk(units, best['odds']):.2f}u to win {units}u at {best['book']}'s {int(best['odds']):+d}.\n"
+                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'}: the edge is against the opener and is gone a point past it.\n"
+                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins.')
+                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
+        if post(hook, text):
+            state['sent'][key] = {'units': units, 'day': today}
+            state['alerts'].append(dict(market='total', day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
+                                        kind='open', side=side.capitalize(), side_line=best['line'], open_total=opn[0], model_total=m['total'], edge=round(abs(m['total'] - opn[0]), 1),
+                                        units=units, upgrade=bool(prev_u), best_book=best['book'], best_line=best['line'], best_odds=best['odds'],
+                                        venues=[f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs], with_=with_, against=against))
+            sent += 1
+    print(f'totals: {len(rows)} eligible games; {found} edges vs the opener; {moved} not bettable within {TOT_REACH} of the opener; {len(tot_picks)} analyst over/unders; {sent} alerts sent')
 
 
 def test_alert():

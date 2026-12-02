@@ -1,0 +1,187 @@
+lined games 26475
+== A. model vs CLOSING total, all seasons (ex Feb 2022 bad lines)
+  edge 2-4 o                          2533-2511   50.2%   -208.3u  roi  -4.1% 
+  edge 2-4 u                          1440-1421   50.3%   -111.9u  roi  -3.9% 
+  edge 2-4 both                       3973-3932   50.3%   -320.2u  roi  -4.1% 
+  edge 4-6 o                          1075-1195   47.4%   -217.7u  roi  -9.6% 
+  edge 4-6 u                           511-537    48.8%    -72.5u  roi  -6.9% 
+  edge 4-6 both                       1586-1732   47.8%   -290.2u  roi  -8.7% 
+  edge 6-8 o                           445-421    51.4%    -16.5u  roi  -1.9% 
+  edge 6-8 u                           170-176    49.1%    -21.5u  roi  -6.2% 
+  edge 6-8 both                        615-597    50.7%    -37.9u  roi  -3.1% 
+  edge 8-+ o                           250-257    49.3%    -29.7u  roi  -5.9% 
+  edge 8-+ u                           115-141    44.9%    -36.5u  roi -14.2% 
+  edge 8-+ both                        365-398    47.8%    -66.2u  roi  -8.7% 
+  2022 edge 4+ vs close                523-491    51.6%    -15.5u  roi  -1.5% 
+  2023 edge 4+ vs close                483-449    51.8%     -9.9u  roi  -1.1% 
+  2024 edge 4+ vs close                488-482    50.3%    -38.4u  roi  -4.0% 
+  2025 edge 4+ vs close                460-574    44.5%   -155.8u  roi -15.1% 
+  2026 edge 4+ vs close                612-731    45.6%   -174.6u  roi -13.0% 
+games with opener 10318 avg |close-open| 1.86
+== B. model vs OPENING total (2024-25 on), graded at the opener
+  edge 2-4 o                          1080-1026   51.3%    -44.2u  roi  -2.1% 
+  edge 2-4 u                           499-482    50.9%    -28.4u  roi  -2.9% 
+  edge 2-4 both                       1579-1508   51.1%    -72.5u  roi  -2.4% 
+  edge 4-6 o                           438-411    51.6%    -12.8u  roi  -1.5% 
+  edge 4-6 u                           153-143    51.7%     -3.9u  roi  -1.3% 
+  edge 4-6 both                        591-554    51.6%    -16.7u  roi  -1.5% 
+  edge 6-8 o                           115-128    47.3%    -23.5u  roi  -9.7% 
+  edge 6-8 u                            39-47     45.3%    -11.5u  roi -13.4% 
+  edge 6-8 both                        154-175    46.8%    -35.0u  roi -10.6% 
+  edge 8-+ o                            89-66     57.4%    +14.9u  roi  +9.6% 
+  edge 8-+ u                            37-33     52.9%     +0.6u  roi  +0.9% 
+  edge 8-+ both                        126-99     56.0%    +15.5u  roi  +6.9% 
+  2025 edge 3+ vs open                 770-739    51.0%    -39.0u  roi  -2.6% CLV +0.97
+  2025 edge 5+ vs open                 261-232    52.9%     +5.3u  roi  +1.1% CLV +1.50
+  2026 edge 3+ vs open                 712-687    50.9%    -39.7u  roi  -2.8% CLV +1.13
+  2026 edge 5+ vs open                 243-257    48.6%    -36.1u  roi  -7.2% CLV +1.21
+  by month, edge 4+ vs open:
+  month 11                             308-339    47.6%    -59.0u  roi  -9.1% CLV +0.53
+  month 12                             134-116    53.6%     +5.8u  roi  +2.3% CLV +1.73
+  month 01                             181-160    53.1%     +4.5u  roi  +1.3% CLV +1.32
+  month 02                             106-83     56.1%    +13.4u  roi  +7.1% CLV +1.77
+  month 03                             139-127    52.3%     -0.6u  roi  -0.2% CLV +1.77
+== line move: opener -> close
+  move 1-2 follow move at CLOSE       1615-1525   51.4%    -56.8u  roi  -1.8% 
+  move 1-2 follow move at OPEN        1715-1438   54.4%   +121.1u  roi  +3.8% 
+  move 2-3 follow move at CLOSE       1071-1015   51.3%    -41.4u  roi  -2.0% 
+  move 2-3 follow move at OPEN        1189-902    56.9%   +178.9u  roi  +8.6% 
+  move 3-99 follow move at CLOSE      1388-1175   54.2%    +86.8u  roi  +3.4% 
+  move 3-99 follow move at OPEN       1640-926    63.9%   +564.9u  roi +22.0% 
+  slope of (close-open) on (model-open): 0.216 | slope of (actual-open) on (model-open): 0.293
+  slope of (actual-close) on (model-close): 0.029
+== C. tips, tested against the CLOSE (all seasons) and the OPEN (2024-25 on)
+  under when total >= 155 [close]     1588-1633   49.3%   -189.4u  roi  -5.9% 
+  under when total >= 155 [open]       922-910    50.3%    -71.8u  roi  -3.9% 
+  under when total >= 160 [close]      688-694    49.8%    -68.5u  roi  -5.0% 
+  under when total >= 160 [open]       440-418    51.3%    -18.0u  roi  -2.1% 
+  over when total <= 125 [close]       242-223    52.0%     -3.0u  roi  -0.6% 
+  over when total <= 125 [open]         37-30     55.2%     +3.6u  roi  +5.4% 
+  under, all games [close]           13068-13257  49.6%  -1377.0u  roi  -5.2% 
+  under, all games [open]             5102-5192   49.6%   -553.8u  roi  -5.4% 
+  under, November [close]             2776-2734   50.4%   -210.4u  roi  -3.8% 
+  under, November [open]               918-906    50.3%    -71.5u  roi  -3.9% 
+  under, March+ (tourney time) [close]  1704-1643   50.9%    -93.9u  roi  -2.8% 
+  under, March+ (tourney time) [open]   691-691    50.0%    -62.8u  roi  -4.5% 
+  under, neutral site [close]         1652-1513   52.2%    -11.2u  roi  -0.4% 
+  under, neutral site [open]           552-504    52.3%     -2.2u  roi  -0.2% 
+  under: both hot from 3 last 3 gms [close]  1045-1114   48.4%   -164.0u  roi  -7.6% 
+  under: both hot from 3 last 3 gms [open]   419-453    48.1%    -72.1u  roi  -8.3% 
+  over: both cold from 3 last 3 gms [close]   787-817    49.1%   -101.5u  roi  -6.3% 
+  over: both cold from 3 last 3 gms [open]   319-337    48.6%    -47.0u  roi  -7.2% 
+  under: both teams overs last 5 (+15) [close]   796-845    48.5%   -121.4u  roi  -7.4% 
+  under: both teams overs last 5 (+15) [open]   276-291    48.7%    -40.1u  roi  -7.1% 
+  over: both teams unders last 5 (-15) [close]   960-982    49.4%   -109.3u  roi  -5.6% 
+  over: both teams unders last 5 (-15) [open]   420-452    48.2%    -70.2u  roi  -8.0% 
+  over: both teams overs last 5 (+15) [close]   845-796    51.5%    -27.8u  roi  -1.7% 
+  over: both teams overs last 5 (+15) [open]   291-276    51.3%    -11.5u  roi  -2.0% 
+  under: teams slower than last yr, early [close]   353-337    51.2%    -16.1u  roi  -2.3% 
+  under: teams slower than last yr, early [open]   135-125    51.9%     -2.3u  roi  -0.9% 
+  over: teams faster than last yr, early [close]   150-153    49.5%    -16.6u  roi  -5.5% 
+  over: teams faster than last yr, early [open]    60-60     50.0%     -5.5u  roi  -4.5% 
+  under: early conference games [close]  2382-2456   49.2%   -290.5u  roi  -6.0% 
+  under: early conference games [open]   869-876    49.8%    -86.0u  roi  -4.9% 
+  over: big spread 15+ & total<140 [close]   520-513    50.3%    -40.3u  roi  -3.9% 
+  over: big spread 15+ & total<140 [open]   129-111    53.8%     +6.3u  roi  +2.6% 
+  under: big spread 15+ [close]       1750-1883   48.2%   -292.1u  roi  -8.0% 
+  under: big spread 15+ [open]         676-806    45.6%   -191.5u  roi -12.9% 
+  under: tight spread <=3 total>=150 [close]   741-712    51.0%    -38.4u  roi  -2.6% 
+  under: tight spread <=3 total>=150 [open]   430-365    54.1%    +25.9u  roi  +3.3% 
+== D. model edge 4+ vs open, split by extra filters
+  unders only                          229-223    50.7%    -14.8u  roi  -3.3% 
+  overs only                           642-605    51.5%    -21.4u  roi  -1.7% 
+  both teams 8+ games                  552-470    54.0%    +31.8u  roi  +3.1% 
+  either team < 5 games                261-289    47.5%    -51.7u  roi  -9.4% 
+  conference game                      446-366    54.9%    +39.5u  roi  +4.9% 
+  non-conference                       425-462    47.9%    -75.6u  roi  -8.5% 
+  total >= 150                         282-264    51.6%     -7.6u  roi  -1.4% 
+  total < 135                          124-105    54.1%     +7.7u  roi  +3.4% 
+== E. Action Network over/under picks (full game, pre-game), 1 unit risked at the posted price: 12515 picks 2021-11-09 to 2026-11-30
+  everyone: 6434-5999  -147.4u  roi -1.2%
+  all overs: 2777-2644  -122.9u roi -2.3%
+  all unders: 3657-3355  -24.6u roi -0.3%
+  analysts with 50+ graded totals picks (full history, not walk-forward):
+    Babs .                       138-90-0  +35.1u  roi +15.4%
+    Action CBB Model             229-178-1  +30.1u  roi +7.4%
+    Duck                         470-399-3  +26.9u  roi +3.1%
+    Colby Marchio                125-101-3  +13.2u  roi +5.8%
+    Picks Office                 209-177-6  +12.4u  roi +3.2%
+    Anthony Dabbundo             113-92-1  +10.9u  roi +5.3%
+    Three Man Weave              36-23-0  +9.8u  roi +16.6%
+    Steak Friend                 125-103-0  +9.5u  roi +4.2%
+    The Degenerates              72-56-1  +9.3u  roi +7.2%
+    Greg DiNardo                 96-78-0  +9.2u  roi +5.3%
+    Ryan Minion                  70-54-3  +9.0u  roi +7.1%
+    Sean Paul                    43-33-1  +6.0u  roi +7.8%
+    Allan Lem                    90-77-1  +5.1u  roi +3.0%
+    VegasIsMyBitch               62-52-3  +4.7u  roi +4.0%
+    Kody Malstrom                276-247-7  +3.8u  roi +0.7%
+    Scott Rickenbach             42-35-0  +3.3u  roi +4.3%
+    Sean Koerner🔮                31-27-0  +1.1u  roi +1.8%
+    New Owner                    45-40-1  +0.8u  roi +0.9%
+    Anders                       91-82-4  +0.7u  roi +0.4%
+    Cam Is Money                 55-50-1  +0.0u  roi +0.0%
+    Doug Ziefel                  614-554-8  -0.2u  roi -0.0%
+    TipoffLabs                   221-202-3  -2.0u  roi -0.5%
+    The Degenerate               84-82-0  -5.3u  roi -3.2%
+    💰🦡 Jake                      85-84-0  -6.7u  roi -3.9%
+    Jeremiah Rose                125-117-7  -9.8u  roi -3.9%
+    Shane McNichol               50-58-1  -12.4u  roi -11.4%
+    Mike Calabrese               90-96-3  -13.7u  roi -7.2%
+    Sandy Plashkes               53-62-2  -13.9u  roi -11.8%
+    Mjaybrod                     163-164-5  -15.2u  roi -4.6%
+    Collin Whitchurch            91-102-0  -19.4u  roi -10.1%
+    OldSchool0909                42-61-3  -23.1u  roi -21.8%
+    Will Brinson                 82-99-1  -24.4u  roi -13.4%
+    Collin Wilson                122-140-2  -29.4u  roi -11.1%
+    Topper                       276-304-2  -33.3u  roi -5.7%
+    Wags Wins                    307-324-0  -48.8u  roi -7.7%
+    Tyler Shoemaker              1283-1221-6  -52.3u  roi -2.1%
+  walk-forward (judged only on the analyst's totals record before that day):
+    up on 30+ prior totals picks: 2511-2289  -13.9u  roi -0.3%   by season: 2022: +3.8% (354), 2023: -8.2% (575), 2024: -4.6% (745), 2025: +1.8% (770), 2026: +1.4% (1726), 2027: +2.4% (660)
+    up on 50+ prior totals picks: 2294-2093  -13.2u  roi -0.3%   by season: 2022: +2.7% (289), 2023: -8.2% (500), 2024: -4.7% (725), 2025: +1.7% (620), 2026: +1.4% (1639), 2027: +3.2% (640)
+    up on 100+ prior totals picks: 1821-1682  -30.7u  roi -0.9%   by season: 2022: +6.5% (183), 2023: -6.6% (422), 2024: -5.3% (599), 2025: -2.1% (343), 2026: +1.1% (1402), 2027: +1.4% (572)
+  profitable-to-date analysts (50+) crossed with the model (model vs the pick's own number):
+    model agrees by 2+       531-536  -55.4u  roi -5.2%
+    model agrees 0-2         446-378  +26.2u  roi +3.2%
+    model disagrees 0-2      451-400  +9.7u  roi +1.1%
+    model disagrees by 2+    399-390  -26.5u  roi -3.3%
+  all analysts crossed with the model:
+    model agrees by 3+       1080-1039  -61.6u  roi -2.9%
+    model disagrees by 3+    757-686  +9.7u  roi +0.7%
+
+== F. follow-ups (rule candidates, by season)
+  edge4+ dn>=30 gp8+ 2025              282-256    52.4%     +0.4u  roi  +0.1% CLV +1.59
+  edge4+ dn>=30 gp8+ 2026              266-212    55.6%    +29.8u  roi  +6.2% CLV +1.72
+  edge4+ dn>=30 gp8+ all               548-468    53.9%    +30.2u  roi  +3.0% CLV +1.65
+  edge3+ dn>=30 gp8+ 2025              526-489    51.8%    -10.8u  roi  -1.1% CLV +1.21
+  edge3+ dn>=30 gp8+ 2026              503-437    53.5%    +20.3u  roi  +2.2% CLV +1.43
+  edge3+ dn>=30 gp8+ all              1029-926    52.6%     +9.5u  roi  +0.5% CLV +1.31
+  edge5+ dn>=30 gp8+ 2025              143-122    54.0%     +8.0u  roi  +3.0% CLV +2.11
+  edge5+ dn>=30 gp8+ 2026              125-106    54.1%     +7.6u  roi  +3.3% CLV +1.87
+  edge5+ dn>=30 gp8+ all               268-228    54.0%    +15.6u  roi  +3.2% CLV +2.00
+  edge4+ dn>=30 gp8+ OVER 2025         210-191    52.4%     -0.1u  roi  -0.0% CLV +1.43
+  edge4+ dn>=30 gp8+ OVER 2026         201-169    54.3%    +13.7u  roi  +3.7% CLV +1.59
+  edge4+ dn>=30 gp8+ OVER all          411-360    53.3%    +13.6u  roi  +1.8% CLV +1.51
+  edge4+ dn>=30 gp8+ UNDER 2025         72-65     52.6%     +0.5u  roi  +0.3% CLV +2.03
+  edge4+ dn>=30 gp8+ UNDER 2026         65-43     60.2%    +16.1u  roi +14.9% CLV +2.18
+  edge4+ dn>=30 gp8+ UNDER all         137-108    55.9%    +16.5u  roi  +6.8% CLV +2.09
+  same bets graded at CLOSE 2025       257-279    47.9%    -45.4u  roi  -8.5% CLV +1.59
+  same bets graded at CLOSE 2026       247-229    51.9%     -4.5u  roi  -0.9% CLV +1.72
+  same bets graded at CLOSE all        504-508    49.8%    -49.8u  roi  -4.9% CLV +1.65
+  over, spread 15+ 2025                403-354    53.2%    +12.4u  roi  +1.6% CLV +0.55
+  over, spread 15+ 2026                403-322    55.6%    +44.4u  roi  +6.1% CLV +0.70
+  over, spread 15+ all                 806-676    54.4%    +56.7u  roi  +3.8% CLV +0.63
+  over, spread 15+ Nov 2025            194-169    53.4%     +7.4u  roi  +2.0% CLV +0.79
+  over, spread 15+ Nov 2026            154-138    52.7%     +2.0u  roi  +0.7% CLV +0.56
+  over, spread 15+ Nov all             348-307    53.1%     +9.4u  roi  +1.4% CLV +0.68
+  over, spread 15+ Dec on 2025         209-185    53.0%     +5.0u  roi  +1.3% CLV +0.33
+  over, spread 15+ Dec on 2026         249-184    57.5%    +42.4u  roi  +9.8% CLV +0.80
+  over, spread 15+ Dec on all          458-369    55.4%    +47.4u  roi  +5.7% CLV +0.58
+  over, spread 20+ 2025                210-186    53.0%     +4.9u  roi  +1.2% CLV +0.73
+  over, spread 20+ 2026                237-187    55.9%    +28.5u  roi  +6.7% CLV +0.98
+  over, spread 20+ all                 447-373    54.5%    +33.4u  roi  +4.1% CLV +0.86
+games/day avg with rule: 4.3
+2 4 2542 avg move toward model 0.83 moved our way % 58.5 against % 27.9
+4 6 799 avg move toward model 1.42 moved our way % 66.2 against % 19.5
+6 99 237 avg move toward model 2.37 moved our way % 72.2 against % 15.6

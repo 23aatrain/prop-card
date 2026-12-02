@@ -1,0 +1,39 @@
+name: CBB model totals (daily)
+# Aidan, Dec 1 2026: "add it to github. Treat it as same as spread with one unit, and add unit if experts agree".
+# Rebuilds the totals model (tempo x efficiency from ESPN box scores, walk-forward; tools/totals/model.py) and writes
+# cbb-data/model_totals.json for today's and the next two days' games. tools/cbb_bet_alerts.py reads it every 5 minutes.
+on:
+  schedule:
+    - cron: '20 8 * * *'    # 3:20 AM ET, after the night's games are final
+    - cron: '50 16 * * *'   # 11:50 AM ET, picks up schedule changes
+    - cron: '50 21 * * *'   # 4:50 PM ET, before the next day's openers post
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/totals/**', '.github/workflows/cbb-totals.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cbb-totals
+  cancel-in-progress: false
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy
+      - name: Pull this season, rebuild ratings, write model totals
+        run: |
+          mkdir -p /tmp/hist /tmp/data
+          for f in an_games an_picks espn_games; do curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-totals-data/$f.json.gz" -o /tmp/hist/$f.json.gz; done
+          FROM_SEASON=2027 python3 tools/totals/fetch.py
+          python3 tools/totals/merge.py /tmp/hist out /tmp/data
+          TOTALS_OUT=cbb-data/model_totals.json python3 tools/totals/model.py /tmp/data /tmp/games.json
+      - name: Commit
+        run: |
+          git config user.name "cbb-totals-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cbb-data/model_totals.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CBB model totals $(date -u +%FT%RZ)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

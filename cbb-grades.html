@@ -348,7 +348,7 @@ if(window.GH){
  const novigTot=(g,side)=>{if(!PX.novig)return [];const t0=new Date(g.start_time).getTime();
   const e=PX.novig.find(e=>Math.abs(new Date(e.scheduledStart).getTime()-t0)<3*3600e3&&e.awayTeam&&e.homeTeam&&new Set([teamFor(g,e.awayTeam.displayName,e.awayTeam.symbol),teamFor(g,e.homeTeam.displayName,e.homeTeam.symbol)].filter(Boolean)).size===2);
   if(!e)return [];const nv=PX.nvEv[e.eventId];if(nv===undefined){PX.nvEv[e.eventId]=null;loadNovigEv(e.eventId).then(()=>setTimeout(()=>window.__totEdges&&window.__totEdges(),200));return []}if(!nv)return [];
-  const out=[];for(const o of nv.outcomes){if(o.type!=='TOTAL'||o.ask==null||!(o.ask>0&&o.ask<1))continue;const m=/^\s*(over|under)\s+(\d+(?:\.\d+)?)/i.exec(o.desc||'');if(m&&m[1].toLowerCase()===side){const od=centsAm(o.ask);if(od>=-200&&od<=200)out.push({book:'Novig',line:+m[2],odds:od})}}return out};
+  const out=[];for(const o of nv.outcomes){if(o.type!=='TOTAL'||o.ask==null||!(o.ask>0&&o.ask<1))continue;const m=/^\s*(over|under)\s+(\d+(?:\.\d+)?)/i.exec(o.desc||'');if(m&&m[1].toLowerCase()===side){const od=centsAm(o.ask);if(od>=-135&&od<=135)out.push({book:'Novig',line:+m[2],odds:od})}}return out};   // near-even prices only: Novig's far-off alternate totals are thin
  const list=()=>{const now=new Date(),out=[];
   for(const x of U){if(x.tot==null||x.tk==null||!x._g)continue;if(x.st&&new Date(x.st)<=now)continue;
    const card=(window.CARD||[]).filter(c=>isTot(c)&&((nn2(c.home)===nn2(x.h)&&nn2(c.away)===nn2(x.a))||(nn2(c.home)===nn2(x.a)&&nn2(c.away)===nn2(x.h))));
@@ -381,7 +381,7 @@ if(window.GH){
   if(!L.length){el.innerHTML=head+'<p class="mut">No total edges with a bettable price right now. Totals that have moved more than half a point past the opener are not listed.</p>';return}
   el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model total</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
    const lim=e.limit==null?'':`${e.limit} or ${e.side==='Over'?'lower':'higher'}`;
-   const all=e.offs.map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})${o.book==='Fanatics'?' (feed lags)':''}</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');
+   const all=(e.ma?(e.reach.length?e.reach.slice(0,2):e.offs.slice(0,2)):e.offs).map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})${o.book==='Fanatics'?' (feed lags)':''}</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');
    const best=!e.offs.length?'<span class="mut">no price yet</span>'
     :!e.reach.length?`<span style="color:var(--or);font-weight:600">Moved: no bet</span><br><span style="font-size:12px">${all}</span><br><span class="mut" style="font-size:12px">more than half a point past the opener</span>`
     :`<span style="font-size:13px">${all}</span>`+(e.ma?'<br><span class="mut" style="font-size:12px">Massachusetts team: Novig only</span>':'')+(e.solo?`<br><span style="color:var(--or);font-weight:600;font-size:12px">Only ${esc(e.reach[0].book)} still shows ${e.reach[0].line}; the rest have moved. Check the app before betting.</span>`:'');

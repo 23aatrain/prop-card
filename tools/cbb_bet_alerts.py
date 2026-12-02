@@ -466,7 +466,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
         if ma:   # Massachusetts team: Novig's total only
             try:
                 if NLT[0] is None: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NLT[0] = j if isinstance(j, list) else (j.get('events') or [])
-                offs = [o for o in novig_offers(NLT[0], g, side) if -200 <= o['odds'] <= 200]
+                offs = [o for o in novig_offers(NLT[0], g, side) if -135 <= o['odds'] <= 135]   # near-even prices only: far-off alternate totals are thin
             except Exception as e: print('novig totals failed', e); offs = []
         n_all = 1 if ma else len(offs)
         offs = [o for o in offs if o['book'] != 'Fanatics']   # Fanatics' totals lag in Action Network's feed (Aidan, Dec 1 2026: "Fanatics was lagging")

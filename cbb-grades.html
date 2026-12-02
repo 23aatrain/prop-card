@@ -78,7 +78,7 @@ html{scroll-padding-top:20px}
 <p class="mut" id="emeta"></p>
 <div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th>Vs</th><th class="r">Blend line</th><th class="r">Mine / Torvik</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody id="eb"></tbody></table></div>
 <div id="totedges"></div>
-<p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November and games with a Massachusetts team (Boston College, Boston University, Harvard, Holy Cross, Merrimack, Northeastern, Stonehill, UMass, UMass Lowell): 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
+<p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November: 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Games with a Massachusetts team (Boston College, Boston University, Harvard, Holy Cross, Merrimack, Northeastern, Stonehill, UMass, UMass Lowell) can only be bet at Novig, so only Novig's line is shown for them. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
 </div></section>
 <section class="band" id="slate"><div class="wrap">
 <h2>Upcoming games: model lines</h2>
@@ -141,16 +141,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const siteNote=x=>{const at=[x.venue,x.city].filter(Boolean).join(', ');const s=x.site||'home';const t={home:at,neutral:'Neutral site'+(at?': '+at:''),host:`Neutral site at ${x.host||'one team'}\u2019s arena`+(at?` (${at})`:'')+'; no home court in the model',away_home:`Check: this is ${x.away}\u2019s arena`+(at?` (${at})`:'')+`; home court given to ${x.away}`,check_home:`Check: ${x.home} hasn\u2019t played home games here`+(at?` (${at})`:''),unknown:'Check: no venue listed'}[s]||at;return t?`<br><span class="mut" style="font-size:13px;${/^Check/.test(t)?'color:var(--or);font-weight:600':''}">${esc(t)}</span>`:''};
 // FUTURE EDGES (Aidan, Nov 30 2026: "change Today's Edges to future edges to include any profitable bets of the future"): the morning
 // run's edges plus the same rule applied to every upcoming game (model line vs opener 4+ or consensus 5+, spread under 20), started games dropped
-// NO MASSACHUSETTS TEAMS (Aidan, Dec 1 2026: "don't use any teams from Massachusetts"): no bet, spread or total, on a game with one of the state's Division I teams
+// MASSACHUSETTS TEAMS: NOVIG ONLY (Aidan, Dec 1 2026: "Include them but I cannot bet them unless it is novig's line"): games with one of the state's Division I teams are listed, but the only price shown and added is Novig's
 const MA_TEAMS=new Set(['bostoncollege','bostonuniversity','bostonu','harvard','northeastern','massachusetts','umass','umasslowell','massachusettslowell','masslowell','holycross','merrimack','stonehill']);
 const isMA=(...n)=>n.some(v=>MA_TEAMS.has(String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'')));
-const edgeOf=x=>{if(isMA(x.h,x.a))return null;if(x.st&&new Date(x.st)<=new Date())return null;if(x.st&&String(x.st).slice(5,7)==='11')return null;/* no November bets (Dec 1 2026) */const lm=x.lm!=null?x.lm:x.ln;let kind=null,line=null;const v=y=>y!=null&&y!==''&&isFinite(+y);
+const edgeOf=x=>{if(x.st&&new Date(x.st)<=new Date())return null;if(x.st&&String(x.st).slice(5,7)==='11')return null;/* no November bets (Dec 1 2026) */const lm=x.lm!=null?x.lm:x.ln;let kind=null,line=null;const v=y=>y!=null&&y!==''&&isFinite(+y);
  if(v(x.op)&&Math.abs(x.op)<20&&Math.abs(lm-x.op)>=4){kind='open';line=+x.op}else if(v(x.cl)&&Math.abs(x.cl)<20&&Math.abs(lm-x.cl)>=5){kind='current';line=+x.cl}
  if(!kind)return null;const sh=lm<line;
  return {kind,start:x.st,time:x.tm,home:x.h,away:x.a,neutral:x.n,site:x.site,venue:x.venue,city:x.city,host:x.host,model_home_line:x.ln,mine_line:x.mi,tv_line:x.tv,
   edge:Math.round(Math.abs(lm-line)*10)/10,side:sh?x.h:x.a,side_line:sh?line:-line,book_home_line:line,agree:false,an_kept_on_game:[],against:[]}};
 const futureEdges=()=>{const k=e=>e.away+'|'+e.home,out=new Map(),now=new Date();
- for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;if(isMA(e.home,e.away))continue;out.set(k(e),e)}
+ for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;out.set(k(e),e)}
  for(const x of (D.u||[])){const e=edgeOf(x);if(e&&!out.has(k(e)))out.set(k(e),e)}
  // KEEP BETS ON THE CARD (Aidan, Nov 30 2026: "If the bet was selected and added to our card, can you keep it in future edges"): any bet on
  // the CBB card (its published sheet, so it works on every device) stays listed until tip-off, even after the line moves and the edge is gone
@@ -201,11 +201,11 @@ async function loadExchanges(){if(PX.busy)return;PX.busy=true;try{
  try{PX.kalshi=await (await fetch('https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json?t='+Math.floor(Date.now()/60000))).json()}catch(e){}
  try{const j=await (await fetch('https://api.novig.us/nbx/v1/events/league-list?league=NCAAB')).json();PX.novig=Array.isArray(j)?j:(j.events||[]);PX.nvEv={}}catch(e){}
 }finally{PX.busy=false}if(window.__FE)renderEdges(window.__FE,window.__FEmsg||'')}
-function bestOf(x){const bk=bookOffers(x).filter(o=>o.odds>=-200&&o.odds<=200);const top=bk.sort((a,b)=>b.line-a.line||b.odds-a.odds)[0]||null;const out=top?[top]:[];
+function bestOf(x){if(isMA(x.home,x.away))return novigOffers(x).filter(o=>o.odds>=-200&&o.odds<=200).sort((a,b)=>b.line-a.line||b.odds-a.odds);/* Massachusetts team: Novig only */const bk=bookOffers(x).filter(o=>o.odds>=-200&&o.odds<=200);const top=bk.sort((a,b)=>b.line-a.line||b.odds-a.odds)[0]||null;const out=top?[top]:[];
  for(const f of [novigOffers,kalshiOffers]){const ex=f(x).filter(o=>o.odds>=-200&&o.odds<=200);if(!ex.length)continue;if(!top){out.push(ex.sort((a,b)=>Math.abs(a.odds+110)-Math.abs(b.odds+110))[0]);continue}
   const same=ex.filter(o=>Math.abs(o.line-top.line)<1e-9);const near=ex.filter(o=>Math.abs(o.line-top.line)<=1.5);if(same.length||near.length)out.push(same.length?same.sort((a,b)=>b.odds-a.odds)[0]:near.sort((a,b)=>Math.abs(a.line-top.line)-Math.abs(b.line-top.line)||b.odds-a.odds)[0])}
  if(top){const s=out.filter(o=>Math.abs(o.line-top.line)<1e-9).sort((a,b)=>b.odds-a.odds);return s.concat(out.filter(o=>Math.abs(o.line-top.line)>=1e-9))}return out}
-const bestCell=x=>{if(!window.GH)return '<span class="mut">GitHub page</span>';const b=bestOf(x);if(!b.length)return '<span class="mut">no price yet</span>';
+const bestCell=x=>{if(!window.GH)return '<span class="mut">GitHub page</span>';const b=bestOf(x);if(!b.length)return isMA(x.home,x.away)?'<span class="mut">Massachusetts team: Novig only, no Novig price yet</span>':'<span class="mut">no price yet</span>';if(isMA(x.home,x.away))return `<b>${esc(b[0].book)} ${esc(ln(b[0].line))} (${fmtO(b[0].odds)})</b><br><span class="mut" style="font-size:12px">Massachusetts team: Novig only</span>`;
  return `<b>${esc(b[0].book)} ${esc(ln(b[0].line))} (${fmtO(b[0].odds)})</b>`+(b.length>1?`<br><span class="mut" style="font-size:12px">${b.slice(1).map(o=>esc(o.book)+' '+esc(ln(o.line))+' ('+fmtO(o.odds)+')').join(' · ')}</span>`:'')};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const ADDED='cbbcard.added';
@@ -344,20 +344,25 @@ if(window.GH){
  const isTot=c=>/^total/i.test(c.type||'')||/^(over|under)\b/i.test(c.side||c.bet||'');
  const offers=(g,side)=>{const out=[];for(const [b,nm] of Object.entries(BOOKN)){const ev=((g.markets||{})[b]||{}).event||{};const o=(ev.total||[]).find(o=>!o.is_live&&o.side===side&&o.value!=null&&o.odds!=null);
   if(o&&o.odds>=-200&&o.odds<=200&&!out.some(z=>z.book===nm))out.push({book:nm,line:+o.value,odds:+o.odds})}return out};
+ // Massachusetts teams: Novig's total only (its markets load once per game, then the table redraws)
+ const novigTot=(g,side)=>{if(!PX.novig)return [];const t0=new Date(g.start_time).getTime();
+  const e=PX.novig.find(e=>Math.abs(new Date(e.scheduledStart).getTime()-t0)<3*3600e3&&e.awayTeam&&e.homeTeam&&new Set([teamFor(g,e.awayTeam.displayName,e.awayTeam.symbol),teamFor(g,e.homeTeam.displayName,e.homeTeam.symbol)].filter(Boolean)).size===2);
+  if(!e)return [];const nv=PX.nvEv[e.eventId];if(nv===undefined){PX.nvEv[e.eventId]=null;loadNovigEv(e.eventId).then(()=>setTimeout(()=>window.__totEdges&&window.__totEdges(),200));return []}if(!nv)return [];
+  const out=[];for(const o of nv.outcomes){if(o.type!=='TOTAL'||o.ask==null||!(o.ask>0&&o.ask<1))continue;const m=/^\s*(over|under)\s+(\d+(?:\.\d+)?)/i.exec(o.desc||'');if(m&&m[1].toLowerCase()===side){const od=centsAm(o.ask);if(od>=-200&&od<=200)out.push({book:'Novig',line:+m[2],odds:od})}}return out};
  const list=()=>{const now=new Date(),out=[];
   for(const x of U){if(x.tot==null||x.tk==null||!x._g)continue;if(x.st&&new Date(x.st)<=now)continue;
    const card=(window.CARD||[]).filter(c=>isTot(c)&&((nn2(c.home)===nn2(x.h)&&nn2(c.away)===nn2(x.a))||(nn2(c.home)===nn2(x.a)&&nn2(c.away)===nn2(x.h))));
    const g=x._g,o30=((((g.markets||{})['30']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),op=o30?+o30.value:null;
-   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4&&!isMA(x.h,x.a);
+   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4,ma=isMA(x.h,x.a);
    if(!isEdge&&!card.length)continue;
    const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
-   const offs=offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>o.book!=='Fanatics'&&(o.line-op)*sg<=0.5+1e-9);/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */
+   const offs=(ma?novigTot(g,side.toLowerCase()):offers(g,side.toLowerCase())).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>o.book!=='Fanatics'&&(o.line-op)*sg<=0.5+1e-9);/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */
    const on=TOT.picks.filter(p=>p.gid===g.id),w=[...new Set(on.filter(p=>p.side===side.toLowerCase()).map(p=>p.name))],ag=[...new Set(on.filter(p=>p.side!==side.toLowerCase()).map(p=>p.name))];
    if(!reach.length&&!card.length)continue;   // no bettable price (moved past the opener, or not posted yet): not listed (Aidan, Dec 1 2026); bets on the card stay
    const c15=((((g.markets||{})['15']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),cons=c15?+c15.value:null;
    // one book still showing the old number while the rest have moved is usually a stale feed (Aidan, Dec 1 2026: lines differed from the sportsbook)
    const solo=reach.length===1&&offs.length>=3&&!(cons!=null&&op!=null&&(cons-op)*sg<=0.5+1e-9);
-   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,cons,solo,w,ag,units:w.length&&!ag.length?2:1,card,limit:op==null?null:op+sg*0.5})}
+   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,cons,solo:solo&&!ma,ma,w,ag,units:w.length&&!ag.length?2:1,card,limit:op==null?null:op+sg*0.5})}
   return out.sort((a,b)=>String(a.x.st||'').localeCompare(String(b.x.st||'')))};
  const addCellT=e=>{const f=TOT.form[e.k],done=[...new Set(e.card.map(cardTxt).concat(e.card.length?[]:addedList(e.k)))];
   const onCard=done.length?`<span class="mut" style="font-size:13px">On card: ${done.map(esc).join('; ')}</span>`:'';
@@ -379,7 +384,7 @@ if(window.GH){
    const all=e.offs.map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})${o.book==='Fanatics'?' (feed lags)':''}</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');
    const best=!e.offs.length?'<span class="mut">no price yet</span>'
     :!e.reach.length?`<span style="color:var(--or);font-weight:600">Moved: no bet</span><br><span style="font-size:12px">${all}</span><br><span class="mut" style="font-size:12px">more than half a point past the opener</span>`
-    :`<span style="font-size:13px">${all}</span>`+(e.solo?`<br><span style="color:var(--or);font-weight:600;font-size:12px">Only ${esc(e.reach[0].book)} still shows ${e.reach[0].line}; the rest have moved. Check the app before betting.</span>`:'');
+    :`<span style="font-size:13px">${all}</span>`+(e.ma?'<br><span class="mut" style="font-size:12px">Massachusetts team: Novig only</span>':'')+(e.solo?`<br><span style="color:var(--or);font-weight:600;font-size:12px">Only ${esc(e.reach[0].book)} still shows ${e.reach[0].line}; the rest have moved. Check the app before betting.</span>`:'');
    return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)} ${x.n?'vs':'@'} ${lg(x.h)}${esc(x.h)}</td><td><b>${e.side} ${e.reach.length?e.reach[0].line:(e.op??'')}</b>`+(e.isEdge?`<br><span class="mut" style="font-size:12px">only at ${esc(lim)}</span>`:'<br><span class="mut" style="font-size:12px">on the card; no edge now</span>')+`</td><td>${best}</td><td class="r">${e.units}</td><td class="r">${e.edge==null?'–':Math.abs(e.edge).toFixed(1)}</td><td class="r">${e.op??'–'}</td><td class="r">${(+x.tot).toFixed(1)}</td><td>${e.w.length?esc(e.w.join(', ')):'<span class="mut">none yet</span>'}${e.ag.length?`<br><span class="mut" style="font-size:12px">Against: ${esc(e.ag.join(', '))}</span>`:''}</td><td>${addCellT(e)}</td></tr>`}).join('')+'</tbody></table></div>'};
  window.__totEdges=render;
  const etd2=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};

@@ -53,8 +53,8 @@ def team_is(t, name):
     return any(norm(v) == x for v in (t.get('location'), t.get('display_name'), t.get('full_name'), t.get('abbr'), t.get('short_name'), school))
 
 
-# NO MASSACHUSETTS TEAMS (Aidan, Dec 1 2026: "don't use any teams from Massachusetts"): no bet, spread or total, on a game with one of
-# the state's Division I teams.
+# MASSACHUSETTS TEAMS: NOVIG ONLY (Aidan, Dec 1 2026: "Include them but I cannot bet them unless it is novig's line"): a game with one of
+# the state's Division I teams is still a bet, spread or total, but only at Novig's line and price; no Novig price, no alert.
 MA_TEAMS = {'bostoncollege', 'bostonuniversity', 'bostonu', 'harvard', 'northeastern', 'massachusetts', 'umass', 'umasslowell',
             'massachusettslowell', 'masslowell', 'holycross', 'merrimack', 'stonehill'}
 
@@ -235,6 +235,12 @@ def novig_offers(NL, g, team):
     avail = ((st.get('outcomes') or {}).get('available')) or []
     if len(avail) != len(flat): return []
     comps = m.get('competitors') or {}; out = []
+    if team in ('over', 'under'):   # game total: outcomes read "Over 150.5" / "Under 150.5"
+        for (typ, desc, comp), ask in zip(flat, avail):
+            mm = re.match(r'^\s*(over|under)\s+(\d+(?:\.\d+)?)', desc or '', re.I)
+            if typ != 'TOTAL' or ask is None or not mm or mm.group(1).lower() != team or not (0 < float(ask) < 1): continue
+            out.append(dict(book='Novig', line=float(mm.group(2)), odds=american(float(ask))))
+        return out
     for (typ, desc, comp), ask in zip(flat, avail):
         if typ != 'SPREAD' or ask is None: continue
         ask = float(ask); c = comps.get(comp) or comps.get(str(comp))
@@ -346,7 +352,6 @@ def main(sp, op):
         # NO NOVEMBER BETS (Aidan, Dec 1 2026): 4+ edges vs the opener lost in November in both seasons tested, so games in November
         # (ET date) get no alerts; model lines now use month weights (Torvik heavier in Nov-Dec and March, his model in Jan-Feb).
         if str(m.get('date', ''))[5:7] == '11': continue
-        if is_ma(m.get('home'), m.get('away')) or ma_game(g): continue   # no Massachusetts teams
         found += 1
         side_home = model < ln_
         side = m['home'] if side_home else m['away']
@@ -359,8 +364,14 @@ def main(sp, op):
             try: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NL = j if isinstance(j, list) else (j.get('events') or [])
             except Exception as e: print('novig failed', e); NL = []
         venues = best_prices(g, side_team, side_home != flip, K, NL)
+        ma = is_ma(m.get('home'), m.get('away')) or ma_game(g)
+        if ma:   # Massachusetts team: Novig's line only
+            try: venues = sorted([o for o in novig_offers(NL, g, side_team) if -200 <= o['odds'] <= 200], key=lambda o: (-o['line'], -o['odds']))
+            except Exception as e: print('novig failed', e); venues = []
+            if not venues: continue
         bk = next((o for o in venues if o['book'] in BOOKS.values()), None)
         best = (bk['book'], bk['line'], bk['odds']) if bk else None
+        if ma and venues: best = (venues[0]['book'], venues[0]['line'], venues[0]['odds'])
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
         with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
         units = 2 if with_ and not against else 1
@@ -385,6 +396,7 @@ def main(sp, op):
         if flip and not m.get('neutral'):
             site_txt += f" CHECK: Action Network lists {m['away']} as the home team."
 
+        if ma: site_txt += " Massachusetts team: Novig only."
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                 f"Model {m['home']} {L(round(model * 2) / 2)} vs the {'opener' if kind == 'open' else 'current line'} {L(ln_)}: edge {abs(model - ln_):.1f} pts "
                 f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
@@ -437,7 +449,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             except Exception as e: print('AN lines failed', e)
     if tot_picks is None:
         fetch_picks(now); tot_picks = fetch_picks.tot
-    found = moved = sent = 0
+    found = moved = sent = 0; NLT = [None]
     for m in rows:
         g = None
         for x in board.values():
@@ -445,13 +457,18 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
         if not g or g.get('status') not in (None, 'scheduled'): continue
         if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
-        if is_ma(m.get('home'), m.get('away')) or ma_game(g): continue   # no Massachusetts teams
         opn = total_of(g, 30, 'over')
         if not opn or abs(m['total'] - opn[0]) < TOT_EDGE: continue
         found += 1
         side = 'over' if m['total'] > opn[0] else 'under'; sg = 1 if side == 'over' else -1
         offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [total_of(g, b, side)] if v and v[1] is not None and -200 <= v[1] <= 200]
-        n_all = len(offs)
+        ma = is_ma(m.get('home'), m.get('away')) or ma_game(g)
+        if ma:   # Massachusetts team: Novig's total only
+            try:
+                if NLT[0] is None: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NLT[0] = j if isinstance(j, list) else (j.get('events') or [])
+                offs = [o for o in novig_offers(NLT[0], g, side) if -200 <= o['odds'] <= 200]
+            except Exception as e: print('novig totals failed', e); offs = []
+        n_all = 1 if ma else len(offs)
         offs = [o for o in offs if o['book'] != 'Fanatics']   # Fanatics' totals lag in Action Network's feed (Aidan, Dec 1 2026: "Fanatics was lagging")
         offs = sorted([o for o in offs if (o['line'] - opn[0]) * sg <= TOT_REACH + 1e-9], key=lambda o: (o['line'] * sg, -o['odds']))
         if not offs: moved += 1; continue     # not posted at his books yet, or already more than half a point past the opener
@@ -472,7 +489,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
                 f"Model total {m['total']:.1f} vs the opener {opn[0]:g}: edge {abs(m['total'] - opn[0]):.1f} pts.\n"
                 + "Best now: " + ' · '.join(f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs[:4]) + f" (on the {side}).\n"
                 + f"Risk {risk(units, best['odds']):.2f}u to win {units}u at {best['book']}'s {int(best['odds']):+d}.\n"
-                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'}: the edge is against the opener and is gone a point past it.\n"
+                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'}: the edge is against the opener and is gone a point past it." + (' Massachusetts team: Novig only.' if ma else '') + "\n"
                 + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins.')
                 + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
         if post(hook, text):

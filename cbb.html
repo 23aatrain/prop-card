@@ -472,7 +472,7 @@ function parlayStanding(b, g) {
 function scoreBox(b, g, stOverride) {
   const box = h('div', 'sb' + (g.state === 'in' ? ' on' : ''));
   const lead = g.away.score === g.home.score ? null : (+g.away.score > +g.home.score ? 'away' : 'home');
-  const si = g.state === 'in' ? (g.sit || {}) : {};
+  const si = {};   // college basketball (Aidan, Dec 1 2026): no football possession ball, down and distance or timeout marks on the scoreboard
   const team = (side, nm) => { const r = h('div', 'sbr' + (lead === side ? ' lead' : '')), lg = cfbLogo(nm, g[side]);
     const n = h('span', 'sbn', g[side].abbr || nm);
     if (si.poss === side) n.append(h('span', 'ball', '\u{1F3C8}'));   // has the ball

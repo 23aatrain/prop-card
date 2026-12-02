@@ -151,15 +151,15 @@ async function load() {
   const players = (lcomp.competitors || []).map((c) => {
     const st = c.status || {}, nm = (c.athlete && c.athlete.displayName) || '', state = (st.type && st.type.state) || 'pre';
     const rounds = holesById[c.id] || holesById['n:' + nkey(nm)] || {};
-    const per = st.period || 1, rl = (c.linescores || []).find((x) => x.period === per) || {};
+    const per = Math.min(4, st.period || 1), rl = (c.linescores || []).find((x) => x.period === per) || {};
     const thru = st.thru || 0, start = st.startHole || 1;
     const today = rl.displayValue != null && rl.displayValue !== '-' ? (rl.displayValue === 'E' ? 0 : +rl.displayValue) : null;
     const tot = c.score && c.score.displayValue; const total = tot === 'E' ? 0 : tot && tot !== '-' ? +tot : null;
     return { id: c.id, name: nm, key: nkey(nm), pos: (st.position && st.position.displayName) || '-', sort: c.sortOrder ?? 999, total, today, thru, start, per, state, tee: st.teeTime, done: state === 'post' || thru >= 18, cur: state === 'in' && thru < 18 ? ((start - 1 + thru) % 18) + 1 : null, rounds, link: 'https://www.espn.com/golf/player/_/id/' + c.id };
   });
-  const R = Math.max(1, ...players.map((p) => p.per));
+  const R = Math.max(1, ...players.map((p) => p.per)), playoff = (lcomp.competitors || []).some((c) => (c.status || {}).period > 4 || (c.status || {}).playoff);
   const course = COURSES.find((x) => (x.espn_names || []).includes(ev.name) || new RegExp(x.match, 'i').test(ev.name)) || null;
-  S = { ev, R, players, course, status: lcomp.status || (ev.competitions[0] || {}).status, at: new Date() };
+  S = { ev, R, playoff, players, course, status: lcomp.status || (ev.competitions[0] || {}).status, at: new Date() };
 }
 
 function holeStats(h, rounds) {
@@ -173,7 +173,7 @@ const histAvg = (h) => S.course ? (S.course.holes[h - 1][2] + S.course.holes[h -
 function render() {
   const { ev, R, players } = S, live = players.some((p) => p.state === 'in');
   $('dot').className = 'dot' + (live ? ' on' : '');
-  $('eyebrow').textContent = 'Golf · live tracker · ' + (live ? 'Round ' + R + ' in progress' : players.every((p) => p.state === 'pre') ? 'Round ' + R + ' not started' : 'Round ' + R);
+  $('eyebrow').textContent = 'Golf · live tracker · ' + (S.playoff ? 'Playoff' : live ? 'Round ' + R + ' in progress' : players.every((p) => p.state === 'pre') ? 'Round ' + R + ' not started' : 'Round ' + R);
   $('evName').textContent = ev.name;
   $('evSub').textContent = (S.course ? S.course.course + ' · ' : '') + 'Scores from ESPN, refreshed every 60 seconds.';
   const started = players.filter((p) => p.total != null).sort((a, b) => a.sort - b.sort);

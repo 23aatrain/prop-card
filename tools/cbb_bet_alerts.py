@@ -116,6 +116,8 @@ def fetch_picks(now):
     slc = {'rows': 0, 'ncaab_spread': 0, 'kept_expert': 0, 'parsed': 0, 'game_found': 0}
     games, picks = [], []
     tot = []   # profitable analysts' full-game over/under picks: (game id, name, 'over' / 'under')
+    px, tpx = {}, {}   # the number and price each analyst took: (game id, name) -> (line, odds); spreads in px, totals in tpx
+    num = lambda v: None if v in (None, '') else float(v)
     for d in (0, 1):
         day = (now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d')
         try: j = get(AN_PICKS.format(day))
@@ -131,10 +133,12 @@ def fetch_picks(now):
                     if (p.get('game_id') == g['id'] and not p.get('is_live') and p.get('type') in ('over', 'under') and p.get('period') in (None, 'game')
                             and not (g.get('start_time') and p.get('created_at') and p['created_at'] > g['start_time'])):
                         tot.append((g['id'], name + ' (AN)', p['type']))
+                        tpx[(g['id'], name + ' (AN)')] = (num(p.get('value')), num(p.get('odds')))
                     if p.get('game_id') != g['id'] or p.get('is_live') or not str(p.get('type', '')).startswith('spread_'): continue
                     if p.get('period') and p['period'] != 'game': continue
                     if g.get('start_time') and p.get('created_at') and p['created_at'] > g['start_time']: continue
-                    if T.get(p.get('side_id')): picks.append((g['id'], name + ' (AN)', T[p['side_id']]))
+                    if T.get(p.get('side_id')):
+                        picks.append((g['id'], name + ' (AN)', T[p['side_id']])); px[(g['id'], name + ' (AN)')] = (num(p.get('value')), num(p.get('odds')))
         # add the rest of the day's games, so SportsLine picks and model edges on games without AN picks can still be matched
         try:
             have = {g['id'] for g in games}; bj = get(AN_BOARD.format(day)); bg = bj.get('games') or []
@@ -149,15 +153,16 @@ def fetch_picks(now):
                 slc['rows'] += 1
                 if p.get('league') != 'ncaab': continue
                 if re.sub(r'[^a-z]', '', str(p.get('market') or '').lower()) in ('overunder', 'total', 'totals'):
-                    mt = re.match(r'^\s*(over|under)\s+\d', p.get('pick') or '', re.I)
+                    mt = re.match(r'^\s*(over|under)\s+(\d+(?:\.\d+)?)(?:\s+([+-]\d{3,}))?', p.get('pick') or '', re.I)
                     gt = mt and ekey(p.get('expert')) in ok['sl'] and next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
-                    if gt: tot.append((gt['id'], p['expert'] + ' (SL)', mt.group(1).lower()))
+                    if gt:
+                        tot.append((gt['id'], p['expert'] + ' (SL)', mt.group(1).lower())); tpx[(gt['id'], p['expert'] + ' (SL)')] = (num(mt.group(2)), num(mt.group(3)))
                     continue
                 if p.get('market') != 'Point Spread': continue
                 slc['ncaab_spread'] += 1
                 if ekey(p.get('expert')) not in ok['sl']: continue
                 slc['kept_expert'] += 1
-                m = re.match(r'^(.*?)\s+([+-]\d+(?:\.\d+)?|PK)\s+[+-]\d{3,}$', p.get('pick') or '', re.I)
+                m = re.match(r'^(.*?)\s+([+-]\d+(?:\.\d+)?|PK)\s+([+-]\d{3,})$', p.get('pick') or '', re.I)
                 if not m: continue
                 slc['parsed'] += 1
                 g = next((g for g in games if any(team_is(t, p.get('away_nick')) for t in g['teams']) and any(team_is(t, p.get('home_nick')) for t in g['teams'])), None)
@@ -166,11 +171,14 @@ def fetch_picks(now):
                 # pick labels are often abbreviated ("Montana St.", "N. Mex. St."): exact name first, then the looser match between this game's two teams
                 side = g and (next((t for t in g['teams'] if team_is(t, m.group(1))), None)
                               or next((t for t in g['teams'] if any(same(t.get(k), m.group(1)) for k in ('location', 'short_name', 'abbr', 'full_name'))), None))
-                if side: picks.append((g['id'], p['expert'] + ' (SL)', side))
+                if side:
+                    picks.append((g['id'], p['expert'] + ' (SL)', side))
+                    px[(g['id'], p['expert'] + ' (SL)')] = (0.0 if m.group(2).upper() == 'PK' else float(m.group(2)), float(m.group(3)))
             sl_status = 'ok'
         except Exception as e: print('SL picks failed', e); sl_status = f'failed ({type(e).__name__})'
     fetch_picks.sl_counts = slc
     fetch_picks.tot = tot
+    fetch_picks.px, fetch_picks.tpx = px, tpx
     return games, picks, sl_status
 
 
@@ -263,6 +271,16 @@ def risk(to_win, odds):
 
 def implied(odds):
     return -odds / (-odds + 100) if odds < 0 else 100 / (odds + 100)
+
+
+def price_ok(line, odds, x_line, x_odds, better=1):
+    """Is the number on offer at least as good as the one the analyst took? better=+1 when a higher line is better for us
+    (a spread side, an under), -1 when lower is better (an over). Same number: the price must be no worse. None = analyst's number unknown."""
+    if x_line is None: return None
+    d = (line - x_line) * better
+    if d > 1e-9: return True
+    if d < -1e-9: return False
+    return x_odds is None or odds is None or implied(odds) <= implied(x_odds) + 1e-9
 
 
 def eq_line(o):
@@ -392,12 +410,28 @@ def main(sp, op):
         if ma and venues: best = (venues[0]['book'], venues[0]['line'], venues[0]['odds'])
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
         with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
-        units = 2 if with_ and not against else 1
+        L = lambda v: 'PK' if v == 0 else f"{v:+g}"
+        # SECOND UNIT ONLY AT THE ANALYST'S PRICE (Aidan, Dec 2 2026: "only add a second unit if the price is still good that the expert
+        # takes it at"): 2 units only while the best number at his books is at least as good as the number an agreeing analyst took
+        # (same line: price no worse). Otherwise the bet stays at 1 unit, and the upgrade goes out if the number comes back.
+        units, px_txt = 1, ''
+        if with_ and not against:
+            FP = getattr(fetch_picks, 'px', {}) or {}
+            took = {n: FP.get((g['id'], n), (None, None)) for n in with_}
+            if not venues: px_txt = ' Second unit waits for a price at your books.'
+            else:
+                o0 = venues[0]
+                ok_n = [n for n, (xl, xo) in took.items() if price_ok(o0['line'], o0['odds'], xl, xo) is not False]
+                if ok_n: units = 2
+                else:
+                    n, (xl, xo) = min(took.items(), key=lambda kv: (kv[1][0], -implied(kv[1][1] if kv[1][1] is not None else -110)))
+                    px_txt = (f" Second unit only at {side} {L(xl)}{f' ({int(xo):+d})' if xo is not None else ''} or better, the number {n} took;"
+                              f" best now {L(o0['line'])} ({int(o0['odds']):+d}).")
+            took_txt = lambda n: (lambda xl, xo: '' if xl is None else f" ({L(xl)}{f' {int(xo):+d}' if xo is not None else ''})")(*took[n])
         key = f"{m['date']}|{m['away']}|{m['home']}"
         prev = state['sent'].get(key)
         prev_u = prev.get('units', 0) if isinstance(prev, dict) else (2 if prev else 0)
         if prev_u >= units: continue
-        L = lambda v: 'PK' if v == 0 else f"{v:+g}"
         side_line = ln_ if side_home else -ln_
         tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
         head = 'UPGRADE: now to win 2 units' if prev_u else f"to win {units} unit{'s' if units > 1 else ''}"
@@ -433,8 +467,9 @@ def main(sp, op):
                 + fade_txt + site_txt + "\n"
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n"
                     + stake_txt) if venues else 'No price at your books yet.\n')
-                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins.')
-                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
+                + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_) if (with_ and not against) else ', '.join(with_)}." if with_
+                   else 'No profitable analyst on it yet; to win 2 units if one joins at a number you can still get.')
+                + (f" Against: {', '.join(against)}." if against else '') + px_txt + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
@@ -536,9 +571,20 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             if not offs: continue
         on = [(n, t) for gid, n, t in tot_picks if gid == g['id']]
         with_ = sorted({n for n, t in on if t == side}); against = sorted({n for n, t in on if t != side})
-        units = 2 if with_ and not against else 1
-        if prev_u >= units: continue
         best = offs[0]; limit = opn[0] + sg * TOT_REACH
+        # SECOND UNIT ONLY AT THE ANALYST'S PRICE (Aidan, Dec 2 2026): 2 units only while the best total is at least as good as the number
+        # an agreeing analyst took (lower for an over, higher for an under; same number: price no worse)
+        units, px_txt, took = 1, '', {}
+        if with_ and not against:
+            TP = getattr(fetch_picks, 'tpx', {}) or {}
+            took = {n: TP.get((g['id'], n), (None, None)) for n in with_}
+            if any(price_ok(best['line'], best['odds'], xl, xo, -sg) is not False for xl, xo in took.values()): units = 2
+            else:
+                n, (xl, xo) = min(took.items(), key=lambda kv: (-sg * kv[1][0], -implied(kv[1][1] if kv[1][1] is not None else -110)))
+                px_txt = (f" Second unit only at {side.capitalize()} {xl:g}{f' ({int(xo):+d})' if xo is not None else ''} or better, the number {n} took;"
+                          f" best now {best['line']:g} ({int(best['odds']):+d}).")
+        took_txt = lambda n: '' if n not in took or took[n][0] is None else f" ({took[n][0]:g}{f' {int(took[n][1]):+d}' if took[n][1] is not None else ''})"
+        if prev_u >= units: continue
         tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
         head = 'UPGRADE: now to win 2 units' if prev_u else f"to win {units} unit{'s' if units > 1 else ''}"
         text = (f"**CBB total ({head}): {side.capitalize()} {best['line']:g}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
@@ -551,8 +597,8 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
                     f"{'past' if (best['line'] - opn[0]) * sg > TOT_REACH + 1e-9 else 'within'} half a point of the opener. The extra unit is at today's number; your call.")
                    if faded else f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'}: the edge is against the opener and is gone a point past it.")
                 + (' Massachusetts team: Novig only.' if ma else '') + "\n"
-                + (f"Profitable analysts with it: {', '.join(with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins.')
-                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
+                + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins at a number you can still get.')
+                + (f" Against: {', '.join(against)}." if against else '') + px_txt + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state.setdefault('total_alerts', []).append(dict(market='total', an_id=g['id'], start=g.get('start_time'), day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),

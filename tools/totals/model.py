@@ -1,0 +1,149 @@
+"""CBB totals model: walk-forward tempo x efficiency ratings from box scores, then features for betting tests.
+usage: python3 model.py <data dir> <out games.json>"""
+import json, gzip, sys, math, re, unicodedata
+from collections import defaultdict
+import numpy as np
+
+D = sys.argv[1]
+def load(n): return json.load(gzip.open(f'{D}/{n}.json.gz', 'rt'))
+def num(x):
+    try: return float(x)
+    except Exception: return None
+
+# ---------- ESPN games ----------
+E = []
+for g in load('espn_games'):
+    ok = True; rec = {'id': g['id'], 'season': g['season'], 'day': g['day'], 'neutral': g['neutral'], 'confgame': g['conf'], 'ot': max(0, (g.get('periods') or 2) - 2)}
+    for s in ('home', 'away'):
+        t = g[s]; x = t.get('x') or {}
+        v = {k: num(t.get(k)) for k in ('pts', 'fga', 'fgm', 'fta', 'ftm', 'tpa', 'tpm')}
+        v['orb'] = num(x.get('offensiveRebounds')); v['to'] = num(x.get('totalTurnovers', x.get('turnovers')))
+        if v['fga'] is None: v['fga'] = num(x.get('fieldGoalsAttempted'))
+        if v['fta'] is None: v['fta'] = num(x.get('freeThrowsAttempted'))
+        v['id'] = t['id']; v['name'] = t.get('name'); v['conf'] = t.get('conf')
+        if v['pts'] is None: ok = False
+        rec[s] = v
+    if not ok or rec['home']['pts'] + rec['away']['pts'] < 60: continue
+    full = all(rec[s][k] is not None for s in ('home', 'away') for k in ('fga', 'fta', 'orb', 'to'))
+    if full:
+        p = [rec[s]['fga'] - rec[s]['orb'] + rec[s]['to'] + 0.475 * rec[s]['fta'] for s in ('home', 'away')]
+        rec['poss'] = (p[0] + p[1]) / 2
+        if not (45 <= rec['poss'] / (1 + 0.125 * rec['ot']) <= 100): full = False
+    rec['full'] = full
+    od = [o.get('ou') for o in (g.get('odds') or []) if o.get('ou')]
+    rec['espn_close'] = float(np.median(od)) if od else None
+    E.append(rec)
+E.sort(key=lambda r: (r['day'], r['id']))
+print('espn games', len(E), 'with box', sum(r['full'] for r in E), file=sys.stderr)
+
+# ---------- Action Network lines, matched on day + score ----------
+A = load('an_games')
+idx = defaultdict(list)
+for r in E: idx[(r['day'], int(r['home']['pts']), int(r['away']['pts']))].append(r)
+from datetime import date, timedelta
+def shift(d, k): return (date.fromisoformat(d) + timedelta(days=k)).isoformat()
+def nm(s):
+    s = unicodedata.normalize('NFKD', str(s or '').lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z]', '', s.replace('state', 'st').replace('saint', 'st'))
+matched = 0; an2e = {}
+for a in A:
+    if a.get('hp') is None or a.get('ap') is None or a.get('status') != 'complete': continue
+    cand = []
+    for k in (0, -1, 1):
+        cand += idx.get((shift(a['day'], k), int(a['hp']), int(a['ap'])), [])
+    if len(cand) > 1:
+        c2 = [c for c in cand if nm(c['home']['name'])[:5] == nm(a['home'])[:5] or nm(c['away']['name'])[:5] == nm(a['away'])[:5]]
+        cand = c2 or cand
+    if len(cand) != 1: continue
+    r = cand[0]; matched += 1; an2e[a['id']] = r['id']
+    cl = a.get('close') or {}; op = a.get('open') or {}
+    if cl.get('over'): r['close'] = cl['over'][0]; r['close_odds'] = (cl['over'][1], (cl.get('under') or [None, None])[1])
+    elif a.get('latest') and a['latest'][0]: r['close'] = a['latest'][0]
+    if op.get('over'): r['open'] = op['over'][0]
+    r['an'] = a['id']; r['sp_close'] = a.get('sp_close') if a.get('sp_close') is not None else (a.get('latest') or [None] * 4)[3]
+for r in E:
+    if r.get('close') is None and r.get('espn_close'): r['close'] = r['espn_close']
+print('AN matched', matched, 'of', sum(1 for a in A if a.get('status') == 'complete'), file=sys.stderr)
+for s in sorted({r['season'] for r in E}):
+    G = [r for r in E if r['season'] == s]
+    print(s, 'games', len(G), 'close', sum(r.get('close') is not None for r in G), 'open', sum(r.get('open') is not None for r in G), file=sys.stderr)
+
+# ---------- walk-forward ratings ----------
+LAM_E, LAM_T, CARRY, HALF = float(sys.argv[3]) if len(sys.argv) > 3 else 6.0, 4.0, 0.55, 60.0
+prev = {}   # team -> (o, d, t) from last season's final fit
+out = []
+for season in sorted({r['season'] for r in E}):
+    G = [r for r in E if r['season'] == season]
+    cnt = defaultdict(int)
+    for r in G:
+        for s in ('home', 'away'): cnt[r[s]['id']] += 1
+    def tid(r, s): return r[s]['id'] if cnt[r[s]['id']] >= 12 else 'nonD1'
+    teams = sorted({tid(r, s) for r in G for s in ('home', 'away')}); ix = {t: i for i, t in enumerate(teams)}; n = len(teams)
+    o0 = np.array([CARRY * prev.get(t, (0, 0, 0))[0] for t in teams]); d0 = np.array([CARRY * prev.get(t, (0, 0, 0))[1] for t in teams]); t0 = np.array([0.7 * prev.get(t, (0, 0, 0))[2] for t in teams])
+    if 'nonD1' in ix: o0[ix['nonD1']] = -0.12; d0[ix['nonD1']] = 0.12
+    days = sorted({r['day'] for r in G}); byday = defaultdict(list)
+    for r in G: byday[r['day']].append(r)
+    hist = []          # rows for fitted games
+    mu_e, mu_t, hfa = 1.03, 68.0, 0.028
+    o, d, t = o0.copy(), d0.copy(), t0.copy()
+    team_log = defaultdict(list)   # per team per game stats for situational features
+    first_day = date.fromisoformat(days[0])
+    for day in days:
+        dn = (date.fromisoformat(day) - first_day).days
+        # predict
+        for r in byday[day]:
+            h, a = ix[tid(r, 'home')], ix[tid(r, 'away')]
+            hf = 0 if r['neutral'] else hfa
+            ph = mu_t + t[h] + t[a]
+            eh = mu_e + o[h] + d[a] + hf / 2; ea = mu_e + o[a] + d[h] - hf / 2
+            f = {'id': r['id'], 'season': season, 'day': day, 'dn': dn, 'home': r['home']['name'], 'away': r['away']['name'], 'neutral': r['neutral'], 'confgame': r['confgame'], 'nonD1': tid(r, 'home') == 'nonD1' or tid(r, 'away') == 'nonD1',
+                 'actual': r['home']['pts'] + r['away']['pts'], 'ot': r['ot'], 'close': r.get('close'), 'open': r.get('open'), 'close_odds': r.get('close_odds'), 'an': r.get('an'), 'sp_close': r.get('sp_close'),
+                 'p_poss': ph, 'p_tot': ph * (eh + ea), 'p_margin': ph * (eh - ea), 'gp_h': len(team_log[r['home']['id']]), 'gp_a': len(team_log[r['away']['id']])}
+            # situational features from each team's own log (all pre-game)
+            for s in ('home', 'away'):
+                L = team_log[r[s]['id']]; k = s[0]
+                if L:
+                    last3 = L[-3:]; f['res3_' + k] = float(np.mean([x['res'] for x in last3 if x['res'] is not None])) if any(x['res'] is not None for x in last3) else None
+                    last5 = L[-5:]; f['res5_' + k] = float(np.mean([x['res'] for x in last5 if x['res'] is not None])) if any(x['res'] is not None for x in last5) else None
+                    tpa = sum(x['tpa'] for x in L); tpm = sum(x['tpm'] for x in L); otpa = sum(x['otpa'] for x in L); otpm = sum(x['otpm'] for x in L)
+                    f['tp_' + k] = tpm / tpa if tpa else None; f['otp_' + k] = otpm / otpa if otpa else None; f['tpa_' + k] = tpa / len(L); f['otpa_' + k] = otpa / len(L)
+                    r3a = sum(x['tpa'] for x in last3); f['tp3_' + k] = sum(x['tpm'] for x in last3) / r3a if r3a else None
+                    f['ftr_' + k] = sum(x['fta'] for x in L) / max(1, sum(x['fga'] for x in L)); f['tpr_' + k] = tpa / max(1, sum(x['fga'] for x in L))
+                    f['pace_s_' + k] = float(np.mean([x['poss'] for x in L if x['poss']])) if any(x['poss'] for x in L) else None
+                    f['rest_' + k] = (date.fromisoformat(day) - date.fromisoformat(L[-1]['day'])).days
+                f['prev_t_' + k] = prev.get(r[s]['id'], (None, None, None))[2]
+                f['cur_t_' + k] = float(t[ix[tid(r, s)]])
+            out.append(f)
+        # log + refit including today's games
+        for r in byday[day]:
+            if r['full']:
+                reg = 1 + 0.125 * r['ot']
+                hist.append((ix[tid(r, 'home')], ix[tid(r, 'away')], r['home']['pts'] / r['poss'], r['away']['pts'] / r['poss'], r['poss'] / reg, 0 if r['neutral'] else 1, dn))
+            res = (r['home']['pts'] + r['away']['pts'] - r['close']) if r.get('close') is not None and r['ot'] == 0 else None
+            for s, os_ in (('home', 'away'), ('away', 'home')):
+                v, w = r[s], r[os_]
+                if v['tpa'] is None or w['tpa'] is None: continue
+                team_log[v['id']].append({'day': day, 'res': res, 'tpa': v['tpa'], 'tpm': v['tpm'] or 0, 'otpa': w['tpa'], 'otpm': w['tpm'] or 0, 'fta': v['fta'] or 0, 'fga': v['fga'] or 0, 'poss': r.get('poss') if r['full'] else None})
+        if len(hist) < 30: continue
+        H = np.array(hist); hi, ai = H[:, 0].astype(int), H[:, 1].astype(int); m = len(H)
+        w = 0.5 ** ((dn - H[:, 6]) / HALF)
+        mu_e = float(np.average(np.r_[H[:, 2], H[:, 3]], weights=np.r_[w, w])); mu_t = float(np.average(H[:, 4], weights=w))
+        hfa = float(np.average((H[:, 2] - H[:, 3])[H[:, 5] == 1], weights=w[H[:, 5] == 1])) if (H[:, 5] == 1).sum() > 50 else 0.028
+        hfa = max(0.0, min(0.06, hfa))
+        # efficiency: y = mu + o_off + d_def (+-hfa/2), ridge toward prior
+        X = np.zeros((2 * m, 2 * n)); y = np.empty(2 * m); ww = np.r_[w, w]
+        X[np.arange(m), hi] = 1; X[np.arange(m), n + ai] = 1; y[:m] = H[:, 2] - mu_e - H[:, 5] * hfa / 2
+        X[m + np.arange(m), ai] = 1; X[m + np.arange(m), n + hi] = 1; y[m:] = H[:, 3] - mu_e + H[:, 5] * hfa / 2
+        b0 = np.r_[o0, d0]; XtW = X.T * ww
+        lam = LAM_E * 1.0
+        b = np.linalg.solve(XtW @ X + lam * np.eye(2 * n), XtW @ y + lam * b0)
+        o, d = b[:n], b[n:]
+        Xt = np.zeros((m, n)); Xt[np.arange(m), hi] = 1; Xt[np.arange(m), ai] += 1
+        XtW = Xt.T * w
+        t = np.linalg.solve(XtW @ Xt + LAM_T * np.eye(n), XtW @ (H[:, 4] - mu_t) + LAM_T * t0)
+    prev = {tm: (float(o[i] - o.mean()), float(d[i] - d.mean()), float(t[i])) for tm, i in ix.items() if tm != 'nonD1'}
+    S = [f for f in out if f['season'] == season and f['close'] is not None and not f['nonD1']]
+    if S:
+        e1 = np.mean([abs(f['p_tot'] - f['actual']) for f in S]); e2 = np.mean([abs(f['close'] - f['actual']) for f in S]); bias = np.mean([f['p_tot'] - f['actual'] for f in S])
+        print(f'{season}: lined {len(S)}  model MAE {e1:.2f}  close MAE {e2:.2f}  model bias {bias:+.2f}  corr(model-close, actual-close) {np.corrcoef([f["p_tot"] - f["close"] for f in S], [f["actual"] - f["close"] for f in S])[0, 1]:+.3f}', file=sys.stderr)
+json.dump({'games': out, 'an2e': an2e}, open(sys.argv[2], 'w'))

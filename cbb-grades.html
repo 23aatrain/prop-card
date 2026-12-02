@@ -77,6 +77,7 @@ html{scroll-padding-top:20px}
 <h2>Future edges</h2>
 <p class="mut" id="emeta"></p>
 <div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th>Vs</th><th class="r">Blend line</th><th class="r">Mine / Torvik</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody id="eb"></tbody></table></div>
+<div id="totedges"></div>
 <p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November: 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
 </div></section>
 <section class="band" id="slate"><div class="wrap">
@@ -150,7 +151,7 @@ const futureEdges=()=>{const k=e=>e.away+'|'+e.home,out=new Map(),now=new Date()
  for(const x of (D.u||[])){const e=edgeOf(x);if(e&&!out.has(k(e)))out.set(k(e),e)}
  // KEEP BETS ON THE CARD (Aidan, Nov 30 2026: "If the bet was selected and added to our card, can you keep it in future edges"): any bet on
  // the CBB card (its published sheet, so it works on every device) stays listed until tip-off, even after the line moves and the edge is gone
- for(const c of (window.CARD||[])){const nn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ for(const c of (window.CARD||[])){if(/^total/i.test(c.type||'')||/^(over|under)\b/i.test(c.side||c.bet||''))continue;/* totals have their own list (Dec 1 2026) */const nn=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
   const u=(D.u||[]).find(u=>nn(u.h)===nn(c.home)&&nn(u.a)===nn(c.away))||(D.u||[]).find(u=>nn(u.h)===nn(c.away)&&nn(u.a)===nn(c.home));
   if(!u||(u.st&&new Date(u.st)<=now))continue;const key=u.a+'|'+u.h;
   if(!out.has(key)){const line=parseFloat(String(c.line).replace('PK','0'));if(isNaN(line))continue;const sideHome=nn(c.side)===nn(u.h),hl=sideHome?line:-line,lm=u.lm!=null?u.lm:u.ln;
@@ -166,6 +167,7 @@ const csvRows=t=>{const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i
 async function loadCard(){if(!window.GH)return;try{const rows=csvRows(await (await fetch(CARD_URL+'&t='+Date.now(),{cache:'no-store'})).text()).filter(r=>r.some(c=>c.trim()));const hd=rows.shift().map(c=>c.trim());
  window.CARD=rows.map(r=>Object.fromEntries(hd.map((k,i)=>[k,(r[i]||'').trim()]))).filter(r=>r.bet&&!r.result);if(window.__relive)window.__relive();else renderEdges(futureEdges(),window.__FEmsg||'')}catch(e){}}
 if(window.GH){setTimeout(loadCard,0);setInterval(loadCard,5*60*1000)}
+const _lc=loadCard;
 // BEST NOW + ADD TO CARD (GitHub copy; Aidan, Nov 30 2026: "in future edges show the current best line and allow for the option of adding a bet
 // directly to the card"). Best line for the bet's side at his books (from the live Action Network feed), then Novig's and Kalshi's price at
 // that same number (or their nearest one); prices are only compared at the same number. Add posts the bet to the CBB Bet Card feed sheet
@@ -326,8 +328,82 @@ ud.innerHTML='<option value="">All days</option>'+days.map(d=>`<option>${esc(d)}
 const gradeOf=x=>{if(x.cl==null||x.cl===''||Math.abs(x.cl)>=20)return null;const m=x.lm!=null?x.lm:x.ln,e=Math.abs(m-x.cl);return {e,g:e>=7?'A':e>=5?'B':e>=3?'C':'D',side:m<x.cl?x.h:x.a}};
 function slate(){const q=uq.value.toLowerCase(),d=ud.value;
  const r=U.filter(x=>(!d||x.tm.startsWith(d))&&(!q||(x.h+x.a).toLowerCase().includes(q)));
- document.getElementById('ub').innerHTML=r.length?r.map(x=>{const G=gradeOf(x);return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)}</td><td>${x.n?'vs ':'@ '}${lg(x.h)}${esc(x.h)}${x.n?' <span class="mut">(N)</span>':''}</td><td class="r num">${esc(ln(x.ln))}</td><td class="r num">${x.cl==null||x.cl===''?'<span class="mut">–</span>':esc(ln(x.cl))}</td><td>${G?`<b class="gr" style="color:${G.g==='A'?'var(--good)':G.g==='B'?'var(--or)':'var(--mut)'}">${G.g}</b> <span class="mut">${G.e.toFixed(1)} on ${esc(G.side)}</span>`:'<span class="mut">–</span>'}</td><td class="r">${(+x.tot).toFixed(1)}${x.tk===false?' <span class="mut" title="Too early for a total bet: before season day 30 or a team under 8 games">*</span>':''}</td><td class="r">${x.ct==null||x.ct===''?'<span class="mut">–</span>':(+x.ct).toFixed(1)}</td></tr>`}).join(''):'<tr><td colspan="8" class="mut">No games match.</td></tr>'}
+ document.getElementById('ub').innerHTML=r.length?r.map(x=>{const G=gradeOf(x);return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)}</td><td>${x.n?'vs ':'@ '}${lg(x.h)}${esc(x.h)}${x.n?' <span class="mut">(N)</span>':''}</td><td class="r num">${esc(ln(x.ln))}</td><td class="r num">${x.cl==null||x.cl===''?'<span class="mut">–</span>':esc(ln(x.cl))}</td><td>${G?`<b class="gr" style="color:${G.g==='A'?'var(--good)':G.g==='B'?'var(--or)':'var(--mut)'}">${G.g}</b> <span class="mut">${G.e.toFixed(1)} on ${esc(G.side)}</span>`:'<span class="mut">–</span>'}</td><td class="r">${(+x.tot).toFixed(1)}${x.tk===false?' <span class="mut" title="Too early for a total bet: before season day 30 or a team under 8 games">*</span>':''}</td><td class="r">${x.ct==null||x.ct===''?'<span class="mut">–</span>':(+x.ct).toFixed(1)}</td></tr>`}).join(''):'<tr><td colspan="8" class="mut">No games match.</td></tr>';if(window.__totEdges)window.__totEdges()}
 uq.addEventListener('input',slate);ud.addEventListener('input',slate);slate();
+// FUTURE TOTAL EDGES (GitHub copy; Aidan, Dec 1 2026: "update them to be like spreads"): over/under bets listed under Future edges
+// with the best number now and Add to card. A total bet = totals model 4+ off the OPENING total, December on, both teams 8+ games,
+// and only at a number within half a point of the opener (the edge is gone a point past it). To win 1 unit; 2 when a profitable CBB
+// analyst has the same over/under and none has the other side. Units only, no dollar amounts.
+if(window.GH){
+ const TOT={picks:[],form:{},t:''};
+ const nn2=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+ const tk=x=>x.a+'|'+x.h+'|total';
+ const isTot=c=>/^total/i.test(c.type||'')||/^(over|under)\b/i.test(c.side||c.bet||'');
+ const offers=(g,side)=>{const out=[];for(const [b,nm] of Object.entries(BOOKN)){const ev=((g.markets||{})[b]||{}).event||{};const o=(ev.total||[]).find(o=>!o.is_live&&o.side===side&&o.value!=null&&o.odds!=null);
+  if(o&&o.odds>=-200&&o.odds<=200&&!out.some(z=>z.book===nm))out.push({book:nm,line:+o.value,odds:+o.odds})}return out};
+ const list=()=>{const now=new Date(),out=[];
+  for(const x of U){if(x.tot==null||x.tk==null||!x._g)continue;if(x.st&&new Date(x.st)<=now)continue;
+   const card=(window.CARD||[]).filter(c=>isTot(c)&&((nn2(c.home)===nn2(x.h)&&nn2(c.away)===nn2(x.a))||(nn2(c.home)===nn2(x.a)&&nn2(c.away)===nn2(x.h))));
+   const g=x._g,o30=((((g.markets||{})['30']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),op=o30?+o30.value:null;
+   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4;
+   if(!isEdge&&!card.length)continue;
+   const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
+   const offs=offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>(o.line-op)*sg<=0.5+1e-9);
+   const on=TOT.picks.filter(p=>p.gid===g.id),w=[...new Set(on.filter(p=>p.side===side.toLowerCase()).map(p=>p.name))],ag=[...new Set(on.filter(p=>p.side!==side.toLowerCase()).map(p=>p.name))];
+   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,w,ag,units:w.length&&!ag.length?2:1,card,limit:op==null?null:op+sg*0.5})}
+  return out.sort((a,b)=>String(a.x.st||'').localeCompare(String(b.x.st||'')))};
+ const addCellT=e=>{const f=TOT.form[e.k],done=[...new Set(e.card.map(cardTxt).concat(e.card.length?[]:addedList(e.k)))];
+  const onCard=done.length?`<span class="mut" style="font-size:13px">On card: ${done.map(esc).join('; ')}</span>`:'';
+  if(!lsGet('lineshop.cfbUrl')||!lsGet('lineshop.cfbKey'))return onCard||'<span class="mut" style="font-size:12px">connect this device in the Line Shop to add</span>';
+  const st='min-height:36px;font-size:14px;background:var(--card);color:var(--ink);border-color:var(--line)';
+  if(!f)return onCard+(done.length?`<br><button type="button" class="tadd" data-k="${esc(e.k)}" data-more="1" style="min-height:32px;font-size:12px;margin-top:4px">+ Add unit</button>`:`<button type="button" class="tadd" data-k="${esc(e.k)}" style="min-height:36px;font-size:13px">Add ${e.units}u</button>`);
+  const other=!BOOKS_ALL.includes(f.book),opt=n=>`<option${(other?n==='Other':n===f.book)?' selected':''}>${esc(n)}</option>`;
+  return `<div class="taddform" data-k="${esc(e.k)}" style="display:grid;gap:6px;min-width:190px"><select data-f="book" aria-label="Sportsbook" style="${st}">${BOOKS_ALL.map(opt).join('')}${opt('Other')}</select>
+   ${other||f.book==='Other'?`<input data-f="other" placeholder="Book name" value="${esc(f.custom||'')}" style="${st}">`:''}${onCard}
+   <select data-f="units" aria-label="Units to win" style="${st}">${[1,2].map(n=>`<option value="${n}"${+f.units===n?' selected':''}>to win ${n}u</option>`).join('')}</select>
+   <div style="display:flex;gap:6px"><input data-f="line" inputmode="decimal" aria-label="Total" value="${esc(f.line)}" style="${st};width:80px"><input data-f="odds" inputmode="numeric" aria-label="Odds" value="${esc(f.odds)}" style="${st};width:80px"></div>
+   <div style="display:flex;gap:6px"><button type="button" class="tsave" data-k="${esc(e.k)}" style="min-height:36px;font-size:13px">Save</button><button type="button" class="tcancel" data-k="${esc(e.k)}" style="min-height:36px;font-size:13px">Cancel</button></div>
+   ${f.msg?`<span class="mut" style="font-size:12px">${esc(f.msg)}</span>`:''}</div>`};
+ const render=()=>{const L=list();window.__TE=L;const el=document.getElementById('totedges');if(!el)return;
+  const head=`<h3 style="margin:22px 0 4px">Future total edges (over/unders)</h3><p class="mut">Totals model 4+ points off the opening total, December on, both teams 8+ games. To win <b>1 unit</b>; <b>2 units</b> when a profitable CBB analyst has the same over/under and none has the other side. Only bet a total within half a point of the opener: these bets won 54.2% at the opener, 53.2% half a point worse and 52.1% a point worse (2024-25 and 2025-26), and about 50% against the close.${TOT.t?' Analyst over/unders checked at '+esc(TOT.t)+' ET.':''}</p>`;
+  if(!L.length){el.innerHTML=head+'<p class="mut">No total edges on games in the next 3 days right now.</p>';return}
+  el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model total</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
+   const lim=e.limit==null?'':`${e.limit} or ${e.side==='Over'?'lower':'higher'}`;
+   const best=e.reach.length?`<b>${esc(e.reach[0].book)} ${e.reach[0].line} (${fmtO(e.reach[0].odds)})</b>`+(e.reach.length>1?`<br><span class="mut" style="font-size:12px">${e.reach.slice(1).map(o=>esc(o.book)+' '+o.line+' ('+fmtO(o.odds)+')').join(' · ')}</span>`:'')
+    :e.offs.length?`<span style="color:var(--or);font-weight:600">Moved: best ${esc(e.offs[0].book)} ${e.offs[0].line} (${fmtO(e.offs[0].odds)})</span><br><span class="mut" style="font-size:12px">past ${esc(lim)}: no bet</span>`:'<span class="mut">no price yet</span>';
+   return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)} ${x.n?'vs':'@'} ${lg(x.h)}${esc(x.h)}</td><td><b>${e.side} ${e.reach.length?e.reach[0].line:(e.op??'')}</b>`+(e.isEdge?`<br><span class="mut" style="font-size:12px">only at ${esc(lim)}</span>`:'<br><span class="mut" style="font-size:12px">on the card; no edge now</span>')+`</td><td>${best}</td><td class="r">${e.units}</td><td class="r">${e.edge==null?'–':Math.abs(e.edge).toFixed(1)}</td><td class="r">${e.op??'–'}</td><td class="r">${(+x.tot).toFixed(1)}</td><td>${e.w.length?esc(e.w.join(', ')):'<span class="mut">none yet</span>'}${e.ag.length?`<br><span class="mut" style="font-size:12px">Against: ${esc(e.ag.join(', '))}</span>`:''}</td><td>${addCellT(e)}</td></tr>`}).join('')+'</tbody></table></div>'};
+ window.__totEdges=render;
+ const etd2=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};
+ const okx=(src,name,user)=>window.expertCbbOk?window.expertCbbOk(src,name,user):true;
+ const loadPicks=async()=>{const P=[];
+  for(const d of [0,1,2]){try{const j=await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaab?date='+etd2(d))).json();
+   for(const g of (j.games||[]))for(const e of (g.experts||[]))for(const p of (e.picks||[])){if(p.game_id!==g.id||p.is_live||!/^(over|under)$/.test(p.type)||(p.period&&p.period!=='game'))continue;
+    if(g.start_time&&p.created_at&&new Date(p.created_at)>new Date(g.start_time))continue;const nm=(e.name||e.username||'').trim();if(okx('Action Network',nm,e.username))P.push({gid:g.id,name:nm+' (AN)',side:p.type})}}catch(e){}}
+  const url=lsGet('lineshop.cfbUrl'),key=lsGet('lineshop.cfbKey');
+  if(url&&key){try{const j=await (await fetch(url+(url.includes('?')?'&':'?')+'action=sl&key='+encodeURIComponent(key))).json();
+   for(const p of (j.picks||[])){if(p.league!=='ncaab'||!/^(overunder|totals?)$/.test(nn2(p.market))||!okx('SportsLine',p.expert))continue;const m=/^\s*(over|under)\s+\d/i.exec(p.pick||'');if(!m)continue;
+    const x=U.find(x=>{if(!x._g)return false;const T=Object.fromEntries(x._g.teams.map(t=>[t.id,t])),a=T[x._g.away_team_id],h=T[x._g.home_team_id];return a&&h&&tNames(a).includes(nmN(p.away_nick))&&tNames(h).includes(nmN(p.home_nick))});
+    if(x)P.push({gid:x._g.id,name:p.expert+' (SL)',side:m[1].toLowerCase()})}}catch(e){}}
+  TOT.picks=P;TOT.t=new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});render()};
+ setTimeout(loadPicks,6000);setInterval(loadPicks,5*60*1000);
+ document.addEventListener('input',ev=>{const box=ev.target.closest&&ev.target.closest('.taddform');if(!box)return;const f=TOT.form[box.dataset.k];if(!f)return;const k=ev.target.dataset.f;
+  if(k==='book'){f.book=ev.target.value;const e=(window.__TE||[]).find(e=>e.k===box.dataset.k),o=e&&e.offs.find(o=>o.book===f.book);if(o){f.line=String(o.line);f.odds=fmtO(o.odds)}render()}
+  else if(k==='other')f.custom=ev.target.value;else if(k==='line'||k==='odds'||k==='units')f[k]=ev.target.value});
+ document.addEventListener('click',async ev=>{const b=ev.target.closest&&ev.target.closest('button.tadd,button.tsave,button.tcancel');if(!b)return;const k=b.dataset.k,e=(window.__TE||[]).find(e=>e.k===k);if(!e)return;
+  if(b.classList.contains('tadd')){const o=e.reach[0]||e.offs[0],more=!!b.dataset.more;TOT.form[k]={book:o?o.book:'FanDuel',line:String(o?o.line:(e.op??'')),odds:o?fmtO(o.odds):'-110',units:more?1:e.units,more};render();return}
+  if(b.classList.contains('tcancel')){delete TOT.form[k];render();return}
+  const f=TOT.form[k]||{},book=(f.book==='Other'?(f.custom||'').trim():f.book),line=parseFloat(f.line),odds=parseFloat(String(f.odds).replace('−','-'));
+  if(!book||isNaN(line)||line<80||isNaN(odds)||Math.abs(odds)<100){f.msg='Enter a book, the total (e.g. 145.5) and American odds (e.g. -110).';render();return}
+  const x=e.x,u=Math.max(1,Math.min(2,+f.units||e.units)),risk=u*(odds<0?-odds/100:100/odds),t=x.st?etParts(x.st):{date:'',kickoff:''};
+  const why=`Totals model ${(+x.tot).toFixed(1)} vs the opening total ${e.op??'–'}: edge ${e.edge==null?'–':Math.abs(e.edge).toFixed(1)} pts on the ${e.side.toLowerCase()}. Only worth it at ${e.limit??'–'} or ${e.side==='Over'?'lower':'higher'}. To win ${u} unit${u>1?'s':''}${f.more?' (an extra unit on this game)':''}. `+(e.w.length&&!e.ag.length?`Profitable analysts with it: ${e.w.join(', ')}.`:'No profitable analyst on it yet.')+(e.ag.length?` Against: ${e.ag.join(', ')}.`:'');
+  b.disabled=true;b.textContent='Adding…';
+  try{const v=await (await fetch(lsGet('lineshop.cfbUrl'))).json();if(!v||!v.cbb){b.disabled=false;b.textContent='Update Apps Script first';return}}catch(err){b.disabled=false;b.textContent='Retry';b.title='Couldn’t reach your Apps Script';return}
+  try{const r=await fetch(lsGet('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:lsGet('lineshop.cfbKey'),date:t.date,kickoff:t.kickoff,matchup:`${x.a} ${x.n?'vs':'at'} ${x.h}`,away:x.a,home:x.h,
+    bet:`${e.side} ${line}`+(f.more?' (add-on)':''),type:'total',side:e.side,line:String(line),odds:fmtO(odds),book,note:`risk ${risk.toFixed(2)}u to win ${u.toFixed(2)}u`,why})});
+   const j=await r.json();if(!j.ok)throw new Error(j.error||'not added');
+   const m=addedMap();m[k]=addedList(k).concat(`${u}u ${e.side} ${line} ${fmtO(odds)} ${book}`+(j.duplicate?' (already there)':''));try{localStorage.setItem(ADDED,JSON.stringify(m))}catch(err){}
+   delete TOT.form[k];render();_lc()}catch(err){b.disabled=false;b.textContent='Retry';b.title='Couldn’t add it: '+err.message}});
+}
 // GitHub copy only (Aidan, Dec 1 2026): the Model total column uses the totals model (cbb-data/model_totals.json, rebuilt three times a
 // day by cbb-totals.yml), and the total bets log (cbb-data/totals_log.json: every Discord total alert, graded, with CLV) is shown below.
 if(window.GH){(async()=>{
@@ -339,7 +415,7 @@ if(window.GH){(async()=>{
  try{const L=await (await fetch('cbb-data/totals_log.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();
   const B=(L.bets||[]).slice().reverse(),R=L.record||{};if(!B.length)return;
   const pm=v=>v==null?'–':(v>0?'+':'')+(+v).toFixed(Number.isInteger(+v)?0:1);
-  document.getElementById('totlog').innerHTML=`<h3 style="margin:22px 0 4px">Total bets (over/unders)</h3><p class="mut">Every Discord total alert, counted at the alert's number and price. Record ${R.w||0}-${R.l||0}${R.p?'-'+R.p:''}, ${pm(R.units)} units`+(R.clv_n?`; closing line value ${pm(R.clv_avg)} points a bet, beat the close ${R.clv_beat}/${R.clv_n}`:'')+`. ${R.open||0} not graded yet. * in the table above = too early for a total bet.</p><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Bet</th><th class="r">Units</th><th class="r">Opener</th><th class="r">Model</th><th class="r">Close</th><th class="r">CLV</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>`+B.map(b=>`<tr><td>${esc(b.date.slice(5))}</td><td>${esc(b.away)} ${b.neutral?'vs':'@'} ${esc(b.home)}</td><td><b>${esc(b.side)} ${b.line}</b> <span class="mut">${b.odds>0?'+':''}${b.odds} ${esc(b.book||'')}</span></td><td class="r">${b.units}</td><td class="r">${b.open_total??'–'}</td><td class="r">${b.model_total??'–'}</td><td class="r">${b.close??'–'}</td><td class="r">${pm(b.clv_pts)}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b style="color:${b.result==='Win'?'var(--good)':b.result==='Loss'?'var(--bad,#c33)':'var(--mut)'}">${b.result}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')+'</tbody></table></div>';
+  document.getElementById('totlog').innerHTML=`<h3 style="margin:22px 0 4px">Total bets (over/unders)</h3><p class="mut">Every total the model flagged (each Discord alert), counted at the alert's number and price whether or not it went on the card; the bets you add are on the CBB bet card. Record ${R.w||0}-${R.l||0}${R.p?'-'+R.p:''}, ${pm(R.units)} units`+(R.clv_n?`; closing line value ${pm(R.clv_avg)} points a bet, beat the close ${R.clv_beat}/${R.clv_n}`:'')+`. ${R.open||0} not graded yet. * in the table above = too early for a total bet.</p><div class="scroll"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Bet</th><th class="r">Units</th><th class="r">Opener</th><th class="r">Model</th><th class="r">Close</th><th class="r">CLV</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>`+B.map(b=>`<tr><td>${esc(b.date.slice(5))}</td><td>${esc(b.away)} ${b.neutral?'vs':'@'} ${esc(b.home)}</td><td><b>${esc(b.side)} ${b.line}</b> <span class="mut">${b.odds>0?'+':''}${b.odds} ${esc(b.book||'')}</span></td><td class="r">${b.units}</td><td class="r">${b.open_total??'–'}</td><td class="r">${b.model_total??'–'}</td><td class="r">${b.close??'–'}</td><td class="r">${pm(b.clv_pts)}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b style="color:${b.result==='Win'?'var(--good)':b.result==='Loss'?'var(--bad,#c33)':'var(--mut)'}">${b.result}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')+'</tbody></table></div>';
  }catch(e){}})()}
 // GitHub copy only (Aidan, Nov 30 2026: current line, total and a grade for every upcoming game): Action Network consensus
 // (book 15) spread and total for the full D1 slate, refreshed every 5 minutes while the page is open.

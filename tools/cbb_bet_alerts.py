@@ -53,6 +53,23 @@ def team_is(t, name):
     return any(norm(v) == x for v in (t.get('location'), t.get('display_name'), t.get('full_name'), t.get('abbr'), t.get('short_name'), school))
 
 
+# NO MASSACHUSETTS TEAMS (Aidan, Dec 1 2026: "don't use any teams from Massachusetts"): no bet, spread or total, on a game with one of
+# the state's Division I teams.
+MA_TEAMS = {'bostoncollege', 'bostonuniversity', 'bostonu', 'harvard', 'northeastern', 'massachusetts', 'umass', 'umasslowell',
+            'massachusettslowell', 'masslowell', 'holycross', 'merrimack', 'stonehill'}
+
+
+def is_ma(*names):
+    return any(re.sub(r'[^a-z0-9]', '', str(n or '').lower()) in MA_TEAMS for n in names)
+
+
+def ma_game(g):
+    for t in g.get('teams') or []:
+        fn, dn = str(t.get('full_name') or ''), str(t.get('display_name') or '')
+        if is_ma(t.get('location'), dn, fn[:-len(dn)] if dn and fn.endswith(dn) else ''): return True
+    return False
+
+
 def get(url):
     for i in range(3):
         try:
@@ -329,6 +346,7 @@ def main(sp, op):
         # NO NOVEMBER BETS (Aidan, Dec 1 2026): 4+ edges vs the opener lost in November in both seasons tested, so games in November
         # (ET date) get no alerts; model lines now use month weights (Torvik heavier in Nov-Dec and March, his model in Jan-Feb).
         if str(m.get('date', ''))[5:7] == '11': continue
+        if is_ma(m.get('home'), m.get('away')) or ma_game(g): continue   # no Massachusetts teams
         found += 1
         side_home = model < ln_
         side = m['home'] if side_home else m['away']
@@ -427,6 +445,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
         if not g or g.get('status') not in (None, 'scheduled'): continue
         if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
+        if is_ma(m.get('home'), m.get('away')) or ma_game(g): continue   # no Massachusetts teams
         opn = total_of(g, 30, 'over')
         if not opn or abs(m['total'] - opn[0]) < TOT_EDGE: continue
         found += 1

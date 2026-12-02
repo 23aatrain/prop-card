@@ -78,7 +78,7 @@ html{scroll-padding-top:20px}
 <p class="mut" id="emeta"></p>
 <div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th>Vs</th><th class="r">Blend line</th><th class="r">Mine / Torvik</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody id="eb"></tbody></table></div>
 <div id="totedges"></div>
-<p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November: 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
+<p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November and games with a Massachusetts team (Boston College, Boston University, Harvard, Holy Cross, Merrimack, Northeastern, Stonehill, UMass, UMass Lowell): 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
 </div></section>
 <section class="band" id="slate"><div class="wrap">
 <h2>Upcoming games: model lines</h2>
@@ -141,13 +141,16 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const siteNote=x=>{const at=[x.venue,x.city].filter(Boolean).join(', ');const s=x.site||'home';const t={home:at,neutral:'Neutral site'+(at?': '+at:''),host:`Neutral site at ${x.host||'one team'}\u2019s arena`+(at?` (${at})`:'')+'; no home court in the model',away_home:`Check: this is ${x.away}\u2019s arena`+(at?` (${at})`:'')+`; home court given to ${x.away}`,check_home:`Check: ${x.home} hasn\u2019t played home games here`+(at?` (${at})`:''),unknown:'Check: no venue listed'}[s]||at;return t?`<br><span class="mut" style="font-size:13px;${/^Check/.test(t)?'color:var(--or);font-weight:600':''}">${esc(t)}</span>`:''};
 // FUTURE EDGES (Aidan, Nov 30 2026: "change Today's Edges to future edges to include any profitable bets of the future"): the morning
 // run's edges plus the same rule applied to every upcoming game (model line vs opener 4+ or consensus 5+, spread under 20), started games dropped
-const edgeOf=x=>{if(x.st&&new Date(x.st)<=new Date())return null;if(x.st&&String(x.st).slice(5,7)==='11')return null;/* no November bets (Dec 1 2026) */const lm=x.lm!=null?x.lm:x.ln;let kind=null,line=null;const v=y=>y!=null&&y!==''&&isFinite(+y);
+// NO MASSACHUSETTS TEAMS (Aidan, Dec 1 2026: "don't use any teams from Massachusetts"): no bet, spread or total, on a game with one of the state's Division I teams
+const MA_TEAMS=new Set(['bostoncollege','bostonuniversity','bostonu','harvard','northeastern','massachusetts','umass','umasslowell','massachusettslowell','masslowell','holycross','merrimack','stonehill']);
+const isMA=(...n)=>n.some(v=>MA_TEAMS.has(String(v||'').toLowerCase().replace(/[^a-z0-9]/g,'')));
+const edgeOf=x=>{if(isMA(x.h,x.a))return null;if(x.st&&new Date(x.st)<=new Date())return null;if(x.st&&String(x.st).slice(5,7)==='11')return null;/* no November bets (Dec 1 2026) */const lm=x.lm!=null?x.lm:x.ln;let kind=null,line=null;const v=y=>y!=null&&y!==''&&isFinite(+y);
  if(v(x.op)&&Math.abs(x.op)<20&&Math.abs(lm-x.op)>=4){kind='open';line=+x.op}else if(v(x.cl)&&Math.abs(x.cl)<20&&Math.abs(lm-x.cl)>=5){kind='current';line=+x.cl}
  if(!kind)return null;const sh=lm<line;
  return {kind,start:x.st,time:x.tm,home:x.h,away:x.a,neutral:x.n,site:x.site,venue:x.venue,city:x.city,host:x.host,model_home_line:x.ln,mine_line:x.mi,tv_line:x.tv,
   edge:Math.round(Math.abs(lm-line)*10)/10,side:sh?x.h:x.a,side_line:sh?line:-line,book_home_line:line,agree:false,an_kept_on_game:[],against:[]}};
 const futureEdges=()=>{const k=e=>e.away+'|'+e.home,out=new Map(),now=new Date();
- for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;out.set(k(e),e)}
+ for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;if(isMA(e.home,e.away))continue;out.set(k(e),e)}
  for(const x of (D.u||[])){const e=edgeOf(x);if(e&&!out.has(k(e)))out.set(k(e),e)}
  // KEEP BETS ON THE CARD (Aidan, Nov 30 2026: "If the bet was selected and added to our card, can you keep it in future edges"): any bet on
  // the CBB card (its published sheet, so it works on every device) stays listed until tip-off, even after the line moves and the edge is gone
@@ -345,7 +348,7 @@ if(window.GH){
   for(const x of U){if(x.tot==null||x.tk==null||!x._g)continue;if(x.st&&new Date(x.st)<=now)continue;
    const card=(window.CARD||[]).filter(c=>isTot(c)&&((nn2(c.home)===nn2(x.h)&&nn2(c.away)===nn2(x.a))||(nn2(c.home)===nn2(x.a)&&nn2(c.away)===nn2(x.h))));
    const g=x._g,o30=((((g.markets||{})['30']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),op=o30?+o30.value:null;
-   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4;
+   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4&&!isMA(x.h,x.a);
    if(!isEdge&&!card.length)continue;
    const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
    const offs=offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>o.book!=='Fanatics'&&(o.line-op)*sg<=0.5+1e-9);/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */

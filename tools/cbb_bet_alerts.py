@@ -431,6 +431,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
         side = 'over' if m['total'] > opn[0] else 'under'; sg = 1 if side == 'over' else -1
         offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [total_of(g, b, side)] if v and v[1] is not None and -200 <= v[1] <= 200]
         n_all = len(offs)
+        offs = [o for o in offs if o['book'] != 'Fanatics']   # Fanatics' totals lag in Action Network's feed (Aidan, Dec 1 2026: "Fanatics was lagging")
         offs = sorted([o for o in offs if (o['line'] - opn[0]) * sg <= TOT_REACH + 1e-9], key=lambda o: (o['line'] * sg, -o['odds']))
         if not offs: moved += 1; continue     # not posted at his books yet, or already more than half a point past the opener
         # one book still at the old number while the rest (and the consensus) have moved is usually a stale feed, not a bettable line

@@ -94,6 +94,17 @@ select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visib
 footer{color:var(--mu);font-size:13px}
 footer p:last-child{margin-bottom:0}
 @media (prefers-reduced-motion:reduce){.dot.on{animation:none}}
+.grn{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1)}
+.grn-h{font:600 11px var(--s-cnd,sans-serif);letter-spacing:.12em;text-transform:uppercase;color:var(--s-mu,#a7b5ad);margin-bottom:8px}.grn-h em{font-style:normal;opacity:.75;margin-left:6px}
+.grn-b{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:14px;align-items:start}
+.gsvg{width:100%;height:auto;display:block}
+.grn .hnotes{margin-top:0}
+.gtab{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}.gtab th{font:600 10px var(--s-cnd,sans-serif);letter-spacing:.08em;text-transform:uppercase;color:var(--s-mu,#a7b5ad);text-align:left;padding:3px 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+.gtab td{padding:4px;border-bottom:1px solid rgba(255,255,255,.06);white-space:nowrap}.gtab td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}.gtab tr.now td{font-weight:700}
+@media (max-width:640px){.grn-b{grid-template-columns:1fr}.gsvg{max-width:230px;margin:0 auto}}
+
+.gtab th{background:none}.gtab td{text-align:left}
+.grn .sub2{font-size:12px;line-height:1.45;color:var(--mu);margin:10px 0 0}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -141,7 +152,7 @@ const etTime = (t) => t ? new Date(t).toLocaleTimeString('en-US', { timeZone: 'A
 const initials = (n) => String(n).split(/\s+/).filter(Boolean).map((w, i, a) => (i === 0 || i === a.length - 1) ? w[0] : '').join('').toUpperCase().slice(0, 2);
 const qs = new URLSearchParams(location.search);
 const API = 'https://site.web.api.espn.com/apis/site/v2/sports/golf';
-let PHOTOS = new Set(), COURSES = [], WATCH = null, S = null, follow = null;
+let PHOTOS = new Set(), COURSES = [], WATCH = null, PINS = null, S = null, follow = null;
 try { follow = JSON.parse(localStorage.getItem('golflive:follow') || 'null'); } catch (e) { }
 const photo = (n, sm) => { const k = nkey(n); return `<div class="ph ${sm ? 'sm' : ''}">${PHOTOS.has(k) ? `<img src="golfers/${k}.webp" alt="" loading="lazy">` : esc(initials(n))}</div>`; };
 
@@ -361,11 +372,38 @@ function holeSVG(p, yds, L, no) {
   s += `<rect x="8" y="${H - 26}" width="${String(yds).length * 7 + 74}" height="18" rx="9" fill="#0d2414" opacity=".8"/><text x="16" y="${H - 13}" class="hl" style="text-anchor:start">${yds} YDS · PAR ${p}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="hsvg" role="img" aria-label="Illustration of the hole: par ${p}, ${yds} yards">${defs}${s}</svg>`;
 }
+  // ---------- greens: notes, last year's hole locations, live pins (approximate) ----------
+var PIN_COL = ['#f4d35e', '#7dd3fc', '#f9a8d4', '#86efac'];
+function pinWord(d, l) { const a = d < 0.34 ? 'front' : d > 0.66 ? 'back' : 'middle'; const b = l < 0.34 ? 'left' : l > 0.66 ? 'right' : ''; return b ? a + ' ' + b : a === 'middle' ? 'center' : a; }
+function greenSVG(G, no, pins) {
+  const sh = +(G.shape || {})[no] || 1.3, W = 150, H = Math.max(80, Math.min(200, W * sh)), pad = 26, cx = W / 2 + pad, cy = H / 2 + pad + 6, VW = W + pad * 2, VH = H + pad * 2 + 22;
+  const P = (d, l) => { let x = (l - 0.5) * W * 0.92, y = (0.5 - d) * H * 0.92; const k = Math.hypot(x / (W / 2), y / (H / 2)); if (k > 0.9) { x *= 0.9 / k; y *= 0.9 / k; } return [cx + x, cy + y]; };
+  const at = (pos) => { const f = /F/.test(pos), b = /B/.test(pos), le = /L/.test(pos), r = /R/.test(pos); const dx = le ? -1 : r ? 1 : 0, dy = f ? 1 : b ? -1 : 0, n = Math.hypot(dx, dy) || 1; return [cx + dx / n * (W / 2 + 10), cy + dy / n * (H / 2 + 10)]; };
+  let s = `<ellipse cx="${cx}" cy="${cy}" rx="${W / 2 + 12}" ry="${H / 2 + 12}" fill="#1f5a2c"/><ellipse cx="${cx}" cy="${cy}" rx="${W / 2}" ry="${H / 2}" fill="#4f9a4a" stroke="#8fd18a" stroke-width="1.5"/>`;
+  (((G.marks || {})[no]) || []).forEach(([t, pos]) => { const [x, y] = at(pos); s += t === 'W' ? `<ellipse cx="${x}" cy="${y}" rx="18" ry="9" fill="#2a7fb8" opacity=".9"/>` : `<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="#efe3c2" stroke="#c9b88f"/>`; });
+  (pins || []).forEach((p) => { const [x, y] = P(p.d, p.l); s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 20}" stroke="#fff" stroke-width="1.6"/><path d="M${x} ${y - 20} l11 4 l-11 4z" fill="${p.c}"/><circle cx="${x}" cy="${y}" r="5.5" fill="${p.c}" stroke="#0b1a10" stroke-width="1.5"/><text x="${x + 7}" y="${y + 13}" style="font:700 10px sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1a10;stroke-width:3px">${p.t}</text>`; });
+  s += `<text x="${cx}" y="${VH - 6}" text-anchor="middle" style="font:700 10px sans-serif;letter-spacing:.12em;fill:#a7b5ad">FRONT</text>`;
+  return `<svg viewBox="0 0 ${VW} ${VH}" class="gsvg" role="img" aria-label="Green of hole ${no} with hole locations (approximate)">${s}</svg>`;
+}
+function greenHTML(G, no, live) {
+  if (!G) return '';
+  const last = G.last, lr = last ? last.rounds : {}, R = Object.keys(lr).sort();
+  const pins = R.map((r, i) => lr[r][no] ? { ...lr[r][no], c: PIN_COL[i % 4], t: 'R' + r } : null).filter(Boolean);
+  const lv = live && live[no] ? [{ ...live[no], c: '#ff5a36', t: 'NOW' }] : [];
+  const rows = R.map((r, i) => { const p = lr[r][no]; if (!p) return ''; return `<tr><td><i style="background:${PIN_COL[i % 4]}"></i>R${r}</td><td>${pinWord(p.d, p.l)}</td><td>${p.yds}</td><td>${p.avg != null ? p.avg.toFixed(2) : '—'}</td><td>${p.b ?? '—'}</td><td>${p.bo ?? '—'}</td></tr>`; }).join('');
+  const lvRow = lv.length ? `<tr class="now"><td><i style="background:#ff5a36"></i>Today</td><td>${pinWord(lv[0].d, lv[0].l)}</td><td>${lv[0].yds ?? '—'}</td><td>${lv[0].avg != null ? lv[0].avg.toFixed(2) : '—'}</td><td>${lv[0].b ?? '—'}</td><td>${lv[0].bo ?? '—'}</td></tr>` : '';
+  const notes = ((G.notes || {})[no]) || [];
+  return `<div class="grn"><div class="grn-h">The green${last ? ` <em>${lv.length ? 'today’s pin and ' : ''}${last.year} hole locations</em>` : ''}</div>
+    <div class="grn-b">${greenSVG(G, no, pins.concat(lv))}<div class="grn-i">${notes.length ? `<ul class="hnotes">${notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${rows || lvRow ? `<table class="gtab"><thead><tr><th>Round</th><th>Pin</th><th>Yds</th><th>Avg</th><th>Bird+</th><th>Bog+</th></tr></thead><tbody>${lvRow}${rows}</tbody></table>` : ''}</div></div>
+    <p class="sub2">${esc(G.src || '')}</p></div>`;
+}
 function openHole(h) {
   const m = $('hm'), C = S.course, x = C ? C.holes[h - 1] : null, L = C && C.maps ? C.maps[h - 1] : null;
   const t = holeStats(h, [S.R]), wk = holeStats(h, [1, 2, 3, 4]), pr = parOf(h), ha = histAvg(h);
   const f = (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2);
   const now = S.players.filter((p) => p.cur === h).map((p) => p.name);
+  const lp = PINS && S && PINS.round === S.R && PINS.holes && PINS.holes[h] && (!PINS.event || nkey(PINS.event) === nkey(S.ev.name)) ? { [h]: { ...PINS.holes[h], avg: t.n && pr != null && t.avg != null ? pr + t.avg : null, b: t.n ? t.bird : null, bo: t.n ? t.bog : null } } : null;
   const who = t.xs.slice().sort((a, b) => a.tp - b.tp || a.p.name.localeCompare(b.p.name)).map((q) => `<div><span>${esc(q.p.name)}</span><b class="${cls(q.tp)}">${q.s} (${par(q.tp)})</b></div>`).join('');
   m.innerHTML = `<div class="hmc" role="dialog" aria-modal="true" aria-label="Hole ${h}"><button type="button" class="hx" aria-label="Close">×</button><div class="hmg">${L ? holeSVG(pr, x[1], L, h) : ''}<div>
     <div class="eb">${esc(C ? C.course : S.ev.name)} · hole ${h}</div><h3 class="hmt">No. ${h} <span>Par ${pr ?? '–'}${x ? ' · ' + x[1] + ' yds' : ''}</span></h3>
@@ -373,6 +411,7 @@ function openHole(h) {
     ${now.length ? `<p class="sub" style="margin-top:10px">On this hole now: <b style="color:var(--gold)">${now.map(esc).join(', ')}</b></p>` : ''}
     ${L ? `<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${L.t.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${C && C.notes && C.notes[h] ? `<p style="font-size:14px">${esc(C.notes[h])}</p>` : ''}
+    ${greenHTML(C && C.greens, h, lp)}
     <div class="who">${who || '<div>No scores on this hole yet today.</div>'}</div>
     <div class="nav2"><button type="button" data-s="-1">← No. ${h === 1 ? 18 : h - 1}</button><button type="button" data-s="1">No. ${h === 18 ? 1 : h + 1} →</button></div></div></div></div>`;
   m.hidden = false; m.dataset.h = h; m.querySelector('.hx').focus();
@@ -383,12 +422,14 @@ $('hm').addEventListener('click', (e) => { if (e.target === $('hm')) $('hm').hid
 document.addEventListener('keydown', (e) => { const m = $('hm'); if (m.hidden) return; if (e.key === 'Escape') m.hidden = true; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') openHole(((+m.dataset.h - 1 + (e.key === 'ArrowRight' ? 1 : -1) + 18) % 18) + 1); });
 
 async function tick() {
-  try { await load(); render(); if (!$('hm').hidden) openHole(+$('hm').dataset.h); }
+  try { try { PINS = await getJSON('golf-data/pins.json'); } catch (e) { }
+    await load(); render(); if (!$('hm').hidden) openHole(+$('hm').dataset.h); }
   catch (e) { $('status').className = 'status warn'; $('status').textContent = "Couldn't reach ESPN (" + e.message + '). Trying again in 60 seconds.' + (S ? ' Showing the last scores.' : ''); }
 }
 (async () => {
   try { const [ph, cs] = await Promise.all([getJSON('golf-data/photos.json'), getJSON('golf-data/courses.json')]); PHOTOS = new Set(ph); COURSES = cs; } catch (e) { }
   try { WATCH = await getJSON('golf-data/watch.json'); } catch (e) { }
+  try { PINS = await getJSON('golf-data/pins.json'); } catch (e) { }
   await tick(); setInterval(() => { if (!document.hidden) tick(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 })();

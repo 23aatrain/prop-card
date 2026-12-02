@@ -1,47 +1,8 @@
 {
-"updated": "2026-12-02T18:38:09.483327+00:00",
+"updated": "2026-12-02T23:41:28.620644+00:00",
 "bias": -0.07,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-02",
-"start": "2026-12-02T23:00Z",
-"home": "New Hampshire",
-"away": "Harvard",
-"neutral": false,
-"total": 127.1,
-"poss": 65.6,
-"gp_home": 9,
-"gp_away": 9,
-"season_day": 31,
-"ok": true
-},
-{
-"date": "2026-12-02",
-"start": "2026-12-02T23:30Z",
-"home": "Michigan State",
-"away": "Minnesota",
-"neutral": false,
-"total": 139.1,
-"poss": 65.3,
-"gp_home": 7,
-"gp_away": 8,
-"season_day": 31,
-"ok": false
-},
-{
-"date": "2026-12-02",
-"start": "2026-12-02T23:30Z",
-"home": "Stony Brook",
-"away": "Maryland Eastern Shore",
-"neutral": false,
-"total": 133.1,
-"poss": 64.3,
-"gp_home": 7,
-"gp_away": 10,
-"season_day": 31,
-"ok": false
-},
 {
 "date": "2026-12-02",
 "start": "2026-12-02T23:30Z",
@@ -52,32 +13,6 @@
 "poss": 69.8,
 "gp_home": 8,
 "gp_away": 8,
-"season_day": 31,
-"ok": true
-},
-{
-"date": "2026-12-02",
-"start": "2026-12-02T23:30Z",
-"home": "Eastern Michigan",
-"away": "Massachusetts",
-"neutral": false,
-"total": 136.9,
-"poss": 67.6,
-"gp_home": 7,
-"gp_away": 6,
-"season_day": 31,
-"ok": false
-},
-{
-"date": "2026-12-02",
-"start": "2026-12-02T23:30Z",
-"home": "Georgetown",
-"away": "UMass Lowell",
-"neutral": false,
-"total": 149.8,
-"poss": 69.5,
-"gp_home": 8,
-"gp_away": 9,
 "season_day": 31,
 "ok": true
 },

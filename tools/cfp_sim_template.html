@@ -40,10 +40,12 @@ td{padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}
 td.n,th.n{text-align:right}
 td.b{font-weight:600;color:var(--turf)}
 .bar{display:inline-block;width:46px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--turf) calc(var(--v)*1%),var(--line) 0)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.two{display:grid;grid-template-columns:1fr;gap:20px}
 .two>section{min-width:0}
 @media (max-width:760px){.two{grid-template-columns:1fr}}
 .note{color:var(--mute);font-size:13px;max-width:80ch}
+.ln{font-size:12px;color:var(--mute);padding:2px 2px 0;font-variant-numeric:tabular-nums}
+.mu{color:var(--mute)}
 .back{font:600 13px var(--body);color:var(--turf);text-decoration:none}
 .back:hover{text-decoration:underline}
 </style>
@@ -59,7 +61,7 @@ td.b{font-weight:600;color:var(--turf)}
 <section>
 <h2>Projected bracket</h2>
 <div class="bkwrap">{{BRACKET}}</div>
-<p class="note">Percentages are each team's chance to win that game, from the model's grade gap (plus home field for first-round campus games), with results spread the way the model's misses land (about 15.5 points). Highlighted teams are the favorites.</p>
+<p class="note">Percentages are each team's chance to win that game, from the model's grade gap (plus home field for first-round campus games), with results spread the way the model's misses land (about 15.5 points). Highlighted teams are the favorites. {{LINESNOTE}}</p>
 </section>
 <section>
 <h2>Running this bracket</h2>
@@ -72,8 +74,8 @@ td.b{font-weight:600;color:var(--turf)}
 <p class="note">20,000 runs of rivalry week, the conference title games, the committee's picks and the playoff. Teams with at least a 1% chance to make the field.</p>
 </section>
 <div class="two">
-<section><h2>Conference title games</h2><div class="tw"><table><thead><tr><th>Conference</th><th>Projected matchup</th><th>Pick</th><th class="n">Chance</th></tr></thead><tbody>{{CCROWS}}</tbody></table></div></section>
-<section><h2>Ranked teams' remaining games</h2><div class="tw"><table><thead><tr><th>Game</th><th>Pick</th><th class="n">Chance</th></tr></thead><tbody>{{WKROWS}}</tbody></table></div></section>
+<section><h2>Conference title games</h2><div class="tw"><table><thead><tr><th>Conference</th><th>Projected matchup</th><th>Pick</th><th class="n">Chance</th><th>Line</th><th>Model line</th><th class="n">O/U</th><th class="n">Model O/U</th></tr></thead><tbody>{{CCROWS}}</tbody></table></div><p class="note">Line and O/U are this week's listed numbers (SportsLine, as of the latest model run); the model columns match your CFB Team Grades page.</p></section>
+<section><h2>Ranked teams' remaining games</h2><div class="tw"><table><thead><tr><th>Game</th><th>Pick</th><th class="n">Chance</th><th>Line</th><th>Model line</th><th class="n">O/U</th><th class="n">Model O/U</th></tr></thead><tbody>{{WKROWS}}</tbody></table></div></section>
 </div>
 <section>
 <h2>How it works</h2>

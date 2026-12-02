@@ -71,6 +71,12 @@ select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visib
 .lh{font:700 11px var(--cnd);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .star{all:unset;cursor:pointer;font-size:20px;text-align:center;color:var(--mu);min-height:32px} .star[aria-pressed=true]{color:var(--gold)}
 @media (max-width:560px){.lr{grid-template-columns:34px auto minmax(0,1fr) 46px 50px 36px}.lr .hide{display:none}}
+.wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
+.wc{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-left:4px solid var(--gold);border-radius:14px;padding:12px;display:grid;gap:8px}
+.wc.caution{border-left-color:var(--org)}
+.wtag{font:700 11px var(--cnd);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)} .wc.caution .wtag{color:var(--org)}
+.wc ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}
+.wlive{display:flex;gap:6px;flex-wrap:wrap} .wlive span{background:var(--tr);border-radius:8px;padding:4px 8px;font:700 11px var(--cnd);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)} .wlive b{font:400 18px/1 var(--dsp);color:var(--fg);margin-right:4px;letter-spacing:.03em}
 .status{font-size:13px;color:var(--mu)} .status.warn{color:var(--org)}
 .empty{color:var(--mu);text-align:center;padding:18px}
 .hm{position:fixed;inset:0;z-index:2000;background:#020806cc;display:grid;place-items:center;padding:14px}
@@ -98,6 +104,11 @@ footer p:last-child{margin-bottom:0}
     <p class="sub" id="evSub">Scores from ESPN, refreshed every 60 seconds.</p>
   </header>
   <div class="tiles" id="tiles"></div>
+  <section class="blk" id="watchBlk" hidden>
+    <h2>Players to watch <em id="watchSub"></em></h2>
+    <p class="sub" id="watchNote" style="margin:-4px 0 10px"></p>
+    <div class="wcards" id="watch"></div>
+  </section>
   <section class="blk" id="followBlk">
     <h2>Follow <em>a group or a golfer · saved on this device</em></h2>
     <select id="pick" aria-label="Choose a group or golfer to follow"></select>
@@ -130,7 +141,7 @@ const etTime = (t) => t ? new Date(t).toLocaleTimeString('en-US', { timeZone: 'A
 const initials = (n) => String(n).split(/\s+/).filter(Boolean).map((w, i, a) => (i === 0 || i === a.length - 1) ? w[0] : '').join('').toUpperCase().slice(0, 2);
 const qs = new URLSearchParams(location.search);
 const API = 'https://site.web.api.espn.com/apis/site/v2/sports/golf';
-let PHOTOS = new Set(), COURSES = [], S = null, follow = null;
+let PHOTOS = new Set(), COURSES = [], WATCH = null, S = null, follow = null;
 try { follow = JSON.parse(localStorage.getItem('golflive:follow') || 'null'); } catch (e) { }
 const photo = (n, sm) => { const k = nkey(n); return `<div class="ph ${sm ? 'sm' : ''}">${PHOTOS.has(k) ? `<img src="golfers/${k}.webp" alt="" loading="lazy">` : esc(initials(n))}</div>`; };
 
@@ -185,10 +196,21 @@ function render() {
     ['On the course', onCourse + ' of ' + players.length],
     [nextTee ? 'Next tee time' : 'Updated', nextTee ? etTime(nextTee) : S.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]
   ].map(([l, v]) => `<div class="tile"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
-  renderPick(); renderFollow(); renderHoles(); renderLB();
+  renderWatch(); renderPick(); renderFollow(); renderHoles(); renderLB();
   $('status').className = 'status'; $('status').textContent = 'Updated ' + S.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '. Next check in 60 seconds.';
 }
 
+function renderWatch() {
+  const W = WATCH && WATCH.event === S.ev.name ? WATCH : null; $('watchBlk').hidden = !W; if (!W) return;
+  $('watchSub').textContent = 'posted ' + W.posted; $('watchNote').textContent = W.note;
+  $('watch').innerHTML = W.players.map((w) => {
+    const p = S.players.find((x) => x.key === nkey(w.name)), st = p ? (p.state === 'pre' && p.total == null ? [['–', 'Pos'], [etTime(p.tee).replace(' ET', ''), 'Tee time']] : [[p.pos, 'Pos'], [par(p.total), 'Total'], [p.state === 'pre' ? '–' : par(p.today), 'Today'], [p.state === 'pre' ? '–' : p.thru >= 18 ? 'F' : p.thru, 'Thru']]) : [['–', 'Not in field']];
+    return `<article class="wc ${/caution/i.test(w.tag) ? 'caution' : ''}"><div class="ft">${photo(w.name)}<div class="fn"><span class="wtag">${esc(w.tag)}</span><br>${esc(w.name)}<small>Pre-event ${esc(w.odds)}</small></div><button type="button" class="star" data-wk="${nkey(w.name)}" aria-label="Follow ${esc(w.name)}">${follow && follow.t === 'p' && follow.keys.includes(nkey(w.name)) ? '★' : '☆'}</button></div>
+      <div class="wlive">${st.map(([v, l]) => `<span><b class="${l === 'Total' || l === 'Today' ? cls(v === 'E' ? 0 : +v) : ''}">${esc(v)}</b>${esc(l)}</span>`).join('')}</div>
+      <ul>${w.why.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></article>`;
+  }).join('');
+  $('watch').querySelectorAll('[data-wk]').forEach((b) => b.addEventListener('click', () => { const k = b.dataset.wk; let keys = follow && follow.t === 'p' ? follow.keys.slice() : []; keys = keys.includes(k) ? keys.filter((x) => x !== k) : keys.concat(k); setFollow(keys.length ? { t: 'p', keys } : null); renderWatch(); }));
+}
 function groups() {
   const g = {}; for (const p of S.players) { if (!p.tee) continue; const k = p.tee + '|' + p.start; (g[k] = g[k] || []).push(p); }
   return Object.entries(g).sort(([a], [b]) => a < b ? -1 : 1).map(([k, ps], i) => ({ k, ps, tee: ps[0].tee, start: ps[0].start, label: 'Group ' + (i + 1) + ' · ' + etTime(ps[0].tee) + (ps[0].start !== 1 ? ' · No. ' + ps[0].start + ' tee' : '') + ' · ' + ps.map((p) => p.name.split(' ').slice(-1)[0]).join(', ') }));
@@ -358,6 +380,7 @@ async function tick() {
 }
 (async () => {
   try { const [ph, cs] = await Promise.all([getJSON('golf-data/photos.json'), getJSON('golf-data/courses.json')]); PHOTOS = new Set(ph); COURSES = cs; } catch (e) { }
+  try { WATCH = await getJSON('golf-data/watch.json'); } catch (e) { }
   await tick(); setInterval(() => { if (!document.hidden) tick(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 })();

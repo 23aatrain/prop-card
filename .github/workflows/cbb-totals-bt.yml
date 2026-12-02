@@ -2,19 +2,26 @@ name: CBB totals backtest (one-off)
 on:
   push:
     branches: [cbb-totals-bt]
-    paths: ['tools/totals/fetch.py', '.github/workflows/cbb-totals-bt.yml']
+    paths: ['.github/workflows/cbb-totals-bt.yml']
 permissions:
-  contents: read
+  contents: write
+  actions: read
 jobs:
   bt:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/totals/fetch.py
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/download-artifact@v4
         with:
           name: cbb-totals-data
-          path: out/
-          retention-days: 14
+          path: out
+          run-id: 46773282371
+          github-token: ${{ github.token }}
+      - name: Save the pulled public data to the cbb-totals-data branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && ls -la && git init -q -b cbb-totals-data
+          git -c user.name="cbb-totals-bot" -c user.email="actions@users.noreply.github.com" add . 
+          git -c user.name="cbb-totals-bot" -c user.email="actions@users.noreply.github.com" commit -qm "CBB totals backtest data (ESPN box scores, Action Network totals and picks)"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cbb-totals-data

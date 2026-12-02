@@ -12,8 +12,10 @@ except Exception: st = {}
 try: log = json.load(open(lp))
 except Exception: log = {}
 bets = {b['key']: b for b in log.get('bets') or []}
+removed = set(log.get('removed') or [])   # bets taken out by hand (e.g. alerts at a stale Fanatics number, Dec 1 2026); never re-added
 for a in (st.get('total_alerts') or []) + [x for x in st.get('alerts') or [] if x.get('market') == 'total']:
     k = f"{a['date']}|{a['away']}|{a['home']}"
+    if k in removed: continue
     b = bets.get(k)
     if b is None:
         bets[k] = dict(key=k, date=a['date'], start=a.get('start'), away=a['away'], home=a['home'], neutral=a.get('neutral'), side=a['side'], line=a['side_line'], odds=a.get('best_odds') or -110,
@@ -40,8 +42,8 @@ B = sorted(bets.values(), key=lambda b: (b['date'], b.get('start') or '', b['key
 G = [b for b in B if b['result']]; C = [b for b in G if b['clv_pts'] is not None]
 rec = dict(w=sum(b['result'] == 'Win' for b in G), l=sum(b['result'] == 'Loss' for b in G), p=sum(b['result'] == 'Push' for b in G), units=round(sum(b['units_won'] or 0 for b in G), 2),
            clv_n=len(C), clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None, clv_beat=sum(b['clv_pts'] > 0 for b in C), open=len(B) - len(G))
-new = {'record': rec, 'bets': B}
-if new != {k: log.get(k) for k in ('record', 'bets')}:
+new = {'record': rec, 'bets': B, 'removed': sorted(removed)}
+if new != {k: log.get(k) for k in ('record', 'bets', 'removed')}:
     from datetime import datetime, timezone
     new['updated'] = datetime.now(timezone.utc).isoformat(); json.dump(new, open(lp, 'w'), indent=0)
 print('totals log', len(B), 'bets', rec)

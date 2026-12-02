@@ -684,14 +684,17 @@ function render() {
   const add = (a, b, boldFirst) => { const s = h('span'); boldFirst ? s.append(h('b', null, a), b) : s.append(a, h('b', null, b)); meta.append(s); };
   // Week results: record and units from every graded bet (feed result, else live grade from ESPN).
   const resNow = b => { if (b.result && !/^pending$/i.test(b.result)) return b.result; return liveResult(b, gameFor(b)) || 'Pending'; };
-  const wk = { w: 0, l: 0, p: 0, u: 0 };
+  // Dec 1 2026 (Aidan: "Roll the card daily"): graded bets move to History every morning, so the header shows the season record
+  // (sheet row 2: this tab plus History) plus anything graded live on the card since that run.
+  const wk = { w: feed.rec.w, l: feed.rec.l, p: feed.rec.p, u: feed.rec.u };
   feed.bets.forEach(b => {
+    if (b.result && !/^pending$/i.test(b.result)) return;   // already in the sheet's record
     const r = resNow(b), ru = riskWin(b);
     if (/^win/i.test(r)) { wk.w++; wk.u += ru.win; } else if (/^loss/i.test(r)) { wk.l++; wk.u -= ru.risk; } else if (/^push/i.test(r)) wk.p++;
   });
-  add(wk.w + '-' + wk.l + (wk.p ? '-' + wk.p : ''), ' week record', true);
-  { add(fmtU(wk.u), ' units this week', true); const ub = meta.lastChild.querySelector('b'); ub.className = wk.u > 0 ? 'pos' : wk.u < 0 ? 'neg' : ''; }
-  add(String(n), n === 1 ? ' bet this week' : ' bets this week', true);
+  add(wk.w + '-' + wk.l + (wk.p ? '-' + wk.p : ''), ' season record', true);
+  { add(fmtU(wk.u), ' units this season', true); const ub = meta.lastChild.querySelector('b'); ub.className = wk.u > 0 ? 'pos' : wk.u < 0 ? 'neg' : ''; }
+  add(String(n), n === 1 ? ' bet on the card' : ' bets on the card', true);
   add('Updated ', feed.updated);
   const slips = $('slips'); slips.textContent = '';
   $('actions').hidden = !n;
@@ -740,6 +743,7 @@ function render() {
     const bl = h('div', 'bet'); { const t = betTeam(b); const side = t && g0 ? (t === b.home ? g0.home : g0.away) : null; const lg = t && cfbLogo(t, side, 'big'); if (lg) bl.append(lg); bl.append(b.bet); }
     const sbx = g0 && g0.state !== 'pre' && !gamesOf(b) ? scoreBox(b, g0) : null;
     a.append(gh, bl); if (sbx) a.append(sbx); a.append(pr, why);
+    { const lt = window.lineTrack && !graded(b) ? window.lineTrack(b, g0) : null; if (lt) a.append(lt); }   // live line tracker (Dec 1 2026)
     }
     { const wb = whyBox(b); if (wb) a.append(wb); }
     if (g && g.state !== 'pre' && !legRows && !a.querySelector('.sb')) {   // parlays shown leg by leg carry the score and status on each leg (Aidan, Nov 27 2026)
@@ -943,6 +947,91 @@ tick(); setInterval(tick, 60000);
   // Run after every render() of the page.
   const wrap = () => { if (typeof render === 'function' && !render.__anim) { const r = render; render = function () { const out = r.apply(this, arguments); try { after(); } catch (e) { console.warn("anim", e); } return out; }; render.__anim = true; } };
   wrap();
+})();
+</script>
+<script>
+// LIVE LINE TRACKER (Aidan, Dec 1 2026: "Find a live line on either polymarket or others to see if we're on pace to hit the bet").
+// Every minute, for each open spread / total / moneyline bet: the sportsbooks' line right now from Action Network's public feed (the
+// in-game line once the game starts) and, when Kalshi lists the game, Kalshi's price at the bet's own number (refreshed every 10
+// minutes by kalshi.yml). The chance shown is an estimate: how far the live line is from the bet's number, against how much a
+// college game still swings with the time left. Read-only; units and percentages only, no dollar amounts.
+(() => {
+  const LT = { an: {}, k: null, kt: 0 };
+  const nz = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/\bsaint\b/g, 'st').replace(/\bstate\b/g, 'st').replace(/[^a-z0-9]/g, '');
+  const names = t => { const fn = String(t.full_name || ''), dn = String(t.display_name || ''); return [t.location, dn, fn, t.abbr, dn && fn.endsWith(dn) ? fn.slice(0, fn.length - dn.length) : ''].filter(Boolean).map(nz); };
+  const is = (t, x) => { const n = nz(x); return !!n && !!t && names(t).includes(n); };
+  const fuzzy = (t, x) => { const n = nz(x); return !!n && !!t && names(t).some(v => v.length > 3 && n.length > 3 && (v.startsWith(n) || n.startsWith(v))); };
+  const med = a => { a = a.filter(v => v != null && isFinite(v)).sort((x, y) => x - y); return a.length ? (a.length % 2 ? a[(a.length - 1) / 2] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null; };
+  const Phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2); const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+  const imp = o => o < 0 ? -o / (-o + 100) : 100 / (o + 100);
+  const BOOKS = ['68', '69', '75', '49', '79', '123', '15'];
+  function anGame(b) {
+    const G = LT.an[b.date] || [];
+    const hit = f => G.find(g => { const T = Object.fromEntries((g.teams || []).map(t => [t.id, t])), a = T[g.away_team_id], hm = T[g.home_team_id]; return a && hm && ((f(a, b.away) && f(hm, b.home)) || (f(a, b.home) && f(hm, b.away))); });
+    return hit(is) || hit(fuzzy) || null;
+  }
+  // share of a 40-minute game still to play (overtime counted as 5 minutes)
+  function left(g) { const bx = g.boxscore || {}; if (g.status !== 'inprogress') return g.status === 'complete' ? 0 : 1; const m = /^(\d+):(\d+)/.exec(bx.clock || ''); const c = m ? +m[1] + +m[2] / 60 : 0, p = +bx.period || 1; return Math.max(0.01, Math.min(1, (p === 1 ? 20 + c : p === 2 ? c : Math.min(c, 5)) / 40)); }
+  // Kalshi's price (0-1) that the bet wins, read at the bet's own number between the two nearest strikes
+  function kalshi(b, g, kind, line, sideTeam, under) {
+    const K = LT.k; if (!K || !g) return null; const t0 = Date.parse(g.start_time);
+    const T = Object.fromEntries(g.teams.map(t => [t.id, t])), a = T[g.away_team_id], hm = T[g.home_team_id];
+    const kg = (K.games || []).find(k => k.league === 'ncaab' && Math.abs(Date.parse(k.exp) - t0) < 30 * 3600e3 && (() => { const ns = Object.values(k.teams || {}); return ns.length === 2 && ns.some(n => is(a, n) || fuzzy(a, n)) && ns.some(n => is(hm, n) || fuzzy(hm, n)); })());
+    if (!kg) return null;
+    const mid = r => (r.ya != null && r.na != null && r.ya > 0.01 && r.na > 0.01 && r.ya + r.na < 1.2) ? (r.ya + (1 - r.na)) / 2 : null;
+    const at = (rows, x) => { const pts = rows.map(r => [r.strike, mid(r)]).filter(p => p[1] != null).sort((p, q) => p[0] - q[0]); if (!pts.length) return null;
+      const lo = pts.filter(p => p[0] <= x).pop(), hi = pts.find(p => p[0] >= x); if (lo && hi) return lo[0] === hi[0] ? lo[1] : lo[1] + (hi[1] - lo[1]) * (x - lo[0]) / (hi[0] - lo[0]); return null; };
+    let p = null;
+    if (kind === 'total') { p = at(kg.total || [], line); if (p != null && under) p = 1 - p; }
+    else if (kind === 'spread' && sideTeam) { const mine = (kg.spread || []).filter(r => is(sideTeam, r.team) || fuzzy(sideTeam, r.team)), oth = (kg.spread || []).filter(r => !(is(sideTeam, r.team) || fuzzy(sideTeam, r.team)));
+      if (line < 0) p = at(mine, -line); else { const q = at(oth, line); p = q == null ? null : 1 - q; } }
+    else if (kind === 'moneyline' && sideTeam) { const r = (kg.game || []).find(r => is(sideTeam, r.team) || fuzzy(sideTeam, r.team)); p = r ? mid(r) : null; }
+    return p == null ? null : { p: Math.max(0.01, Math.min(0.99, p)), at: K.updated };
+  }
+  window.lineTrack = function (b, g0) {
+    const type = (b.type || '').toLowerCase(); if (!/^(spread|total|moneyline)$/.test(type) || (typeof isParlay === 'function' && isParlay(b))) return null;
+    const g = anGame(b); if (!g || g.status === 'complete') return null;
+    const line = parseFloat(String(b.line).replace(/PK/i, '0')), under = isUnder(b), live = g.status === 'inprogress';
+    const T = Object.fromEntries(g.teams.map(t => [t.id, t])), hm = T[g.home_team_id], aw = T[g.away_team_id];
+    const sideTeam = type === 'total' ? null : ([hm, aw].find(t => is(t, b.side)) || [hm, aw].find(t => fuzzy(t, b.side)) || null), anSide = sideTeam === hm ? 'home' : 'away';
+    if (type !== 'total' && !sideTeam) return null; if (type !== 'moneyline' && isNaN(line)) return null;
+    const offers = (k, side, wantLive) => BOOKS.map(bk => (((g.markets || {})[bk] || {}).event || {})[k] || []).map(arr => arr.find(o => !!o.is_live === wantLive && o.side === side && (k === 'moneyline' || o.value != null))).filter(Boolean);
+    const k = type, side = type === 'total' ? 'over' : anSide;
+    let offs = offers(k, side, live), stale = false; if (live && !offs.length) { offs = offers(k, side, false); stale = true; }
+    const now = type === 'moneyline' ? null : med(offs.map(o => +o.value)), frac = left(g);
+    let p = null, diff = null;
+    if (type === 'total' && now != null) { diff = (now - line) * (under ? -1 : 1); p = Phi(diff / (17 * Math.sqrt(frac))); }
+    else if (type === 'spread' && now != null) { diff = line - now; p = Phi(diff / (11 * Math.sqrt(frac))); }
+    else if (type === 'moneyline' && offs.length) { const opp = offers(k, anSide === 'home' ? 'away' : 'home', live && !stale); const a = med(offs.map(o => imp(+o.odds))), c = med(opp.map(o => imp(+o.odds))); p = a == null ? null : (c ? a / (a + c) : a); }
+    if (live && stale) p = null;   // books have pulled the in-game line: no estimate from the pre-game number
+    const kp = kalshi(b, g, type, line, sideTeam, under);
+    if (p == null && !kp && now == null) return null;
+    const box = h('div', 'track'), fmtL = v => type === 'total' ? String(v) : (v === 0 ? 'PK' : (v > 0 ? '+' : '') + v);
+    const top = h('div', null); top.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-size:13.5px';
+    const lbl = h('b', null, live ? (stale ? 'Live line off the board' : 'Live line') : 'Line now'); lbl.style.cssText = 'font-family:var(--cond);letter-spacing:.06em;text-transform:uppercase;font-size:12.5px;color:var(--accent)';
+    top.append(lbl);
+    if (now != null && !(live && stale)) { top.append(h('span', null, (type === 'total' ? (under ? 'Under ' : 'Over ') : '') + fmtL(now)));
+      const d = h('span', null, diff === 0 ? 'same as your number' : Math.abs(diff).toFixed(1).replace(/\.0$/, '') + (diff > 0 ? ' your way' : ' against you')); d.style.color = diff > 0 ? 'var(--win)' : diff < 0 ? 'var(--loss)' : 'var(--muted)'; top.append(d); }
+    if (live) { const bx = g.boxscore || {}; const c = h('span', null, (bx.period > 2 ? 'OT' : bx.period === 2 ? '2nd' : '1st') + ' ' + (bx.clock || '')); c.style.color = 'var(--muted)'; top.append(c); }
+    box.append(top);
+    const show = p != null ? p : (kp ? kp.p : null);
+    if (show != null) { const m = h('div', 'meter'), fill = h('i'), mark = h('u'); fill.style.width = Math.round(show * 100) + '%'; mark.style.left = '50%'; mark.title = 'even chance';
+      if (show >= 0.55) fill.style.background = 'var(--win)'; else if (show <= 0.45) fill.style.background = 'var(--loss)'; m.append(fill, mark); box.append(m); }
+    const bot = h('div', null); bot.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--muted)';
+    if (p != null) { const e = h('span', null, ''); e.append(h('b', null, Math.round(p * 100) + '%'), ' est. chance to hit' + (live ? ' (on pace' + (p >= 0.5 ? ')' : ': behind)') : '')); e.querySelector('b').style.color = 'var(--fg)'; bot.append(e); }
+    if (kp) { const tm = new Date(kp.at); const e = h('span', null, ''); e.append('Kalshi ', h('b', null, Math.round(kp.p * 100) + '%'), ' at your number' + (isNaN(tm) ? '' : ' (' + tm.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }) + ' ET)')); e.querySelector('b').style.color = 'var(--fg)'; bot.append(e); }
+    if (bot.childNodes.length) box.append(bot);
+    return box;
+  };
+  async function load() {
+    if (typeof feed === 'undefined' || !feed) return;
+    const days = [...new Set(feed.bets.filter(b => !b.result && /^\d{8}$/.test(b.date || '')).map(b => b.date))];
+    await Promise.all(days.map(async d => { try { const j = await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,68,69,75,49,79,123&division=D1&periods=event&date=' + d, { cache: 'no-store' })).json(); LT.an[d] = j.games || []; } catch (e) {} }));
+    if (Date.now() - LT.kt > 120000) { try { LT.k = await (await fetch('https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json?t=' + Math.floor(Date.now() / 60000))).json(); LT.kt = Date.now(); } catch (e) {} }
+    try { render(); } catch (e) {}
+  }
+  setTimeout(load, 2500); setInterval(load, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 </script>
 <script src="units.js" data-unit="25"></script>

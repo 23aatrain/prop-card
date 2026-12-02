@@ -23,7 +23,8 @@
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc-edge.html', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
-      { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' },
+      { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' } ] },
+    { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
       { href: 'https://aatrain23.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
   ];
   window.PROP_SITE = SITE;

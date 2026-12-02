@@ -350,7 +350,10 @@ if(window.GH){
    const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
    const offs=offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>(o.line-op)*sg<=0.5+1e-9);
    const on=TOT.picks.filter(p=>p.gid===g.id),w=[...new Set(on.filter(p=>p.side===side.toLowerCase()).map(p=>p.name))],ag=[...new Set(on.filter(p=>p.side!==side.toLowerCase()).map(p=>p.name))];
-   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,w,ag,units:w.length&&!ag.length?2:1,card,limit:op==null?null:op+sg*0.5})}
+   const c15=((((g.markets||{})['15']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),cons=c15?+c15.value:null;
+   // one book still showing the old number while the rest have moved is usually a stale feed (Aidan, Dec 1 2026: lines differed from the sportsbook)
+   const solo=reach.length===1&&offs.length>=3&&!(cons!=null&&op!=null&&(cons-op)*sg<=0.5+1e-9);
+   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,cons,solo,w,ag,units:w.length&&!ag.length?2:1,card,limit:op==null?null:op+sg*0.5})}
   return out.sort((a,b)=>String(a.x.st||'').localeCompare(String(b.x.st||'')))};
  const addCellT=e=>{const f=TOT.form[e.k],done=[...new Set(e.card.map(cardTxt).concat(e.card.length?[]:addedList(e.k)))];
   const onCard=done.length?`<span class="mut" style="font-size:13px">On card: ${done.map(esc).join('; ')}</span>`:'';
@@ -369,8 +372,10 @@ if(window.GH){
   if(!L.length){el.innerHTML=head+'<p class="mut">No total edges on games in the next 3 days right now.</p>';return}
   el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model total</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
    const lim=e.limit==null?'':`${e.limit} or ${e.side==='Over'?'lower':'higher'}`;
-   const best=e.reach.length?`<b>${esc(e.reach[0].book)} ${e.reach[0].line} (${fmtO(e.reach[0].odds)})</b>`+(e.reach.length>1?`<br><span class="mut" style="font-size:12px">${e.reach.slice(1).map(o=>esc(o.book)+' '+o.line+' ('+fmtO(o.odds)+')').join(' · ')}</span>`:'')
-    :e.offs.length?`<span style="color:var(--or);font-weight:600">Moved: best ${esc(e.offs[0].book)} ${e.offs[0].line} (${fmtO(e.offs[0].odds)})</span><br><span class="mut" style="font-size:12px">more than half a point past the opener: no bet</span>`:'<span class="mut">no price yet</span>';
+   const all=e.offs.map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');
+   const best=!e.offs.length?'<span class="mut">no price yet</span>'
+    :!e.reach.length?`<span style="color:var(--or);font-weight:600">Moved: no bet</span><br><span style="font-size:12px">${all}</span><br><span class="mut" style="font-size:12px">more than half a point past the opener</span>`
+    :`<span style="font-size:13px">${all}</span>`+(e.solo?`<br><span style="color:var(--or);font-weight:600;font-size:12px">Only ${esc(e.reach[0].book)} still shows ${e.reach[0].line}; the rest have moved. Check the app before betting.</span>`:'');
    return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)} ${x.n?'vs':'@'} ${lg(x.h)}${esc(x.h)}</td><td><b>${e.side} ${e.reach.length?e.reach[0].line:(e.op??'')}</b>`+(e.isEdge?`<br><span class="mut" style="font-size:12px">only at ${esc(lim)}</span>`:'<br><span class="mut" style="font-size:12px">on the card; no edge now</span>')+`</td><td>${best}</td><td class="r">${e.units}</td><td class="r">${e.edge==null?'–':Math.abs(e.edge).toFixed(1)}</td><td class="r">${e.op??'–'}</td><td class="r">${(+x.tot).toFixed(1)}</td><td>${e.w.length?esc(e.w.join(', ')):'<span class="mut">none yet</span>'}${e.ag.length?`<br><span class="mut" style="font-size:12px">Against: ${esc(e.ag.join(', '))}</span>`:''}</td><td>${addCellT(e)}</td></tr>`}).join('')+'</tbody></table></div>'};
  window.__totEdges=render;
  const etd2=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};

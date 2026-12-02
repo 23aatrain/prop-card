@@ -1,13 +1,13 @@
 {
 "record": {
 "w": 0,
-"l": 0,
+"l": 1,
 "p": 0,
-"units": 0,
-"clv_n": 0,
-"clv_avg": null,
-"clv_beat": 0,
-"open": 2
+"units": -1.15,
+"clv_n": 1,
+"clv_avg": 1.0,
+"clv_beat": 1,
+"open": 4
 },
 "bets": [
 {
@@ -29,11 +29,11 @@
 "against": [],
 "at": "2026-12-02T00:26:00.720561+00:00",
 "an_id": null,
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 133,
+"result": "Loss",
+"close": 151.5,
+"clv_pts": 1.0,
+"units_won": -1.15
 },
 {
 "key": "2026-12-02|Tulane|Southern Miss",
@@ -59,11 +59,86 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-02|Harvard|New Hampshire",
+"date": "2026-12-02",
+"start": "2026-12-02T23:00:00.000Z",
+"away": "Harvard",
+"home": "New Hampshire",
+"neutral": false,
+"side": "Under",
+"line": 132.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 132.5,
+"model_total": 126.4,
+"edge": 6.1,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-02T02:50:59.405420+00:00",
+"an_id": 298122,
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-02|Coastal Carolina|Queens University",
+"date": "2026-12-02",
+"start": "2026-12-03T00:00:00.000Z",
+"away": "Coastal Carolina",
+"home": "Queens University",
+"neutral": false,
+"side": "Over",
+"line": 156.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 156.0,
+"model_total": 160.4,
+"edge": 4.4,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-02T02:25:05.692532+00:00",
+"an_id": 298130,
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-02|Bellarmine|Morehead State",
+"date": "2026-12-02",
+"start": "2026-12-03T00:45:00.000Z",
+"away": "Bellarmine",
+"home": "Morehead State",
+"neutral": false,
+"side": "Over",
+"line": 143.5,
+"odds": -105,
+"book": "BetMGM",
+"open_total": 143.0,
+"model_total": 149.7,
+"edge": 6.7,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-02T03:01:24.008135+00:00",
+"an_id": 299574,
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
-"updated": "2026-12-02T00:47:23.377753+00:00",
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
-]
+],
+"updated": "2026-12-02T10:50:20.555701+00:00"
 }

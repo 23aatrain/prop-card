@@ -30,10 +30,14 @@ jobs:
           FROM_SEASON=2027 python3 tools/totals/fetch.py
           python3 tools/totals/merge.py /tmp/hist out /tmp/data
           TOTALS_OUT=cbb-data/model_totals.json python3 tools/totals/model.py /tmp/data /tmp/games.json
+      - name: Log and grade the total bets (results and CLV)
+        run: |
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
+          python3 tools/totals/log.py /tmp/state.json /tmp/data cbb-data/totals_log.json
       - name: Commit
         run: |
           git config user.name "cbb-totals-bot"; git config user.email "actions@users.noreply.github.com"
-          git add cbb-data/model_totals.json
+          git add cbb-data/model_totals.json cbb-data/totals_log.json
           git diff --cached --quiet && exit 0
           git commit -qm "CBB model totals $(date -u +%FT%RZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

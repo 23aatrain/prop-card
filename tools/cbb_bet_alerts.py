@@ -283,6 +283,11 @@ def main(sp, op):
     wk = (now - timedelta(days=7)).strftime('%Y-%m-%d')
     state['sent'] = {k: v for k, v in state['sent'].items() if (v.get('day') if isinstance(v, dict) else v) >= wk}
     state['alerts'] = [a for a in state['alerts'] if a.get('day', '') >= wk]
+    # total bets live in their own list (the morning run reads "alerts" as spread bets); tools/totals/log.py logs and grades them
+    state.setdefault('total_alerts', [])
+    state['total_alerts'] += [a for a in state['alerts'] if a.get('market') == 'total']
+    state['alerts'] = [a for a in state['alerts'] if a.get('market') != 'total']
+    state['total_alerts'] = [a for a in state['total_alerts'] if a.get('day', '') >= (now - timedelta(days=21)).strftime('%Y-%m-%d')]
     if not hook:
         json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
     try: ML = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_lines.json')))
@@ -445,7 +450,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
                 + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
-            state['alerts'].append(dict(market='total', day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
+            state.setdefault('total_alerts', []).append(dict(market='total', an_id=g['id'], start=g.get('start_time'), day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind='open', side=side.capitalize(), side_line=best['line'], open_total=opn[0], model_total=m['total'], edge=round(abs(m['total'] - opn[0]), 1),
                                         units=units, upgrade=bool(prev_u), best_book=best['book'], best_line=best['line'], best_odds=best['odds'],
                                         venues=[f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs], with_=with_, against=against))

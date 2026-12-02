@@ -18,7 +18,7 @@ profitable CBB analyst has the same over/under and none has the other side. See 
 
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
        python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
-import json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
+import csv, io, json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -295,6 +295,8 @@ def main(sp, op):
         try: ML = get('https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/model_lines.json?t=' + str(int(time.time())))
         except Exception as e: print('model lines unavailable', e); ML = []
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
+    try: finals_alerts(state, now, hook)
+    except Exception as e: print('finals check failed', repr(e))
     if not ML:
         try: totals_alerts(state, now, hook, today, None, None)
         except Exception as e: print('totals check failed', repr(e))
@@ -462,6 +464,66 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
                                         venues=[f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs], with_=with_, against=against))
             sent += 1
     print(f'totals: {len(rows)} eligible games; {found} edges vs the opener; {moved} not bettable within {TOT_REACH} of the opener; {len(tot_picks)} analyst over/unders; {sent} alerts sent')
+
+
+CARD_FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv'
+CARD_PAGE = 'https://aatrain23.github.io/prop-card/cbb.html'
+
+
+def finals_alerts(state, now, hook):
+    """Final scores for the bets on his CBB bet card (Aidan, Dec 1 2026: "turn on alerts for final scores through discord").
+    Reads the card's published sheet; when a bet's game is final on Action Network's scoreboard, posts the score and how the bet did,
+    once per bet. Bets with the card's bell turned off, bets the sheet already shows a result for, and parlays are skipped. Units only."""
+    req = urllib.request.Request(CARD_FEED + '&t=' + str(int(time.time())), headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
+    with urllib.request.urlopen(req, timeout=40) as r: rows = list(csv.reader(io.StringIO(r.read().decode('utf-8'))))
+    if not rows: return
+    hd = [c.strip() for c in rows[0]]
+    bets = [dict(zip(hd, [c.strip() for c in r])) for r in rows[1:]]
+    bets = [b for b in bets if b.get('bet') and not b.get('result') and (b.get('alerts') or '').lower() != 'off' and re.fullmatch(r'\d{8}', b.get('date') or '')
+            and (b.get('type') or '').lower() in ('spread', 'total', 'moneyline')]
+    done = state.setdefault('finals', {})
+    cut = (now - timedelta(days=10)).strftime('%Y%m%d')
+    for k in [k for k in done if k[:8] < cut]: del done[k]
+    lo = (now.astimezone(ET) - timedelta(days=3)).strftime('%Y%m%d')
+    boards, sent = {}, 0
+    for b in bets:
+        key = '|'.join([b['date'], b.get('matchup', ''), b['bet'], b.get('book', ''), b.get('odds', '')])
+        if key in done or b['date'] < lo or b['date'] > now.astimezone(ET).strftime('%Y%m%d'): continue
+        if b['date'] not in boards:
+            try: boards[b['date']] = get(AN_BOARD.format(b['date'])).get('games') or []
+            except Exception as e: print('finals: scoreboard failed', b['date'], e); boards[b['date']] = []
+        g = None
+        for x in boards[b['date']]:
+            T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
+            if h and a and ((team_is(h, b.get('home')) and team_is(a, b.get('away'))) or (team_is(h, b.get('away')) and team_is(a, b.get('home')))): g = x; break
+        if not g or g.get('status') != 'complete': continue
+        bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
+        if hp is None or ap is None: continue
+        T = {t['id']: t for t in g['teams']}; h, a = T[g['home_team_id']], T[g['away_team_id']]
+        typ = b['type'].lower(); under = bool(re.search(r'under', (b.get('side') or '') + ' ' + b['bet'], re.I))
+        try: line = float(str(b.get('line') or '').replace('PK', '0').replace('pk', '0'))
+        except ValueError: line = None
+        if typ == 'total':
+            if line is None: continue
+            d = (hp + ap - line) * (-1 if under else 1); how = f"{hp + ap} points against {line:g}"
+        else:
+            side_home = team_is(h, b.get('side')) or (not team_is(a, b.get('side')) and same(h.get('location'), b.get('side')))
+            if not side_home and not (team_is(a, b.get('side')) or same(a.get('location'), b.get('side'))): continue
+            m = (hp - ap) if side_home else (ap - hp)
+            if typ == 'spread':
+                if line is None: continue
+                d = m + line; how = f"{'won' if m > 0 else 'lost'} by {abs(m)}" if m else 'tied'
+            else: d = m; how = f"{'won' if m > 0 else 'lost'} by {abs(m)}"
+        res = 'WON' if d > 0 else 'LOST' if d < 0 else 'PUSH'
+        mu = re.search(r'risk\s+([\d.]+)\s*u\s+to\s+win\s+([\d.]+)\s*u', b.get('note') or '', re.I)
+        rk, wn = (float(mu.group(1)), float(mu.group(2))) if mu else (1.1, 1.0)
+        units = f"+{wn:.2f}u" if d > 0 else f"-{rk:.2f}u" if d < 0 else '0u'
+        w, l = (a, h) if ap > hp else (h, a)
+        text = (f"**FINAL: {w.get('location')} {max(hp, ap)}, {l.get('location')} {min(hp, ap)}**\n"
+                f"{'✅' if d > 0 else '❌' if d < 0 else '➖'} **{b['bet']}** ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)}): **{res}**, {units}"
+                + (f" ({how})" if typ == 'total' else f" ({b.get('side')} {how})") + f". {CARD_PAGE}")
+        if post(hook, text): done[key] = now.strftime('%Y-%m-%d'); sent += 1
+    print(f'finals: {len(bets)} open card bets; {sent} final alerts sent')
 
 
 def test_alert():

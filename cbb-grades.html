@@ -350,6 +350,7 @@ if(window.GH){
    const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
    const offs=offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>o.book!=='Fanatics'&&(o.line-op)*sg<=0.5+1e-9);/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */
    const on=TOT.picks.filter(p=>p.gid===g.id),w=[...new Set(on.filter(p=>p.side===side.toLowerCase()).map(p=>p.name))],ag=[...new Set(on.filter(p=>p.side!==side.toLowerCase()).map(p=>p.name))];
+   if(!reach.length&&!card.length)continue;   // no bettable price (moved past the opener, or not posted yet): not listed (Aidan, Dec 1 2026); bets on the card stay
    const c15=((((g.markets||{})['15']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),cons=c15?+c15.value:null;
    // one book still showing the old number while the rest have moved is usually a stale feed (Aidan, Dec 1 2026: lines differed from the sportsbook)
    const solo=reach.length===1&&offs.length>=3&&!(cons!=null&&op!=null&&(cons-op)*sg<=0.5+1e-9);
@@ -369,7 +370,7 @@ if(window.GH){
    ${f.msg?`<span class="mut" style="font-size:12px">${esc(f.msg)}</span>`:''}</div>`};
  const render=()=>{const L=list();window.__TE=L;const el=document.getElementById('totedges');if(!el)return;
   const head=`<h3 style="margin:22px 0 4px">Future total edges (over/unders)</h3><p class="mut">Totals model 4+ points off the opening total, December on, both teams 8+ games. To win <b>1 unit</b>; <b>2 units</b> when a profitable CBB analyst has the same over/under and none has the other side. Only bet a total within half a point of the opener: these bets won 54.2% at the opener, 53.2% half a point worse and 52.1% a point worse (2024-25 and 2025-26), and about 50% against the close.${TOT.t?' Analyst over/unders checked at '+esc(TOT.t)+' ET.':''}</p>`;
-  if(!L.length){el.innerHTML=head+'<p class="mut">No total edges on games in the next 3 days right now.</p>';return}
+  if(!L.length){el.innerHTML=head+'<p class="mut">No total edges with a bettable price right now. Totals that have moved more than half a point past the opener are not listed.</p>';return}
   el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model total</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
    const lim=e.limit==null?'':`${e.limit} or ${e.side==='Over'?'lower':'higher'}`;
    const all=e.offs.map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})${o.book==='Fanatics'?' (feed lags)':''}</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');

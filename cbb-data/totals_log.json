@@ -7,7 +7,7 @@
 "clv_n": 1,
 "clv_avg": 1.0,
 "clv_beat": 1,
-"open": 4
+"open": 5
 },
 "bets": [
 {
@@ -134,11 +134,36 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-02|UNLV|San Francisco",
+"date": "2026-12-02",
+"start": "2026-12-03T03:00:00.000Z",
+"away": "UNLV",
+"home": "San Francisco",
+"neutral": false,
+"side": "Over",
+"line": 151.0,
+"odds": -110,
+"book": "Caesars",
+"open_total": 151.5,
+"model_total": 155.5,
+"edge": 4.0,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-02T10:53:06.208030+00:00",
+"an_id": 299587,
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-02T10:50:20.555701+00:00"
+"updated": "2026-12-02T18:38:10.102953+00:00"
 }

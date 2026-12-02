@@ -1,34 +1,8 @@
 {
-"updated": "2026-12-02T10:50:19.898168+00:00",
+"updated": "2026-12-02T18:38:09.483327+00:00",
 "bias": -0.07,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-02",
-"start": "2026-12-02T16:00Z",
-"home": "Army",
-"away": "UMBC",
-"neutral": false,
-"total": 143.9,
-"poss": 70.1,
-"gp_home": 9,
-"gp_away": 10,
-"season_day": 31,
-"ok": true
-},
-{
-"date": "2026-12-02",
-"start": "2026-12-02T17:00Z",
-"home": "Memphis",
-"away": "Jackson State",
-"neutral": false,
-"total": 159.7,
-"poss": 75.2,
-"gp_home": 8,
-"gp_away": 7,
-"season_day": 31,
-"ok": false
-},
 {
 "date": "2026-12-02",
 "start": "2026-12-02T23:00Z",

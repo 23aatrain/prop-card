@@ -298,13 +298,9 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
     <h1 id="title">This week's card</h1>
     <div class="meta" id="meta"></div>
     <div class="err" id="err" hidden></div>
-    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tEdge" aria-selected="false">Octagon Edge Sheet</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button></div>
+    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button></div>
     <div class="watchtop" id="watchTop" hidden></div>
   </header>
-  <section id="edgePane" hidden aria-label="Octagon Edge Sheet">
-    <p class="edgenote">Picks, props, parlays and the running record for the card, from your weekly UFC edge report. <a href="ufc-edge.html" target="_blank" rel="noopener">Open full page ↗</a></p>
-    <iframe id="edgeFrame" title="Octagon Edge Sheet" loading="lazy"></iframe>
-  </section>
   <section id="histPane" hidden aria-label="UFC bet history"><div id="histBody" style="display:flex;flex-direction:column;gap:16px"><p class="hnote">Loading your bet history…</p></div></section>
   <div id="betsPane">
   <div class="mainc">
@@ -326,24 +322,19 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
   </footer>
 </div>
 <script>
-// Tabs: My bets / Octagon Edge Sheet (ufc-edge.html, a copy of the weekly report page kept in this repo; it loads on first open)
+// Tabs: My bets / History. The Octagon Edge Sheet has its own page (ufc-edge.html, in the site menu); old #edge links go there.
 (function(){
-  const tb = document.getElementById('tBets'), te = document.getElementById('tEdge'), bp = document.getElementById('betsPane'), ep = document.getElementById('edgePane'), fr = document.getElementById('edgeFrame');
-  const fit = () => { try { const d = fr.contentDocument; if (d && d.body) fr.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px'; } catch (e) {} };
-  // Units only (Nov 25 2026): the weekly report rewrites ufc-edge.html, so add units.js to it here too
-  fr.addEventListener('load', () => { try { const d = fr.contentDocument; if (d && !d.querySelector('script[src$="units.js"]')) { const sc = d.createElement('script'); sc.src = 'units.js'; sc.dataset.unit = '100'; d.body.append(sc); } } catch (e) {} });
-  fr.addEventListener('load', () => { fit(); try { new ResizeObserver(fit).observe(fr.contentDocument.body); } catch (e) {} setTimeout(fit, 800); });
+  if (location.hash === '#edge') { location.replace('ufc-edge.html'); return; }
+  const tb = document.getElementById('tBets'), bp = document.getElementById('betsPane');
   const th = document.getElementById('tHist'), hp = document.getElementById('histPane');
   function show(which){
-    const edge = which === 'edge', hist = which === 'history';
-    tb.setAttribute('aria-selected', String(!edge && !hist)); te.setAttribute('aria-selected', String(edge)); th.setAttribute('aria-selected', String(hist));
-    bp.hidden = edge || hist; ep.hidden = !edge; hp.hidden = !hist;
-    if (edge && !fr.src) fr.src = 'ufc-edge.html?t=' + Math.floor(Date.now() / 300000);
+    const hist = which === 'history';
+    tb.setAttribute('aria-selected', String(!hist)); th.setAttribute('aria-selected', String(hist));
+    bp.hidden = hist; hp.hidden = !hist;
     if (hist && typeof loadHistoryTab === 'function') loadHistoryTab();
-    try { history.replaceState(null, '', edge ? '#edge' : hist ? '#history' : location.pathname + location.search); } catch (e) {}
+    try { history.replaceState(null, '', hist ? '#history' : location.pathname + location.search); } catch (e) {}
   }
-  tb.addEventListener('click', () => show('bets')); te.addEventListener('click', () => show('edge')); th.addEventListener('click', () => show('history'));
-  if (location.hash === '#edge') show('edge');
+  tb.addEventListener('click', () => show('bets')); th.addEventListener('click', () => show('history'));
   if (location.hash === '#history') window.addEventListener('DOMContentLoaded', () => show('history'));
 })();
 // The bets: the "UFC Bet Card feed" Google Sheet, published to the web as CSV.

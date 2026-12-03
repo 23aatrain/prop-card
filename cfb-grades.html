@@ -96,7 +96,7 @@ details.wk>.wkb{padding:0 10px 10px}
     <div class="eyebrow" id="eyebrow">College football · model</div>
     <h1>CFB Team Grades</h1>
     <p class="sub">Every FBS team graded 1–100: the stats model blended with Sagarin, Massey and SP+ ranks. The gap between two teams' grades, plus the home team's edge, is the model's spread. Information only: the model hasn't beaten closing lines in its backtest.</p>
-    <a class="simbtn" href="cfp-sim.html">2026 CFP Simulator →</a>
+    <a class="simbtn" href="cfp-sim.html">2026 CFP Simulator →</a> <a class="simbtn" href="cfb-week.html">This week's games &amp; bet history →</a>
   </header>
 
   <section class="card" aria-label="Matchup calculator">
@@ -108,44 +108,10 @@ details.wk>.wkb{padding:0 10px 10px}
     <p class="calc" id="cOut" style="margin:10px 0 0"></p>
   </section>
 
-  <div class="tabs" role="tablist">
-    <button role="tab" data-t="grades" aria-selected="true">Team grades</button>
-    <button role="tab" data-t="spreads" aria-selected="false">This week</button>
-    <button role="tab" data-t="totals" aria-selected="false">Over/unders</button>
-    <button role="tab" data-t="model" aria-selected="false">Model bets</button>
-    <button role="tab" data-t="mine" aria-selected="false">My bets</button>
-  </div>
 
-  <section class="card" id="p-grades">
+  <section class="card" id="p-grades" style="margin-top:14px">
     <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or coach" aria-label="Search"><select id="conf" aria-label="Conference"><option value="">All conferences</option></select><span class="hint" id="gCount"></span></div>
     <div class="scroll"><table id="gTable"></table></div>
-  </section>
-  <section class="card" id="p-spreads" hidden>
-    <p class="hint" style="margin-bottom:8px">Model spread against the <b>live market line</b> (the most common line at FanDuel, BetMGM, Caesars and Fanatics, the same one the Line Shop shows), with the gap and grade worked out again from it every few minutes. Every line is shown from the bet's side: <b>Model</b> is the model's line for that team, <b>SportsLine</b> theirs (green when they agree). Gap = how far apart they are; A and B grades are the model's bets (A: 7+ points, B: 5 to 7, C: 3 to 5, D: under 3). <b>Win %</b> is the bet team's chance to win outright, from the model spread. Once a game starts its line stops updating.</p>
-    <p class="hint" id="liveNote" style="margin-bottom:8px"></p>
-    <div class="scroll"><table id="sTable"></table></div>
-  </section>
-  <section class="card" id="p-totals" hidden>
-    <p class="hint" style="margin-bottom:8px">Totals model (adjusted for the kickoff weather forecast) against the <b>live market total</b>, the most common total at your books, with the gap and grade worked out again from it (A: 10+ points, B: 7 to 10, C: 4 to 7, D: under 4). SportsLine is green when it agrees. The totals model has leaned Over against this market. Once a game starts its total stops updating.</p>
-    <p class="hint" id="liveNoteT" style="margin-bottom:8px"></p>
-    <div class="scroll"><table id="tTable"></table></div>
-  </section>
-  <section class="card" id="p-model" hidden>
-    <p class="hint" style="margin-bottom:8px">Every model bet (A or B grade) graded twice: on <b>Tuesday</b>'s line, when the model ran, and on the <b>gameday</b> line, the last most-common line at FanDuel, BetMGM, Caesars and Fanatics before kickoff, with the model's numbers at that time. When the two grades match the game is listed once; when they differ it's listed under "Grade changed", with both bets. Units at -110.</p>
-    <div class="tiles" id="mTiles" style="margin-bottom:12px"></div>
-    <h2 style="margin-top:6px">Same grade Tuesday and gameday</h2>
-    <div class="scroll"><table id="mSame"></table></div>
-    <h2 style="margin-top:16px">Grade changed by gameday</h2>
-    <div class="scroll"><table id="mDiff"></table></div>
-    <div id="mOldWrap"><h2 style="margin-top:16px">Earlier weeks (Tuesday grade only)</h2>
-    <p class="hint" style="margin-bottom:6px">Gameday lines were saved from Week 13 on.</p>
-    <div class="scroll"><table id="mOld"></table></div></div>
-    <p class="hint" id="mNote" style="margin-top:8px"></p>
-  </section>
-  <section class="card" id="p-mine" hidden>
-    <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
-    <div id="yWeeks"></div>
-    <p class="hint" style="margin-top:8px">From your CFB Bets 2026 sheet, Week 11 on. Tonight's and this weekend's bets are on the <a href="cfb.html">College football</a> card.</p>
   </section>
   <p class="hint" id="foot"></p>
 </div>
@@ -204,6 +170,7 @@ const chg = v => { const n = num(v); return n == null ? '' : `<span class="${n>0
 const grade = g => g ? `<span class="gr ${esc(g)}">${esc(g)}</span>` : '';
 
 function drawGrades(){
+  if (!$('#gTable')) return;
   const q = $('#q').value.trim().toLowerCase(), cf = $('#conf').value;
   const rows = G.filter(r => (!cf || r.conference === cf) && (!q || (r.team + ' ' + r.coach).toLowerCase().includes(q)));
   $('#gCount').textContent = `${rows.length} of ${G.length} teams`;
@@ -272,7 +239,7 @@ function buildRows(){
   W = []; TT = [];
   for (const m of MODEL.games){
     const lv = liveFor(m), mu = `${m.away} at ${m.home}`, b = byMu.get(m.away + '|' + m.home) || {};
-    if (lv && Date.parse(lv.start) < Date.now() - 5*3600000) continue;   // game is over: off the board (graded bets are under Model bets)
+    if (lv && Date.parse(lv.start) < Date.now() - 5*3600000) continue;   // game is over: off the board (graded bets are logged in model_log.csv)
     if (m.model_home != null){
       const mk = lv && lv.home != null ? lv.home : m.tue_home;
       if (mk != null){
@@ -297,7 +264,7 @@ function buildRows(){
   }
   const nLive = W.filter(r => r.live).length;
   const note = linesErr || (linesAt ? `Live lines as of ${linesAt.toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})} ET for ${nLive} of ${W.length} games (the rest use the line from the model run). Updates every 3 minutes while this page is open.` : 'Loading live lines…');
-  $('#liveNote').textContent = note; $('#liveNoteT').textContent = note;
+  if ($('#liveNote')) $('#liveNote').textContent = note; if ($('#liveNoteT')) $('#liveNoteT').textContent = note;
 }
 const gradeCell = r => grade(r.grade);
 const dateCell = r => r.date ? `${esc(when(r.date))}${r.started ? ' <span class="hint">started</span>' : ''}` : '<span class="hint">—</span>';
@@ -305,6 +272,7 @@ const dateCell = r => r.date ? `${esc(when(r.date))}${r.started ? ' <span class=
 const sv = v => v == null ? '' : v === 0 ? 'PK' : (v > 0 ? '+' : '') + v;
 const sideV = (r, home) => home == null ? null : (r.homeSide ? home : -home);   // a home spread from the bet team's side
 function drawSpreads(){
+  if (!$('#sTable')) return;
   W.forEach(r => { r.model_s = sideV(r, r.model); r.sl_s = sideV(r, r.sl); });   // sort by the numbers shown
   table($('#sTable'), [
     {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'grade',h:'Grade',f:gradeCell},
@@ -317,6 +285,7 @@ function drawSpreads(){
   ], W, 'gap', true);
 }
 function drawTotals(){
+  if (!$('#tTable')) return;
   table($('#tTable'), [
     {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'grade',h:'Grade',f:gradeCell},
     {k:'side',h:'Bet (market)',f:r=>r.side ? `<b>${esc(r.side)}</b>` : '<span class="hint">no edge</span>'},
@@ -325,7 +294,7 @@ function drawTotals(){
     {k:'date',h:'Kickoff',f:dateCell}, {k:'proj',h:'Projected score',f:r=>r.proj ? `<span class="hint">${esc(r.proj)}</span>` : ''}, {k:'weather',h:'Weather',w:1,f:r=>r.weather ? `<span class="hint">${esc(r.weather)}</span>` : ''}
   ], TT, 'gap', true);
 }
-async function liveRefresh(){ await loadLines(); buildRows(); drawSpreads(); drawTotals(); }
+async function liveRefresh(){ if (!$('#sTable')) return; await loadLines(); buildRows(); drawSpreads(); drawTotals(); }
 function record(rows, res, pl){ let w=0,l=0,p=0; rows.forEach(r=>{ const x=(r[res]||'').toUpperCase(); if (x==='W'||x==='WIN') w++; else if (x==='L'||x==='LOSS') l++; else if (x==='P'||x==='PUSH') p++; }); return {w,l,p}; }
 // ---------- Model bets (Nov 27 2026, Aidan): a Tuesday grade and a gameday grade for every model bet ----------
 // gameday.json (cfb-gameday-data branch) is written every 15 minutes by tools/cfb_gameday.py: each model game's line until
@@ -354,6 +323,7 @@ const resTxt = x => !x || !x.bet ? '' : x.res === 'W' ? '<span class="up">Win</s
 const gradeBet = x => !x ? '<span class="hint">—</span>' : `${grade(x.grade)} ${x.bet && AB(x.grade) ? `<b>${esc(x.bet)}</b>` : `<span class="hint">${x.bet ? esc(x.bet) : 'no edge'}</span>`} <span class="hint">gap ${x.gap}</span>`;
 function tally(xs){ let w = 0, l = 0, p = 0; xs.forEach(x => { if (x.res === 'W') w++; else if (x.res === 'L') l++; else if (x.res === 'P') p++; }); return { w, l, p, u: w * (100/110) - l }; }
 function drawModel(){
+  if (!$('#mTiles')) return;
   const rows = [];
   for (const e of GD.games) for (const type of ['Spread', 'Total']){
     const t = gradeOne(type, e, 'tue'), d = gradeOne(type, e, 'gd');
@@ -382,6 +352,7 @@ function drawModel(){
   $('#mNote').textContent = GD.updated ? `Gameday lines saved through ${new Date(GD.updated).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})} ET.` + (GD.games.some(e => e.close_src) ? ' Games that kicked off before the job started (early Week 13) use the books’ pre-game lines left in the final feed.' : '') : 'Gameday lines aren’t saved yet.';
 }
 function drawMine(){
+  if (!$('#yWeeks')) return;
   const g = Y.filter(r=>/win|loss|push/i.test(r.result)), rec = record(g,'result');
   const pl = Y.reduce((s,r)=>s+(num(r.pl)||0),0), staked = g.reduce((s,r)=>s+(num(r.stake)||0),0);
   $('#yTiles').innerHTML = `<div class="tile"><b>${rec.w}-${rec.l}${rec.p?'-'+rec.p:''}</b><span>Record</span></div>
@@ -409,6 +380,7 @@ function drawMine(){
 
 // ---------- matchup calculator ----------
 function drawCalc(){
+  if (!$('#cOut')) return;
   const a = G.find(t=>t.team===$('#cAway').value), h = G.find(t=>t.team===$('#cHome').value);
   if (!a || !h || a === h){ $('#cOut').textContent = 'Pick two different teams.'; return; }
   const neutral = $('#cNeutral').checked, he = neutral ? 0 : +h.home_edge;
@@ -428,18 +400,20 @@ async function init(){
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
   $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
   $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;
+  if ($('#conf')) {
   [...new Set(G.map(r=>r.conference))].sort().forEach(c => $('#conf').insertAdjacentHTML('beforeend', `<option>${esc(c)}</option>`));
   const opts = [...G].sort((a,b)=>a.team.localeCompare(b.team)).map(t=>`<option>${esc(t.team)}</option>`).join('');
   $('#cAway').innerHTML = opts; $('#cHome').innerHTML = opts; $('#cAway').value = 'Clemson'; $('#cHome').value = 'Duke';
   ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
   $('#q').addEventListener('input', drawGrades); $('#conf').addEventListener('change', drawGrades);
+  }
   buildRows(); drawCalc(); drawGrades(); drawSpreads(); drawTotals(); drawModel(); drawMine();
   liveRefresh();
   setInterval(() => { if (document.visibilityState === 'visible') liveRefresh(); }, 180000);
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['grades','spreads','totals','model','mine'].forEach(t => $('#p-' + t).hidden = t !== b.dataset.t);
+  document.querySelectorAll('section.card[id^="p-"]').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.t);
   document.querySelectorAll('#p-' + b.dataset.t + ' table').forEach(t => t._fit && t._fit());
 }));
 init();

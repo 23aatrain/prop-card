@@ -284,7 +284,7 @@ async function loadNovigEvent(id, force){
 
 
 // ---------- Kalshi (public game markets, refreshed every 10 min by a GitHub Action into the kalshi-data branch) ----------
-const KALSHI_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json';
+const KALSHI_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json';
 cache.kalshi = null;
 async function loadKalshi(force){
   if (cache.kalshi && !force) return cache.kalshi;
@@ -395,7 +395,7 @@ function kalshiMethodOffers(kg, g, bet){
 }
 
 // ---------- NFL player props (Novig's market data plus Kalshi's prop markets; Action Network's free odds have no sportsbook props) ----------
-const KALSHI_PROPS_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi-nfl-props.json';
+const KALSHI_PROPS_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi-nfl-props.json';
 const NFL_PROP = {
   passyds:{lb:'passing yards', nv:'PASSING_YARDS'}, passtd:{lb:'passing TDs', nv:'PASSING_TOUCHDOWNS'}, comp:{lb:'completions', nv:'PASSING_COMPLETIONS'},
   passatt:{lb:'pass attempts', nv:'PASSING_ATTEMPTS'}, int:{lb:'interceptions', nv:'INTERCEPTIONS_THROWN'}, pryds:{lb:'pass + rush yards', nv:'PASSING_AND_RUSHING_YARDS'},

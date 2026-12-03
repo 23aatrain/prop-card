@@ -980,12 +980,12 @@ function scoreCards(comp) {
   const dec0 = (f, st) => (st.period || 0) >= (f.rounds || 3) && st.displayClock === '5:00';
   let ROUNDS = {};   // official per-round stats by fight (fighter A's name) -> {round: {a, b}}, from ufc-rounds.json
   async function loadRounds() {
-    try { const j = await (await fetch('https://aatrain23.github.io/prop-card/ufc-rounds.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    try { const j = await (await fetch('https://23aatrain.github.io/prop-card/ufc-rounds.json?t=' + Date.now(), { cache: 'no-store' })).json();
       if (String(j.date) === String(L.date)) ROUNDS = j.fights || {}; } catch (e) {}
-    try { const j = await (await fetch('https://aatrain23.github.io/prop-card/ufc-judges.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    try { const j = await (await fetch('https://23aatrain.github.io/prop-card/ufc-judges.json?t=' + Date.now(), { cache: 'no-store' })).json();
       if (String(j.date) === String(L.date)) JUDGES = j.fights || {}; } catch (e) {}
     // fight-night notes from X (written by Claude while the card is on): point deductions and big moments by round
-    try { const j = await (await fetch('https://aatrain23.github.io/prop-card/ufc-live-notes.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    try { const j = await (await fetch('https://23aatrain.github.io/prop-card/ufc-live-notes.json?t=' + Date.now(), { cache: 'no-store' })).json();
       if (String(j.date) === String(L.date)) NOTES = j.fights || {}; } catch (e) {}
   }
   let NOTES = {};   // {fighter A: {ded: {a: {round: pts}, b: {...}}, moments: [{r, text, url}], src: {round: url}}}
@@ -1367,7 +1367,7 @@ function scoreCards(comp) {
   }
   // Finish clips: official X posts listed in ufc-clips.json on the GitHub site, added during the card.
   async function clips() {
-    let j; try { j = await (await fetch('https://aatrain23.github.io/prop-card/ufc-clips.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { return; }
+    let j; try { j = await (await fetch('https://23aatrain.github.io/prop-card/ufc-clips.json?t=' + Date.now(), { cache: 'no-store' })).json(); } catch (e) { return; }
     if (String(j.date) !== String(L.date)) return;
     let added = false;
     const embed = (c, label) => {

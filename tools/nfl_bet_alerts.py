@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = timezone(timedelta(hours=-5))
-PAGE = 'https://aatrain23.github.io/prop-card/nfl.html'
+PAGE = 'https://23aatrain.github.io/prop-card/nfl.html'
 
 
 def post(hook, text):

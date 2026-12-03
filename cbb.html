@@ -1040,7 +1040,7 @@ tick(); setInterval(tick, 60000);
     if (typeof feed === 'undefined' || !feed) return;
     const days = [...new Set(feed.bets.filter(b => !b.result && /^\d{8}$/.test(b.date || '')).map(b => b.date))];
     await Promise.all(days.map(async d => { try { const j = await (await fetch('https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,68,69,75,49,79,123&division=D1&periods=event&date=' + d, { cache: 'no-store' })).json(); LT.an[d] = j.games || []; } catch (e) {} }));
-    if (Date.now() - LT.kt > 120000) { try { LT.k = await (await fetch('https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json?t=' + Math.floor(Date.now() / 60000))).json(); LT.kt = Date.now(); } catch (e) {} }
+    if (Date.now() - LT.kt > 120000) { try { LT.k = await (await fetch('https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json?t=' + Math.floor(Date.now() / 60000))).json(); LT.kt = Date.now(); } catch (e) {} }
     try { render(); } catch (e) {}
   }
   setTimeout(load, 2500); setInterval(load, 60000);

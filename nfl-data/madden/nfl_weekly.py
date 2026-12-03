@@ -42,7 +42,7 @@ plall=pd.read_parquet('inj/players.parquet')
 #   backtest never sees a rating from later than the game.
 # madden_current.csv: ea_id,name,pos,birthdate,ovr,iteration = EA's latest in-season ratings. Used only for the upcoming week.
 # A player counts as max(rating - 62, 0), scaled so the average regular starter = 1. Unrated players count as a 64.
-MR='https://raw.githubusercontent.com/aatrain23/prop-card/main/nfl-data/madden/'
+MR='https://raw.githubusercontent.com/23aatrain/prop-card/main/nfl-data/madden/'
 MBASE,MUNR=62.,64.
 for f_,u_ in (('madden_launch.csv','launch.csv'),('madden_current.csv','current.csv')):
     if not os.path.exists(f_):get(MR+u_,f_)

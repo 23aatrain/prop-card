@@ -87,7 +87,7 @@ def line_ok(line, el, under, stat):
     return abs(line - el) <= YARD_PCT * abs(el) + 1e-9
 
 
-KALSHI_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi-nfl-props.json'   # written every 10 minutes by .github/workflows/kalshi.yml
+KALSHI_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi-nfl-props.json'   # written every 10 minutes by .github/workflows/kalshi.yml
 KALSHI_STAT = {'passyds': 'pass_yds', 'comp': 'pass_cmp', 'rushyds': 'rush_yds', 'rushatt': 'rush_att', 'recyds': 'rec_yds', 'rec': 'rec'}   # Kalshi lists no tackles
 
 

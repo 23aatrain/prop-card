@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = timezone(timedelta(hours=-5))
 AN_PICKS = 'https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaab?date={}'
 AN_BOARD = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30&division=D1&date={}'   # full slate (the picks feed lists only games with AN picks)
-PAGE = 'https://aatrain23.github.io/prop-card/cbb-grades.html#edges'
+PAGE = 'https://23aatrain.github.io/prop-card/cbb-grades.html#edges'
 ALIAS = {'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'uconn': 'connecticut', 'umass': 'massachusetts',
          'unc greensboro': 'north carolina greensboro', 'uic': 'illinois chicago', 'ole miss': 'mississippi', 'pitt': 'pittsburgh',
          'uncw': 'north carolina wilmington', 'utsa': 'texas san antonio', 'utep': 'texas el paso', 'fiu': 'florida international'}
@@ -184,7 +184,7 @@ def fetch_picks(now):
 
 BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics', 4620: 'theScore Bet'}   # the books on his NFL board (plus Novig and Kalshi below)
 AN_LINES = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30,69,75,49,2988,4620&division=D1&periods=event&date={}'
-KALSHI_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json'   # refreshed every 10 min by kalshi.yml
+KALSHI_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json'   # refreshed every 10 min by kalshi.yml
 NOVIG = 'https://api.novig.us/nbx/v1'
 
 
@@ -340,7 +340,7 @@ def main(sp, op):
         json.dump(state, open(op, 'w')); print('DISCORD_WEBHOOK secret is not set'); return
     try: ML = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_lines.json')))
     except Exception:   # a job started before model_lines.json existed doesn't check it out; read it from the repo instead
-        try: ML = get('https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/model_lines.json?t=' + str(int(time.time())))
+        try: ML = get('https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_lines.json?t=' + str(int(time.time())))
         except Exception as e: print('model lines unavailable', e); ML = []
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
     try: finals_alerts(state, now, hook)
@@ -495,7 +495,7 @@ def main(sp, op):
     print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
 
 
-TOTALS_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/model_totals.json'
+TOTALS_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_totals.json'
 TOT_EDGE, TOT_REACH = 4.0, 0.5
 
 
@@ -516,7 +516,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
     the close), so a total that has already moved gets no alert. 1 unit; 2 when a profitable CBB analyst agrees and none is against."""
     try: REMOVED_TOT[0] = set(json.load(open(os.path.join(ROOT, 'cbb-data', 'totals_log.json'))).get('removed') or [])
     except Exception:
-        try: REMOVED_TOT[0] = set(get('https://raw.githubusercontent.com/aatrain23/prop-card/main/cbb-data/totals_log.json?t=' + str(int(time.time()) // 60)).get('removed') or [])
+        try: REMOVED_TOT[0] = set(get('https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/totals_log.json?t=' + str(int(time.time()) // 60)).get('removed') or [])
         except Exception as e: print('totals log unavailable', e)
     try: MT = get(TOTALS_URL + '?t=' + str(int(time.time()) // 60))
     except Exception:
@@ -613,7 +613,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
 
 
 CARD_FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv'
-CARD_PAGE = 'https://aatrain23.github.io/prop-card/cbb.html'
+CARD_PAGE = 'https://23aatrain.github.io/prop-card/cbb.html'
 
 
 def finals_alerts(state, now, hook):

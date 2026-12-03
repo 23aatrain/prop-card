@@ -283,7 +283,7 @@ function drawSpreads(){
 // Hand-set statuses (Nov 25 2026): one small file per change in nfl-data/madden/overrides/; tools/nfl_auto.py merges them (later files win)
 // and the workflow reruns the model when one is added. Saved straight from this page with a GitHub token kept in this browser
 // (fine-grained, Contents: read and write on this repo only); with no token, GitHub's pre-filled "new file" page opens instead.
-const GH_REPO = 'aatrain23/prop-card', TOK_KEY = 'nflgrades.ghToken';
+const GH_REPO = '23aatrain/prop-card', TOK_KEY = 'nflgrades.ghToken';
 const tokGet = () => { try { return localStorage.getItem(TOK_KEY) || ''; } catch (e) { return ''; } };
 const OV_DONE = {};   // team|player -> what you set in this visit, shown until the model has rerun
 function ovFile(team, player, what){

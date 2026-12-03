@@ -299,7 +299,7 @@ function record(rows, res, pl){ let w=0,l=0,p=0; rows.forEach(r=>{ const x=(r[re
 // ---------- Model bets (Nov 27 2026, Aidan): a Tuesday grade and a gameday grade for every model bet ----------
 // gameday.json (cfb-gameday-data branch) is written every 15 minutes by tools/cfb_gameday.py: each model game's line until
 // kickoff, the model's numbers then, Tuesday's line, numbers and grade, and the final score.
-const GD_URL = 'https://raw.githubusercontent.com/aatrain23/prop-card/cfb-gameday-data/gameday.json';
+const GD_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/cfb-gameday-data/gameday.json';
 let GD = { games: [] };
 const gdFor = m => GD.games.find(e => e.week == MODEL.week && e.away === m.away && e.home === m.home);
 const AB = g => g === 'A' || g === 'B';

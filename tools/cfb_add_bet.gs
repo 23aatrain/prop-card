@@ -256,7 +256,7 @@ function out(o) { return ContentService.createTextOutput(JSON.stringify(o)).setM
 // function menu at the top and click Run (allow the permissions). A test message goes to the channel right away.
 const ALERT_COLS = ['id','created','league','game_id','game','start','market','side','label','target','odds','status','hit_at','hit'];
 const AN_BOOKS_GS = { 69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics' };
-const LINE_SHOP_URL = 'https://aatrain23.github.io/prop-card/lines.html';
+const LINE_SHOP_URL = 'https://23aatrain.github.io/prop-card/lines.html';
 function alertSheet() {
   const ss = SpreadsheetApp.getActive();
   let sh = ss.getSheetByName('Line Alerts');
@@ -305,7 +305,7 @@ function alertList() {
 }
 // Every price for this alert's side: the four books' main lines from Action Network, plus Novig's and Kalshi's lines (each marked main or alt).
 const NV_LEAGUE = { ncaaf: 'NCAAF', nfl: 'NFL', ncaab: 'NCAAB', nba: 'NBA', nhl: 'NHL' };
-const KALSHI_JSON = 'https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json';
+const KALSHI_JSON = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json';
 const aNorm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
 function aSame(t, name, symbol) {
   const n = aNorm(name), sy = aNorm(symbol), names = [t.display_name, t.full_name, t.location, t.short_name, t.nickname].filter(Boolean).map(aNorm);

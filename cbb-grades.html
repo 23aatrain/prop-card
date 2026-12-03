@@ -198,7 +198,7 @@ async function loadNovigEv(id){try{const [m,s]=await Promise.all([fetch('https:/
  const flat=[];for(const mk of m.markets||[])for(const o of mk.outcomes||[])flat.push({type:mk.type,desc:o.description,comp:o.competitorId});const av=(s.outcomes&&s.outcomes.available)||[];if(av.length!==flat.length)return;flat.forEach((f,i)=>{f.ask=av[i]==null?null:parseFloat(av[i])});
  PX.nvEv[id]={outcomes:flat,competitors:m.competitors||{}};if(window.__FE)renderEdges(window.__FE,window.__FEmsg||'')}catch(e){}}
 async function loadExchanges(){if(PX.busy)return;PX.busy=true;try{
- try{PX.kalshi=await (await fetch('https://raw.githubusercontent.com/aatrain23/prop-card/kalshi-data/kalshi.json?t='+Math.floor(Date.now()/60000))).json()}catch(e){}
+ try{PX.kalshi=await (await fetch('https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json?t='+Math.floor(Date.now()/60000))).json()}catch(e){}
  try{const j=await (await fetch('https://api.novig.us/nbx/v1/events/league-list?league=NCAAB')).json();PX.novig=Array.isArray(j)?j:(j.events||[]);PX.nvEv={}}catch(e){}
 }finally{PX.busy=false}if(window.__FE)renderEdges(window.__FE,window.__FEmsg||'')}
 function bestOf(x){if(isMA(x.home,x.away))return novigOffers(x).filter(o=>o.odds>=-200&&o.odds<=200).sort((a,b)=>b.line-a.line||b.odds-a.odds);/* Massachusetts team: Novig only */const bk=bookOffers(x).filter(o=>o.odds>=-200&&o.odds<=200);const top=bk.sort((a,b)=>b.line-a.line||b.odds-a.odds)[0]||null;const out=top?[top]:[];

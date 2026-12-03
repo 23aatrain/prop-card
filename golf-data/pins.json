@@ -1,0 +1,34 @@
+{
+ "event": "Hero World Challenge",
+ "year": 2026,
+ "round": 1,
+ "posted": "Thu Dec 3, 8:50 AM ET",
+ "source": "PGA Tour course stats page, Hole Locations, placed on the green by Claude; approximate",
+ "holes": {
+  "1": {
+   "d": 0.39,
+   "l": 0.44,
+   "yds": 430
+  },
+  "2": {
+   "d": 0.38,
+   "l": 0.54,
+   "yds": 179
+  },
+  "3": {
+   "d": 0.27,
+   "l": 0.08,
+   "yds": 558
+  },
+  "10": {
+   "d": 0.35,
+   "l": 0.46,
+   "yds": 430
+  },
+  "11": {
+   "d": 0.84,
+   "l": 0.41,
+   "yds": 594
+  }
+ }
+}

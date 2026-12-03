@@ -1,15 +1,15 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-13,2026-12-06,HOU @ PIT,44.9,39.5,Over,5.4,A,23.7,21.2,"58F, wind 13 mph",1.5
-13,2026-12-06,CAR @ MIN,47.4,43.5,Over,3.9,B,22.4,25.0,indoors,1.9
-13,2026-12-06,PHI @ ARI,42.2,38.5,Over,3.7,B,23.2,19.1,indoors,1.7
-13,2026-12-06,WAS @ TEN,49.0,45.5,Over,3.5,B,27.5,21.5,"67F, wind 10 mph",1.2
-13,2026-12-06,LAC @ TB,43.9,40.5,Over,3.4,B,19.0,24.8,"85F, wind 11 mph",2.2
-13,2026-12-06,DET @ ATL,51.4,54.5,Under,3.1,B,29.9,21.5,indoors,1.4
-13,2026-12-03,KC @ LA,45.2,42.5,Over,2.7,C,21.0,24.2,indoors,2.1
-13,2026-12-06,CIN @ CLE,45.2,42.5,Over,2.7,C,26.6,18.6,"52F, wind 8 mph",1.4
-13,2026-12-07,DAL @ SEA,49.4,51.5,Under,2.1,C,23.0,26.4,"40F, wind 2 mph",1.7
-13,2026-12-06,SF @ NYG,43.9,45.5,Under,1.6,C,24.1,19.8,"56F, wind 7 mph",2.2
-13,2026-12-06,MIA @ DEN,37.9,36.5,Over,1.4,D,11.1,26.8,"30F, wind 1 mph",1.7
-13,2026-12-06,BUF @ NE,43.6,42.5,Over,1.1,D,25.7,17.9,"41F, wind 5 mph",1.4
-13,2026-12-06,GB @ NO,44.6,43.5,Over,1.1,D,25.1,19.5,indoors,1.7
-13,2026-12-06,JAX @ CHI,46.6,46.5,Over,0.1,D,22.9,23.7,"45F, wind 12 mph",1.2
+13,2026-12-06,HOU @ PIT,44.5,38.5,Over,6.0,A,24.1,20.4,no forecast yet,1.5
+13,2026-12-06,DET @ ATL,51.0,54.5,Under,3.5,B,29.7,21.3,indoors,1.4
+13,2026-12-06,CIN @ CLE,46.0,42.5,Over,3.5,B,27.1,18.9,no forecast yet,1.4
+13,2026-12-06,PHI @ ARI,41.7,38.5,Over,3.2,B,23.1,18.6,indoors,1.7
+13,2026-12-06,SF @ NYG,43.4,46.5,Under,3.1,B,23.6,19.8,"49F, wind 10 mph",2.3
+13,2026-12-06,WAS @ TEN,47.4,44.5,Over,2.9,C,26.8,20.6,"68F, wind 13 mph",1.2
+13,2026-12-07,DAL @ SEA,49.2,51.5,Under,2.3,C,23.0,26.2,"46F, wind 3 mph",1.7
+13,2026-12-06,CAR @ MIN,46.5,44.5,Over,2.0,C,21.2,25.3,indoors,1.9
+13,2026-12-06,JAX @ CHI,47.3,45.5,Over,1.8,C,23.6,23.7,no forecast yet,1.2
+13,2026-12-03,KC @ LA,44.2,42.5,Over,1.7,C,20.2,24.0,indoors,2.1
+13,2026-12-06,LAC @ TB,42.1,40.5,Over,1.6,C,18.5,23.6,no forecast yet,2.3
+13,2026-12-06,GB @ NO,44.9,43.5,Over,1.4,D,25.3,19.7,indoors,1.7
+13,2026-12-06,MIA @ DEN,37.7,36.5,Over,1.2,D,11.1,26.6,"32F, wind 1 mph",1.7
+13,2026-12-06,BUF @ NE,42.8,42.5,Over,0.3,D,25.2,17.6,no forecast yet,1.4

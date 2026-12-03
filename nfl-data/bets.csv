@@ -1,15 +1,15 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-13,2026-12-03,KC @ LA,3.2,-2.5,LA,2.5,5.7,A,Matthew Stafford,Patrick Mahomes
-13,2026-12-06,CAR @ MIN,2.6,6.5,CAR,6.5,3.9,B,Kirk Cousins,Bryce Young
-13,2026-12-07,DAL @ SEA,3.4,6.5,DAL,6.5,3.1,B,Sam Darnold,Dak Prescott
-13,2026-12-06,DET @ ATL,-8.3,-5.5,DET,-5.5,2.8,C,Michael Penix Jr.,Jared Goff
-13,2026-12-06,JAX @ CHI,0.7,3.5,JAX,3.5,2.8,C,Caleb Williams,Trevor Lawrence
-13,2026-12-06,SF @ NYG,-4.3,-6.5,NYG,6.5,2.2,C,J.J. McCarthy,Brock Purdy
-13,2026-12-06,BUF @ NE,-7.7,-9.5,NE,9.5,1.8,C,Tommy DeVito,Josh Allen
-13,2026-12-06,CIN @ CLE,-8.0,-6.5,CIN,-6.5,1.5,D,Shedeur Sanders,Joe Burrow
-13,2026-12-06,WAS @ TEN,-6.0,-4.5,WAS,-4.5,1.5,D,Cam Ward,Jayden Daniels
-13,2026-12-06,LAC @ TB,5.8,7.0,LAC,7.0,1.2,D,Baker Mayfield,DJ Uiagalelei
-13,2026-12-06,GB @ NO,-5.5,-6.5,NO,6.5,1.0,D,Spencer Rattler,Jordan Love
-13,2026-12-06,MIA @ DEN,15.6,16.5,MIA,16.5,0.9,D,Bo Nix,Kyle McCord
-13,2026-12-06,PHI @ ARI,-4.1,-4.5,ARI,4.5,0.4,D,Carson Beck,Joe Milton III
-13,2026-12-06,HOU @ PIT,-2.5,-2.5,HOU,-2.5,0.0,D,Mason Rudolph,C.J. Stroud
+13,2026-12-03,KC @ LA,3.9,-1.5,LA,1.5,5.4,A,Matthew Stafford,Patrick Mahomes
+13,2026-12-06,DET @ ATL,-8.3,-4.5,DET,-4.5,3.8,B,Michael Penix Jr.,Jared Goff
+13,2026-12-07,DAL @ SEA,3.3,6.5,DAL,6.5,3.2,B,Sam Darnold,Dak Prescott
+13,2026-12-06,CAR @ MIN,4.1,7.0,CAR,7.0,2.9,C,Kirk Cousins,Bryce Young
+13,2026-12-06,JAX @ CHI,0.1,3.0,JAX,3.0,2.9,C,Caleb Williams,Trevor Lawrence
+13,2026-12-06,WAS @ TEN,-6.2,-3.5,WAS,-3.5,2.7,C,Cam Ward,Jayden Daniels
+13,2026-12-06,SF @ NYG,-3.9,-6.5,NYG,6.5,2.6,C,J.J. McCarthy,Brock Purdy
+13,2026-12-06,BUF @ NE,-7.5,-9.5,NE,9.5,2.0,C,Tommy DeVito,Josh Allen
+13,2026-12-06,LAC @ TB,5.1,6.5,LAC,6.5,1.4,D,Baker Mayfield,DJ Uiagalelei
+13,2026-12-06,CIN @ CLE,-8.3,-7.0,CIN,-7.0,1.3,D,Shedeur Sanders,Joe Burrow
+13,2026-12-06,HOU @ PIT,-3.7,-2.5,HOU,-2.5,1.2,D,Mason Rudolph,C.J. Stroud
+13,2026-12-06,MIA @ DEN,15.5,16.5,MIA,16.5,1.0,D,Bo Nix,Kyle McCord
+13,2026-12-06,GB @ NO,-5.6,-5.5,GB,-5.5,0.1,D,Spencer Rattler,Jordan Love
+13,2026-12-06,PHI @ ARI,-4.5,-4.5,PHI,-4.5,0.0,D,Carson Beck,Joe Milton III

@@ -642,6 +642,10 @@ def finals_alerts(state, now, hook):
         for x in boards[b['date']]:
             T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
             if h and a and ((team_is(h, b.get('home')) and team_is(a, b.get('away'))) or (team_is(h, b.get('away')) and team_is(a, b.get('home')))): g = x; break
+        if g and g.get('status') == 'inprogress':
+            try: sent += clutch_alert(b, g, key, state, now, hook)
+            except Exception as e: print('clutch check failed', b.get('bet'), repr(e))
+            continue
         if not g or g.get('status') != 'complete': continue
         bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
         if hp is None or ap is None: continue
@@ -670,6 +674,56 @@ def finals_alerts(state, now, hook):
                 + (f" ({how})" if typ == 'total' else f" ({b.get('side')} {how})") + f". {CARD_PAGE}")
         if post(hook, text): done[key] = now.strftime('%Y-%m-%d'); sent += 1
     print(f'finals: {len(bets)} open card bets; {sent} final alerts sent')
+
+
+CLUTCH_MIN, CLUTCH_PTS = 5.0, 5.0
+
+
+def clutch_alert(b, g, key, state, now, hook):
+    """CLUTCH TIME (Aidan, Dec 2 2026: "setup discord alerts if its clutch time and the game is in question"): one post per bet when its
+    game has 5:00 or less left in the 2nd half and the bet is within 5 points either way (spread: the side's margin + line; moneyline:
+    the margin; total: points still needed vs the expected scoring the rest of the way), and one more if it goes to overtime still in
+    question. Uses Action Network's live boxscore. Card bets with the bell off are skipped. Units only."""
+    bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
+    per = bx.get('period'); clk = str(bx.get('clock') or '')
+    if hp is None or ap is None or not per or not re.fullmatch(r'\d{1,2}:\d{2}', clk): return 0
+    left = int(clk.split(':')[0]) + int(clk.split(':')[1]) / 60
+    if per < 2 or (per == 2 and (left > CLUTCH_MIN or left <= 0)) or (per > 2 and left <= 0): return 0
+    ck = key + ('|clutch' if per == 2 else f'|ot{per - 2}')
+    done = state.setdefault('clutch', {})
+    cut = (now - timedelta(days=10)).strftime('%Y%m%d')
+    for k in [k for k in done if k[:8] < cut]: del done[k]
+    if ck in done: return 0
+    T = {t['id']: t for t in g['teams']}; h, a = T[g['home_team_id']], T[g['away_team_id']]
+    typ = (b.get('type') or '').lower(); under = bool(re.search(r'under', (b.get('side') or '') + ' ' + b['bet'], re.I))
+    try: line = float(str(b.get('line') or '').replace('PK', '0').replace('pk', '0'))
+    except ValueError: line = None
+    elapsed = 20 + (20 - left) if per == 2 else 40 + 5 * (per - 3) + (5 - left)
+    if typ == 'total':
+        if line is None: return 0
+        pts = hp + ap; exp_rest = pts / elapsed * left; proj = pts + exp_rest
+        d = (proj - line) * (-1 if under else 1)
+        if abs(d) > CLUTCH_PTS: return 0
+        need = line - pts
+        how = (f"{pts} points so far, on pace for about {proj:.0f}; "
+               + (f"{'it loses' if under else 'it wins'} with {max(0, int(need // 1) + 1)} more points" if need >= 0 else f"already {'over' if not under else 'past'} the number"))
+    else:
+        side_home = team_is(h, b.get('side')) or (not team_is(a, b.get('side')) and same(h.get('location'), b.get('side')))
+        if not side_home and not (team_is(a, b.get('side')) or same(a.get('location'), b.get('side'))): return 0
+        m = (hp - ap) if side_home else (ap - hp)
+        if typ == 'spread':
+            if line is None: return 0
+            d = m + line
+            how = f"{'covering by' if d > 0 else 'short by' if d < 0 else 'right on the number,'} {abs(d):g}" if d else 'right on the number (push)'
+        else:
+            d = m; how = f"{'up' if m > 0 else 'down' if m < 0 else 'tied'}{f' {abs(m)}' if m else ''}"
+        if abs(d) > CLUTCH_PTS: return 0
+    clk = f"{int(clk.split(':')[0])}:{clk.split(':')[1]}"
+    when = f"{clk} left in the 2nd half" if per == 2 else f"{clk} left in {'OT' if per == 3 else f'{per - 2}OT'}"
+    text = (f"**⏱️ CLUTCH: {a.get('location')} {ap}, {h.get('location')} {hp}, {when}**\n"
+            f"**{b['bet']}** ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)}): {how}. {CARD_PAGE}")
+    if post(hook, text): done[ck] = now.strftime('%Y-%m-%d'); return 1
+    return 0
 
 
 def test_alert():

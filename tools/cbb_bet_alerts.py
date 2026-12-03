@@ -385,6 +385,9 @@ def main(sp, op):
         # NO NOVEMBER BETS (Aidan, Dec 1 2026): 4+ edges vs the opener lost in November in both seasons tested, so games in November
         # (ET date) get no alerts; model lines now use month weights (Torvik heavier in Nov-Dec and March, his model in Jan-Feb).
         if str(m.get('date', ''))[5:7] == '11': continue
+        # NO TORVIK, NO BET (Dec 2 2026): without T-Rank the line is his model alone, which lost against openers and closes at every
+        # edge size (4+ vs the opener 50.1%, 5+ 47.5%), so it is not a profitable bet
+        if m.get('tv_line') is None: continue
         if faded:
             side_home = faded['side'] == m['home']
             if ((ln_ - model) if side_home else (model - ln_)) < 3: continue   # nowhere near a bet at the market number

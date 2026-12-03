@@ -291,7 +291,7 @@ function calc(){const h=byT[hm.value],a=byT[aw.value];if(!h||!a)return;
 // the opener's number or better with a price better than -115 (the opener backtest). 5-7 points at a moved number (52.8% against the close)
 // is not a bet. An agreeing analyst (none against) makes a passing bet 2 units. Bets on the card stay listed, marked when no longer a bet.
 const impl=o=>o<0?-o/(-o+100):100/(o+100);
-const betTest=x=>{const u=(D.u||[]).find(u=>u.h===x.home&&u.a===x.away);if(!u)return {ok:false,why:'no model line'};
+const betTest=x=>{const u=(D.u||[]).find(u=>u.h===x.home&&u.a===x.away);if(!u)return {ok:false,why:'no model line'};if(u.tv==null)return {ok:false,why:'no Torvik number: your model alone has not been profitable'};
  const lm=u.lm!=null?u.lm:u.ln,sh=x.side===x.home,ms=sh?lm:-lm,v=y=>y!=null&&y!==''&&isFinite(+y),b=window.GH?bestOf(x)[0]:null;
  if(!b)return {ok:false,why:'waiting for a price at your books'};const line=+b.line;if(Math.abs(line)>=20)return {ok:false,why:'spread 20+'};
  const e=line-ms,op=v(u.op)?(sh?+u.op:-u.op):null;x.edge_best=Math.round(e*10)/10;if(e>=7-1e-9)return {ok:true,e};

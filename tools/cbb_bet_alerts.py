@@ -279,6 +279,9 @@ def second_unit(edge, line, odds, open_line, better=1):
     at_open = open_line is not None and (line - open_line) * better >= -1e-9
     if not at_open: return False, f"edge {edge:.1f} at a moved number; a second unit there needs 7+"
     if edge < 4 - 1e-9: return False, f"edge {edge:.1f}; a second unit needs 4+ at the opener"
+    # the opener rule is for bets that were 4+ AT THE OPENER: a number that only got better because the market moved away from the
+    # model (Dec 2 2026, California +1 after Utah went from +1.5 to -1.5) is a moved-number bet and needs 7+
+    if edge - (line - open_line) * better < 4 - 1e-9: return False, f"edge {edge:.1f} only after the market moved against the model; needs 7+"
     if odds is None or implied(odds) >= implied(-115) - 1e-12: return False, f"price {int(odds) if odds is not None else '?':+} with edge {edge:.1f}; at -115 or worse a second unit needs 7+" if odds is not None else "no price; no second unit"
     return True, ''
 

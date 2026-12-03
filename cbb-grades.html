@@ -295,7 +295,7 @@ const betTest=x=>{const u=(D.u||[]).find(u=>u.h===x.home&&u.a===x.away);if(!u)re
  const lm=u.lm!=null?u.lm:u.ln,sh=x.side===x.home,ms=sh?lm:-lm,v=y=>y!=null&&y!==''&&isFinite(+y),b=window.GH?bestOf(x)[0]:null;
  if(!b)return {ok:false,why:'waiting for a price at your books'};const line=+b.line;if(Math.abs(line)>=20)return {ok:false,why:'spread 20+'};
  const e=line-ms,op=v(u.op)?(sh?+u.op:-u.op):null;x.edge_best=Math.round(e*10)/10;if(e>=7-1e-9)return {ok:true,e};
- if(op==null||line<op-1e-9)return {ok:false,why:`edge ${e.toFixed(1)} at a moved number (needs 7+)`};if(e<4-1e-9)return {ok:false,why:`edge ${e.toFixed(1)} (needs 4+ at the opener)`};
+ if(op==null||line<op-1e-9)return {ok:false,why:`edge ${e.toFixed(1)} at a moved number (needs 7+)`};if(e<4-1e-9)return {ok:false,why:`edge ${e.toFixed(1)} (needs 4+ at the opener)`};if(e-(line-op)<4-1e-9)return {ok:false,why:`edge ${e.toFixed(1)} only after the line moved against the model (needs 7+)`};
  if(impl(+b.odds)>=impl(-115)-1e-12)return {ok:false,why:`price ${fmtO(b.odds)} (needs better than -115 under 7 points)`};return {ok:true,e}};
 const renderEdges=(EA,live)=>{window.__FE=EA;window.__FEmsg=live;for(const x of EA){const t=betTest(x);x.bet=t.ok;x.why=t.why||'';const w=x.w_ok!=null?x.w_ok:(x.w_ok0??=!!x.agree);x.agree=w&&t.ok}
  const E=EA.filter(x=>x.bet||(x.card||[]).length), NM=E.filter(x=>x.agree).length, NB=E.filter(x=>x.bet).length;

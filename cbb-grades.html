@@ -268,7 +268,7 @@ const G=D.g, byT=Object.fromEntries(G.map(x=>[x.t,x])), H=D.m.hca;
 const avgO=G.reduce((s,x)=>s+x.o,0)/G.length, avgP=G.reduce((s,x)=>s+x.p,0)/G.length;
 const AS=new Date(D.m.asof+'T12:00:00');document.getElementById('asof').textContent=`Updated ${AS.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})} · ${D.m.games.toLocaleString()} D1 games this season · home court ${H.toFixed(1)} pts${D.m.torvik?'':' · Torvik unavailable this run (my model only)'}`;
 const top=G[0];
-document.getElementById('kpis').innerHTML=[['No. 1',esc(top.t)+' '+top.g],['Home court',H.toFixed(1)+' pts'],['Teams graded',G.length],['Bet rule','4+ vs open · 5+ vs close']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+document.getElementById('kpis').innerHTML=[['No. 1',esc(top.t)+' '+top.g],['Home court',H.toFixed(1)+' pts'],['Teams graded',G.length],['Bet rule','4+ at open · 7+ any line']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
 const names=G.map(x=>x.t).sort((a,b)=>a.localeCompare(b));
 const opts=names.map(n=>`<option>${esc(n)}</option>`).join('');
 const hm=document.getElementById('hm'),aw=document.getElementById('aw'),neu=document.getElementById('neu'),book=document.getElementById('book');

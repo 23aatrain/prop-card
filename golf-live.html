@@ -190,8 +190,14 @@ async function load() {
     const per = Math.min(4, st.period || 1), rl = (c.linescores || []).find((x) => x.period === per) || {};
     const thru = st.thru || 0, start = st.startHole || 1;
     const today = rl.displayValue != null && rl.displayValue !== '-' ? (rl.displayValue === 'E' ? 0 : +rl.displayValue) : null;
-    const tot = c.score && c.score.displayValue; const total = tot === 'E' ? 0 : tot && tot !== '-' ? +tot : null;
-    return { id: c.id, name: nm, key: nkey(nm), pos: (st.position && st.position.displayName) || '-', sort: c.sortOrder ?? 999, total, today, thru, start, per, state, tee: st.teeTime, done: state === 'post' || thru >= 18, cur: state === 'in' && thru < 18 ? ((start - 1 + thru) % 18) + 1 : null, rounds, link: 'https://www.espn.com/golf/player/_/id/' + c.id };
+    // Live total = earlier rounds + today's to-par (ESPN's score field lags during a round: Dec 3 2026 it showed E for a player -1 today)
+    const tpv = (v) => (v == null || v === '-' ? null : v === 'E' ? 0 : +v);
+    const prevR = (c.linescores || []).filter((l) => l.period < per).map((l) => tpv(l.displayValue)).filter((v) => v != null && Number.isFinite(v));
+    const holesToday = (rounds[per] || []).length ? rounds[per].reduce((s, x) => s + (Number.isFinite(x.tp) ? x.tp : 0), 0) : null;
+    const today2 = today != null ? today : holesToday;
+    const espnTot = tpv(c.score && c.score.displayValue);
+    const total = today2 != null ? prevR.reduce((s, v) => s + v, 0) + today2 : prevR.length ? prevR.reduce((s, v) => s + v, 0) : espnTot;
+    return { id: c.id, name: nm, key: nkey(nm), pos: (st.position && st.position.displayName) || '-', sort: c.sortOrder ?? 999, total, today: today2, thru, start, per, state, tee: st.teeTime, done: state === 'post' || thru >= 18, cur: state === 'in' && thru < 18 ? ((start - 1 + thru) % 18) + 1 : null, rounds, link: 'https://www.espn.com/golf/player/_/id/' + c.id };
   });
   const R = Math.max(1, ...players.map((p) => p.per)), playoff = (lcomp.competitors || []).some((c) => (c.status || {}).period > 4 || (c.status || {}).playoff);
   const course = COURSES.find((x) => (x.espn_names || []).includes(ev.name) || new RegExp(x.match, 'i').test(ev.name)) || null;
@@ -425,8 +431,10 @@ function greenHTML(G, no, live) {
   const lvRow = lv.length ? `<tr class="now"><td><i style="background:#ff5a36"></i>Today</td><td>${pinWord(lv[0].d, lv[0].l)}</td><td>${lv[0].yds ?? '—'}</td><td>${lv[0].avg != null ? lv[0].avg.toFixed(2) : '—'}</td><td>${lv[0].b ?? '—'}</td><td>${lv[0].bo ?? '—'}</td></tr>` : '';
   const sl2 = (G.slope || {})[no];
   const notes = (sl2 && sl2.t ? ['Slope: ' + sl2.t + (sl2.depth ? ' (' + sl2.depth + ' yds deep)' : '')] : []).concat(((G.notes || {})[no]) || []);
-  return `<div class="grn"><div class="grn-h">The green${last ? ` <em>${lv.length ? 'today’s pin and ' : ''}${last.year} hole locations</em>` : ''}</div>
+  const hdr = lv.length ? 'Round ' + (S ? S.R : '') + ' pin' + (last ? ' and ' + last.year + ' hole locations' : '') : last ? last.year + ' hole locations' : '';
+  return `<div class="grn"><div class="grn-h">The green${hdr ? ` <em>${hdr}</em>` : ''}</div>
     <div class="grn-b">${greenSVG(G, no, pins.concat(lv))}<div class="grn-i">${notes.length ? `<ul class="hnotes">${notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+    ${!rows && !lvRow && G.pending ? `<p class="sub2" style="margin-top:8px">${esc(G.pending)}</p>` : ''}
     ${rows || lvRow ? `<table class="gtab"><thead><tr><th>Round</th><th>Pin</th><th>Yds</th><th>Avg</th><th>Bird+</th><th>Bog+</th></tr></thead><tbody>${lvRow}${rows}</tbody></table>` : ''}</div></div>
     <p class="sub2">${esc(G.src || '')}${G.slope_src ? ' ' + esc(G.slope_src) : ''}</p></div>`;
 }
@@ -443,7 +451,7 @@ function openHole(h) {
     ${now.length ? `<p class="sub" style="margin-top:10px">On this hole now: <b style="color:var(--gold)">${now.map(esc).join(', ')}</b></p>` : ''}
     ${L ? `<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${L.t.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
     ${C && C.notes && C.notes[h] ? `<p style="font-size:14px">${esc(C.notes[h])}</p>` : ''}
-    ${greenHTML(C && C.greens, h, lp)}
+    ${greenHTML(C && C.greens ? { ...C.greens, last: null, pending: S ? 'Round ' + S.R + ' hole location not posted yet; it appears here once the Tour posts it.' : '' } : null, h, lp)}
     <div class="who">${who || '<div>No scores on this hole yet today.</div>'}</div>
     <div class="nav2"><button type="button" data-s="-1">← No. ${h === 1 ? 18 : h - 1}</button><button type="button" data-s="1">No. ${h === 18 ? 1 : h + 1} →</button></div></div></div></div>`;
   m.hidden = false; m.dataset.h = h; m.querySelector('.hx').focus();

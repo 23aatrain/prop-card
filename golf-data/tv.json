@@ -2,20 +2,79 @@
   "event": "Hero World Challenge",
   "tz": "ET",
   "slots": [
-    {"day": "2026-12-03", "start": "12:30", "end": "16:30", "round": "Round 1", "net": "Golf Channel · Peacock"},
-    {"day": "2026-12-04", "start": "12:30", "end": "16:30", "round": "Round 2", "net": "Golf Channel · Peacock"},
-    {"day": "2026-12-05", "start": "12:00", "end": "14:30", "round": "Round 3", "net": "Golf Channel · Peacock"},
-    {"day": "2026-12-05", "start": "14:30", "end": "17:00", "round": "Round 3", "net": "NBC · Peacock"},
-    {"day": "2026-12-06", "start": "11:30", "end": "13:30", "round": "Round 4", "net": "Golf Channel · Peacock"},
-    {"day": "2026-12-06", "start": "13:30", "end": "16:30", "round": "Round 4", "net": "NBC · Peacock"}
+    {
+      "day": "2026-12-03",
+      "start": "12:30",
+      "end": "16:30",
+      "round": "Round 1",
+      "net": "Golf Channel \u00b7 Peacock"
+    },
+    {
+      "day": "2026-12-04",
+      "start": "12:30",
+      "end": "16:30",
+      "round": "Round 2",
+      "net": "Golf Channel \u00b7 Peacock"
+    },
+    {
+      "day": "2026-12-05",
+      "start": "12:00",
+      "end": "14:30",
+      "round": "Round 3",
+      "net": "Golf Channel \u00b7 Peacock"
+    },
+    {
+      "day": "2026-12-05",
+      "start": "14:30",
+      "end": "17:00",
+      "round": "Round 3",
+      "net": "NBC \u00b7 Peacock"
+    },
+    {
+      "day": "2026-12-06",
+      "start": "11:30",
+      "end": "13:30",
+      "round": "Round 4",
+      "net": "Golf Channel \u00b7 Peacock"
+    },
+    {
+      "day": "2026-12-06",
+      "start": "13:30",
+      "end": "16:30",
+      "round": "Round 4",
+      "net": "NBC \u00b7 Peacock"
+    }
   ],
   "radio": "SiriusXM PGA Tour Radio: Thu-Fri from 12 PM, Sat from 1 PM, Sun from 12 PM ET",
   "links": [
-    {"label": "Peacock (stream)", "url": "https://www.peacocktv.com/sports/golf"},
-    {"label": "Golf Channel", "url": "https://www.golfchannel.com/"},
-    {"label": "NBC Sports golf", "url": "https://www.nbcsports.com/golf"},
-    {"label": "PGA Tour Radio", "url": "https://www.siriusxm.com/channels/pga-tour-radio"},
-    {"label": "PGA Tour leaderboard", "url": "https://www.pgatour.com/leaderboard"}
+    {
+      "label": "Peacock (stream)",
+      "url": "https://www.peacocktv.com/sports/golf"
+    },
+    {
+      "label": "YouTube TV (Golf Channel & NBC)",
+      "url": "https://tv.youtube.com/live"
+    },
+    {
+      "label": "TOURCAST shot tracker",
+      "url": "https://www.pgatour.com/tournaments/2026/hero-world-challenge/R2026478/tourcast"
+    },
+    {
+      "label": "Golf Channel",
+      "url": "https://www.golfchannel.com/"
+    },
+    {
+      "label": "NBC Sports golf",
+      "url": "https://www.nbcsports.com/golf"
+    },
+    {
+      "label": "PGA Tour Radio",
+      "url": "https://www.siriusxm.com/channels/pga-tour-radio"
+    },
+    {
+      "label": "PGA Tour leaderboard",
+      "url": "https://www.pgatour.com/leaderboard"
+    }
   ],
   "src": "TV times from Golf Digest's 2026 viewer's guide and Golf Channel's 2026 how-to-watch; check your provider, times can shift."
 }

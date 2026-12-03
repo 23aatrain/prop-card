@@ -1063,8 +1063,13 @@ function findModel(g, league){
   if (league === 'ncaab') return findCbbModel(g);
   const M = MODELS[league || 'ncaaf']; if (!M || !M.games) return null;
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
-  return M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)) || null;
+  const m = M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)); if (m) return m;
+  // Dec 3 2026 (Aidan): neutral-site games (title games) can list the teams the other way round; flip the model's numbers to match.
+  const r = M.games.find(m => modelNameMatch(away, m.home) && modelNameMatch(home, m.away)); return r ? flipModel(r) : null;
 }
+const negN = v => v == null ? v : +(-v).toFixed(1);
+function flipModel(m){ return Object.assign({}, m, { away: m.home, home: m.away, model_home: negN(m.model_home), sl_home: negN(m.sl_home), tue_home: negN(m.tue_home),
+  proj_away: m.proj_home, proj_home: m.proj_away, away_qb: m.home_qb, home_qb: m.away_qb }); }
 function consensus(g){
   const hs = [], ts = [];
   for (const bid of Object.keys(AN_BOOKS)){

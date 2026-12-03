@@ -137,6 +137,21 @@
    "weather": "",
    "proj_away": 29.6,
    "proj_home": 32.6
+  },
+  {
+   "away": "UCLA",
+   "home": "Indiana",
+   "grade": null,
+   "model_home": -13.8,
+   "sl_home": null,
+   "tue_home": null,
+   "model_total": null,
+   "sl_total": null,
+   "tue_total": null,
+   "total_grade": null,
+   "weather": "Indoors (Lucas Oil Stadium, Indianapolis)",
+   "proj_away": null,
+   "proj_home": null
   }
  ]
 }

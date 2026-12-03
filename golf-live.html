@@ -372,7 +372,7 @@ function holeSVG(p, yds, L, no) {
   s += `<rect x="8" y="${H - 26}" width="${String(yds).length * 7 + 74}" height="18" rx="9" fill="#0d2414" opacity=".8"/><text x="16" y="${H - 13}" class="hl" style="text-anchor:start">${yds} YDS · PAR ${p}</text>`;
   return `<svg viewBox="0 0 ${W} ${H}" class="hsvg" role="img" aria-label="Illustration of the hole: par ${p}, ${yds} yards">${defs}${s}</svg>`;
 }
-  // ---------- greens: notes, last year's hole locations, live pins (approximate) ----------
+// ---------- greens: notes, last year's hole locations, live pins (approximate) ----------
 var PIN_COL = ['#f4d35e', '#7dd3fc', '#f9a8d4', '#86efac'];
 function pinWord(d, l) { const a = d < 0.34 ? 'front' : d > 0.66 ? 'back' : 'middle'; const b = l < 0.34 ? 'left' : l > 0.66 ? 'right' : ''; return b ? a + ' ' + b : a === 'middle' ? 'center' : a; }
 function greenSVG(G, no, pins) {
@@ -382,6 +382,10 @@ function greenSVG(G, no, pins) {
   let s = `<ellipse cx="${cx}" cy="${cy}" rx="${W / 2 + 12}" ry="${H / 2 + 12}" fill="#1f5a2c"/><ellipse cx="${cx}" cy="${cy}" rx="${W / 2}" ry="${H / 2}" fill="#4f9a4a" stroke="#8fd18a" stroke-width="1.5"/>`;
   (((G.marks || {})[no]) || []).forEach(([t, pos]) => { const [x, y] = at(pos); s += t === 'W' ? `<ellipse cx="${x}" cy="${y}" rx="18" ry="9" fill="#2a7fb8" opacity=".9"/>` : `<ellipse cx="${x}" cy="${y}" rx="13" ry="8" fill="#efe3c2" stroke="#c9b88f"/>`; });
   (pins || []).forEach((p) => { const [x, y] = P(p.d, p.l); s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y - 20}" stroke="#fff" stroke-width="1.6"/><path d="M${x} ${y - 20} l11 4 l-11 4z" fill="${p.c}"/><circle cx="${x}" cy="${y}" r="5.5" fill="${p.c}" stroke="#0b1a10" stroke-width="1.5"/><text x="${x + 7}" y="${y + 13}" style="font:700 10px sans-serif;fill:#fff;paint-order:stroke;stroke:#0b1a10;stroke-width:3px">${p.t}</text>`; });
+  const sl = (G.slope || {})[no];
+  if (sl && sl.fall) { const n = Math.hypot(sl.fall[0], sl.fall[1]) || 1, ux = sl.fall[0] / n, uy = -sl.fall[1] / n, L = Math.min(W, H) * 0.32, x1 = cx - ux * L, y1 = cy - uy * L, x2 = cx + ux * L, y2 = cy + uy * L, ah = 9, px = -uy, py = ux;
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#e8f6ff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M${x2 + ux * 4} ${y2 + uy * 4} L${x2 - ux * ah + px * ah * .6} ${y2 - uy * ah + py * ah * .6} L${x2 - ux * ah - px * ah * .6} ${y2 - uy * ah - py * ah * .6}Z" fill="#e8f6ff" opacity=".85"/><text x="${x1}" y="${y1 - 6}" text-anchor="middle" style="font:700 9px sans-serif;letter-spacing:.1em;fill:#e8f6ff;paint-order:stroke;stroke:#0b1a10;stroke-width:3px">HIGH</text>`; }
+  if (sl && sl.depth) s += `<text x="${cx + W / 2 + 8}" y="${cy - H / 2 - 4}" text-anchor="end" style="font:700 10px sans-serif;fill:#a7b5ad">${sl.depth} YDS DEEP</text>`;
   s += `<text x="${cx}" y="${VH - 6}" text-anchor="middle" style="font:700 10px sans-serif;letter-spacing:.12em;fill:#a7b5ad">FRONT</text>`;
   return `<svg viewBox="0 0 ${VW} ${VH}" class="gsvg" role="img" aria-label="Green of hole ${no} with hole locations (approximate)">${s}</svg>`;
 }
@@ -392,11 +396,12 @@ function greenHTML(G, no, live) {
   const lv = live && live[no] ? [{ ...live[no], c: '#ff5a36', t: 'NOW' }] : [];
   const rows = R.map((r, i) => { const p = lr[r][no]; if (!p) return ''; return `<tr><td><i style="background:${PIN_COL[i % 4]}"></i>R${r}</td><td>${pinWord(p.d, p.l)}</td><td>${p.yds}</td><td>${p.avg != null ? p.avg.toFixed(2) : '—'}</td><td>${p.b ?? '—'}</td><td>${p.bo ?? '—'}</td></tr>`; }).join('');
   const lvRow = lv.length ? `<tr class="now"><td><i style="background:#ff5a36"></i>Today</td><td>${pinWord(lv[0].d, lv[0].l)}</td><td>${lv[0].yds ?? '—'}</td><td>${lv[0].avg != null ? lv[0].avg.toFixed(2) : '—'}</td><td>${lv[0].b ?? '—'}</td><td>${lv[0].bo ?? '—'}</td></tr>` : '';
-  const notes = ((G.notes || {})[no]) || [];
+  const sl2 = (G.slope || {})[no];
+  const notes = (sl2 && sl2.t ? ['Slope: ' + sl2.t + (sl2.depth ? ' (' + sl2.depth + ' yds deep)' : '')] : []).concat(((G.notes || {})[no]) || []);
   return `<div class="grn"><div class="grn-h">The green${last ? ` <em>${lv.length ? 'today’s pin and ' : ''}${last.year} hole locations</em>` : ''}</div>
     <div class="grn-b">${greenSVG(G, no, pins.concat(lv))}<div class="grn-i">${notes.length ? `<ul class="hnotes">${notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
     ${rows || lvRow ? `<table class="gtab"><thead><tr><th>Round</th><th>Pin</th><th>Yds</th><th>Avg</th><th>Bird+</th><th>Bog+</th></tr></thead><tbody>${lvRow}${rows}</tbody></table>` : ''}</div></div>
-    <p class="sub2">${esc(G.src || '')}</p></div>`;
+    <p class="sub2">${esc(G.src || '')}${G.slope_src ? ' ' + esc(G.slope_src) : ''}</p></div>`;
 }
 function openHole(h) {
   const m = $('hm'), C = S.course, x = C ? C.holes[h - 1] : null, L = C && C.maps ? C.maps[h - 1] : null;

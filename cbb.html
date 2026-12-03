@@ -690,16 +690,23 @@ function render() {
   const add = (a, b, boldFirst) => { const s = h('span'); boldFirst ? s.append(h('b', null, a), b) : s.append(a, h('b', null, b)); meta.append(s); };
   // Week results: record and units from every graded bet (feed result, else live grade from ESPN).
   const resNow = b => { if (b.result && !/^pending$/i.test(b.result)) return b.result; return liveResult(b, gameFor(b)) || 'Pending'; };
-  // Dec 1 2026 (Aidan: "Roll the card daily"): graded bets move to History every morning, so the header shows the season record
-  // (sheet row 2: this tab plus History) plus anything graded live on the card since that run.
-  const wk = { w: feed.rec.w, l: feed.rec.l, p: feed.rec.p, u: feed.rec.u };
+  // TONIGHT vs HISTORY (Aidan, Dec 2 2026: "separate bet history and tonight's bet records"): the sheet's row-2 record counts this tab and
+  // the History tab; bets graded on this card (in the sheet or live from ESPN) are tonight's record, the rest is history, and the
+  // season record is the two together. Graded bets move to History each morning (Dec 1 2026: "Roll the card daily").
+  const hist = { w: feed.rec.w, l: feed.rec.l, p: feed.rec.p, u: feed.rec.u }, tn = { w: 0, l: 0, p: 0, u: 0 };
   feed.bets.forEach(b => {
-    if (b.result && !/^pending$/i.test(b.result)) return;   // already in the sheet's record
-    const r = resNow(b), ru = riskWin(b);
-    if (/^win/i.test(r)) { wk.w++; wk.u += ru.win; } else if (/^loss/i.test(r)) { wk.l++; wk.u -= ru.risk; } else if (/^push/i.test(r)) wk.p++;
+    const r = resNow(b), ru = riskWin(b), inSheet = !!(b.result && !/^pending$/i.test(b.result));
+    const k = /^win/i.test(r) ? 'w' : /^loss/i.test(r) ? 'l' : /^push/i.test(r) ? 'p' : null; if (!k) return;
+    const du = k === 'w' ? ru.win : k === 'l' ? -ru.risk : 0;
+    tn[k]++; tn.u += du;
+    if (inSheet) { hist[k]--; hist.u -= du; }   // already counted in the sheet's record: take it out of history
   });
-  add(wk.w + '-' + wk.l + (wk.p ? '-' + wk.p : ''), ' season record', true);
-  { add(fmtU(wk.u), ' units this season', true); const ub = meta.lastChild.querySelector('b'); ub.className = wk.u > 0 ? 'pos' : wk.u < 0 ? 'neg' : ''; }
+  const rec = x => x.w + '-' + x.l + (x.p ? '-' + x.p : '');
+  const unitsB = (x, label) => { add(fmtU(x.u), label, true); const ub = meta.lastChild.querySelector('b'); ub.className = x.u > 0.0001 ? 'pos' : x.u < -0.0001 ? 'neg' : ''; };
+  add(rec(tn), ' tonight', true); unitsB(tn, ' units tonight');
+  add(rec(hist), ' before tonight', true); unitsB(hist, ' units before tonight');
+  const ss = { w: hist.w + tn.w, l: hist.l + tn.l, p: hist.p + tn.p, u: hist.u + tn.u };
+  add(rec(ss), ' season', true); unitsB(ss, ' units this season');
   add(String(n), n === 1 ? ' bet on the card' : ' bets on the card', true);
   add('Updated ', feed.updated);
   const slips = $('slips'); slips.textContent = '';

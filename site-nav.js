@@ -7,6 +7,8 @@
    - Remembers the last page you opened so Home can offer "Pick up where you left off".
    To add a page: add it to SITE below. Nothing else needs to change. */
 (function () {
+  // Shown inside another page (e.g. the Edge Sheet tab on ufc.html): no second menu.
+  try { if (window.self !== window.top) return; } catch (e) { return; }
   var SITE = [
     { id: 'nfl', label: 'NFL', icon: '\ud83c\udfc8', pages: [
       { href: 'nfl.html', label: 'Bet card', desc: 'Live player props, pre-game board and past weeks' },

@@ -269,6 +269,20 @@ def risk(to_win, odds):
     return to_win * (abs(odds) / 100 if odds < 0 else 100 / odds)
 
 
+def second_unit(edge, line, odds, open_line, better=1):
+    """THE PROFITABILITY TEST for every unit, first and second (Aidan, Dec 2 2026: "Ok apply both rules", then "Only tell me to bet what
+    you think is profitable"), judged at the number he'd get now: edge = model points at that number.
+    7+ points: yes at any price (7+ went 199-143, 58.2%, against the close over six seasons, above break-even even at -120).
+    Under 7: only 4+ at the opener's number or better (the opener backtest) AND a price better than -115 (5-7 point edges went 52.8%
+    against the close, under the 53.5% break-even at -115). Returns (ok, reason when not ok). better=+1: higher line is better for us."""
+    if edge >= 7 - 1e-9: return True, ''
+    at_open = open_line is not None and (line - open_line) * better >= -1e-9
+    if not at_open: return False, f"edge {edge:.1f} at a moved number; a second unit there needs 7+"
+    if edge < 4 - 1e-9: return False, f"edge {edge:.1f}; a second unit needs 4+ at the opener"
+    if odds is None or implied(odds) >= implied(-115) - 1e-12: return False, f"price {int(odds) if odds is not None else '?':+} with edge {edge:.1f}; at -115 or worse a second unit needs 7+" if odds is not None else "no price; no second unit"
+    return True, ''
+
+
 def implied(odds):
     return -odds / (-odds + 100) if odds < 0 else 100 / (odds + 100)
 
@@ -398,18 +412,19 @@ def main(sp, op):
         bk = next((o for o in venues if o['book'] in BOOKS.values()), None)
         best = (bk['book'], bk['line'], bk['odds']) if bk else None
         if ma and venues: best = (venues[0]['book'], venues[0]['line'], venues[0]['odds'])
-        if faded:   # is today's best number still a bet by the model's own rules?
-            if not venues: continue
-            o0 = venues[0]; edge_now = o0['line'] - (model if side_home else -model)
-            op_s = None if not opn else (opn[0] if side_home else -opn[0])
-            if not (abs(o0['line']) < 20 and (edge_now >= 5 - 1e-9 or (edge_now >= 4 - 1e-9 and op_s is not None and o0['line'] >= op_s - 1e-9)) and str(m.get('date', ''))[5:7] != '11'):
-                continue
+        op_s = None if not opn else (opn[0] if side_home else -opn[0])
+        o0 = venues[0] if venues else None
+        edge_b = None if o0 is None else o0['line'] - (model if side_home else -model)   # model's edge at the best number now
+        # ONLY PROFITABLE BETS (Aidan, Dec 2 2026): no alert, first unit or upgrade, unless today's best number passes the test
+        # (second_unit); with no price at his books yet, wait (checked again in 5 minutes)
+        if o0 is None or abs(o0['line']) >= 20 or not second_unit(edge_b, o0['line'], o0['odds'], op_s)[0]: continue
+        if faded: edge_now = edge_b
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
         with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
         L = lambda v: 'PK' if v == 0 else f"{v:+g}"
-        # 2 units when a profitable analyst is on the bet's side and none on the other (Nov 30 2026). The analyst's own number doesn't
-        # have to be available (Aidan, Dec 2 2026: fine at a worse number as long as the model still views it as profitable); it is shown.
-        units = 2 if with_ and not against else 1
+        # 2 units when a profitable analyst is on the bet's side and none on the other (Nov 30 2026), and the bet passes the second-unit
+        # test at today's best number (Dec 2 2026, second_unit above). The analyst's own number doesn't have to be available; it is shown.
+        units, su_txt = (2 if with_ and not against else 1), ''
         FP = getattr(fetch_picks, 'px', {}) or {}
         took_txt = lambda n: (lambda xl, xo: '' if xl is None else f" (took {L(xl)}{f' {int(xo):+d}' if xo is not None else ''})")(*FP.get((g['id'], n), (None, None)))
         key = f"{m['date']}|{m['away']}|{m['home']}"
@@ -443,6 +458,10 @@ def main(sp, op):
         else:
             edge_txt = f"Model {m['home']} {L(round(model * 2) / 2)} vs the {'opener' if kind == 'open' else 'current line'} {L(ln_)}: edge {abs(model - ln_):.1f} pts "
             fade_txt = ''
+        ms_ = model if side_home else -model
+        a_ln = max(op_s, ms_ + 4) if op_s is not None else None; b_ln = ms_ + 7
+        rule_txt = ("Only bet it at " + (f"{side} {L(a_ln)} or better at a price better than -115, or " if a_ln is not None and a_ln < b_ln else '')
+                    + f"{side} {L(b_ln)} or better at any price: that is where the model has been profitable.\n")
         stake_txt = ((f"Add 1 unit: risk {risk(add, venues[0]['odds']):.2f}u to win {add}u at {venues[0]['book']}'s {int(venues[0]['odds']):+d} (your first unit stays as it is).\n") if prev_u
                      else (f"Risk {risk(units, venues[0]['odds']):.2f}u to win {units}u at {venues[0]['book']}'s {int(venues[0]['odds']):+d}.\n")) if venues else ''
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
@@ -450,10 +469,10 @@ def main(sp, op):
                 + f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
                 + fade_txt + site_txt + "\n"
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n"
-                    + stake_txt) if venues else 'No price at your books yet.\n')
+                    + stake_txt + rule_txt) if venues else 'No price at your books yet.\n')
                 + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_
-                   else 'No profitable analyst on it yet; to win 2 units if one joins while the model still has a bet here.')
-                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
+                   else 'No profitable analyst on it yet; to win 2 units if one joins while it is still a bet.')
+                + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
@@ -554,7 +573,12 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
         on = [(n, t) for gid, n, t in tot_picks if gid == g['id']]
         with_ = sorted({n for n, t in on if t == side}); against = sorted({n for n, t in on if t != side})
         best = offs[0]; limit = opn[0] + sg * TOT_REACH
-        units = 2 if with_ and not against else 1
+        # ONLY PROFITABLE BETS (Dec 2 2026): the best total must pass the same test (7+ at it, or at the opener's number or better with a
+        # price better than -115); a total half a point past the opener went 53.2%, under the -115 break-even, so it is no longer a bet
+        best = next((o for o in offs if second_unit((m['total'] - o['line']) * sg, o['line'], o['odds'], opn[0], -sg)[0]), None)
+        if best is None: moved += 1; continue
+        limit = opn[0]
+        units, su_txt = (2 if with_ and not against else 1), ''
         TP = getattr(fetch_picks, 'tpx', {}) or {}
         took_txt = lambda n: (lambda xl, xo: '' if xl is None else f" (took {xl:g}{f' {int(xo):+d}' if xo is not None else ''})")(*TP.get((g['id'], n), (None, None)))
         if prev_u >= units: continue
@@ -566,10 +590,12 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
                 # an upgrade asks for the ADDED unit only (Aidan, Dec 2 2026: "Both fixes"): he already has the first unit on
                 + (f"Add 1 unit: risk {risk(units - prev_u, best['odds']):.2f}u to win {units - prev_u}u at {best['book']}'s {int(best['odds']):+d} (your first unit stays as it is).\n" if prev_u
                    else f"Risk {risk(units, best['odds']):.2f}u to win {units}u at {best['book']}'s {int(best['odds']):+d}.\n")
-                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'}: the edge is against the opener and is gone a point past it."
+                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'} at a price better than -115"
+                + (f" (or {m['total'] - 7 * sg:g} or {'lower' if side == 'over' else 'higher'} at any price)" if abs(m['total'] - opn[0]) >= 7 else '')
+                + ": that is where the model's totals have been profitable."
                 + (' Massachusetts team: Novig only.' if ma else '') + "\n"
-                + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins while it is still within half a point of the opener.')
-                + (f" Against: {', '.join(against)}." if against else '') + f" {PAGE}")
+                + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins while it is still a bet.')
+                + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state.setdefault('total_alerts', []).append(dict(market='total', an_id=g['id'], start=g.get('start_time'), day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),

@@ -691,6 +691,23 @@ WATCH_URL = {'espn': 'https://www.espn.com/watch/', 'espn2': 'https://www.espn.c
              'tnt': 'https://www.hbomax.com/', 'tbs': 'https://www.hbomax.com/', 'trutv': 'https://www.hbomax.com/',
              'flosports': 'https://www.flohoops.com/', 'youtube': 'https://www.youtube.com/', 'cw': 'https://www.cwtv.com/'}
 _ESPN = {}
+# his YouTube TV lineup (Providence/Boston market), the same channel ids as the bet card (cbb.html YTV)
+YTV = [(r'^ESPN$', 'ESPN', 'PFuNFGzJDE4'), (r'^ESPN2$', 'ESPN2', 'nIaQPNyNo34'), (r'^ESPNU$', 'ESPNU', 'p0TOraK6Img'), (r'^ESPNEWS$', 'ESPNews', 'hbYvuCKXj0Y'),
+       (r'^ABC$', 'ABC', 'SPQo7IQCnsY'), (r'^NBC$', 'NBC', 'SDUR8LiMhD4'), (r'^CBS$', 'CBS', 'Cq4s33jDVg0'), (r'^FOX$', 'FOX', 'b5NFLh-7rKQ'),
+       (r'^FS1$', 'FS1', 'My8M2t67Dqw'), (r'^FS2$', 'FS2', '529aYXvUF_M'), (r'^TNT$', 'TNT', 'kAmuQECdZWY'), (r'^TBS$', 'TBS', 'hna7JJwFnL0'), (r'^truTV$', 'truTV', 'LH84hSCuuBQ'),
+       (r'^(SEC Network|SECN)$', 'SEC Network', 'iuDz6UdSjMo'), (r'^(ACC Network|ACCN)$', 'ACC Network', 'VasWEa--oME'), (r'^(BTN|Big Ten Network)$', 'BTN', 'RtbXAh7Ll8E'),
+       (r'^(CBSSN|CBS Sports Network)$', 'CBS Sports Network', 'fGRTFzKDNAc'), (r'^(USA|USA Net|USA Network)$', 'USA', 'Qi_C4zyXBIg'),
+       (r'^(NBCSN|NBC Sports Network)$', 'NBCSN', 'vfybTeytliY'), (r'^(NBCS[- ]?BOS|NBC Sports Boston|NBCSB)$', 'NBC Sports Boston', 'aEfi2R1hmsc'), (r'^NBA ?TV$', 'NBA TV', 'F3wVB3UuZGo')]
+
+
+def ytv_links(nets):
+    out = []
+    for n in nets:
+        m = next((r for r in YTV if re.match(r[0], n.strip(), re.I)), None)
+        if m and m[1] not in [x[0] for x in out]: out.append((m[1], 'https://tv.youtube.com/watch/' + m[2]))
+    # Peacock games are often simulcast on NBCSN (Aidan, Dec 2 2026: "Utah Cal is on NBCSN" while ESPN listed only Peacock)
+    if any(re.search('peacock', n, re.I) for n in nets) and 'NBCSN' not in [x[0] for x in out]: out.append(('NBCSN (try)', 'https://tv.youtube.com/watch/vfybTeytliY'))
+    return out
 
 
 def watch_info(g, date):
@@ -717,7 +734,9 @@ def watch_info(g, date):
         bc = g.get('broadcast') or {}
         nets = [n for n in (bc.get('network'), bc.get('internet')) if n]
         nets = list(dict.fromkeys(nets))
-    parts = [n + (f" <{WATCH_URL[n.lower()]}>" if n.lower() in WATCH_URL else '') for n in nets[:3]]
+    yt = ytv_links(nets)
+    parts = [f"{n} on YouTube TV <{u}>" for n, u in yt]
+    parts += [n + (f" <{WATCH_URL[n.lower()]}>" if n.lower() in WATCH_URL else '') for n in nets[:3] if not any(re.match(r[0], n.strip(), re.I) for r in YTV)]
     out = ('📺 Watch: ' + ' · '.join(parts)) if parts else ''
     if gc: out += (' · ' if out else '📺 ') + f"Gamecast <{gc}>"
     return out

@@ -296,6 +296,13 @@ const YTV = [
   [/^(NBCSN|NBC Sports Network)$/i, 'NBCSN', 'vfybTeytliY'], [/^(NBCS[- ]?BOS|NBC Sports Boston|NBCSB)$/i, 'NBC Sports Boston', 'aEfi2R1hmsc'], [/^NBA ?TV$/i, 'NBA TV', 'F3wVB3UuZGo']
 ];
 function ytvLink(name) { const m = YTV.find(r => r[0].test(String(name).trim())); return m ? { name: m[1], url: 'https://tv.youtube.com/watch/' + m[2] } : null; }
+// PEACOCK GAMES ON NBCSN (Aidan, Dec 2 2026: "Utah Cal is on NBCSN"; ESPN listed only Peacock): a game ESPN lists on Peacock also gets
+// an NBCSN on YouTube TV link, marked "try" because not every Peacock game is simulcast there
+function ytvFor(tv) {
+  const out = tv.map(ytvLink).filter((x, i, a) => x && a.findIndex(y => y && y.url === x.url) === i);
+  if (tv.some(t => /peacock/i.test(t)) && !out.some(x => x.name === 'NBCSN')) { const n = ytvLink('NBCSN'); if (n) out.push({ name: 'NBCSN (try)', url: n.url }); }
+  return out;
+}
 // Nov 27 2026 (Aidan): on a parlay leg row, the game's time (or live score), TV links and Gamecast, on one line.
 function legMeta(g, b) {
   const m = h('div', 'pmeta');
@@ -307,7 +314,7 @@ function legMeta(g, b) {
     m.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final'));
   }
   const chip = (txt, url) => { const x = h('a', null, txt + ' ↗'); x.href = url; x.target = '_blank'; x.rel = 'noopener'; m.append(x); };
-  const ytv = g.tv.map(ytvLink).filter((x, i, a) => x && a.findIndex(y => y && y.url === x.url) === i);
+  const ytv = ytvFor(g.tv);
   ytv.forEach(x => chip(x.name + ' on YouTube TV', x.url));
   const other = g.tv.filter(t => !ytvLink(t)); if (other.length) m.append(h('span', null, other.join(', ')));
   if (!ytv.length && g.tv.some(t => ESPN_APP.test(t))) chip('ESPN app', 'https://www.espn.com/watch/');
@@ -316,7 +323,7 @@ function legMeta(g, b) {
 }
 function watchRow(tv, link, linkText, who) {   // who: the game's name, on parlays with legs in more than one game
   const w = h('div', 'watch'); w.append(h('span', 'lbl', who ? 'Watch · ' + who : 'Watch'));
-  const ytv = tv.map(ytvLink).filter((x, i, a) => x && a.findIndex(y => y && y.url === x.url) === i);
+  const ytv = ytvFor(tv);
   ytv.forEach(x => { const yl = h('a', null, x.name + ' on YouTube TV ↗'); yl.href = x.url; yl.target = '_blank'; yl.rel = 'noopener'; w.append(yl); });
   const other = tv.filter(t => !ytvLink(t));
   if (other.length || !ytv.length) w.append(h('span', null, other.length ? other.join(', ') : 'TV not listed yet'));

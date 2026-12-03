@@ -678,6 +678,50 @@ def finals_alerts(state, now, hook):
 
 CLUTCH_MIN, CLUTCH_PTS = 5.0, 5.0
 
+# WHERE TO WATCH (Aidan, Dec 2 2026: "send a link of where to watch the game with the alert"): the channel from ESPN's scoreboard
+# (Action Network's broadcast as a fallback), a link to that channel's app or site when there is a well-known one, and ESPN's Gamecast.
+ESPN_SB = 'https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates={}&groups=50&limit=400'
+WATCH_URL = {'espn': 'https://www.espn.com/watch/', 'espn2': 'https://www.espn.com/watch/', 'espnu': 'https://www.espn.com/watch/',
+             'espnews': 'https://www.espn.com/watch/', 'espn+': 'https://plus.espn.com/', 'sec network': 'https://www.espn.com/watch/',
+             'secn+': 'https://plus.espn.com/', 'acc network': 'https://www.espn.com/watch/', 'accnx': 'https://plus.espn.com/',
+             'abc': 'https://www.espn.com/watch/', 'fox': 'https://www.foxsports.com/live', 'fs1': 'https://www.foxsports.com/live',
+             'fs2': 'https://www.foxsports.com/live', 'btn': 'https://www.foxsports.com/live', 'b1g+': 'https://www.bigtenplus.com/',
+             'cbs': 'https://www.paramountplus.com/', 'cbssn': 'https://www.paramountplus.com/', 'peacock': 'https://www.peacocktv.com/',
+             'nbc': 'https://www.peacocktv.com/', 'nbcsn': 'https://www.peacocktv.com/', 'usa net': 'https://www.peacocktv.com/',
+             'tnt': 'https://www.hbomax.com/', 'tbs': 'https://www.hbomax.com/', 'trutv': 'https://www.hbomax.com/',
+             'flosports': 'https://www.flohoops.com/', 'youtube': 'https://www.youtube.com/', 'cw': 'https://www.cwtv.com/'}
+_ESPN = {}
+
+
+def watch_info(g, date):
+    """'📺 Watch: ESPN+ <link> · Gamecast <link>' for an Action Network game, or '' when nothing is found."""
+    T = {t['id']: t for t in g.get('teams') or []}; h, a = T.get(g.get('home_team_id')), T.get(g.get('away_team_id'))
+    nets, gc = [], None
+    if date not in _ESPN:
+        try: _ESPN[date] = get(ESPN_SB.format(date)).get('events') or []
+        except Exception as e: print('ESPN scoreboard failed', date, e); _ESPN[date] = []
+    for e in _ESPN[date]:
+        c = (e.get('competitions') or [{}])[0]; tm = [x.get('team') or {} for x in c.get('competitors') or []]
+        names = [{norm(t.get(k)) for k in ('location', 'displayName', 'shortDisplayName', 'abbreviation') if t.get(k)} for t in tm]
+        mine = [{norm(t.get(k)) for k in ('location', 'full_name', 'abbr') if t.get(k)} for t in (h or {}, a or {})]
+        if len(names) == 2 and all(any(m & n for n in names) for m in mine):
+            for b in c.get('geoBroadcasts') or []:
+                n = ((b.get('media') or {}).get('shortName') or '').strip()
+                if n and n not in nets: nets.append(n)
+            for b in c.get('broadcasts') or []:
+                for n in b.get('names') or []:
+                    if n and n not in nets: nets.append(n)
+            gc = next((l.get('href') for l in e.get('links') or [] if 'live' in (l.get('rel') or []) or l.get('text') == 'Gamecast'), None)
+            break
+    if not nets:
+        bc = g.get('broadcast') or {}
+        nets = [n for n in (bc.get('network'), bc.get('internet')) if n]
+        nets = list(dict.fromkeys(nets))
+    parts = [n + (f" <{WATCH_URL[n.lower()]}>" if n.lower() in WATCH_URL else '') for n in nets[:3]]
+    out = ('📺 Watch: ' + ' · '.join(parts)) if parts else ''
+    if gc: out += (' · ' if out else '📺 ') + f"Gamecast <{gc}>"
+    return out
+
 
 def clutch_alert(b, g, key, state, now, hook):
     """CLUTCH TIME (Aidan, Dec 2 2026: "setup discord alerts if its clutch time and the game is in question"): one post per bet when its
@@ -720,8 +764,11 @@ def clutch_alert(b, g, key, state, now, hook):
         if abs(d) > CLUTCH_PTS: return 0
     clk = f"{int(clk.split(':')[0])}:{clk.split(':')[1]}"
     when = f"{clk} left in the 2nd half" if per == 2 else f"{clk} left in {'OT' if per == 3 else f'{per - 2}OT'}"
+    try: wt = watch_info(g, b['date'])
+    except Exception as e: print('watch info failed', repr(e)); wt = ''
     text = (f"**⏱️ CLUTCH: {a.get('location')} {ap}, {h.get('location')} {hp}, {when}**\n"
-            f"**{b['bet']}** ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)}): {how}. {CARD_PAGE}")
+            f"**{b['bet']}** ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)}): {how}.\n"
+            + (wt + "\n" if wt else '') + f"Card: <{CARD_PAGE}>")
     if post(hook, text): done[ck] = now.strftime('%Y-%m-%d'); return 1
     return 0
 

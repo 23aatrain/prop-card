@@ -1,7 +1,7 @@
 {
- "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), Tuesday run of 2026-12-01",
+ "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), Tuesday run of 2026-12-01 (neutral-site fix 2026-12-03)",
  "week": 14,
- "updated": "2026-12-01",
+ "updated": "2026-12-03",
  "games": [
   {
    "away": "Jacksonville State",
@@ -52,7 +52,7 @@
    "away": "Texas Tech",
    "home": "Utah",
    "grade": "D",
-   "model_home": -5.0,
+   "model_home": -2.0,
    "sl_home": -8.0,
    "tue_home": -2.5,
    "model_total": 60.2,
@@ -60,8 +60,8 @@
    "tue_total": 61.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 27.6,
-   "proj_home": 32.6
+   "proj_away": 29.1,
+   "proj_home": 31.1
   },
   {
    "away": "North Dakota State",
@@ -81,8 +81,8 @@
   {
    "away": "Toledo",
    "home": "Buffalo",
-   "grade": "B",
-   "model_home": 2.1,
+   "grade": "D",
+   "model_home": 5.3,
    "sl_home": 8.0,
    "tue_home": 7.5,
    "model_total": 49.8,
@@ -90,14 +90,14 @@
    "tue_total": 49.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 25.9,
-   "proj_home": 23.8
+   "proj_away": 27.5,
+   "proj_home": 22.2
   },
   {
    "away": "Wake Forest",
    "home": "Miami",
    "grade": "D",
-   "model_home": -5.1,
+   "model_home": -2.2,
    "sl_home": -4.0,
    "tue_home": -3.5,
    "model_total": 58.2,
@@ -105,14 +105,14 @@
    "tue_total": 58.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 26.6,
-   "proj_home": 31.7
+   "proj_away": 28.0,
+   "proj_home": 30.2
   },
   {
    "away": "Texas",
    "home": "Georgia",
    "grade": "D",
-   "model_home": -10.9,
+   "model_home": -7.9,
    "sl_home": -10.0,
    "tue_home": -9.5,
    "model_total": 45.9,
@@ -120,8 +120,8 @@
    "tue_total": 44.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 17.5,
-   "proj_home": 28.4
+   "proj_away": 19.0,
+   "proj_home": 26.9
   },
   {
    "away": "North Texas",
@@ -142,7 +142,7 @@
    "away": "UCLA",
    "home": "Indiana",
    "grade": null,
-   "model_home": -13.8,
+   "model_home": -11.7,
    "sl_home": null,
    "tue_home": null,
    "model_total": null,

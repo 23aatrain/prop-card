@@ -79,6 +79,15 @@ table.stack td.t .lg{width:26px;height:26px}
 .calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
 a{color:var(--accent)}
 [hidden]{display:none!important}
+details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary::before{content:'▸';color:var(--muted);transition:transform .15s}
+details.wk[open]>summary::before{transform:rotate(90deg)}
+details.wk>summary .wkn{font-size:16px}
+details.wk>summary .wks{font-size:13px;color:var(--muted)}
+details.wk>summary .wkp{margin-left:auto;font-size:15px}
+details.wk>.wkb{padding:0 10px 10px}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -135,7 +144,7 @@ a{color:var(--accent)}
   </section>
   <section class="card" id="p-mine" hidden>
     <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
-    <div class="scroll"><table id="yTable"></table></div>
+    <div id="yWeeks"></div>
     <p class="hint" style="margin-top:8px">From your CFB Bets 2026 sheet, Week 11 on. Tonight's and this weekend's bets are on the <a href="cfb.html">College football</a> card.</p>
   </section>
   <p class="hint" id="foot"></p>
@@ -378,12 +387,24 @@ function drawMine(){
   $('#yTiles').innerHTML = `<div class="tile"><b>${rec.w}-${rec.l}${rec.p?'-'+rec.p:''}</b><span>Record</span></div>
     <div class="tile"><b>${sgn((pl/50).toFixed(2))}u</b><span>Units</span></div>
     <div class="tile"><b>${staked?sgn((100*pl/staked).toFixed(1)):0}%</b><span>ROI on graded bets</span></div>`;
-  table($('#yTable'), [
-    {k:'week',h:'Wk',n:1}, {k:'date',h:'When'}, {k:'bet',h:'Bet',t:1,f:r=>`<b>${esc(r.bet)}</b>`}, {k:'type',h:'Type'},
+  const cols = [
+    {k:'when',h:'When',n:1,f:r=>esc(r.date)}, {k:'bet',h:'Bet',t:1,f:r=>`<b>${esc(r.bet)}</b>`}, {k:'type',h:'Type'},
     {k:'stake',h:'Risk',n:1,f:r=>num(r.stake)!=null?(r.stake/50).toFixed(2)+'u':''}, {k:'to_win',h:'To win',n:1,f:r=>num(r.to_win)!=null?(r.to_win/50).toFixed(2)+'u':''},
     {k:'result',h:'Result',f:r=>/win/i.test(r.result)?'<span class="up">Win</span>':/loss/i.test(r.result)?'<span class="down">Loss</span>':esc(r.result)},
     {k:'pl',h:'P/L',n:1,f:r=>{ const v=num(r.pl); return v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${sgn((v/50).toFixed(2))}u</span>`; }}
-  ], Y, 'week', true);
+  ];
+  // Dec 2 2026 (Aidan): one collapsible section per week, newest week open.
+  Y.forEach((r,i) => { const t = Date.parse('2026 ' + r.date); r.when = isNaN(t) ? -i : t; });
+  const weeks = [...new Set(Y.map(r => +r.week))].sort((a,b) => b - a), box = $('#yWeeks');
+  box.innerHTML = weeks.map((w,i) => `<details class="wk" data-w="${w}"${i===0?' open':''}><summary></summary><div class="wkb"><div class="scroll"><table></table></div></div></details>`).join('');
+  box.querySelectorAll('details.wk').forEach(det => {
+    const w = +det.dataset.w, rows = Y.filter(r => +r.week === w), gr = rows.filter(r=>/win|loss|push/i.test(r.result));
+    const rc = record(gr,'result'), u = rows.reduce((s,r)=>s+(num(r.pl)||0),0)/50;
+    det.querySelector('summary').innerHTML = `<span class="wkn">Week ${w}</span><span class="wks">${rc.w}-${rc.l}${rc.p?'-'+rc.p:''} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${sgn(u.toFixed(2))}u</span>`;
+    const tb = det.querySelector('table');
+    table(tb, cols, rows, 'when', true);
+    det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
+  });
 }
 
 // ---------- matchup calculator ----------

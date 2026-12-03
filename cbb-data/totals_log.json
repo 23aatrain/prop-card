@@ -7,7 +7,7 @@
 "clv_n": 6,
 "clv_avg": 1.42,
 "clv_beat": 5,
-"open": 1
+"open": 2
 },
 "bets": [
 {
@@ -184,11 +184,36 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-04|Manhattan|Fairfield",
+"date": "2026-12-04",
+"start": "2026-12-05T00:00:00.000Z",
+"away": "Manhattan",
+"home": "Fairfield",
+"neutral": false,
+"side": "Over",
+"line": 139.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 139.5,
+"model_total": 143.7,
+"edge": 4.2,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-03T18:15:01.818841+00:00",
+"an_id": 298136,
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-03T10:59:04.605297+00:00"
+"updated": "2026-12-03T18:41:21.479973+00:00"
 }

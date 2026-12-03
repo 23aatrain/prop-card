@@ -1,34 +1,8 @@
 {
-"updated": "2026-12-03T18:41:20.835188+00:00",
+"updated": "2026-12-03T23:30:29.540636+00:00",
 "bias": -0.06,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-03",
-"start": "2026-12-03T23:00Z",
-"home": "Indiana",
-"away": "Western Illinois",
-"neutral": false,
-"total": 142.4,
-"poss": 67.3,
-"gp_home": 9,
-"gp_away": 10,
-"season_day": 32,
-"ok": true
-},
-{
-"date": "2026-12-03",
-"start": "2026-12-03T23:00Z",
-"home": "Vermont",
-"away": "Princeton",
-"neutral": false,
-"total": 138.1,
-"poss": 63.0,
-"gp_home": 10,
-"gp_away": 9,
-"season_day": 32,
-"ok": true
-},
 {
 "date": "2026-12-03",
 "start": "2026-12-04T00:00Z",

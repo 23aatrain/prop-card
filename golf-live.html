@@ -105,6 +105,14 @@ footer p:last-child{margin-bottom:0}
 
 .gtab th{background:none}.gtab td{text-align:left}
 .grn .sub2{font-size:12px;line-height:1.45;color:var(--mu);margin:10px 0 0}
+.tvrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tvs{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card,transparent)}
+.tvs b{display:block;font-size:13px}.tvs span{display:block;font-size:12px;color:var(--mu)}
+.tvs.now{border-color:#e5484d;box-shadow:0 0 0 1px #e5484d inset}.tvs.past{opacity:.5}
+.tvs .live{display:inline-block;background:#e5484d;color:#fff;font:700 10px sans-serif;letter-spacing:.08em;border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
+.tvlinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tvlinks a{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:inherit}
+.tvlinks a:hover{border-color:currentColor}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -115,6 +123,12 @@ footer p:last-child{margin-bottom:0}
     <p class="sub" id="evSub">Scores from ESPN, refreshed every 60 seconds.</p>
   </header>
   <div class="tiles" id="tiles"></div>
+  <section class="blk" id="tvBlk" hidden>
+    <h2>How to watch <em id="tvSub"></em></h2>
+    <div class="tvrow" id="tv"></div>
+    <div class="tvlinks" id="tvLinks"></div>
+    <p class="sub" id="tvNote" style="margin:8px 0 0;font-size:12px"></p>
+  </section>
   <section class="blk" id="watchBlk" hidden>
     <h2>Players to watch <em id="watchSub"></em></h2>
     <p class="sub" id="watchNote" style="margin:-4px 0 10px"></p>
@@ -152,7 +166,7 @@ const etTime = (t) => t ? new Date(t).toLocaleTimeString('en-US', { timeZone: 'A
 const initials = (n) => String(n).split(/\s+/).filter(Boolean).map((w, i, a) => (i === 0 || i === a.length - 1) ? w[0] : '').join('').toUpperCase().slice(0, 2);
 const qs = new URLSearchParams(location.search);
 const API = 'https://site.web.api.espn.com/apis/site/v2/sports/golf';
-let PHOTOS = new Set(), COURSES = [], WATCH = null, PINS = null, S = null, follow = null;
+let PHOTOS = new Set(), COURSES = [], WATCH = null, PINS = null, TV = null, S = null, follow = null;
 try { follow = JSON.parse(localStorage.getItem('golflive:follow') || 'null'); } catch (e) { }
 const photo = (n, sm) => { const k = nkey(n); return `<div class="ph ${sm ? 'sm' : ''}">${PHOTOS.has(k) ? `<img src="golfers/${k}.webp" alt="" loading="lazy">` : esc(initials(n))}</div>`; };
 
@@ -207,10 +221,23 @@ function render() {
     ['On the course', onCourse + ' of ' + players.length],
     [nextTee ? 'Next tee time' : 'Updated', nextTee ? etTime(nextTee) : S.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })]
   ].map(([l, v]) => `<div class="tile"><span>${esc(l)}</span><b>${esc(v)}</b></div>`).join('');
-  renderWatch(); renderPick(); renderFollow(); renderHoles(); renderLB();
+  renderTV(); renderWatch(); renderPick(); renderFollow(); renderHoles(); renderLB();
   $('status').className = 'status'; $('status').textContent = 'Updated ' + S.at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' }) + '. Next check in 60 seconds.';
 }
 
+function renderTV() {
+  const T = TV && (!S || !S.ev || TV.event === S.ev.name) ? TV : null; $('tvBlk').hidden = !T; if (!T) return;
+  const now = new Date(), f = (o) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', ...o }).format(now);
+  const day = f({ year: 'numeric', month: '2-digit', day: '2-digit' }), hm = f({ hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const t12 = (s) => { let [H, M] = s.split(':').map(Number); const ap = H >= 12 ? 'PM' : 'AM'; H = H % 12 || 12; return H + (M ? ':' + String(M).padStart(2, '0') : '') + ' ' + ap; };
+  const dname = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });
+  let live = null;
+  $('tv').innerHTML = T.slots.map((s) => { const isNow = s.day === day && hm >= s.start && hm < s.end, past = s.day < day || (s.day === day && hm >= s.end); if (isNow) live = s;
+    return `<div class="tvs ${isNow ? 'now' : past ? 'past' : ''}"><b>${esc(s.net)}${isNow ? '<span class="live">LIVE NOW</span>' : ''}</b><span>${esc(dname(s.day))} · ${t12(s.start)}–${t12(s.end)} ET · ${esc(s.round)}</span></div>`; }).join('');
+  $('tvSub').textContent = live ? 'on now: ' + live.net : 'all times ET';
+  $('tvLinks').innerHTML = (T.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('');
+  $('tvNote').textContent = [T.radio, T.src].filter(Boolean).join(' · ');
+}
 function renderWatch() {
   const W = WATCH && WATCH.event === S.ev.name ? WATCH : null; $('watchBlk').hidden = !W; if (!W) return;
   $('watchSub').textContent = 'posted ' + W.posted; $('watchNote').textContent = W.note;
@@ -434,6 +461,7 @@ async function tick() {
 (async () => {
   try { const [ph, cs] = await Promise.all([getJSON('golf-data/photos.json'), getJSON('golf-data/courses.json')]); PHOTOS = new Set(ph); COURSES = cs; } catch (e) { }
   try { WATCH = await getJSON('golf-data/watch.json'); } catch (e) { }
+  try { TV = await getJSON('golf-data/tv.json'); } catch (e) { }
   try { PINS = await getJSON('golf-data/pins.json'); } catch (e) { }
   await tick(); setInterval(() => { if (!document.hidden) tick(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });

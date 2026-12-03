@@ -11,7 +11,8 @@ in WORKDIR is changed. qb_out.txt, if present, is kept, so this week's QB-out ad
 Stored as matrices over `teams`. From the two directions of each pair: home = the model's margin with that team at home (its usual formula,
 home edge included); neutral = (margin(A home) - margin(B home) - edge(A) + edge(B)) / 2, i.e. the same formula
 with both teams' home edges taken out; total = the totals model (it does not depend on the site).
-market = this week's listed spread and total for games already on the slate (from WORKDIR/cfb_lines.csv).
+market = this week's listed spread and total for games already on the slate (from WORKDIR/cfb_lines.csv; its model
+spread is neutral for neutral-site games, since cfb_weekly.py's Dec 3 2026 fix).
 """
 import sys, os, json, shutil, subprocess, tempfile, datetime, itertools, re
 import pandas as pd
@@ -33,7 +34,8 @@ for n in os.listdir(W):
     elif n.endswith(('.csv', '.txt', '.py')): shutil.copy2(p, tmp)
 with open(f'{tmp}/sl.txt', 'w') as f:
     for a, h in itertools.permutations(teams, 2): f.write(f'{a}|{h}|0|0|50|0|D|-\n')
-subprocess.run([sys.executable, 'cfb_weekly.py', tmp], cwd=tmp, check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, 'cfb_weekly.py', tmp], cwd=tmp, check=True, stdout=subprocess.DEVNULL,
+               env={**os.environ, 'CFB_IGNORE_NEUTRAL': '1'})  # both directions of every pair, home edge included; neutral worked out below
 ln = pd.read_csv(f'{tmp}/cfb_lines.csv')
 gt = pd.read_csv(f'{tmp}/cfb_grades.csv').set_index('team')
 def margin(home, txt):  # "Team -3.5" / "Team +2" / "Team PK" -> home margin

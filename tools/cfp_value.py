@@ -123,12 +123,14 @@ try:
         d = json.loads(get(f'{K}/series?' + urllib.parse.urlencode(q)))
         series += d.get('series') or []; cur = d.get('cursor')
         if not cur: break
-    cfb = [x for x in series if re.search(r'college football|ncaaf|cfp', (x.get('title', '') + ' ' + x.get('ticker', '')).lower()) and
-           re.search(r'champion|playoff|national|semifinal|quarterfinal|title', x.get('title', '').lower())]
+    # only the team-level CFP markets (Dec 4 2026 list: KXNCAAF = national champion, KXNCAAFSF = semifinal qualifiers,
+    # KXNCAAFQF = quarterfinal qualifiers; a title-game qualifier series is used if Kalshi adds one). Conference champions,
+    # FCS, seeding and prop series are not team advancement prices.
+    ROUND = {'KXNCAAF': 'title', 'KXNCAAFSF': 'sf', 'KXNCAAFQF': 'qf', 'KXNCAAFFINAL': 'final', 'KXNCAAFCHAMPGAME': 'final'}
+    cfb = [x for x in series if x.get('ticker') in ROUND]
     for sr in cfb:
         d = json.loads(get(f"{K}/markets?" + urllib.parse.urlencode({'series_ticker': sr['ticker'], 'status': 'open', 'limit': 1000})))
-        tt = sr.get('title', '').lower()
-        rnd = 'title' if re.search(r'champion|win the|national title', tt) and 'semifinal' not in tt else 'final' if 'final' in tt and 'semi' not in tt and 'quarter' not in tt else 'sf' if 'semifinal' in tt else 'qf' if 'quarterfinal' in tt else None
+        rnd = ROUND[sr['ticker']]
         for m in d.get('markets') or []:
             name = m.get('yes_sub_title') or m.get('subtitle') or m.get('title', '')
             offers.append(dict(series=sr['ticker'], series_title=sr.get('title'), round=rnd, ticker=m.get('ticker'), team=name,

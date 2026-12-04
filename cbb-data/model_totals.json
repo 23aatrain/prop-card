@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-04T09:35:55.284170+00:00",
+"updated": "2026-12-04T17:44:08.401632+00:00",
 "bias": 0.1,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -1098,19 +1098,6 @@
 {
 "date": "2026-12-05",
 "start": "2026-12-05T21:30Z",
-"home": "Pennsylvania",
-"away": "Temple",
-"neutral": true,
-"total": 155.0,
-"poss": 69.9,
-"gp_home": 10,
-"gp_away": 8,
-"season_day": 34,
-"ok": true
-},
-{
-"date": "2026-12-05",
-"start": "2026-12-05T21:30Z",
 "home": "San Diego State",
 "away": "UNLV",
 "neutral": false,
@@ -1144,6 +1131,19 @@
 "poss": 67.3,
 "gp_home": 8,
 "gp_away": 9,
+"season_day": 34,
+"ok": true
+},
+{
+"date": "2026-12-05",
+"start": "2026-12-05T21:45Z",
+"home": "Pennsylvania",
+"away": "Temple",
+"neutral": true,
+"total": 155.0,
+"poss": 69.9,
+"gp_home": 10,
+"gp_away": 8,
 "season_day": 34,
 "ok": true
 },
@@ -1332,19 +1332,6 @@
 {
 "date": "2026-12-05",
 "start": "2026-12-06T00:00Z",
-"home": "Villanova",
-"away": "Saint Joseph's",
-"neutral": true,
-"total": 144.3,
-"poss": 70.2,
-"gp_home": 9,
-"gp_away": 8,
-"season_day": 34,
-"ok": true
-},
-{
-"date": "2026-12-05",
-"start": "2026-12-06T00:00Z",
 "home": "UNC Wilmington",
 "away": "Valparaiso",
 "neutral": false,
@@ -1482,6 +1469,19 @@
 "poss": 64.9,
 "gp_home": 9,
 "gp_away": 10,
+"season_day": 34,
+"ok": true
+},
+{
+"date": "2026-12-05",
+"start": "2026-12-06T00:30Z",
+"home": "Villanova",
+"away": "Saint Joseph's",
+"neutral": false,
+"total": 144.3,
+"poss": 70.2,
+"gp_home": 9,
+"gp_away": 8,
 "season_day": 34,
 "ok": true
 },

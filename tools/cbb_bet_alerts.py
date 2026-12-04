@@ -472,7 +472,7 @@ def main(sp, op):
                      else (f"Risk {risk(units, venues[0]['odds']):.2f}u to win {units}u at {venues[0]['book']}'s {int(venues[0]['odds']):+d}.\n")) if venues else ''
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                 + edge_txt
-                + f"(mine {L(m['mine_line'])}, Torvik {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
+                + f"(mine {L(m['mine_line'])}, TR {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
                 + fade_txt + site_txt + "\n"
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n"
                     + stake_txt + rule_txt) if venues else 'No price at your books yet.\n')

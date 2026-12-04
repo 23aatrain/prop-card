@@ -3,8 +3,7 @@ name: CFB bowl opt-out alerts (Discord)
 # Every 10 minutes: values the absences in cfb-data/cfb_absences.json (tools/cfb_optouts.py), compares them with how far each bowl/CFP
 # line has moved since Action Network's opener, and posts the healthier side when 3+ points of fresh absence news isn't priced yet
 # (tools/cfb_optout_alerts.py). Also logs and grades first-half totals for the paper tracker, grades its own alerts (record, CLV),
-# paper-tracks two CFP trends (fade bye teams in the quarterfinals, favorites of 7+), and every 30 minutes prices the CFP bracket
-# from the betting market's own lines and flags Kalshi title/round prices that beat it (tools/cfp_value.py; cfp_value.json). Like cbb-alerts.yml, each run stays
+# paper-tracks two CFP trends (fade bye teams in the quarterfinals, favorites of 7+). Like cbb-alerts.yml, each run stays
 # alive for almost 6 hours; the hourly schedule queues the next one. State lives on the cfb-optout-data branch.
 on:
   schedule:
@@ -12,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/cfb_optout_alerts.py', 'tools/cfb_optouts.py', 'tools/cfp_value.py', '.github/workflows/cfb-optout-alerts.yml']
+    paths: ['tools/cfb_optout_alerts.py', 'tools/cfb_optouts.py', '.github/workflows/cfb-optout-alerts.yml']
 permissions:
   contents: write
 concurrency:
@@ -34,9 +33,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           save() {
-            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/state.json /tmp/pub/ && (cp /tmp/cfp_value.json /tmp/pub/ 2>/dev/null || true) && cd /tmp/pub
+            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/state.json /tmp/pub/ && cd /tmp/pub
             git init -q -b cfb-optout-data
-            git -c user.name="cfb-optout-bot" -c user.email="actions@users.noreply.github.com" add state.json $(ls cfp_value.json 2>/dev/null)
+            git -c user.name="cfb-optout-bot" -c user.email="actions@users.noreply.github.com" add state.json
             git -c user.name="cfb-optout-bot" -c user.email="actions@users.noreply.github.com" commit -qm "cfb opt-out state $(date -u +%FT%TZ)"
             git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cfb-optout-data || echo "state save failed"
             cd "$GITHUB_WORKSPACE"
@@ -45,12 +44,9 @@ jobs:
           end=$((SECONDS + 345*60))
           while [ $SECONDS -lt $end ]; do
             # pick up new absences and script changes pushed while this run is going
-            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_optout_alerts.py tools/cfb_optouts.py tools/cfp_value.py tools/cfp_state.json cfb-data/cfb_absences.json 2>/dev/null || true
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_optout_alerts.py tools/cfb_optouts.py cfb-data/cfb_absences.json 2>/dev/null || true
             if python3 tools/cfb_optout_alerts.py /tmp/state.json /tmp/next.json; then
               mv /tmp/next.json /tmp/state.json
-              # every 30 min: CFP futures value (Kalshi vs prices from the sportsbooks' own lines; tools/cfp_value.py)
-              loop=$(( ${loop:-0} + 1 ))
-              if [ $(( loop % 3 )) -eq 1 ] && python3 tools/cfp_value.py 2026 /tmp/state.json /tmp/next2.json /tmp/cfp_value.json; then mv /tmp/next2.json /tmp/state.json; fi
               if [ $((SECONDS - ${last_save:-0})) -gt 1200 ] || ! cmp -s /tmp/state.json /tmp/saved.json; then save; cp /tmp/state.json /tmp/saved.json; last_save=$SECONDS; fi
             else
               echo "check failed at $(date -u +%T); trying again next loop"

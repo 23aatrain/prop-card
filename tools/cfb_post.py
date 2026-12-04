@@ -30,7 +30,6 @@ s = pd.read_csv(sched, low_memory=False)
 ORDER = 'ABCD'
 BOWL_RULE = 'Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)'
 CFP_RULE = 'CFP game: information only (rating models went 6-6 and 9-13 on CFP gaps of 3+; cfb-data/postseason_research.json)'
-EARLY_RULE = 'Weeks 1-7: information only (A/B gaps went 54-59 in weeks 5-7, 2023-26)'
 
 
 def game_kind(away, home):
@@ -57,8 +56,6 @@ for r, rg in zip(B.itertuples(), raw):
         cap, rule = 'C', BOWL_RULE
     elif kind == 'CFP':
         cap, rule = 'C', CFP_RULE
-    elif kind == 'regular' and wk is not None and wk <= 7:
-        cap, rule = 'C', EARLY_RULE
     g = rg
     if cap and ORDER.index(str(rg)) < ORDER.index(cap):
         g = cap

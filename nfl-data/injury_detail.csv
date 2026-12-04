@@ -10,9 +10,10 @@ ARI,Jordan Burch,LB,73,current,roster_out,0.38,0.0,0.29,-0.1
 ARI,Jeremiyah Love,RB,81,current,roster_out,0.44,0.0,0.16,-0.1
 ARI,Jon Gaines II,OL,70,current,listedN,0.9,0.77,0.27,0.11
 ATL,Jessie Bates,S,95,current,noneN,0.99,0.03,0.76,-0.76
-ATL,Ryan Neuzil,OL,85,current,noneN,1.0,0.03,0.78,-0.55
+ATL,Ryan Neuzil,OL,85,current,noneN,1.0,0.03,0.78,-0.54
 ATL,Mike Hughes,CB,74,current,noneL,0.28,0.93,0.55,-0.11
 ATL,Samson Ebukam,DL,76,current,roster_out,0.44,0.0,0.24,-0.11
+ATL,James Pearce Jr.,DL,79,current,listedL,0.3,0.97,0.11,0.1
 ATL,Jammie Robinson,S,68,current,noneL,0.98,0.93,0.11,0.15
 ATL,A.J. Terrell,CB,88,current,noneL,1.0,0.93,0.63,0.25
 BUF,C.J. Gardner-Johnson,S,75,launch or unrated,noneN,0.84,0.03,0.36,-0.14
@@ -30,16 +31,14 @@ CAR,Tyrel Dodson,LB,77,current,noneL,0.97,0.93,0.45,0.21
 CHI,Tyrique Stevenson,CB,75,current,noneN,0.76,0.03,0.55,-0.22
 CHI,Cole Kmet,TE,78,current,roster_out,0.61,0.0,0.37,-0.19
 CHI,T.J. Edwards,LB,83,current,noneL,1.0,0.93,0.74,0.12
-CHI,Kyler Gordon,CB,82,current,listedN,0.56,0.77,0.22,0.14
+CHI,Kyler Gordon,CB,82,current,listedN,0.56,0.77,0.22,0.13
 CHI,Jeffery Simmons,DL,97,current,noneL,0.91,0.93,0.37,0.53
 CIN,Andrei Iosivas,WR,73,current,noneL,0.57,0.93,0.2,0.11
 CLE,Dylan Sampson,RB,75,current,noneL,0.57,0.93,0.29,0.1
-DAL,Tyler Booker,OL,85,current,noneN,0.85,0.03,0.73,-0.51
 DAL,DaRon Bland,CB,76,current,roster_out,0.76,0.0,0.68,-0.3
-DAL,Jake Ferguson,TE,77,current,noneN,0.57,0.03,0.39,-0.18
-DAL,Jaishawn Barham,LB,74,current,noneN,0.41,0.03,0.35,-0.13
 DAL,Malachi Lawrence,LB,78,current,roster_out,0.46,0.0,0.22,-0.11
-DAL,Tyler Smith,OL,90,current,noneL,1.0,0.93,0.75,0.16
+DAL,P.J. Locke,S,74,current,listedN,0.64,0.77,0.15,0.13
+DAL,Tyler Smith,OL,90,current,noneL,1.0,0.93,0.75,0.15
 DAL,Cobie Durant,CB,79,current,noneL,0.88,0.93,0.48,0.18
 DAL,Joey Porter Jr.,CB,87,current,noneL,0.74,0.93,0.41,0.22
 DAL,Jalen Thompson,S,84,current,noneL,0.81,0.93,0.22,0.37
@@ -57,7 +56,7 @@ DET,Amon-Ra St. Brown,WR,95,current,noneL,0.76,0.93,0.81,-0.1
 DET,Jahmyr Gibbs,RB,98,current,noneL,0.72,0.93,0.75,-0.1
 DET,Malcolm Rodriguez,LB,74,current,listedL,0.8,0.97,0.46,0.12
 DET,Derrick Moore,DL,77,current,listedL,0.74,0.97,0.43,0.13
-DET,Brian Branch,CB,91,current,listedL,0.99,0.97,0.55,0.38
+DET,Brian Branch,CB,91,current,listedL,0.99,0.97,0.55,0.37
 DET,Kerby Joseph,S,88,current,noneL,0.82,0.93,0.18,0.48
 GB,Edgerrin Cooper,LB,80,current,roster_out,0.82,0.0,0.3,-0.17
 GB,Carrington Valentine,CB,77,current,noneN,0.35,0.03,0.25,-0.11
@@ -89,30 +88,9 @@ JAX,DaVon Hamilton,DL,75,current,roster_out,0.38,0.0,0.24,-0.1
 JAX,Walker Little,OL,80,current,listedL,0.84,0.97,0.64,0.1
 JAX,Jordan Davis,DL,81,current,noneL,0.43,0.93,0.09,0.18
 JAX,Jessie Bates,S,95,current,noneL,0.97,0.93,0.21,0.72
-KC,Trey Smith,OL,93,current,out,0.74,0.0,0.75,-0.74
-KC,Jaylon Moore,OL,72,current,out,0.79,0.0,0.47,-0.15
-KC,L'Jarius Sneed,CB,79,current,roster_out,0.54,0.0,0.26,-0.14
-KC,Travis Kelce,TE,93,current,listedL,0.63,0.97,0.72,-0.11
-KC,Creed Humphrey,OL,96,current,noneL,0.96,0.93,0.98,-0.1
-KC,Jaden Hicks,CB,76,current,noneL,0.23,0.93,0.44,-0.1
-KC,Kenneth Walker III,RB,96,current,listedN,0.74,0.77,0.44,0.13
-KC,Emmett Johnson,RB,80,current,noneL,0.74,0.93,0.44,0.14
-KC,Mansoor Delane,CB,84,current,noneL,0.75,0.93,0.5,0.14
-LA,Puka Nacua,WR,98,current,roster_out,0.91,0.0,0.56,-0.64
-LA,Coleman Shelton,OL,81,current,out,0.8,0.0,0.81,-0.48
-LA,Davante Adams,WR,91,current,roster_out,0.81,0.0,0.37,-0.34
-LA,Jaylen Watson,CB,81,current,roster_out,0.91,0.0,0.43,-0.26
-LA,Poona Ford,DL,83,current,roster_out,0.38,0.0,0.21,-0.14
-LA,Nate Landman,LB,83,current,noneL,0.61,0.93,0.71,-0.1
-LA,Kobie Turner,DL,85,current,noneL,0.57,0.93,0.38,0.11
-LA,Justin Dedich,OL,67,current,noneL,0.82,0.93,0.07,0.11
-LA,Beaux Limmer,OL,72,current,noneL,0.72,0.93,0.29,0.12
-LA,Aaron Donald,DL,94,current,noneL,0.68,0.93,0.5,0.14
-LA,Trent McDuffie,CB,96,current,noneL,0.92,0.93,0.6,0.27
-LA,Myles Garrett,LB,99,current,listedL,0.6,0.97,0.22,0.43
 LAC,Derwin James,S,93,current,roster_out,0.96,0.0,0.26,-0.25
 LAC,Rashawn Slater,OL,91,current,roster_out,0.96,0.0,0.25,-0.23
-LAC,Joe Alt,OL,86,current,noneL,0.98,0.93,0.72,0.15
+LAC,Joe Alt,OL,86,current,noneL,0.98,0.93,0.72,0.14
 LAC,Donte Jackson,CB,81,current,noneL,0.76,0.93,0.46,0.15
 MIA,Zach Sieler,DL,83,current,roster_out,0.77,0.0,0.52,-0.34
 MIA,Malik Washington,WR,73,current,roster_out,0.64,0.0,0.72,-0.25
@@ -136,17 +114,17 @@ NE,Alijah Vera-Tucker,OL,83,current,listedL,0.81,0.97,0.46,0.22
 NO,Justin Reid,S,84,launch or unrated,noneN,0.77,0.03,0.67,-0.45
 NO,Nathan Shepherd,DL,74,current,noneN,0.45,0.03,0.35,-0.13
 NO,Jordan Howden,CB,74,current,noneL,0.68,0.93,0.36,0.1
+NO,Travis Etienne,RB,82,current,listedL,0.38,0.97,0.22,0.1
 NO,Erik McCoy,OL,87,current,noneL,0.93,0.93,0.71,0.13
 NO,Jordyn Tyson,WR,76,current,noneL,0.57,0.93,0.24,0.13
 NO,Kaden Elliss,LB,83,current,noneL,1.0,0.93,0.69,0.16
 NO,Kelvin Banks Jr.,OL,78,current,noneL,1.0,0.93,0.59,0.17
-NO,Martin Emerson,CB,78,current,noneL,0.83,0.93,0.42,0.18
+NO,Martin Emerson,CB,78,current,listedL,0.83,0.97,0.42,0.2
 NYG,Greg Newsome II,CB,80,current,roster_out,0.66,0.0,0.57,-0.33
 NYG,Tremaine Edmunds,LB,82,current,roster_out,1.0,0.0,0.42,-0.26
 NYG,Brian Burns,LB,88,current,roster_out,0.64,0.0,0.19,-0.15
 NYG,Tyler Nubin,S,77,current,noneN,0.61,0.03,0.29,-0.13
 NYG,Jason Pinnock,S,75,current,roster_out,0.57,0.0,0.27,-0.11
-NYG,Theo Johnson,TE,77,current,noneN,0.28,0.03,0.24,-0.11
 NYG,Deonte Banks,CB,84,current,listedL,0.99,0.97,0.81,0.11
 NYG,Cam Skattebo,RB,83,current,listedL,0.71,0.97,0.53,0.11
 NYG,Ar'Darius Washington,S,78,current,noneL,0.86,0.93,0.53,0.14
@@ -167,8 +145,8 @@ PIT,Derrick Harmon,DL,78,current,roster_out,0.33,0.0,0.27,-0.13
 PIT,Alex Highsmith,LB,87,current,listedN,0.49,0.77,0.52,-0.11
 PIT,Asante Samuel Jr.,CB,75,current,noneL,0.46,0.93,0.67,-0.1
 PIT,Jamel Dean,CB,88,current,noneL,0.99,0.93,0.74,0.15
-PIT,Michael Pittman,WR,81,current,noneL,0.68,0.93,0.19,0.26
-SEA,Abraham Lucas,OL,84,current,noneN,0.81,0.03,0.81,-0.55
+PIT,Michael Pittman,WR,81,current,listedL,0.68,0.97,0.19,0.28
+SEA,Abraham Lucas,OL,84,current,noneN,0.81,0.03,0.81,-0.54
 SEA,Jarran Reed,DL,78,current,noneN,0.45,0.03,0.41,-0.2
 SEA,Ty Okada,S,75,current,noneL,1.0,0.93,0.68,0.1
 SEA,Anthony Bradford,OL,72,current,noneL,0.92,0.93,0.52,0.11
@@ -176,10 +154,9 @@ SEA,Charles Cross,OL,85,current,noneL,0.96,0.93,0.68,0.16
 SEA,Zach Charbonnet,RB,83,current,noneL,0.57,0.93,0.27,0.17
 SEA,Josh Jones,OL,73,current,noneL,1.0,0.93,0.44,0.17
 SF,Colton McKivitz,OL,86,current,roster_out,0.82,0.0,0.81,-0.62
-SF,Brandin Cooks,WR,79,launch or unrated,roster_out,0.51,0.0,0.18,-0.1
 SF,Mike Evans,WR,91,current,listedL,0.53,0.97,0.34,0.16
-SF,Keenan Allen,WR,81,current,noneL,0.53,0.93,0.17,0.19
-SF,Dre Greenlaw,LB,85,current,noneL,0.9,0.93,0.56,0.2
+SF,Keenan Allen,WR,81,current,listedL,0.53,0.97,0.17,0.21
+SF,Dre Greenlaw,LB,85,current,listedL,0.9,0.97,0.56,0.22
 SF,Nick Bosa,DL,92,current,noneL,0.7,0.93,0.37,0.27
 SF,DeForest Buckner,DL,89,current,listedL,0.64,0.97,0.26,0.31
 TB,Kenny Gainwell,RB,79,current,roster_out,0.38,0.0,0.33,-0.18

@@ -4,8 +4,9 @@ Usage: python3 -I tools/build_cfb_model.py WORKDIR cfb_model.json [--tuesday]
 
 WORKDIR is the folder the weekly model ran in (holds cfb_lines.csv, cfb_bets.csv,
 cfb_totals.csv and sl.txt). With --tuesday, this run's market lines become the
-"Tuesday" reference lines (tue_home, tue_total); otherwise the Tuesday lines already
-in cfb_model.json are kept, game by game.
+reference lines (tue_home, tue_total; since Dec 4 2026 the Sunday run sets them, as the
+official line); otherwise the reference lines already in cfb_model.json are kept, game by
+game, and a game that has none yet gets this run's line.
 """
 import json, sys, datetime
 import pandas as pd
@@ -49,16 +50,16 @@ for r in L.itertuples():
     games.append(dict(
         away=r.away, home=r.home,
         grade=B.loc[r.matchup, 'grade'] if r.matchup in B.index else None,
-        # Dec 4 2026: bet rules from tools/cfb_post.py (bowl games and weeks 1-7 are information only): the pages
+        # Dec 4 2026: bet rules from tools/cfb_post.py (bowl and CFP games are information only): the pages
         # cap the live grade at `cap` and show `rule`
         cap='C' if r.matchup in B.index and 'rule' in B.columns and isinstance(B.loc[r.matchup, 'rule'], str) and B.loc[r.matchup, 'rule'] else None,
         rule=(B.loc[r.matchup, 'rule'] if r.matchup in B.index and 'rule' in B.columns and isinstance(B.loc[r.matchup, 'rule'], str) else '') or '',
         model_home=home_val(r.model_spread, r.home),
         sl_home=round(-(float(s.ph) - float(s.pa)), 1) if s is not None else None,
-        tue_home=home_val(r.spread, r.home) if TUE else o.get('tue_home'),
+        tue_home=home_val(r.spread, r.home) if TUE or o.get('tue_home') is None else o.get('tue_home'),
         model_total=num(r.model_total),
         sl_total=float(s.pa) + float(s.ph) if s is not None else None,
-        tue_total=num(r.total) if TUE else o.get('tue_total'),
+        tue_total=num(r.total) if TUE or o.get('tue_total') is None else o.get('tue_total'),
         total_grade=T.loc[r.matchup, 'grade'] if r.matchup in T.index else None,
         weather=wx or o.get('weather', '') or '',
         proj_away=num(getattr(r, 'proj_away', None)),

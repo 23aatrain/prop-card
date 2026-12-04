@@ -16,7 +16,7 @@ Every 10 minutes in bowl season (.github/workflows/cfb-optout-alerts.yml):
 
 usage: python3 tools/cfb_optout_alerts.py <state.json in> <state.json out>    (DISCORD_WEBHOOK env; 'dry' prints)
 """
-import json, os, re, sys, subprocess, unicodedata, urllib.request, time
+import json, math, os, re, sys, subprocess, unicodedata, urllib.request, time
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,7 +147,7 @@ def main(sin, sout):
         text = (f"**Opt-out edge: {side} {fmt(side_line)}** ({aw} at {hm}, {g['notes'] or 'bowl'}, {kick})\n"
                 f"Out for {hm}: {who(hm)} (~{eh:.1f} pts). Out for {aw}: {who(aw)} (~{ea:.1f} pts).\n"
                 f"Line moved {fmt(round(move, 1))} since the {fmt(g['open'])} open (home spread); about {abs(left):.1f} pts not priced yet. "
-                f"Bet {side} at {fmt(round(worst * 2 + 0.999) // 1 / 2)} or better, 1 unit.\n"
+                f"Bet {side} at {fmt(math.ceil(worst * 2) / 2)} or better, 1 unit.\n"
                 f"Small backtest: healthier side 19-6 at the open in 2024-25 bowls (13-12 at the close); speed is the edge. {PAGE}")
         if post(hook, text):
             st['alerts'].append(dict(key=g['key'], side=side, line=side_line, left=round(left, 1), est_home=eh, est_away=ea, at=now.isoformat(timespec='minutes')))

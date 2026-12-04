@@ -55,16 +55,6 @@ td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card)
 .tp-tiles b{display:block;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
 .tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
 .tp table{font-size:14px}.tp td,.tp th{padding:6px 8px}
-/* folded notes (Dec 4 2026): long explanations sit behind a "How this works" button that opens a pop-out */
-.fold-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;margin:2px 0 10px;border-radius:999px;font:600 13px Inter,sans-serif;color:var(--mut);background:var(--card);border:1px solid var(--line);cursor:pointer}
-.fold-btn:hover{color:var(--ink);border-color:var(--or)}.fold-btn:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.fold-btn i{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--or);color:#fff;font-size:11px;font-weight:700}
-dialog.fold-dlg{max-width:min(640px,calc(100vw - 24px));width:100%;max-height:min(80vh,720px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog.fold-dlg::backdrop{background:rgba(10,8,5,.55)}
-.fold-dlg header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-.fold-dlg header b{font-family:Oswald,sans-serif;font-size:19px;font-weight:600}
-.fold-dlg header button{min-height:36px;padding:0 12px}
-.fold-dlg .fold-body{padding:14px 16px 18px;font-size:15px;line-height:1.55}.fold-dlg .fold-body p{max-width:none;margin:0}
 .rk{font-weight:700;font-size:13px}.rk.up{color:var(--good)}.rk.down{color:var(--bad)}
 .tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
 .tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
@@ -585,26 +575,4 @@ const SL=D.b.sl; if(SL){document.getElementById('slnote').textContent=`Every gra
 document.getElementById('slb').innerHTML=SL.experts.filter(a=>window.GH?a.ok:a.w+a.l>=20).map(a=>`<tr><td>${esc(a.name)}</td><td class="r">${a.w}-${a.l}-${a.p}</td><td class="r ${a.units>0?'pos':'neg'}">${f1(a.units)}</td><td class="r">${f1(a.roi)}%</td><td>${a.ok?'<b>Kept</b>':'<span class="mut">Off</span>'}</td></tr>`).join('');}
 document.getElementById('anb').innerHTML=D.b.an.an.filter(a=>window.GH?a.ok:(a.w+a.l>=50&&a.user!=='vegasminion')).sort((a,b)=>b.units-a.units).map(a=>`<tr><td>${esc(a.name)}</td><td class="r">${a.w}-${a.l}-${a.p}</td><td class="r ${a.units>0?'pos':'neg'}">${f1(a.units)}</td><td class="r">${f1(a.roi)}%</td><td>${a.ok?'<b>Kept</b>':'<span class="mut">Off</span>'}</td></tr>`).join('');
 }</script>
-<script>
-// FOLDED NOTES (Aidan, Dec 4 2026: "Is it possible to collapse text like this into a pop-out button"): any long explanation on
-// this page (a gray note over ~230 characters) is hidden behind a "How this works" button; tapping it opens the full text in a
-// pop-out. Short status lines ("No total edges right now...") stay visible. Notes the page rewrites later are folded as they appear.
-(function(){
- const MIN=230, dlg=document.createElement('dialog');dlg.className='fold-dlg';dlg.setAttribute('aria-labelledby','fold-title');
- dlg.innerHTML='<header><b id="fold-title"></b><button type="button" data-close>Close</button></header><div class="fold-body"></div>';
- document.body.appendChild(dlg);
- dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('[data-close]'))dlg.close()});
- const title=p=>{const pr=p.previousElementSibling&&p.previousElementSibling.previousElementSibling;if(pr&&/^H[1-4]$/.test(pr.tagName))return pr.textContent.trim();const card=p.closest('.card');const ch=card&&card.querySelector('h2,h3');if(ch)return ch.textContent.trim();const sec=p.closest('section');const h=sec&&sec.querySelector('h2');return h?h.textContent.trim():'How this works'};
- function fold(){document.querySelectorAll('p.mut').forEach(p=>{
-  if(p.closest('dialog'))return;
-  const long=p.textContent.trim().length>MIN;
-  if(p.dataset.fold){p.hidden=long;const b=p.previousElementSibling;if(b&&b.classList.contains('fold-btn'))b.hidden=!long;return}
-  if(!long)return;
-  p.dataset.fold='1';p.hidden=true;
-  const b=document.createElement('button');b.type='button';b.className='fold-btn';b.innerHTML='<i>i</i>How this works';
-  b.addEventListener('click',()=>{dlg.querySelector('#fold-title').textContent=title(p);dlg.querySelector('.fold-body').innerHTML=`<p>${p.innerHTML}</p>`;dlg.showModal()});
-  p.before(b)})}
- fold();let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;fold()})}).observe(document.body,{childList:true,subtree:true,characterData:true});
-})();
-</script>
 </body></html>

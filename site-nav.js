@@ -4,6 +4,7 @@
    - Row 2: the pages inside the current sport (bet card, grades, sim...).
    - Hides while you scroll down, comes back when you scroll up.
    - Folds each page's long footer into "How this page works" (the last line, the disclaimer, stays visible).
+   - Folds long explanation notes into an "i How this works" button that opens the text in a pop-out (Dec 4 2026).
    - Remembers the last page you opened so Home can offer "Pick up where you left off".
    To add a page: add it to SITE below. Nothing else needs to change. */
 (function () {
@@ -147,4 +148,96 @@
     f.appendChild(keep);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', foldFooter); else foldFooter();
+})();
+
+/* FOLDED NOTES (Aidan, Dec 4 2026: "Is it possible to collapse text like this into a pop-out button" ... "Yes" to every page).
+   Any long gray explanation (a note-style paragraph over ~230 characters: classes mut, muted, hint, sub, note, lede, cnote) is
+   hidden behind a small "i How this works" button; tapping it opens the full text in a pop-out styled from the page's own colors.
+   Short lines and status messages ("No bets yet...", "Loading...") stay visible. Notes a page writes or rewrites later fold as
+   they appear, and the pop-out always shows the current text. Runs in framed pages too (the Edge Sheet inside ufc.html).
+   Add class "no-fold" to a paragraph to keep it out. */
+(function () {
+  if (window.__snFold) return; window.__snFold = true;
+  var MIN = 230, SEL = 'p.mut,p.muted,p.hint,p.sub,p.note,p.lede,p.cnote';
+  var STATUS = /^(no |loading|nothing |none |not )/i;
+  var dlg = null;
+  function solid(el) {
+    for (var n = el; n && n.nodeType === 1; n = n.parentElement) {
+      var c = getComputedStyle(n).backgroundColor;
+      if (c && c !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(c)) return c;
+    }
+    return getComputedStyle(document.documentElement).backgroundColor || '#fff';
+  }
+  function accent() {
+    var st = getComputedStyle(document.documentElement);
+    var names = ['--accent', '--or', '--orange', '--brand', '--acc', '--gold', '--red'];
+    for (var i = 0; i < names.length; i++) { var v = st.getPropertyValue(names[i]).trim(); if (v && !/^var\(/.test(v)) return v; }
+    return '#e8590c';
+  }
+  function css() {
+    var st = document.createElement('style');
+    st.textContent = [
+      '.sn-fold-btn{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;margin:2px 0 10px;border-radius:999px;font:600 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;text-transform:none;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);cursor:pointer;width:auto;max-width:max-content}',
+      '.sn-fold-btn:hover{border-color:var(--sn-acc)}.sn-fold-btn:focus-visible{outline:2px solid var(--sn-acc);outline-offset:2px}',
+      '.sn-fold-btn i{font-style:normal;display:inline-grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--sn-acc);color:#fff;font-size:11px;font-weight:700;font-family:Georgia,serif}',
+      'dialog.sn-fold-dlg{max-width:min(640px,calc(100vw - 24px));width:100%;max-height:min(80vh,720px);padding:0;border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4)}',
+      'dialog.sn-fold-dlg::backdrop{background:rgba(5,6,12,.6)}',
+      '.sn-fold-dlg header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:inherit;border-bottom:1px solid color-mix(in srgb,currentColor 15%,transparent)}',
+      '.sn-fold-dlg header b{font-size:18px;font-weight:700;line-height:1.2}',
+      '.sn-fold-dlg header button{min-height:36px;padding:0 14px;border-radius:8px;font:600 14px system-ui,-apple-system,"Segoe UI",sans-serif;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 30%,transparent);cursor:pointer}',
+      '.sn-fold-dlg .sn-fold-body{padding:14px 16px 18px;font-size:15px;line-height:1.55;overflow-wrap:anywhere}.sn-fold-dlg .sn-fold-body p{max-width:none;margin:0;color:inherit;font-size:inherit;opacity:1}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+  function getDlg() {
+    if (dlg) return dlg;
+    dlg = document.createElement('dialog'); dlg.className = 'sn-fold-dlg'; dlg.setAttribute('aria-labelledby', 'sn-fold-title');
+    dlg.innerHTML = '<header><b id="sn-fold-title"></b><button type="button" data-close>Close</button></header><div class="sn-fold-body"></div>';
+    document.body.appendChild(dlg);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || (e.target.closest && e.target.closest('[data-close]'))) dlg.close(); });
+    return dlg;
+  }
+  function isH(el) { return el && /^H[1-4]$/.test(el.tagName); }
+  function title(p) {
+    var a = p.previousElementSibling; if (a && a.classList.contains('sn-fold-btn')) a = a.previousElementSibling;
+    if (isH(a)) return a.textContent.trim();
+    var box = p.closest('.card,section,article,details,.panel,.box');
+    var h = box && box.querySelector('h1,h2,h3,h4');
+    if (h && !h.closest('.sn')) return h.textContent.trim();
+    return 'How this works';
+  }
+  function open(p) {
+    var d = getDlg();
+    d.style.background = solid(p.parentElement || document.body);
+    d.style.color = getComputedStyle(document.body).color;
+    d.querySelector('#sn-fold-title').textContent = title(p);
+    var body = d.querySelector('.sn-fold-body'); body.innerHTML = '';
+    var c = document.createElement('p'); c.innerHTML = p.innerHTML; body.appendChild(c);
+    if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+  }
+  function fold() {
+    var list = document.querySelectorAll(SEL);
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      if (p.classList.contains('no-fold') || p.closest('dialog,footer,.sn,td,th,summary,button,label')) continue;
+      var t = p.textContent.trim(), long = t.length > MIN && !STATUS.test(t);
+      var b = p.previousElementSibling; if (!(b && b.classList.contains('sn-fold-btn'))) b = null;
+      if (!long) { if (b) { b.hidden = true; p.hidden = false; } continue; }
+      if (!b) {
+        b = document.createElement('button'); b.type = 'button'; b.className = 'sn-fold-btn';
+        b.innerHTML = '<i>i</i>How this works';
+        b.addEventListener('click', (function (q) { return function () { open(q); }; })(p));
+        p.parentNode.insertBefore(b, p);
+      }
+      b.hidden = false; b.style.color = getComputedStyle(p).color; p.hidden = true;
+    }
+  }
+  function start() {
+    css(); document.documentElement.style.setProperty('--sn-acc', accent());
+    fold();
+    var q = 0;
+    new MutationObserver(function () { if (q) return; q = requestAnimationFrame(function () { q = 0; fold(); }); })
+      .observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -134,7 +134,8 @@ try:
         for m in d.get('markets') or []:
             name = m.get('yes_sub_title') or m.get('subtitle') or m.get('title', '')
             offers.append(dict(series=sr['ticker'], series_title=sr.get('title'), round=rnd, ticker=m.get('ticker'), team=name,
-                               yes_ask=m.get('yes_ask'), no_ask=m.get('no_ask'), volume=m.get('volume')))
+                               yes_ask=m.get('yes_ask') if m.get('yes_ask') is not None else (round(float(m['yes_ask_dollars']) * 100) if m.get('yes_ask_dollars') else None),
+                               no_ask=m.get('no_ask') if m.get('no_ask') is not None else (round(float(m['no_ask_dollars']) * 100) if m.get('no_ask_dollars') else None), volume=m.get('volume')))
     print(f'Kalshi: {len(cfb)} college football futures series, {len(offers)} open markets:', sorted({o["series"] + " | " + str(o["series_title"]) for o in offers})[:12])
 except Exception as e:
     print('Kalshi not read:', e)

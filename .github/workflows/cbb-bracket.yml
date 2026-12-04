@@ -1,0 +1,36 @@
+name: CBB bracketology (daily)
+# Aidan, Dec 4 2026: "each morning can you make a bracketology bracket predicting the end of the season".
+# Simulates the rest of the season from the model's team grades (cbb-grades.html, refreshed by the morning CBB run) and writes
+# cbb-data/bracket.json for cbb-bracket.html. Runs when the morning run pushes new grades, plus a late-morning fallback.
+on:
+  schedule:
+    - cron: '30 16 * 11,12,1,2,3,4 *'   # 11:30 AM ET (EST), Nov-Apr
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cbb-grades.html', 'tools/bracket/**', '.github/workflows/cbb-bracket.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cbb-bracket
+  cancel-in-progress: false
+jobs:
+  bracket:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow
+      - name: Simulate the season and build the bracket
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -ge 10 ]; then S=$((Y+1)); else S=$Y; fi
+          curl -sfL -o /tmp/sched.parquet "https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb/schedules/parquet/mbb_schedule_${S}.parquet"
+          python3 tools/bracket/bracket.py cbb-grades.html /tmp/sched.parquet cbb-data/bracket.json 2000
+      - name: Commit
+        run: |
+          git config user.name "cbb-bracket-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cbb-data/bracket.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CBB bracketology $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

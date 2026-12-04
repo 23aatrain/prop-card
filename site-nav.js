@@ -22,7 +22,9 @@
       { href: 'cfb-history.html', label: 'Bet history', desc: 'Your graded CFB bets by week' } ] },
     { id: 'cbb', label: 'College BB', icon: '\ud83c\udfc0', pages: [
       { href: 'cbb.html', label: 'Bet card', desc: 'Live CBB bets' },
-      { href: 'cbb-grades.html', label: 'Team grades', desc: 'Edges, upcoming games and all D1 grades' } ] },
+      { href: 'cbb-grades.html', label: 'Team grades', desc: 'Edges, upcoming games and all D1 grades' },
+      { href: 'cbb-bracket.html', label: 'Bracketology', desc: "The model's projected NCAA tournament field, updated every morning" },
+      { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc-edge.html', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },

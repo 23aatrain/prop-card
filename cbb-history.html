@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en" data-sport="cbbhistory">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CBB Bet History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* CBB Bet History: same "night court" look as CFB Bet History. */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1720px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.switch a{font-family:var(--cond);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px}
+.simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
+.simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.switch a:hover{color:var(--fg)} .switch a[aria-current="page"]{background:var(--accent);color:var(--bg)}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--cond);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+p.sub,.hint{margin:0;color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-family:var(--cond);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:6px 5px;white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)} th.sorted{color:var(--accent)}
+td{padding:6px 5px;border-top:1px solid var(--line);white-space:nowrap}
+td.w{white-space:normal;min-width:180px}
+header .sub,.hint{max-width:980px}
+/* Too wide for the screen: each row becomes a card (no side-scrolling). */
+.sortbar{display:none;margin-bottom:8px;gap:8px;align-items:center}
+.sortbar.on{display:flex}
+table.stack thead{display:none}
+table.stack,table.stack tbody{display:block}
+table.stack tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 12px;padding:10px 4px;border-top:1px solid var(--line)}
+table.stack td{display:flex;flex-direction:column;border:0;padding:0;text-align:left;white-space:normal;min-width:0}
+table.stack td{align-items:flex-start;font-size:14px} table.stack td:empty{display:none}
+table.stack td::before{content:attr(data-l);font-family:var(--cond);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+table.stack td.t{grid-column:1/-1;font-size:17px} table.stack td.t::before{display:none}
+table.stack td.w{grid-column:1/-1}
+table.stack td.n>div{justify-content:flex-start!important}
+td.n,th.n{text-align:right}
+.up{color:var(--good)} .down{color:var(--bad)}
+.gr{display:inline-block;min-width:26px;text-align:center;font-family:var(--cond);font-weight:700;border-radius:6px;padding:0 6px;background:var(--chip)}
+.gr.A{background:var(--good);color:var(--bg)} .gr.B{background:color-mix(in srgb,var(--good) 45%,var(--chip))} .gr.C{background:color-mix(in srgb,var(--warn) 35%,var(--chip))}
+.bar{height:8px;border-radius:4px;background:var(--accent);opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.tile span{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.lg{width:22px;height:22px;flex:none;object-fit:contain}
+.lgx{display:inline-grid;place-items:center;border-radius:50%;background:var(--chip);color:var(--muted);font-family:var(--cond);font-size:10px;font-weight:700}
+.gm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+table.stack td.t .lg{width:26px;height:26px}
+.calc b .lg{width:30px;height:30px}
+.calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary::before{content:'▸';color:var(--muted);transition:transform .15s}
+details.wk[open]>summary::before{transform:rotate(90deg)}
+details.wk>summary .wkn{font-size:16px}
+details.wk>summary .wks{font-size:13px;color:var(--muted)}
+details.wk>summary .wkp{margin-left:auto;font-size:15px}
+details.wk>.wkb{padding:0 10px 10px}
+</style>
+</head>
+<style>
+td.why{white-space:normal;min-width:220px;max-width:420px;color:var(--muted);font-size:13px}
+.clvp{font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">College basketball · bet history</div>
+    <h1>CBB Bet History</h1>
+    <p class="sub">Every graded bet from your CBB bet card, by week, with closing-line value. Amounts in units (1 unit = the "to win" amount).</p>
+  </header>
+  <section class="card">
+    <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
+    <div id="yWeeks"><p class="hint">Loading…</p></div>
+    <p class="hint" style="margin-top:8px">Tonight's open bets are on the <a href="cbb.html">CBB bet card</a>. Graded bets move here every morning. CLV = how far the closing line (DraftKings, via ESPN) moved from the number you took: + means you beat the close.</p>
+  </section>
+  <p class="hint" id="foot"></p>
+</div>
+<script>
+'use strict';
+// Dec 4 2026 (Aidan: "make it look like CFB with a separate Bet History tab"). Reads the card sheet's History tab when it is published
+// to the web (File > Share > Publish to web, entire document), else cbb-data/bet_history.csv, which the morning run writes.
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for (let i=0;i<t.length;i++){ const c=t[i];
+  if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+  else if (c==='"') q=true; else if (c===','){ r.push(f); f=''; } else if (c==='\n'||c==='\r'){ if (c==='\r'&&t[i+1]==='\n') i++; r.push(f); rows.push(r); r=[]; f=''; } else f+=c; }
+  if (f!==''||r.length){ r.push(f); rows.push(r); }
+  const hd = rows.shift(); return rows.filter(x=>x.length>1).map(x=>Object.fromEntries(hd.map((k,i)=>[k,x[i]??''])));
+}
+const num = v => v === '' || v == null || isNaN(+String(v).replace('%','').replace('+','')) ? null : +String(v).replace('%','').replace('+','');
+const sgn = v => v > 0 ? '+' + v : String(v);
+const HIST_PUB = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=1093280447&single=true&output=csv';
+let LOGO = {};
+const nrm = s => String(s||'').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const logo = n => { const f = LOGO[nrm(n)]; return f ? `<img class="lg" src="cbb-data/logos/${f}" alt="" loading="lazy" width="22" height="22">`
+  : `<span class="lg lgx" aria-hidden="true">${esc(String(n||'').split(/\s+/).map(w=>w[0]).join('').slice(0,2))}</span>`; };
+const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
+function table(el, cols, rows, sortKey, desc){
+  let key = sortKey, d = desc;
+  const box = el.parentElement;
+  let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
+  if (!bar) { bar = document.createElement('div'); bar.className = 'sortbar'; box.before(bar); }
+  bar.innerHTML = `<span class="hint">Sort by</span><select aria-label="Sort by">${cols.map(c=>`<option value="${c.k}">${esc(c.h)}</option>`).join('')}</select><button type="button" aria-label="Reverse order"></button>`;
+  const sel = bar.querySelector('select'), rev = bar.querySelector('button');
+  sel.onchange = () => { key = sel.value; d = !!cols.find(c=>c.k===key).n; draw(); };
+  rev.onclick = () => { d = !d; draw(); };
+  const draw = () => {
+    const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
+      const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
+    el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
+    sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
+    fit(el);
+  };
+  el._fit = () => fit(el);
+  draw();
+}
+// Show a table as cards when its columns don't fit the screen.
+function fit(el){
+  if (!el.offsetParent) return;
+  el.classList.remove('stack');
+  const stack = el.scrollWidth > el.parentElement.clientWidth + 1;
+  el.classList.toggle('stack', stack);
+  el.parentElement.previousElementSibling.classList.toggle('on', stack);
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => document.querySelectorAll('table').forEach(t => t._fit && t._fit()), 120); });
+// one row shape from either source
+function norm(r){
+  let rk = num(r.risk_u), tw = num(r.win_u);
+  if (rk == null){ const m = /risk ([\d.]+)u to win ([\d.]+)u/.exec(r.note || ''); rk = m ? +m[1] : 1.1; tw = m ? +m[2] : 1; }
+  const res = /^win/i.test(r.result) ? 'Win' : /^loss/i.test(r.result) ? 'Loss' : /^push/i.test(r.result) ? 'Push' : '';
+  const pl = num(r.pl_u) != null ? num(r.pl_u) : res === 'Win' ? tw : res === 'Loss' ? -rk : 0;
+  const d = String(r.date || ''), y = +d.slice(0,4), mo = +d.slice(4,6), da = +d.slice(6,8);
+  const dt = new Date(Date.UTC(y, mo - 1, da, 12));
+  return { ...r, result: res, risk: rk, towin: tw, pl, dt, when: dt.getTime() + (parseKick(r.kickoff) || 0), clvp: num(r.clv_pct), clvpts: num(r.clv_pts) };
+}
+function parseKick(k){ const m = /(\d+):(\d+)\s*(AM|PM)/i.exec(k || ''); if (!m) return 0; let hh = +m[1] % 12; if (/pm/i.test(m[3])) hh += 12; return (hh * 60 + +m[2]) * 60000; }
+const monday = dt => { const d = new Date(dt); const w = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - w); return d; };
+const fmtD = d => d.toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+const fmtDay = d => d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' });
+function draw(Y, src){
+  const g = Y.filter(r => r.result), rec = { w: g.filter(r=>r.result==='Win').length, l: g.filter(r=>r.result==='Loss').length, p: g.filter(r=>r.result==='Push').length };
+  const pl = g.reduce((s,r)=>s+r.pl,0), risked = g.reduce((s,r)=>s+(r.result==='Push'?0:r.risk),0);
+  const cl = g.filter(r => r.clvp != null), avg = cl.length ? cl.reduce((s,r)=>s+r.clvp,0)/cl.length : null, beat = cl.filter(r=>r.clvp>0).length;
+  $('#yTiles').innerHTML = `<div class="tile"><b>${rec.w}-${rec.l}${rec.p?'-'+rec.p:''}</b><span>Record</span></div>
+    <div class="tile"><b class="${pl>0?'up':pl<0?'down':''}">${sgn(pl.toFixed(2))}u</b><span>Units</span></div>
+    <div class="tile"><b>${risked?sgn((100*pl/risked).toFixed(1)):0}%</b><span>ROI on graded bets</span></div>
+    <div class="tile"><b>${avg==null?'–':sgn(avg.toFixed(1))+'%'}</b><span>Avg CLV · beat close ${beat}/${cl.length}</span></div>`;
+  const cols = [
+    {k:'when',h:'When',n:1,f:r=>esc(fmtDay(r.dt)+(r.kickoff?' '+r.kickoff:''))},
+    {k:'bet',h:'Bet',t:1,f:r=>`<b>${esc(r.bet)}</b><div class="hint">${tm(r.away)} <span class="hint">at</span> ${tm(r.home)}</div>`},
+    {k:'type',h:'Type',f:r=>esc(r.type ? r.type[0].toUpperCase()+r.type.slice(1) : '')},
+    {k:'odds',h:'Price',f:r=>esc([r.odds, r.book].filter(Boolean).join(' '))},
+    {k:'risk',h:'Risk',n:1,f:r=>r.risk.toFixed(2)+'u'}, {k:'towin',h:'To win',n:1,f:r=>r.towin.toFixed(2)+'u'},
+    {k:'result',h:'Result',f:r=>r.result==='Win'?'<span class="up">Win</span>':r.result==='Loss'?'<span class="down">Loss</span>':esc(r.result)},
+    {k:'pl',h:'P/L',n:1,f:r=>`<span class="${r.pl>0?'up':r.pl<0?'down':''}">${sgn(r.pl.toFixed(2))}u</span>`},
+    {k:'clvp',h:'CLV',n:1,f:r=>r.clvp==null?'':`<span class="${r.clvp>0?'up':r.clvp<0?'down':''}">${sgn(r.clvp.toFixed(1))}%</span><div class="clvp">close ${esc(r.close_line)}${r.clvpts!=null?' · '+sgn(r.clvpts.toFixed(1))+' pts':''}</div>`}
+  ];
+  const wk = new Map(); g.forEach(r => { const k = monday(r.dt).getTime(); if (!wk.has(k)) wk.set(k, []); wk.get(k).push(r); });
+  const keys = [...wk.keys()].sort((a,b)=>b-a), box = $('#yWeeks');
+  if (!keys.length){ box.innerHTML = '<p class="hint">No graded bets yet.</p>'; return; }
+  box.innerHTML = keys.map((k,i) => `<details class="wk" data-k="${k}"${i===0?' open':''}><summary></summary><div class="wkb"><div class="scroll"><table></table></div></div></details>`).join('');
+  box.querySelectorAll('details.wk').forEach(det => {
+    const rows = wk.get(+det.dataset.k), rc = { w: rows.filter(r=>r.result==='Win').length, l: rows.filter(r=>r.result==='Loss').length, p: rows.filter(r=>r.result==='Push').length };
+    const u = rows.reduce((s,r)=>s+r.pl,0), st = new Date(+det.dataset.k), en = new Date(+det.dataset.k + 6*86400000);
+    det.querySelector('summary').innerHTML = `<span class="wkn">Week of ${fmtD(st)}</span><span class="wks">${fmtD(st)}–${fmtD(en)} · ${rc.w}-${rc.l}${rc.p?'-'+rc.p:''} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${sgn(u.toFixed(2))}u</span>`;
+    const tb = det.querySelector('table'); table(tb, cols, rows, 'when', true);
+    det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
+  });
+  $('#foot').textContent = 'Source: ' + src + '. Units only.';
+}
+async function init(){
+  try { const j = await (await fetch('cbb-data/logos.json')).json(); for (const k in j) LOGO[nrm(k)] = j[k]; } catch (e) {}
+  let rows = null, src = '';
+  try { const r = await fetch(HIST_PUB + '&t=' + Math.floor(Date.now()/60000)); if (r.ok){ const t = await r.text(); if (/^week,/.test(t)) { rows = parseCSV(t); src = 'your CBB Bet Card sheet (History tab), live'; } } } catch (e) {}
+  if (!rows){ try { rows = parseCSV(await (await fetch('cbb-data/bet_history.csv?t=' + Math.floor(Date.now()/60000))).text()); src = 'the morning run’s copy of your History tab'; } catch (e) { rows = []; } }
+  draw(rows.map(norm), src);
+}
+init();
+</script>
+</body>
+</html>

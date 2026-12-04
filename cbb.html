@@ -48,6 +48,7 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 .meta{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:520px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .meta b.pos{color:var(--win)} .meta b.neg{color:var(--loss)}
+.seasonline{margin:6px 0 0;font-size:14px;color:var(--muted)} .seasonline b{color:var(--fg)} .seasonline b.pos{color:var(--win)} .seasonline b.neg{color:var(--loss)} .seasonline a{color:var(--accent);font-weight:600}
 .meta b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.03em;color:var(--fg);text-transform:none;font-variant-numeric:tabular-nums}
 #status{margin:0;font-size:13.5px;color:var(--muted)}
 #status.warn{color:var(--warn)}
@@ -224,6 +225,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
     <span class="eyebrow">College basketball bets</span>
     <h1 id="title">This week's card</h1>
     <div class="meta" id="meta"></div>
+    <p class="seasonline" id="seasonline"></p>
     <div class="err" id="err" hidden></div>
     <div class="model"><span>Grades for all 365 D1 teams and the model's future edges (add a bet to this card from there):</span><a href="cbb-grades.html#edges">CBB Team Grades</a></div>
   </header>
@@ -703,12 +705,13 @@ function render() {
   });
   const rec = x => x.w + '-' + x.l + (x.p ? '-' + x.p : '');
   const unitsB = (x, label) => { add(fmtU(x.u), label, true); const ub = meta.lastChild.querySelector('b'); ub.className = x.u > 0.0001 ? 'pos' : x.u < -0.0001 ? 'neg' : ''; };
+  // Dec 4 2026 (Aidan: "clean this up and make it look like CFB with a separate Bet History tab"): four tiles like the CFB card;
+  // the season record and every graded bet live on Bet history (cbb-history.html).
   add(rec(tn), ' tonight', true); unitsB(tn, ' units tonight');
-  add(rec(hist), ' before tonight', true); unitsB(hist, ' units before tonight');
-  const ss = { w: hist.w + tn.w, l: hist.l + tn.l, p: hist.p + tn.p, u: hist.u + tn.u };
-  add(rec(ss), ' season', true); unitsB(ss, ' units this season');
   add(String(n), n === 1 ? ' bet on the card' : ' bets on the card', true);
   add('Updated ', feed.updated);
+  { const ss = { w: hist.w + tn.w, l: hist.l + tn.l, p: hist.p + tn.p, u: hist.u + tn.u };
+    const sl = $('seasonline'); if (sl) { sl.textContent = ''; sl.append('Season ', h('b', null, rec(ss)), ', ', h('b', ss.u > 0.0001 ? 'pos' : ss.u < -0.0001 ? 'neg' : null, fmtU(ss.u)), ' · '); const a = h('a', null, 'Bet history'); a.href = 'cbb-history.html'; sl.append(a); } }
   const slips = $('slips'); slips.textContent = '';
   $('actions').hidden = !n;
   if (!n) { slips.append(h('div', 'empty', 'No bets yet for ' + feed.label + ' (' + feed.dates + '). Add one from Future edges on CBB Team Grades.')); return; }

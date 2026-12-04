@@ -97,7 +97,11 @@ html{scroll-padding-top:20px}
 @media(min-width:1000px){#edges .wrap{max-width:min(1680px,100%)}#edges th,#edges td{white-space:normal;vertical-align:top}#edges td:first-child{min-width:84px}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13px}th,td{padding:7px 6px}.hide-s{display:none}.rows .row{grid-template-columns:44px minmax(0,1fr) 56px 60px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .5s}}
-</style></head><body><script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
+</style></head><body><script>
+// Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
+(async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
+</script>
+<script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
 <header class="band top"><div class="wrap">
 <h1>CBB Team Grades</h1>
 <p class="mut" id="asof"></p>
@@ -187,7 +191,7 @@ const isMA=(...n)=>n.some(v=>MA_TEAMS.has(String(v||'').toLowerCase().replace(/[
 const edgeOf=x=>{if(x.st&&new Date(x.st)<=new Date())return null;if(x.st&&String(x.st).slice(5,7)==='11')return null;/* no November bets (Dec 1 2026) */const lm=x.lm!=null?x.lm:x.ln;let kind=null,line=null;const v=y=>y!=null&&y!==''&&isFinite(+y);
  if(v(x.op)&&Math.abs(x.op)<20&&Math.abs(lm-x.op)>=4){kind='open';line=+x.op}else if(v(x.cl)&&Math.abs(x.cl)<20&&Math.abs(lm-x.cl)>=5){kind='current';line=+x.cl}
  if(!kind)return null;const sh=lm<line;
- return {kind,start:x.st,time:x.tm,home:x.h,away:x.a,neutral:x.n,site:x.site,venue:x.venue,city:x.city,host:x.host,model_home_line:x.ln,mine_line:x.mi,tv_line:x.tv,mo:x.mo||0,ho:x.ho||[],ao:x.ao||[],
+ return {kind,start:x.st,time:x.tm,home:x.h,away:x.a,neutral:x.n,site:x.site,venue:x.venue,city:x.city,host:x.host,model_home_line:x.ln,mine_line:x.mi,tv_line:x.tv,...(()=>{const q=(window.__ML||{})[x.a+'|'+x.h]||{};return {mo:x.mo||q.miss_adj||0,ho:(x.ho&&x.ho.length?x.ho:q.home_out)||[],ao:(x.ao&&x.ao.length?x.ao:q.away_out)||[]}})(),
   edge:Math.round(Math.abs(lm-line)*10)/10,side:sh?x.h:x.a,side_line:sh?line:-line,book_home_line:line,agree:false,an_kept_on_game:[],against:[]}};
 const futureEdges=()=>{const k=e=>e.away+'|'+e.home,out=new Map(),now=new Date();
  for(const e of (D.e||[])){if(e.start&&new Date(e.start)<=now)continue;out.set(k(e),e)}

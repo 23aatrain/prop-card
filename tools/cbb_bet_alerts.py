@@ -495,6 +495,7 @@ def main(sp, op):
     print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
 
 
+TOTAL_BETS = False
 TOTALS_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_totals.json'
 TOT_EDGE, TOT_REACH = 4.0, 0.5
 
@@ -514,6 +515,9 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
     Bet = model total 4+ off the OPENING total (book 30), December on, both teams 8+ games (model_totals.json "ok"), and one of his
     books still within half a point of the opener: the edge is only against the opener (54.2% there, 52.1% a point worse, ~50% at
     the close), so a total that has already moved gets no alert. 1 unit; 2 when a profitable CBB analyst agrees and none is against."""
+    # TOTALS ARE INFORMATION ONLY (Aidan, Dec 4 2026, "Info only"): neither this totals model nor Torvik's projected totals beat closing
+    # totals (about 49-50% at every edge size, 2025-26 and 2026-27), so no total alerts or upgrades are sent. Set TOTAL_BETS = True to restore.
+    if not TOTAL_BETS: return
     try: REMOVED_TOT[0] = set(json.load(open(os.path.join(ROOT, 'cbb-data', 'totals_log.json'))).get('removed') or [])
     except Exception:
         try: REMOVED_TOT[0] = set(get('https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/totals_log.json?t=' + str(int(time.time()) // 60)).get('removed') or [])

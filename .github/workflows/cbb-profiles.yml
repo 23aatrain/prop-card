@@ -1,0 +1,39 @@
+name: CBB team profiles (daily)
+# Aidan, Dec 4 2026: "add team profiles for CBB similar to what we have for NFL".
+# Builds cbb-data/profiles.json (season stats and ranks, records, schedule strength, results, upcoming games) for the team
+# profiles on cbb-grades.html, from ESPN box scores and schedules (hoopR). Runs when the morning run pushes new grades, plus fallbacks.
+on:
+  schedule:
+    - cron: '45 16 * 11,12,1,2,3,4 *'   # 11:45 AM ET (EST), Nov-Apr
+    - cron: '15 9 * 11,12,1,2,3,4 *'    # 4:15 AM ET, after the night's games are in
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['cbb-grades.html', 'tools/cbb_profiles.py', '.github/workflows/cbb-profiles.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cbb-profiles
+  cancel-in-progress: false
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow
+      - name: Build team profiles
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -ge 10 ]; then S=$((Y+1)); else S=$Y; fi
+          B=https://raw.githubusercontent.com/sportsdataverse/hoopR-mbb-data/main/mbb
+          curl -sfL -o /tmp/sched.parquet "$B/schedules/parquet/mbb_schedule_${S}.parquet"
+          curl -sfL -o /tmp/box.parquet "$B/team_box/parquet/team_box_${S}.parquet"
+          python3 tools/cbb_profiles.py cbb-grades.html /tmp/sched.parquet /tmp/box.parquet cbb-data/profiles.json
+      - name: Commit
+        run: |
+          git config user.name "cbb-profiles-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cbb-data/profiles.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CBB team profiles $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

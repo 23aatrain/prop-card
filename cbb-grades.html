@@ -41,6 +41,23 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{background:var(--card);color:var(--ink);border-color:var(--line);max-width:320px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+/* team profiles (Dec 4 2026): tap a team in the grades table */
+tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
+tr.tr-team:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
+td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card))}
+.tp-in{position:sticky;left:0;padding:14px 12px 16px;display:flex;flex-direction:column;gap:12px;white-space:normal}
+.scroll.tp-on{max-height:none}.tp .scroll{max-height:none}.tp td,.tp th{white-space:normal}.tp td.num,.tp td.r{white-space:nowrap}
+.tp-in th{position:static;cursor:default;background:none}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tp-head .lg{width:44px;height:44px;margin:0;background:#fff;border-radius:50%;padding:4px}
+.tp-head h4{margin:0;font-family:Oswald,sans-serif;font-size:26px;font-weight:600;line-height:1}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.tp-tiles div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.tp-tiles b{display:block;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
+.tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.tp table{font-size:14px}.tp td,.tp th{padding:6px 8px}
+.rk{font-weight:700;font-size:13px}.rk.up{color:var(--good)}.rk.down{color:var(--bad)}
+.tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
+.tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
 .rows .row{display:grid;grid-template-columns:52px minmax(0,1fr) 64px 104px;gap:10px;align-items:center;padding:6px 0;font-size:15px;font-variant-numeric:tabular-nums}
 .track{height:14px;background:var(--line);border-radius:7px;position:relative;overflow:hidden}
 .fill{position:absolute;inset:0 auto 0 0;background:var(--or);border-radius:7px}
@@ -94,7 +111,7 @@ html{scroll-padding-top:20px}
 <p class="mut">Grade = 50 + points better than an average D1 team on a neutral floor: a blend of my stats model and Torvik's T-Rank weighted by month (Torvik gets more weight in November, December and March, my model in January and February), like the CFB grades blend outside ratings. Gap between two grades is the spread; add home court for true road games.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search team" aria-label="Search team"><select id="cf" aria-label="Conference"></select></div>
 <div class="scroll"><table><thead><tr><th class="r" data-k="r">#</th><th data-k="t">Team</th><th class="hide-s" data-k="c">Conf</th><th class="r" data-k="g">Grade</th><th class="r hide-s" data-k="mi">My model</th><th class="r hide-s" data-k="tv">Torvik</th><th class="r" data-k="o">Off</th><th class="r" data-k="d">Def</th><th class="r hide-s" data-k="p">Tempo</th><th class="r" data-k="w">W-L</th></tr></thead><tbody id="gb"></tbody></table></div>
-<p class="mut">Off/Def = adjusted points scored/allowed per 100 possessions (lower Def is better). Tempo = possessions per 40 minutes. Tap a column to sort.</p>
+<p class="mut">Off/Def = adjusted points scored/allowed per 100 possessions (lower Def is better). Tempo = possessions per 40 minutes. Tap a column to sort. <b>Tap a team for its profile</b>: season stats and ranks, records, schedule strength, results, upcoming games with the model’s line, and its bracket outlook.</p>
 </div></section>
 
 <section class="band" id="backtest" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
@@ -477,9 +494,73 @@ cf.innerHTML='<option value="">All conferences</option>'+[...new Set(G.map(x=>x.
 let sk='r',sd=1;
 function grades(){const s=q.value.toLowerCase(),c=cf.value;
  const r=G.filter(x=>(!c||x.c===c)&&(!s||x.t.toLowerCase().includes(s))).sort((a,b)=>{const A=sk==='w'?a.w-a.l:a[sk],B=sk==='w'?b.w-b.l:b[sk];return (A>B?1:A<B?-1:0)*sd});
- document.getElementById('gb').innerHTML=r.map(x=>`<tr><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b></td><td class="hide-s">${esc(x.c)}</td><td class="r gr"><span class="bar" style="width:${Math.max(4,(x.g-25)*1.3)}px"></span>${x.g.toFixed(1)}</td><td class="r hide-s">${x.mi.toFixed(1)}</td><td class="r hide-s">${x.tv==null?'–':x.tv.toFixed(1)}</td><td class="r">${x.o.toFixed(1)}</td><td class="r">${x.d.toFixed(1)}</td><td class="r hide-s">${x.p.toFixed(1)}</td><td class="r">${x.w}-${x.l}</td></tr>`).join('')}
+ document.getElementById('gb').innerHTML=r.map(x=>`<tr class="tr-team" data-key="${esc(x.t)}" tabindex="0" aria-expanded="false"><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b></td><td class="hide-s">${esc(x.c)}</td><td class="r gr"><span class="bar" style="width:${Math.max(4,(x.g-25)*1.3)}px"></span>${x.g.toFixed(1)}</td><td class="r hide-s">${x.mi.toFixed(1)}</td><td class="r hide-s">${x.tv==null?'–':x.tv.toFixed(1)}</td><td class="r">${x.o.toFixed(1)}</td><td class="r">${x.d.toFixed(1)}</td><td class="r hide-s">${x.p.toFixed(1)}</td><td class="r">${x.w}-${x.l}</td></tr>`).join('');tpReopen()}
 document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=sk===k?-sd:(k==='t'||k==='c'||k==='r'||k==='d'?1:-1);sk=k;grades()}));
+// ---------- TEAM PROFILES (Aidan, Dec 4 2026: "add team profiles for CBB similar to what we have for NFL") ----------
+// Tap a team row: its profile opens underneath, like the NFL team panel. Season stats, records and schedule come from
+// cbb-data/profiles.json (GitHub Action cbb-profiles.yml, tools/cbb_profiles.py, ESPN box scores via hoopR, rebuilt every morning
+// after the grades); the model line / win % on upcoming games use today's grades above; bracket outlook from cbb-data/bracket.json.
+let TP_OPEN=null,TP=null,TPB=null,TP_LOADING=null;
+const ordn=n=>n==null?'–':n+(['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+const NT=G.length, rkO=Object.fromEntries(G.slice().sort((a,b)=>b.o-a.o).map((x,i)=>[x.t,i+1])), rkD=Object.fromEntries(G.slice().sort((a,b)=>a.d-b.d).map((x,i)=>[x.t,i+1]));
+const rkc=r=>r==null?'':r<=50?'up':r>NT-50?'down':'';
+const PHI=x=>{const t=1/(1+0.2316419*Math.abs(x)),d=0.3989423*Math.exp(-x*x/2),q=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>=0?1-q:q};
+const pc=v=>(100*v).toFixed(1)+'%';
+const TP_ROWS=[['eff','Points per 100 possessions',v=>v.toFixed(1)],['ppg','Points per game',v=>v.toFixed(1)],['efg','Effective FG%',pc],['tov','Turnover rate',pc],
+ ['orb','Offensive rebound rate',pc],['ftr','Free throw rate (FTA/FGA)',pc],['fg3','3-point %',pc],['fg2','2-point %',pc],['ft','Free throw %',pc],
+ ['r3','3-point attempt rate',pc],['ast','Assisted baskets',pc],['stl','Steal rate',pc],['blk','Block rate',pc]];
+const tpCell=u=>{if(!u||u[0]==null)return '<td class="r"></td>';return `<td class="r num">${'%F%'} <b class="rk ${rkc(u[1])}">${ordn(u[1])}</b>${u[2]!=null&&u[2]!==u[1]?`<br><span class="mut" style="font-size:12px">adj ${ordn(u[2])}</span>`:''}</td>`};
+function tpStats(P){if(!P.off)return '<p class="mut">No box-score stats for this team yet.</p>';
+ const rows=TP_ROWS.map(([k,l,f])=>{const o=P.off[k],d=P.def[k];if(!o&&!d)return '';const cell=u=>u&&u[0]!=null?tpCell(u).replace('%F%',f(u[0])):'<td class="r mut">–</td>';
+  return `<tr><th>${l}</th>${cell(o)}${cell(d)}</tr>`}).join('');
+ return `<div class="scroll s2"><table><thead><tr><th></th><th class="r">Offense · rank</th><th class="r">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>`}
+const rec=a=>a&&(a[0]+a[1])?`${a[0]}-${a[1]}`:'0-0';
+const haTxt=h=>h==='N'?'vs':h, siteW=h=>h==='N'?' <span class="mut">(N)</span>':'';
+function modelVs(t,opp,ha,st){const a=byT[t],b=byT[opp];if(!a||!b)return null;
+ // same game on the slate: use the morning run's model line (its home/neutral check included)
+ const u=U.find(x=>((x.h===t&&x.a===opp)||(x.h===opp&&x.a===t))&&(!st||!x.st||x.st.slice(0,10)===st.slice(0,10)));
+ let m;if(u&&typeof u.ln==='number'){m=u.h===t?-u.ln:u.ln}else{m=a.g-b.g+(ha==='vs'?H:ha==='@'?-H:0)}
+ return {m,p:PHI(m/10.5)}}
+function tpBracket(t){if(!TPB)return '';let e=null,reg=null;
+ for(const r of TPB.regions||[])for(const sl of r.slots||[]){if(sl.team===t){e=sl;reg=r.name}for(const f of sl.ff||[])if(f.team===t){e=f;reg=r.name}}
+ if(!e)e=(TPB.odds||[]).find(x=>x.team===t);
+ if(!e)return `<p class="mut" style="margin:0">Bracketology: not in the projected field or the bubble today. <a href="cbb-bracket.html">See the bracket</a></p>`;
+ const sd=e.seed?`${e.seed} seed${reg?' · '+esc(reg):''}`:'Not in the projected field';
+ return `<div class="tp-tiles"><div><b>${esc(sd)}</b><span>Projected (<a href="cbb-bracket.html">bracket</a>)</span></div>${e.p_in!=null?`<div><b>${e.p_in.toFixed(e.p_in>=99.95?0:1)}%</b><span>Makes the tournament</span></div>`:''}${e.proj_w!=null?`<div><b>${Math.round(e.proj_w)}-${Math.round(e.proj_l)}</b><span>Projected record</span></div>`:''}${e.avg_seed!=null?`<div><b>${e.avg_seed.toFixed(1)}</b><span>Average seed</span></div>`:''}${e.f4!=null?`<div><b>${e.f4.toFixed(1)}%</b><span>Final Four</span></div>`:''}${e.champ!=null?`<div><b>${e.champ.toFixed(1)}%</b><span>Wins it all</span></div>`:''}</div>`}
+function tpPanel(t){const g=byT[t];if(!g)return '';
+ const P=TP&&TP.teams&&TP.teams[t];
+ let h=`<div class="tp-head">${lg(t)}<h4>${esc(t)}</h4><span>Grade <b>${g.g.toFixed(1)}</b> (#${g.r}) · ${esc(g.c)} · ${g.w}-${g.l}${P&&P.streak?` · ${esc(P.streak)}`:''}</span><span class="mut">My model ${g.mi.toFixed(1)} · Torvik ${g.tv==null?'–':g.tv.toFixed(1)}</span></div>`;
+ h+=`<div class="tp-tiles"><div><b class="rk ${rkc(rkO[t])}" style="font-size:22px">${ordn(rkO[t])}</b><span>Offense (adj ${g.o.toFixed(1)})</span></div><div><b class="rk ${rkc(rkD[t])}" style="font-size:22px">${ordn(rkD[t])}</b><span>Defense (adj ${g.d.toFixed(1)})</span></div>${P&&P.tempo?`<div><b>${P.tempo[0].toFixed(1)}</b><span>Tempo, ${ordn(P.tempo[1])} fastest</span></div>`:''}${P&&P.sos!=null?`<div><b>${ordn(P.sos_rank)}</b><span>Schedule so far (avg opp ${P.sos.toFixed(1)})</span></div>`:''}${P&&P.rsos!=null?`<div><b>${ordn(P.rsos_rank)}</b><span>Schedule left (avg opp ${P.rsos.toFixed(1)})</span></div>`:''}${P&&P.place?`<div><b>${ordn(P.place[0])}</b><span>in the ${esc(g.c)} (${rec(P.conf)})</span></div>`:''}</div>`;
+ if(!P)return h+(TP_LOADING?'<p class="mut">Loading stats and schedule…</p>':'<p class="mut">Stats and schedule aren’t available right now.</p>');
+ h+=`<h5>Records</h5><div class="tp-tiles">${[['Home',P.home],['Away',P.away],['Neutral',P.neu],['Last 10',P.l10],['Vs top 50',P.top50],['Vs top 100',P.top100]].map(([l,a])=>`<div><b>${rec(a)}</b><span>${l}</span></div>`).join('')}</div>`;
+ h+=`<h5>Season stats</h5>${tpStats(P)}`;
+ h+=`<h5>Bracket outlook</h5>${tpBracket(t)}`;
+ const nx=P.next.filter(x=>!x[0]||new Date(x[0]).getTime()>Date.now()-3*3600e3).slice(0,12);
+ const up=nx.length?`<div class="scroll s2"><table><thead><tr><th>Date (ET)</th><th>Opponent</th><th class="r">Model line</th><th class="r">Win %</th></tr></thead><tbody>${nx.map(([st,o,ha,note])=>{const mv=modelVs(t,o,ha,st),ob=byT[o],when=new Date(st).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+   return `<tr><td>${esc(when)}${note?`<br><span class="mut" style="font-size:12px">${esc(note)}</span>`:''}</td><td>${haTxt(ha)} ${lg(o)}${esc(o)}${ob?` <span class="mut">#${ob.r}</span>`:' <span class="mut">(non-D1)</span>'}${siteW(ha)}</td><td class="r num">${mv?esc(ln(-Math.round(mv.m*2)/2)):'–'}</td><td class="r num">${mv?Math.min(99,Math.max(1,Math.round(mv.p*100)))+'%':''}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No games left on the schedule.</p>';
+ const lgx=P.log.slice().reverse();
+ const res=lgx.length?`<div class="scroll s2"><table><thead><tr><th>Date</th><th>Opponent</th><th>Result</th></tr></thead><tbody>${lgx.map(([d,o,ha,r,pf,pa,note])=>{const ob=byT[o];return `<tr><td>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td>${haTxt(ha)} ${lg(o)}${esc(o)}${ob?` <span class="mut">#${ob.r}</span>`:' <span class="mut">(non-D1)</span>'}${siteW(ha)}${note?`<br><span class="mut" style="font-size:12px">${esc(note)}</span>`:''}</td><td><span class="${r}">${r}</span> ${pf}-${pa}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No games played yet.</p>';
+ h+=`<div class="tp-cols"><div><h5>Upcoming</h5>${up}</div><div><h5>Results</h5>${res}</div></div>`;
+ h+=`<p class="mut" style="margin:0;font-size:13px">Season stats from ESPN box scores (every game, non-D1 opponents included), updated ${esc(TP.updated)}. Ranks are out of ${NT}, 1st = best (green = top 50, red = bottom 50); for defense, 1st = allows the least or forces the most. <i>adj</i> = rank after adjusting for the opponents faced. 3-point attempt rate and tempo are style, not good or bad (1st = most). Turnover, steal and offensive rebound rates are per possession or chance; block rate is per opponent 2-point try; assisted baskets = share of made shots with an assist. Schedule strength = average grade of the D1 opponents (1st = hardest). Top 50/100 = by today’s grade. Model line and win % are from today’s grades with home court ${H.toFixed(1)} points (the morning run’s line when the game is on the slate); win % uses a 10.5-point game-to-game spread.</p>`;
+ return h}
+async function tpLoad(){if(TP||TP_LOADING)return TP_LOADING;const v=Math.floor(Date.now()/3e5);
+ TP_LOADING=Promise.all([fetch('cbb-data/profiles.json?t='+v).then(r=>r.ok?r.json():null).catch(()=>null),fetch('cbb-data/bracket.json?t='+v).then(r=>r.ok?r.json():null).catch(()=>null)])
+  .then(([p,b])=>{TP=p;TPB=b;TP_LOADING=null;tpReopen()});return TP_LOADING}
+function tpOpen(t,keep){const tb=document.getElementById('gb');
+ tb.querySelectorAll('tr.tp-row').forEach(r=>r.remove());tb.closest('.scroll').classList.remove('tp-on');tb.querySelectorAll('tr.tr-team.open').forEach(r=>{r.classList.remove('open');r.setAttribute('aria-expanded','false')});
+ if(!keep&&TP_OPEN===t){TP_OPEN=null;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}return}
+ const tr=[...tb.querySelectorAll('tr.tr-team')].find(r=>r.dataset.key===t);if(!tr){if(!keep)TP_OPEN=null;return}
+ TP_OPEN=t;tr.classList.add('open');tr.setAttribute('aria-expanded','true');
+ try{history.replaceState(null,'','#team='+encodeURIComponent(t))}catch(e){}
+ const row=document.createElement('tr');row.className='tp-row';const vis=tb.closest('.scroll').clientWidth-2;
+ tb.closest('.scroll').classList.add('tp-on');row.innerHTML=`<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${tpPanel(t)}</div></td>`;tr.after(row);
+ if(!TP)tpLoad()}
+function tpReopen(){if(TP_OPEN)tpOpen(TP_OPEN,true)}
+document.getElementById('gb').addEventListener('click',e=>{if(e.target.closest('a'))return;const tr=e.target.closest('tr.tr-team');if(!tr)return;tpOpen(tr.dataset.key);if(tr.classList.contains('open')){const y=tr.getBoundingClientRect().top;if(y<60||y>innerHeight*.6)tr.scrollIntoView({block:'start',behavior:'smooth'})}});
+document.getElementById('gb').addEventListener('keydown',e=>{const tr=e.target.closest('tr.tr-team');if(tr&&e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tpOpen(tr.dataset.key)}});
 q.addEventListener('input',grades);cf.addEventListener('input',grades);grades();
+// open a team from a link (cbb-grades.html#team=Houston)
+{const m=/#team=([^&]+)/.exec(location.hash);if(m){const t=decodeURIComponent(m[1]);if(byT[t]){TP_OPEN=null;tpOpen(t);setTimeout(()=>{const r=document.querySelector('tr.tr-team.open');if(r)r.scrollIntoView({block:'start'})},50)}}}
 // backtest
 const rows=a=>a.map(x=>`<div class="row"><span class="num">${x.edge}</span><span class="track"><span class="fill" style="width:${(x.pct-40)/30*100}%"></span><span class="be" style="left:${(52.4-40)/30*100}%"></span></span><span class="r ${x.pct>=52.4?'pos':'neg'}">${x.pct.toFixed(1)}%</span><span class="r mut">${x.n.toLocaleString()} · ${f1(x.units)}u</span></div>`).join('');
 document.getElementById('ro').innerHTML=rows(D.b.open_all);

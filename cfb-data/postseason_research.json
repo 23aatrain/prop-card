@@ -1,0 +1,27 @@
+{
+ "built": "2026-12-04",
+ "first_half_unders_bowls": {
+  "real_lines": "2024-25 bowls + CFP, Action Network open and consensus close (91 games)",
+  "unders_vs_close_1h": "48-41 (53.9%)", "by_season": {"2024": "20-25", "2025": "28-16"},
+  "bowls_only": "36-31", "cfp_only": "12-10",
+  "first_half_share_of_points": {"priced": 0.496, "actual": 0.475},
+  "proxy_2023_25": "54-55 using half the full-game closing total as the 1H line",
+  "verdict": "not proven: one good season, one losing season; paper-track, don't bet"
+ },
+ "bowl_absences": {
+  "games": "2024-25 bowls + CFP with opening lines (88)",
+  "line_move_per_absence": {"per_offensive_share": 7.0, "per_defensive_share": 5.2, "per_starting_qb": 3.8},
+  "healthier_side_absence_gap_0.25": {"at_open": "19-6", "at_close": "13-12"},
+  "fade_team_missing_starting_qb": {"at_open": "14-6", "at_close": "10-10"},
+  "closing_line_2023_25": "betting the healthier side at the close: 30-26 (gap 0.2+), not significant",
+  "verdict": "the market prices opt-outs by the close; the value is betting before the line moves (tools/cfb_optouts.py)"
+ },
+ "cfp": {
+  "games": "52 CFP games 2014-2025 with closing lines",
+  "favorites_ats": "29-23", "favorites_7plus_ats": "16-9", "favorites_under_7_ats": "13-14",
+  "fpi_side_gap_3plus": "9-13 (FPI ratings lose to the CFP line)",
+  "team_model_gap_3plus_2023_25": "6-6",
+  "12_team_quarterfinal_bye_teams": {"ats": "2-6", "su": "1-7", "avg_vs_line": -6.8},
+  "verdict": "rating-model gaps haven't beaten CFP lines; the only patterns are small samples (bye-team rust, big favorites)"
+ }
+}

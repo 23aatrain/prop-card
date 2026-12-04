@@ -151,6 +151,36 @@ def main(sin, sout):
                 f"Small backtest: healthier side 19-6 at the open in 2024-25 bowls (13-12 at the close); speed is the edge. {PAGE}")
         if post(hook, text):
             st['alerts'].append(dict(key=g['key'], side=side, line=side_line, left=round(left, 1), est_home=eh, est_away=ea, at=now.isoformat(timespec='minutes')))
+    # ---- closing lines (last pre-kickoff consensus), alert grading, CFP trend paper tracks
+    st.setdefault('close', {}); st.setdefault('cfp_trends', {})
+    for g in games:
+        if g['ko'] > now and g['cur'] is not None: st['close'][g['key']] = g['cur']
+    final = {f"{r['start_date'][:10]}|{r['away_team']}|{r['home_team']}": float(r['home_points']) - float(r['away_points'])
+             for r in post_games if r['completed'].lower() == 'true' and r['home_points'] not in ('', 'NA')}
+    for a in st['alerts']:
+        if a.get('result') or a['key'] not in final: continue
+        d, aw, hm = a['key'].split('|'); m = final[a['key']] if a['side'] == hm else -final[a['key']]
+        a['result'] = 'W' if m + a['line'] > 0 else 'L' if m + a['line'] < 0 else 'P'
+        c = st['close'].get(a['key'])
+        if c is not None: a['close'] = c if a['side'] == hm else -c; a['clv'] = round(a['line'] - a['close'], 1)
+    gr = [a for a in st['alerts'] if a.get('result')]
+    st['alert_record'] = dict(w=sum(a['result'] == 'W' for a in gr), l=sum(a['result'] == 'L' for a in gr), p=sum(a['result'] == 'P' for a in gr),
+                              avg_clv=round(sum(a.get('clv', 0) for a in gr) / len(gr), 2) if gr else None)
+    r1 = {r['home_team'] for r in post_games if 'First Round' in (r.get('notes') or '')} | {r['away_team'] for r in post_games if 'First Round' in (r.get('notes') or '')}
+    for r in post_games:
+        notes = r.get('notes') or ''
+        if not re.search('Playoff|CFP', notes): continue
+        k = f"{r['start_date'][:10]}|{r['away_team']}|{r['home_team']}"; c = st['close'].get(k)
+        if c is None: continue
+        bets = []
+        if 'Quarterfinal' in notes:
+            bye = [x for x in (r['home_team'], r['away_team']) if x not in r1]
+            if len(bye) == 1: bets.append(('fade bye team', r['away_team'] if bye[0] == r['home_team'] else r['home_team']))
+        if abs(c) >= 7: bets.append(('favorite 7+', r['home_team'] if c < 0 else r['away_team']))
+        for trend, side in bets:
+            e = st['cfp_trends'].setdefault(f'{k}|{trend}', dict(trend=trend, side=side, line=(c if side == r['home_team'] else -c)))
+            if k in final and not e.get('result'):
+                m = final[k] if side == r['home_team'] else -final[k]; e['result'] = 'W' if m + e['line'] > 0 else 'L' if m + e['line'] < 0 else 'P'
     st['updated'] = now.isoformat(timespec='minutes')
     json.dump(st, open(sout, 'w'), indent=1)
     print(f"{len(games)} postseason games on the board, {len(upcoming)} not played, {len(ab)} absences, {len(st['alerts'])} alerts so far; 1H paper {st['paper_1h_record']}")

@@ -196,6 +196,7 @@ function nameMatch(t, name){
 }
 const etDate = off => { const p = new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now() + off*86400000)); const g = t => p.find(x=>x.type===t).value; return g('year')+g('month')+g('day'); };
 const modeOf = arr => { const c = new Map(); arr.forEach(v => c.set(v, (c.get(v)||0)+1)); return [...c.entries()].sort((a,b)=>b[1]-a[1] || a[0]-b[0])[0]?.[0]; };
+const capGrade = (gr, m) => m && m.cap && gr && 'ABCD'.indexOf(gr) < 'ABCD'.indexOf(m.cap) ? m.cap : gr;   // Dec 4 2026: bowl games / weeks 1-7 are information only (tools/cfb_post.py)
 const SPR = g => g >= 7 ? 'A' : g >= 5 ? 'B' : g >= 3 ? 'C' : 'D', TOT = g => g >= 10 ? 'A' : g >= 7 ? 'B' : g >= 4 ? 'C' : 'D';
 const PHI = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2),
   q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x >= 0 ? 1 - q : q; };
@@ -244,9 +245,9 @@ function buildRows(){
         const team = homeSide ? m.home : m.away, line = homeSide ? mk : -mk;
         const slSame = m.sl_home != null && gap > 0 && m.sl_home !== mk && (m.sl_home < mk) === homeSide;
         const ph = PHI(-m.model_home / SD_MARGIN);
-        W.push({ homeSide, matchup: mu, m, date: lv ? lv.start : '', started: lv && lv.started, live: !!(lv && lv.home != null), grade: gap > 0 ? SPR(gap) : 'D', tue_grade: m.grade || '',
+        W.push({ homeSide, matchup: mu, m, date: lv ? lv.start : '', started: lv && lv.started, live: !!(lv && lv.home != null), grade: gap > 0 ? capGrade(SPR(gap), m) : 'D', tue_grade: m.grade || '',
           bet: gap > 0 ? spr(team, line) : '', side_win: (homeSide ? ph : 1 - ph) * 100, ph, gap, mk, model: m.model_home, tue: m.tue_home,
-          moved: m.tue_home != null && mk !== m.tue_home ? r1(mk - m.tue_home) : null, sl: m.sl_home, sl_agrees: slSame ? 'Yes' : 'No', qb_note: b.qb_note || '' });
+          moved: m.tue_home != null && mk !== m.tue_home ? r1(mk - m.tue_home) : null, sl: m.sl_home, sl_agrees: slSame ? 'Yes' : 'No', qb_note: [b.qb_note, m.rule].filter(Boolean).join('; ') });
       }
     }
     if (m.model_total != null){

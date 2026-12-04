@@ -49,6 +49,10 @@ for r in L.itertuples():
     games.append(dict(
         away=r.away, home=r.home,
         grade=B.loc[r.matchup, 'grade'] if r.matchup in B.index else None,
+        # Dec 4 2026: bet rules from tools/cfb_post.py (bowl games and weeks 1-7 are information only): the pages
+        # cap the live grade at `cap` and show `rule`
+        cap='C' if r.matchup in B.index and 'rule' in B.columns and isinstance(B.loc[r.matchup, 'rule'], str) and B.loc[r.matchup, 'rule'] else None,
+        rule=(B.loc[r.matchup, 'rule'] if r.matchup in B.index and 'rule' in B.columns and isinstance(B.loc[r.matchup, 'rule'], str) else '') or '',
         model_home=home_val(r.model_spread, r.home),
         sl_home=round(-(float(s.ph) - float(s.pa)), 1) if s is not None else None,
         tue_home=home_val(r.spread, r.home) if TUE else o.get('tue_home'),

@@ -1030,6 +1030,7 @@ const GRADE_CUT = { ncaaf: { spread: [7, 5, 3], total: [10, 7, 4] }, nfl: { spre
 const betGrade = (league, market, gap, line) => { const c = (GRADE_CUT[league] || {})[market]; if (!c || gap == null || gap <= 0) return '';
   if (league === 'ncaab' && line != null && Math.abs(line) >= 20) return '';
   return gap >= c[0] ? 'A' : gap >= c[1] ? 'B' : gap >= c[2] ? 'C' : 'D'; };
+const capGrade = (gr, m) => m && m.cap && gr && 'ABCD'.indexOf(gr) < 'ABCD'.indexOf(m.cap) ? m.cap : gr;   // Dec 4 2026: bowl games / weeks 1-7 are information only (tools/cfb_post.py)
 const grChip = g => g ? `<span class="gr ${g}" title="Model grade ${g} (same scale as your Team Grades page)">${g}</span>` : '';
 const lineLabel = lg => lg === 'ncaaf' ? 'Tuesday' : 'at model run';
 const nn = s => norm(String(s||'').replace(/['’.]/g,''));
@@ -1091,7 +1092,7 @@ function modelGame(g, m, league){
   const c = consensus(g), rows = [], leans = [];
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
   const agree = (same, gap) => gap < 0.5 || same == null ? '' : same ? '<span class="mt-ok">SportsLine agrees</span>' : '<span class="anti">SportsLine disagrees</span>';
-  const lean = (lbl, txt, gap, extra) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(betGrade(league, lbl.toLowerCase(), gap, lbl === 'Spread' ? consensus(g).home : null))}<span class="${gap >= 3 ? 'mt-pick flag' : 'mt-pick'}">${txt}</span><span class="mt-gap${gap >= 3 ? ' big' : ''}">gap ${gap.toFixed(1)}</span>${extra.filter(Boolean).map(x=>`<span class="mt-note">${x}</span>`).join('')}</div>`;
+  const lean = (lbl, txt, gap, extra) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(lbl === 'Spread' ? capGrade(betGrade(league, 'spread', gap, consensus(g).home), m) : betGrade(league, lbl.toLowerCase(), gap, null))}<span class="${gap >= 3 ? 'mt-pick flag' : 'mt-pick'}">${txt}</span><span class="mt-gap${gap >= 3 ? ' big' : ''}">gap ${gap.toFixed(1)}</span>${extra.filter(Boolean).map(x=>`<span class="mt-note">${x}</span>`).join('')}</div>`;
   if (c.home != null && m.model_home != null){
     const diff = c.home - m.model_home;                       // >0: market has home less favored than model -> home is the model side
     const side = diff > 0 ? home : away, sideLine = diff > 0 ? c.home : -c.home, gap = Math.abs(diff);
@@ -1297,7 +1298,7 @@ function modelBet(g, m, bet, league){
   if (bet.market === 'spread'){
     const fair = bet.side === g.home_team_id ? m.model_home : -m.model_home;    // model's line for the bet team
     const edge = bet.line - fair, slFair = m.sl_home == null ? null : (bet.side === g.home_team_id ? m.sl_home : -m.sl_home);
-    return `<div class="model">${grChip(betGrade(league, 'spread', edge, bet.line))}Your ${LB} model makes this team ${esc(fmtLine('spread', +fair.toFixed(1)))}${slFair==null?'':` (SportsLine ${esc(fmtLine('spread', slFair))})`}: ` +
+    return `<div class="model">${grChip(capGrade(betGrade(league, 'spread', edge, bet.line), m))}${m.rule ? `<span class="anti">${esc(m.rule)}</span> ` : ''}Your ${LB} model makes this team ${esc(fmtLine('spread', +fair.toFixed(1)))}${slFair==null?'':` (SportsLine ${esc(fmtLine('spread', slFair))})`}: ` +
       (edge >= 0 ? `<span class="${edge>=3?'flag':''}">${edge.toFixed(1)} points of value at ${esc(fmtLine('spread', bet.line))}</span>` : `<span class="anti">${(-edge).toFixed(1)} points against you at ${esc(fmtLine('spread', bet.line))}; the model is on the other side</span>`) +
       (slFair==null ? '' : (bet.line - slFair >= 0 ? ' · SportsLine agrees' : ' · <span class="anti">SportsLine disagrees</span>')) + '</div>';
   }
@@ -1579,7 +1580,7 @@ async function renderGames(){
       const m = MODEL_FILE[lg] && !begun ? findModel(g, lg) : null;
       if (m){ const sg = c.home!=null ? Math.abs(c.home - m.model_home) : 0, tg = c.total!=null && m.model_total!=null ? Math.abs(m.model_total - c.total) : 0;
         // Nov 28 2026: grade A-C shown on the games list (D = no edge, left off)
-        const sgr = betGrade(lg, 'spread', sg, c.home), tgr = betGrade(lg, 'total', tg);
+        const sgr = capGrade(betGrade(lg, 'spread', sg, c.home), m), tgr = betGrade(lg, 'total', tg);
         if (sgr && sgr !== 'D') tags.push(`<span class="tag${sgr === 'A' || sgr === 'B' ? ' good' : ''}">Spread ${grChip(sgr)}gap ${sg.toFixed(1)}</span>`);
         if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`); }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)

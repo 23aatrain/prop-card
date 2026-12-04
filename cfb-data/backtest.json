@@ -1,0 +1,166 @@
+{
+ "built": "2026-12-04",
+ "seasons": [
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "note": "Walk-forward: each season predicted by a model fit only on earlier seasons; stats part of the line only; graded against closing lines.",
+ "mae": {
+  "model": 12.33,
+  "close": 12.03,
+  "games": 2336
+ },
+ "by_gap": {
+  "0-3": {
+   "w": 672,
+   "l": 636,
+   "pct": 51.4
+  },
+  "3-5": {
+   "w": 243,
+   "l": 257,
+   "pct": 48.6
+  },
+  "5-7": {
+   "w": 132,
+   "l": 108,
+   "pct": 55.0
+  },
+  "7-10": {
+   "w": 49,
+   "l": 47,
+   "pct": 51.0
+  },
+  "10-99": {
+   "w": 15,
+   "l": 7,
+   "pct": 68.2
+  }
+ },
+ "by_kind": {
+  "CFP": {
+   "games": 25,
+   "mae_model": 12.13,
+   "mae_close": 11.3,
+   "gap3": {
+    "w": 6,
+    "l": 6,
+    "pct": 50.0
+   },
+   "ab": {
+    "w": 3,
+    "l": 4,
+    "pct": 42.9
+   }
+  },
+  "bowl": {
+   "games": 109,
+   "mae_model": 14.31,
+   "mae_close": 12.39,
+   "gap3": {
+    "w": 32,
+    "l": 47,
+    "pct": 40.5
+   },
+   "ab": {
+    "w": 22,
+    "l": 30,
+    "pct": 42.3
+   }
+  },
+  "conf title": {
+   "games": 28,
+   "mae_model": 13.89,
+   "mae_close": 14.61,
+   "gap3": {
+    "w": 8,
+    "l": 5,
+    "pct": 61.5
+   },
+   "ab": {
+    "w": 3,
+    "l": 2,
+    "pct": 60.0
+   }
+  },
+  "regular": {
+   "games": 2174,
+   "mae_model": 12.21,
+   "mae_close": 11.99,
+   "gap3": {
+    "w": 439,
+    "l": 419,
+    "pct": 51.2
+   },
+   "ab": {
+    "w": 196,
+    "l": 162,
+    "pct": 54.7
+   }
+  }
+ },
+ "regular_ab_by_phase": {
+  "weeks 5-7": {
+   "w": 54,
+   "l": 59,
+   "pct": 47.8
+  },
+  "weeks 8+": {
+   "w": 142,
+   "l": 103,
+   "pct": 58.0
+  }
+ },
+ "regular_ab_by_season": {
+  "2023": {
+   "weeks 5-7": {
+    "w": 21,
+    "l": 12,
+    "pct": 63.6
+   },
+   "weeks 8+": {
+    "w": 45,
+    "l": 31,
+    "pct": 59.2
+   }
+  },
+  "2024": {
+   "weeks 5-7": {
+    "w": 16,
+    "l": 19,
+    "pct": 45.7
+   },
+   "weeks 8+": {
+    "w": 44,
+    "l": 36,
+    "pct": 55.0
+   }
+  },
+  "2025": {
+   "weeks 5-7": {
+    "w": 8,
+    "l": 16,
+    "pct": 33.3
+   },
+   "weeks 8+": {
+    "w": 34,
+    "l": 25,
+    "pct": 57.6
+   }
+  },
+  "2026": {
+   "weeks 5-7": {
+    "w": 9,
+    "l": 12,
+    "pct": 42.9
+   },
+   "weeks 8+": {
+    "w": 19,
+    "l": 11,
+    "pct": 63.3
+   }
+  }
+ }
+}

@@ -12,7 +12,9 @@ seasons, the stats part of the model without FLU/Massey, graded against closing 
   - Bowls other than the CFP: the model missed by 14.3 points a game vs the closing line's 12.4, and its 3+ point
     gaps went 32-47 (40.5%). The market knows about opt-outs, transfers, coaching changes and motivation; the
     model doesn't. So bowl games are information only: grade capped at C.
-  - CFP games: 6-6 on 3+ point gaps (teams don't opt out), so normal grades.
+  - CFP games: the model went 6-6 on 3+ point gaps and ESPN's FPI went 9-13 on CFP gaps of 3+ (2014-2025, 52 games;
+    cfb-data/postseason_research.json), so rating-model gaps haven't beaten CFP lines: information only too (Aidan,
+    Dec 4 2026), grade capped at C.
   - Conference title games: 8-5 on 3+ point gaps, normal grades.
   - Regular season weeks 1-7: A and B gaps went 54-59 (47.8%) in weeks 5-7 and lost in three of four seasons;
     from week 8 on they went 142-103 (58.0%), winning every season. Capped at C through week 7.
@@ -27,6 +29,7 @@ sched = sorted(glob.glob(f'{W}/sched_20*.csv'))[-1]
 s = pd.read_csv(sched, low_memory=False)
 ORDER = 'ABCD'
 BOWL_RULE = 'Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)'
+CFP_RULE = 'CFP game: information only (rating models went 6-6 and 9-13 on CFP gaps of 3+; cfb-data/postseason_research.json)'
 EARLY_RULE = 'Weeks 1-7: information only (A/B gaps went 54-59 in weeks 5-7, 2023-26)'
 
 
@@ -52,6 +55,8 @@ for r, rg in zip(B.itertuples(), raw):
     cap, rule = None, ''
     if kind == 'bowl':
         cap, rule = 'C', BOWL_RULE
+    elif kind == 'CFP':
+        cap, rule = 'C', CFP_RULE
     elif kind == 'regular' and wk is not None and wk <= 7:
         cap, rule = 'C', EARLY_RULE
     g = rg

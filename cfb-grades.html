@@ -88,6 +88,22 @@ details.wk>summary .wkn{font-size:16px}
 details.wk>summary .wks{font-size:13px;color:var(--muted)}
 details.wk>summary .wkp{margin-left:auto;font-size:15px}
 details.wk>.wkb{padding:0 10px 10px}
+/* Team panel (Dec 4 2026): tap a team for its season stats and FBS rankings, like the NFL grades page */
+#gTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+table.stack td.tp{grid-column:1/-1;display:block;min-width:0;max-width:100%} #gTable td.tp .scroll{max-width:100%}
+#gTable td.tp thead{display:table-header-group} #gTable td.tp table{display:table} #gTable td.tp tbody{display:table-row-group}
+#gTable td.tp tr{display:table-row;padding:0} #gTable td.tp td,#gTable td.tp th{display:table-cell;font-size:14px;border-top:1px solid var(--line);padding:5px 6px;white-space:nowrap}
+#gTable td.tp td::before{content:none}
+#gTable td.tp tbody th{white-space:normal;font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;position:static}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
+.tp-head .lg{width:34px;height:34px}
+.tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
+.ov-tiles{grid-template-columns:repeat(3,minmax(0,150px));margin:0 0 8px}
+table.ts{max-width:560px} table.ts .rk{display:inline-block;min-width:3.4em;text-align:right}
+.tp h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+@media (max-width:480px){#gTable td.tp td,#gTable td.tp th{font-size:12.5px;padding:4px 3px} #gTable td.tp tbody th{font-size:12.5px;width:34%} table.ts .rk{min-width:2.9em} .ov-tiles .tile b{font-size:24px}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -111,6 +127,7 @@ details.wk>.wkb{padding:0 10px 10px}
 
   <section class="card" id="p-grades" style="margin-top:14px">
     <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or coach" aria-label="Search"><select id="conf" aria-label="Conference"><option value="">All conferences</option></select><span class="hint" id="gCount"></span></div>
+    <p class="hint" style="margin:-4px 0 8px">Tap a team for its season stats and rankings, offense and defense.</p>
     <div class="scroll"><table id="gTable"></table></div>
   </section>
   <p class="hint" id="foot"></p>
@@ -136,7 +153,7 @@ const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
 const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
 
 // ---------- sortable table ----------
-function table(el, cols, rows, sortKey, desc){
+function table(el, cols, rows, sortKey, desc, rowKey, onDraw){
   let key = sortKey, d = desc;
   const box = el.parentElement;
   let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
@@ -149,10 +166,11 @@ function table(el, cols, rows, sortKey, desc){
     const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
       const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
     el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
-      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      <tbody>${sorted.map(r=>`<tr${rowKey ? ` class="tr-team" tabindex="0" aria-expanded="false" data-key="${esc(r[rowKey])}"` : ''}>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
     sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
     fit(el);
+    if (onDraw) onDraw();
   };
   el._fit = () => fit(el);
   draw();
@@ -182,7 +200,54 @@ function drawGrades(){
     {k:'sp_rank',h:'SP+',n:1}, {k:'sagarin_rank',h:'Sagarin',n:1}, {k:'massey_rank',h:'Massey',n:1}, {k:'flu_rank',h:'FLU',n:1},
     {k:'talent_rank',h:'Talent',n:1}, {k:'returning_pct',h:'Ret %',n:1}, {k:'off_success_pct',h:'Off SR',n:1}, {k:'def_success_pct',h:'Def SR',n:1},
     {k:'to_margin_per_game',h:'TO/g',n:1}, {k:'coach',h:'Coach',f:r=>`${esc(r.coach)} <span class="hint">yr ${esc(r.coach_year)}</span>`}
-  ], rows, 'rank', false);
+  ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
+}
+// ---------- Team panel (Aidan, Dec 4 2026: team profiles like the NFL grades page) ----------
+// cfb-data/team_stats.json, built by tools/build_cfb_team_stats.py from cfbfastR play-by-play: offense and defense (what it
+// allowed), each ranked among FBS teams with 1 = best; "adj" = rank after adjusting for the opponents faced.
+let OPEN_TEAM = null, TS = null;
+const ordn = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+const pc1 = v => (100*v).toFixed(1) + '%', ep3 = v => (v>0?'+':'') + v.toFixed(3);
+const TS_ROWS = [
+  ['ppg', 'Points per game', v => v.toFixed(1)], ['ypp', 'Yards per play', v => v.toFixed(2)], ['epa', 'EPA per play', ep3],
+  ['rush_epa', 'Rushing EPA per play', ep3], ['pass_epa', 'Passing EPA per dropback', ep3], ['sr', 'Success rate', pc1],
+  ['third', '3rd-down conversions', pc1], ['expl', 'Explosive plays', pc1], ['stuff', 'Runs stuffed', pc1],
+  ['sack_rate', 'Sack rate', pc1], ['to_pg', 'Turnovers per game', v => v.toFixed(2)], ['plays', 'Plays per game', v => v.toFixed(1)], ['pass_rate', 'Pass rate', pc1]
+];
+const rkCls = r => { const n = (TS && TS.n_teams) || 136; return r <= 25 ? 'up' : r > n - 25 ? 'down' : ''; };
+const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
+  if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
+  return `<td class="n">${f(u.v)} <b class="rk ${rkCls(u.rank)}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
+function stTable(st){
+  if (!st) return '';
+  const yd = v => v.toFixed(1) + ' yds';
+  const R = [['fg_pct', 'Field goals', v => pc1(v) + (st.fga != null ? ` <span class="hint">(${st.fga} att${st.fg50 ? ', 50+: ' + esc(st.fg50) : ''})</span>` : '')],
+    ['punt_net', 'Net punt', yd], ['kr_avg', 'Kick return avg', yd], ['pr_avg', 'Punt return avg', yd],
+    ['kr_allowed', 'Kick return avg allowed', yd], ['pr_allowed', 'Punt return avg allowed', yd]];
+  return `<h3>Special teams</h3><div class="scroll"><table class="ts"><tbody>${R.filter(([k]) => st[k]).map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(st[k], f)}</tr>`).join('')}</tbody></table></div>`;
+}
+function teamPanel(team){
+  const g = G.find(r => r.team === team); if (!g) return '';
+  const rk = (k, l) => num(g[k]) != null ? `${l} ${esc(g[k])}` : '';
+  let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · ${esc(g.conference)} · ${esc(g.coach)} <span class="hint">yr ${esc(g.coach_year)}</span></span>
+    <span class="hint">${[rk('sp_rank','SP+'), rk('sagarin_rank','Sagarin'), rk('massey_rank','Massey'), rk('flu_rank','FLU'), rk('talent_rank','talent'), num(g.returning_pct) != null ? `${esc(g.returning_pct)}% returning` : '', num(g.home_edge) != null ? `home edge ${esc(g.home_edge)}` : ''].filter(Boolean).join(' · ')}</span></div>`;
+  const ts = TS && TS.teams && TS.teams[team];
+  if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
+  if (ts.overall){ const ov = ts.overall;
+    h += `<div class="tiles ov-tiles"><div class="tile"><b class="${rkCls(ov.off)}">${ordn(ov.off)}</b><span>Overall offense</span></div><div class="tile"><b class="${rkCls(ov.def)}">${ordn(ov.def)}</b><span>Overall defense</span></div><div class="tile"><b>${esc(ts.gp)}</b><span>Games</span></div></div>`; }
+  const rows = TS_ROWS.map(([k, lbl, f]) => { const o = ts.off && ts.off[k], d = ts.def && ts.def[k];
+    return `<tr><th>${lbl}</th>${tsCell(o, f)}${tsCell(d, f)}</tr>`; }).join('');
+  return h + `<div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>${stTable(ts.st)}
+    <p class="hint" style="margin:6px 0 0">${esc(TS.season)} season through week ${esc(TS.through_week)}, ${esc(ts.gp)} games. Ranks are among ${esc(TS.n_teams)} FBS teams (1 = best); raw numbers count every game, FCS opponents included. Defense = what it allowed. Overall = EPA per play adjusted for the opponents faced. Explosive = a run of 10+ yards or a pass of 20+.</p>`;
+}
+function openTeam(team, keep){
+  const tb = $('#gTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_TEAM === team){ OPEN_TEAM = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_TEAM = null; return; }
+  OPEN_TEAM = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}">${teamPanel(team)}</td>`; tr.after(row);
 }
 // ---------- live lines (Nov 27 2026, Aidan): the This week and Over/unders tabs use the live market line, like the Line Shop ----------
 // Action Network's public odds; the market line is the most common one at FanDuel, BetMGM, Caesars and Fanatics (as in the Line Shop).
@@ -397,6 +462,7 @@ async function init(){
     try{ GD = await (await fetch(GD_URL + '?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ GD = { games: [] }; }
     meta = await (await fetch('cfb-data/meta.json?t=' + Date.now())).json();
     try{ LOGO = await (await fetch('cfb-data/logos.json')).json(); }catch(e){}
+    try{ TS = await (await fetch('cfb-data/team_stats.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ TS = null; }
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
   $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
   $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;
@@ -406,6 +472,8 @@ async function init(){
   $('#cAway').innerHTML = opts; $('#cHome').innerHTML = opts; $('#cAway').value = 'Clemson'; $('#cHome').value = 'Duke';
   ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
   $('#q').addEventListener('input', drawGrades); $('#conf').addEventListener('change', drawGrades);
+  $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
+  $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
   }
   buildRows(); drawCalc(); drawGrades(); drawSpreads(); drawTotals(); drawModel(); drawMine();
   liveRefresh();

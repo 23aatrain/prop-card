@@ -247,7 +247,9 @@ function renderTV() {
   $('tvNote').textContent = [T.radio, T.src].filter(Boolean).join(' · ');
 }
 function renderWatch() {
-  const W = WATCH && WATCH.event === S.ev.name ? WATCH : null; $('watchBlk').hidden = !W; if (!W) return;
+  // Players to watch is a pre-tournament list: hide it once anyone has teed off (Aidan, Dec 4 2026)
+  const begun = S.R > 1 || S.players.some((p) => p.state !== 'pre' || p.total != null);
+  const W = !begun && WATCH && WATCH.event === S.ev.name ? WATCH : null; $('watchBlk').hidden = !W; if (!W) return;
   $('watchSub').textContent = 'posted ' + W.posted; $('watchNote').textContent = W.note;
   $('watch').innerHTML = W.players.map((w) => {
     const p = S.players.find((x) => x.key === nkey(w.name)), st = p ? (p.state === 'pre' && p.total == null ? [['–', 'Pos'], [etTime(p.tee).replace(' ET', ''), 'Tee time']] : [[p.pos, 'Pos'], [par(p.total), 'Total'], [p.state === 'pre' ? '–' : par(p.today), 'Today'], [p.state === 'pre' ? '–' : p.thru >= 18 ? 'F' : p.thru, 'Thru']]) : [['–', 'Not in field']];

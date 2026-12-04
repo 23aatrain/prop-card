@@ -1,0 +1,160 @@
+"""Discord alerts for bowl opt-out edges, plus the first-half-unders paper tracker (Aidan, Dec 4 2026: "take advantage of
+the opt outs"; "Can we set it up on GitHub?").
+
+Every 10 minutes in bowl season (.github/workflows/cfb-optout-alerts.yml):
+  1. cfb-data/cfb_absences.json lists players who won't play in their bowl/CFP game (added by the Claude news check or by hand:
+     {"absences": [{"team": schedule name, "player", "reason", "source", "first_seen": ISO time}]}).
+  2. tools/cfb_optouts.py turns each team's absences into points (est_points = 7.0 x rushing+receiving share + 5.2 x tackle
+     share + 3.8 if the starting QB; fit to how 2024-25 bowl lines moved).
+  3. Action Network's opener (book 30) and consensus (book 15) for every postseason game: value_left = (home est_points -
+     away est_points) - (consensus home spread - opener home spread). If the healthier side still has 3+ points the line
+     hasn't given yet, the two teams' est_points differ by 2.5+, and at least one absence is under 24 hours old, post once
+     (again only if a later absence adds 2+ points). Backtest 2024-25: the healthier side went 19-6 at the open, 13-12 at the
+     close, so the edge is speed. 1 unit max. Units only, no dollar amounts (GitHub/Discord rule, Nov 30 2026).
+  4. Paper only: logs each game's consensus first-half total until kickoff (the last number = the close) and grades it from
+     ESPN first-half scores; the paper bet is the 1H Under, 1 unit at -110 (Aidan, Dec 4 2026: "track, no bets").
+
+usage: python3 tools/cfb_optout_alerts.py <state.json in> <state.json out>    (DISCORD_WEBHOOK env; 'dry' prints)
+"""
+import json, os, re, sys, subprocess, unicodedata, urllib.request, time
+from datetime import datetime, timezone, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEASON = int(os.environ.get('CFB_SEASON', '2026'))
+AN = f'https://api.actionnetwork.com/web/v2/scoreboard/ncaaf?bookIds=15,30&periods=event,firsthalf&season={SEASON}&week=1&seasonType=post'
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={}&groups=80&limit=300'
+SCHED = f'https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_{SEASON}.csv'
+ET = timezone(timedelta(hours=-5))
+PAGE = 'https://23aatrain.github.io/prop-card/cfb-grades.html'
+
+
+def get(url):
+    for i in range(3):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (cfb-optout-alerts)'}), timeout=40) as r:
+                return r.read()
+        except Exception:
+            if i == 2: raise
+            time.sleep(3)
+
+
+def post(hook, text):
+    if not hook or hook == 'dry':
+        print('----\n' + text); return True
+    data = json.dumps({'content': text[:1990], 'allowed_mentions': {'parse': []}}).encode()
+    for i in range(3):
+        try:
+            urllib.request.urlopen(urllib.request.Request(hook, data=data, headers={'Content-Type': 'application/json', 'User-Agent': 'cfb-optout-alerts (prop-card, 1.0)'}), timeout=30).read(); return True
+        except Exception as e:
+            print('discord error', e); time.sleep(2)
+    return False
+
+
+def norm(s):
+    s = unicodedata.normalize('NFKD', str(s or '').lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
+    s = re.sub(r"[^a-z0-9 ]", ' ', s.replace('&', ' and ')); s = re.sub(r'\bstate\b', 'st', re.sub(r'\s+', ' ', s)).strip()
+    return {'ole miss': 'mississippi', 'app st': 'appalachian st', 'uconn': 'connecticut', 'ul monroe': 'louisiana monroe'}.get(s, s).replace(' ', '')
+
+
+def team_match(t, name):
+    x = norm(name)
+    return any(norm(v) == x for v in (t.get('location'), t.get('display_name'), t.get('full_name'), t.get('abbr'), t.get('short_name')))
+
+
+def line(markets, book, period, typ, side):
+    o = [m for m in (((markets or {}).get(book) or {}).get(period) or {}).get(typ, []) if not m.get('is_live') and m.get('side') == side]
+    return o[0].get('value') if o else None
+
+
+def main(sin, sout):
+    st = json.load(open(sin)) if os.path.exists(sin) else {}
+    st.setdefault('alerts', []); st.setdefault('paper_1h', {}); st.setdefault('opens', {})
+    now = datetime.fromisoformat(os.environ['NOW']) if os.environ.get('NOW') else datetime.now(timezone.utc)   # NOW / AN_FILE: testing only
+    import csv, io
+    sched = list(csv.DictReader(io.StringIO(get(SCHED).decode())))
+    post_games = [r for r in sched if r['season_type'] != 'regular' and r['home_division'] == 'fbs' and r['away_division'] == 'fbs']
+    upcoming = [r for r in post_games if r['completed'].lower() != 'true']
+    hook = os.environ.get('DISCORD_WEBHOOK', 'dry')
+    # ---- lines
+    board = json.loads(open(os.environ['AN_FILE']).read() if os.environ.get('AN_FILE') else get(AN)).get('games') or []
+    games = []
+    for g in board:
+        T = {t['id']: t for t in g.get('teams', [])}; h, a = T.get(g['home_team_id'], {}), T.get(g['away_team_id'], {})
+        ko = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00'))
+        row = next((r for r in post_games if team_match(h, r['home_team']) and team_match(a, r['away_team'])), None) or \
+              next((r for r in post_games if team_match(h, r['away_team']) and team_match(a, r['home_team'])), None)
+        if not row: continue
+        flip = not team_match(h, row['home_team'])   # AN lists the other team as home
+        M = g.get('markets') or {}
+        op, cs = line(M, '30', 'event', 'spread', 'home'), line(M, '15', 'event', 'spread', 'home')
+        if flip:
+            op, cs = (-op if op is not None else None), (-cs if cs is not None else None)
+        key = f"{row['start_date'][:10]}|{row['away_team']}|{row['home_team']}"
+        if op is None and key in st['opens']: op = st['opens'][key]
+        if op is not None: st['opens'].setdefault(key, op)
+        games.append(dict(key=key, row=row, ko=ko, open=op, cur=cs, h1=line(M, '15', 'firsthalf', 'total', 'over'), fg=line(M, '15', 'event', 'total', 'over'),
+                          notes=row.get('notes', '')))
+    # ---- paper: first-half unders (log until kickoff, grade from ESPN)
+    for g in games:
+        p = st['paper_1h'].setdefault(g['key'], {'kickoff': g['ko'].isoformat(), 'open_1h': g['h1'], 'line_1h': None, 'line_fg': None, 'h1': None, 'result': None})
+        if g['ko'] > now and g['h1'] is not None:
+            p['line_1h'], p['line_fg'] = g['h1'], g['fg']
+            if p.get('open_1h') is None: p['open_1h'] = g['h1']
+    for key, p in st['paper_1h'].items():
+        if p.get('result') or p.get('line_1h') is None: continue
+        ko = datetime.fromisoformat(p['kickoff'])
+        if now - ko < timedelta(hours=4): continue
+        d, away, home = key.split('|')
+        try:
+            ev = json.loads(get(ESPN.format(ko.astimezone(ET).strftime('%Y%m%d')))).get('events', [])
+        except Exception:
+            continue
+        for e in ev:
+            c = e['competitions'][0]; tm = {x['homeAway']: x for x in c['competitors']}
+            names = lambda x: {norm(x['team'].get(k)) for k in ('location', 'displayName', 'shortDisplayName', 'abbreviation')}
+            if norm(home) in names(tm['home']) | names(tm['away']) and norm(away) in names(tm['home']) | names(tm['away']) and c['status']['type'].get('completed'):
+                h1 = sum(sum(float(q.get('value', 0)) for q in (x.get('linescores') or [])[:2]) for x in c['competitors'])
+                p['h1'] = h1; p['result'] = 'Under' if h1 < p['line_1h'] else 'Over' if h1 > p['line_1h'] else 'Push'
+    done = [p for p in st['paper_1h'].values() if p.get('result')]
+    u = sum(p['result'] == 'Under' for p in done); o = sum(p['result'] == 'Over' for p in done)
+    st['paper_1h_record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u / 1.1 - o, 2))
+    # ---- absences -> points
+    ab = json.load(open(os.path.join(ROOT, 'cfb-data/cfb_absences.json'))).get('absences', []) if os.path.exists(os.path.join(ROOT, 'cfb-data/cfb_absences.json')) else []
+    est = {}
+    if ab:
+        with open('/tmp/oo_in.txt', 'w') as f:
+            for x in ab: f.write(f"{x['team']}|{x['player']}|{x.get('reason', '')}\n")
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools/cfb_optouts.py'), str(SEASON), '/tmp/oo_in.txt', '/tmp/oo_out.csv'], check=True, stdout=subprocess.DEVNULL)
+        for r in csv.DictReader(open('/tmp/oo_out.csv')): est[r['team']] = r
+    fresh_teams = {x['team'] for x in ab if x.get('first_seen') and now - datetime.fromisoformat(x['first_seen'].replace('Z', '+00:00')) < timedelta(hours=24)}
+    # ---- edges
+    for g in games:
+        if g['ko'] <= now or g['open'] is None or g['cur'] is None: continue
+        hm, aw = g['row']['home_team'], g['row']['away_team']
+        eh, ea = float(est.get(hm, {}).get('est_points', 0) or 0), float(est.get(aw, {}).get('est_points', 0) or 0)
+        net = eh - ea; move = g['cur'] - g['open']; left = net - move
+        # only the healthier side, only when the market has moved LESS than the absences are worth (under-reaction; the backtest
+        # edge). A line that already moved more than est_points is not a bet on the depleted team.
+        if abs(eh - ea) < 2.5 or abs(left) < 3.0 or (left > 0) != (net > 0) or not ({hm, aw} & fresh_teams): continue
+        side = aw if left > 0 else hm
+        side_line = -g['cur'] if side == aw else g['cur']
+        worst = side_line - (abs(left) - 3.0)   # line at which 3 points of value are left
+        prev = [x for x in st['alerts'] if x['key'] == g['key'] and x['side'] == side]
+        if prev and abs(left) < max(abs(x['left']) for x in prev) + 2.0: continue
+        fmt = lambda v: 'PK' if v == 0 else f'{v:+g}'
+        who = lambda t: est.get(t, {}).get('counted') or 'none'
+        kick = g['ko'].astimezone(ET).strftime('%a %-m/%-d %-I:%M %p ET')
+        text = (f"**Opt-out edge: {side} {fmt(side_line)}** ({aw} at {hm}, {g['notes'] or 'bowl'}, {kick})\n"
+                f"Out for {hm}: {who(hm)} (~{eh:.1f} pts). Out for {aw}: {who(aw)} (~{ea:.1f} pts).\n"
+                f"Line moved {fmt(round(move, 1))} since the {fmt(g['open'])} open (home spread); about {abs(left):.1f} pts not priced yet. "
+                f"Bet {side} at {fmt(round(worst * 2 + 0.999) // 1 / 2)} or better, 1 unit.\n"
+                f"Small backtest: healthier side 19-6 at the open in 2024-25 bowls (13-12 at the close); speed is the edge. {PAGE}")
+        if post(hook, text):
+            st['alerts'].append(dict(key=g['key'], side=side, line=side_line, left=round(left, 1), est_home=eh, est_away=ea, at=now.isoformat(timespec='minutes')))
+    st['updated'] = now.isoformat(timespec='minutes')
+    json.dump(st, open(sout, 'w'), indent=1)
+    print(f"{len(games)} postseason games on the board, {len(upcoming)} not played, {len(ab)} absences, {len(st['alerts'])} alerts so far; 1H paper {st['paper_1h_record']}")
+
+
+if __name__ == '__main__':
+    main(sys.argv[1], sys.argv[2])

@@ -1,0 +1,54 @@
+name: CFB bowl opt-out alerts (Discord)
+# Aidan, Dec 4 2026: "take advantage of the opt outs"; "Can we set it up on GitHub?". Bowl season only (December, January).
+# Every 10 minutes: values the absences in cfb-data/cfb_absences.json (tools/cfb_optouts.py), compares them with how far each bowl/CFP
+# line has moved since Action Network's opener, and posts the healthier side when 3+ points of fresh absence news isn't priced yet
+# (tools/cfb_optout_alerts.py). Also logs and grades first-half totals for the paper tracker. Like cbb-alerts.yml, each run stays
+# alive for almost 6 hours; the hourly schedule queues the next one. State lives on the cfb-optout-data branch.
+on:
+  schedule:
+    - cron: '23 * * 12,1 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cfb_optout_alerts.py', 'tools/cfb_optouts.py', '.github/workflows/cfb-optout-alerts.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cfb-optout-alerts
+  cancel-in-progress: false
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pandas pyarrow
+      - name: Opt-out edges and first-half paper log, every 10 min for ~5h45m
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CFB_BETS || secrets.DISCORD_WEBHOOK_CFB || secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          save() {
+            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/state.json /tmp/pub/ && cd /tmp/pub
+            git init -q -b cfb-optout-data
+            git -c user.name="cfb-optout-bot" -c user.email="actions@users.noreply.github.com" add state.json
+            git -c user.name="cfb-optout-bot" -c user.email="actions@users.noreply.github.com" commit -qm "cfb opt-out state $(date -u +%FT%TZ)"
+            git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cfb-optout-data || echo "state save failed"
+            cd "$GITHUB_WORKSPACE"
+          }
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cfb-optout-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
+          end=$((SECONDS + 345*60))
+          while [ $SECONDS -lt $end ]; do
+            # pick up new absences and script changes pushed while this run is going
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_optout_alerts.py tools/cfb_optouts.py cfb-data/cfb_absences.json 2>/dev/null || true
+            if python3 tools/cfb_optout_alerts.py /tmp/state.json /tmp/next.json; then
+              mv /tmp/next.json /tmp/state.json
+              if [ $((SECONDS - ${last_save:-0})) -gt 1200 ] || ! cmp -s /tmp/state.json /tmp/saved.json; then save; cp /tmp/state.json /tmp/saved.json; last_save=$SECONDS; fi
+            else
+              echo "check failed at $(date -u +%T); trying again next loop"
+            fi
+            sleep 600
+          done

@@ -55,6 +55,29 @@ td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card)
 .tp-tiles b{display:block;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
 .tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
 .tp table{font-size:14px}.tp td,.tp th{padding:6px 8px}
+/* WINDOW SIZING (Aidan, Dec 4 2026: "size the windows to be better for pc and phone"): scrolling boxes follow the screen height
+   instead of a fixed 640px; wide sections use more of a big monitor; on phones the wide tables turn into stacked cards (each cell
+   labeled from its column header) so nothing is cut off or needs sideways scrolling, and the grades table drops to its key columns. */
+html .scroll{max-height:clamp(420px,72vh,900px)}
+@media(max-width:380px){#grades table{font-size:12.5px}#grades th,#grades td{padding:6px 3px}#grades td:nth-child(2) .lg{width:18px;height:18px;margin-right:5px}}
+html .scroll.s2,html .scroll.tp-on,html .tp .scroll{max-height:none}
+@media(min-width:1000px){#slate .wrap,#grades .wrap,#analysts .wrap{max-width:min(1680px,100%)}#slate th,#slate td{white-space:normal}}
+@media(max-width:600px){
+ html .scroll{max-height:78svh}
+ html .scroll.s2,html .scroll.tp-on,html .tp .scroll{max-height:none}
+ table.stack thead{display:none}
+ table.stack,table.stack tbody{display:block;width:100%}
+ table.stack tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;padding:12px;border-bottom:1px solid var(--line)}
+ table.stack td{display:block;border:0;padding:0;white-space:normal;text-align:left;min-width:0;font-size:14px}
+ table.stack td[data-label]::before{content:attr(data-label);display:block;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:1px}
+ table.stack td:first-child,table.stack td.sk-wide,table.stack td[colspan]{grid-column:1/-1}
+ table.stack td:empty{display:none}
+ #grades .bar{display:none}
+ #grades td:nth-child(2){white-space:normal;min-width:104px}
+ #backtest table{font-size:12.5px}#backtest th,#backtest td{padding:6px 4px}#backtest th{white-space:normal}
+ #grades th{white-space:normal}#grades td:nth-child(2){min-width:96px}
+ #grades th,#grades td{padding:7px 5px}
+}
 .rk{font-weight:700;font-size:13px}.rk.up{color:var(--good)}.rk.down{color:var(--bad)}
 .tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
 .tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
@@ -575,4 +598,14 @@ const SL=D.b.sl; if(SL){document.getElementById('slnote').textContent=`Every gra
 document.getElementById('slb').innerHTML=SL.experts.filter(a=>window.GH?a.ok:a.w+a.l>=20).map(a=>`<tr><td>${esc(a.name)}</td><td class="r">${a.w}-${a.l}-${a.p}</td><td class="r ${a.units>0?'pos':'neg'}">${f1(a.units)}</td><td class="r">${f1(a.roi)}%</td><td>${a.ok?'<b>Kept</b>':'<span class="mut">Off</span>'}</td></tr>`).join('');}
 document.getElementById('anb').innerHTML=D.b.an.an.filter(a=>window.GH?a.ok:(a.w+a.l>=50&&a.user!=='vegasminion')).sort((a,b)=>b.units-a.units).map(a=>`<tr><td>${esc(a.name)}</td><td class="r">${a.w}-${a.l}-${a.p}</td><td class="r ${a.units>0?'pos':'neg'}">${f1(a.units)}</td><td class="r">${f1(a.roi)}%</td><td>${a.ok?'<b>Kept</b>':'<span class="mut">Off</span>'}</td></tr>`).join('');
 }</script>
+<script>
+// Phone card layout: label each cell of a .stack table with its column header (tables are re-rendered often, so re-run on changes).
+(function(){
+ function lab(){document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
+  t.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{const span=+td.getAttribute('colspan')||1;const h=span===1?hs[i]:'';
+   if(h){if(td.dataset.label!==h)td.dataset.label=h}else if(td.hasAttribute('data-label'))td.removeAttribute('data-label');
+   if(/^(game|bet|analysts with it|card)$/i.test(h||''))td.classList.add('sk-wide');i+=span})})})}
+ lab();let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>

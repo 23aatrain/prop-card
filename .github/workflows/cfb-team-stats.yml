@@ -1,0 +1,35 @@
+name: CFB team profiles refresh
+# Rebuilds cfb-data/team_stats.json (the team panel on the CFB Team Grades page: season stats and FBS ranks, offense,
+# defense and special teams) from cfbfastR's play-by-play, which is updated after each week's games. See tools/build_cfb_team_stats.py.
+on:
+  schedule:
+    - cron: '23 12 * * *'      # every morning, about 7:23 AM ET; commits only when the numbers changed
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/build_cfb_team_stats.py', '.github/workflows/cfb-team-stats.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cfb-team-stats
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install packages
+        run: pip install -q pandas numpy pyarrow
+      - name: Build team stats
+        run: python3 tools/build_cfb_team_stats.py /tmp/cfbwd cfb-data/team_stats.json
+      - name: Commit and push
+        run: |
+          git add cfb-data/team_stats.json
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git -c user.name="cfb-stats-bot" -c user.email="actions@users.noreply.github.com" commit -qm "CFB team profiles refresh $(TZ=America/New_York date '+%a %b %-d %-I:%M %p ET')"
+          for i in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase origin main
+          done
+          exit 1

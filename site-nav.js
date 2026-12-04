@@ -51,7 +51,7 @@
     '.sn-in{max-width:1100px;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px))}',
     '.sn-r1{display:flex;align-items:center;gap:6px;height:48px}',
     '.sn-brand{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 6px 4px;margin-right:4px;border-right:1px solid rgba(255,255,255,.12)}',
-    '.sn-brand i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#ff8a3d;color:#0c0d1c;font-size:14px;font-weight:800}',
+    '.sn-brand img{display:block;height:34px;width:auto;background:#fff;border-radius:7px;padding:2px 5px}',
     '.sn-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}',
     '.sn-tabs::-webkit-scrollbar{display:none}',
     '.sn a.sn-t{flex:none;display:flex;align-items:center;gap:6px;color:#aab2c8;text-decoration:none;font-weight:700;font-size:15px;letter-spacing:.05em;text-transform:uppercase;padding:7px 11px;border-radius:999px;white-space:nowrap}',
@@ -64,7 +64,7 @@
     '.sn a.sn-s:hover{border-color:#ff8a3d;color:#fff}',
     '.sn a.sn-s[aria-current="page"]{border-color:#ff8a3d;color:#ff8a3d;background:rgba(255,138,61,.12)}',
     '.sn a:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}',
-    '@media (max-width:520px){.sn-brand span{display:none}.sn-brand{padding-right:8px}.sn a.sn-t{padding:7px 9px;font-size:14px}}',
+    '@media (max-width:520px){.sn-brand img{height:30px}.sn-brand{padding-right:8px}.sn a.sn-t{padding:7px 9px;font-size:14px}}',
     '@media print{.sn{display:none}}',
     /* Folded footers */
     'details.sn-how{border:1px solid color-mix(in srgb,currentColor 18%,transparent);border-radius:12px;padding:0 14px;margin:0}',
@@ -88,7 +88,8 @@
   var nav = document.createElement('nav'); nav.className = 'sn'; nav.setAttribute('aria-label', 'Site');
   var inn = document.createElement('div'); inn.className = 'sn-in'; nav.appendChild(inn);
   var r1 = document.createElement('div'); r1.className = 'sn-r1'; inn.appendChild(r1);
-  var brand = a('sn-brand', 'index.html', '<i>PC</i><span>Prop Card</span>', isHome);
+  var snBase = (document.currentScript && document.currentScript.src || '').replace(/site-nav\.js[^/]*$/, '');
+  var brand = a('sn-brand', 'index.html', '<img src="' + snBase + 'aatrain-sports-logo.png" alt="AAtrain Sports" width="110" height="36">', isHome);
   brand.title = 'Home';
   r1.appendChild(brand);
   var tabs = document.createElement('div'); tabs.className = 'sn-tabs'; r1.appendChild(tabs);

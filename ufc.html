@@ -680,8 +680,12 @@ function render() {
   const slips = $('slips'); slips.textContent = '';
   $('actions').hidden = !n;
   if (!n) { slips.append(h('div', 'empty', 'No bets yet for this card. They show up here as they are placed.')); return; }
-  let lastCard = null;
-  feed.bets.forEach(b => {
+  let lastCard = null, gradedHead = false;
+  // Open bets first; a bet moves to the bottom once it's graded (official result in the sheet, or the live grader's call), like the other sports.
+  const isDone = b => (b.result && b.result !== 'Pending') || gradeBet(b).g !== 'P';
+  const order = feed.bets.filter(b => !isDone(b)).concat(feed.bets.filter(isDone));
+  order.forEach(b => {
+    if (isDone(b) && !gradedHead && order.some(x => !isDone(x))) { slips.append(h('div', 'card-h', 'Graded')); gradedHead = true; lastCard = null; }
     if (b.card && b.card !== lastCard) { slips.append(h('div', 'card-h', b.card)); lastCard = b.card; }
     const a = h('article', 'slip');
     const gb = gradeBet(b), ftl = slipTime(gb);

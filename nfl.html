@@ -870,6 +870,7 @@ async function loadPast() {
   try {
     const recs = (await loadCSV(HISTORY_URL)).filter(r => r.player && r.result && r.result !== 'Pending');
     box.textContent = ''; box.append(h('h2', null, 'Past weeks'));
+    { const pl = h('p', 'sum'); const a = h('a', null, 'Bet history'); a.href = 'nfl-history.html'; pl.append('Full table by week, with records by bet type: ', a); box.append(pl); }
     if (!recs.length) { box.append(h('p', 'sum', 'Graded weeks show up here after Monday night.')); return; }
     const fu = u => (u >= 0 ? '+' : '−') + Math.abs(u).toFixed(2) + 'u';
     const tally = rows => { const w = rows.filter(r => r.result === 'Win').length, l = rows.filter(r => r.result === 'Loss').length, p = rows.filter(r => r.result === 'Push').length;

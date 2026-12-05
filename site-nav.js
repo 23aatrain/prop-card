@@ -14,7 +14,8 @@
     { id: 'nfl', label: 'NFL', icon: '\ud83c\udfc8', pages: [
       { href: 'nfl.html', label: 'Bet card', desc: 'Live player props, pre-game board and past weeks' },
       { href: 'nfl-grades.html', label: 'Team grades', desc: 'Model grades, spreads and injuries' },
-      { href: 'nfl-sim.html', label: 'Playoff sim', desc: 'Playoff odds from the model' } ] },
+      { href: 'nfl-sim.html', label: 'Playoff sim', desc: 'Playoff odds from the model' },
+      { href: 'nfl-history.html', label: 'Bet history', desc: 'Your graded NFL bets by week' } ] },
     { id: 'cfb', label: 'College FB', icon: '\ud83c\udfdf\ufe0f', pages: [
       { href: 'cfb.html', label: 'Bet card', desc: "This week's CFB bets, live" },
       { href: 'cfb-grades.html', label: 'Team grades', desc: 'All FBS teams graded 1-100' },

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en" data-sport="nflhistory">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NFL Bet History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* NFL Bet History (Dec 4 2026, Aidan: "make my bet history for NFL similar to CFB"): same layout as cfb-history.html. */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1720px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.switch{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px}
+.switch a{font-family:var(--cond);font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 14px;border-radius:999px}
+.simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
+.simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.switch a:hover{color:var(--fg)} .switch a[aria-current="page"]{background:var(--accent);color:var(--bg)}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--cond);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+p.sub,.hint{margin:0;color:var(--muted);font-size:14px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px;min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:15px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th{font-family:var(--cond);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:700;padding:6px 5px;white-space:nowrap;position:sticky;top:0;background:var(--surface)}
+th[data-k]{cursor:pointer} th[data-k]:hover{color:var(--fg)} th.sorted{color:var(--accent)}
+td{padding:6px 5px;border-top:1px solid var(--line);white-space:nowrap}
+td.w{white-space:normal;min-width:180px}
+header .sub,.hint{max-width:980px}
+/* Too wide for the screen: each row becomes a card (no side-scrolling). */
+.sortbar{display:none;margin-bottom:8px;gap:8px;align-items:center}
+.sortbar.on{display:flex}
+table.stack thead{display:none}
+table.stack,table.stack tbody{display:block}
+table.stack tr{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px 12px;padding:10px 4px;border-top:1px solid var(--line)}
+table.stack td{display:flex;flex-direction:column;border:0;padding:0;text-align:left;white-space:normal;min-width:0}
+table.stack td{align-items:flex-start;font-size:14px} table.stack td:empty{display:none}
+table.stack td::before{content:attr(data-l);font-family:var(--cond);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+table.stack td.t{grid-column:1/-1;font-size:17px} table.stack td.t::before{display:none}
+table.stack td.w{grid-column:1/-1}
+table.stack td.n>div{justify-content:flex-start!important}
+td.n,th.n{text-align:right}
+.up{color:var(--good)} .down{color:var(--bad)}
+.gr{display:inline-block;min-width:26px;text-align:center;font-family:var(--cond);font-weight:700;border-radius:6px;padding:0 6px;background:var(--chip)}
+.gr.A{background:var(--good);color:var(--bg)} .gr.B{background:color-mix(in srgb,var(--good) 45%,var(--chip))} .gr.C{background:color-mix(in srgb,var(--warn) 35%,var(--chip))}
+.bar{height:8px;border-radius:4px;background:var(--accent);opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.tile b{display:block;font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.tile span{font-family:var(--cond);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tm{display:inline-flex;align-items:center;gap:7px;vertical-align:middle}
+.lg{width:22px;height:22px;flex:none;object-fit:contain}
+.lgx{display:inline-grid;place-items:center;border-radius:50%;background:var(--chip);color:var(--muted);font-family:var(--cond);font-size:10px;font-weight:700}
+.gm{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+table.stack td.t .lg{width:26px;height:26px}
+.calc b .lg{width:30px;height:30px}
+.calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary::before{content:'▸';color:var(--muted);transition:transform .15s}
+details.wk[open]>summary::before{transform:rotate(90deg)}
+details.wk>summary .wkn{font-size:16px}
+details.wk>summary .wks{font-size:13px;color:var(--muted)}
+details.wk>summary .wkp{margin-left:auto;font-size:15px}
+details.wk>.wkb{padding:0 10px 10px}
+.bk{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">NFL · bet history</div>
+    <h1>NFL Bet History</h1>
+    <p class="sub">Your graded NFL bets by week (props, spreads, moneylines, totals and parlays), from the Props History tab of your NFL card sheet. Amounts in units.</p>
+  </header>
+  <section class="card" id="p-mine">
+    <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
+    <div id="yWeeks"><p class="hint">Loading your bet history…</p></div>
+    <p class="hint" style="margin-top:8px">Graded weeks move here after Monday night. This week's bets are on the <a href="nfl.html">NFL bet card</a>.</p>
+  </section>
+  <p class="hint" id="foot"></p>
+</div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for (let i=0;i<t.length;i++){ const c=t[i];
+  if (q){ if (c==='"'){ if (t[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+  else if (c==='"') q=true; else if (c===','){ r.push(f); f=''; } else if (c==='\n'||c==='\r'){ if (c==='\r'&&t[i+1]==='\n') i++; r.push(f); rows.push(r); r=[]; f=''; } else f+=c; }
+  if (f!==''||r.length){ r.push(f); rows.push(r); }
+  const hd = (rows.shift()||[]).map(s=>s.trim()); return rows.filter(x=>x.some(c=>c.trim()!=='')).map(x=>Object.fromEntries(hd.map((k,i)=>[k,(x[i]??'').trim()])));
+}
+// The same published sheet the NFL bet card reads ("NFL Card feed (props + StackLine)"), Props History tab.
+const PUB = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFDjXnJ_DHrTGWyx9-s4oyjqhQHyQ2ZCoBw_Iwkm2ZP2RylC5r2nt_t9eIWGHy7rTfx0FFplBZOcb2/pub";
+const HISTORY_URL = PUB + "?gid=1001&single=true&output=csv";
+const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
+const sgn = v => v > 0 ? '+' + v : String(v);
+const fu = u => (u > 0.0001 ? '+' : u < -0.0001 ? '−' : '') + Math.abs(u).toFixed(2) + 'u';
+const amer = o => o == null ? '' : (o > 0 ? '+' : '') + o;
+const mult = o => o == null || o === 0 ? null : o > 0 ? o / 100 : 100 / -o;
+const LOGO_AB = { WSH: 'WAS', LAR: 'LA' };
+const logo = a => { a = String(a||'').trim().toUpperCase(); a = LOGO_AB[a] || a; return /^[A-Z]{2,3}$/.test(a) ? `<img class="lg" src="logos/nfl/${a}.png" alt="" loading="lazy" width="22" height="22" onerror="this.remove()">` : ''; };
+
+// ---------- sortable table (same as the CFB page) ----------
+function table(el, cols, rows, sortKey, desc){
+  let key = sortKey, d = desc;
+  const box = el.parentElement;
+  let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
+  if (!bar) { bar = document.createElement('div'); bar.className = 'sortbar'; box.before(bar); }
+  bar.innerHTML = `<span class="hint">Sort by</span><select aria-label="Sort by">${cols.map(c=>`<option value="${c.k}">${esc(c.h)}</option>`).join('')}</select><button type="button" aria-label="Reverse order"></button>`;
+  const sel = bar.querySelector('select'), rev = bar.querySelector('button');
+  sel.onchange = () => { key = sel.value; d = !!cols.find(c=>c.k===key).n; draw(); };
+  rev.onclick = () => { d = !d; draw(); };
+  const draw = () => {
+    const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
+      const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
+    el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
+      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
+    sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
+    fit(el);
+  };
+  el._fit = () => fit(el);
+  draw();
+}
+function fit(el){
+  if (!el.offsetParent) return;
+  el.classList.remove('stack');
+  const stack = el.scrollWidth > el.parentElement.clientWidth + 1;
+  el.classList.toggle('stack', stack);
+  el.parentElement.previousElementSibling.classList.toggle('on', stack);
+}
+let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(() => document.querySelectorAll('table').forEach(t => t._fit && t._fit()), 120); });
+function record(rows){ let w=0,l=0,p=0; rows.forEach(r=>{ const x=(r.result||'').toUpperCase(); if (x==='WIN') w++; else if (x==='LOSS') l++; else if (x==='PUSH') p++; }); return {w,l,p}; }
+const recTxt = x => `${x.w}-${x.l}${x.p ? '-' + x.p : ''}`;
+
+// One history row -> what the page shows. Props read "Player (TEAM) Over 36.5 Receiving Yards"; team bets and parlays
+// already carry their own label (e.g. "LA ML", "Under 55.5", "Parlay: ...").
+function shape(r, i){
+  const stat = r.stat || '', o = num(r.odds), u = num(r.units), m = mult(o);
+  const type = /parlay|sgp/i.test(stat + ' ' + r.side + ' ' + r.player) ? 'Parlay' : /moneyline/i.test(stat) ? 'Moneyline'
+    : /spread/i.test(stat) ? 'Spread' : /^(game )?total$/i.test(stat) ? 'Total' : /team total/i.test(stat) ? 'Team total' : 'Player prop';
+  const prop = type === 'Player prop';
+  const bet = prop ? `${r.player}${r.team ? ' (' + r.team + ')' : ''} ${r.side} ${r.line} ${stat}` : type === 'Parlay' && !/^(parlay|sgp)/i.test(r.player) ? `Parlay: ${r.player}` : r.player;
+  // Risk and to-win in units, worked out from the graded units and the odds (boosts aren't in the sheet).
+  let risk = null, win = null; const res = (r.result || '').toLowerCase();
+  if (u != null && m){ if (res === 'win'){ win = u; risk = u / m; } else if (res === 'loss'){ risk = -u; win = risk * m; } }
+  const t = Date.parse(r.date + 'T12:00:00');
+  return { i, week: +r.week || 0, date: r.date, when: isNaN(t) ? -i : t, bet, team: prop || type === 'Moneyline' ? r.team : '', type, game: r.game || '',
+    odds: o, book: r.book || '', actual: r.actual, result: r.result || '', risk, win, pl: u, extra: type === 'Parlay' && stat && !/^parlay$/i.test(stat) ? stat : '' };
+}
+const dayTxt = s => { const t = Date.parse(s + 'T12:00:00'); return isNaN(t) ? esc(s) : new Date(t).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); };
+
+async function init(){
+  let rows;
+  try { rows = parseCSV(await (await fetch(HISTORY_URL + '&t=' + Date.now(), { cache: 'no-store' })).text()).filter(r => r.player && r.result && r.result !== 'Pending'); }
+  catch (e) { $('#yWeeks').innerHTML = '<p class="hint">Could not load your bet history right now. Refresh in a minute.</p>'; return; }
+  const Y = rows.map(shape);
+  if (!Y.length){ $('#yWeeks').innerHTML = '<p class="hint">Graded weeks show up here after Monday night.</p>'; return; }
+  const g = Y.filter(r => /win|loss|push/i.test(r.result)), rec = record(g);
+  const pl = Y.reduce((s,r) => s + (r.pl || 0), 0), staked = g.reduce((s,r) => s + (r.risk || 0), 0);
+  const byType = {}; g.forEach(r => (byType[r.type] = byType[r.type] || []).push(r));
+  $('#yTiles').innerHTML = `<div class="tile"><b>${recTxt(rec)}</b><span>Record</span></div>
+    <div class="tile"><b class="${pl>0?'up':pl<0?'down':''}">${fu(pl)}</b><span>Units</span></div>
+    <div class="tile"><b>${staked ? sgn((100*pl/staked).toFixed(1)) : 0}%</b><span>ROI on graded bets</span></div>` +
+    Object.keys(byType).sort((a,b) => byType[b].length - byType[a].length).map(t => { const x = byType[t], u = x.reduce((s,r)=>s+(r.pl||0),0);
+      return `<div class="tile"><b>${recTxt(record(x))}</b><span>${esc(t)}s · <span class="${u>0?'up':u<0?'down':''}">${fu(u)}</span></span></div>`; }).join('');
+  const cols = [
+    {k:'when',h:'When',n:1,f:r=>dayTxt(r.date)},
+    {k:'bet',h:'Bet',t:1,f:r=>`<span class="tm">${logo(r.team)}<b>${esc(r.bet)}</b></span>${r.extra ? ` <span class="hint">${esc(r.extra)}</span>` : ''}`},
+    {k:'type',h:'Type'}, {k:'game',h:'Game',f:r=>`<span class="hint">${esc(r.game)}</span>`},
+    {k:'odds',h:'Odds',n:1,f:r=>`${esc(amer(r.odds))} <span class="bk">${esc(r.book)}</span>`},
+    {k:'risk',h:'Risk',n:1,f:r=>r.risk!=null?r.risk.toFixed(2)+'u':''}, {k:'win',h:'To win',n:1,f:r=>r.win!=null?r.win.toFixed(2)+'u':''},
+    {k:'actual',h:'Finished',n:1,f:r=>r.actual!==''?esc(r.actual):''},
+    {k:'result',h:'Result',f:r=>/win/i.test(r.result)?'<span class="up">Win</span>':/loss/i.test(r.result)?'<span class="down">Loss</span>':esc(r.result)},
+    {k:'pl',h:'P/L',n:1,f:r=>r.pl==null?'':`<span class="${r.pl>0?'up':r.pl<0?'down':''}">${fu(r.pl)}</span>`}
+  ];
+  // One collapsible section per week, newest week open (as on the CFB page).
+  const weeks = [...new Set(Y.map(r => r.week))].sort((a,b) => b - a), box = $('#yWeeks');
+  box.innerHTML = weeks.map((w,i) => `<details class="wk" data-w="${w}"${i===0?' open':''}><summary></summary><div class="wkb"><div class="scroll"><table></table></div></div></details>`).join('');
+  box.querySelectorAll('details.wk').forEach(det => {
+    const w = +det.dataset.w, rows = Y.filter(r => r.week === w), rc = record(rows), u = rows.reduce((s,r)=>s+(r.pl||0),0);
+    det.querySelector('summary').innerHTML = `<span class="wkn">Week ${w}</span><span class="wks">${recTxt(rc)} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${fu(u)}</span>`;
+    const tb = det.querySelector('table');
+    table(tb, cols, rows, 'when', true);
+    det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
+  });
+  $('#foot').textContent = `${Y.length} graded bets across ${weeks.length} week${weeks.length===1?'':'s'}. Updates when the sheet does.`;
+}
+init();
+</script>
+<script src="units.js" data-unit="100"></script>
+</body>
+</html>

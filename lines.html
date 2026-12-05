@@ -197,6 +197,10 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
 const AN_BOOKS = {69:'FanDuel', 75:'BetMGM', 49:'Caesars', 2988:'Fanatics'};
 // first half / first quarter lines also include theScore Bet (Massachusetts feed, 4616); Caesars has no first quarter lines on Action Network
 const PER_BOOKS = Object.assign({}, AN_BOOKS, {4616:'theScore'});
+// Dec 4 2026 (Aidan): UFC from every book of his. Action Network's NJ FanDuel and NV Caesars feeds skip some fights, so a fight missing
+// there takes that book's other state feed (FanDuel NY; Caesars NJ, NY, NC). theScore (MA) posts UFC total rounds only; Fanatics posts no UFC odds there.
+const UFC_FALLBACK = { 69: [69, 1006], 75: [75], 49: [49, 123, 1005, 3120], 2988: [2988], 4616: [4616] };
+const UFC_BOOK_IDS = [...new Set(Object.values(UFC_FALLBACK).flat())].join(',');
 const NOVIG_LEAGUE = {ncaaf:'NCAAF', nfl:'NFL', ncaab:'NCAAB', nba:'NBA', nhl:'NHL', ufc:'UFC'};
 const LEAGUE_NAME = {ncaaf:'CFB', nfl:'NFL', ncaab:'CBB', nba:'NBA', nhl:'NHL', ufc:'UFC'};
 const $ = s => document.querySelector(s);
@@ -233,7 +237,7 @@ async function loadAN(league, force){
   if (cache.an[league] && !force) return cache.an[league];
   const dates = [0,1,2,3].map(etDate);
   const games = new Map();
-  const res = await Promise.allSettled(dates.map(d => getJSON(`https://api.actionnetwork.com/web/v2/scoreboard/${league}?bookIds=69,75,49,2988${league === 'ufc' ? '' : ',4616'}&date=${d}${league === 'ufc' ? '' : '&periods=event,firsthalf,firstquarter'}`)));
+  const res = await Promise.allSettled(dates.map(d => getJSON(`https://api.actionnetwork.com/web/v2/scoreboard/${league}?bookIds=${league === 'ufc' ? UFC_BOOK_IDS : '69,75,49,2988,4616'}&date=${d}${league === 'ufc' ? '' : '&periods=event,firsthalf,firstquarter'}`)));
   let ok = 0;
   for (const r of res){
     if (r.status !== 'fulfilled') continue; ok++;
@@ -255,11 +259,12 @@ function fightToGame(c){
     return { id: k.id, display_name: n, full_name: n, short_name: last(n), abbr: last(n), fighter: true, side: k.side }; });
   const away = teams.find(t => t.side === 'away') || teams[0], home = teams.find(t => t.side === 'home' && t !== away) || teams.find(t => t !== away);
   const markets = {};
-  for (const [bid, v] of Object.entries(c.markets || {})){
-    const ev = v.event || v.competition || {};
-    markets[bid] = { event: {
-      moneyline: (ev.moneyline || []).map(x => Object.assign({}, x, { team_id: x.competitor_id })),
-      total: (ev.total || []).filter(x => x.side === 'over' || x.side === 'under') } };
+  const evOf = bid => { const v = (c.markets || {})[bid]; return v ? (v.event || v.competition || {}) : {}; };
+  for (const [bid, ids] of Object.entries(UFC_FALLBACK)){
+    const first = f => { for (const id of ids){ const a = f(evOf(id)); if (a.length) return a; } return []; };
+    const moneyline = first(ev => (ev.moneyline || []).filter(x => x.odds != null)).map(x => Object.assign({}, x, { team_id: x.competitor_id }));
+    const total = first(ev => (ev.total || []).filter(x => (x.side === 'over' || x.side === 'under') && x.odds != null));
+    if (moneyline.length || total.length) markets[bid] = { event: { moneyline, total } };
   }
   return { id: c.id, start_time: c.start_time, status: c.status, teams, away_team_id: away && away.id, home_team_id: home && home.id, markets, ufc: true, title: c.meta && c.meta.title };
 }
@@ -832,7 +837,7 @@ function parseBet(text, games, league){
 // ---------- offers ----------
 function anOffers(g, bet){
   const out = [];
-  for (const [bid, name] of Object.entries(bet.period ? PER_BOOKS : AN_BOOKS)){
+  for (const [bid, name] of Object.entries(bet.period || g.ufc ? PER_BOOKS : AN_BOOKS)){
     const ev = g.markets && g.markets[bid] && g.markets[bid][bet.period || 'event']; if (!ev) continue;
     for (const x of (ev[bet.market === 'teamtotal' ? 'core_bet_type_6_team_score' : bet.market] || [])){
       if (x.is_live || x.odds == null) continue;
@@ -1125,7 +1130,7 @@ function ufcCall(e, odds){
 // best moneyline per fighter at the four books (games list) or from the fight view's rows (books + Novig + Kalshi)
 function ufcBestAN(g, id){
   let best = null;
-  for (const [bid, book] of Object.entries(AN_BOOKS)){ const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
+  for (const [bid, book] of Object.entries(PER_BOOKS)){ const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
     const x = (ev.moneyline || []).find(y => !y.is_live && y.team_id === id && y.odds != null); if (x && (!best || toDec(x.odds) > toDec(best.odds))) best = { odds: x.odds, book }; }
   return best;
 }
@@ -1426,7 +1431,7 @@ const modelFoot = lg => { const M = MODELS[lg]; if (!M || !M.updated) return '';
 function anMain(g, per){
   // per book: first non-live entry for each side of each market
   const out = [];
-  for (const [bid, name] of Object.entries(per ? PER_BOOKS : AN_BOOKS)){
+  for (const [bid, name] of Object.entries(per || g.ufc ? PER_BOOKS : AN_BOOKS)){
     const ev = g.markets && g.markets[bid] && g.markets[bid][per || 'event']; if (!ev) continue;
     const pick = (arr, f) => (arr || []).find(x => !x.is_live && x.odds != null && f(x));
     out.push({ book: name,
@@ -1563,7 +1568,7 @@ async function openGame(league, gameId){
     for (const t of [away, home]) for (const k of ['KO','SUB','DEC']) rowsM.push(`<tr><td>${esc(t.display_name)} by ${KIND_LABEL[k]}</td>${both({market:'method', side:t.id, kind:k})}</tr>`);
     for (const k of ['KO','SUB','DEC']) rowsM.push(`<tr><td>Fight ends by ${KIND_LABEL[k]}</td>${both({market:'finish', side:'fight', kind:k})}</tr>`);
     rowsM.push(`<tr><td>Goes the distance</td>${both({market:'distance', side:'yes'})}</tr>`, `<tr><td>Doesn\u2019t go the distance</td>${both({market:'distance', side:'no'})}</tr>`);
-    meth = `<details class="sec" open><summary><h3>Method</h3></summary><table><thead><tr><th>Bet</th><th class="c">Novig</th><th class="c">Kalshi</th></tr></thead><tbody>${rowsM.join('')}</tbody></table><p class="hint">Method odds aren\u2019t on Action Network, so FanDuel, BetMGM and Caesars aren\u2019t shown here. A draw or no contest loses every method bet.</p></details>`;
+    meth = `<details class="sec" open><summary><h3>Method</h3></summary><table><thead><tr><th>Bet</th><th class="c">Novig</th><th class="c">Kalshi</th></tr></thead><tbody>${rowsM.join('')}</tbody></table><p class="hint">Method odds aren\u2019t on Action Network\u2019s free feed, so FanDuel, BetMGM, Caesars, Fanatics and theScore aren\u2019t shown here; check their apps. A draw or no contest loses every method bet.</p></details>`;
   }
   const ttb = g.ufc ? '' : (ttBlock(g, nvRaw, kg) || '<p class="hint">No team totals posted for this game yet.</p>');
   let props = '';
@@ -1622,6 +1627,7 @@ async function openGame(league, gameId){
     ${g.ufc ? '' : tbl('Spread','sA','sH',away.display_name,home.display_name)}
     ${tbl(g.ufc ? 'Total rounds' : 'Total','tO','tU','Over','Under')}
     ${tbl('Moneyline','mA','mH',away.display_name,home.display_name)}
+    ${g.ufc ? '<p class="hint">UFC books: FanDuel, BetMGM and Caesars (a fight missing from one state\u2019s feed uses that book\u2019s other state), theScore for total rounds (it posts no UFC moneylines on Action Network), plus Novig and Kalshi. Fanatics posts no UFC odds on Action Network\u2019s free feed, so check its app.</p>' : ''}
     ${ttb}
     ${perHtml}
     ${props}

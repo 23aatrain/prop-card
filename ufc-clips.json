@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05T18:06:12Z",
+ "updated": "Dec 05 13:48 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -128,6 +128,28 @@
    "kind": "result",
    "note": "TKO · R2 4:03",
    "method": "KO/TKO (ground and pound)"
+  },
+  {
+   "fight": "Magomed Tuchalov vs Ion Cutelaba",
+   "url": "https://x.com/UFCNews/status/2129285932222386482",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Split decision · 29-28, 29-28, 28-29",
+   "method": "Decision (split)"
+  },
+  {
+   "fight": "Magomed Tuchalov vs Ion Cutelaba",
+   "url": "https://x.com/UFConParamount/status/2129286243364012262",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Tuchalov wins by split decision"
+  },
+  {
+   "fight": "Magomed Tuchalov vs Ion Cutelaba",
+   "url": "https://x.com/ufc/status/2129286389477015571",
+   "by": "@ufc",
+   "kind": "moment",
+   "note": "Tuchalov stays unbeaten, 8-0"
   }
  ]
 }

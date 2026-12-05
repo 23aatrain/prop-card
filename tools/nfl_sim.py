@@ -39,7 +39,17 @@ CONF = np.array([d[:3] for d in DIVOF])
 GR = pd.read_csv(f'{ND}/grades.csv').set_index('team').grade.to_dict()
 HE = pd.read_csv(f'{ND}/hfa.csv').set_index('team').home_edge.to_dict()
 BETS = pd.read_csv(f'{ND}/bets.csv'); TOT = pd.read_csv(f'{ND}/totals.csv')
-WMARG = {r.matchup: r.model_home for r in BETS.itertuples()}   # "AWAY @ HOME" -> projected home margin
+WMARG = {r.matchup: r.model_home for r in BETS.itertuples()}
+# QBs coming back (Dec 5 2026, Aidan): grade change for later weeks when a team's regular QB is out, from tools/nfl_returns.py
+import os
+RET = pd.read_csv(f'{ND}/returns.csv') if os.path.exists(f'{ND}/returns.csv') else pd.DataFrame(columns=['team', 'week', 'grade_change'])
+RETP = pd.read_csv(f'{ND}/returns_players.csv') if os.path.exists(f'{ND}/returns_players.csv') else pd.DataFrame()
+DQ = {(r.team, int(r.week)): float(r.grade_change) for r in RET.itertuples()}
+DQMAX = {t: int(x.week.max()) for t, x in RET.groupby('team')}
+def grw(t, wk=None):   # team grade in a given week (later weeks include its regular QB's chance to be back)
+    if wk is None: return GR[t]
+    return GR[t] + DQ.get((t, min(wk, DQMAX.get(t, wk))), 0.)
+PO_WK = {'wc': 19, 'div': 20, 'conf': 21, 'sb': 22}   # playoff rounds as weeks   # "AWAY @ HOME" -> projected home margin
 WTOT = {r.matchup: r.model_total for r in TOT.itertuples()}
 g = pd.read_csv(GPATH, low_memory=False)
 for c in ('home_team', 'away_team'): g[c] = g[c].replace(FR)
@@ -60,9 +70,9 @@ OFF, DEF, MU = scoring_ratings()
 def proj_total(h, a, key=None):
     if key in WTOT and pd.notna(WTOT[key]): return float(WTOT[key])
     return MU + OFF[h] + OFF[a] - DEF[h] - DEF[a]
-def margin(h, a, neutral, key=None):
+def margin(h, a, neutral, key=None, wk=None):
     if key in WMARG and pd.notna(WMARG[key]): return float(WMARG[key])
-    return GR[h] - GR[a] + (0 if neutral else HE.get(h, 1.5))
+    return grw(h, wk) - grw(a, wk) + (0 if neutral else HE.get(h, 1.5))
 
 s = g[(g.season == SEASON) & (g.game_type == 'REG')].sort_values(['week', 'gameday', 'gametime'])
 done = s[s.result.notna()]; left = s[s.result.isna()]
@@ -72,7 +82,7 @@ LEFTI = np.where(s.result.isna())[0]
 LG = []
 for r in left.itertuples():
     key = f'{r.away_team} @ {r.home_team}'; neu = r.location == 'Neutral'
-    m = margin(r.home_team, r.away_team, neu, key)
+    m = margin(r.home_team, r.away_team, neu, key, int(r.week))
     LG.append(dict(week=int(r.week), date=r.gameday, h=r.home_team, a=r.away_team, neutral=neu, m=m, p=pwin(m), tot=proj_total(r.home_team, r.away_team, key)))
 P = np.array([x['p'] for x in LG]); CW = int(left.week.min()) if len(left) else 18
 SAMED = DIVOF[GH] == DIVOF[GA]; SAMEC = CONF[GH] == CONF[GA]
@@ -156,19 +166,20 @@ def seed(se):
         seeds[cf] = winners + wc
     return seeds
 
-def pg(h, a, neutral=False): return pwin(GR[TEAMS[h]] - GR[TEAMS[a]] + (0 if neutral else HE.get(TEAMS[h], 1.5)))
+def pm(h, a, neutral=False, wk=None): return grw(TEAMS[h], wk) - grw(TEAMS[a], wk) + (0 if neutral else HE.get(TEAMS[h], 1.5))
+def pg(h, a, neutral=False, wk=None): return pwin(pm(h, a, neutral, wk))
 def playoffs(seeds, chalk=False, rr=None):
     rr = rr or rng.random
-    play = lambda h, a, neu=False: h if ((pg(h, a, neu) >= .5) if chalk else (rr() < pg(h, a, neu))) else a
+    play = lambda h, a, neu=False, wk=None: h if ((pg(h, a, neu, wk) >= .5) if chalk else (rr() < pg(h, a, neu, wk))) else a
     reach = collections.defaultdict(set); champs = {}
     for cf, sd in seeds.items():
         rank = {t: i for i, t in enumerate(sd)}
-        reach['div'].add(sd[0]); alive = [sd[0]] + [play(sd[i], sd[7 - i]) for i in (1, 2, 3)]
+        reach['div'].add(sd[0]); alive = [sd[0]] + [play(sd[i], sd[7 - i], False, PO_WK['wc']) for i in (1, 2, 3)]
         for t in alive: reach['div'].add(t)
-        alive.sort(key=rank.get); d1 = play(alive[0], alive[3]); d2 = play(alive[1], alive[2])
-        reach['conf'] |= {d1, d2}; h, a = sorted([d1, d2], key=rank.get); champs[cf] = play(h, a); reach['sb'].add(champs[cf])
+        alive.sort(key=rank.get); d1 = play(alive[0], alive[3], False, PO_WK['div']); d2 = play(alive[1], alive[2], False, PO_WK['div'])
+        reach['conf'] |= {d1, d2}; h, a = sorted([d1, d2], key=rank.get); champs[cf] = play(h, a, False, PO_WK['conf']); reach['sb'].add(champs[cf])
     a, n = champs['AFC'], champs['NFC']
-    return reach, play(a, n, True)
+    return reach, play(a, n, True, PO_WK['sb'])
 
 # ---- regular season + playoffs, N times ----
 R = rng.random((N, len(LG))) < P
@@ -219,9 +230,9 @@ def rec(t):
 REC = {t: rec(t) for t in TEAMS}
 def bar(v, txt): return f'<span class="bar" style="--v:{min(100, v * 100):.1f}"></span>{txt}'
 
-def gm(label, h, a, sh, sa, neutral=False, bye=False):
+def gm(label, h, a, sh, sa, neutral=False, bye=False, wk=None):
     if bye: return f'<div class="gm bye"><div class="gl">Bye</div><div class="tm w"><span class="sd">1</span>{lg(TEAMS[h])}<span class="nm">{NAME[TEAMS[h]]}</span><span class="pc">bye</span></div></div>'
-    p = pg(h, a, neutral); H, A = TEAMS[h], TEAMS[a]; m = GR[H] - GR[A] + (0 if neutral else HE.get(H, 1.5))
+    p = pg(h, a, neutral, wk); H, A = TEAMS[h], TEAMS[a]; m = pm(h, a, neutral, wk)
     row = lambda t, sdn, q, w: f'<div class="tm{" w" if w else ""}"><span class="sd">{sdn}</span>{lg(t)}<span class="nm">{NAME[t]}</span><span class="pc">{q * 100:.0f}%</span></div>'
     return (f'<div class="gm"><div class="gl">{label}</div>{row(H, sh, p, p >= .5)}{row(A, sa, 1 - p, p < .5)}'
             f'<div class="ln">{spread(H, A, m)} · O/U {tot(proj_total(H, A))}</div></div>')
@@ -230,13 +241,13 @@ def conf_bracket(cf):
     sd = CHALK[cf]; rank = {t: i for i, t in enumerate(sd)}; sn = lambda t: rank[t] + 1
     c1 = [gm('', sd[0], None, 1, 0, bye=True)]; alive = [sd[0]]
     for i in (1, 2, 3):
-        h, a = sd[i], sd[7 - i]; c1.append(gm(f'Wild card · at {NAME[TEAMS[h]]}', h, a, i + 1, 8 - i)); alive.append(h if pg(h, a) >= .5 else a)
+        h, a = sd[i], sd[7 - i]; c1.append(gm(f'Wild card · at {NAME[TEAMS[h]]}', h, a, i + 1, 8 - i, wk=PO_WK['wc'])); alive.append(h if pg(h, a, False, PO_WK['wc']) >= .5 else a)
     alive.sort(key=rank.get); c2 = []; nxt = []
     for h, a in ((alive[0], alive[3]), (alive[1], alive[2])):
-        c2.append(gm(f'Divisional · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a))); nxt.append(h if pg(h, a) >= .5 else a)
+        c2.append(gm(f'Divisional · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['div'])); nxt.append(h if pg(h, a, False, PO_WK['div']) >= .5 else a)
     h, a = sorted(nxt, key=rank.get)
-    c3 = [gm(f'{cf} Championship · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a))]
-    win = h if pg(h, a) >= .5 else a
+    c3 = [gm(f'{cf} Championship · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['conf'])]
+    win = h if pg(h, a, False, PO_WK['conf']) >= .5 else a
     return (f'<div class="conf"><div class="ch">{cf}</div><div class="bk"><div class="col">{"".join(c1)}</div><div class="col">{"".join(c2)}</div>'
             f'<div class="col">{"".join(c3)}</div></div></div>'), win, sn(win)
 
@@ -246,8 +257,8 @@ def roman(x):
     for v, r in ((50, 'L'), (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
         while x >= v: out += r; x -= v
     return out
-sb = gm(f'Super Bowl {roman(SEASON - 1965)} · neutral site', wa, wn, sa, sn_, neutral=True)
-champ = wa if pg(wa, wn, True) >= .5 else wn
+sb = gm(f'Super Bowl {roman(SEASON - 1965)} · neutral site', wa, wn, sa, sn_, neutral=True, wk=PO_WK['sb'])
+champ = wa if pg(wa, wn, True, PO_WK['sb']) >= .5 else wn
 bracket = (f'<div class="bkwrap">{ba}{bn}<div class="sbx">{sb}<div class="champ">Projected champion<br><b>{NAME[TEAMS[champ]]}</b> · wins it all '
            f'{100 * BR["ch"][champ] / NB:.1f}%</div></div></div>')
 
@@ -295,12 +306,25 @@ big.sort(key=lambda b: -b[0])
 bigr = ''.join(f'<tr><td class="n">{x["week"]}</td><td>{mx(x)}</td><td class="n">{x["p"] * 100:.0f}%</td><td class="n">{spread(x["h"], x["a"], x["m"])}</td>'
                f'<td class="n">{tot(x["tot"])}</td><td>{"; ".join(f"{NAME[TEAMS[t]]} {sw[t]:.0f} pts" for t in top)}</td></tr>' for _, x, top, sw in big[:12])
 
+# QBs coming back: each later week's chance the regular QB is back, and what it's worth to the team's grade
+def ret_table():
+    if RETP.empty: return '<p class="note">Every team is starting its regular QB this week, so nothing changes in later weeks.</p>'
+    wks = [w for w in range(CW + 1, 23) if f'wk{w}' in RETP.columns]
+    lab = lambda w: {19: 'Wild card', 20: 'Div.', 21: 'Conf.', 22: 'Super Bowl'}.get(w, f'Wk {w}')
+    head = ''.join(f'<th class="n">{lab(w)}</th>' for w in wks)
+    body = ''.join(f'<tr><td>{nm(r.team)}</td><td>{e(str(r.qb))}</td><td>{e(str(r.status))}{f" · {int(r.games_missed)} missed" if r.games_missed else ""}</td>'
+                   f'<td>{e(str(r.starter_now))}</td><td class="n b">{r.value_if_back:+.1f}</td>'
+                   + ''.join(f'<td class="n">{bar(getattr(r, f"wk{w}"), f"{getattr(r, f"wk{w}") * 100:.0f}%")}</td>' for w in wks) + '</tr>'
+                   for r in RETP.itertuples())
+    return ('<div class="tw"><table><thead><tr><th>Team</th><th>Regular QB</th><th>Status</th><th>Starting now</th><th class="n">Grade if back</th>'
+            + head + '</tr></thead><tbody>' + body + '</tbody></table></div>')
+
 from zoneinfo import ZoneInfo
 now = datetime.datetime.now(ZoneInfo('America/New_York'))
 upd = now.strftime('%b. ') + str(now.day)
 page = open(__file__.replace('nfl_sim.py', 'nfl_sim_template.html')).read()
 for k, v in {'{{WEEK}}': str(CW), '{{UPDATED}}': upd, '{{LEFT}}': str(len(LG)), '{{BRACKET}}': bracket, '{{RUNTABLE}}': run_tbl, '{{NB}}': f'{NB:,}',
-             '{{AFC}}': full('AFC'), '{{NFC}}': full('NFC'), '{{N}}': f'{N:,}', '{{DIVS}}': divs, '{{PICKS}}': picks, '{{BIG}}': bigr, '{{SEASON}}': str(SEASON)}.items():
+             '{{AFC}}': full('AFC'), '{{NFC}}': full('NFC'), '{{N}}': f'{N:,}', '{{DIVS}}': divs, '{{PICKS}}': picks, '{{BIG}}': bigr, '{{SEASON}}': str(SEASON), '{{RETURNS}}': ret_table()}.items():
     page = page.replace(k, v)
 open(OUT, 'w').write(page)
 print(f'nfl-sim: week {CW}, {len(LG)} games left, {N} sims; champion favorite {NAME[TEAMS[int(M["ch"].argmax())]]} {M["ch"].max() * 100:.1f}%')

@@ -14,6 +14,13 @@ then head-to-head, then grade (an approximation of real tiebreakers). Committee:
 lifts it ~2, plus noise. Field: 4 power champions + top Group of 6 champion + next 7; top 4 get byes.
 Once tools/cfp_state.json has a bracket, only the playoff is simulated.
 
+Players out, round by round (Dec 5 2026, Aidan: "factor in when players will return from injury"): absences in
+cfb-data/cfb_absences.json (next to grades.csv) count only in the rounds they miss. An entry with "back_for" (first round,
+quarterfinal, semifinal or title game) plays from that round on; one without it (opt-outs, portal, season-ending injuries)
+misses every round. Each round's team value comes from tools/cfb_optouts.py (7.0 x rushing+receiving share + 5.2 x tackle
+share + 3.8 if the main QB, how far 2024-25 bowl and CFP lines moved for absences) and is taken off that team's grade for
+that round's games only. The committee's seeding is unchanged.
+
 Lines and totals (added Dec 1 2026 at Aidan's request): if cfb-data/cfp_pairs.json (next to grades.csv; built by
 tools/build_cfp_pairs.py from the weekly model run) is there, every bracket game shows the betting model's own
 spread and over/under for that matchup (campus games with the host's home edge, later rounds neutral), and the
@@ -42,9 +49,33 @@ def mkt(a, b):
     if not PR: return None
     return PR['market'].get(f'{a}|{b}') or PR['market'].get(f'{b}|{a}')
 gr = lambda t: GR.get(t, 35.0)
-def ph(h, a, neutral):
-    d = gr(h) - gr(a) + (0 if neutral else HE.get(h, 2.5)); return 0.5 * (1 + erf(d / SD / sqrt(2)))
+ROUNDS = ['first round', 'quarterfinal', 'semifinal', 'title game']
+OUTR = [dict() for _ in ROUNDS]; ABS = []   # OUTR[k][team] = grade points missing in round k
+def grk(t, k=None): return gr(t) - (OUTR[k].get(t, 0.) if k is not None else 0.)
+def ph(h, a, neutral, k=None):
+    d = grk(h, k) - grk(a, k) + (0 if neutral else HE.get(h, 2.5)); return 0.5 * (1 + erf(d / SD / sqrt(2)))
 s = pd.read_csv(SPATH, low_memory=False)
+AP = os.path.join(os.path.dirname(os.path.abspath(GPATH)), 'cfb_absences.json')
+ABS = [x for x in (json.load(open(AP)).get('absences', []) if os.path.exists(AP) else []) if x.get('team') and x.get('player')]
+if ABS:
+    import subprocess, tempfile, csv as _csv
+    def back_idx(x):
+        b = str(x.get('back_for') or '').strip().lower()
+        return ROUNDS.index(b) if b in ROUNDS else 99
+    td = tempfile.mkdtemp(); done_sets = {}
+    for k in range(len(ROUNDS)):
+        out_now = tuple(sorted((x['team'], x['player']) for x in ABS if back_idx(x) > k))
+        if out_now not in done_sets:
+            v = {}
+            if out_now:
+                fi, fo = os.path.join(td, f'in{k}.txt'), os.path.join(td, f'out{k}.csv')
+                open(fi, 'w').write(''.join(f'{t}|{pn}|\n' for t, pn in out_now))
+                r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cfb_optouts.py'), str(int(s.season.max())), fi, fo], capture_output=True, text=True)
+                if r.returncode: print('absence values failed:', (r.stdout + r.stderr)[-400:])
+                else: v = {x['team']: float(x['est_points'] or 0) for x in _csv.DictReader(open(fo))}
+            done_sets[out_now] = v
+        OUTR[k] = done_sets[out_now]
+    print('players out by round (points):', [{t: p for t, p in o.items() if p} for o in OUTR])
 FBS = set(s[s.home_division == 'fbs'].home_team) | set(s[s.away_division == 'fbs'].away_team)
 conf = {}
 for r in s.itertuples():
@@ -106,14 +137,14 @@ def season(rng, chalk=False):
 R1 = [(8, 9, 1), (5, 12, 4), (6, 11, 3), (7, 10, 2)]
 def playoff(seeds, rng, cnt):
     S = dict(enumerate(seeds, 1))
-    pl = lambda a, b, home=None: a if rng.random() < (ph(a, b, False) if home == a else ph(a, b, True)) else b
-    r1 = {q: pl(S[h], S[a], S[h]) for h, a, q in R1}
+    pl = lambda a, b, k, home=None: a if rng.random() < (ph(a, b, False, k) if home == a else ph(a, b, True, k)) else b
+    r1 = {q: pl(S[h], S[a], 0, S[h]) for h, a, q in R1}
     qf = [(S[q], r1[q]) for q in (1, 4, 3, 2)]
     for a, b in qf: cnt[a]['quarterfinal'] += 1; cnt[b]['quarterfinal'] += 1
-    wq = [pl(a, b) for a, b in qf]
+    wq = [pl(a, b, 1) for a, b in qf]
     for t in wq: cnt[t]['semifinal'] += 1
-    f1, f2 = pl(wq[0], wq[1]), pl(wq[2], wq[3]); cnt[f1]['title game'] += 1; cnt[f2]['title game'] += 1
-    cnt[pl(f1, f2)]['champion'] += 1
+    f1, f2 = pl(wq[0], wq[1], 2), pl(wq[2], wq[3], 2); cnt[f1]['title game'] += 1; cnt[f2]['title game'] += 1
+    cnt[pl(f1, f2, 3)]['champion'] += 1
 rng = np.random.default_rng(7); N = 20000; cnt = collections.defaultdict(collections.Counter); ccgc = collections.Counter()
 fixed = st.get('bracket') or []
 for _ in range(N):
@@ -131,8 +162,8 @@ for _ in range(M): playoff(seeds, rng2, rc)
 run = {t: [100.0 if i < 4 else round(100 * rc[t]['quarterfinal'] / M, 1)] + [round(100 * rc[t][k] / M, 1) for k in ('semifinal', 'title game', 'champion')] for i, t in enumerate(seeds)}
 # ---- page
 E = lambda x: html.escape(str(x)); inv = {t: i + 1 for i, t in enumerate(seeds)}; S = dict(enumerate(seeds, 1))
-P = lambda a, b, home=None: ph(a, b, False) if home == a else ph(a, b, True)
-fav = lambda a, b, home=None: a if P(a, b, home) >= .5 else b
+P = lambda a, b, home=None, k=None: ph(a, b, False, k) if home == a else ph(a, b, True, k)
+fav = lambda a, b, home=None, k=None: a if P(a, b, home, k) >= .5 else b
 def lnrow(a, b, home=None):
     l, t = mline(a, b, home), mtot(a, b)
     if l is None and t is None: return ''
@@ -140,17 +171,17 @@ def lnrow(a, b, home=None):
 chip = lambda sd, t, p, w: f'<div class="tm{" w" if w else ""}"><span class="sd">{sd}</span><span class="nm">{E(t)}</span><span class="pc">{p}</span></div>'
 cols = [[], [], [], []]; w1 = {}
 for h, a, q in R1:
-    th, ta = S[h], S[a]; p = P(th, ta, th); w = fav(th, ta, th); w1[q] = w
+    th, ta = S[h], S[a]; p = P(th, ta, th, 0); w = fav(th, ta, th, 0); w1[q] = w
     cols[0].append(f'<div class="gm"><div class="gl">First round · at {E(th)}</div>{chip(h, th, f"{p*100:.0f}%", w == th)}{chip(a, ta, f"{(1-p)*100:.0f}%", w == ta)}{lnrow(th, ta, th)}</div>')
 wq = []
 for q in (1, 4, 3, 2):
-    a, b = S[q], w1[q]; p = P(a, b); w = fav(a, b); wq.append(w)
+    a, b = S[q], w1[q]; p = P(a, b, None, 1); w = fav(a, b, None, 1); wq.append(w)
     cols[1].append(f'<div class="gm"><div class="gl">Quarterfinal</div>{chip(q, a, f"{p*100:.0f}%", w == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", w == b)}{lnrow(a, b)}</div>')
 ws = []
 for a, b in ((wq[0], wq[1]), (wq[2], wq[3])):
-    p = P(a, b); w = fav(a, b); ws.append(w)
+    p = P(a, b, None, 2); w = fav(a, b, None, 2); ws.append(w)
     cols[2].append(f'<div class="gm"><div class="gl">Semifinal</div>{chip(inv[a], a, f"{p*100:.0f}%", w == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", w == b)}{lnrow(a, b)}</div>')
-a, b = ws; p = P(a, b); ch = fav(a, b)
+a, b = ws; p = P(a, b, None, 3); ch = fav(a, b, None, 3)
 cols[3].append(f'<div class="gm fin"><div class="gl">Title game</div>{chip(inv[a], a, f"{p*100:.0f}%", ch == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", ch == b)}{lnrow(a, b)}<div class="champ">Projected champion<br><b>{E(ch)}</b> · wins it all {run[ch][3]}%</div></div>')
 bracket = '<div class="bk">' + ''.join(f'<div class="col">{"".join(c)}</div>' for c in cols) + '</div>'
 runrows = ''.join(f'<tr><td class="n">{i}</td><td>{E(t)}</td><td class="n">{gr(t)}</td>' + ''.join(f'<td class="n"><span class="bar" style="--v:{v}"></span>{"bye" if (k == 0 and i <= 4) else f"{v:.1f}%"}</td>' for k, v in enumerate(run[t])) + '</tr>' for i, t in S.items())
@@ -168,10 +199,23 @@ def lcells(a, b, home=None):
 ccrows = ''.join(f'<tr><td>{E(c)}</td><td>{E(a)} vs {E(b)}</td><td><b>{E(x)}</b></td><td class="n">{p}%</td>{lcells(a, b)}</tr>' for c, a, b, x, p in sorted(cc, key=lambda x: (x[0] not in P4, x[0]))) or '<tr><td colspan="8">Conference title games are done.</td></tr>'
 picks = sorted([(a, h, wi, round(100 * max(p, 1 - p))) for h, a, wi, p in res if RK.get(h, 99) <= 25 or RK.get(a, 99) <= 25], key=lambda x: x[3])
 wkrows = ''.join(f'<tr><td>{E(a)} at {E(h)}</td><td><b>{E(w)}</b></td><td class="n">{p}%</td>{lcells(h, a, h)}</tr>' for a, h, w, p in picks) or '<tr><td colspan="7">No regular-season games left.</td></tr>'
+def abs_rows():
+    if not ABS: return '<p class="note">No CFP absences logged yet. Opt-outs, portal entries and injuries go in cfb-data/cfb_absences.json; give an injured player a back_for round and he counts only in the rounds before it.</p>'
+    def bi(x):
+        b = str(x.get('back_for') or '').strip().lower(); return ROUNDS.index(b) if b in ROUNDS else 99
+    rows = ''
+    for x in sorted(ABS, key=lambda x: (x['team'], x['player'])):
+        b = bi(x)
+        cells = ''.join(f'<td class="n">{"out" if b > k else "<span class=mu>plays</span>"}</td>' for k in range(len(ROUNDS)))
+        rows += f'<tr><td>{E(x["team"])}</td><td>{E(x["player"])}</td><td>{E(x.get("reason", ""))}</td>{cells}</tr>'
+    teams_ = sorted({x['team'] for x in ABS})
+    tot = ''.join(f'<tr><td>{E(t)}</td><td colspan="2" class="mu">grade points off</td>' + ''.join(f'<td class="n b">{-OUTR[k].get(t, 0):+.1f}</td>' for k in range(len(ROUNDS))) + '</tr>' for t in teams_)
+    return ('<div class="tw"><table><thead><tr><th>Team</th><th>Player</th><th>Why</th><th class="n">First round</th><th class="n">Quarterfinal</th>'
+            '<th class="n">Semifinal</th><th class="n">Title game</th></tr></thead><tbody>' + rows + tot + '</tbody></table></div>')
 today = datetime.date.today().strftime('%b. %-d')
 page = open(TPL).read()
 for k, v in {'{{BRACKET}}': bracket, '{{RUNROWS}}': runrows, '{{FULLROWS}}': fullrows, '{{CCROWS}}': ccrows, '{{WKROWS}}': wkrows,
-             '{{RANKDATE}}': E(st.get('ranking_date', '')), '{{UPDATED}}': today, '{{LINESNOTE}}': (f'Lines and totals are your betting model\'s own numbers for each matchup from the {datetime.date.fromisoformat(PR["updated"]).strftime("%b. %-d")} run: campus first-round games include the host\'s home edge; the quarterfinals, semifinals and title game are neutral. Win chances come from the grade gap, so they can differ slightly from the line.' if PR else 'Model lines and totals are not available for this run.'), '{{MODE}}': 'The committee has set the bracket, so only the playoff is simulated.' if fixed else ''}.items():
+             '{{RANKDATE}}': E(st.get('ranking_date', '')), '{{UPDATED}}': today, '{{LINESNOTE}}': (f'Lines and totals are your betting model\'s own numbers for each matchup from the {datetime.date.fromisoformat(PR["updated"]).strftime("%b. %-d")} run: campus first-round games include the host\'s home edge; the quarterfinals, semifinals and title game are neutral. Win chances come from the grade gap, so they can differ slightly from the line.' if PR else 'Model lines and totals are not available for this run.'), "{{ABSENCES}}": abs_rows(), '{{MODE}}': 'The committee has set the bracket, so only the playoff is simulated.' if fixed else ''}.items():
     page = page.replace(k, v)
 open(OUT, 'w').write(page)
 print('seeds:', seeds); print('champion odds:', {t: run[t][3] for t in seeds})

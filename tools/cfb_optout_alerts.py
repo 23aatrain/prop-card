@@ -120,6 +120,19 @@ def main(sin, sout):
     st['paper_1h_record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u / 1.1 - o, 2))
     # ---- absences -> points
     ab = json.load(open(os.path.join(ROOT, 'cfb-data/cfb_absences.json'))).get('absences', []) if os.path.exists(os.path.join(ROOT, 'cfb-data/cfb_absences.json')) else []
+    # an injured player with a "back_for" CFP round (first round, quarterfinal, semifinal, title game) only counts for games before it
+    RND = ['first round', 'quarterfinal', 'semifinal', 'title game']
+    def rnd_of(notes):
+        n_ = str(notes or '').lower()
+        return 3 if 'national championship' in n_ else 2 if 'semifinal' in n_ else 1 if 'quarterfinal' in n_ else 0
+    nxt_r = {}
+    for g in sorted(games, key=lambda g: g['ko']):
+        if g['ko'] <= now: continue
+        for t in (g['row']['home_team'], g['row']['away_team']): nxt_r.setdefault(t, rnd_of(g['notes']))
+    def plays(x):
+        b = str(x.get('back_for') or '').strip().lower()
+        return b in RND and RND.index(b) <= nxt_r.get(x['team'], 0)
+    ab = [x for x in ab if not plays(x)]
     est = {}
     if ab:
         with open('/tmp/oo_in.txt', 'w') as f:

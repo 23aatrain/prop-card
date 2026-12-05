@@ -78,6 +78,11 @@ td.b{font-weight:600;color:var(--turf)}
 <section><h2>Ranked teams' remaining games</h2><div class="tw"><table><thead><tr><th>Game</th><th>Pick</th><th class="n">Chance</th><th>Line</th><th>Model line</th><th class="n">O/U</th><th class="n">Model O/U</th></tr></thead><tbody>{{WKROWS}}</tbody></table></div></section>
 </div>
 <section>
+<h2>Players out, round by round</h2>
+{{ABSENCES}}
+<p class="note">Players who miss CFP games, from the opt-out news check (cfb-data/cfb_absences.json). Opt-outs and portal entries miss every round; an injured player with a return round counts only before it. Each round's grade points come from what the players are worth in your opt-out model (rushing and receiving share, tackle share and the main QB, sized by how far 2024–25 bowl and CFP lines moved for absences), and only that round's games use them.</p>
+</section>
+<section>
 <h2>How it works</h2>
 <p class="note">Remaining games: every FBS game left on the schedule, from your model's latest grades. Title-game spots already clinched are fixed; the rest use conference record, then head-to-head, then the model's grade, which only approximates the real tiebreakers. Committee: starts from the latest CFP top 25 ({{RANKDATE}}); a rivalry-week loss drops a ranked team about five spots, a title-game loss about 2.5, a title-game win lifts it about two, with a little random noise. The field is the four power-conference champions, the highest-ranked Group of 6 champion and the next seven teams, seeded in ranking order, with the top four getting byes. Your model has not beaten closing lines in its backtest, so read these as the model's view, not betting odds.</p>
 </section>

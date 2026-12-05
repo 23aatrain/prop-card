@@ -1035,7 +1035,8 @@ function scoreCards(comp) {
     if (live && per >= 1) { snaps['e' + per] = { a: cumA, b: cumB }; saveSnap(); }   // latest totals seen in this round = its end-of-round totals once the next round starts
     if (!live && dec0(f, st)) { snaps['e' + per] = { a: cumA, b: cumB }; }
     const dec = !live && per >= (f.rounds || 3) && clk === '5:00';
-    const done = live ? per - 1 : (dec ? per : per - 1);   // finished rounds (a finished fight's last round is scored only if it went the distance)
+    const brk = live && /END_OF_ROUND/.test(((st.type || {}).name) || '');   // between rounds: the round just ended can be scored now
+    const done = live ? (brk ? per : per - 1) : (dec ? per : per - 1);   // finished rounds (a finished fight's last round is scored only if it went the distance)
     const rows = [];
     for (let n = 1; n <= done; n++) {
       let ra = null, rb = null, src = 'espn';

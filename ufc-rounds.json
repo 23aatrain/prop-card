@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 01:44:40 PM ET",
+ "updated": "Dec 05 01:45:23 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -347,7 +347,7 @@
      "td": 0,
      "tdatt": 1.0,
      "sub": 0,
-     "ctrl": 1.02
+     "ctrl": 1.0
     }
    }
   }
@@ -783,9 +783,11 @@
      "td": 0,
      "tdatt": 5.0,
      "sub": 0,
-     "ctrl": 1.92
+     "ctrl": 1.9
     }
-   }
-  }
+   },
+   "_final_at": 1796496323.164108
+  },
+  "Mairon Santos": {}
  }
 }

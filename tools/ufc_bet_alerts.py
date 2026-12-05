@@ -245,6 +245,8 @@ def main(sin, sout, hook):
                     lines.append(s)
             if post(hook, '\n'.join([head] + lines)): S['final'][k] = t.isoformat()
 
+    S['debug'] = {'bets': [b['bet'] for b in bets], 'fights': [f"{short_fight(f)}: {f['state']}" for f in fights],
+                  'matched': [f"{x[0]['cs'][0]['name']}: {[b['bet'] for b, _ in x[1]]}" for x in per.values()], 'on_deck': sorted(on_deck)}
     S['updated'] = t.isoformat()
     json.dump(S, open(sout, 'w'), indent=1)
     # tell the workflow whether to keep going: 0 = keep polling, 3 = nothing left today

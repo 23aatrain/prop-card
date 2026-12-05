@@ -83,7 +83,10 @@ a{color:var(--accent)}
 #gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
 #gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
 table.stack tr.tr-team.open td,table.stack tr.tr-team:hover td{background:none} table.stack tr.tr-team.open,table.stack tr.tr-team:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
-table.stack tr.tp-row{display:block;padding:0} table.stack td.tp{display:block} table.stack td.tp::before{display:none}
+table.stack tr.tp-row{display:block;padding:0}
+table.stack table.ts{display:table;width:100%} table.stack table.ts thead{display:table-header-group} table.stack table.ts tbody{display:table-row-group}
+table.stack table.ts tr{display:table-row;padding:0;border-top:0} table.stack table.ts td{display:table-cell;text-align:right;white-space:nowrap;font-size:inherit;border-top:1px solid var(--line);padding:5px 4px}
+table.stack table.ts td::before{content:none} table.stack table.ts tbody th{border-top:1px solid var(--line)} table.stack td.tp{display:block} table.stack td.tp::before{display:none}
 .tp-in{position:sticky;left:8px}
 .tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
 .tp-head .lg{width:36px;height:36px}
@@ -199,32 +202,47 @@ function drawGrades(){
   ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
 }
 // ---------- Team panel (Aidan, Dec 5 2026: tap a team to expand it, like the NFL grades page; the main table keeps only
-// #, Team, Conf, Rec, Grade and Wk chg). Everything else from grades.csv lives here, plus each offense and defense unit's
-// opponent-adjusted season ranks from cfb_matchups.json "teams" (tools/build_cfb_matchups.py) once a run has written them.
-let OPEN_TEAM = null, MU = null;
+// #, Team, Conf, Rec, Grade and Wk chg). Season stats and ranks come from cfb-data/team_stats.json (tools/cfb_profiles.py, built
+// daily by the "CFB team profiles" workflow from cfbfastR play-by-play): the same stats as the NFL panel, each ranked among FBS
+// teams with 1 = best, plus the opponent-adjusted rank; the rankings and model tiles come from grades.csv.
+let OPEN_TEAM = null, TS = null;
 const ordn = n => { n = +n; return n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th'); };
-const rkc = r => { const n = num(r); return n == null ? '' : n <= 25 ? 'up' : n >= 100 ? 'down' : ''; };
+const rkc = r => { const n = num(r); return n == null ? '' : n <= 25 ? 'up' : n >= 110 ? 'down' : ''; };
 const tile = (v, lbl, c) => v === '' || v == null ? '' : `<div class="tile"><b class="${c||''}">${v}</b><span>${lbl}</span></div>`;
 const rkTile = (v, lbl) => num(v) == null ? '' : tile(ordn(v), lbl, rkc(v));
-const UNIT_ROWS = [['rush_epa','Rushing EPA per play',v=>(v>0?'+':'')+v.toFixed(3)], ['pass_epa','Passing EPA per play',v=>(v>0?'+':'')+v.toFixed(3)],
-  ['sr_rush','Rushing first-down rate',v=>(100*v).toFixed(1)+'%'], ['sr_pass','Passing first-down rate',v=>(100*v).toFixed(1)+'%'],
-  ['expl','Explosive play rate',v=>(100*v).toFixed(1)+'%'], ['stuff','Runs stuffed',v=>(100*v).toFixed(1)+'%'], ['sack','Sack yards lost per pass',v=>Math.abs(v).toFixed(2)]];
-const uCell = (u, f) => { if (!u) return '<td class="n"></td>'; return `<td class="n">${f(u.v)} <b class="rk ${rkc(u.rank)}">${ordn(u.rank)}</b></td>`; };
+const pm3 = v => (v>0?'+':'') + v.toFixed(3), pc1 = v => (100*v).toFixed(1) + '%';
+const TS_ROWS = [
+  ['ppg', 'Points per game', v => v.toFixed(1)], ['ypp', 'Yards per play', v => v.toFixed(2)], ['epa', 'EPA per play', pm3],
+  ['rush_epa', 'Rushing EPA per play', pm3], ['pass_epa', 'Passing EPA per dropback', pm3], ['sr', 'Success rate', pc1],
+  ['third', '3rd-down conversions', pc1], ['expl', 'Explosive plays', pc1], ['stuff', 'Runs stuffed', pc1], ['sack_rate', 'Sack rate', pc1],
+  ['to_pg', 'Turnovers per game', v => v.toFixed(2)], ['pen_ypg', 'Penalty yards per game', v => v.toFixed(1)],
+  ['plays', 'Plays per game', v => v.toFixed(1)], ['pass_rate', 'Pass rate', pc1]
+];
+const tsCell = (u, f) => { if (!u) return '<td class="n"></td>';
+  if (u.rank == null) return `<td class="n">${f(u.v)}</td>`;
+  return `<td class="n">${f(u.v)} <b class="rk ${rkc(u.rank)}">${ordn(u.rank)}</b>${u.adj_rank != null && u.adj_rank !== u.rank ? `<br><span class="hint">adj ${ordn(u.adj_rank)}</span>` : ''}</td>`; };
+function stTable(st){
+  if (!st) return '';
+  const yd = v => v.toFixed(1) + ' yds';
+  const R = [['fg_pct', 'Field goals', v => pc1(v) + (st.fga != null ? ` <span class="hint">(${st.fga} att${st.fg40 ? ', 40+: ' + esc(st.fg40) : ''})</span>` : '')],
+    ['xp_pct', 'Extra points', pc1], ['punt_net', 'Net punt', yd], ['kr_avg', 'Kick return avg', yd], ['pr_avg', 'Punt return avg', yd],
+    ['kr_allowed', 'Kick return avg allowed', yd], ['pr_allowed', 'Punt return avg allowed', yd]];
+  return `<h3>Special teams</h3><div class="scroll"><table class="ts"><tbody>${R.filter(([k]) => st[k]).map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(st[k], f)}</tr>`).join('')}</tbody></table></div>`;
+}
 function teamPanel(team){
   const g = G.find(r => r.team === team); if (!g) return '';
   const pct = v => num(v) == null ? '' : (+v).toFixed(1) + '%';
+  const ts = TS && TS.teams && TS.teams[team], N = (TS && TS.fbs_teams) || G.length;
   let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · ${esc(g.conference)}</span>
     <span class="hint">Coach ${esc(g.coach)}${g.coach_year ? `, year ${esc(g.coach_year)}` : ''}</span></div>`;
+  if (ts && ts.overall) h += `<div class="tiles tp-tiles">${rkTile(ts.overall.off,'Overall offense')}${rkTile(ts.overall.def,'Overall defense')}</div>`;
   h += `<h3>Rankings</h3><div class="tiles tp-tiles">${rkTile(g.consensus_rank,'Consensus')}${rkTile(g.sp_rank,'SP+')}${rkTile(g.sagarin_rank,'Sagarin')}${rkTile(g.massey_rank,'Massey')}${rkTile(g.flu_rank,'FLU')}${rkTile(g.talent_rank,'Talent')}</div>`;
   const toN = num(g.to_margin_per_game), wk = num(g.change);
-  h += `<h3>Model and season stats</h3><div class="tiles tp-tiles">${tile(esc(g.stats_model),'Stats model')}${tile(num(g.fpi)==null?'':(+g.fpi>0?'+':'')+(+g.fpi).toFixed(1),'FPI')}${tile(num(g.home_edge)==null?'':'+'+(+g.home_edge).toFixed(1),'Home edge (pts)')}${tile(wk==null?'':sgn(wk.toFixed(1)),'Week change',wk>0?'up':wk<0?'down':'')}${tile(pct(g.off_success_pct),'Offense success')}${tile(pct(g.def_success_pct),'Defense success allowed')}${tile(toN==null?'':sgn(toN.toFixed(2)),'Turnover margin / game',toN>0?'up':toN<0?'down':'')}${tile(pct(g.returning_pct),'Returning production')}</div>`;
-  const ts = MU && MU.teams && MU.teams[team];
-  if (ts){
-    const rows = UNIT_ROWS.map(([k, lbl, f]) => `<tr><th>${lbl}</th>${uCell(ts.off && ts.off[k], f)}${uCell(ts.def && ts.def[k], f)}</tr>`).join('');
-    h += `<h3>Offense and defense</h3><div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season, adjusted for the opponents faced. Ranks are out of ${esc(MU.fbs_teams || 'all FBS')} teams, 1st = best (for defense, 1st = allows the least, or stuffs and sacks the most).</p>`;
-  }
-  return h + `<p class="hint" style="margin:6px 0 0">Ranking tiles: 1st = best. Success rates are the share of plays that gain enough yards to stay on schedule. Home edge is the points this team adds at home in the model's spread.</p>`;
+  h += `<h3>Model</h3><div class="tiles tp-tiles">${tile(esc(g.stats_model),'Stats model')}${tile(num(g.fpi)==null?'':(+g.fpi>0?'+':'')+(+g.fpi).toFixed(1),'FPI')}${tile(num(g.home_edge)==null?'':'+'+(+g.home_edge).toFixed(1),'Home edge (pts)')}${tile(wk==null?'':sgn(wk.toFixed(1)),'Week change',wk>0?'up':wk<0?'down':'')}${tile(toN==null?'':sgn(toN.toFixed(2)),'Turnover margin / game',toN>0?'up':toN<0?'down':'')}${tile(pct(g.returning_pct),'Returning production')}</div>`;
+  if (!ts) return h + '<p class="hint">No season stats for this team yet.</p>';
+  const rows = TS_ROWS.map(([k, lbl, f]) => `<tr><th>${lbl}</th>${tsCell(ts.off && ts.off[k], f)}${tsCell(ts.def && ts.def[k], f)}</tr>`).join('');
+  return h + `<h3>Season stats</h3><div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>${stTable(ts.st)}
+    <p class="hint" style="margin:6px 0 0">${esc(TS.season)} season through week ${esc(TS.through_week)}, ${esc(ts.gp)} games (FCS opponents included). Defense = what it allowed. Ranks are out of ${esc(N)} FBS teams, 1st = best (for defense, 1st = allows the least, or forces the most stuffs, sacks, turnovers and penalty yards); <i>adj</i> is the rank after adjusting for the opponents faced. Overall = EPA per play adjusted for the opponents faced. Explosive = runs of 10+ and passes of 20+; passing counts sacks; turnovers = interceptions + lost fumbles; net punt counts a touchback as 20 yards. Ranking tiles: 1st = best. Information only: these stats are not used by the spread model.</p>`;
 }
 function openTeam(team, keep){
   const tb = $('#gTable tbody'); if (!tb) return;
@@ -450,7 +468,7 @@ async function init(){
     try{ GD = await (await fetch(GD_URL + '?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ GD = { games: [] }; }
     meta = await (await fetch('cfb-data/meta.json?t=' + Date.now())).json();
     try{ LOGO = await (await fetch('cfb-data/logos.json')).json(); }catch(e){}
-    try{ MU = await (await fetch('cfb_matchups.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ MU = null; }
+    try{ TS = await (await fetch('cfb-data/team_stats.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ TS = null; }
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
   $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
   $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;

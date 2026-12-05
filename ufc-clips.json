@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "Dec 05 13:48 UTC",
+ "updated": "Dec 05 14:11 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -150,6 +150,28 @@
    "by": "@ufc",
    "kind": "moment",
    "note": "Tuchalov stays unbeaten, 8-0"
+  },
+  {
+   "fight": "Mairon Santos vs Akbar Abdullaev",
+   "url": "https://x.com/UFCNews/status/2129292119508713872",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "KO · R2 0:44",
+   "method": "KO/TKO (head kick)"
+  },
+  {
+   "fight": "Mairon Santos vs Akbar Abdullaev",
+   "url": "https://x.com/ufc/status/2129291274234544335",
+   "by": "@ufc",
+   "kind": "finish",
+   "note": "Santos KO (head kick) · R2 0:44"
+  },
+  {
+   "fight": "Mairon Santos vs Akbar Abdullaev",
+   "url": "https://x.com/UFConParamount/status/2129291780885463151",
+   "by": "@UFConParamount",
+   "kind": "finish",
+   "note": "Santos KO (head kick) · R2 0:44"
   }
  ]
 }

@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05T17:50:22Z",
+ "updated": "2026-12-05T18:06:12Z",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -113,6 +113,21 @@
    "by": "@ufc",
    "kind": "moment",
    "note": "Hussein digs deep for the win"
+  },
+  {
+   "fight": "Uran Satybaldiev vs Ivan Gnizditskiy",
+   "url": "https://x.com/UFConParamount/status/2129275832694640762",
+   "by": "@UFConParamount",
+   "kind": "finish",
+   "note": "Satybaldiev TKO (ground and pound) · R2 4:03"
+  },
+  {
+   "fight": "Uran Satybaldiev vs Ivan Gnizditskiy",
+   "url": "https://x.com/UFCNews/status/2129275812767773156",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "TKO · R2 4:03",
+   "method": "KO/TKO (ground and pound)"
   }
  ]
 }

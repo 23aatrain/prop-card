@@ -362,6 +362,16 @@ function parseCSV(t) {
   return rows;
 }
 
+// Dec 5 2026: a fight time the sheet stored as a time value comes through as a day fraction (0.50694 = 12:10 PM) or with
+// seconds ("12:10:00 PM"); show it as "12:10 PM" either way.
+function clockTime(t) {
+  t = String(t || '').trim();
+  let hh, mm;
+  if (/^\d*\.\d+$/.test(t) || /^0$/.test(t)) { const x = Math.round(parseFloat(t) % 1 * 1440); hh = Math.floor(x / 60) % 24; mm = x % 60; }
+  else { const m = /^(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP]M)?$/i.exec(t); if (!m) return t;
+    hh = +m[1]; mm = +m[2]; if (m[3]) hh = hh % 12 + (/p/i.test(m[3]) ? 12 : 0); }
+  return (hh % 12 || 12) + ':' + String(mm).padStart(2, '0') + ' ' + (hh < 12 ? 'AM' : 'PM');
+}
 let feed = null, fights = [];
 async function loadFeed() {
   try {
@@ -371,6 +381,7 @@ async function loadFeed() {
     const recs = rows.map(r => Object.fromEntries(hd.map((k, i) => [k, (r[i] || '').trim()])));
     if (!recs.length) throw new Error('empty');
     const m = recs[0];
+    recs.forEach(r => { r.time = clockTime(r.time); });
     feed = { event: m.event, date: m.date, updated: m.updated, unit: m.unit, bets: recs.filter(r => r.bet) }; window.BET_UNIT = +m.unit || 100;
     $('err').hidden = true;
   } catch (e) { $('err').textContent = 'Could not load the bets right now. Refresh in a minute.'; $('err').hidden = false; }

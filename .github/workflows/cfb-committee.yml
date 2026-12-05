@@ -1,0 +1,36 @@
+name: CFB committee view
+# Aidan, Dec 5 2026: a "Committee view" tab on cfb-grades.html ranking teams the way the CFP committee would.
+# Rebuilds cfb-data/committee.json from this season's cfbfastR schedule (weights in tools/cfb_committee_fit.json).
+on:
+  schedule:
+    - cron: '20 */3 * 8,9,10,11,12 *'   # every 3 hours, Aug-Dec
+    - cron: '20 12 * 1 *'               # once a day in January
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cfb_committee.py', 'tools/cfb_committee_fit.json', 'tools/cfp_state.json', 'cfb-data/grades.csv', '.github/workflows/cfb-committee.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cfb-committee
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas
+      - name: Build committee view
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -le 2 ]; then S=$((Y-1)); else S=$Y; fi
+          curl -sfL -o /tmp/sched.csv "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_${S}.csv"
+          python3 -I tools/cfb_committee.py build /tmp/sched.csv cfb-data/grades.csv tools/cfp_state.json tools/cfb_committee_fit.json cfb-data/committee.json
+      - name: Commit
+        run: |
+          git config user.name "cfb-committee-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cfb-data/committee.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CFB committee view $(TZ=America/New_York date '+%F %H:%M')"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

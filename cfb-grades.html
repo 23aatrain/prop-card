@@ -98,6 +98,17 @@ table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-t
 table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
 #gTable h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
 @media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:40%} table.ts .rk{min-width:2.5em}}
+.wbar{display:grid;grid-template-columns:minmax(150px,260px) 1fr 52px;gap:4px 10px;align-items:center;font-size:14px;max-width:720px}
+.wbar .tr{height:10px;border-radius:5px;background:var(--chip);position:relative}
+.wbar .tr i{position:absolute;top:0;bottom:0;border-radius:5px}
+.wbar .tr i.p{left:50%;background:var(--good)} .wbar .tr i.n{right:50%;background:var(--bad)}
+.wbar .tr::after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.wbar b{font-family:var(--cond);text-align:right}
+.diffchip{font-family:var(--cond);font-weight:700}
+#kTable tbody tr.tr-team{cursor:pointer} #kTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#kTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#kTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+#kTable h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
 details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
 details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 details.wk>summary::-webkit-details-marker{display:none}
@@ -118,6 +129,11 @@ details.wk>.wkb{padding:0 10px 10px}
     <a class="simbtn" href="cfp-sim.html">2026 CFP Simulator →</a>
   </header>
 
+  <div class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" data-t="grades" aria-selected="true">Grades</button>
+    <button type="button" role="tab" data-t="committee" aria-selected="false">Committee view</button>
+  </div>
+  <div data-panel="grades" style="display:flex;flex-direction:column;gap:16px">
   <section class="card" aria-label="Matchup calculator">
     <h2>Matchup calculator</h2>
     <div class="row">
@@ -132,6 +148,25 @@ details.wk>.wkb{padding:0 10px 10px}
     <div class="row" style="margin-bottom:10px"><input id="q" placeholder="Search team or coach" aria-label="Search"><select id="conf" aria-label="Conference"><option value="">All conferences</option></select><span class="hint" id="gCount"></span></div>
     <div class="scroll"><table id="gTable"></table></div>
   </section>
+  </div>
+
+  <div data-panel="committee" hidden style="display:flex;flex-direction:column;gap:16px">
+  <section class="card" aria-label="Committee view">
+    <h2>Committee view</h2>
+    <p class="hint">How the CFP selection committee would rank teams from their résumés, not how good they are. The grades measure strength for betting; the committee mostly rewards wins, losses, a power-conference schedule and who you beat. Fit to the committee's final top 25 from every season 2014–2025 (2020 left out). Information only: not used by the betting model.</p>
+    <div class="tiles" id="kTiles" style="margin-top:12px"></div>
+  </section>
+  <section class="card" aria-label="What the committee values">
+    <h2>What the committee values</h2>
+    <p class="hint" style="margin-bottom:10px">How much each item moves a team, per typical difference between contenders (one standard deviation). Green pushes a team up, red pulls it down.</p>
+    <div class="wbar" id="kWeights"></div>
+  </section>
+  <section class="card" aria-label="Committee ranking">
+    <div class="row" style="margin-bottom:10px"><span class="hint" id="kCount"></span></div>
+    <div class="scroll"><table id="kTable"></table></div>
+    <p class="hint" id="kNote" style="margin-top:8px"></p>
+  </section>
+  </div>
   <p class="hint" id="foot"></p>
 </div>
 <script>
@@ -449,6 +484,57 @@ function drawMine(){
   });
 }
 
+// ---------- Committee view (Aidan, Dec 5 2026): what the CFP committee rewards, from tools/cfb_committee.py ----------
+let K = null, OPEN_K = null;
+function wbar(label, v, max, fmt){ const w = Math.min(50, 50 * Math.abs(v) / max);
+  return `<span>${esc(label)}</span><div class="tr"><i class="${v >= 0 ? 'p' : 'n'}" style="width:${w}%"></i></div><b class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${fmt(v)}</b>`; }
+const ttTxt = c => { if (!c) return ''; const a = [];
+  if (c.win != null) a.push(`win → <b>${c.win}</b>`); if (c.lose != null) a.push(`lose → <b>${c.lose}</b>`);
+  return `<span class="hint">vs ${esc(c.opp)}:</span> ${a.join(' · ')}`; };
+function kPanel(t){
+  const x = K.teams.find(r => r.team === t); if (!x) return '';
+  const parts = K.weights.map(w => [w.label, x.parts[w.k]]).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+  const mx = Math.max(...K.teams.slice(0, 25).flatMap(r => Object.values(r.parts).map(Math.abs)), 1);
+  const gap = x.grade_rank != null ? x.grade_rank - x.rank : null;
+  let why = '';
+  if (gap != null && Math.abs(gap) >= 4){
+    const top = parts.filter(p => gap > 0 ? p[1] > 0 : p[1] < 0).slice(0, 2).map(p => p[0].toLowerCase());
+    why = `<p style="margin:0 0 8px">${gap > 0 ? `The committee should like ${esc(t)} more than your grades do (#${x.rank} vs #${x.grade_rank} by grade)` : `Your grades like ${esc(t)} more than the committee should (#${x.grade_rank} by grade vs #${x.rank} here)`}${top.length ? `, mostly from ${esc(top.join(' and '))}` : ''}.</p>`;
+  }
+  return `<div class="tp-head">${logo(t)}<h4>${esc(t)}</h4><span>Committee #${x.rank} · ${x.W}-${x.L} · ${esc(x.conf)}</span>${x.cfp ? `<span class="hint">CFP ${esc(K.cfp_date)}: #${x.cfp}</span>` : ''}</div>
+    ${why}
+    <div class="tiles tp-tiles">${rkTile(x.str_rank,'Team strength')}${rkTile(x.sos_rank,'Schedule strength')}${tile(x.q10,'Wins over top 10')}${tile(x.q25,'Wins over 11-25')}${tile(x.q50,'Wins over 26-50')}${tile(x.bad,'Bad losses',x.bad?'down':'')}${x.grade_rank!=null?rkTile(x.grade_rank,'Your grade rank'):''}</div>
+    <h3>What builds the score</h3><div class="wbar">${parts.map(([l, v]) => wbar(l, v, mx, v => (v > 0 ? '+' : '') + v.toFixed(1))).join('')}</div>
+    ${x.ccg ? `<h3>${esc(x.ccg.game)}</h3><p style="margin:0">${ttTxt(x.ccg)} <span class="hint">(projected committee rank, other title games not counted)</span></p>` : ''}`;
+}
+function openK(team, keep){
+  const tb = $('#kTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_K === team){ OPEN_K = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_K = null; return; }
+  OPEN_K = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${$('#kTable').parentElement.clientWidth - 16}px">${kPanel(team)}</div></td>`; tr.after(row);
+}
+function drawCommittee(){
+  if (!K || !$('#kTable')) return;
+  const b = K.fit.backtest;
+  $('#kTiles').innerHTML = tile(`${b.top12}/12`, 'Top-12 teams matched per season') + tile(`${b.miss}`, 'Avg spots off (top 25)') + tile(`${b.s_miss}`, 'Spots off using strength only') + tile(K.fit.seasons.length, 'Seasons in the backtest');
+  const mw = Math.max(...K.weights.map(w => Math.abs(w.w)));
+  $('#kWeights').innerHTML = [...K.weights].sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).map(w => wbar(w.label, w.w, mw, v => (v > 0 ? '+' : '') + v.toFixed(2))).join('');
+  const rows = K.teams.filter(r => r.rank <= 30 || r.cfp || r.ccg).map(r => ({...r, rec: `${r.W}-${r.L}`, diff: r.grade_rank != null ? r.grade_rank - r.rank : null, tt: r.ccg ? (r.ccg.win ?? 99) : 999}));
+  $('#kCount').textContent = `${rows.length} teams · results through ${K.through} · tap a team to see why`;
+  table($('#kTable'), [
+    {k:'rank',h:'#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'rec',h:'Rec'},
+    {k:'score',h:'Résumé',n:1,f:r=>`<b>${r.score.toFixed(1)}</b>`},
+    {k:'cfp',h:`CFP ${K.cfp_date}`,n:1,f:r=>r.cfp ?? '<span class="hint">—</span>'},
+    {k:'grade_rank',h:'Grade #',n:1,f:r=>r.grade_rank ?? ''},
+    {k:'diff',h:'Committee vs grade',n:1,f:r=>r.diff == null || r.diff === 0 ? '' : `<span class="diffchip ${r.diff>0?'up':'down'}">${r.diff>0?'▲ '+r.diff:'▼ '+(-r.diff)}</span>`},
+    {k:'tt',h:'Title game',w:1,f:r=>ttTxt(r.ccg)}
+  ], rows, 'rank', false, 'team', () => { if (OPEN_K) openK(OPEN_K, true); });
+  $('#kNote').innerHTML = `▲ = the committee should rank the team higher than your grades do; ▼ = lower. Résumé = 50 + the team's score (higher is better). Team strength here is the committee model's own margin-based rating, not your grade, so it is the same in every season of the backtest. Quality wins and bad losses use that strength rank. Title game: where the team would land if it wins or loses (by a touchdown) with the other title games still unplayed. Backtest: fit on all seasons but one, then rank the one left out, 2014–2025; ${b.top12} of the committee's top 12 matched on average and ${b.top25} of its top 25, vs ${b.s_top12} and ${b.s_top25} ranking by strength alone. Updated ${new Date(K.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET.`;
+}
+
 // ---------- matchup calculator ----------
 function drawCalc(){
   if (!$('#cOut')) return;
@@ -469,6 +555,7 @@ async function init(){
     meta = await (await fetch('cfb-data/meta.json?t=' + Date.now())).json();
     try{ LOGO = await (await fetch('cfb-data/logos.json')).json(); }catch(e){}
     try{ TS = await (await fetch('cfb-data/team_stats.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ TS = null; }
+    try{ K = await (await fetch('cfb-data/committee.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ K = null; }
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
   $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
   $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;
@@ -481,15 +568,22 @@ async function init(){
   $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
   $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
   }
-  buildRows(); drawCalc(); drawGrades(); drawSpreads(); drawTotals(); drawModel(); drawMine();
+  if ($('#kTable')){
+    $('#kTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openK(tr.dataset.key); });
+    $('#kTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openK(tr.dataset.key); } });
+  }
+  buildRows(); drawCalc(); drawGrades(); drawCommittee(); drawSpreads(); drawTotals(); drawModel(); drawMine();
   liveRefresh();
   setInterval(() => { if (document.visibilityState === 'visible') liveRefresh(); }, 180000);
 }
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  document.querySelectorAll('section.card[id^="p-"]').forEach(p => p.hidden = p.id !== 'p-' + b.dataset.t);
-  document.querySelectorAll('#p-' + b.dataset.t + ' table').forEach(t => t._fit && t._fit());
-}));
+// Dec 5 2026: Grades / Committee view tabs (#committee opens the second one)
+function showTab(t){
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
+  document.querySelectorAll('[data-panel]').forEach(p => p.hidden = p.dataset.panel !== t);
+  document.querySelectorAll(`[data-panel="${t}"] table`).forEach(x => x._fit && x._fit());
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => { showTab(b.dataset.t); history.replaceState(null, '', b.dataset.t === 'grades' ? location.pathname : '#' + b.dataset.t); }));
+if (location.hash === '#committee') showTab('committee');
 init();
 </script>
 <script src="units.js" data-unit="50"></script>

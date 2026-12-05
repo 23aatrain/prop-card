@@ -210,7 +210,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   #betsPane{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start}
   .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:18px}
   .side #clips{margin-top:0}
-  .slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+  .slips{display:flex;flex-direction:column}   /* Dec 5 2026 (Aidan): one bet per row on wide screens too */
   .slips .card-h,.slips .empty{grid-column:1/-1}
   #edgeFrame{min-height:88vh}
 }

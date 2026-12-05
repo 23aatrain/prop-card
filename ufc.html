@@ -289,6 +289,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @media (prefers-color-scheme:light){body::before{opacity:0.07}.wrap>header::after{opacity:.12}}
 .slip{border-radius:6px}.slip::before{width:6px}
 h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
+/* Edge sheet view (menu: Edge sheet) shows only the Edge Sheet: no bet-card header, tabs or footer (Aidan, Dec 5) */
+body.edgeMode .wrap>header,body.edgeMode .wrap>footer{display:none}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -298,7 +300,7 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
     <h1 id="title">This week's card</h1>
     <div class="meta" id="meta"></div>
     <div class="err" id="err" hidden></div>
-    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button><button type="button" role="tab" id="tEdge" aria-selected="false">Edge sheet</button></div>
+    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button><button type="button" role="tab" id="tEdge" aria-selected="false" hidden>Edge sheet</button></div>
     <div class="watchtop" id="watchTop" hidden></div>
   </header>
   <section id="edgePane" hidden aria-label="Octagon Edge Sheet"></section>
@@ -363,6 +365,7 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
   function show(which){
     tb.setAttribute('aria-selected', String(which === 'bets')); th.setAttribute('aria-selected', String(which === 'history')); te.setAttribute('aria-selected', String(which === 'edge'));
     bp.hidden = which !== 'bets'; hp.hidden = which !== 'history'; ep.hidden = which !== 'edge';
+    document.body.classList.toggle('edgeMode', which === 'edge');
     if (which === 'history' && typeof loadHistoryTab === 'function') loadHistoryTab();
     if (which === 'edge') { loadEdge(); setTimeout(fit, 50); }
     syncMenu(which);

@@ -368,11 +368,12 @@ function scoreBox(g) {
   box.append(h('div', 'sbf', g.detail || '')); return box;
 }
 const half = ty => /halftime/i.test((ty || {}).name || '') || /^(half|end of (the )?2nd)/i.test((ty || {}).shortDetail || (ty || {}).detail || '');   // halftime or 'End of 2nd'
-function readGame(ev) {
+function readGame(ev, cfb) {
   const st = ev.status || {}, ty = st.type || {}, c = ev.competitions[0], cs = c.competitors || [];
   const side = ha => (cs.find(x => x.homeAway === ha) || { team: {} }).team.abbreviation;
-  cs.forEach(x => { NFL.teams[x.team.abbreviation] = { id: x.team.id, color: x.team.color, alt: x.team.alternateColor }; });
-  return { id: ev.id, date: ev.date, state: ty.state, detail: ty.shortDetail || ty.detail || '', period: st.period || 0, clock: st.clock || 0,
+  if (!cfb) cs.forEach(x => { NFL.teams[x.team.abbreviation] = { id: x.team.id, color: x.team.color, alt: x.team.alternateColor }; });
+  return { id: ev.id, cfb: !!cfb, logo: Object.fromEntries(cs.map(x => [x.team.abbreviation, x.team.logo || ''])),
+    names: Object.fromEntries(cs.map(x => [x.team.abbreviation, ['location', 'displayName', 'shortDisplayName', 'abbreviation'].map(k => norm(x.team[k])).filter(Boolean)])), date: ev.date, state: ty.state, detail: ty.shortDetail || ty.detail || '', period: st.period || 0, clock: st.clock || 0,
     teams: cs.map(x => x.team.abbreviation), home: side('home'), away: side('away'),
     score: Object.fromEntries(cs.map(x => [x.team.abbreviation, +x.score || 0])),
     nick: Object.fromEntries(cs.map(x => [x.homeAway, x.team.shortDisplayName || x.team.name || x.team.abbreviation])),
@@ -380,7 +381,7 @@ function readGame(ev) {
     // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
     sit: (si => ({ poss: (cs.find(x => String(x.team.id) === String(si.possession || '')) || { team: {} }).team.abbreviation || '', dd: si.shortDownDistanceText || '', spot: si.possessionText || '', rz: !!si.isRedZone,
       to: half(ty) ? { [side('home')]: 3, [side('away')]: 3 } : { [side('home')]: si.homeTimeouts, [side('away')]: si.awayTimeouts } }))(c.situation || {}),   // Nov 28 2026: timeouts reset to 3 at halftime
-    gamecast: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || ('https://www.espn.com/nfl/game/_/gameId/' + ev.id) };
+    gamecast: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || ('https://www.espn.com/' + (cfb ? 'college-football' : 'nfl') + '/game/_/gameId/' + ev.id) };
 }
 const num = x => parseFloat(String(x == null ? '' : x)) || 0;
 const pair = x => String(x || '0/0').split(/[\/-]/).map(Number);
@@ -450,6 +451,39 @@ function findPlayer(name) {
   const j = joinInit(n), k = Object.keys(NFL.players).find(x => joinInit(x) === j); return k ? NFL.players[k] : undefined;
 }
 const gameOf = team => NFL.byTeam[tm(team)] || null;
+// Dec 5 2026 (Aidan): college football legs in NFL-card parlays ("TOLEDO -1.5", game "Toledo @ Buffalo") get their game's score,
+// TV, Gamecast and live grading from ESPN's college football scoreboard (FBS), matched by school name.
+const CFB_ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/';
+const CFB = { games: {}, days: {} };
+const CFB_ALIAS = { 'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'florida international': 'fiu', 'uconn': 'connecticut',
+  'umass': 'massachusetts', 'sam houston': 'sam houston state', 'miami oh': 'miami oh', 'miami fl': 'miami', 'ole miss': 'ole miss', 'pitt': 'pittsburgh' };
+async function loadCFB(dates) {
+  const days = new Set();
+  dates.map(ymd).filter(Boolean).forEach(d => { const t = new Date(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6) + 'T12:00:00Z'); days.add(d); t.setUTCDate(t.getUTCDate() - 1); days.add(ymd(t.toISOString().slice(0, 10))); });
+  await Promise.all([...days].map(async d => {
+    const old = CFB.days[d]; if (old && old.done) return;   // a day whose games are all final doesn't change
+    try {
+      const sb = await (await fetch(CFB_ESPN + 'scoreboard?groups=80&limit=400&dates=' + d, { cache: 'no-store' })).json(), gs = (sb.events || []).map(ev => readGame(ev, true));
+      gs.forEach(g => CFB.games[g.id] = g); CFB.days[d] = { done: gs.length > 0 && gs.every(g => g.state === 'post') };
+    } catch (e) {}
+  }));
+}
+// How well a school name fits a team in this game: 2 exact ("Texas"), 1 start of the full name ("Texas A&M Aggies"), 0 none.
+function cfbFit(g, ab, name) {
+  const n = norm(name), a = CFB_ALIAS[n], c = g.names[ab] || [];
+  return c.some(x => x === n || (a && x === a)) ? 2 : n && c.some(x => x.startsWith(n + ' ')) ? 1 : 0;
+}
+// The game and team abbreviation a college leg means. The parlay's game text ("Toledo @ Buffalo") picks the right game when two fit.
+function cfbLeg(name, gameTxt) {
+  const gm = /^(.*?)\s*(?:@|at|vs\.?)\s+(.*)$/i.exec(String(gameTxt || '')), other = gm ? [gm[1], gm[2]].filter(x => norm(x) !== norm(name)) : [];
+  let best = null;
+  for (const g of Object.values(CFB.games)) for (const ab of g.teams) {
+    const f = cfbFit(g, ab, name); if (!f) continue;
+    const opp = g.teams.find(t => t !== ab), sc = f * 2 + (other.some(o => cfbFit(g, opp, o)) ? 3 : 0);
+    if (!best || sc > best.sc) best = { g, ab, sc };
+  }
+  return best;
+}
 // Share of the game played (0-1) for pace.
 const played = g => g && g.state === 'in' && g.period ? Math.min(1, ((Math.min(g.period, 4) - 1) * 15 + (15 - (g.clock || 0) / 60)) / 60) : null;
 
@@ -674,7 +708,7 @@ function marketTxt(p, m) {
   return ln + ' ' + amer(m.odds) + ' ' + m.book;
 }
 function evalLine(p) {
-  const team = tm(p.team), g = gameOf(team), state = g ? g.state : 'pre', st = String(p.stat).toLowerCase();
+  const team = p.cfb ? p.team : tm(p.team), g = p.cfb ? (p.g || null) : gameOf(team), state = g ? g.state : 'pre', st = String(p.stat).toLowerCase();
   const opp = g ? g.teams.find(t => t !== team) : null, s = g ? g.score : {};
   const cur = state === 'pre' || !g ? null : st === 'total' ? s[g.home] + s[g.away] : st === 'team total' ? s[team] : s[team] - s[opp];
   const short = st === 'total' ? 'Total pts' : st === 'team total' ? team + ' pts' : team + ' margin';
@@ -691,14 +725,23 @@ function evalLine(p) {
 const isParlay = p => /^parlay/i.test(String(p.stat || ''));
 function parlayLegs(p) {
   const games = String(p.game || '').split(/\s+\+\s+/);
-  return String(p.player || '').replace(/^\s*parlay\s*:?\s*/i, '').split(/\s+\+\s+/).map(t => t.trim()).filter(Boolean).map(t => {
-    let m;
-    if ((m = /^([A-Z]{2,3})\s+ML$/i.exec(t))) return { text: t, stat: 'Moneyline', team: tm(m[1]), side: tm(m[1]), line: 0 };
-    if ((m = /^([A-Z]{2,3})\s+([+-]\d+(?:\.\d+)?|pk)$/i.exec(t))) return { text: t, stat: 'Spread', team: tm(m[1]), side: tm(m[1]), line: /pk/i.test(m[2]) ? 0 : +m[2] };
-    if ((m = /^([A-Z]{2,3})\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) return { text: t, stat: 'Team Total', team: tm(m[1]), side: /^o/i.test(m[2]) ? 'Over' : 'Under', line: +m[3] };
-    if ((m = /^([A-Z]{2,3})\s*@\s*([A-Z]{2,3})\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) return { text: t, stat: 'Total', team: tm(m[2]), side: /^o/i.test(m[3]) ? 'Over' : 'Under', line: +m[4] };
-    return { text: t, stat: '', team: '', side: '', line: NaN };
-  }).map((l, i) => Object.assign(l, { game: games[i] || '' }));
+  // Dec 5 2026: legs can name a college team in full ("TOLEDO -1.5", "Texas A&M ML"); anything that isn't an NFL team is a college leg.
+  return String(p.player || '').replace(/^\s*parlay\s*:?\s*/i, '').split(/\s+\+\s+/).map(t => t.trim()).filter(Boolean).map((t, i) => {
+    let m, l;
+    if ((m = /^(.+?)\s+ML$/i.exec(t))) l = { text: t, stat: 'Moneyline', team: m[1], line: 0 };
+    else if ((m = /^(.+?)\s+([+-]\d+(?:\.\d+)?|pk)$/i.exec(t))) l = { text: t, stat: 'Spread', team: m[1], line: /pk/i.test(m[2]) ? 0 : +m[2] };
+    else if ((m = /^(.+?)\s*@\s*(.+?)\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t, stat: 'Total', team: m[2], side: /^o/i.test(m[3]) ? 'Over' : 'Under', line: +m[4] };
+    else if ((m = /^(.+?)\s+(?:team total\s+|tt\s+)?(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t, stat: 'Team Total', team: m[1], side: /^o/i.test(m[2]) ? 'Over' : 'Under', line: +m[3] };
+    else return { text: t, stat: '', team: '', side: '', line: NaN, game: games[i] || '' };
+    l.game = games[i] || '';
+    const nfl = /^[A-Z]{2,3}$/i.test(l.team.trim()) && logoSrc(tm(l.team));
+    if (nfl) { l.team = tm(l.team); if (l.stat !== 'Total' && l.stat !== 'Team Total') l.side = l.team; return l; }
+    l.cfb = true; l.name = l.team.trim();
+    const hit = cfbLeg(l.name, l.game);
+    if (hit) { l.g = hit.g; l.team = l.stat === 'Total' ? hit.g.home : hit.ab; } else l.g = null;
+    if (l.stat !== 'Total' && l.stat !== 'Team Total') l.side = l.team;
+    return l;
+  });
 }
 function evalParlay(p) {
   const legs = parlayLegs(p).map(l => Object.assign(l, { e: l.stat ? evalLine(l) : { g: null, state: 'pre', res: 'idle', label: 'Check by hand' } }));
@@ -715,7 +758,9 @@ function evalParlay(p) {
 // One leg row: team logo, the leg, its game's score or kickoff, TV and Gamecast, and the leg's status.
 function parlayLegRow(l) {
   const e = l.e, g = e.g, row = h('div', 'pleg'), ic = h('span', 'plg');
-  if (l.stat === 'Total') { const ab = l.game.match(/\b[A-Z]{2,3}\b/g) || []; ab.forEach(t => { const x = teamLogo(t); if (x) ic.append(x); }); }
+  const cfbImg = (src, cls) => { if (!src) return; const i = document.createElement('img'); i.className = 'tlg' + (cls ? ' ' + cls : ''); i.src = src; i.alt = ''; i.loading = 'lazy'; i.onerror = () => i.remove(); ic.append(i); };
+  if (l.cfb) { if (g) (l.stat === 'Total' ? [g.away, g.home].forEach(t => cfbImg(g.logo[t])) : cfbImg(g.logo[l.team], 'big')); }
+  else if (l.stat === 'Total') { const ab = l.game.match(/\b[A-Z]{2,3}\b/g) || []; ab.forEach(t => { const x = teamLogo(t); if (x) ic.append(x); }); }
   else { const x = teamLogo(l.team, 'big'); if (x) ic.append(x); }
   const col = h('div', 'pcol'), meta = h('div', 'pmeta');
   col.append(h('span', 'plt', l.text + (l.stat === 'Total' || !g ? '' : '')), meta);
@@ -893,7 +938,8 @@ async function syncUnlogged() {
     if (changed) lsSet(ADDED_KEY, list);
   } finally { syncing = false; }
 }
-async function tick() { await syncUnlogged(); if (feed) { const ps = allPicks(); await loadNFL(ps.length ? ps.map(p => p.date) : [new Date().toISOString().slice(0, 10)]); loadMarket(ps); } render(); }
+async function tick() { await syncUnlogged(); if (feed) { const ps = allPicks(); await loadNFL(ps.length ? ps.map(p => p.date) : [new Date().toISOString().slice(0, 10)]);
+  const cp = ps.filter(p => isParlay(p) && parlayLegs(p).some(l => l.cfb)); if (cp.length) await loadCFB(cp.map(p => p.date)); loadMarket(ps); } render(); }
 // Fold / unfold a bet card by tapping its top row; the choice is remembered on this device.
 const onFold = ev => {
   const row = ev.target.closest('.slip .game'); if (!row || ev.target.closest('a')) return;

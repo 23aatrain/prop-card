@@ -14,6 +14,7 @@ ET = timezone(timedelta(hours=-5))
 ALIAS = {'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'florida international': 'fiu', 'uconn': 'connecticut',
          'umass': 'massachusetts', 'sam houston': 'sam houston state', 'miami oh': 'miami ohio'}
 NFL_AB = {'LA': 'LAR', 'WAS': 'WSH', 'JAC': 'JAX'}
+NFL_TEAMS = set('ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC LAC LAR LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WSH'.split())
 
 
 def norm(s):
@@ -130,9 +131,12 @@ def load_bets():
                 txt = player if player.startswith('Parlay') else 'Parlay: ' + player
                 parts = [g.strip() for g in gm.split(' + ')]
                 for part in parts:
-                    pm = re.match(r'^(\S+) @ (\S+)$', part)
+                    # Dec 5 2026 (Aidan): a parlay on the NFL card can have college legs ("Toledo @ Buffalo"); those games come
+                    # from the CFB scoreboard (and post to the CFB channel), matched by school name like CFB card bets
+                    pm = re.match(r'^(.+?) @ (.+)$', part)
                     if not pm: continue
-                    out.append(('nfl', pm.group(1), pm.group(2), {'key': f"nfl|{r.get('date')}|{player}|Parlay", 'text': txt, 'games': parts, 'type': 'Parlay', 'per': '',
+                    nfl_game = all(re.fullmatch(r'[A-Za-z]{2,3}', x.strip()) and NFL_AB.get(x.strip().upper(), x.strip().upper()) in NFL_TEAMS for x in pm.groups())
+                    out.append(('nfl' if nfl_game else 'cfb', pm.group(1).strip(), pm.group(2).strip(), {'key': f"nfl|{r.get('date')}|{player}|Parlay", 'text': txt, 'games': parts, 'type': 'Parlay', 'per': '',
                                 'side': '', 'line': '', 'ou': 'over', 'player': '', 'stat': ''}))
                 continue
             m = re.match(r'^(\S+) @ (\S+)$', gm)

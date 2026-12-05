@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 02:06:15 PM ET",
+ "updated": "Dec 05 02:10:07 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -378,10 +378,10 @@
    },
    "2": {
     "a": {
-     "sig": 1.0,
-     "sigatt": 6.0,
-     "tot": 1.0,
-     "head": 1.0,
+     "sig": -2.0,
+     "sigatt": 11.0,
+     "tot": -2.0,
+     "head": 0.0,
      "kd": 1.0,
      "td": 0,
      "tdatt": 0,
@@ -389,10 +389,10 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 6.0,
-     "sigatt": 16.0,
-     "tot": 6.0,
-     "head": 3.0,
+     "sig": 4.0,
+     "sigatt": 5.0,
+     "tot": 3.0,
+     "head": 2.0,
      "kd": 0,
      "td": 0.0,
      "tdatt": 0.0,
@@ -865,10 +865,10 @@
    },
    "2": {
     "a": {
-     "sig": 15.0,
-     "sigatt": 38.0,
-     "tot": 15.0,
-     "head": 10.0,
+     "sig": 12.0,
+     "sigatt": 43.0,
+     "tot": 12.0,
+     "head": 9.0,
      "kd": 1.0,
      "td": 0,
      "tdatt": 0,
@@ -876,17 +876,19 @@
      "ctrl": 0.17
     },
     "b": {
-     "sig": 45.0,
-     "sigatt": 84.0,
-     "tot": 49.0,
-     "head": 27.0,
+     "sig": 43.0,
+     "sigatt": 73.0,
+     "tot": 46.0,
+     "head": 26.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 2.0,
      "sub": 0,
      "ctrl": 0.75
     }
-   }
-  }
+   },
+   "_final_at": 1796497807.579878
+  },
+  "Levan Chokheli": {}
  }
 }

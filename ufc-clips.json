@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "Dec 05 15:24 UTC",
+ "updated": "Dec 05 15:55 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -209,6 +209,28 @@
    "by": "@UFConParamount",
    "kind": "moment",
    "note": "Riley sweeps the scorecards"
+  },
+  {
+   "fight": "Ian Machado Garry vs Yaroslav Amosov",
+   "url": "https://x.com/UFCNews/status/2129318462678086038",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "TKO · R4 3:48",
+   "method": "KO/TKO"
+  },
+  {
+   "fight": "Ian Machado Garry vs Yaroslav Amosov",
+   "url": "https://x.com/UFConParamount/status/2129318559905956165",
+   "by": "@UFConParamount",
+   "kind": "finish",
+   "note": "Machado Garry TKO · R4 3:48"
+  },
+  {
+   "fight": "Ian Machado Garry vs Yaroslav Amosov",
+   "url": "https://x.com/UFConParamount/status/2129318305135554636",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Machado Garry hurts Amosov"
   }
  ]
 }

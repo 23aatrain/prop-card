@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 03:14:48 PM ET",
+ "updated": "Dec 05 03:23:57 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -526,10 +526,10 @@
    },
    "3": {
     "a": {
-     "sig": 14.0,
-     "sigatt": 61.0,
-     "tot": 14.0,
-     "head": 12.0,
+     "sig": 43.0,
+     "sigatt": 71.0,
+     "tot": 41.0,
+     "head": 40.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -537,10 +537,10 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 14.0,
-     "sigatt": 34.0,
-     "tot": 14.0,
-     "head": 8.0,
+     "sig": 20.0,
+     "sigatt": 36.0,
+     "tot": 20.0,
+     "head": 11.0,
      "kd": 0,
      "td": 0.0,
      "tdatt": 1.0,
@@ -1163,10 +1163,10 @@
    },
    "3": {
     "a": {
-     "sig": 58.0,
-     "sigatt": 157.0,
-     "tot": 65.0,
-     "head": 33.0,
+     "sig": 87.0,
+     "sigatt": 167.0,
+     "tot": 92.0,
+     "head": 61.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -1174,17 +1174,19 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 46.0,
-     "sigatt": 95.0,
-     "tot": 69.0,
-     "head": 29.0,
+     "sig": 52.0,
+     "sigatt": 97.0,
+     "tot": 75.0,
+     "head": 32.0,
      "kd": 0,
      "td": 4.0,
      "tdatt": 9.0,
      "sub": 0,
      "ctrl": 4.37
     }
-   }
-  }
+   },
+   "_final_at": 1796502237.3745015
+  },
+  "Ian Machado Garry": {}
  }
 }

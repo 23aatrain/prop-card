@@ -379,6 +379,65 @@
    "win": "a",
    "m": "Decision - Unanimous",
    "w": "Featherweight"
+  },
+  "Israel Adesanya": {
+   "judges": [
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      10,
+      9,
+      10,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      9,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Vito Paolillo",
+     "a": [
+      10,
+      9,
+      9,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      10,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Cezar Wojciechowski",
+     "a": [
+      10,
+      9,
+      10,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      9,
+      10,
+      10
+     ]
+    }
+   ],
+   "b": "Roman Kopylov",
+   "win": "b",
+   "m": "Decision - Unanimous",
+   "w": "Middleweight"
   }
  }
 }

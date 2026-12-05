@@ -50,7 +50,9 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 #status.warn{color:var(--warn)}
 .slips{display:flex;flex-direction:column;gap:14px}
 .done{margin:28px 0 8px}
-.done h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;margin:0 0 12px;letter-spacing:.02em}
+.done h2{font-family:var(--display);font-weight:400;font-size:36px;line-height:1;margin:0 0 6px;letter-spacing:.02em}
+.done .dsum{color:var(--muted);font-size:14px;margin:0 0 12px}
+.done .dsum a{color:var(--accent)}
 .slip{position:relative;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 14px;min-width:0;overflow:hidden;transition:box-shadow .25s,border-color .25s}
 .slip::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--line)}
 .slip.live{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--glow)} .slip.live::before{background:var(--accent)}
@@ -229,8 +231,8 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
   <div class="slips" id="slips"></div>
   <section class="pg" id="pregame" aria-label="Pre-game board" hidden></section>
   <!-- Nov 30 2026 (Aidan): "put the pregame board above bets from games that already happened". Bets on final games render here, below the board. -->
-  <section class="done" id="doneWrap" aria-label="Finished games" hidden><h2>Finished games</h2><div class="slips" id="slipsDone"></div></section>
-  <section class="past" id="past" aria-label="Past weeks"></section>
+  <!-- Dec 4 2026 (Aidan): "remove past weeks bets from bet card. Instead put graded bets from this week where it was." Past weeks live on Bet history (nfl-history.html). -->
+  <section class="done" id="doneWrap" aria-label="Graded this week" hidden><h2>Graded this week</h2><p class="dsum" id="doneSum"></p><div class="slips" id="slipsDone"></div></section>
   <footer>
     <span>Live stats come from ESPN and refresh every 30 seconds. The tick mark on each bar is the line.</span>
     <span>The rule: one bet per game. An expert's Under in rushing yards, receiving yards, completions or tackles + assists at -150 or better, within a point of the expert's line; if a game has none, an expert's Over that the model rates 6+ points better. Player props are half a unit (to win $50); spreads, totals, team totals and moneylines are 1 unit (to win $100).</span>
@@ -783,7 +785,8 @@ function render() {
   const order = ev.map((e, i) => i).sort((a, b) => { const k = e => e.state === 'in' ? 0 : e.state === 'pre' ? 1 : 2; return k(ev[a]) - k(ev[b]) || String((ev[a].g || {}).date || '').localeCompare(String((ev[b].g || {}).date || '')); });
   for (const i of order) {
     const p = picks[i], e = ev[i], g = e.g, fk = betKey(p);
-    const slips = e.state === 'post' ? (($('doneWrap').hidden = false), done) : $('slips');   // finished games go below the pre-game board
+    const graded = e.res === 'win' || e.res === 'loss' || e.res === 'push';   // Dec 4 2026: graded bets (or games gone final) move to "Graded this week" below the board
+    const slips = graded || e.state === 'post' ? (($('doneWrap').hidden = false), done) : $('slips');
     const folded = fk in folds ? folds[fk] : e.state !== 'in';   // live bets open, upcoming and finals folded, unless you've toggled it
     const a = h('article', 'slip ' + (e.res === 'win' ? 'win' : e.res === 'loss' ? 'loss' : e.state === 'in' ? 'live' : '') + (folded ? ' fold' : '') + (p.local ? ' added' : ''));
     a.dataset.k = fk;
@@ -863,36 +866,16 @@ function render() {
     const wb = whyBox(whyKey(p.date, p.player, p.side, p.line)); if (wb) a.append(wb);
     slips.append(a);
   }
+  doneSummary();
 }
 
-async function loadPast() {
-  const box = $('past');
-  try {
-    const recs = (await loadCSV(HISTORY_URL)).filter(r => r.player && r.result && r.result !== 'Pending');
-    box.textContent = ''; box.append(h('h2', null, 'Past weeks'));
-    { const pl = h('p', 'sum'); const a = h('a', null, 'Bet history'); a.href = 'nfl-history.html'; pl.append('Full table by week, with records by bet type: ', a); box.append(pl); }
-    if (!recs.length) { box.append(h('p', 'sum', 'Graded weeks show up here after Monday night.')); return; }
-    const fu = u => (u >= 0 ? '+' : '−') + Math.abs(u).toFixed(2) + 'u';
-    const tally = rows => { const w = rows.filter(r => r.result === 'Win').length, l = rows.filter(r => r.result === 'Loss').length, p = rows.filter(r => r.result === 'Push').length;
-      return { t: w + '-' + l + (p ? '-' + p : ''), u: rows.reduce((a, r) => a + (parseFloat(r.units) || 0), 0) }; };
-    const all = tally(recs); box.append(h('p', 'sum', 'All graded bets: ' + all.t + ' · ' + fu(all.u)));
-    const by = {}; recs.forEach(r => (by[r.week] = by[r.week] || []).push(r));
-    Object.keys(by).sort((a, b) => b - a).forEach((wk, i) => {
-      const d = h('details'); if (i === 0) d.open = true;
-      const s = h('summary'), t = tally(by[wk]);
-      s.append(h('span', null, 'Week ' + wk), h('span', 'rec ' + (t.u > 0 ? 'up' : t.u < 0 ? 'down' : ''), t.t + ' · ' + fu(t.u))); d.append(s);
-      const ul = h('ul');
-      by[wk].forEach(r => {
-        const li = h('li');
-        li.append(h('span', 'who', r.player + ' (' + r.team + ') ' + r.side + ' ' + r.line + ' ' + r.stat),
-          h('span', 'sub', r.game + ' · ' + (+r.odds > 0 ? '+' : '') + r.odds + ' ' + r.book + (r.actual !== '' ? ' · finished with ' + r.actual : '')),
-          h('span', 'r ' + r.result, r.result + (r.units !== '' ? ' ' + fu(parseFloat(r.units) || 0) : '')));
-        const wb = whyBox(whyKey(r.date, r.player, r.side, r.line)); if (wb) li.append(wb);
-        ul.append(li);
-      });
-      d.append(ul); box.append(d);
-    });
-  } catch (e) { box.hidden = true; }
+// "Graded this week" line: this week's graded record and units, with a link to the full Bet history page (Dec 4 2026).
+function doneSummary() {
+  const box = $('doneSum'); if (!box) return; box.textContent = '';
+  const W = document.querySelectorAll('#slipsDone .slip.win').length, L = document.querySelectorAll('#slipsDone .slip.loss').length, n = document.querySelectorAll('#slipsDone .slip').length;
+  const a = h('a', null, 'Bet history'); a.href = 'nfl-history.html';
+  $('doneWrap').hidden = false;   // always shown once the card loads, so it's clear where graded bets go
+  box.append(n ? W + '-' + L + ' so far this week · past weeks are on ' : 'Nothing graded yet this week. Bets move here as soon as they win or lose. Past weeks are on ', a);
 }
 
 // Nov 29 2026 (Aidan: "make sure bets here end up being logged"): a bet added on a device that wasn't connected to the sheet
@@ -921,10 +904,9 @@ const onFold = ev => {
 $('slips').addEventListener('click', onFold); $('slipsDone').addEventListener('click', onFold);
 async function start() {
   loadHeadshots().then(() => { render(); document.dispatchEvent(new Event('nfl-bets-changed')); });
-  await Promise.all([loadFeed(), loadWhy()]); render(); loadPast(); await tick();
+  await Promise.all([loadFeed(), loadWhy()]); render(); await tick();
   setInterval(tick, 30000);
   setInterval(async () => { await Promise.all([loadFeed(), loadWhy()]); render(); }, 120000);
-  setInterval(loadPast, 600000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 }
 start();

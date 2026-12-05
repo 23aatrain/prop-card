@@ -1,10 +1,6 @@
-matchup,away,home,grade,side,line,bet,market,stats_model,gap,sportsline,sportsline_agrees,qb_note
-Louisiana Tech at Georgia Southern,Louisiana Tech,Georgia Southern,C,Georgia Southern,-2.5,Georgia Southern -2.5,Georgia Southern -2.5,Georgia Southern -6.9,4.4,Georgia Southern -3,No,
-North Texas at UTSA,North Texas,UTSA,C,North Texas,7.0,North Texas +7,UTSA -7,UTSA -3,4.0,UTSA -4,Yes,
-North Dakota State at New Mexico,North Dakota State,New Mexico,C,New Mexico,-7.0,New Mexico -7,New Mexico -7,New Mexico -10,3.0,New Mexico -12,Yes,
-Toledo at Buffalo,Toledo,Buffalo,D,Buffalo,7.5,Buffalo +7.5,Buffalo +7.5,Buffalo +5.3,2.2,Buffalo +8,No,
-Texas at Georgia,Texas,Georgia,D,Texas,9.5,Texas +9.5,Georgia -9.5,Georgia -7.9,1.6,Georgia -10,No,
-Wake Forest at Miami,Wake Forest,Miami,D,Wake Forest,3.5,Wake Forest +3.5,Miami -3.5,Miami -2.2,1.3,Miami -4,No,
-Texas Tech at Utah,Texas Tech,Utah,D,Texas Tech,2.5,Texas Tech +2.5,Utah -2.5,Utah -2,0.5,Utah -8,No,
-San Diego State at Boise State,San Diego State,Boise State,D,San Diego State,17.0,San Diego State +17,Boise State -17,Boise State -16.6,0.4,Boise State -17,No,
-Jacksonville State at Liberty,Jacksonville State,Liberty,D,Jacksonville State,13.5,Jacksonville State +13.5,Liberty -13.5,Liberty -13.2,0.3,Liberty -13,No,
+matchup,away,home,grade,side,line,bet,market,stats_model,gap,sportsline,sportsline_agrees,qb_note,raw_grade,kind,rule
+UCLA at Indiana,UCLA,Indiana,D,UCLA,14.0,UCLA +14,Indiana -14,Indiana -11.6,2.4,Indiana -13,No,,D,conf title,
+Toledo at Buffalo,Toledo,Buffalo,D,Buffalo,7.5,Buffalo +7.5,Buffalo +7.5,Buffalo +5.3,2.2,Buffalo +8,No,,D,conf title,
+North Texas at UTSA,North Texas,UTSA,D,North Texas,4.5,North Texas +4.5,UTSA -4.5,UTSA -3,1.5,UTSA -4,No,,D,conf title,
+Wake Forest at Miami,Wake Forest,Miami,D,Wake Forest,3.0,Wake Forest +3,Miami -3,Miami -2.2,0.8,Miami -4,No,,D,conf title,
+Texas at Georgia,Texas,Georgia,D,Texas,8.5,Texas +8.5,Georgia -8.5,Georgia -7.9,0.6,Georgia -10,No,,D,conf title,

@@ -1,0 +1,25 @@
+name: UFC live round stats (for the Edge Sheet's round scoring)
+# ESPN's live MMA feed often has only fight totals, so this records each bout's totals at the end of every round and writes
+# per-round stats to ufc-rounds.json (tools/ufc_live_rounds.py), which ufc-edge.html reads every 2 minutes. Each run lives up to
+# ~5h45m and polls every 20 s; it exits within a minute on days with no UFC card (or once the card is over). GitHub starts
+# scheduled runs late, so an hourly schedule plus the concurrency group keeps one run going through a long card. Public repo: free.
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/ufc_live_rounds.py', '.github/workflows/ufc-live-rounds.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ufc-live-rounds
+  cancel-in-progress: false
+jobs:
+  rounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record end-of-round totals while a UFC card is live
+        run: python3 tools/ufc_live_rounds.py 345

@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "Dec 05 14:58 UTC",
+ "updated": "Dec 05 15:24 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -194,6 +194,21 @@
    "by": "@ufc",
    "kind": "moment",
    "note": "Chokheli gets his hand raised"
+  },
+  {
+   "fight": "Luke Riley vs Gabriel Santos",
+   "url": "https://x.com/UFCNews/status/2129308945370292382",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Unanimous decision · 29-28 x3",
+   "method": "Decision (unanimous)"
+  },
+  {
+   "fight": "Luke Riley vs Gabriel Santos",
+   "url": "https://x.com/UFConParamount/status/2129309262874628226",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Riley sweeps the scorecards"
   }
  ]
 }

@@ -1,10 +1,12 @@
 """Official per-round stats from UFCStats for the card on the UFC Edge Sheet (ufc-edge.html's window.LIVECARD).
-Run the morning after a card (.github/workflows/ufc-official-rounds.yml). For every bout of the card that UFCStats has posted, it writes that
+Run the morning after a card (the Sunday "UFC official round stats" scheduled task). For every bout of the card that UFCStats has posted, it writes that
 bout's round-by-round stats into ufc-rounds.json (the same {round: {a, b}} shape the live job writes, keyed by the card's fighter A) and lists
 the bout in "official", so tools/ufc_live_rounds.py never overwrites it and the page scores rounds from official numbers instead of ESPN's
 live counts (Dec 5 2026: ESPN's live split had Adesanya-Kopylov R1 at 17-3 significant strikes; UFCStats has 19-7).
 Once every bout that took place is official, "source" switches to UFCStats, which also tells the live job the card is done.
-Usage: python3 tools/ufc_official_rounds.py [--dry-run]"""
+UFCStats now shows scripts a bot check, so the stats are read in a real browser with tools/ufc_official_rounds.js (the Sunday-morning
+scheduled task does this in the built-in browser) and passed in with --json.
+Usage: python3 tools/ufc_official_rounds.py --json stats.json [--dry-run]   (without --json it tries UFCStats directly)"""
 import html, json, os, re, subprocess, sys, time, unicodedata, urllib.request
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -13,6 +15,8 @@ OUT = os.path.join(ROOT, 'ufc-rounds.json')
 BASE = 'https://www.ufcstats.com'
 norm = lambda s: re.sub(r'[^a-z]', '', unicodedata.normalize('NFD', str(s)).encode('ascii', 'ignore').decode().lower())
 last = lambda s: norm(str(s).split()[-1]) if str(s).split() else ''
+same = lambda x, y: bool(last(x)) and bool(last(y)) and (last(x) in norm(y) or last(y) in norm(x))   # 'Duclos' vs 'Letho-Duclos'
+pair = lambda f, names: len(names) == 2 and ((same(f['a'], names[0]) and same(f['b'], names[1])) or (same(f['a'], names[1]) and same(f['b'], names[0])))
 def get(url):
     for i in range(4):
         try:
@@ -67,35 +71,43 @@ def push(msg):
         if r.returncode == 0: print('pushed:', msg, flush=True); return
         print('push failed, retrying:', (r.stderr or r.stdout).strip()[:300], flush=True); time.sleep(5)
     sys.exit('push failed')
-def main(dry):
+def main(dry, src=None):
     L = card(); dt = datetime.strptime(str(L['date']), '%Y%m%d').strftime('%B %d, %Y')
-    lst = get(BASE + '/statistics/events/completed')
-    if not lst: sys.exit('could not load the UFCStats events list')
-    ev = next((m for m in re.finditer(r'href="([^"]*event-details/[0-9a-f]+)"[^>]*>\s*(.*?)\s*</a>\s*<span class="b-statistics__date">\s*(.*?)\s*</span>', lst, re.S)
-               if m.group(3).strip() == dt), None)
-    if not ev: print('UFCStats has not posted the', dt, 'card yet'); return
-    url = ev.group(1) if ev.group(1).startswith('http') else BASE + ev.group(1)
-    page = get(url)
-    if not page: sys.exit('could not load ' + url)
-    bouts = []
-    for row in re.findall(r'<tr class="b-fight-details__table-row[^"]*"[^>]*data-(?:href|link)="([^"]+)"(.*?)</tr>', page, re.S):
-        names = [html.unescape(n).strip() for n in re.findall(r'fighter-details/[0-9a-f]+"[^>]*>\s*(.*?)\s*</a>', row[1], re.S)][:2]
-        bouts.append((row[0] if row[0].startswith('http') else BASE + row[0], names))
+    if src:   # stats pulled in a real browser by tools/ufc_official_rounds.js (UFCStats shows scripts a bot check)
+        J = json.load(open(src, encoding='utf-8'))
+        if J.get('error'): print(J['error']); return
+        if J.get('date') != dt: sys.exit(f"stats file is for {J.get('date')}, the Edge Sheet card is {dt}")
+        evname = J.get('event', ''); bouts = [(None, b['names'], {int(n): r for n, r in b['rounds'].items()}) for b in J['bouts']]
+    else:
+        lst = get(BASE + '/statistics/events/completed')
+        if not lst: sys.exit('could not load the UFCStats events list (it blocks scripts: run tools/ufc_official_rounds.js in a browser and pass --json)')
+        ev = next((m for m in re.finditer(r'href="([^"]*event-details/[0-9a-f]+)"[^>]*>\s*(.*?)\s*</a>\s*<span class="b-statistics__date">\s*(.*?)\s*</span>', lst, re.S)
+                   if m.group(3).strip() == dt), None)
+        if not ev: print('UFCStats has not posted the', dt, 'card yet'); return
+        url = ev.group(1) if ev.group(1).startswith('http') else BASE + ev.group(1)
+        page = get(url)
+        if not page: sys.exit('could not load ' + url)
+        evname = re.sub(r'\s+', ' ', ev.group(2)).strip(); bouts = []
+        for row in re.findall(r'<tr class="b-fight-details__table-row[^"]*"[^>]*data-(?:href|link)="([^"]+)"(.*?)</tr>', page, re.S):
+            names = [html.unescape(n).strip() for n in re.findall(r'fighter-details/[0-9a-f]+"[^>]*>\s*(.*?)\s*</a>', row[1], re.S)][:2]
+            bouts.append((row[0] if row[0].startswith('http') else BASE + row[0], names, None))
     D = json.load(open(OUT, encoding='utf-8')) if os.path.exists(OUT) else {}
     if str(D.get('date')) != str(L['date']): D = {'date': str(L['date']), 'source': '', 'updated': '', 'fights': {}, 'snaps': {}}
     off = set(D.get('official') or []); added = []
     for f in L['fights']:
         if f['a'] in off: continue
-        b = next((b for b in bouts if {last(n) for n in b[1]} == {last(f['a']), last(f['b'])}), None)
+        b = next((b for b in bouts if pair(f, b[1])), None)
         if not b: print('not on UFCStats yet:', f['a'], 'vs', f['b']); continue
-        fp = get(b[0].replace('http://', 'https://'))
-        res, names = per_round(fp) if fp else (None, None)
+        if b[2] is not None: res, names = b[2], b[1]
+        else:
+            fp = get(b[0].replace('http://', 'https://'))
+            res, names = per_round(fp) if fp else (None, None)
         if not res: print('no per-round stats yet:', f['a']); continue
-        ia = 0 if last(names[0]) == last(f['a']) else 1
+        ia = 0 if same(names[0], f['a']) else 1
         D.setdefault('fights', {})[f['a']] = {str(n): {'a': r[ia], 'b': r[1 - ia]} for n, r in sorted(res.items())}
         off.add(f['a']); added.append(f"{f['a']} ({len(res)} rd)")
-    D['official'] = sorted(off); D['event'] = re.sub(r'\s+', ' ', ev.group(2)).strip()
-    happened = {f['a'] for f in L['fights'] if any({last(n) for n in b[1]} == {last(f['a']), last(f['b'])} for b in bouts)}
+    D['official'] = sorted(off); D['event'] = evname
+    happened = {f['a'] for f in L['fights'] if any(pair(f, b[1]) for b in bouts)}
     if happened and happened <= off: D['source'] = 'UFCStats official per-round stats (tools/ufc_official_rounds.py)'
     print('added:', ', '.join(added) or 'none', '| official', len(off), 'of', len(happened), 'bouts on UFCStats')
     if not added and not dry: return
@@ -103,4 +115,5 @@ def main(dry):
     json.dump(D, open(OUT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(OUT, 'a').write('\n')
     if not dry: push('UFC rounds: official UFCStats per-round stats for ' + ', '.join(a.split(' (')[0] for a in added))
 if __name__ == '__main__':
-    main('--dry-run' in sys.argv)
+    a = sys.argv[1:]
+    main('--dry-run' in a, a[a.index('--json') + 1] if '--json' in a else None)

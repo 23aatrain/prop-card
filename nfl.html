@@ -459,7 +459,11 @@ const CFB_ALIAS = { 'app state': 'appalachian state', 'ul monroe': 'louisiana mo
   'umass': 'massachusetts', 'sam houston': 'sam houston state', 'miami oh': 'miami oh', 'miami fl': 'miami', 'ole miss': 'ole miss', 'pitt': 'pittsburgh' };
 async function loadCFB(dates) {
   const days = new Set();
-  dates.map(ymd).filter(Boolean).forEach(d => { const t = new Date(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6) + 'T12:00:00Z'); days.add(d); t.setUTCDate(t.getUTCDate() - 1); days.add(ymd(t.toISOString().slice(0, 10))); });
+  // Dec 5 2026: a parlay is dated by its first game (a Thursday NFL game), so its college legs can be days later: look from the day
+  // before the bet's date through a week after it, up to today (ESPN's college scoreboard only takes one day at a time).
+  const today = ymd(new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' }));
+  dates.map(ymd).filter(Boolean).forEach(d => { const t = new Date(d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6) + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() - 1);
+    for (let i = 0; i < 9; i++) { const k = ymd(t.toISOString().slice(0, 10)); if (k > today) break; days.add(k); t.setUTCDate(t.getUTCDate() + 1); } });
   await Promise.all([...days].map(async d => {
     const old = CFB.days[d]; if (old && old.done) return;   // a day whose games are all final doesn't change
     try {

@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 02:42:24 PM ET",
+ "updated": "Dec 05 02:54:18 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -452,10 +452,10 @@
    },
    "3": {
     "a": {
-     "sig": 17.0,
-     "sigatt": 36.0,
-     "tot": 20.0,
-     "head": 8.0,
+     "sig": 33.0,
+     "sigatt": 40.0,
+     "tot": 40.0,
+     "head": 22.0,
      "kd": 0.0,
      "td": 1.0,
      "tdatt": 1.0,
@@ -463,10 +463,10 @@
      "ctrl": 0.58
     },
     "b": {
-     "sig": 14.0,
-     "sigatt": 27.0,
-     "tot": 16.0,
-     "head": 14.0,
+     "sig": 5.0,
+     "sigatt": 13.0,
+     "tot": 12.0,
+     "head": 8.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -1014,10 +1014,10 @@
    },
    "3": {
     "a": {
-     "sig": 48.0,
-     "sigatt": 122.0,
-     "tot": 53.0,
-     "head": 28.0,
+     "sig": 64.0,
+     "sigatt": 126.0,
+     "tot": 73.0,
+     "head": 42.0,
      "kd": 1.0,
      "td": 3.0,
      "tdatt": 3.0,
@@ -1025,17 +1025,19 @@
      "ctrl": 3.5
     },
     "b": {
-     "sig": 49.0,
-     "sigatt": 119.0,
-     "tot": 77.0,
-     "head": 38.0,
+     "sig": 40.0,
+     "sigatt": 105.0,
+     "tot": 73.0,
+     "head": 32.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
      "sub": 1.0,
      "ctrl": 0.28
     }
-   }
-  }
+   },
+   "_final_at": 1796500457.8930643
+  },
+  "Luke Riley": {}
  }
 }

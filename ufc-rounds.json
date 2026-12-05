@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 10:55:37 AM ET",
+ "updated": "Dec 05 11:11:48 AM ET",
  "fights": {},
  "snaps": {
   "Anvarbek Daniyalbekov": {
@@ -58,6 +58,31 @@
    },
    "_final_at": 1796486137.2600052
   },
-  "Pavel Andrusca": {}
+  "Pavel Andrusca": {
+   "3": {
+    "a": {
+     "sig": 37.0,
+     "sigatt": 75.0,
+     "tot": 62.0,
+     "head": 34.0,
+     "kd": 0,
+     "td": 8.0,
+     "tdatt": 25.0,
+     "sub": 0,
+     "ctrl": 9.9
+    },
+    "b": {
+     "sig": 39.0,
+     "sigatt": 102.0,
+     "tot": 155.0,
+     "head": 33.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 2.0,
+     "sub": 1.0,
+     "ctrl": 0.15
+    }
+   }
+  }
  }
 }

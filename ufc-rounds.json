@@ -1,771 +1,771 @@
 {
  "date": "20261205",
- "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 04:53:21 PM ET",
+ "source": "UFCStats official per-round stats (tools/ufc_official_rounds.py)",
+ "updated": "Dec 05 06:20:45 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
     "a": {
-     "sig": 5.0,
-     "sigatt": 12.0,
-     "tot": 7.0,
-     "head": 2.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 5,
+     "sigatt": 12,
+     "tot": 7,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.68
+     "ctrl": 1.68,
+     "head": 2
     },
     "b": {
-     "sig": 7.0,
-     "sigatt": 18.0,
-     "tot": 31.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 7,
+     "sigatt": 18,
+     "tot": 31,
      "td": 0,
-     "tdatt": 1.0,
-     "sub": 2.0,
-     "ctrl": 0
+     "tdatt": 1,
+     "sub": 2,
+     "ctrl": 0,
+     "head": 3
     }
    }
   },
   "Modestino Rodrigues": {
    "1": {
     "a": {
-     "sig": 26.0,
-     "sigatt": 76.0,
-     "tot": 32.0,
-     "head": 14.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 26,
+     "sigatt": 76,
+     "tot": 28,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.25
+     "ctrl": 0.25,
+     "head": 14
     },
     "b": {
-     "sig": 27.0,
-     "sigatt": 55.0,
-     "tot": 29.0,
-     "head": 15.0,
      "kd": 0,
+     "sig": 29,
+     "sigatt": 59,
+     "tot": 29,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 18
     }
    },
    "2": {
     "a": {
-     "sig": 6.0,
-     "sigatt": 28.0,
-     "tot": 16.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 8,
+     "sigatt": 31,
+     "tot": 18,
      "td": 0,
-     "tdatt": 2.0,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 5
     },
     "b": {
-     "sig": 20.0,
-     "sigatt": 45.0,
-     "tot": 49.0,
-     "head": 11.0,
      "kd": 0,
+     "sig": 20,
+     "sigatt": 35,
+     "tot": 50,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 2.72
+     "ctrl": 2.72,
+     "head": 8
     }
    },
    "3": {
     "a": {
-     "sig": 6.0,
-     "sigatt": 18.0,
-     "tot": 19.0,
-     "head": 5.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
-     "sub": 3.0,
-     "ctrl": 0.52
+     "sig": 4,
+     "sigatt": 15,
+     "tot": 21,
+     "td": 1,
+     "tdatt": 1,
+     "sub": 3,
+     "ctrl": 0.52,
+     "head": 3
     },
     "b": {
-     "sig": 12.0,
-     "sigatt": 19.0,
-     "tot": 63.0,
-     "head": 8.0,
      "kd": 0,
+     "sig": 10,
+     "sigatt": 25,
+     "tot": 62,
      "td": 0,
-     "tdatt": 2.0,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 3.31
+     "ctrl": 3.32,
+     "head": 8
     }
    }
   },
   "Mateusz Rebecki": {
    "1": {
     "a": {
-     "sig": 11.0,
-     "sigatt": 22.0,
-     "tot": 17.0,
-     "head": 10.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 3.0,
+     "sig": 12,
+     "sigatt": 24,
+     "tot": 19,
+     "td": 1,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 2.93
+     "ctrl": 2.9,
+     "head": 11
     },
     "b": {
-     "sig": 15.0,
-     "sigatt": 29.0,
-     "tot": 35.0,
-     "head": 6.0,
      "kd": 0,
+     "sig": 17,
+     "sigatt": 29,
+     "tot": 36,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.03
+     "ctrl": 0.07,
+     "head": 6
     }
    },
    "2": {
     "a": {
-     "sig": 2.0,
-     "sigatt": 6.0,
-     "tot": 9.0,
-     "head": 2.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 2.0,
+     "sig": 1,
+     "sigatt": 4,
+     "tot": 7,
+     "td": 1,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 1.6
+     "ctrl": 1.63,
+     "head": 1
     },
     "b": {
-     "sig": 34.0,
-     "sigatt": 50.0,
-     "tot": 55.0,
-     "head": 30.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 2.0,
-     "sub": 1.0,
-     "ctrl": 1.89
+     "sig": 32,
+     "sigatt": 50,
+     "tot": 54,
+     "td": 2,
+     "tdatt": 2,
+     "sub": 1,
+     "ctrl": 1.85,
+     "head": 30
     }
    }
   },
   "Abdul Hussein": {
    "1": {
     "a": {
-     "sig": 34.0,
-     "sigatt": 72.0,
-     "tot": 41.0,
-     "head": 21.0,
      "kd": 0,
+     "sig": 27,
+     "sigatt": 63,
+     "tot": 36,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 0.37
+     "ctrl": 0.37,
+     "head": 17
     },
     "b": {
-     "sig": 25.0,
-     "sigatt": 82.0,
-     "tot": 34.0,
-     "head": 15.0,
      "kd": 0,
+     "sig": 25,
+     "sigatt": 75,
+     "tot": 32,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.18
+     "ctrl": 0.18,
+     "head": 16
     }
    },
    "2": {
     "a": {
-     "sig": 28.0,
-     "sigatt": 50.0,
-     "tot": 33.0,
-     "head": 15.0,
      "kd": 0,
-     "td": 3.0,
-     "tdatt": 7.0,
+     "sig": 29,
+     "sigatt": 51,
+     "tot": 34,
+     "td": 3,
+     "tdatt": 6,
      "sub": 0,
-     "ctrl": 2.2
+     "ctrl": 2.2,
+     "head": 16
     },
     "b": {
-     "sig": 23.0,
-     "sigatt": 59.0,
-     "tot": 31.0,
-     "head": 16.0,
      "kd": 0,
+     "sig": 24,
+     "sigatt": 60,
+     "tot": 31,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.1
+     "ctrl": 0.1,
+     "head": 15
     }
    },
    "3": {
     "a": {
-     "sig": 31.0,
-     "sigatt": 61.0,
-     "tot": 35.0,
-     "head": 19.0,
      "kd": 0,
-     "td": 3.0,
-     "tdatt": 5.0,
+     "sig": 37,
+     "sigatt": 69,
+     "tot": 39,
+     "td": 3,
+     "tdatt": 5,
      "sub": 0,
-     "ctrl": 1.53
+     "ctrl": 1.53,
+     "head": 22
     },
     "b": {
-     "sig": 17.0,
-     "sigatt": 51.0,
-     "tot": 18.0,
-     "head": 13.0,
      "kd": 0,
+     "sig": 16,
+     "sigatt": 57,
+     "tot": 20,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 13
     }
    }
   },
   "Uran Satybaldiev": {
    "1": {
     "a": {
-     "sig": 16.0,
-     "sigatt": 34.0,
-     "tot": 24.0,
-     "head": 10.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 2.0,
+     "sig": 16,
+     "sigatt": 40,
+     "tot": 28,
+     "td": 2,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 2.95
+     "ctrl": 2.92,
+     "head": 11
     },
     "b": {
-     "sig": 9.0,
-     "sigatt": 28.0,
-     "tot": 16.0,
-     "head": 2.0,
      "kd": 0,
+     "sig": 14,
+     "sigatt": 23,
+     "tot": 20,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 5
     }
    },
    "2": {
     "a": {
-     "sig": 25.0,
-     "sigatt": 33.0,
-     "tot": 26.0,
-     "head": 24.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 2.0,
+     "sig": 18,
+     "sigatt": 33,
+     "tot": 26,
+     "td": 2,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 1.35
+     "ctrl": 1.38,
+     "head": 16
     },
     "b": {
-     "sig": 15.0,
-     "sigatt": 24.0,
-     "tot": 31.0,
-     "head": 11.0,
      "kd": 0,
+     "sig": 8,
+     "sigatt": 18,
+     "tot": 31,
      "td": 0,
      "tdatt": 0,
-     "sub": 1.0,
-     "ctrl": 1.93
+     "sub": 1,
+     "ctrl": 1.93,
+     "head": 6
     }
    }
   },
   "Magomed Tuchalov": {
    "1": {
     "a": {
-     "sig": 7.0,
-     "sigatt": 17.0,
-     "tot": 8.0,
-     "head": 3.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 7,
+     "sigatt": 17,
+     "tot": 8,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.35
+     "ctrl": 0.33,
+     "head": 2
     },
     "b": {
-     "sig": 10.0,
-     "sigatt": 39.0,
-     "tot": 11.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 9,
+     "sigatt": 40,
+     "tot": 9,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 3
     }
    },
    "2": {
     "a": {
-     "sig": 11.0,
-     "sigatt": 23.0,
-     "tot": 23.0,
-     "head": 7.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 4.0,
+     "sig": 13,
+     "sigatt": 26,
+     "tot": 22,
+     "td": 1,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 0.73
+     "ctrl": 0.75,
+     "head": 9
     },
     "b": {
-     "sig": 12.0,
-     "sigatt": 53.0,
-     "tot": 31.0,
-     "head": 5.0,
      "kd": 0,
+     "sig": 12,
+     "sigatt": 47,
+     "tot": 27,
      "td": 0,
-     "tdatt": 3.0,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 0.9
+     "ctrl": 0.77,
+     "head": 2
     }
    },
    "3": {
     "a": {
-     "sig": 16.0,
-     "sigatt": 35.0,
-     "tot": 19.0,
-     "head": 13.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 14,
+     "sigatt": 32,
+     "tot": 20,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.74
+     "ctrl": 0.73,
+     "head": 12
     },
     "b": {
-     "sig": 23.0,
-     "sigatt": 65.0,
-     "tot": 38.0,
-     "head": 14.0,
      "kd": 0,
+     "sig": 24,
+     "sigatt": 70,
+     "tot": 44,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.0
+     "ctrl": 1.13,
+     "head": 17
     }
    }
   },
   "Mairon Santos": {
    "1": {
     "a": {
-     "sig": 11.0,
-     "sigatt": 36.0,
-     "tot": 11.0,
-     "head": 8.0,
      "kd": 0,
+     "sig": 11,
+     "sigatt": 33,
+     "tot": 11,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.17
+     "ctrl": 0.17,
+     "head": 8
     },
     "b": {
-     "sig": 37.0,
-     "sigatt": 59.0,
-     "tot": 40.0,
-     "head": 23.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 2.0,
+     "sig": 39,
+     "sigatt": 63,
+     "tot": 42,
+     "td": 1,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 0.75
+     "ctrl": 0.75,
+     "head": 25
     }
    },
    "2": {
     "a": {
-     "sig": 1.0,
-     "sigatt": 7.0,
-     "tot": 1.0,
-     "head": 1.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 1,
+     "sigatt": 10,
+     "tot": 1,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 1
     },
     "b": {
-     "sig": 6.0,
-     "sigatt": 14.0,
-     "tot": 6.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 4,
+     "sigatt": 10,
+     "tot": 4,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 1
     }
    }
   },
   "Levan Chokheli": {
    "1": {
     "a": {
-     "sig": 20.0,
-     "sigatt": 46.0,
-     "tot": 22.0,
-     "head": 11.0,
-     "kd": 1.0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "kd": 1,
+     "sig": 20,
+     "sigatt": 40,
+     "tot": 25,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.58
+     "ctrl": 1.98,
+     "head": 11
     },
     "b": {
-     "sig": 10.0,
-     "sigatt": 29.0,
-     "tot": 29.0,
-     "head": 8.0,
      "kd": 0,
+     "sig": 12,
+     "sigatt": 31,
+     "tot": 33,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 10
     }
    },
    "2": {
     "a": {
-     "sig": 24.0,
-     "sigatt": 46.0,
-     "tot": 26.0,
-     "head": 21.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 20,
+     "sigatt": 45,
+     "tot": 20,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.34
+     "ctrl": 0.93,
+     "head": 16
     },
     "b": {
-     "sig": 19.0,
-     "sigatt": 52.0,
-     "tot": 28.0,
-     "head": 13.0,
      "kd": 0,
+     "sig": 22,
+     "sigatt": 51,
+     "tot": 23,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 16
     }
    },
    "3": {
     "a": {
-     "sig": 20.0,
-     "sigatt": 34.0,
-     "tot": 25.0,
-     "head": 10.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 24,
+     "sigatt": 41,
+     "tot": 28,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.58
+     "ctrl": 0.58,
+     "head": 15
     },
     "b": {
-     "sig": 11.0,
-     "sigatt": 24.0,
-     "tot": 16.0,
-     "head": 11.0,
      "kd": 0,
+     "sig": 6,
+     "sigatt": 23,
+     "tot": 17,
      "td": 0,
      "tdatt": 0,
-     "sub": 1.0,
-     "ctrl": 0.28
+     "sub": 1,
+     "ctrl": 0.28,
+     "head": 6
     }
    }
   },
   "Luke Riley": {
    "1": {
     "a": {
-     "sig": 43.0,
-     "sigatt": 64.0,
-     "tot": 47.0,
-     "head": 20.0,
      "kd": 0,
+     "sig": 39,
+     "sigatt": 61,
+     "tot": 43,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 23
     },
     "b": {
-     "sig": 21.0,
-     "sigatt": 42.0,
-     "tot": 28.0,
-     "head": 13.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 4.0,
+     "sig": 19,
+     "sigatt": 41,
+     "tot": 26,
+     "td": 2,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 1.28
+     "ctrl": 1.28,
+     "head": 12
     }
    },
    "2": {
     "a": {
-     "sig": 23.0,
-     "sigatt": 38.0,
-     "tot": 26.0,
-     "head": 19.0,
      "kd": 0,
+     "sig": 22,
+     "sigatt": 39,
+     "tot": 23,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 16
     },
     "b": {
-     "sig": 15.0,
-     "sigatt": 20.0,
-     "tot": 31.0,
-     "head": 10.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 4.0,
+     "sig": 18,
+     "sigatt": 24,
+     "tot": 34,
+     "td": 2,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 3.1
+     "ctrl": 3.08,
+     "head": 13
     }
    },
    "3": {
     "a": {
-     "sig": 21.0,
-     "sigatt": 65.0,
-     "tot": 19.0,
-     "head": 22.0,
      "kd": 0,
+     "sig": 26,
+     "sigatt": 67,
+     "tot": 26,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 22
     },
     "b": {
-     "sig": 16.0,
-     "sigatt": 35.0,
-     "tot": 16.0,
-     "head": 9.0,
      "kd": 0,
+     "sig": 15,
+     "sigatt": 32,
+     "tot": 15,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 7
     }
    }
   },
   "Ian Machado Garry": {
    "1": {
     "a": {
-     "sig": 4.0,
-     "sigatt": 15.0,
-     "tot": 11.0,
-     "head": 1.0,
      "kd": 0,
+     "sig": 7,
+     "sigatt": 20,
+     "tot": 14,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 1
     },
     "b": {
-     "sig": 2.0,
-     "sigatt": 13.0,
-     "tot": 4.0,
-     "head": 2.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 5.0,
+     "sig": 5,
+     "sigatt": 17,
+     "tot": 9,
+     "td": 2,
+     "tdatt": 6,
      "sub": 0,
-     "ctrl": 2.05
+     "ctrl": 2.05,
+     "head": 3
     }
    },
    "2": {
     "a": {
-     "sig": 10.0,
-     "sigatt": 17.0,
-     "tot": 12.0,
-     "head": 5.0,
      "kd": 0,
+     "sig": 5,
+     "sigatt": 11,
+     "tot": 9,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.03
+     "ctrl": 0.07,
+     "head": 1
     },
     "b": {
-     "sig": 4.0,
-     "sigatt": 18.0,
-     "tot": 11.0,
-     "head": 1.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 4.0,
+     "sig": 1,
+     "sigatt": 13,
+     "tot": 9,
+     "td": 2,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 2.22
+     "ctrl": 2.22,
+     "head": 0
     }
    },
    "3": {
     "a": {
-     "sig": 9.0,
-     "sigatt": 21.0,
-     "tot": 34.0,
-     "head": 1.0,
      "kd": 0,
+     "sig": 12,
+     "sigatt": 17,
+     "tot": 33,
      "td": 0,
      "tdatt": 0,
-     "sub": 1.0,
-     "ctrl": 0.04
+     "sub": 1,
+     "ctrl": 0,
+     "head": 3
     },
     "b": {
-     "sig": 4.0,
-     "sigatt": 13.0,
-     "tot": 6.0,
-     "head": 4.0,
      "kd": 0,
-     "td": 4.0,
-     "tdatt": 7.0,
+     "sig": 3,
+     "sigatt": 13,
+     "tot": 4,
+     "td": 4,
+     "tdatt": 7,
      "sub": 0,
-     "ctrl": 2.8
+     "ctrl": 2.82,
+     "head": 3
     }
    },
    "4": {
     "a": {
-     "sig": 27.0,
-     "sigatt": 38.0,
-     "tot": 38.0,
-     "head": 19.0,
      "kd": 0,
+     "sig": 26,
+     "sigatt": 43,
+     "tot": 39,
      "td": 0,
      "tdatt": 0,
-     "sub": 1.0,
-     "ctrl": 0.26
+     "sub": 1,
+     "ctrl": 0.27,
+     "head": 21
     },
     "b": {
-     "sig": 6.0,
-     "sigatt": 26.0,
-     "tot": 8.0,
-     "head": 4.0,
      "kd": 0,
+     "sig": 7,
+     "sigatt": 27,
+     "tot": 7,
      "td": 0,
-     "tdatt": 3.0,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 0.28
+     "ctrl": 0.27,
+     "head": 5
     }
    }
   },
   "Israel Adesanya": {
    "1": {
     "a": {
-     "sig": 20.0,
-     "sigatt": 28.0,
-     "tot": 20.0,
-     "head": 2.0,
      "kd": 0,
+     "sig": 19,
+     "sigatt": 28,
+     "tot": 19,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 2
     },
     "b": {
-     "sig": 3.0,
-     "sigatt": 19.0,
-     "tot": 3.0,
-     "head": 1.0,
      "kd": 0,
+     "sig": 7,
+     "sigatt": 20,
+     "tot": 7,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 2
     }
    },
    "2": {
     "a": {
-     "sig": 21.0,
-     "sigatt": 43.0,
-     "tot": 26.0,
-     "head": 9.0,
      "kd": 0,
+     "sig": 21,
+     "sigatt": 44,
+     "tot": 24,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 6
     },
     "b": {
-     "sig": 15.0,
-     "sigatt": 35.0,
-     "tot": 20.0,
-     "head": 9.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 15,
+     "sigatt": 32,
+     "tot": 19,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.57
+     "ctrl": 0.57,
+     "head": 10
     }
    },
    "3": {
     "a": {
-     "sig": 41.0,
-     "sigatt": 64.0,
-     "tot": 42.0,
-     "head": 17.0,
      "kd": 0,
+     "sig": 30,
+     "sigatt": 51,
+     "tot": 31,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 13
     },
     "b": {
-     "sig": 14.0,
-     "sigatt": 33.0,
-     "tot": 14.0,
-     "head": 6.0,
      "kd": 0,
+     "sig": 13,
+     "sigatt": 29,
+     "tot": 15,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 7
     }
    },
    "4": {
     "a": {
-     "sig": 18.0,
-     "sigatt": 33.0,
-     "tot": 19.0,
-     "head": 10.0,
      "kd": 0,
+     "sig": 26,
+     "sigatt": 47,
+     "tot": 26,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 13
     },
     "b": {
-     "sig": 32.0,
-     "sigatt": 42.0,
-     "tot": 33.0,
-     "head": 25.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 26,
+     "sigatt": 47,
+     "tot": 26,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.18
+     "ctrl": 0.18,
+     "head": 20
     }
    },
    "5": {
     "a": {
-     "sig": 14.0,
-     "sigatt": 34.0,
-     "tot": 13.0,
-     "head": 2.0,
      "kd": 0,
+     "sig": 18,
+     "sigatt": 32,
+     "tot": 20,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 6
     },
     "b": {
-     "sig": 12.0,
-     "sigatt": 30.0,
-     "tot": 19.0,
-     "head": 6.0,
      "kd": 0,
-     "td": 3.0,
-     "tdatt": 3.0,
+     "sig": 15,
+     "sigatt": 31,
+     "tot": 22,
+     "td": 3,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 1.12
+     "ctrl": 1.12,
+     "head": 8
     }
    }
   },
@@ -2118,8 +2118,20 @@
  },
  "note": "Daniyalbekov, Tulio and Andrusca rounds from UFCStats (official per-round stats); all others recorded live from ESPN.",
  "official": [
+  "Abdul Hussein",
   "Anvarbek Daniyalbekov",
+  "Bruno Silva",
+  "Ian Machado Garry",
+  "Israel Adesanya",
+  "Levan Chokheli",
+  "Luke Riley",
+  "Magomed Tuchalov",
+  "Mairon Santos",
   "Marco Tulio",
-  "Pavel Andrusca"
- ]
+  "Mateusz Rebecki",
+  "Modestino Rodrigues",
+  "Pavel Andrusca",
+  "Uran Satybaldiev"
+ ],
+ "event": "UFC Fight Night: Adesanya vs. Kopylov"
 }

@@ -74,11 +74,22 @@ for x in lines.itertuples():
         continue
     games.append(dict(away=x.away, home=x.home, away_off=unit(ia, ih), home_off=unit(ih, ia)))
 
+# every FBS team's own units (Dec 5 2026: the team panel on cfb-grades.html): opponent-adjusted value + rank, 1 = best
+TEAMS = {}
+for k in F:
+    e = {'off': {}, 'def': {}}
+    for m, good in MET.items():
+        if good is None:
+            continue
+        e['off'][m] = dict(v=rnd(R[m]['o'][k] + R[m]['mu']), rank=RK[(m, 'o')][k])
+        e['def'][m] = dict(v=rnd(R[m]['d'][k] + R[m]['mu']), rank=RK[(m, 'd')][k])
+    TEAMS[name.get(k, str(k))] = e
+
 # spread of FBS offenses on each metric, to size edges
 MSD = {m: rnd(np.std([R[m]['o'][k] for k in F])) for m in MET}
 json.dump({'season': Y, 'msd': MSD, 'updated': datetime.date.today().isoformat(), 'fbs_teams': len(F),
            # spread of results around a line (2023-26 closing lines): margin, game total, team total
            'sd': {'margin': 15.2, 'total': 15.7, 'team_total': 11.0},
            'note': 'Information only: these matchup edges did not beat closing lines in a 2021-26 backtest.',
-           'games': games}, open(OUT, 'w'), separators=(',', ':'))
+           'games': games, 'teams': TEAMS}, open(OUT, 'w'), separators=(',', ':'))
 print(len(games), 'games written of', len(lines))

@@ -79,6 +79,22 @@ table.stack td.t .lg{width:26px;height:26px}
 .calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
 a{color:var(--accent)}
 [hidden]{display:none!important}
+#gTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+table.stack tr.tr-team.open td,table.stack tr.tr-team:hover td{background:none} table.stack tr.tr-team.open,table.stack tr.tr-team:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+table.stack tr.tp-row{display:block;padding:0} table.stack td.tp{display:block} table.stack td.tp::before{display:none}
+.tp-in{position:sticky;left:8px}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.tp-head .lg{width:36px;height:36px}
+.tp-head h4{margin:0;font-family:var(--display);font-weight:400;font-size:30px;line-height:1;letter-spacing:.02em}
+.tp-tiles{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));margin:0 0 10px}
+.tp-tiles .tile b{font-size:26px}
+table.ts{max-width:560px;font-size:14px;margin-bottom:4px} table.ts th,table.ts td{position:static;background:none;padding:5px 6px}
+table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
+table.ts .rk{display:inline-block;min-width:3.1em;text-align:right}
+#gTable h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
+@media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:40%} table.ts .rk{min-width:2.5em}}
 details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
 details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 details.wk>summary::-webkit-details-marker{display:none}
@@ -136,7 +152,7 @@ const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
 const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
 
 // ---------- sortable table ----------
-function table(el, cols, rows, sortKey, desc){
+function table(el, cols, rows, sortKey, desc, rowKey, onDraw){
   let key = sortKey, d = desc;
   const box = el.parentElement;
   let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
@@ -149,10 +165,11 @@ function table(el, cols, rows, sortKey, desc){
     const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
       const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
     el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
-      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      <tbody>${sorted.map(r=>`<tr${rowKey ? ` class="tr-team" tabindex="0" aria-expanded="false" data-key="${esc(r[rowKey])}"` : ''}>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
     sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
     fit(el);
+    if (onDraw) onDraw();
   };
   el._fit = () => fit(el);
   draw();
@@ -173,16 +190,51 @@ function drawGrades(){
   if (!$('#gTable')) return;
   const q = $('#q').value.trim().toLowerCase(), cf = $('#conf').value;
   const rows = G.filter(r => (!cf || r.conference === cf) && (!q || (r.team + ' ' + r.coach).toLowerCase().includes(q)));
-  $('#gCount').textContent = `${rows.length} of ${G.length} teams`;
+  $('#gCount').textContent = `${rows.length} of ${G.length} teams · tap a team for its stats and rankings`;
   const max = Math.max(...G.map(r=>+r.grade));
   table($('#gTable'), [
     {k:'rank',h:'#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'conference',h:'Conf'}, {k:'record',h:'Rec'},
     {k:'grade',h:'Grade',n:1,f:r=>`<div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="bar" style="width:${Math.round(60*(+r.grade)/max)}px"></div><b>${esc(r.grade)}</b></div>`},
-    {k:'change',h:'Wk chg',n:1,f:r=>chg(r.change)}, {k:'home_edge',h:'Home edge',n:1}, {k:'fpi',h:'FPI',n:1},
-    {k:'sp_rank',h:'SP+',n:1}, {k:'sagarin_rank',h:'Sagarin',n:1}, {k:'massey_rank',h:'Massey',n:1}, {k:'flu_rank',h:'FLU',n:1},
-    {k:'talent_rank',h:'Talent',n:1}, {k:'returning_pct',h:'Ret %',n:1}, {k:'off_success_pct',h:'Off SR',n:1}, {k:'def_success_pct',h:'Def SR',n:1},
-    {k:'to_margin_per_game',h:'TO/g',n:1}, {k:'coach',h:'Coach',f:r=>`${esc(r.coach)} <span class="hint">yr ${esc(r.coach_year)}</span>`}
-  ], rows, 'rank', false);
+    {k:'change',h:'Wk chg',n:1,f:r=>chg(r.change)}
+  ], rows, 'rank', false, 'team', () => { if (OPEN_TEAM) openTeam(OPEN_TEAM, true); });
+}
+// ---------- Team panel (Aidan, Dec 5 2026: tap a team to expand it, like the NFL grades page; the main table keeps only
+// #, Team, Conf, Rec, Grade and Wk chg). Everything else from grades.csv lives here, plus each offense and defense unit's
+// opponent-adjusted season ranks from cfb_matchups.json "teams" (tools/build_cfb_matchups.py) once a run has written them.
+let OPEN_TEAM = null, MU = null;
+const ordn = n => { n = +n; return n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th'); };
+const rkc = r => { const n = num(r); return n == null ? '' : n <= 25 ? 'up' : n >= 100 ? 'down' : ''; };
+const tile = (v, lbl, c) => v === '' || v == null ? '' : `<div class="tile"><b class="${c||''}">${v}</b><span>${lbl}</span></div>`;
+const rkTile = (v, lbl) => num(v) == null ? '' : tile(ordn(v), lbl, rkc(v));
+const UNIT_ROWS = [['rush_epa','Rushing EPA per play',v=>(v>0?'+':'')+v.toFixed(3)], ['pass_epa','Passing EPA per play',v=>(v>0?'+':'')+v.toFixed(3)],
+  ['sr_rush','Rushing first-down rate',v=>(100*v).toFixed(1)+'%'], ['sr_pass','Passing first-down rate',v=>(100*v).toFixed(1)+'%'],
+  ['expl','Explosive play rate',v=>(100*v).toFixed(1)+'%'], ['stuff','Runs stuffed',v=>(100*v).toFixed(1)+'%'], ['sack','Sack yards lost per pass',v=>Math.abs(v).toFixed(2)]];
+const uCell = (u, f) => { if (!u) return '<td class="n"></td>'; return `<td class="n">${f(u.v)} <b class="rk ${rkc(u.rank)}">${ordn(u.rank)}</b></td>`; };
+function teamPanel(team){
+  const g = G.find(r => r.team === team); if (!g) return '';
+  const pct = v => num(v) == null ? '' : (+v).toFixed(1) + '%';
+  let h = `<div class="tp-head">${logo(team)}<h4>${esc(team)}</h4><span>Grade <b>${esc(g.grade)}</b> (#${esc(g.rank)}) · ${esc(g.record)} · ${esc(g.conference)}</span>
+    <span class="hint">Coach ${esc(g.coach)}${g.coach_year ? `, year ${esc(g.coach_year)}` : ''}</span></div>`;
+  h += `<h3>Rankings</h3><div class="tiles tp-tiles">${rkTile(g.consensus_rank,'Consensus')}${rkTile(g.sp_rank,'SP+')}${rkTile(g.sagarin_rank,'Sagarin')}${rkTile(g.massey_rank,'Massey')}${rkTile(g.flu_rank,'FLU')}${rkTile(g.talent_rank,'Talent')}</div>`;
+  const toN = num(g.to_margin_per_game), wk = num(g.change);
+  h += `<h3>Model and season stats</h3><div class="tiles tp-tiles">${tile(esc(g.stats_model),'Stats model')}${tile(num(g.fpi)==null?'':(+g.fpi>0?'+':'')+(+g.fpi).toFixed(1),'FPI')}${tile(num(g.home_edge)==null?'':'+'+(+g.home_edge).toFixed(1),'Home edge (pts)')}${tile(wk==null?'':sgn(wk.toFixed(1)),'Week change',wk>0?'up':wk<0?'down':'')}${tile(pct(g.off_success_pct),'Offense success')}${tile(pct(g.def_success_pct),'Defense success allowed')}${tile(toN==null?'':sgn(toN.toFixed(2)),'Turnover margin / game',toN>0?'up':toN<0?'down':'')}${tile(pct(g.returning_pct),'Returning production')}</div>`;
+  const ts = MU && MU.teams && MU.teams[team];
+  if (ts){
+    const rows = UNIT_ROWS.map(([k, lbl, f]) => `<tr><th>${lbl}</th>${uCell(ts.off && ts.off[k], f)}${uCell(ts.def && ts.def[k], f)}</tr>`).join('');
+    h += `<h3>Offense and defense</h3><div class="scroll"><table class="ts"><thead><tr><th></th><th class="n">Offense · rank</th><th class="n">Defense · rank</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint" style="margin:6px 0 0">${esc(MU.season)} season, adjusted for the opponents faced. Ranks are out of ${esc(MU.fbs_teams || 'all FBS')} teams, 1st = best (for defense, 1st = allows the least, or stuffs and sacks the most).</p>`;
+  }
+  return h + `<p class="hint" style="margin:6px 0 0">Ranking tiles: 1st = best. Success rates are the share of plays that gain enough yards to stay on schedule. Home edge is the points this team adds at home in the model's spread.</p>`;
+}
+function openTeam(team, keep){
+  const tb = $('#gTable tbody'); if (!tb) return;
+  tb.querySelectorAll('tr.tp-row').forEach(r => r.remove()); tb.querySelectorAll('tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_TEAM === team){ OPEN_TEAM = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === team); if (!tr){ OPEN_TEAM = null; return; }
+  OPEN_TEAM = team; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  const vis = $('#gTable').parentElement.clientWidth - 16;   // keep the panel inside the visible part of the table on phones
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${teamPanel(team)}</div></td>`; tr.after(row);
 }
 // ---------- live lines (Nov 27 2026, Aidan): the This week and Over/unders tabs use the live market line, like the Line Shop ----------
 // Action Network's public odds; the market line is the most common one at FanDuel, BetMGM, Caesars and Fanatics (as in the Line Shop).
@@ -398,6 +450,7 @@ async function init(){
     try{ GD = await (await fetch(GD_URL + '?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ GD = { games: [] }; }
     meta = await (await fetch('cfb-data/meta.json?t=' + Date.now())).json();
     try{ LOGO = await (await fetch('cfb-data/logos.json')).json(); }catch(e){}
+    try{ MU = await (await fetch('cfb_matchups.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ MU = null; }
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
   $('#eyebrow').textContent = `College football · Week ${meta.week} model`;
   $('#foot').innerHTML = `Data from your weekly CFB model run (${esc(meta.run)}). The Claude version of this page: <a href="https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX">CFB Team Grades</a>.`;
@@ -407,6 +460,8 @@ async function init(){
   $('#cAway').innerHTML = opts; $('#cHome').innerHTML = opts; $('#cAway').value = 'Clemson'; $('#cHome').value = 'Duke';
   ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
   $('#q').addEventListener('input', drawGrades); $('#conf').addEventListener('change', drawGrades);
+  $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
+  $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
   }
   buildRows(); drawCalc(); drawGrades(); drawSpreads(); drawTotals(); drawModel(); drawMine();
   liveRefresh();

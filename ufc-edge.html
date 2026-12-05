@@ -156,6 +156,8 @@ tr:last-child td{border-bottom:0}
 .lmn{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}
 .lprops{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px}.lo small{opacity:.7}
 .fstats.live>summary{color:inherit}
+.pref>summary{cursor:pointer;font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 0}
+.pref{margin-top:6px}
 .rscore{margin:4px 0 12px;padding:10px 12px;border:1px solid rgba(127,127,127,.3);border-radius:10px}
 .rscore .rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
 .rscore ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -1307,6 +1309,22 @@ function scoreCards(comp) {
     if (!comps.length) return;
     comps0 = comps;
     const find = f => comps.find(c => { const ns = c.competitors.map(x => last(x.athlete && x.athlete.displayName)); return ns.includes(last(f.a)) && ns.includes(last(f.b)); });
+    // Pre-fight section (odds, lines, tale of the tape, analysts, how it plays out) folds into one collapsible block like Fight stats.
+    // Open before the fight; closes itself once when the fight goes live or ends; after that, the viewer's own open/close sticks.
+    L.fights.forEach(f => {
+      const art = document.getElementById('f-' + f.a.split(' ').pop().toLowerCase()); if (!art) return;
+      let pre = art.querySelector(':scope > details.pref');
+      if (!pre) {
+        const keep = el => el.matches('header, .lodds, .fscore, .fstats, .fclip, details.pref, script, style');
+        const move = [...art.children].filter(el => !keep(el)); if (!move.length) return;
+        pre = document.createElement('details'); pre.className = 'pref'; pre.open = true;
+        pre.innerHTML = '<summary>Pre-fight edge</summary>'; move[0].before(pre); move.forEach(el => pre.appendChild(el));
+      } else {   // anything the page added later at the article's end (not live pieces) goes inside too
+        [...art.children].filter(el => el !== pre && !el.matches('header, .lodds, .fscore, .fstats, .fclip, script, style') && pre.compareDocumentPosition(el) & 4).forEach(el => pre.appendChild(el));
+      }
+      const c = find(f), stt = c && ((c.status || {}).type || {}).state;
+      if ((stt === 'in' || stt === 'post') && !pre.dataset.auto) { pre.dataset.auto = '1'; pre.open = false; }
+    });
     // Country flags next to each fighter's name (from ESPN), added once
     L.fights.forEach(f => {
       const c = find(f), art = document.getElementById('f-' + f.a.split(' ').pop().toLowerCase()), h3 = art && art.querySelector('h3');

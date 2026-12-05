@@ -62,7 +62,7 @@ def main(max_min):
             j = get(SITE + d)
             for e in (j or {}).get('events', []):
                 if any((c.get('status') or {}).get('type', {}).get('state') == 'in' for c in e.get('competitions', [])) or d == days[0]: ev = ev or e
-        if not ev or not L: print('no UFC event today or no card on the page; done'); return
+        if not ev or not L: print('no UFC event today or no card on the page; done', bool(ev), bool(L), flush=True); return
         comps = ev.get('competitions', [])
         states = [(c.get('status') or {}).get('type', {}).get('state') for c in comps]
         if 'in' not in states and 'pre' not in states:          # whole card final: keep going 15 minutes for late stat corrections
@@ -94,17 +94,19 @@ def main(max_min):
                 if t == 'Round Start': starts.add(n)
                 if t == 'Round End': ends.add(n)
             cur = max(starts) if starts else 0
-            if not cur or (cur not in ends and not final): continue          # mid-round: nothing to record
+            if not cur or (cur not in ends and not final):
+                print(time.strftime('%H:%M:%S'), key, 'round', cur, 'in progress', flush=True); continue          # mid-round: nothing to record
             ta, tb = totals(ev['id'], c['id'], A['id']), totals(ev['id'], c['id'], B['id'])
-            if not ta or not tb: continue
-            if snaps.get(str(cur)) != {'a': ta, 'b': tb}: snaps[str(cur)] = {'a': ta, 'b': tb}
+            if not ta or not tb: print('no totals for', key, flush=True); continue
+            if snaps.get(str(cur)) != {'a': ta, 'b': tb}:
+                snaps[str(cur)] = {'a': ta, 'b': tb}; changed.append(f"{key} end of R{cur} totals"); print('snapshot', key, 'R', cur, 'sig', ta['sig'], tb['sig'], flush=True)
             if final and not snaps.get('_final_at'): snaps['_final_at'] = time.time()
             rounds = {}
             for n in range(1, cur + 1):
                 e1, e0 = snaps.get(str(n)), snaps.get(str(n - 1))
                 if e1 and n == 1: rounds[str(n)] = e1
                 elif e1 and e0: rounds[str(n)] = {'a': minus(e1['a'], e0['a']), 'b': minus(e1['b'], e0['b'])}
-            if rounds and D['fights'].get(key) != rounds: D['fights'][key] = rounds; changed.append(f"{key} R{max(map(int, rounds))}")
+            if rounds and D['fights'].get(key) != rounds: D['fights'][key] = rounds; changed.append(f"{key} rounds {','.join(sorted(rounds))}")
         if changed:
             D['updated'] = datetime.now(ZoneInfo('America/New_York')).strftime('%b %d %I:%M:%S %p ET')
             json.dump(D, open(OUT, 'w', encoding='utf-8'), indent=1, ensure_ascii=False); open(OUT, 'a').write('\n')

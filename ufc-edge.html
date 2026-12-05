@@ -1115,7 +1115,8 @@ function scoreCards(comp) {
     const scored = rows.filter(r => !r.miss).length;
     const tot = scored ? "<div class='rtot'>" + (rows.length < (f.rounds || 3) ? (live ? 'My card so far' : 'My card before the finish') : 'My card') + ": <b>" + nm(f.a) + " " + ta + "-" + tb + " " + nm(f.b) + "</b>" +
       (anyDed ? " <span class='muted sm'>(after " + (DD.official ? 'official' : 'marked') + " deductions)</span>" : '') + (judges ? " · judges: " + judges : '') +
-      (!DD.official ? " <button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken in another round?') + '</button>' : '') + "</div>" : '';
+      (!DD.official ? " <button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken in another round?') + '</button>' : '') + "</div>"
+      : (!DD.official && (rows.length || cur) ? "<div class='rtot'><button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken? Mark a deduction') + '</button></div>' : '');
     const d = document.createElement('div'); d.className = 'rscore';
     let card = '';
     if (JD.length) {

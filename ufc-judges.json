@@ -332,6 +332,53 @@
    "win": "a",
    "m": "Decision - Split",
    "w": "Welterweight"
+  },
+  "Luke Riley": {
+   "judges": [
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      10,
+      9,
+      10
+     ],
+     "b": [
+      9,
+      10,
+      9
+     ]
+    },
+    {
+     "name": "Vito Paolillo",
+     "a": [
+      10,
+      9,
+      10
+     ],
+     "b": [
+      9,
+      10,
+      9
+     ]
+    },
+    {
+     "name": "Anders Ohlsson",
+     "a": [
+      10,
+      9,
+      10
+     ],
+     "b": [
+      9,
+      10,
+      9
+     ]
+    }
+   ],
+   "b": "Gabriel Santos",
+   "win": "a",
+   "m": "Decision - Unanimous",
+   "w": "Featherweight"
   }
  }
 }

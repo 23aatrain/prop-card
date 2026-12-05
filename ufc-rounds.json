@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 03:08:23 PM ET",
+ "updated": "Dec 05 03:14:48 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -522,6 +522,30 @@
      "tdatt": 4.0,
      "sub": 0,
      "ctrl": 3.1
+    }
+   },
+   "3": {
+    "a": {
+     "sig": 14.0,
+     "sigatt": 61.0,
+     "tot": 14.0,
+     "head": 12.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 14.0,
+     "sigatt": 34.0,
+     "tot": 14.0,
+     "head": 8.0,
+     "kd": 0,
+     "td": 0.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": -0.01
     }
    }
   }
@@ -1135,6 +1159,30 @@
      "tdatt": 8.0,
      "sub": 0,
      "ctrl": 4.38
+    }
+   },
+   "3": {
+    "a": {
+     "sig": 58.0,
+     "sigatt": 157.0,
+     "tot": 65.0,
+     "head": 33.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 46.0,
+     "sigatt": 95.0,
+     "tot": 69.0,
+     "head": 29.0,
+     "kd": 0,
+     "td": 4.0,
+     "tdatt": 9.0,
+     "sub": 0,
+     "ctrl": 4.37
     }
    }
   }

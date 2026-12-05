@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 12:13:47 PM ET",
+ "updated": "Dec 05 12:27:08 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -130,10 +130,10 @@
    },
    "2": {
     "a": {
-     "sig": 2.0,
-     "sigatt": 5.0,
-     "tot": 11.0,
-     "head": 1.0,
+     "sig": 4.0,
+     "sigatt": 10.0,
+     "tot": 6.0,
+     "head": 5.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 2.0,
@@ -141,10 +141,10 @@
      "ctrl": 1.6
     },
     "b": {
-     "sig": 46.0,
-     "sigatt": 58.0,
-     "tot": 60.0,
-     "head": 44.0,
+     "sig": 28.0,
+     "sigatt": 46.0,
+     "tot": 51.0,
+     "head": 26.0,
      "kd": 0,
      "td": 2.0,
      "tdatt": 2.0,
@@ -365,10 +365,10 @@
    },
    "2": {
     "a": {
-     "sig": 11.0,
-     "sigatt": 23.0,
-     "tot": 31.0,
-     "head": 8.0,
+     "sig": 13.0,
+     "sigatt": 28.0,
+     "tot": 26.0,
+     "head": 12.0,
      "kd": 0,
      "td": 2.0,
      "tdatt": 5.0,
@@ -376,17 +376,19 @@
      "ctrl": 4.53
     },
     "b": {
-     "sig": 67.0,
-     "sigatt": 91.0,
-     "tot": 99.0,
-     "head": 54.0,
+     "sig": 49.0,
+     "sigatt": 79.0,
+     "tot": 90.0,
+     "head": 36.0,
      "kd": 0,
      "td": 2.0,
      "tdatt": 2.0,
      "sub": 1.0,
      "ctrl": 1.92
     }
-   }
-  }
+   },
+   "_final_at": 1796491628.868903
+  },
+  "Abdul Hussein": {}
  }
 }

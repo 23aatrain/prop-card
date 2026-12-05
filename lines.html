@@ -47,6 +47,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-vis
 .tlg{width:20px;height:20px;object-fit:contain;vertical-align:-4px;margin-right:6px}
 img.nfl{border-radius:22%}
 .hlg{width:30px;height:30px;object-fit:contain;vertical-align:-5px;margin-right:8px}
+.ufcph{object-fit:cover;object-position:50% 6%;border-radius:50%;background:var(--chip)}
 .plg{width:30px;height:30px;object-fit:contain;vertical-align:-3px;margin-right:8px}
 .bet .pick{font-family:var(--display);font-size:32px;line-height:1;letter-spacing:.02em}
 .bet .best{font-size:14.5px;margin-top:4px}
@@ -150,7 +151,7 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
   <header>
     <div class="eyebrow">Weekend bets · best price</div>
     <h1>Line Shop</h1>
-    <p class="sub">Type the bets you're thinking about and see every book's line and price side by side: FanDuel, BetMGM, Caesars and Fanatics (from Action Network's public odds), plus Novig and Kalshi (their public market data, every alt line). Game lines: spread, total, moneyline and team totals (UFC: fighter moneyline, total rounds and method). NFL also has player props (Novig and Kalshi). Nothing is ever placed.</p>
+    <p class="sub">Type the bets you're thinking about and see every book's line and price side by side: FanDuel, BetMGM, Caesars and Fanatics (from Action Network's public odds), plus Novig and Kalshi (their public market data, every alt line). Game lines: spread, total, moneyline and team totals (UFC: fighter moneyline, total rounds and method, with your UFC model's win %, fair price and edge from the Octagon Edge Sheet, plus a matchup panel). NFL also has player props (Novig and Kalshi). Nothing is ever placed.</p>
   </header>
 
   <section class="card" aria-label="Add bets">
@@ -988,7 +989,7 @@ async function renderBet(bet, idx, towinDefault){
   else bestLine = `<span class="err">No book has ${esc(bet.market==='teamtotal'||bet.market==='prop'?betLabel(g,bet):bet.market==='total'?(bet.side==='over'?'Over ':'Under ')+bet.line:fmtLine('spread',bet.line))} or better right now.</span> Closest lines below.`;
   let pk = ''; if (!bet.period) try{ pk = picksForBet((await loadPicks(bet.league))[g.id], bet, g); }catch(e){}
   const mm = MODEL_FILE[bet.league] ? findModel(g, bet.league) : null;
-  const mdl = mm && bet.market !== 'prop' && !bet.period ? modelBet(g, mm, bet, bet.league) : '';
+  const mdl = g.ufc ? ufcBetModel(g, bet, best) : mm && bet.market !== 'prop' && !bet.period ? modelBet(g, mm, bet, bet.league) : '';
   const tr = o => `<tr class="${o===best?'top1':''} ${o.ok?'':'worse'} ${o.odds < -150 ? 'over150':''}"><td>${esc(o.book)}${o.book==='Novig'?'<span class="tag">ask, no fee</span>':o.book==='Kalshi'?'<span class="tag">ask + fee</span>':''}</td><td>${o.line==null?'—':esc(fmtLine(bet.market,o.line))}</td><td class="n o">${fmtA(o.odds)}</td><td class="n">${fmtU(stakeFor(o.odds,towin))}</td>${ADDABLE[bet.league]?`<td class="n"><button class="addcfb" data-i="${idx}" data-book="${esc(o.book)}" data-line="${o.line ?? ''}" data-odds="${Math.round(o.odds)}" title="Add this bet to your ${ADDABLE[bet.league]} page">Add</button></td>`:''}</tr>`;
   box.innerHTML = `<div class="top"><div><div class="game">${esc(LEAGUE_NAME[bet.league])} · <button class="gamebtn" data-league="${esc(bet.league)}" data-game="${g.id}">${esc(gameLabel(g))}</button></div><div class="pick">${(() => { const t = g.teams.find(x => x.id === bet.side); return t ? tlogo(t, bet.league, 'plg') : ''; })()}${esc(betLabel(g,bet))}</div><div class="row more" style="margin:4px 0 2px"><label class="hint" style="margin:0">Bet size: to win <input class="betsize" data-i="${idx}" type="number" min="0.1" step="0.1" value="${towin}" style="width:72px;padding:3px 6px" aria-label="Units to win on this bet"> u</label>${bet.towin ? `<button class="x betsize-reset" data-i="${idx}" style="font-size:13px" title="Use the default size again">reset</button>` : ''}</div><div class="best">${bestLine}</div>${placedNote}<div class="more">${bet.note?`<div class="hint">${esc(bet.note)}</div>`:''}${exactNovig?`<div class="hint">Novig at ${bet.market==='moneyline'?'ML':esc(fmtLine(bet.market,exactNovig.line))}: ${fmtA(exactNovig.odds)}</div>`:''}${bet.market==='prop'?'<div class="hint">Prop prices are from Novig and Kalshi only (Action Network\u2019s free odds don\u2019t include FanDuel, BetMGM, Caesars or Fanatics props). Check your books\u2019 apps too.</div>':''}${isMethod(bet.market)?'<div class="hint">Method prices are from Novig and Kalshi only (Action Network doesn\u2019t carry UFC method odds for FanDuel, BetMGM or Caesars). Check your books\u2019 apps too.</div>':''}${frozenNote}${nvNote?`<div class="hint">${esc(nvNote)}</div>`:''}${kNote?`<div class="hint">${esc(kNote)}</div>`:''}${mdl}${pk}</div></div><div class="bbtns"><button class="x tog" data-tog="${idx}" aria-expanded="${bet.collapsed ? 'false' : 'true'}" title="Show or hide this bet's details">${bet.collapsed ? '▸' : '▾'}</button>${del}</div></div>
   <div class="more">${ADDABLE[bet.league]?`<label class="hint betwhy-l" style="display:block;margin:6px 0 2px">Why this bet (your reason, optional, goes on your ${ADDABLE[bet.league]} page when you tap Add)<textarea class="betwhy" data-i="${idx}" rows="2" placeholder="Your own reason for the bet" style="display:block;width:100%;box-sizing:border-box;min-height:52px;font-size:14px;margin-top:3px">${esc(bet.why || '')}</textarea></label>`:''}
@@ -1016,7 +1017,7 @@ let MATCHUPS = null; const MU_ALL = {}, MU_FILE = { ncaaf: 'cfb_matchups.json', 
 async function loadModel(){
   await Promise.all(Object.entries(MU_FILE).map(async ([lg, f]) => { if (MU_ALL[lg]) return; try{ MU_ALL[lg] = await getJSON(f + '?t=' + Date.now()); }catch(e){ MU_ALL[lg] = {games: []}; } }));
   MATCHUPS = MU_ALL.ncaaf;
-  await loadLogos();
+  await loadLogos(); await Promise.all([loadUfcPhotos(), loadUfcModel()]);
   await Promise.all(Object.entries(MODEL_FILE).map(async ([lg, f]) => {
     if (MODELS[lg]) return;
     try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
@@ -1059,7 +1060,111 @@ const nflAbbr = t => { if (!t) return null; for (const nm of [t.full_name, t.dis
 const tlogo = (t, league, cls = 'tlg') => {
   if (league === 'nfl'){ const a = nflAbbr(t); return a ? `<img class="${cls} nfl" src="logos/nfl/${a}.png" alt="" loading="lazy">` : ''; }
   if (league === 'ncaab'){ const f = cbbLogo(t); return f ? `<img class="${cls}" src="cbb-data/logos/${f}" alt="" loading="lazy">` : ''; }
+  if (league === 'ufc'){ const f = ufcPhoto(t); return f ? `<img class="${cls} ufcph" src="${f}" alt="" loading="lazy">` : ''; }
   if (league !== 'ncaaf') return ''; const f = logoFile(t); return f ? `<img class="${cls}" src="logos/${f}" alt="" loading="lazy">` : ''; };
+// ---------- Dec 4 2026 (Aidan): UFC model in the Line Shop, read from the Octagon Edge Sheet (ufc-edge.html, the weekly UFC report) ----------
+// Win % and fair prices come from the report's model; edge = model probability minus the price's implied probability, in points (the report's own
+// definition), always at the best price showing right now. His rules: +2 is the model-only bar, straight bets only at prices better than -200.
+let UFC_M = null, UFC_PH = null;
+const ufcSame = (t, name) => { if (!t || !name) return false; const a = norm(t.display_name), b = norm(name); if (a === b) return true;
+  const A = a.split(' '), B = b.split(' '); return A[A.length-1] === B[B.length-1] && A[0] === B[0]; };
+async function loadUfcModel(){
+  if (UFC_M) return UFC_M;
+  try{
+    const html = await (await fetch('ufc-edge.html?t=' + Date.now(), {cache:'no-store'})).text();
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const tx = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+    const pct = el => { const m = /(?:width|left)\s*:\s*([\d.]+)%/.exec(el ? el.getAttribute('style') || '' : ''); return m ? +m[1] / 100 : null; };
+    const fights = [...doc.querySelectorAll('article.fight')].map(a => {
+      const tapes = [...a.querySelectorAll('.tape')].map(tp => ({ name: tx(tp.querySelector('.tname')),
+        dl: [...tp.querySelectorAll('dl > div')].map(d => [tx(d.querySelector('dt')), tx(d.querySelector('dd'))]),
+        hist: [...tp.querySelectorAll('.hist li')].map(li => ({ res: tx(li.querySelector('.res')), txt: tx(li).replace(/^[WLD]\s+/, '') })) }));
+      const names = tapes.map(t => t.name);
+      const brow = tx(a.querySelector('header .eyebrow')).split('·').map(s => s.trim()).filter(Boolean);
+      const lines = {}; a.querySelectorAll('.lines > span').forEach(s => { const k = tx(s).split(' ')[0]; lines[k] = tx(s.querySelector('b')); });
+      const phs = [...a.querySelectorAll('.phead .ph')].map(p => ({ style: [...p.querySelectorAll('.chip')].map(tx).join(', '), sample: tx(p.querySelector('.muted')) }));
+      const stats = [...a.querySelectorAll('.pgrid .prow')].map(r => { const pv = [...r.querySelectorAll('.pv')].map(v => ({ v: tx(v.querySelector('b')) || '—', p: tx(v.querySelector('small')) }));
+        return { lb: tx(r.querySelector('.pl')), a: pv[0] || {v:'—',p:''}, b: pv[1] || {v:'—',p:''} }; });
+      return { names, pA: pct(a.querySelector('.probbar .pa')), mkt: pct(a.querySelector('.probbar i')),
+        slot: brow[0] || '', weight: brow[1] || '', rounds: brow[2] || '', verdict: tx(a.querySelector('.verdict')),
+        take: tx(a.querySelector('.take')), sl: tx(a.querySelector('.sl')).replace(/^SportsLine:\s*/, ''), lines, tapes, phs, stats,
+        angles: [...a.querySelectorAll('.angles .chip')].map(c => ({ ok: c.classList.contains('ok'), bad: c.classList.contains('bad'), t: tx(c) })),
+        notes: [...a.querySelectorAll('.prof .notes li')].map(tx), foot: tx(a.querySelector('.prof p.muted')) };
+    }).filter(f => f.names.length === 2 && f.pA != null);
+    UFC_M = { fights, stamp: tx(doc.querySelector('.hero .eyebrow')).replace(/^Weekly UFC edge report\s*·\s*/i, '') };
+  }catch(e){ UFC_M = { fights: [], error: e.message }; }
+  return UFC_M;
+}
+async function loadUfcPhotos(){ if (!UFC_PH) try{ UFC_PH = await getJSON('ufc-fighters.json'); }catch(e){ UFC_PH = {}; } return UFC_PH; }
+function ufcPhoto(t){
+  if (!t || !UFC_PH) return null;
+  for (const d of Object.keys(UFC_PH).sort().reverse()){ const k = Object.keys(UFC_PH[d]).find(n => ufcSame(t, n)); if (k) return UFC_PH[d][k]; }
+  return null;
+}
+// the report's fight for this game, turned to the game's away / home order (pAway = model win chance for the away fighter)
+function findUfc(g){
+  if (!UFC_M || !g.ufc) return null;
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  for (const f of UFC_M.fights){
+    if (ufcSame(away, f.names[0]) && ufcSame(home, f.names[1])) return Object.assign({ flip:false, pAway:f.pA, mAway:f.mkt }, f);
+    if (ufcSame(away, f.names[1]) && ufcSame(home, f.names[0])) return Object.assign({ flip:true, pAway:1-f.pA, mAway:f.mkt == null ? null : 1-f.mkt }, f);
+  }
+  return null;
+}
+const ufcP = (u, g, side) => side === g.away_team_id ? u.pAway : 1 - u.pAway;
+const ufcEdge = (p, odds) => (p - 1 / toDec(odds)) * 100;
+const ufcFair = p => p >= 0.5 ? -100 * p / (1 - p) : 100 * (1 - p) / p;
+const fmtPts = e => (e >= 0 ? '+' : '') + e.toFixed(1);
+// his read on a price: +2 model-only bar, nothing straight at -200 or shorter
+function ufcCall(e, odds){
+  if (e >= 2 && odds > -200) return `<span class="tag good">Model play · ${fmtPts(e)} pts</span>`;
+  if (e >= 2) return `<span class="tag warn">${fmtPts(e)} pts · -200 or shorter: parlay leg only</span>`;
+  if (e >= 0) return `<span class="tag">${fmtPts(e)} pts · below the +2 bar</span>`;
+  return `<span class="tag">${fmtPts(e)} pts · no edge</span>`;
+}
+// best moneyline per fighter at the four books (games list) or from the fight view's rows (books + Novig + Kalshi)
+function ufcBestAN(g, id){
+  let best = null;
+  for (const [bid, book] of Object.entries(AN_BOOKS)){ const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
+    const x = (ev.moneyline || []).find(y => !y.is_live && y.team_id === id && y.odds != null); if (x && (!best || toDec(x.odds) > toDec(best.odds))) best = { odds: x.odds, book }; }
+  return best;
+}
+function ufcModelPanel(g, rows){
+  const u = findUfc(g);
+  if (!u) return `<p class="hint">${UFC_M && UFC_M.error ? 'Your UFC model couldn’t be read: ' + esc(UFC_M.error) : 'This fight isn’t in your Octagon Edge Sheet' + (UFC_M && UFC_M.stamp ? ' (' + esc(UFC_M.stamp) + ')' : '') + '.'}</p>`;
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const bestOf = k => rows.map(r => r[k] && { odds: r[k].odds, book: r.book }).filter(Boolean).sort((a,b) => toDec(b.odds) - toDec(a.odds))[0];
+  const side = (t, p, mk, b) => `<tr><td>${tlogo(t, 'ufc')}<b>${esc(t.display_name)}</b></td><td class="c">${Math.round(p*100)}%</td><td class="c">${mk == null ? '—' : Math.round(mk*100) + '%'}</td><td class="c">${fmtA(ufcFair(p))}</td><td class="c">${b ? `<button class="px" data-add="1" data-market="moneyline" data-side="${t.id}" data-line="" title="Add this bet">${fmtA(b.odds)}</button> <span class="hint">${esc(b.book)}</span>` : '—'}</td><td>${b ? ufcCall(ufcEdge(p, b.odds), b.odds) : ''}</td></tr>`;
+  const ang = u.angles.length ? `<p style="margin:6px 0 0">${u.angles.map(a => `<span class="tag${a.ok ? ' good' : a.bad ? ' warn' : ''}" style="margin:0 4px 0 0;text-transform:none;letter-spacing:0">${esc(a.t)}</span>`).join('')}</p>` : '';
+  return `<div class="model"><h3>Your UFC model</h3><p class="hint" style="margin:0 0 6px">${esc([u.slot, u.weight, u.rounds].filter(Boolean).join(' · '))}${u.verdict ? ` · <b>${esc(u.verdict)}</b>` : ''}</p>
+    <table><thead><tr><th>Fighter</th><th class="c">Model</th><th class="c">Market</th><th class="c">Fair</th><th class="c">Best now</th><th>Edge at best</th></tr></thead><tbody>${side(away, u.pAway, u.mAway, bestOf('mA'))}${side(home, 1 - u.pAway, u.mAway == null ? null : 1 - u.mAway, bestOf('mH'))}</tbody></table>${ang}
+    ${u.take ? `<p style="margin:6px 0 0"><b>Report:</b> ${esc(u.take)}</p>` : ''}${u.sl ? `<p class="hint" style="margin:2px 0 0">SportsLine: ${esc(u.sl)}</p>` : ''}
+    <p class="hint mt-foot" style="margin:6px 0 0">From your Octagon Edge Sheet (${esc(UFC_M.stamp)}). Market = no-vig price when the report ran. Edge is at the best moneyline showing now across your books, Novig and Kalshi. Model play = +2 pts or more at better than -200. Moneylines only: the model doesn’t price methods or rounds.</p></div>` + ufcMatchup(g, u);
+}
+function ufcMatchup(g, u){
+  if (!u.tapes.length) return '';
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const [A, B] = u.flip ? [1, 0] : [0, 1], T = [u.tapes[A], u.tapes[B]], P = [u.phs[A] || {}, u.phs[B] || {}];
+  const keys = [...new Set(T.flatMap(t => t.dl.map(x => x[0])))];
+  const val = (t, k) => (t.dl.find(x => x[0] === k) || [, '—'])[1];
+  const pv = x => `${esc(x.v)}${x.p ? ` <span class="hint">${esc(x.p)}</span>` : ''}`;
+  const hist = t => t.hist.map(h => `<div><span style="font-weight:700;color:var(${h.res === 'W' ? '--good' : h.res === 'L' ? '--bad' : '--muted'})">${esc(h.res)}</span> ${esc(h.txt)}</div>`).join('') || '—';
+  const st = u.stats.map(r => `<tr><td>${esc(r.lb)}</td><td class="c">${pv(u.flip ? r.b : r.a)}</td><td class="c">${pv(u.flip ? r.a : r.b)}</td></tr>`).join('');
+  return `<details class="model" style="margin-top:8px"><summary><b>Matchup</b> (info only)</summary>
+    <table><thead><tr><th></th><th class="c">${tlogo(away, 'ufc')}${esc(away.display_name)}</th><th class="c">${tlogo(home, 'ufc')}${esc(home.display_name)}</th></tr></thead><tbody>
+    ${P[0].style || P[1].style ? `<tr><td>Style</td><td class="c">${esc(P[0].style || '—')}</td><td class="c">${esc(P[1].style || '—')}</td></tr>` : ''}
+    ${keys.map(k => `<tr><td>${esc(k)}</td><td class="c">${esc(val(T[0], k))}</td><td class="c">${esc(val(T[1], k))}</td></tr>`).join('')}
+    <tr><td>Last fights</td><td style="font-size:13px">${hist(T[0])}</td><td style="font-size:13px">${hist(T[1])}</td></tr>${st}</tbody></table>
+    ${u.notes.length ? `<ul style="margin:6px 0 0;padding-left:18px">${u.notes.map(n => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+    <p class="hint" style="margin:6px 0 0">${esc(u.foot || 'From your Octagon Edge Sheet.')}</p></details>`;
+}
+// on a bet in Your bets: the model's read at each price (moneylines only)
+function ufcBetModel(g, bet, best){
+  if (bet.market !== 'moneyline') return '';
+  const u = findUfc(g); if (!u) return '';
+  const p = ufcP(u, g, bet.side);
+  return `<div class="model" style="margin-top:6px"><b>Your UFC model:</b> ${Math.round(p*100)}% to win · fair ${fmtA(ufcFair(p))}${best ? ` · at ${esc(best.book)} ${fmtA(best.odds)}: ${ufcCall(ufcEdge(p, best.odds), best.odds)}` : ''}${u.take ? `<div class="hint" style="margin-top:3px">Report: ${esc(u.take)}</div>` : ''}</div>`;
+}
 function findModel(g, league){
   if (league === 'ncaab') return findCbbModel(g);
   const M = MODELS[league || 'ncaaf']; if (!M || !M.games) return null;
@@ -1512,6 +1617,7 @@ async function openGame(league, gameId){
     <h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} ${g.ufc ? 'vs' : '@'} ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2>
     ${(await loadPlaced(league), placedFor(g, league)).map(p => `<p class="mine" style="margin:0 0 6px">You already bet this game: ${esc(placedTxt(p))}</p>`).join('')}${Date.now() >= Date.parse(g.start_time) ? '<p class="err" style="margin:0 0 6px">This game has started, so these are live in-game prices. Your bets keep the prices from before kickoff.</p>' : ''}<p class="legend">Green = best price at the most common line. Outlined = a better line than most books. Tap any price to add that bet to your list. Novig and Kalshi "main" is their line closest to even money (all their alt lines show on your bets). Novig prices are the ask with no fee; Kalshi prices are the ask plus its trading fee. Neither shows depth.${nvNote?' '+esc(nvNote):''}</p>
     ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] || league === 'ncaab' ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades ${league === 'ncaab' ? 'run for today' : 'for this week'}.</p>` : ''); })()}
+    ${g.ufc ? ufcModelPanel(g, rows) : ''}
     ${apk}
     ${g.ufc ? '' : tbl('Spread','sA','sH',away.display_name,home.display_name)}
     ${tbl(g.ufc ? 'Total rounds' : 'Total','tO','tU','Over','Under')}
@@ -1577,6 +1683,12 @@ async function renderGames(){
       // Nov 28 2026 (Aidan): no live in-game lines on the games list once a game has started
       const begun = Date.now() >= Date.parse(g.start_time);
       const c = g.ufc || begun ? {} : consensus(g);
+      // Dec 4 2026 (Aidan): UFC rows show each fighter's best moneyline at the four books, the card slot and the model's edge at that price
+      const uml = g.ufc && !begun ? { a: ufcBestAN(g, g.away_team_id), h: ufcBestAN(g, g.home_team_id) } : null;
+      const uf = g.ufc ? findUfc(g) : null;
+      if (uf && /main event/i.test(uf.slot)) tags.push('<span class="tag">Main event</span>');
+      if (uf && uml){ const es = [[g.away_team_id, uml.a], [g.home_team_id, uml.h]].filter(x => x[1]).map(([id, b]) => ({ t: g.teams.find(t => t.id === id), b, e: ufcEdge(ufcP(uf, g, id), b.odds) })).sort((x, y) => y.e - x.e);
+        const x = es[0]; if (x && x.e >= 0) tags.push(`<span class="tag${x.e >= 2 && x.b.odds > -200 ? ' good' : ''}" title="Model edge at ${esc(x.b.book)} ${fmtA(x.b.odds)}">Model ${esc(x.t.short_name)} ${fmtPts(x.e)}</span>`); }
       const m = MODEL_FILE[lg] && !begun ? findModel(g, lg) : null;
       if (m){ const sg = c.home!=null ? Math.abs(c.home - m.model_home) : 0, tg = c.total!=null && m.model_total!=null ? Math.abs(m.model_total - c.total) : 0;
         // Nov 28 2026: grade A-C shown on the games list (D = no edge, left off)
@@ -1598,7 +1710,7 @@ async function renderGames(){
       const np = begun ? 0 : (pmap[g.id] || []).length; if (np) tags.push(`<span class="tag">${np} analyst pick${np>1?'s':''}</span>`);
       const side = (t, line, home) => `<div class="gteam">${tlogo(t, lg) || '<span class="nologo"></span>'}<span class="nm">${home ? `<span class="at">${g.ufc?'vs':'@'}</span>` : ''}${esc(t ? t.display_name : '?')}</span>${mineOf(home)}<span class="ln${line != null && line < 0 ? ' fav' : ''}">${ln(line)}</span></div>`;
       const sq = esc(g.teams.flatMap(t => [...teamNames(t), norm(t.abbr)]).filter(Boolean).join('|'));
-      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, c.home == null ? null : -c.home, false)}${side(h, c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>';
+      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, uml ? (uml.a && uml.a.odds) : c.home == null ? null : -c.home, false)}${side(h, uml ? (uml.h && uml.h.odds) : c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>';
   }catch(e){ el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   filterGames();
 }

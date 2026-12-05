@@ -70,7 +70,7 @@ select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visib
 .lr .v{font:400 20px var(--dsp);text-align:right} .lr .t{font:600 13px var(--cnd);color:var(--mu);text-align:right;white-space:nowrap}
 .lh{font:700 11px var(--cnd);letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
 .star{all:unset;cursor:pointer;font-size:20px;text-align:center;color:var(--mu);min-height:32px} .star[aria-pressed=true]{color:var(--gold)}
-@media (max-width:560px){.lr{grid-template-columns:34px auto minmax(0,1fr) 46px 50px 36px}.lr .hide{display:none}}
+@media (max-width:560px){.lr{grid-template-columns:30px auto minmax(0,1fr) 40px 42px 46px 30px;gap:6px}.lr .v{font-size:18px}.lr .t{font-size:12px}}
 .wcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}
 .wc{background:linear-gradient(180deg,var(--sf2),var(--sf));border:1px solid var(--ln);border-left:4px solid var(--gold);border-radius:14px;padding:12px;display:grid;gap:8px}
 .wc.caution{border-left-color:var(--org)}
@@ -145,7 +145,7 @@ footer p:last-child{margin-bottom:0}
     <div class="legend" id="holesLegend"></div>
   </section>
   <section class="blk">
-    <h2>Leaderboard <em>☆ to follow a golfer · <a href="https://www.pgatour.com/leaderboard" target="_blank" rel="noopener">full leaderboard on pgatour.com ↗</a></em></h2>
+    <h2>Leaderboard <em>☆ to follow a golfer · Thru = holes played this round, * = started on No. 10 · <a href="https://www.pgatour.com/leaderboard" target="_blank" rel="noopener">full leaderboard on pgatour.com ↗</a></em></h2>
     <div class="lb" id="lb"></div>
   </section>
   <p class="status" id="status"></p>
@@ -313,7 +313,7 @@ function renderHoles() {
 function renderLB() {
   const fk = new Set(follow && follow.t === 'p' ? follow.keys : followed().map((p) => p.key));
   const rows = S.players.slice().sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name));
-  $('lb').innerHTML = `<div class="lr lh"><span>Pos</span><span></span><span>Golfer</span><span style="text-align:right">Total</span><span style="text-align:right">Today</span><span class="hide" style="text-align:right">Thru</span><span></span></div>` + rows.map((p) => `<div class="lr ${fk.has(p.key) ? 'f' : ''}"><span class="pos">${esc(p.pos)}</span>${photo(p.name, 1)}<span class="nm">${esc(p.name)}</span><span class="v ${cls(p.total)}">${par(p.total)}</span><span class="v ${cls(p.today)}">${p.state === 'pre' ? '–' : par(p.today)}</span><span class="t hide">${p.state === 'pre' ? esc(etTime(p.tee)) : p.thru >= 18 ? 'F' : p.thru}</span><button type="button" class="star" data-k="${p.key}" aria-pressed="${fk.has(p.key)}" aria-label="Follow ${esc(p.name)}">${fk.has(p.key) ? '★' : '☆'}</button></div>`).join('');
+  $('lb').innerHTML = `<div class="lr lh"><span>Pos</span><span></span><span>Golfer</span><span style="text-align:right">Total</span><span style="text-align:right">Today</span><span style="text-align:right">Thru</span><span></span></div>` + rows.map((p) => `<div class="lr ${fk.has(p.key) ? 'f' : ''}"><span class="pos">${esc(p.pos)}</span>${photo(p.name, 1)}<span class="nm">${esc(p.name)}</span><span class="v ${cls(p.total)}">${par(p.total)}</span><span class="v ${cls(p.today)}">${p.state === 'pre' ? '–' : par(p.today)}</span><span class="t">${p.state === 'pre' ? esc(etTime(p.tee).replace(' ET', '')) : p.thru >= 18 ? 'F' : p.thru + (p.start > 1 ? '*' : '')}</span><button type="button" class="star" data-k="${p.key}" aria-pressed="${fk.has(p.key)}" aria-label="Follow ${esc(p.name)}">${fk.has(p.key) ? '★' : '☆'}</button></div>`).join('');
   $('lb').querySelectorAll('.star').forEach((b) => b.addEventListener('click', () => {
     const k = b.dataset.k; let keys = follow && follow.t === 'p' ? follow.keys.slice() : [];
     keys = keys.includes(k) ? keys.filter((x) => x !== k) : keys.concat(k);

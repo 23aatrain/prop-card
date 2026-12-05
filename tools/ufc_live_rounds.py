@@ -48,6 +48,18 @@ def push(msg):
     for i in range(4):
         r = run('git fetch -q origin main && git reset -q --hard origin/main')
         if r.returncode: print('fetch failed', r.stderr.strip(), flush=True); time.sleep(4); continue
+        # Merge rather than overwrite: keep fights someone else added to the file on main (e.g. official UFCStats rounds
+        # filled in after the card); only the fights this job recorded (the ones it holds snapshots for) are replaced.
+        try:
+            mine, theirs = json.loads(content), json.load(open(OUT, encoding='utf-8'))
+            if str(theirs.get('date')) == str(mine.get('date')):
+                own = set(mine.get('snaps', {}))
+                for k, v in theirs.get('fights', {}).items():
+                    if k not in own: mine['fights'][k] = v
+                for k in ('note',):
+                    if k in theirs and k not in mine: mine[k] = theirs[k]
+                content = json.dumps(mine, indent=1, ensure_ascii=False) + '\n'
+        except Exception as e: print('merge skipped:', e, flush=True)
         open(OUT, 'w', encoding='utf-8').write(content)
         if run('git diff --quiet -- ufc-rounds.json').returncode == 0: return
         r = run(f'git add ufc-rounds.json && git -c user.name="ufc-live-rounds" -c user.email="actions@users.noreply.github.com" commit -qm "{msg}" && git push -q origin HEAD:main')

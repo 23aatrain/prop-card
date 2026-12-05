@@ -1,13 +1,13 @@
 {
 "record": {
-"w": 2,
+"w": 5,
 "l": 5,
 "p": 0,
-"units": -3.5,
-"clv_n": 7,
-"clv_avg": 1.5,
-"clv_beat": 6,
-"open": 3
+"units": -0.5,
+"clv_n": 10,
+"clv_avg": 1.65,
+"clv_beat": 8,
+"open": 0
 },
 "bets": [
 {
@@ -204,11 +204,11 @@
 "against": [],
 "at": "2026-12-04T03:20:11.473495+00:00",
 "an_id": 299619,
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 124,
+"result": "Win",
+"close": 141.5,
+"clv_pts": 2.0,
+"units_won": 1
 },
 {
 "key": "2026-12-04|Manhattan|Fairfield",
@@ -229,11 +229,11 @@
 "against": [],
 "at": "2026-12-03T18:15:01.818841+00:00",
 "an_id": 298136,
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 151,
+"result": "Win",
+"close": 143.5,
+"clv_pts": 4.0,
+"units_won": 1
 },
 {
 "key": "2026-12-04|Bradley|North Texas",
@@ -254,16 +254,16 @@
 "against": [],
 "at": "2026-12-03T18:50:56.830557+00:00",
 "an_id": 301800,
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 125,
+"result": "Win",
+"close": 132.5,
+"clv_pts": -0.0,
+"units_won": 1
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-04T09:35:55.943759+00:00"
+"updated": "2026-12-05T09:15:23.734574+00:00"
 }

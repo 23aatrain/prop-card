@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05T16:34:10Z",
+ "updated": "2026-12-05T16:58:59Z",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -61,6 +61,21 @@
    "kind": "result",
    "note": "Submission · R1 3:23",
    "method": "Submission (triangle choke)"
+  },
+  {
+   "fight": "Modestino Rodrigues vs Matthieu Duclos",
+   "url": "https://x.com/UFCNews/status/2129259102220214431",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Duclos by unanimous decision (29-28, 29-28, 29-28)",
+   "method": "Decision (unanimous)"
+  },
+  {
+   "fight": "Modestino Rodrigues vs Matthieu Duclos",
+   "url": "https://x.com/ufc/status/2129256031297667566",
+   "by": "@ufc",
+   "kind": "moment",
+   "note": "Back-and-forth round 1"
   }
  ]
 }

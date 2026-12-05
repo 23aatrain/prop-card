@@ -902,8 +902,16 @@ function scoreCards(comp) {
     // Combine the stats call with the market move during the round (weights refit Nov 21 2026 for the new stats model on 193 decisions,
     // Nov 2025-Oct 2026, judges' cards; beat stats-only in both half-season tests). Without a market move, the stats call stands alone.
     const lgt = p => { p = Math.min(Math.max(p, 0.005), 0.995); return Math.log(p / (1 - p)); };
-    if (mv) rrows.forEach(r => { if (!mv[r.n] || r.miss) return; r.mv = mv[r.n]; r.ps = r.p;
-      r.p = 1 / (1 + Math.exp(-(0.865 * lgt(r.ps) + 1.081 * (lgt(r.mv.to) - lgt(r.mv.from))))); });
+    // Guards (Dec 5 2026, after the Riyadh card): Polymarket's UFC prices went thin and pinned near 0/100% in the middle of fights that went
+    // to split decisions, and the blend flipped 2 correct stats calls (25/29 stats-only vs 23/29 blended vs the judges). The market move is
+    // now ignored when either price is outside 4-96% (settled or no liquidity), when the round has under 3 price points, or when the price
+    // jumps 15+ pts in the break after the round (noise, not the round); and its push is capped at 1.5 log-odds so the stats call leads.
+    const MVCAP = 1.5, mvSkip = m => Math.min(m.from, m.to) < 0.04 || Math.max(m.from, m.to) > 0.96 ? 'price pinned near 0/100%'
+      : (m.n != null && m.n < 3) ? 'too few trades' : (m.brk != null && m.brk >= 0.15) ? 'price swung ' + Math.round(m.brk * 100) + ' pts in the break' : '';
+    if (mv) rrows.forEach(r => { if (!mv[r.n] || r.miss) return; const why = mvSkip(mv[r.n]); if (why) { r.mvSkip = why; return; }
+      r.mv = mv[r.n]; r.ps = r.p;
+      const mvz = Math.max(-MVCAP, Math.min(MVCAP, lgt(r.mv.to) - lgt(r.mv.from)));
+      r.p = 1 / (1 + Math.exp(-(0.865 * lgt(r.ps) + 1.081 * mvz))); });
     const sc = (c.competitors || []).map(x => (((x.linescores || [])[0] || {}).linescores || []).map(l => +l.value));
     const wIdx = c.competitors.indexOf(ca);
     const judges = !live && sc[0] && sc[0].length && sc[1] && sc[1].length ? sc[wIdx].map((v, i) => v + '-' + sc[1 - wIdx][i]).join(', ') : '';
@@ -988,7 +996,9 @@ function scoreCards(comp) {
         let adj = 0;   // a pause whose unpause wasn't logged stops at the round end (or 10 minutes)
         (FOULS[f.a] || []).filter(p => p.r === k && p.t0 && p.t1).forEach(p => { const t1 = Math.min(p.t1, en[k], p.t0 + 600); if (t1 <= p.t0) return; const a0 = before(p.t0 - 5), a1 = before(t1); if (a0 != null && a1 != null) adj += aIs0 ? a1 - a0 : a0 - a1; });
         eA -= adj;
-        moves[k] = { from: sA, to: Math.min(Math.max(eA, 0.005), 0.995), pts: Math.round((eA - sA) * 100), foulAdj: Math.round(adj * 100) };
+        const nPts = H.filter(h => h.t >= st[k] - (k === 1 ? 60 : 5) && h.t <= en[k] + 5).length;   // trades/price points in the round
+        const b1 = before((st[k + 1] || en[k] + 65) - 5), brk = b1 == null ? null : Math.abs(b1 - e0);   // move during the break after it
+        moves[k] = { from: sA, to: Math.min(Math.max(eA, 0.005), 0.995), pts: Math.round((eA - sA) * 100), foulAdj: Math.round(adj * 100), n: nPts, brk };
       }
       MV[key] = { at: Date.now(), final: !live, moves };
       return moves;
@@ -1004,7 +1014,7 @@ function scoreCards(comp) {
   const rv = X => ({ sig: X.sigStrikesLanded || 0, head: ['Distance', 'Clinch', 'Ground'].reduce((t, p) => t + (X['sig' + p + 'HeadStrikesLanded'] || 0), 0),
     tot: X.totalStrikesLanded || 0, kd: X.knockDowns || 0, td: X.takedownsLanded || 0, ctrl: (s => { const m = String(s || '0:00').split(':'); return (+m[0] || 0) + (+m[1] || 0) / 60; })(X.timeInControl_d),
     sub: X.submissions || 0, sigatt: X.sigStrikesAttempted || 0, tdatt: X.takedownsAttempted || 0 });
-  const minus = (a, b) => Object.fromEntries(Object.keys(a).map(k => [k, a[k] - ((b || {})[k] || 0)]));
+  const minus = (a, b) => Object.fromEntries(Object.keys(a).map(k => [k, Math.max(0, a[k] - ((b || {})[k] || 0))]));   // ESPN revises live totals down sometimes: never a negative round
   function roundProb(a, b) {   // P(fighter a wins the round)
     const d = { lr_sig: Math.log(((a.sig || 0) + 2) / ((b.sig || 0) + 2)), lr_tot: Math.log(((a.tot || 0) + 2) / ((b.tot || 0) + 2)),
       tdfail: (((a.tdatt || 0) - (a.td || 0)) - ((b.tdatt || 0) - (b.td || 0))) };
@@ -1130,7 +1140,7 @@ function scoreCards(comp) {
         const sw = r.ps >= 0.5 ? f.a : f.b, sp = Math.round(Math.max(r.ps, 1 - r.ps) * 100);
         mk = "<span class='mkt " + (flat ? 'flat' : agree ? 'agree' : 'dis') + "' title='Polymarket win chance for " + nm(f.a) + ": " + Math.round(r.mv.from * 100) + "% to " + Math.round(r.mv.to * 100) + "% during the round'>Stats: " + nm(sw) + ' ' + sp + '% · Market: ' +
           (flat ? 'no move' : '+' + Math.abs(r.mv.pts) + ' pts toward ' + nm(toA ? f.a : f.b)) + (r.mv.foulAdj ? ' (foul pause removed)' : '') + "</span>";
-      }
+      } else if (r.mvSkip) mk = "<span class='mkt flat' title='The market move was left out of this round call'>Market ignored: " + r.mvSkip + "</span>";
       let jd = '';
       if (JD.length && JD[0].a[r.n - 1] != null) {
         const va = JD.filter(j => j.a[r.n - 1] > j.b[r.n - 1]).length, vb = JD.filter(j => j.b[r.n - 1] > j.a[r.n - 1]).length;

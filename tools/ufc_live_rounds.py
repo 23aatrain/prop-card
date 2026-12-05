@@ -35,7 +35,30 @@ def totals(e, c, x):
                 head=sum(o.get(f'sig{p}HeadStrikesLanded') or 0 for p in ('Distance', 'Clinch', 'Ground')), kd=o.get('knockDowns') or 0,
                 td=o.get('takedownsLanded') or 0, tdatt=o.get('takedownsAttempted') or 0, sub=o.get('submissions') or 0,
                 ctrl=round((float(ctrl[0] or 0) + float(ctrl[1] or 0) / 60) if len(ctrl) == 2 else 0, 2))
-def minus(a, b): return {k: round(a[k] - b.get(k, 0), 2) for k in a}
+def minus(a, b): return {k: round(max(0, a[k] - b.get(k, 0)), 2) for k in a}   # ESPN sometimes revises totals down: never a negative round
+def build_rounds(snaps, cur):
+    """Per-round stats from the end-of-round snapshots. ESPN keeps revising a bout's totals for several minutes after it ends (Dec 5 2026:
+    Adesanya-Kopylov moved 15 strikes one way and 11 the other); those late fixes are mostly strikes its live feed missed in earlier rounds,
+    so instead of dumping them all into the last round, the change after the horn ('_final') is spread over the rounds in proportion to each
+    round's own count of that stat. On the Dec 5 card this scored 17/20 live-recorded rounds with the judges, against 16/20 with everything in the last round."""
+    rounds = {}
+    for n in range(1, cur + 1):
+        e1, e0 = snaps.get(str(n)), snaps.get(str(n - 1))
+        if e1 and n == 1: rounds[str(n)] = {'a': {k: max(0, v) for k, v in e1['a'].items()}, 'b': {k: max(0, v) for k, v in e1['b'].items()}}
+        elif e1 and e0: rounds[str(n)] = {'a': minus(e1['a'], e0['a']), 'b': minus(e1['b'], e0['b'])}
+    fin, horn = snaps.get('_final'), snaps.get(str(cur))
+    if fin and horn and len(rounds) == cur:
+        for s in 'ab':
+            for k in fin[s]:
+                d = fin[s][k] - horn[s].get(k, 0)
+                if not d: continue
+                if k not in ('sig', 'sigatt', 'tot', 'head'):      # takedowns, knockdowns, subs, control: lumpy and rarely missed live, so they stay in the last round
+                    r = rounds[str(cur)]; r[s][k] = round(max(0, r[s].get(k, 0) + d), 2); continue
+                w = {n: max(r[s].get(k, 0), 0) + 1 for n, r in rounds.items()}; W = sum(w.values()); left = d
+                for n, r in sorted(rounds.items(), key=lambda x: int(x[0])):   # whole strikes; the rounding remainder goes to the last round
+                    add = left if n == str(cur) else round(d * w[n] / W); left -= add
+                    r[s][k] = max(0, r[s].get(k, 0) + add)
+    return rounds
 def card():
     try:
         s = open(os.path.join(ROOT, 'ufc-edge.html'), encoding='utf-8').read()
@@ -48,17 +71,18 @@ def push(msg):
     for i in range(4):
         r = run('git fetch -q origin main && git reset -q --hard origin/main')
         if r.returncode: print('fetch failed', r.stderr.strip(), flush=True); time.sleep(4); continue
-        # Merge rather than overwrite: keep fights someone else added to the file on main (e.g. official UFCStats rounds
-        # filled in after the card); only the fights this job recorded (the ones it holds snapshots for) are replaced.
+        # Merge, don't overwrite (Dec 5 2026 this job wiped the UFCStats rounds added for the first three bouts): fights on main that this
+        # run didn't record, and any fight listed in "official" (UFCStats rounds added after the card), keep main's rows.
         try:
-            mine, theirs = json.loads(content), json.load(open(OUT, encoding='utf-8'))
-            if str(theirs.get('date')) == str(mine.get('date')):
-                own = set(mine.get('snaps', {}))
-                for k, v in theirs.get('fights', {}).items():
-                    if k not in own: mine['fights'][k] = v
+            O, D = json.load(open(OUT, encoding='utf-8')), json.loads(content)
+            if str(O.get('date')) == str(D.get('date')):
+                off = set(O.get('official') or []) | set(D.get('official') or [])
+                for k, v in (O.get('fights') or {}).items():
+                    if k in off or k not in (D.get('snaps') or {}): D['fights'][k] = v
+                if off: D['official'] = sorted(off)
                 for k in ('note',):
-                    if k in theirs and k not in mine: mine[k] = theirs[k]
-                content = json.dumps(mine, indent=1, ensure_ascii=False) + '\n'
+                    if k in O and k not in D: D[k] = O[k]
+                content = json.dumps(D, indent=1, ensure_ascii=False) + '\n'
         except Exception as e: print('merge skipped:', e, flush=True)
         open(OUT, 'w', encoding='utf-8').write(content)
         if run('git diff --quiet -- ufc-rounds.json').returncode == 0: return
@@ -99,7 +123,9 @@ def main(max_min):
             fa = next((f for f in L['fights'] if {last(f['a']), last(f['b'])} == {last(x['athlete']['displayName']) for x in comp}), None)
             if not fa: continue
             A = next(x for x in comp if last(x['athlete']['displayName']) == last(fa['a'])); B = next(x for x in comp if x is not A)
-            key = fa['a']; snaps = D['snaps'].setdefault(key, {})
+            key = fa['a']
+            if key in (D.get('official') or []): continue          # official UFCStats rounds already posted for this bout
+            snaps = D['snaps'].setdefault(key, {})
             if final and snaps.get('_final_at') and time.time() - snaps['_final_at'] > 900: continue   # settled
             p = get(CORE.format(e=ev['id'], c=c['id']) + '/plays?limit=1000')
             if not p: continue
@@ -115,14 +141,13 @@ def main(max_min):
                 print(time.strftime('%H:%M:%S'), key, 'round', cur, 'in progress', flush=True); continue          # mid-round: nothing to record
             ta, tb = totals(ev['id'], c['id'], A['id']), totals(ev['id'], c['id'], B['id'])
             if not ta or not tb: print('no totals for', key, flush=True); continue
-            if snaps.get(str(cur)) != {'a': ta, 'b': tb}:
+            if final and snaps.get('_final_at') and str(cur) in snaps:       # after the horn: keep the horn snapshot, store ESPN's later fixes apart
+                if snaps.get('_final') != {'a': ta, 'b': tb} and snaps[str(cur)] != {'a': ta, 'b': tb}:
+                    snaps['_final'] = {'a': ta, 'b': tb}; changed.append(f"{key} post-fight stat fix"); print('post-fight fix', key, 'sig', ta['sig'], tb['sig'], flush=True)
+            elif snaps.get(str(cur)) != {'a': ta, 'b': tb}:
                 snaps[str(cur)] = {'a': ta, 'b': tb}; changed.append(f"{key} end of R{cur} totals"); print('snapshot', key, 'R', cur, 'sig', ta['sig'], tb['sig'], flush=True)
             if final and not snaps.get('_final_at'): snaps['_final_at'] = time.time()
-            rounds = {}
-            for n in range(1, cur + 1):
-                e1, e0 = snaps.get(str(n)), snaps.get(str(n - 1))
-                if e1 and n == 1: rounds[str(n)] = e1
-                elif e1 and e0: rounds[str(n)] = {'a': minus(e1['a'], e0['a']), 'b': minus(e1['b'], e0['b'])}
+            rounds = build_rounds(snaps, cur)
             if rounds and D['fights'].get(key) != rounds: D['fights'][key] = rounds; changed.append(f"{key} rounds {','.join(sorted(rounds))}")
         if changed:
             D['updated'] = datetime.now(ZoneInfo('America/New_York')).strftime('%b %d %I:%M:%S %p ET')

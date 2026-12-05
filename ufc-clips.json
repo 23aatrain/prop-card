@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05T16:58:59Z",
+ "updated": "2026-12-05T17:20:55Z",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -76,6 +76,28 @@
    "by": "@ufc",
    "kind": "moment",
    "note": "Back-and-forth round 1"
+  },
+  {
+   "fight": "Mateusz Rebecki vs Elves Brener",
+   "url": "https://x.com/UFConParamount/status/2129263478967845152",
+   "by": "@UFConParamount",
+   "kind": "finish",
+   "note": "Brener TKO (ground and pound) · R2 4:01"
+  },
+  {
+   "fight": "Mateusz Rebecki vs Elves Brener",
+   "url": "https://x.com/UFCNews/status/2129263715174457382",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "TKO · R2 4:01",
+   "method": "KO/TKO (ground and pound)"
+  },
+  {
+   "fight": "Mateusz Rebecki vs Elves Brener",
+   "url": "https://x.com/UFConParamount/status/2129263712565445032",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Brener turns it around in round 2"
   }
  ]
 }

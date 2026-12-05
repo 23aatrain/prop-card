@@ -238,6 +238,53 @@
    "win": "a",
    "m": "Decision - Unanimous",
    "w": "Bantamweight"
+  },
+  "Magomed Tuchalov": {
+   "judges": [
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      9,
+      10,
+      9
+     ],
+     "b": [
+      10,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "Vito Paolillo",
+     "a": [
+      10,
+      10,
+      9
+     ],
+     "b": [
+      9,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "Cezar Wojciechowski",
+     "a": [
+      10,
+      10,
+      9
+     ],
+     "b": [
+      9,
+      9,
+      10
+     ]
+    }
+   ],
+   "b": "Ion Cutelaba",
+   "win": "a",
+   "m": "Decision - Split",
+   "w": "Light Heavyweight"
   }
  }
 }

@@ -26,7 +26,7 @@ jobs:
           Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
           if [ "$M" -le 2 ]; then S=$((Y-1)); else S=$Y; fi
           curl -sfL -o /tmp/sched.csv "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_${S}.csv"
-          python3 -I tools/cfb_committee.py build /tmp/sched.csv cfb-data/grades.csv tools/cfp_state.json tools/cfb_committee_fit.json cfb-data/committee.json
+          python3 tools/cfb_committee.py build /tmp/sched.csv cfb-data/grades.csv tools/cfp_state.json tools/cfb_committee_fit.json cfb-data/committee.json
       - name: Commit
         run: |
           git config user.name "cfb-committee-bot"; git config user.email "actions@users.noreply.github.com"

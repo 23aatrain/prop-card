@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 11:31:26 AM ET",
+ "updated": "Dec 05 11:43:53 AM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -25,6 +25,32 @@
      "td": 0,
      "tdatt": 1.0,
      "sub": 2.0,
+     "ctrl": 0.0
+    }
+   }
+  },
+  "Modestino Rodrigues": {
+   "1": {
+    "a": {
+     "sig": 32.0,
+     "sigatt": 72.0,
+     "tot": 35.0,
+     "head": 20.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.25
+    },
+    "b": {
+     "sig": 27.0,
+     "sigatt": 60.0,
+     "tot": 27.0,
+     "head": 16.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
      "ctrl": 0.0
     }
    }
@@ -139,6 +165,31 @@
    },
    "_final_at": 1796488061.7642937
   },
-  "Modestino Rodrigues": {}
+  "Modestino Rodrigues": {
+   "1": {
+    "a": {
+     "sig": 32.0,
+     "sigatt": 72.0,
+     "tot": 35.0,
+     "head": 20.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.25
+    },
+    "b": {
+     "sig": 27.0,
+     "sigatt": 60.0,
+     "tot": 27.0,
+     "head": 16.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    }
+   }
+  }
  }
 }

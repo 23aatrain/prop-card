@@ -1,8 +1,35 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 11:20:54 AM ET",
- "fights": {},
+ "updated": "Dec 05 11:26:58 AM ET",
+ "fights": {
+  "Bruno Silva": {
+   "1": {
+    "a": {
+     "sig": 6.0,
+     "sigatt": 10.0,
+     "tot": 10.0,
+     "head": 4.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 1.23
+    },
+    "b": {
+     "sig": 6.0,
+     "sigatt": 20.0,
+     "tot": 28.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.0
+    }
+   }
+  }
+ },
  "snaps": {
   "Anvarbek Daniyalbekov": {
    "3": {
@@ -85,6 +112,31 @@
    },
    "_final_at": 1796487451.8894966
   },
-  "Bruno Silva": {}
+  "Bruno Silva": {
+   "1": {
+    "a": {
+     "sig": 6.0,
+     "sigatt": 10.0,
+     "tot": 10.0,
+     "head": 4.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 1.23
+    },
+    "b": {
+     "sig": 6.0,
+     "sigatt": 20.0,
+     "tot": 28.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.0
+    }
+   }
+  }
  }
 }

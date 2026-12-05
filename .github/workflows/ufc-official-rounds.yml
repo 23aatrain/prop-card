@@ -1,0 +1,25 @@
+name: UFC official round stats (UFCStats, the morning after a card)
+# Pulls UFCStats' official round-by-round stats for the card on the UFC Edge Sheet into ufc-rounds.json and marks those bouts "official",
+# so the page's round model scores from official numbers (not ESPN's live counts) and the live job never overwrites them
+# (tools/ufc_official_rounds.py). Sunday 9:23 AM and 1:23 PM ET, plus Saturday 11:23 PM ET for early cards; exits quickly when there's nothing new.
+on:
+  schedule:
+    - cron: '23 14,18 * * 0'
+    - cron: '23 4 * * 0'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/ufc_official_rounds.py', '.github/workflows/ufc-official-rounds.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ufc-official-rounds
+  cancel-in-progress: false
+jobs:
+  rounds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add UFCStats per-round stats for the card
+        run: python3 -u tools/ufc_official_rounds.py

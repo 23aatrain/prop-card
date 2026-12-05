@@ -94,8 +94,31 @@ def do_fit(sdir, out):
         by_season=bt), open(out, 'w'), indent=1)
     print(json.dumps(dict(zip(FEATS, coef.round(2)))), m.round(2), s.round(2))
 
+def espn_fill(full):
+    """Fill games the cfbfastR file hasn't marked final yet (it can lag a day) from ESPN's scoreboard; same game ids."""
+    import urllib.request
+    now = pd.Timestamp.now(tz='UTC'); st = pd.to_datetime(full.start_date, utc=True, errors='coerce')
+    todo = full[(full.completed != True) & (st < now) & (st > now - pd.Timedelta(days=10))]
+    n = 0
+    for day in sorted(set(st[todo.index].dt.tz_convert('America/New_York').dt.strftime('%Y%m%d'))):
+        try:
+            u = f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={day}&groups=80&limit=300'
+            ev = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=30)).get('events', [])
+        except Exception as e:
+            print('ESPN scoreboard failed for', day, e); continue
+        for e in ev:
+            c = e['competitions'][0]
+            if not c['status']['type'].get('completed'): continue
+            i = full.index[full.game_id.astype(str) == str(e['id'])]
+            if not len(i) or full.loc[i[0], 'completed'] == True: continue
+            sc = {t['homeAway']: float(t['score']) for t in c['competitors']}
+            full.loc[i[0], ['home_points', 'away_points', 'completed']] = [sc['home'], sc['away'], True]; n += 1
+    print('filled from ESPN:', n)
+    return full
+
 def do_build(spath, gpath, state, fitp, out):
     full = pd.read_csv(spath); y = int(full.season.max()); F = json.load(open(fitp)); coef = np.array(F['coef'])
+    full['completed'] = full.completed.astype(object); full = espn_fill(full)
     assert F['feats'] == FEATS
     d = features(full, y); sc = scores(d, coef); rank = {t: i + 1 for i, t in enumerate(sc.index)}
     Z = z(d, pool(d)); st = json.load(open(state)); crk = {t: i + 1 for i, t in enumerate(st.get('ranking', []))}

@@ -1,7 +1,7 @@
 {
  "date": "20261205",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 05 01:08:30 PM ET",
+ "updated": "Dec 05 01:30:39 PM ET",
  "fights": {
   "Bruno Silva": {
    "1": {
@@ -274,6 +274,32 @@
      "tdatt": 0,
      "sub": 1.0,
      "ctrl": 1.93
+    }
+   }
+  },
+  "Magomed Tuchalov": {
+   "1": {
+    "a": {
+     "sig": 8.0,
+     "sigatt": 19.0,
+     "tot": 8.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.35
+    },
+    "b": {
+     "sig": 11.0,
+     "sigatt": 40.0,
+     "tot": 11.0,
+     "head": 4.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.0
     }
    }
   }
@@ -639,6 +665,31 @@
    },
    "_final_at": 1796493797.079172
   },
-  "Magomed Tuchalov": {}
+  "Magomed Tuchalov": {
+   "1": {
+    "a": {
+     "sig": 8.0,
+     "sigatt": 19.0,
+     "tot": 8.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.35
+    },
+    "b": {
+     "sig": 11.0,
+     "sigatt": 40.0,
+     "tot": 11.0,
+     "head": 4.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.0
+    }
+   }
+  }
  }
 }

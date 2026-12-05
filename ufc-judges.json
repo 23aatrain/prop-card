@@ -285,6 +285,53 @@
    "win": "a",
    "m": "Decision - Split",
    "w": "Light Heavyweight"
+  },
+  "Levan Chokheli": {
+   "judges": [
+    {
+     "name": "Scott Manhardt",
+     "a": [
+      9,
+      9,
+      10
+     ],
+     "b": [
+      10,
+      10,
+      9
+     ]
+    },
+    {
+     "name": "David Lethaby",
+     "a": [
+      10,
+      10,
+      10
+     ],
+     "b": [
+      9,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Cezar Wojciechowski",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    }
+   ],
+   "b": "Islam Dulatov",
+   "win": "a",
+   "m": "Decision - Split",
+   "w": "Welterweight"
   }
  }
 }

@@ -191,6 +191,53 @@
    "win": "b",
    "m": "Decision - Unanimous",
    "w": "Middleweight"
+  },
+  "Abdul Hussein": {
+   "judges": [
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Anders Ohlsson",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Cezar Wojciechowski",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    }
+   ],
+   "b": "Hecher Sosa",
+   "win": "a",
+   "m": "Decision - Unanimous",
+   "w": "Bantamweight"
   }
  }
 }

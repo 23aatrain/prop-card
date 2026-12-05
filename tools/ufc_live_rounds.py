@@ -97,6 +97,8 @@ def main(max_min):
                 if t == 'Round Start': starts.add(n)
                 if t == 'Round End': ends.add(n)
             cur = max(starts) if starts else 0
+            if st.get('name') == 'STATUS_END_OF_ROUND' and (c.get('status') or {}).get('period'):   # ESPN's status can show the break before the play-by-play logs Round End
+                cur = int(c['status']['period']); ends.add(cur)
             if not cur or (cur not in ends and not final):
                 print(time.strftime('%H:%M:%S'), key, 'round', cur, 'in progress', flush=True); continue          # mid-round: nothing to record
             ta, tb = totals(ev['id'], c['id'], A['id']), totals(ev['id'], c['id'], B['id'])

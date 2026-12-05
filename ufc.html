@@ -336,7 +336,7 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
   function loadEdge(){
     if (frame) return;
     frame = document.createElement('iframe');
-    frame.src = 'ufc-edge.html?embed=1';
+    frame.src = 'ufc-edge.html?embed=1&v=' + Math.floor(Date.now() / 60000);   // new URL each minute, so a phone never shows a stale cached copy
     frame.title = 'Octagon Edge Sheet';
     frame.setAttribute('scrolling', 'no');
     frame.style.cssText = 'display:block;width:100%;min-height:80vh;border:0;border-radius:14px;background:transparent';

@@ -349,6 +349,41 @@ async function loadLive() {
   const byId = Object.fromEntries(games.map(g => [g.id, g]));
   all.forEach(g => { byId[g.id] = g; });
   games = Object.values(byId);
+  // Dec 4 2026 (Aidan): count timeouts from the play-by-play for live games on the card, since ESPN's own count
+  // keeps the 1st-half number after halftime and counts injury, TV and other stoppages as team timeouts.
+  const live = new Set(feed.bets.map(gameFor).filter(g => g && g.state === 'in' && !half({ name: '', shortDetail: g.detail })).map(g => g.id));
+  await Promise.all([...live].map(async id => {
+    try { const n = await toFromPlays(id); const g = byId[id]; if (n && g && g.sit) g.sit.to = n; } catch (e) {}
+  }));
+}
+// Timeouts left for each team, counted from ESPN's play-by-play. 3 per half (reset at halftime), 1 per overtime period.
+// ESPN logs every stoppage as "Timeout <team>", so these are left out: injury timeouts, the stoppage after a punt,
+// kickoff, score, turnover or end of quarter (TV timeouts), the 2:00 mark of the 2nd and 4th quarters, and repeats.
+async function toFromPlays(id) {
+  const r = await (await fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=' + id, { cache: 'no-store' })).json();
+  const comp = ((r.header || {}).competitions || [])[0] || {};
+  const per = +((comp.status || {}).period) || 0; if (!per) return null;
+  const plays = ((r.drives || {}).previous || []).flatMap(d => d.plays || []).concat(((r.drives || {}).current || {}).plays || []);
+  if (!plays.length) return null;
+  const sides = (comp.competitors || []).map(c => ({ ha: c.homeAway, names: [c.team.location, c.team.displayName, c.team.shortDisplayName, c.team.name, c.team.abbreviation, c.team.nickname].filter(Boolean).map(norm) }));
+  const tv = /punt|kickoff|touchdown|field goal|safety|turnover|interception|intercepted|fumble recovery|recovered by|end (of )?(period|quarter|half|game)|extra point|two-point|2pt|kick attempt/i;
+  const ofHalf = p => p >= 5 ? 'ot' + p : p >= 3 ? 2 : 1;
+  const cur = ofHalf(per), used = { home: 0, away: 0 }, seen = new Set();
+  plays.forEach((p, i) => {
+    if (!p.type || String(p.type.id) !== '21' || ofHalf(+(p.period || {}).number || 0) !== cur) return;
+    const text = p.text || '', clk = (p.clock || {}).displayValue || '', q = +(p.period || {}).number;
+    const m = text.match(/timeout\s+(.+?)(,|\s+clock|$)/i); if (!m) return;
+    const who = norm(m[1]), s = sides.find(x => x.names.includes(who)) || sides.find(x => x.names.some(n => n && (who.includes(n) || n.includes(who))));
+    if (!s) return;
+    const key = s.ha + q + clk; if (seen.has(key)) return; seen.add(key);   // the same timeout logged twice
+    const prev = plays[i - 1] || {}, next = plays[i + 1] || {};
+    if (/injur/i.test(text + ' ' + (prev.text || '') + ' ' + (next.text || ''))) return;   // injury stoppage, not charged
+    if (!prev.text || tv.test((prev.type || {}).text || '') || tv.test(prev.text)) return;   // TV timeout after a change of possession or score
+    if ((q === 2 || q === 4) && /^0?2:00$/.test(clk)) return;   // 2:00 stoppage
+    used[s.ha]++;
+  });
+  const max = per >= 5 ? 1 : 3;
+  return { home: Math.max(0, max - used.home), away: Math.max(0, max - used.away) };
 }
 
 function gameFor(b) {

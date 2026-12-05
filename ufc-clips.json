@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "Dec 05 14:11 UTC",
+ "updated": "Dec 05 14:58 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -172,6 +172,28 @@
    "by": "@UFConParamount",
    "kind": "finish",
    "note": "Santos KO (head kick) · R2 0:44"
+  },
+  {
+   "fight": "Levan Chokheli vs Islam Dulatov",
+   "url": "https://x.com/UFCNews/status/2129300819531174177",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Split decision · 29-28, 30-27, 28-29",
+   "method": "Decision (split)"
+  },
+  {
+   "fight": "Levan Chokheli vs Islam Dulatov",
+   "url": "https://x.com/UFConParamount/status/2129301186503184700",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Chokheli wins by split decision"
+  },
+  {
+   "fight": "Levan Chokheli vs Islam Dulatov",
+   "url": "https://x.com/ufc/status/2129301148955975786",
+   "by": "@ufc",
+   "kind": "moment",
+   "note": "Chokheli gets his hand raised"
   }
  ]
 }

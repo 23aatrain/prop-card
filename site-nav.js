@@ -30,7 +30,7 @@
       { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
-      { href: 'ufc-edge.html', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },
+      { href: 'ufc.html#edge', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },
     { id: 'golf', label: 'Golf', icon: '\u26f3', pages: [
       { href: 'golf-live.html', label: 'Live tracker', desc: 'Live hole scoring and follow a group' } ] },
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
@@ -39,11 +39,19 @@
       { href: 'https://23aatrain.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
   ];
   window.PROP_SITE = SITE;
+  // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (framed) return;
 
   var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
   if (file.indexOf('.') < 0) file = 'index.html';
   var cur = null, curPage = null;
-  SITE.forEach(function (s) { s.pages.forEach(function (p) { if (p.href.toLowerCase() === file) { cur = s; curPage = p; } }); });
+  // A page can hold more than one menu entry by hash (ufc.html = Bet card, ufc.html#edge = Edge sheet).
+  SITE.forEach(function (s) { s.pages.forEach(function (p) {
+    var ph = p.href.toLowerCase().split('#'), hash = ph[1] ? '#' + ph[1] : '';
+    if (ph[0] !== file) return;
+    if (!curPage || hash === location.hash.toLowerCase()) { cur = s; curPage = p; }
+  }); });
   var isHome = file === 'index.html';
 
   // Remember the last page opened (for Home's "Pick up where you left off").

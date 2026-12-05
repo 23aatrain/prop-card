@@ -2,6 +2,17 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- Installable app (GitHub Pages copy): home-screen icon, opens full screen, last copy available offline -->
+<script>
+// Dec 5 2026 (Aidan): the Edge Sheet lives in the Edge sheet tab of ufc.html. Opened on its own in a browser tab, go there;
+// the home-screen app (standalone) and the framed copy stay here.
+(function(){
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (framed) document.documentElement.classList.add('embed');
+  else if (!app && !/[?&]solo=1/.test(location.search)) location.replace('ufc.html#edge');
+})();
+</script>
+<style>html.embed body{padding-block:4px 16px;padding-left:0;padding-right:0}</style>
 <link rel="manifest" href="ufc-edge.webmanifest">
 <link rel="icon" type="image/svg+xml" href="octagon-edge-icon.svg">
 <link rel="apple-touch-icon" href="octagon-edge-icon-192.png">

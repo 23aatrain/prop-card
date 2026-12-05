@@ -298,9 +298,10 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
     <h1 id="title">This week's card</h1>
     <div class="meta" id="meta"></div>
     <div class="err" id="err" hidden></div>
-    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button></div>
+    <div class="tabs" role="tablist" aria-label="UFC page"><button type="button" role="tab" id="tBets" aria-selected="true">My bets</button><button type="button" role="tab" id="tHist" aria-selected="false">History</button><button type="button" role="tab" id="tEdge" aria-selected="false">Edge sheet</button></div>
     <div class="watchtop" id="watchTop" hidden></div>
   </header>
+  <section id="edgePane" hidden aria-label="Octagon Edge Sheet"></section>
   <section id="histPane" hidden aria-label="UFC bet history"><div id="histBody" style="display:flex;flex-direction:column;gap:16px"><p class="hnote">Loading your bet history…</p></div></section>
   <div id="betsPane">
   <div class="mainc">
@@ -322,20 +323,60 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
   </footer>
 </div>
 <script>
-// Tabs: My bets / History. The Octagon Edge Sheet has its own page (ufc-edge.html, in the site menu); old #edge links go there.
+// Tabs: My bets / History / Edge sheet. The Edge sheet tab shows the Octagon Edge Sheet (ufc-edge.html) inside this page,
+// so it no longer opens as its own page (Aidan, Dec 5 2026). The site menu's "Edge sheet" link is ufc.html#edge.
 (function(){
-  if (location.hash === '#edge') { location.replace('ufc-edge.html'); return; }
   const tb = document.getElementById('tBets'), bp = document.getElementById('betsPane');
   const th = document.getElementById('tHist'), hp = document.getElementById('histPane');
-  function show(which){
-    const hist = which === 'history';
-    tb.setAttribute('aria-selected', String(!hist)); th.setAttribute('aria-selected', String(hist));
-    bp.hidden = hist; hp.hidden = !hist;
-    if (hist && typeof loadHistoryTab === 'function') loadHistoryTab();
-    try { history.replaceState(null, '', hist ? '#history' : location.pathname + location.search); } catch (e) {}
+  const te = document.getElementById('tEdge'), ep = document.getElementById('edgePane');
+  let frame = null;
+  function fit(){
+    try { const d = frame.contentDocument; if (d && d.body) frame.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px'; } catch (e) {}
   }
-  tb.addEventListener('click', () => show('bets')); th.addEventListener('click', () => show('history'));
-  if (location.hash === '#history') window.addEventListener('DOMContentLoaded', () => show('history'));
+  function loadEdge(){
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.src = 'ufc-edge.html?embed=1';
+    frame.title = 'Octagon Edge Sheet';
+    frame.setAttribute('scrolling', 'no');
+    frame.style.cssText = 'display:block;width:100%;min-height:80vh;border:0;border-radius:14px;background:transparent';
+    frame.addEventListener('load', () => {
+      fit();
+      try {
+        const d = frame.contentDocument;
+        if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
+        // Links to other site pages open here, not inside the frame.
+        d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && !a.target && a.origin === location.origin) a.target = '_top'; }, true);
+      } catch (e) {}
+    });
+    setInterval(fit, 1500);
+    ep.append(frame);
+  }
+  function syncMenu(which){
+    document.querySelectorAll('.sn a.sn-s').forEach(a => {
+      const isEdge = /#edge$/.test(a.getAttribute('href') || '');
+      if ((which === 'edge') === isEdge && /^ufc\.html/.test(a.getAttribute('href') || '')) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  function show(which){
+    tb.setAttribute('aria-selected', String(which === 'bets')); th.setAttribute('aria-selected', String(which === 'history')); te.setAttribute('aria-selected', String(which === 'edge'));
+    bp.hidden = which !== 'bets'; hp.hidden = which !== 'history'; ep.hidden = which !== 'edge';
+    if (which === 'history' && typeof loadHistoryTab === 'function') loadHistoryTab();
+    if (which === 'edge') { loadEdge(); setTimeout(fit, 50); }
+    syncMenu(which);
+    try { history.replaceState(null, '', which === 'history' ? '#history' : which === 'edge' ? '#edge' : location.pathname + location.search); } catch (e) {}
+  }
+  const fromHash = () => location.hash === '#history' ? 'history' : location.hash === '#edge' ? 'edge' : 'bets';
+  tb.addEventListener('click', () => show('bets')); th.addEventListener('click', () => show('history')); te.addEventListener('click', () => show('edge'));
+  // The menu's Bet card / Edge sheet links switch tabs here instead of reloading the page.
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('.sn a.sn-s'); if (!a) return;
+    const h = a.getAttribute('href') || '';
+    if (h === 'ufc.html#edge') { e.preventDefault(); show('edge'); scrollTo(0, 0); }
+    else if (h === 'ufc.html') { e.preventDefault(); show('bets'); scrollTo(0, 0); }
+  });
+  window.addEventListener('hashchange', () => show(fromHash()));
+  if (fromHash() !== 'bets') window.addEventListener('DOMContentLoaded', () => show(fromHash()));
 })();
 // The bets: the "UFC Bet Card feed" Google Sheet, published to the web as CSV.
 const FEED_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRh_THlcmqAy7wyBjr-m4bEveLMNB-vbmKJfgzxejyBgaFZz-w15E8mFYWXNQ3pNZ7bBf0AGYq1ny_l/pub?output=csv";

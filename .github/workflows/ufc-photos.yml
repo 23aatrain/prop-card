@@ -1,0 +1,27 @@
+name: UFC fighter photos (reuse saved photos on new cards)
+# Every time the UFC Edge Sheet or the photo list changes, remember every fighter photo in ufc-fighters.json's "library"
+# and give the current card's fighters any photo already saved (tools/ufc_photos.py). Commits only when something changed;
+# a commit made with GITHUB_TOKEN does not trigger this workflow again.
+on:
+  push:
+    branches: [main]
+    paths: ['ufc-edge.html', 'ufc-fighters.json', 'fighters/**', 'tools/ufc_photos.py', '.github/workflows/ufc-photos.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ufc-photos
+  cancel-in-progress: false
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sync the photo library with the current card
+        run: python3 tools/ufc_photos.py sync
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- ufc-fighters.json; then echo "no change"; exit 0; fi
+          git -c user.name="ufc-photos-bot" -c user.email="actions@users.noreply.github.com" commit -qm "UFC photos: reuse saved fighter photos for the current card" -- ufc-fighters.json
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done; exit 1

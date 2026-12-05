@@ -120,9 +120,14 @@ def load_fights():
 
 
 def fight_for(leg, fights):
-    names = [norm(n) for n in re.split(r'\s+vs\.?\s+', leg['fight'], flags=re.I)]
-    if len(names) != 2: return None
-    hit = lambda n, c: norm(c['name']) == n or last(c['name']) == n.split(' ')[-1]
+    raw = re.split(r'\s+vs\.?\s+', leg['fight'], flags=re.I)
+    if len(raw) != 2: return None
+    names = [(norm(n), bool(re.search(r'(\.\.\.|…)\s*$', n))) for n in raw]   # Slip Drop can save cut-off names ("Rodrig...")
+    def hit(nt, c):
+        n, cut = nt
+        if not n: return False
+        if not cut: return norm(c['name']) == n or last(c['name']) == n.split(' ')[-1]
+        return any(w.startswith(n.split(' ')[-1]) for w in norm(c['name']).split())
     return next((f for f in fights if all(any(hit(n, c) for c in f['cs']) for n in names)), None)
 
 

@@ -518,7 +518,7 @@ function standing(b, g) {
 const when = (d, t) => { let s = ''; if (/^\d{8}$/.test(d || '')) { const dt = new Date(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); s = dt.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); } return [s, t ? t + ' ET' : ''].filter(Boolean).join(' \u00b7 '); };
 
 
-// Remove a bet before kickoff (only on a device where the Line Shop's card connection is saved; same site, same storage).
+// Remove a bet from the card (only on a device where the Line Shop's card connection is saved; same site, same storage).
 const ls = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const RM_KEY = 'cbbcard.removed';
 const rmKey = b => [b.matchup, b.bet, b.book, b.odds].join('|');
@@ -535,19 +535,19 @@ function kickoffMs(b) {
   }
   return null;
 }
+// Dec 5 2026 (Aidan): "Allow for the option to remove CBB bets from bet card": Remove shows on every bet (before tip, live or graded),
+// still two taps, on a device where the Line Shop's card connection is saved.
 function canRemove(b, g) {
-  if (b.result) return false;
-  if (!ls('lineshop.cfbUrl') || !ls('lineshop.cfbKey')) return false;
-  if (g && g.state !== 'pre') return false;
-  const k = kickoffMs(b); return k != null && Date.now() < k;
+  return !!ls('lineshop.cfbUrl') && !!ls('lineshop.cfbKey');
 }
+const rmStarted = (b, g) => !!b.result || (g && g.state !== 'pre') || (() => { const k = kickoffMs(b); return k != null && Date.now() >= k; })();
 async function removeBet(b, btn, msg) {
-  if (!btn.classList.contains('arm')) { btn.classList.add('arm'); btn.textContent = 'Tap again to remove'; setTimeout(() => { if (btn.isConnected && !btn.disabled) { btn.classList.remove('arm'); btn.textContent = 'Remove'; } }, 4000); return; }
+  if (!btn.classList.contains('arm')) { btn.classList.add('arm'); btn.textContent = rmStarted(b, gameFor(b)) ? (b.result ? 'Graded \u2014 tap again to remove' : 'Game started \u2014 tap again to remove') : 'Tap again to remove'; setTimeout(() => { if (btn.isConnected && !btn.disabled) { btn.classList.remove('arm'); btn.textContent = 'Remove'; } }, 4000); return; }
   btn.disabled = true; btn.textContent = 'Removing…';
   try {
     const r = await fetch(ls('lineshop.cfbUrl'), { method: 'POST', body: JSON.stringify({ action: 'remove', sport: 'ncaab', key: ls('lineshop.cfbKey'), matchup: b.matchup, bet: b.bet, book: b.book || '', odds: b.odds || '' }) });
     const j = await r.json();
-    if (!j.ok) throw new Error(j.error || 'not removed');
+    if (!j.ok) throw new Error(/started|graded/.test(j.error || '') ? 'the Apps Script needs updating to the Dec 5 version (removes CBB bets any time)' : (j.error || 'not removed'));
     if (!j.removed) throw new Error('the Apps Script needs updating to the version with Remove');
     const m = removedRecently(); m[rmKey(b)] = Date.now(); try { localStorage.setItem(RM_KEY, JSON.stringify(m)); } catch (e) {}
     feed.bets = feed.bets.filter(x => x !== b); render();
@@ -778,7 +778,7 @@ function render() {
     });
     if (canRemove(b, g)) {
       const bar = h('div', 'why'); const msg = h('span', 'rmmsg'); const btn = h('button', 'rm', 'Remove');
-      btn.type = 'button'; btn.title = 'Take this bet off the card (only before kickoff)';
+      btn.type = 'button'; btn.title = 'Take this bet off the card';
       btn.addEventListener('click', () => removeBet(b, btn, msg));
       bar.append(msg, btn); a.append(bar);
     }

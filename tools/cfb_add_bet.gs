@@ -4,7 +4,7 @@
 // from the NFL props page's pre-game board, with a "Why this bet" row on "Props Why".
 // Nov 27 2026: action 'alerts' turns Discord game alerts off/on for one CFB or NFL bet (bell button on the card pages).
 // Nov 30 2026: college basketball (sport 'ncaab') adds, removes and bell toggles go to the "CBB Bet Card feed" sheet (same columns as CFB),
-// from Future edges on CBB Team Grades and the CBB bet card (cbb.html).
+// from Future edges on CBB Team Grades and the CBB bet card (cbb.html). Dec 5 2026: CBB bets can be removed any time, not only before tip.
 // Nov 24 2026: CFB and UFC bets added from the Line Shop also carry your own "Why this bet" reason into the card's why column (added if the sheet lacks one). Updating: paste this file over the old one
 // but KEEP YOUR OWN KEY line, save, then Deploy > Manage deployments > (pencil) > Version: New version > Deploy (the URL stays the same).
 // Setup (once): in the sheet, Extensions > Apps Script, paste this whole file, save, then
@@ -83,11 +83,15 @@ function removeBet(sh, head, d) {
   for (let i = rows.length - 1; i >= 0; i--) {
     const r = rows[i];
     if (r[ix('matchup')] !== d.matchup || r[ix('bet')] !== d.bet || r[ix('book')] !== (d.book || '') || r[ix('odds')] !== String(d.odds || '')) continue;
+    // Dec 5 2026 (Aidan): college basketball bets can be taken off the card at any time (before tip, during the game or after it's graded).
+    const anytime = d.sport === 'ncaab';
+    if (!anytime) {
     if (r[ix('result')]) return out({ ok: false, error: 'this bet is already graded' });
     let kick = null;
     try { kick = Utilities.parseDate(r[ix('date')] + ' ' + r[ix('kickoff')], 'America/New_York', 'yyyyMMdd h:mm a'); } catch (err) {}
     if (!kick) return out({ ok: false, error: 'no kickoff time on this bet, so it can\'t be checked; remove it in the sheet' });
     if (new Date() >= kick) return out({ ok: false, error: 'the game has started, so this bet is locked in' });
+    }
     sh.deleteRow(i + 3);
     const iu = ix('updated');
     if (iu >= 0) sh.getRange(2, iu + 1).setValue(Utilities.formatDate(new Date(), 'America/New_York', "MMM d, h:mm a 'ET'"));

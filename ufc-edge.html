@@ -1287,6 +1287,8 @@ function scoreCards(comp) {
     const props = [['Goes the distance', yes(/go the distance/i)], ['KO/TKO', yes(/^Will the fight be won by KO/i)], ['Submission', yes(/won by submission/i)]];
     const ou = ms.filter(m => m.sportsMarketType === 'totals').map(m => [m.question.replace('O/U ', 'Over '), pmPrice(m)]).filter(x => x[1] != null && x[1] > 0.06 && x[1] < 0.94);
     const cell = (lbl, p) => p == null ? '' : "<span class='lo'><b>" + lbl + "</b> " + Math.round(p * 100) + "% <small>" + amer(Math.min(Math.max(p, 0.01), 0.99)) + "</small></span>";
+    // two refreshes can overlap while the Polymarket fetch is in flight: re-check after it and keep a single box
+    const boxes = art.querySelectorAll('.lodds'); box = boxes[0] || null; for (let i = 1; i < boxes.length; i++) boxes[i].remove();
     if (!box) { box = document.createElement('div'); box.className = 'lodds'; art.querySelector('header').after(box); }
     const nm = n => n.split(' ').slice(1).join(' ') || n;
     box.innerHTML = "<div class='loh'><span class='chip warn'>Live odds</span><a href='https://polymarket.com/event/" + ev.slug + "' target='_blank' rel='noopener'>Polymarket ↗</a></div>" +

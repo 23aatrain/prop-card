@@ -848,7 +848,7 @@ function scoreCards(comp) {
   const statsDone = {}; let comps0 = null;
   // Finished fight layout: names (header), scorecard, fight stats, then the X posts. Only moves what's out of place (moving an embed reloads it).
   function arrange(art) {
-    const want = [art.querySelector('header'), art.querySelector('.lodds'), art.querySelector('.fscore'), art.querySelector('.fstats'), art.querySelector('.fclip')].filter(Boolean);
+    const want = [art.querySelector('header'), art.querySelector('.lodds'), art.querySelector('.fscore'), art.querySelector(':scope > .rscore'), art.querySelector('.fstats'), art.querySelector('.fclip')].filter(Boolean);
     for (let i = 1; i < want.length; i++) if (want[i].previousElementSibling !== want[i - 1]) want[i - 1].after(want[i]);
   }
   async function fightStats(f, c, eid) {
@@ -908,8 +908,9 @@ function scoreCards(comp) {
     const wIdx = c.competitors.indexOf(ca);
     const judges = !live && sc[0] && sc[0].length && sc[1] && sc[1].length ? sc[wIdx].map((v, i) => v + '-' + sc[1 - wIdx][i]).join(', ') : '';
     const rb = roundBlock(f, rrows, judges, live, live ? ((c.status || {}).period || 0) : 0);
-    const old2 = d.querySelector('.rscore'); if (old2) old2.remove();
-    if (rb) { const hm = d.querySelector('.heat'); hm ? hm.after(rb) : d.querySelector('summary').after(rb); }
+    // Round-by-round scoring sits right under the live odds (Aidan, Dec 5), not inside Fight stats
+    art.querySelectorAll('.rscore').forEach(x => x.remove());
+    if (rb) { d.before(rb); arrange(art); }
   }
   // ---- Market read of each round: how Polymarket's price for the fight moved from the start to the end of the round ----
   // (Backtest Nov 2025-Oct 2026: the move picked the judges' winner on 92% of clear rounds; shown beside the stats call, not blended in.)
@@ -1315,12 +1316,12 @@ function scoreCards(comp) {
       const art = document.getElementById('f-' + f.a.split(' ').pop().toLowerCase()); if (!art) return;
       let pre = art.querySelector(':scope > details.pref');
       if (!pre) {
-        const keep = el => el.matches('header, .lodds, .fscore, .fstats, .fclip, details.pref, script, style');
+        const keep = el => el.matches('header, .lodds, .fscore, .rscore, .fstats, .fclip, details.pref, script, style');
         const move = [...art.children].filter(el => !keep(el)); if (!move.length) return;
         pre = document.createElement('details'); pre.className = 'pref'; pre.open = true;
         pre.innerHTML = '<summary>Pre-fight edge</summary>'; move[0].before(pre); move.forEach(el => pre.appendChild(el));
       } else {   // anything the page added later at the article's end (not live pieces) goes inside too
-        [...art.children].filter(el => el !== pre && !el.matches('header, .lodds, .fscore, .fstats, .fclip, script, style') && pre.compareDocumentPosition(el) & 4).forEach(el => pre.appendChild(el));
+        [...art.children].filter(el => el !== pre && !el.matches('header, .lodds, .fscore, .rscore, .fstats, .fclip, script, style') && pre.compareDocumentPosition(el) & 4).forEach(el => pre.appendChild(el));
       }
       const c = find(f), stt = c && ((c.status || {}).type || {}).state;
       if ((stt === 'in' || stt === 'post') && !pre.dataset.auto) { pre.dataset.auto = '1'; pre.open = false; }

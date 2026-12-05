@@ -181,6 +181,8 @@ tr:last-child td{border-bottom:0}
 .sc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 8px}
 @media (max-width:640px){.sc-grid{grid-template-columns:repeat(2,1fr)!important}.sc-grid .sc-box{grid-column:span 2!important}}
 .sc-grid>.sc-box{align-self:stretch}
+.sc-h b{font-weight:inherit}.sc-h .sh{display:none}
+@media (max-width:640px){.sc-h .lg{display:none}.sc-h .sh{display:inline}.sc-h>span{font-size:9px;overflow:hidden}.sc-fn{font-size:9.5px}.sc-ln{font-size:12px;overflow-wrap:anywhere}.sc-band b{font-size:11.5px}}
 .sc-card{border:1.5px solid #1a1a1a;border-radius:8px;overflow:hidden;background:#fff;color:#111;font-size:12px;display:flex;flex-direction:column}
 .sc-card .sc-band{margin-top:auto}
 .sc-corners{display:grid;grid-template-columns:1fr 1fr;border-bottom:1.5px solid #1a1a1a}
@@ -1154,7 +1156,7 @@ function scoreCards(comp) {
       const A = f.a.split(' '), B = f.b.split(' ');
       const nmTop = x => "<span class='sc-fn'>" + x.slice(0, -1).join(' ') + "</span><span class='sc-ln'>" + x.slice(-1)[0] + '</span>';
       const head = "<div class='sc-corners'><div class='sc-c red'><i>Red corner</i>" + nmTop(A) + "</div><div class='sc-c blue'><i>Blue corner</i>" + nmTop(B) + '</div></div>' +
-        "<div class='sc-row sc-h'><span>Round score</span><span>Point deduct.</span><span>Round</span><span>Point deduct.</span><span>Round score</span></div>";
+        "<div class='sc-row sc-h'><span><b class=\'lg\'>Round score</b><b class=\'sh\'>Score</b></span><span><b class=\'lg\'>Point deduct.</b><b class=\'sh\'>Ded.</b></span><span><b class=\'lg\'>Round</b><b class=\'sh\'>Rd</b></span><span><b class=\'lg\'>Point deduct.</b><b class=\'sh\'>Ded.</b></span><span><b class=\'lg\'>Round score</b><b class=\'sh\'>Score</b></span></div>";
       const one = (sa, sb, da, db, band, name, conf) => {
         let ta = 0, tb = 0, rr = '';
         for (let i = 0; i < R; i++) {

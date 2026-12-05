@@ -341,9 +341,11 @@ h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
     frame.setAttribute('scrolling', 'no');
     frame.style.cssText = 'display:block;width:100%;min-height:80vh;border:0;border-radius:14px;background:transparent';
     frame.addEventListener('load', () => {
-      fit();
       try {
         const d = frame.contentDocument;
+        // Frame look (kept here so it survives the weekly rebuilds of ufc-edge.html).
+        if (!d.getElementById('embedStyle')) { const st = d.createElement('style'); st.id = 'embedStyle'; st.textContent = 'body{padding-block:4px 16px!important;padding-left:0!important;padding-right:0!important}'; d.head.append(st); }
+        fit();
         if (window.ResizeObserver) new ResizeObserver(fit).observe(d.body);
         // Links to other site pages open here, not inside the frame.
         d.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && !a.target && a.origin === location.origin) a.target = '_top'; }, true);

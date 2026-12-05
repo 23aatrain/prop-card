@@ -1,313 +1,66 @@
 {
- "date": "20261121",
- "updated": "2026-11-21T21:18:46Z",
+ "date": "20261205",
+ "updated": "2026-12-05T16:34:10Z",
  "clips": [
   {
-   "fight": "Shoaib Yousaf vs John Mitchell",
-   "url": "https://x.com/ufc/status/2124163205073420391",
-   "by": "@ufc",
-   "note": "Mitchell KO · R1 3:50",
-   "kind": "finish"
-  },
-  {
-   "fight": "Diyar Nurgozhay vs Alik Lorenz",
-   "url": "https://x.com/ufc/status/2124166865895481691",
-   "by": "@ufc",
-   "note": "Nurgozhay TKO · R2 0:24",
-   "kind": "finish"
-  },
-  {
-   "fight": "Amir Albazi vs Alessandro Costa",
-   "url": "https://x.com/ufc/status/2124188554813391022",
-   "by": "@ufc",
-   "note": "Albazi Sub (RNC) · R3 4:34",
-   "kind": "finish"
-  },
-  {
-   "fight": "Shoaib Yousaf vs John Mitchell",
-   "url": "https://x.com/UFCNews/status/2124162323019608181",
+   "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
+   "url": "https://x.com/UFCNews/status/2129235259120296033",
    "by": "@UFCNews",
    "kind": "result",
-   "note": "TKO (knee to ground strikes) · R1 3:50",
-   "method": "TKO (knee to ground strikes)"
+   "note": "Unanimous decision (30-27, 30-27, 30-26)",
+   "method": "Decision (unanimous)"
   },
   {
-   "fight": "Shoaib Yousaf vs John Mitchell",
-   "url": "https://x.com/UFConParamount/status/2124160965109223698",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Mitchell's short-notice debut finish"
-  },
-  {
-   "fight": "Diyar Nurgozhay vs Alik Lorenz",
-   "url": "https://x.com/UFCNews/status/2124166599909540107",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "TKO (head kick to ground strikes) · R2 0:24",
-   "method": "TKO (head kick to ground strikes)"
-  },
-  {
-   "fight": "Diyar Nurgozhay vs Alik Lorenz",
-   "url": "https://x.com/UFConParamount/status/2124165223024148617",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Head kick lands clean for Nurgozhay"
-  },
-  {
-   "fight": "Diyar Nurgozhay vs Alik Lorenz",
-   "url": "https://x.com/UFConParamount/status/2124165416956112946",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Nurgozhay doesn't let up for the TKO"
-  },
-  {
-   "fight": "Nikolas Motta vs Dom Mar Fan",
-   "url": "https://x.com/UFCNews/status/2124177167009603592",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-26, 29-27, 30-26)",
-   "method": "Unanimous Decision (30-26, 29-27, 30-26)"
-  },
-  {
-   "fight": "Nikolas Motta vs Dom Mar Fan",
-   "url": "https://x.com/UFConParamount/status/2124170796054536611",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Motta knocks down Mar Fan in R2"
-  },
-  {
-   "fight": "Nikolas Motta vs Dom Mar Fan",
-   "url": "https://x.com/UFConParamount/status/2124171977673830821",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Motta after two rounds"
-  },
-  {
-   "fight": "Jake Matthews vs Tahir Abdullayev",
-   "url": "https://x.com/UFCNews/status/2124183135906930805",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-27, 30-27, 29-28)",
-   "method": "Unanimous Decision (30-27, 30-27, 29-28)"
-  },
-  {
-   "fight": "Jake Matthews vs Tahir Abdullayev",
-   "url": "https://x.com/UFConParamount/status/2124182237616763082",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Judges' decision for Abdullayev"
-  },
-  {
-   "fight": "Amir Albazi vs Alessandro Costa",
-   "url": "https://x.com/UFCNews/status/2124188609393938673",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Submission (RNC) · R3 4:34",
-   "method": "Submission (RNC)"
-  },
-  {
-   "fight": "Amir Albazi vs Alessandro Costa",
-   "url": "https://x.com/UFConParamount/status/2124185114171027480",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Costa finds the mark to start R2"
-  },
-  {
-   "fight": "Amir Albazi vs Alessandro Costa",
-   "url": "https://x.com/UFConParamount/status/2124185383575372259",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Point taken from Albazi"
-  },
-  {
-   "fight": "Amir Albazi vs Alessandro Costa",
-   "url": "https://x.com/UFConParamount/status/2124187718729015307",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Albazi takes over late for the sub"
-  },
-  {
-   "fight": "Shamil Gaziev vs Tallison Teixeira",
-   "url": "https://x.com/UFConParamount/status/2124195510932091322",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Scorecards read for Teixeira"
-  },
-  {
-   "fight": "Shamil Gaziev vs Tallison Teixeira",
-   "url": "https://x.com/ufc/status/2124196193437893075",
+   "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
+   "url": "https://x.com/ufc/status/2129233366331633667",
    "by": "@ufc",
    "kind": "moment",
-   "note": "Teixeira gets the decision"
+   "note": "Daniyalbekov's early dominance"
   },
   {
-   "fight": "Nikolas Motta vs Dom Mar Fan",
-   "url": "https://x.com/UFConParamount/status/2124171977673830821",
-   "by": "@UFConParamount",
-   "kind": "damage",
-   "fighter": "Nikolas Motta",
-   "note": "Motta's face badly marked up after two rounds (UFC on Paramount+); Mar Fan said afterward Motta's face showed the damage (UFC News)"
-  },
-  {
-   "fight": "Shamil Gaziev vs Tallison Teixeira",
-   "url": "https://x.com/UFCNews/status/2124201826958672143",
+   "fight": "Marco Tulio vs JunYong Park",
+   "url": "https://x.com/UFCNews/status/2129241968844951862",
    "by": "@UFCNews",
    "kind": "result",
-   "note": "Unanimous Decision (29-28, 29-28, 30-27)",
-   "method": "Unanimous Decision (29-28, 29-28, 30-27)"
+   "note": "Park by split decision (29-28, 29-28, 28-29)",
+   "method": "Decision (split)"
   },
   {
-   "fight": "Aleksandre Topuria vs Santiago Luna",
-   "url": "https://x.com/UFCNews/status/2124202804223066342",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Split Decision (29-28, 30-27, 28-29)",
-   "method": "Split Decision (29-28, 30-27, 28-29)"
-  },
-  {
-   "fight": "Aleksandre Topuria vs Santiago Luna",
-   "url": "https://x.com/UFConParamount/status/2124197878990086457",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Topuria knocks Luna down"
-  },
-  {
-   "fight": "Aleksandre Topuria vs Santiago Luna",
-   "url": "https://x.com/ufc/status/2124198116790542358",
+   "fight": "Marco Tulio vs JunYong Park",
+   "url": "https://x.com/ufc/status/2129242190388072830",
    "by": "@ufc",
    "kind": "moment",
-   "note": "Fast pace to open round 1"
+   "note": "Park gets his hand raised"
   },
   {
-   "fight": "Aleksandre Topuria vs Santiago Luna",
-   "url": "https://x.com/UFConParamount/status/2124201969971528085",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Split decision for Luna"
+   "fight": "Pavel Andrusca vs Mahammadali Osmanli",
+   "url": "https://x.com/UFCNews/status/2129248730461471082",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Andrusca by split decision (29-28, 29-28, 28-29)",
+   "method": "Decision (split)"
   },
   {
-   "fight": "Aleksandre Topuria vs Santiago Luna",
-   "url": "https://x.com/ufc/status/2124202602628022410",
+   "fight": "Pavel Andrusca vs Mahammadali Osmanli",
+   "url": "https://x.com/ufc/status/2129245394299421172",
    "by": "@ufc",
    "kind": "moment",
-   "note": "Luna wins a close one"
+   "note": "Osmanli's round 1 knockdown"
   },
   {
-   "fight": "Jared Cannonier vs Ikram Aliskerov",
-   "url": "https://x.com/UFCNews/status/2124220189801930888",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-27, 30-27, 30-27)",
-   "method": "Unanimous Decision (30-27, 30-27, 30-27)"
-  },
-  {
-   "fight": "Jared Cannonier vs Ikram Aliskerov",
-   "url": "https://x.com/UFConParamount/status/2124211052229317114",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Scorecards read for Aliskerov"
-  },
-  {
-   "fight": "Kyoji Horiguchi vs Asu Almabayev",
-   "url": "https://x.com/UFCNews/status/2124220517284803045",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-27, 30-27, 30-27)",
-   "method": "Unanimous Decision (30-27, 30-27, 30-27)"
-  },
-  {
-   "fight": "Kyoji Horiguchi vs Asu Almabayev",
-   "url": "https://x.com/UFConParamount/status/2124218775834595448",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Scorecards read for Horiguchi"
-  },
-  {
-   "fight": "Brian Ortega vs Dan Hooker",
-   "url": "https://x.com/UFCNews/status/2124228099219046697",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-27, 30-27, 30-27)",
-   "method": "Unanimous Decision (30-27, 30-27, 30-27)"
-  },
-  {
-   "fight": "Brian Ortega vs Dan Hooker",
-   "url": "https://x.com/UFConParamount/status/2124226356519051733",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Hooker escapes a late submission attempt"
-  },
-  {
-   "fight": "Brian Ortega vs Dan Hooker",
-   "url": "https://x.com/UFConParamount/status/2124226908233580912",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "30-27 across the board for Hooker"
-  },
-  {
-   "fight": "Brian Ortega vs Dan Hooker",
-   "url": "https://x.com/UFConParamount/status/2124227135682285595",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Hooker calls for Max Holloway"
-  },
-  {
-   "fight": "Brian Ortega vs Dan Hooker",
-   "url": "https://x.com/UFConParamount/status/2124227451341394108",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Ortega lays down his gloves"
-  },
-  {
-   "fight": "Aljamain Sterling vs Kevin Vallejos",
-   "url": "https://x.com/UFCNews/status/2124237478731428294",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous Decision (30-27, 29-28, 30-27)",
-   "method": "Unanimous Decision (30-27, 29-28, 30-27)"
-  },
-  {
-   "fight": "Aljamain Sterling vs Kevin Vallejos",
-   "url": "https://x.com/UFConParamount/status/2124236309392662571",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "All judges score it for Vallejos"
-  },
-  {
-   "fight": "Aljamain Sterling vs Kevin Vallejos",
-   "url": "https://x.com/UFConParamount/status/2124236798528200850",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Vallejos calls for Volkanovski"
-  },
-  {
-   "fight": "Jiří Procházka vs Navajo Stirling",
-   "url": "https://x.com/UFConParamount/status/2124243736716574891",
-   "by": "@UFConParamount",
+   "fight": "Bruno Silva vs Jafel Filho",
+   "url": "https://x.com/ufc/status/2129252704132481174",
+   "by": "@ufc",
    "kind": "finish",
-   "note": "Stirling KO (right hand) · R2 4:58"
+   "note": "Filho Sub (triangle) · R1 3:23"
   },
   {
-   "fight": "Jiří Procházka vs Navajo Stirling",
-   "url": "https://x.com/ufc/status/2124242499808231933",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Prochazka drops Stirling in round 1"
-  },
-  {
-   "fight": "Jiří Procházka vs Navajo Stirling",
-   "url": "https://x.com/UFConParamount/status/2124244027893580158",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Stirling keeps his win streak going"
-  },
-  {
-   "fight": "Jiří Procházka vs Navajo Stirling",
-   "url": "https://x.com/UFCNews/status/2124246046155161800",
+   "fight": "Bruno Silva vs Jafel Filho",
+   "url": "https://x.com/UFCNews/status/2129251410118410588",
    "by": "@UFCNews",
    "kind": "result",
-   "note": "KO (overhand right) · R2 4:58",
-   "method": "KO (overhand right)"
+   "note": "Submission · R1 3:23",
+   "method": "Submission (triangle choke)"
   }
  ]
 }

@@ -98,7 +98,7 @@ details.wk>.wkb{padding:0 10px 10px}
 .pod{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
 .mu{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
 .mu+.gap{height:4px}
-.tr{display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 10px;font-size:15px}
+.tr{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:8px;padding:6px 10px;font-size:15px}
 .tr+.tr{border-top:1px solid var(--line)}
 .sd{font-family:var(--display);font-size:20px;line-height:1;color:var(--muted);text-align:center}
 .tn{display:flex;align-items:center;gap:8px;min-width:0}
@@ -178,7 +178,8 @@ let GD = null, byT = {}, G = [], U = [], H = 3.5, TP = null, B = null, rkO = {},
 const gchip = t => { const g = byT[t.team]; const v = g ? g.g : t.grade; return v == null ? '' : `<span class="gc" title="CBB Team Grades grade${g ? ', rank #' + g.r : ''}">${v.toFixed(1)}${g ? ` <small>#${g.r}</small>` : ''}</span>`; };
 const tattr = n => ` data-team="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}: team profile"`;
 function row(t, seed, ff){
-  return `<div class="tr${ff?' ffrow':''}"${tattr(t.team)}><span class="sd">${seed ?? ''}</span><span class="tn">${logo(t.team)}<b>${esc(t.team)}</b>${gchip(t)}${t.auto?'<span class="aq" title="Projected automatic bid">AQ</span>':''}<span class="rec">${rec(t)} · proj ${Math.round(t.proj_w)}-${Math.round(t.proj_l)}</span></span><span class="pct" title="Makes the field · reaches the Final Four">${pc(t.p_in)} in · ${pc(t.f4)} F4</span></div>`;
+  // Dec 4 2026 (Aidan): bracket rows show just the seed, logo and team name; tap a team for its grade, record and odds.
+  return `<div class="tr${ff?' ffrow':''}"${tattr(t.team)}><span class="sd">${seed ?? ''}</span><span class="tn">${logo(t.team)}<b>${esc(t.team)}</b></span></div>`;
 }
 function slotRows(s){
   if (s.ff) return `<div class="ffb">First Four</div>` + s.ff.map(t => row(t, s.seed, true)).join('');
@@ -196,7 +197,7 @@ async function init(){
     <div class="tile"><b>${B.remaining_games.toLocaleString()}</b><span>Games left to simulate</span></div>
     <div class="tile"><b>${esc(B.updated)}</b><span>Updated</span></div>`;
   $('#tiles').querySelector('.tile b').style.fontSize = '22px'; $('#tiles').querySelectorAll('.tile b')[3].style.fontSize = '20px';
-  $('#semis').textContent = 'Final Four: ' + B.semis.map(p => p.join(' winner vs ') + ' winner').join(' · ') + '. Each row: CBB Team Grades grade and rank; record now · projected final record; then the chance the team makes the field and reaches the Final Four. Tap any team for its full profile.';
+  $('#semis').textContent = 'Final Four: ' + B.semis.map(p => p.join(' winner vs ') + ' winner').join(' · ') + '. Tap any team for its grade, record, projected record, odds and full profile.';
   $('#regions').innerHTML = B.regions.map(r => {
     const pods = []; for (let i = 0; i < 16; i += 2) pods.push(`<div class="mu">${slotRows(r.slots[i])}${slotRows(r.slots[i+1])}</div>`);
     return `<div class="reg"><h3>${esc(r.name)}</h3><div class="rsub">1 seed: ${esc(r.slots[0].team)}</div><div class="pod">${pods.join('')}</div></div>`;

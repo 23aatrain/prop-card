@@ -768,6 +768,228 @@
      "ctrl": 1.12
     }
    }
+  },
+  "Anvarbek Daniyalbekov": {
+   "1": {
+    "a": {
+     "kd": 0,
+     "sig": 32,
+     "sigatt": 57,
+     "tot": 49,
+     "td": 2,
+     "tdatt": 4,
+     "sub": 0,
+     "ctrl": 2.25,
+     "head": 8
+    },
+    "b": {
+     "kd": 0,
+     "sig": 6,
+     "sigatt": 28,
+     "tot": 8,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0,
+     "head": 5
+    }
+   },
+   "2": {
+    "a": {
+     "kd": 0,
+     "sig": 26,
+     "sigatt": 36,
+     "tot": 67,
+     "td": 0,
+     "tdatt": 1,
+     "sub": 0,
+     "ctrl": 3.83,
+     "head": 19
+    },
+    "b": {
+     "kd": 0,
+     "sig": 1,
+     "sigatt": 5,
+     "tot": 7,
+     "td": 1,
+     "tdatt": 2,
+     "sub": 0,
+     "ctrl": 0.32,
+     "head": 1
+    }
+   },
+   "3": {
+    "a": {
+     "kd": 0,
+     "sig": 25,
+     "sigatt": 50,
+     "tot": 60,
+     "td": 1,
+     "tdatt": 2,
+     "sub": 0,
+     "ctrl": 3.77,
+     "head": 15
+    },
+    "b": {
+     "kd": 0,
+     "sig": 8,
+     "sigatt": 19,
+     "tot": 12,
+     "td": 0,
+     "tdatt": 1,
+     "sub": 0,
+     "ctrl": 0.08,
+     "head": 2
+    }
+   }
+  },
+  "Marco Tulio": {
+   "1": {
+    "a": {
+     "kd": 0,
+     "sig": 12,
+     "sigatt": 31,
+     "tot": 20,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0,
+     "head": 5
+    },
+    "b": {
+     "kd": 0,
+     "sig": 8,
+     "sigatt": 21,
+     "tot": 11,
+     "td": 1,
+     "tdatt": 2,
+     "sub": 1,
+     "ctrl": 3.15,
+     "head": 7
+    }
+   },
+   "2": {
+    "a": {
+     "kd": 0,
+     "sig": 15,
+     "sigatt": 33,
+     "tot": 26,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.68,
+     "head": 5
+    },
+    "b": {
+     "kd": 0,
+     "sig": 8,
+     "sigatt": 25,
+     "tot": 16,
+     "td": 4,
+     "tdatt": 5,
+     "sub": 0,
+     "ctrl": 2.48,
+     "head": 8
+    }
+   },
+   "3": {
+    "a": {
+     "kd": 0,
+     "sig": 0,
+     "sigatt": 2,
+     "tot": 2,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0,
+     "head": 0
+    },
+    "b": {
+     "kd": 0,
+     "sig": 15,
+     "sigatt": 23,
+     "tot": 48,
+     "td": 1,
+     "tdatt": 1,
+     "sub": 0,
+     "ctrl": 4.72,
+     "head": 15
+    }
+   }
+  },
+  "Pavel Andrusca": {
+   "1": {
+    "a": {
+     "kd": 0,
+     "sig": 14,
+     "sigatt": 23,
+     "tot": 24,
+     "td": 3,
+     "tdatt": 8,
+     "sub": 0,
+     "ctrl": 3.37,
+     "head": 13
+    },
+    "b": {
+     "kd": 1,
+     "sig": 14,
+     "sigatt": 35,
+     "tot": 70,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 1,
+     "ctrl": 0.15,
+     "head": 8
+    }
+   },
+   "2": {
+    "a": {
+     "kd": 0,
+     "sig": 13,
+     "sigatt": 32,
+     "tot": 21,
+     "td": 2,
+     "tdatt": 8,
+     "sub": 0,
+     "ctrl": 3.47,
+     "head": 11
+    },
+    "b": {
+     "kd": 0,
+     "sig": 17,
+     "sigatt": 39,
+     "tot": 55,
+     "td": 0,
+     "tdatt": 2,
+     "sub": 0,
+     "ctrl": 0,
+     "head": 8
+    }
+   },
+   "3": {
+    "a": {
+     "kd": 0,
+     "sig": 7,
+     "sigatt": 23,
+     "tot": 15,
+     "td": 3,
+     "tdatt": 9,
+     "sub": 0,
+     "ctrl": 2.95,
+     "head": 6
+    },
+    "b": {
+     "kd": 0,
+     "sig": 10,
+     "sigatt": 27,
+     "tot": 35,
+     "td": 0,
+     "tdatt": 1,
+     "sub": 0,
+     "ctrl": 0,
+     "head": 5
+    }
+   }
   }
  },
  "snaps": {
@@ -1628,5 +1850,6 @@
     }
    }
   }
- }
+ },
+ "note": "Daniyalbekov, Tulio and Andrusca rounds from UFCStats (official per-round stats); all others recorded live from ESPN."
 }

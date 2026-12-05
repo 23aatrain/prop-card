@@ -42,15 +42,18 @@ def card():
         return json.loads(re.search(r'window\.LIVECARD\s*=\s*(\{.*?\});\s*</script>', s, re.S).group(1))
     except Exception as e: print('no LIVECARD:', e); return None
 def push(msg):
+    """Commit only ufc-rounds.json on top of the latest main (other jobs push to main too), retrying a few times."""
     run = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
-    run('git add ufc-rounds.json')
-    if run('git diff --cached --quiet').returncode == 0: return
-    run(f'git -c user.name="ufc-live-rounds" -c user.email="actions@users.noreply.github.com" commit -qm "{msg}"')
+    content = open(OUT, encoding='utf-8').read()
     for i in range(4):
-        r = run('git pull -q --rebase -X theirs origin main && git push -q origin HEAD:main')
+        r = run('git fetch -q origin main && git reset -q --hard origin/main')
+        if r.returncode: print('fetch failed', r.stderr.strip(), flush=True); time.sleep(4); continue
+        open(OUT, 'w', encoding='utf-8').write(content)
+        if run('git diff --quiet -- ufc-rounds.json').returncode == 0: return
+        r = run(f'git add ufc-rounds.json && git -c user.name="ufc-live-rounds" -c user.email="actions@users.noreply.github.com" commit -qm "{msg}" && git push -q origin HEAD:main')
         if r.returncode == 0: print('pushed:', msg, flush=True); return
-        time.sleep(4)
-    print('push failed', r.stderr, flush=True)
+        print('push failed, retrying:', (r.stderr or r.stdout).strip()[:300], flush=True); time.sleep(4)
+    open(OUT, 'w', encoding='utf-8').write(content)
 def main(max_min):
     end = time.time() + max_min * 60
     today = datetime.now(ZoneInfo('America/New_York'))

@@ -1,0 +1,51 @@
+name: UFC bet alerts (Discord)
+# Aidan, Dec 5 2026: Discord ping when a fight he bet on is up next (the fight before it just ended) and the final result with
+# each bet's outcome in units (tools/ufc_bet_alerts.py). Each run checks every 60 s for up to ~5h45m and stops early on days with
+# no UFC card or once his fights are done. GitHub starts scheduled runs late, so the hourly schedule plus the concurrency group
+# keeps one run going through a long card. Posts to DISCORD_WEBHOOK_UFC (or DISCORD_WEBHOOK if that isn't set). Public repo: free.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/ufc_bet_alerts.py', '.github/workflows/ufc-bet-alerts.yml']
+permissions:
+  contents: write
+concurrency:
+  group: ufc-bet-alerts
+  cancel-in-progress: false
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Up-next and final alerts for fights on the UFC bet card
+        env:
+          DISCORD_WEBHOOK_UFC: ${{ secrets.DISCORD_WEBHOOK_UFC }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          save() {
+            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/state.json /tmp/pub/ && cd /tmp/pub
+            git init -q -b ufc-alerts-data
+            git -c user.name="ufc-alerts-bot" -c user.email="actions@users.noreply.github.com" add state.json
+            git -c user.name="ufc-alerts-bot" -c user.email="actions@users.noreply.github.com" commit -qm "ufc alerts state $(date -u +%FT%TZ)"
+            git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" ufc-alerts-data || echo "state save failed"
+            cd "$GITHUB_WORKSPACE"
+          }
+          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/ufc-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
+          end=$((SECONDS + 345*60)); idle=0
+          while [ $SECONDS -lt $end ]; do
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/ufc_bet_alerts.py || true
+            python3 tools/ufc_bet_alerts.py /tmp/state.json /tmp/next.json; rc=$?
+            if [ -s /tmp/next.json ]; then
+              same=$(python3 -c "import json,sys;a,b=(json.load(open(f)) for f in sys.argv[1:]);[d.pop('updated',None) for d in (a,b)];print(int(a==b))" /tmp/state.json /tmp/next.json 2>/dev/null || echo 0)
+              mv /tmp/next.json /tmp/state.json
+              [ "$same" = "1" ] || save
+            fi
+            if [ $rc -eq 3 ]; then idle=$((idle+1)); [ $idle -ge 3 ] && { echo "no UFC fights left to watch; done"; break; }; else idle=0; fi
+            [ $rc -ne 0 ] && [ $rc -ne 3 ] && echo "check failed at $(date -u +%T); trying again next loop"
+            sleep 60
+          done

@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "Dec 05 15:55 UTC",
+ "updated": "Dec 05 16:48 UTC",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -231,6 +231,28 @@
    "by": "@UFConParamount",
    "kind": "moment",
    "note": "Machado Garry hurts Amosov"
+  },
+  {
+   "fight": "Israel Adesanya vs Roman Kopylov",
+   "url": "https://x.com/UFCNews/status/2129331264247537679",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Unanimous decision · 48-47, 49-46, 48-47",
+   "method": "Decision (unanimous)"
+  },
+  {
+   "fight": "Israel Adesanya vs Roman Kopylov",
+   "url": "https://x.com/UFConParamount/status/2129331710974140696",
+   "by": "@UFConParamount",
+   "kind": "moment",
+   "note": "Kopylov wins on three days' notice"
+  },
+  {
+   "fight": "Israel Adesanya vs Roman Kopylov",
+   "url": "https://x.com/ufc/status/2129329778214023372",
+   "by": "@ufc",
+   "kind": "moment",
+   "note": "Kopylov's pressure going into round 5"
   }
  ]
 }

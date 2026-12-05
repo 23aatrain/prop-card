@@ -25,7 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ET = timezone(timedelta(hours=-5))
 AN_PICKS = 'https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaab?date={}'
 AN_BOARD = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds=15,30&division=D1&date={}'   # full slate (the picks feed lists only games with AN picks)
-PAGE = 'https://23aatrain.github.io/prop-card/cbb-grades.html#edges'
+PAGE = 'https://23aatrain.github.io/prop-card/cbb-bets.html'
 ALIAS = {'app state': 'appalachian state', 'ul monroe': 'louisiana monroe', 'uconn': 'connecticut', 'umass': 'massachusetts',
          'unc greensboro': 'north carolina greensboro', 'uic': 'illinois chicago', 'ole miss': 'mississippi', 'pitt': 'pittsburgh',
          'uncw': 'north carolina wilmington', 'utsa': 'texas san antonio', 'utep': 'texas el paso', 'fiu': 'florida international'}

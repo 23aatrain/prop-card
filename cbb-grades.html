@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CBB Team Grades</title>
+<script>
+// POTENTIAL BETS PAGE (Aidan, Dec 5 2026: "move Future edges, Totals, and tracked overs to a new page similar to how it is for CFB This Week"):
+// cbb-bets.html loads this same file with data-view="bets", so the morning run still updates one page. Here (data-view unset) the
+// Future edges section is hidden; old links to cbb-grades.html#edges go to the new page.
+if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(location.hash==='#edges')location.replace('cbb-bets.html')}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a sportsbook-grade scouting sheet: blunt, numeric, no fluff
@@ -97,13 +103,17 @@ html{scroll-padding-top:20px}
 @media(min-width:1000px){#edges .wrap{max-width:min(1680px,100%)}#edges th,#edges td{white-space:normal;vertical-align:top}#edges td:first-child{min-width:84px}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13px}th,td{padding:7px 6px}.hide-s{display:none}.rows .row{grid-template-columns:44px minmax(0,1fr) 56px 60px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .5s}}
+html[data-view=grades] #edges{display:none}
+html[data-view=bets] :is(#slate,#grades,#backtest,#analysts,#method,.board,#kpis,header .nav){display:none}
+html[data-view=bets] #edges{padding-top:clamp(18px,3vw,32px)}
 </style></head><body><script>
 // Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
 (async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
 </script>
 <script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
 <header class="band top"><div class="wrap">
-<h1>CBB Team Grades</h1>
+<h1 id="ptitle">CBB Team Grades</h1>
+<script>if(document.documentElement.dataset.view==='bets'){document.getElementById('ptitle').textContent='Potential bets'}</script>
 <p class="mut" id="asof"></p>
 <div class="board" aria-label="Matchup scoreboard">
  <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
@@ -114,7 +124,7 @@ html{scroll-padding-top:20px}
  <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
 </div>
 <div class="kpis" id="kpis"></div>
-<nav class="nav"><a href="#edges">Future edges</a><a href="#slate">Upcoming games</a><a href="#grades">All 365 grades</a><a href="#backtest">Backtest</a><a href="#analysts">Analysts</a><a href="#method">How it works</a></nav>
+<nav class="nav"><a href="#slate">Upcoming games</a><a href="#grades">All 365 grades</a><a href="#backtest">Backtest</a><a href="#analysts">Analysts</a><a href="#method">How it works</a></nav>
 </div></header>
 
 <section class="band" id="edges"><div class="wrap">

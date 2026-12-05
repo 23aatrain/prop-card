@@ -1,6 +1,6 @@
 {
  "date": "20261205",
- "updated": "2026-12-05T17:20:55Z",
+ "updated": "2026-12-05T17:50:22Z",
  "clips": [
   {
    "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
@@ -98,6 +98,21 @@
    "by": "@UFConParamount",
    "kind": "moment",
    "note": "Brener turns it around in round 2"
+  },
+  {
+   "fight": "Abdul Hussein vs Hecher Sosa",
+   "url": "https://x.com/UFCNews/status/2129270912986091704",
+   "by": "@UFCNews",
+   "kind": "result",
+   "note": "Hussein by unanimous decision (29-28, 29-28, 29-28)",
+   "method": "Decision (unanimous)"
+  },
+  {
+   "fight": "Abdul Hussein vs Hecher Sosa",
+   "url": "https://x.com/ufc/status/2129271815264776332",
+   "by": "@ufc",
+   "kind": "moment",
+   "note": "Hussein digs deep for the win"
   }
  ]
 }

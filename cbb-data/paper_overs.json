@@ -17,9 +17,9 @@
     "Villiam Garcia Adsten"
    ],
    "model_total": 135.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 134.5,
+   "final": 115.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-05|Illinois State|Chicago State",
@@ -36,9 +36,9 @@
     "Malik Olafioye"
    ],
    "model_total": 147.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 139.5,
+   "final": 117.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-05|Sacramento State|Utah Valley",
@@ -54,9 +54,9 @@
     "Isaac Hawkins"
    ],
    "model_total": 157.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 154.5,
+   "final": 145.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-05|Houston Christian|McNeese",
@@ -72,9 +72,9 @@
     "Larry Johnson"
    ],
    "model_total": 147.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 140.5,
+   "final": 164.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-05|Army|UAlbany",
@@ -90,9 +90,9 @@
     "Ollie Engen"
    ],
    "model_total": 140.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 142.5,
+   "final": 179.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-06|Vermont|Florida",
@@ -130,12 +130,30 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-08|Binghamton|Delaware State",
+   "date": "2026-12-08",
+   "start": "2026-12-08T19:30:00-05:00",
+   "away": "Binghamton",
+   "home": "Delaware State",
+   "miss_val": 0.399,
+   "away_out": [
+    "Jeremiah Quigley"
+   ],
+   "home_out": [
+    "Nehemiah Reedus"
+   ],
+   "model_total": 138.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 0,
-  "l": 0,
+  "w": 2,
+  "l": 3,
   "p": 0,
-  "open": 7
+  "open": 3
  }
 }

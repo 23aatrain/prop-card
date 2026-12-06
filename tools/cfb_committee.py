@@ -22,13 +22,7 @@ import numpy as np, pandas as pd
 
 FIX = {'Miami (FL)': 'Miami', 'Appalachian State': 'App State'}
 P4 = {'SEC', 'Big Ten', 'Big 12', 'ACC'}
-# Dec 6 2026 (Aidan): fit on the 12-team playoff seasons only (2024 on), with his blend of the committee's previous
-# ranking and schedule strength plus wins, losses and power-conference membership. Power rating was tested too: its
-# weight flipped sign between the two seasons (+0.17 / -0.54), i.e. no effect once the previous ranking is in, so it is
-# left out. Each season tested after fitting on the other: top-12 miss 0.92/0.67 spots vs 1.42/1.0 for the older
-# 10-input, all-seasons model.
-FIT_FROM = 2024
-FEATS = ['prev', 'sos', 'W', 'L', 'p4']
+FEATS = ['W', 'L', 'pr', 'sos', 'q10', 'q25', 'q50', 'bad', 'p4', 'prev']
 LABEL = {'W': 'Wins', 'L': 'Losses', 'pr': 'Team strength (eye test)', 'sos': 'Schedule strength',
          'q10': 'Wins over top-10 teams', 'q25': 'Wins over teams ranked 11-25', 'q50': 'Wins over teams ranked 26-50',
          'bad': 'Bad losses (to a team outside the top 60 or FCS)', 'p4': 'Power-conference team (or Notre Dame)',
@@ -90,20 +84,18 @@ def scores(d, coef): return pd.Series(z(d, pool(d)).values @ coef, d.index).sort
 def do_fit(sdir, out):
     hist = {int(k): [FIX.get(t, t) for t in v] for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'cfb_committee_history.json'))).items() if k.isdigit()}
     prev = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'cfb_committee_prev_history.json'))).items() if k.isdigit()}
-    hist = {y: v for y, v in hist.items() if y >= FIT_FROM}
     data = {y: features(pd.read_csv(f'{sdir}/cfb_schedules_{y}.csv'), y, prev[y]) for y in hist}
     bt = []
     for y in hist:
         c = fitc(data, hist, [x for x in hist if x != y]); a = hist[y]
         p = list(scores(data[y], c).index); q = list(data[y].sort_values('prk').index)
         C0 = FEATS[:]; FEATS[:] = [x for x in C0 if x != 'prev']; c2 = fitc(data, hist, [x for x in hist if x != y]); r = list(scores(data[y], c2).index); FEATS[:] = C0
-        f = lambda p: (float(np.mean([abs(p.index(t) - i) for i, t in enumerate(a[:12])])), len(set(p[:12]) & set(a[:12])), len(set(p[:25]) & set(a[:25])), float(np.mean([abs(p.index(t) - i) for i, t in enumerate(a)])))
+        f = lambda p: (len(set(p[:12]) & set(a[:12])), len(set(p[:25]) & set(a[:25])), float(np.mean([abs(p.index(t) - i) for i, t in enumerate(a)])))
         bt.append(dict(season=y, model=f(p), strength_only=f(q), resume_only=f(r)))
     coef = fitc(data, hist, list(hist))
-    m = np.array([b['model'] for b in bt]).mean(0)[1:]; s = np.array([b['strength_only'] for b in bt]).mean(0)[1:]; r = np.array([b['resume_only'] for b in bt]).mean(0)[1:]
-    t12 = [round(b['model'][0], 2) for b in bt]
+    m = np.array([b['model'] for b in bt]).mean(0); s = np.array([b['strength_only'] for b in bt]).mean(0); r = np.array([b['resume_only'] for b in bt]).mean(0)
     json.dump(dict(built=str(datetime.date.today()), seasons=sorted(hist), feats=FEATS, coef=[round(float(x), 4) for x in coef],
-        backtest=dict(top12=round(m[0], 1), top25=round(m[1], 1), miss=round(m[2], 1), s_top12=round(s[0], 1), s_top25=round(s[1], 1), s_miss=round(s[2], 1), r_top25=round(r[1], 1), r_miss=round(r[2], 1), top12_miss=round(float(np.mean(t12)), 2), old_top12_miss=1.21, old_miss=1.16),
+        backtest=dict(top12=round(m[0], 1), top25=round(m[1], 1), miss=round(m[2], 1), s_top12=round(s[0], 1), s_top25=round(s[1], 1), s_miss=round(s[2], 1), r_top25=round(r[1], 1), r_miss=round(r[2], 1)),
         by_season=bt), open(out, 'w'), indent=1)
     print(json.dumps(dict(zip(FEATS, coef.round(2)))), m.round(2), s.round(2))
 

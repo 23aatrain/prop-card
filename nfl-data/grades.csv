@@ -12,7 +12,7 @@ rank,team,grade,record,qb,team_rating,qb_adj,injuries,note
 11,DEN,53.6,8-3,Bo Nix,3.5,-0.5,0.5,
 12,DAL,52.7,5-7,Dak Prescott,0.5,1.5,0.8,
 13,GB,52.1,6-5,Jordan Love,0.9,0.4,0.7,
-14,MIN,51.7,8-3,Kirk Cousins,0.6,2.3,-1.1,
+14,MIN,51.7,8-3,Kirk Cousins,0.6,2.3,-1.2,
 15,CAR,50.8,6-5,Bryce Young,-0.9,0.7,1.0,
 16,WAS,50.2,5-5-1,Jayden Daniels,-0.9,0.7,0.4,
 17,PIT,49.8,7-4,Mason Rudolph,0.7,-0.7,-0.2,

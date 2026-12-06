@@ -36,12 +36,15 @@ CHI,Tyrique Stevenson,CB,75,current,noneN,0.76,0.03,0.55,-0.22
 CHI,Cole Kmet,TE,78,current,roster_out,0.61,0.0,0.37,-0.19
 CHI,T.J. Edwards,LB,83,current,noneL,1.0,0.93,0.74,0.12
 CHI,Jeffery Simmons,DL,97,current,noneL,0.91,0.93,0.37,0.53
+CIN,Demetrius Knight Jr.,LB,74,current,out,0.79,0.0,0.8,-0.3
 CIN,Tee Higgins,WR,89,current,qN,0.82,0.53,0.71,-0.23
 CIN,Andrei Iosivas,WR,73,current,noneL,0.57,0.93,0.2,0.11
-CLE,Harold Fannin Jr.,TE,82,current,qL,0.86,0.75,0.84,-0.13
 CLE,Denzel Boston,WR,76,current,qN,0.87,0.53,0.72,-0.11
 CLE,Dylan Sampson,RB,75,current,noneL,0.57,0.93,0.29,0.1
 DAL,DaRon Bland,CB,76,current,roster_out,0.76,0.0,0.68,-0.3
+DAL,Tyler Booker,OL,85,current,qN,0.85,0.53,0.73,-0.2
+DAL,Jake Ferguson,TE,77,current,out,0.57,0.0,0.39,-0.18
+DAL,TJ Bass,OL,70,current,out,0.9,0.0,0.52,-0.13
 DAL,Malachi Lawrence,LB,78,current,roster_out,0.46,0.0,0.22,-0.11
 DAL,P.J. Locke,S,74,current,listedN,0.64,0.77,0.15,0.13
 DAL,Tyler Smith,OL,90,current,noneL,1.0,0.93,0.75,0.15
@@ -176,9 +179,10 @@ PIT,Pat Freiermuth,TE,79,current,qL,0.6,0.75,0.63,-0.1
 PIT,Asante Samuel Jr.,CB,75,current,noneL,0.46,0.93,0.67,-0.1
 PIT,Jamel Dean,CB,88,current,noneL,0.99,0.93,0.74,0.15
 PIT,Michael Pittman,WR,81,current,qL,0.68,0.75,0.19,0.19
-SEA,Abraham Lucas,OL,84,current,listedN,0.81,0.77,0.81,-0.13
+SEA,Abraham Lucas,OL,84,current,out,0.81,0.0,0.81,-0.56
+SEA,Jarran Reed,DL,78,current,out,0.45,0.0,0.41,-0.21
+SEA,Anthony Bradford,OL,72,current,out,0.92,0.0,0.52,-0.16
 SEA,Leonard Williams,DL,89,current,listedL,0.7,0.97,0.56,0.1
-SEA,Anthony Bradford,OL,72,current,listedL,0.92,0.97,0.52,0.12
 SEA,Ty Okada,S,75,current,listedL,1.0,0.97,0.68,0.12
 SEA,Charles Cross,OL,85,current,noneL,0.96,0.93,0.68,0.16
 SEA,Josh Jones,OL,73,current,noneL,1.0,0.93,0.44,0.17

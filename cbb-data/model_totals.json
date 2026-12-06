@@ -1,47 +1,8 @@
 {
-"updated": "2026-12-06T09:13:45.269658+00:00",
+"updated": "2026-12-06T17:30:10.033410+00:00",
 "bias": -0.01,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-06",
-"start": "2026-12-06T17:00Z",
-"home": "Florida",
-"away": "Vermont",
-"neutral": false,
-"total": 149.1,
-"poss": 64.4,
-"gp_home": 9,
-"gp_away": 11,
-"season_day": 35,
-"ok": true
-},
-{
-"date": "2026-12-06",
-"start": "2026-12-06T17:00Z",
-"home": "Ohio State",
-"away": "Maryland",
-"neutral": false,
-"total": 155.4,
-"poss": 69.8,
-"gp_home": 9,
-"gp_away": 9,
-"season_day": 35,
-"ok": true
-},
-{
-"date": "2026-12-06",
-"start": "2026-12-06T17:00Z",
-"home": "South Carolina",
-"away": "UT Martin",
-"neutral": false,
-"total": 140.9,
-"poss": 65.7,
-"gp_home": 8,
-"gp_away": 10,
-"season_day": 35,
-"ok": true
-},
 {
 "date": "2026-12-06",
 "start": "2026-12-06T18:00Z",

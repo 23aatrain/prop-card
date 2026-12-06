@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-06T15:24-05:00",
- "updated_et": "Sun Dec 6, 3:24 PM ET",
- "note": "Team grades as of Sun Dec 6 2026, 1:37 PM ET, automatic: game-day weather. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-06T18:46-05:00",
+ "updated_et": "Sun Dec 6, 6:46 PM ET",
+ "note": "Team grades as of Sun Dec 6 2026, 4:29 PM ET, automatic: weather forecast missing. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Jaylen Warren rushing yards.",
  "games": [
   {
    "id": 291011,
@@ -19,7 +19,7 @@
      "expert_line": 74.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 83.7,
@@ -35,7 +35,7 @@
      "injury": "",
      "status": "bet",
      "why": [
-      "Sean Koerner🔮: Brutal weather expected here, Tee should be back, and Burrow has been spreading the ball around a lot more lately.\n\nIt’s also a tougher matchup for Chase specifically against a man-heavy defense, especially with Denzel Ward. Ward has allowed just 1 of 13 downfield targets to be caught this year and has done about as good a job slowing down Chase as any CB can. He still hasn’t allowe"
+      "Sean Koerner\ud83d\udd2e: Brutal weather expected here, Tee should be back, and Burrow has been spreading the ball around a lot more lately.\n\nIt\u2019s also a tougher matchup for Chase specifically against a man-heavy defense, especially with Denzel Ward. Ward has allowed just 1 of 13 downfield targets to be caught this year and has done about as good a job slowing down Chase as any CB can. He still hasn\u2019t allowe"
      ],
      "venues": {
       "novig": {
@@ -80,7 +80,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There is a value opportunity on Dohnte Meyers's receptions prop. THE BLITZ is projecting him to record 0.42 receptions, while sportsbooks imply 1.25.  The model believes there is a 61% chance he records fewer than 0.5 receptions, so there is some value on the under at +173. This play is good down to at least -111.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at <a hr"
+      "Derek Carty: There is a value opportunity on Dohnte Meyers's receptions prop. THE BLITZ is projecting him to record 0.42 receptions, while sportsbooks imply 1.25.  The model believes there is a 61% chance he records fewer than 0.5 receptions, so there is some value on the under at +173. This play is good down to at least -111.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at <a hr"
      ],
      "venues": {
       "novig": {
@@ -125,7 +125,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Nick Giffen: Shedeur Sanders Over 20.5 Rushing Yards (−113 at DraftKings)\n\nI get the weather is going to be brutal in this one, but I'm projecting Sanders to actually have 28.1 pass attempts against a market line of 28.5 juiced slightly over...so there still will be QB dropbacks in this one.\n\nAnd where there's dropbacks, there's scrambles, and Sanders has scrambled a lot.\n\nHe had 18 scrambles for "
+      "Nick Giffen: Shedeur Sanders Over 20.5 Rushing Yards (\u2212113 at DraftKings)\n\nI get the weather is going to be brutal in this one, but I'm projecting Sanders to actually have 28.1 pass attempts against a market line of 28.5 juiced slightly over...so there still will be QB dropbacks in this one.\n\nAnd where there's dropbacks, there's scrambles, and Sanders has scrambled a lot.\n\nHe had 18 scrambles for "
      ],
      "venues": {
       "novig": {
@@ -170,7 +170,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There is a value opportunity on Shedeur Sanders's rush attempts prop. THE BLITZ is projecting 6.45 rush attempts for him with a 68% chance that he exceeds 4.5 rush attempts. If you can get the over at +109 or better, there is some great value here. This play is good down to at least -145.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalyti"
+      "Derek Carty: There is a value opportunity on Shedeur Sanders's rush attempts prop. THE BLITZ is projecting 6.45 rush attempts for him with a 68% chance that he exceeds 4.5 rush attempts. If you can get the over at +109 or better, there is some great value here. This play is good down to at least -145.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Analytics: https://evanalyti"
      ],
      "venues": {
       "novig": {
@@ -222,7 +222,7 @@
      "injury": "",
      "status": "no edge",
      "why": [
-      "Derek Carty: THE BLITZ is forecasting 1.72 receptions for Mike Gesicki compared to 2.18 receptions implied by sportsbooks, so I believe there is some value here. If you take the under, you’d be projected to win 52% of the time, resulting in a 27% ROI.  Based on a $100 wager, the expected value here would be $26.84. This play is good down to at least +122.\n\nLove THE BLITZ? Get all of Carty’s sports"
+      "Derek Carty: THE BLITZ is forecasting 1.72 receptions for Mike Gesicki compared to 2.18 receptions implied by sportsbooks, so I believe there is some value here. If you take the under, you\u2019d be projected to win 52% of the time, resulting in a 27% ROI.  Based on a $100 wager, the expected value here would be $26.84. This play is good down to at least +122.\n\nLove THE BLITZ? Get all of Carty\u2019s sports"
      ],
      "venues": {
       "novig": {
@@ -254,7 +254,7 @@
      "expert_line": 5.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 6.02,
@@ -478,7 +478,7 @@
      "expert": "Ryan Minion",
      "play": "J.Gibbs 3+ TDs Yes",
      "odds": 400,
-     "note": "https://discord.gg/XtMMq7Wf5 #MVP 🦁",
+     "note": "https://discord.gg/XtMMq7Wf5 #MVP \ud83e\udd81",
      "grade": {
       "status": "no model",
       "note": "No model for this market."
@@ -490,7 +490,7 @@
      "expert": "Ryan Minion",
      "play": "J.Gibbs o141.5 Rush + Rec Yds",
      "odds": -115,
-     "note": "https://discord.gg/XtMMq7Wf5 #MVP 🦁",
+     "note": "https://discord.gg/XtMMq7Wf5 #MVP \ud83e\udd81",
      "grade": {
       "p": 0.519,
       "be": 0.535,
@@ -649,7 +649,7 @@
      "expert": "Brandon Anderson",
      "play": "J.Jacobs Anytime TD Scorer Yes",
      "odds": -120,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "p": 0.515,
       "be": 0.545,
@@ -677,7 +677,7 @@
      "expert": "Brandon Anderson",
      "play": "J.Jacobs 2+ TDs Yes",
      "odds": 550,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "p": 0.164,
       "be": 0.154,
@@ -839,7 +839,7 @@
      "expert_line": 48.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 29.7,
@@ -855,7 +855,7 @@
      "injury": "",
      "status": "bet",
      "why": [
-      "Sean Koerner🔮: I was super high on CRod last week against Tennessee with Tuten out, but this is a much different spot.\n\nJacksonville could end up in a pretty rare trailing game script here, which would not only make them less run heavy, but could also get Ameer Abdullah more involved since he profiles as the better receiving back.\n\nCRod also runs inside at one of the highest rates among qualified "
+      "Sean Koerner\ud83d\udd2e: I was super high on CRod last week against Tennessee with Tuten out, but this is a much different spot.\n\nJacksonville could end up in a pretty rare trailing game script here, which would not only make them less run heavy, but could also get Ameer Abdullah more involved since he profiles as the better receiving back.\n\nCRod also runs inside at one of the highest rates among qualified "
      ],
      "venues": {
       "novig": {
@@ -892,7 +892,7 @@
      "expert_line": 16.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 11.6,
@@ -908,7 +908,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Sean Koerner🔮: Gave out on Action Live. Live now!"
+      "Sean Koerner\ud83d\udd2e: Gave out on Action Live. Live now!"
      ],
      "venues": {
       "novig": {
@@ -953,7 +953,7 @@
      "injury": "",
      "status": "no edge",
      "why": [
-      "Brandon Anderson: Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays "
+      "Brandon Anderson: Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays "
      ],
      "venues": {
       "novig": {
@@ -1141,7 +1141,7 @@
      "expert_line": 45.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 18.9,
@@ -1157,7 +1157,7 @@
      "injury": "",
      "status": "bet",
      "why": [
-      "Sean Koerner🔮: Last time Skattebo was out, Singletary handled a massive workload even though Desrosiers was way more efficient on limited snaps.\n\nI wouldn’t be shocked if Desrosiers/Mafah mix in a little more this time, along with Xavier Gipson getting some designed runs and Winston handling some of the short-yardage stuff.\n\nEven if they still spam Singletary carries, it’s a brutal matchup for him"
+      "Sean Koerner\ud83d\udd2e: Last time Skattebo was out, Singletary handled a massive workload even though Desrosiers was way more efficient on limited snaps.\n\nI wouldn\u2019t be shocked if Desrosiers/Mafah mix in a little more this time, along with Xavier Gipson getting some designed runs and Winston handling some of the short-yardage stuff.\n\nEven if they still spam Singletary carries, it\u2019s a brutal matchup for him"
      ],
      "venues": {
       "novig": {
@@ -1387,7 +1387,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There may be some value on the receptions prop for Xavier Restrepo. THE BLITZ is projecting him to record 2.49 receptions, and the oddsmakers are implying 1.74. The model believes there is a 64% chance he records at least 1.5 receptions, so there is value on the over at +119. This play is good down to at least -124.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV "
+      "Derek Carty: There may be some value on the receptions prop for Xavier Restrepo. THE BLITZ is projecting him to record 2.49 receptions, and the oddsmakers are implying 1.74. The model believes there is a 64% chance he records at least 1.5 receptions, so there is value on the over at +119. This play is good down to at least -124.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV "
      ],
      "venues": {
       "novig": {
@@ -1440,7 +1440,7 @@
      "injury": "",
      "status": "no edge",
      "why": [
-      "Brandon Anderson: Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+      "Brandon Anderson: Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
       "Action Pod NFL Picks: @wheatonbrando https://youtu.be/f_wv7F0Xztw?is=o6-rXYX7zBRV_E28"
      ],
      "venues": {
@@ -1719,7 +1719,7 @@
      "expert": "Brandon Anderson",
      "play": "G.Helm 5+ Receptions Yes",
      "odds": 590,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "status": "no model",
       "note": "No model for this market."
@@ -1818,7 +1818,7 @@
      "expert_line": 4.5,
      "experts": [
       "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
+      "Sean Koerner\ud83d\udd2e (Action Network)"
      ],
      "n_experts": 2,
      "model_proj": 5.28,
@@ -1844,7 +1844,7 @@
      "expert": "Brandon Anderson",
      "play": "No touchdowns ",
      "odds": 10000,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "status": "no model",
       "note": "No model for this market."
@@ -1867,7 +1867,7 @@
    "lines": [
     {
      "src": "Action Network",
-     "expert": "Stuck 🚨",
+     "expert": "Stuck \ud83d\udea8",
      "user": "Stuckey2",
      "market": "teamtotal",
      "side": "MIA under",
@@ -1943,7 +1943,7 @@
      "injury": "",
      "status": "no edge",
      "why": [
-      "Derek Carty: There is a value opportunity on Zach Ertz's receptions prop. THE BLITZ is projecting 2.06 receptions for him with a 57% chance that he exceeds 1.5 receptions. If you can get the over at +134 or better, there is some great value here. This play is good down to at least +103.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalytics.com/products"
+      "Derek Carty: There is a value opportunity on Zach Ertz's receptions prop. THE BLITZ is projecting 2.06 receptions for him with a 57% chance that he exceeds 1.5 receptions. If you can get the over at +134 or better, there is some great value here. This play is good down to at least +103.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Analytics: https://evanalytics.com/products"
      ],
      "venues": {
       "novig": {
@@ -2079,7 +2079,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Brandon Anderson: Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+      "Brandon Anderson: Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
       "Action Pod NFL Picks: @wheatonbrando https://youtu.be/f_wv7F0Xztw?is=o6-rXYX7zBRV_E28"
      ],
      "venues": {
@@ -2095,7 +2095,7 @@
      "expert": "Brandon Anderson",
      "play": "R.Stevenson 40+ Receiving Yards Yes",
      "odds": 525,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "p": 0.292,
       "be": 0.16,
@@ -2123,7 +2123,7 @@
      "expert": "Brandon Anderson",
      "play": "R.Stevenson 50+ Receiving Yards Yes",
      "odds": 1011,
-     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "note": "Brandon\u2019s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
       "p": 0.197,
       "be": 0.09,
@@ -2238,7 +2238,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: THE BLITZ is forecasting 5.58 receptions for Jalen Coker.  The oddsmakers' implied projection is 4.21 receptions, so I believe there is some value here. If you take the over, you’d be projected to win 73% of the time resulting in a 32% ROI with expected value of $40.11 (based on a $100 wager). This play is good down to at least -176.\n\nLove THE BLITZ? Get all of Carty’s sports betting "
+      "Derek Carty: THE BLITZ is forecasting 5.58 receptions for Jalen Coker.  The oddsmakers' implied projection is 4.21 receptions, so I believe there is some value here. If you take the over, you\u2019d be projected to win 73% of the time resulting in a 32% ROI with expected value of $40.11 (based on a $100 wager). This play is good down to at least -176.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting "
      ],
      "venues": {
       "novig": {
@@ -2290,7 +2290,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There is a value opportunity on Tommy Tremble's receptions prop. THE BLITZ is projecting 3.37 receptions for him with a 61% chance that he exceeds 2.5 receptions. If you can get the over at +144 or better, there is some great value here. This play is good down to at least -115.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalytics.com/prod"
+      "Derek Carty: There is a value opportunity on Tommy Tremble's receptions prop. THE BLITZ is projecting 3.37 receptions for him with a 61% chance that he exceeds 2.5 receptions. If you can get the over at +144 or better, there is some great value here. This play is good down to at least -115.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Analytics: https://evanalytics.com/prod"
      ],
      "venues": {
       "novig": {
@@ -2421,6 +2421,179 @@
     }
    ],
    "model_home": 3.0
+  },
+  {
+   "id": 291020,
+   "game": "HOU @ PIT",
+   "away": "HOU",
+   "home": "PIT",
+   "start": "2026-12-07T01:20:00.000Z",
+   "kick_et": "Sun Dec 6, 8:20 PM ET",
+   "props": [
+    {
+     "player": "C.J. Stroud",
+     "team": "HOU",
+     "stat": "rushing yards",
+     "side": "Under",
+     "expert_line": 12.5,
+     "experts": [
+      "Nick Giffen (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 13.2,
+     "best": {
+      "book": "Novig",
+      "line": 12.5,
+      "odds": -108,
+      "edge": 0.077,
+      "p": 0.596,
+      "stake": 54.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "bet",
+     "why": [
+      "Nick Giffen: Action LIVE pick"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 12.5,
+       "odds": -108,
+       "edge": 0.077,
+       "p": 0.596,
+       "stake": 54.0
+      },
+      "kalshi": null,
+      "book": {
+       "book": "BetMGM",
+       "line": 12.5,
+       "odds": -110,
+       "edge": 0.072,
+       "p": 0.596,
+       "stake": 55.0
+      }
+     }
+    },
+    {
+     "player": "Marvin Harrison",
+     "team": "HOU",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 1.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 2.5,
+     "best": {
+      "book": "Novig",
+      "line": 1.5,
+      "odds": 133,
+      "edge": -0.083,
+      "p": 0.347,
+      "stake": 37.59
+     },
+     "price_ok": true,
+     "injury": "Questionable",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There may be some value on the receptions prop for Marvin Harrison Jr.. THE BLITZ is projecting him to record 1.69 receptions, and the oddsmakers are implying 2.23. The model believes there is a 56% chance he records fewer than 1.5 receptions.  If you can get the under at +135 or better, there is some great value here. This play is good down to at least +107.\n\nLove THE BLITZ? Get all "
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": 133,
+       "edge": -0.083,
+       "p": 0.347,
+       "stake": 37.59
+      },
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 1.5,
+       "odds": 128,
+       "edge": -0.092,
+       "p": 0.347,
+       "stake": 39.06
+      }
+     }
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "N.Collins Anytime TD Scorer Yes",
+     "odds": 230,
+     "note": "@GDAWG5000 https://www.youtube.com/live/yXsFvjHaloQ?is=VELbGxq5Dyv1sflQ",
+     "grade": {
+      "p": 0.278,
+      "be": 0.303,
+      "edge": -0.025,
+      "odds": 230.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.59 rush + rec TDs a game (weighted), opponent factor 0.70; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 166419,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Nico Collins",
+      "team": "HOU"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "P.Freiermuth Anytime TD Scorer Yes",
+     "odds": 550,
+     "note": "@gneiffer07 https://www.youtube.com/live/yXsFvjHaloQ?is=VELbGxq5Dyv1sflQ",
+     "grade": {
+      "p": 0.24,
+      "be": 0.154,
+      "edge": 0.086,
+      "odds": 550.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.45 rush + rec TDs a game (weighted), opponent factor 0.70; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 166328,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Pat Freiermuth",
+      "team": "PIT"
+     }
+    }
+   ],
+   "lines": [],
+   "model_home": -3.2,
+   "split": [
+    {
+     "player": "Jaylen Warren",
+     "stat": "rushing yards",
+     "over": [
+      "Action Network Live! (Action Network)",
+      "Collin Whitchurch (Action Network)"
+     ],
+     "under": [
+      "Alex Selesnick (SportsLine)"
+     ]
+    }
+   ]
   }
  ],
  "season": 2026,
@@ -2430,7 +2603,7 @@
  "tiers": {
   "A": 0.5489999999999999,
   "B": 0.5489999999999999,
-  "C": 0.522,
+  "C": 0.52,
   "D": 0.509
  },
  "grades_note": "Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. Other props: TD and milestone models calibrated on 2025-2026, at the expert's price; not backtested against prices. Player props are only shown at prices of -150 or better."

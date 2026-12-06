@@ -1,4 +1,8 @@
 key,week,date,bet,type,stake,to_win,result,pl,notes
+p123,14,Dec 4 9:00 PM,Parlay: New Mexico ML + New Mexico team total Over 23.5,Parlay,114,100,Win,100,"Novig, odds -114. Final: New Mexico 30, North Dakota State 27 (both legs hit)"
+p124,14,Dec 4 6:00 PM,Liberty -11.5 vs Jacksonville State,Spread,56.5,50,Loss,-56.5,"Novig, odds -113. Final: Jacksonville State 20, Liberty 17"
+p125,14,Dec 5 8:00 PM,UCLA +14.5 vs Indiana,Spread,55.5,50,Win,50,"Novig, odds -111. Big Ten title game. Final: Indiana 31, UCLA 21"
+p126,14,Dec 5 4:00 PM,Parlay: Georgia -0.5 + Indiana -6.5,Parlay,120,100,Win,100,"FanDuel, odds -120. Final: Georgia 34, Texas 17; Indiana 31, UCLA 21 (both legs hit)"
 p120,13,Nov 28 11:00 PM,Hawai'i -13.5 vs Sacramento State,Spread,50,50,Loss,-50,"FanDuel, odds -100. Final: Hawai'i 16, Sacramento State 13"
 p122,13,Nov 28 7:00 PM,Parlay: Indiana TTO 37.5 + Auburn TTO 16.5 + Oregon ML,Parlay,50,115,Loss,-50,"Novig, odds +230, 3 legs. Final: Indiana 41, Purdue 14; Auburn 30, Alabama 23; Washington 33, Oregon 27 (2OT): Oregon ML lost"
 p118,13,Nov 28 4:15 PM,Oklahoma team total Over 20.5 at Missouri,Team total,51,50,Win,50,"Novig, odds -102. Final: Oklahoma 34, Missouri 31"

@@ -102,7 +102,7 @@
   var inn = document.createElement('div'); inn.className = 'sn-in'; nav.appendChild(inn);
   var r1 = document.createElement('div'); r1.className = 'sn-r1'; inn.appendChild(r1);
   var snBase = (document.currentScript && document.currentScript.src || '').replace(/site-nav\.js[^/]*$/, '');
-  var brand = a('sn-brand', 'index.html', '<img src="' + snBase + 'aatrain-sports-logo.svg" alt="AAtrain Sports" width="109" height="36">', isHome);
+  var brand = a('sn-brand', 'index.html', '<img src="' + snBase + 'aatrain-sports-logo.svg" alt="AAtrain Sports" width="110" height="36">', isHome);
   brand.title = 'Home';
   r1.appendChild(brand);
   var tabs = document.createElement('div'); tabs.className = 'sn-tabs'; r1.appendChild(tabs);

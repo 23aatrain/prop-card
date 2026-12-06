@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-06T12:22-05:00",
- "updated_et": "Sun Dec 6, 12:22 PM ET",
- "note": "Team grades as of Sun Dec 6 2026. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Jordyn Tyson receiving yards; Caleb Williams passing yards; Jayden Daniels passing yards; Cam Ward passing yards.",
+ "updated": "2026-12-06T15:24-05:00",
+ "updated_et": "Sun Dec 6, 3:24 PM ET",
+ "note": "Team grades as of Sun Dec 6 2026, 1:37 PM ET, automatic: game-day weather. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
    "id": 291011,
@@ -1765,6 +1765,662 @@
      ]
     }
    ]
+  },
+  {
+   "id": 291016,
+   "game": "MIA @ DEN",
+   "away": "MIA",
+   "home": "DEN",
+   "start": "2026-12-06T21:05:00.000Z",
+   "kick_et": "Sun Dec 6, 4:05 PM ET",
+   "props": [
+    {
+     "player": "Bo Nix",
+     "team": "DEN",
+     "stat": "rushing yards",
+     "side": "Under",
+     "expert_line": 8.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 9.5,
+     "best": {
+      "book": "Novig",
+      "line": 8.5,
+      "odds": -120,
+      "edge": 0.1,
+      "p": 0.646,
+      "stake": 60.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "bet",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 8.5,
+       "odds": -120,
+       "edge": 0.1,
+       "p": 0.646,
+       "stake": 60.0
+      },
+      "kalshi": null,
+      "book": null
+     }
+    },
+    {
+     "player": "Talanoa Hufanga",
+     "team": "DEN",
+     "stat": "tackles + assists",
+     "side": "Under",
+     "expert_line": 4.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 5.28,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [],
+     "model_proj_old": 5.2,
+     "model_proj_snap": 5.36,
+     "band_key": "tkl_u_DB",
+     "tkl_note": "blend: current 5.2, snap share 5.4 (0.086 a snap x 94% x 67 snaps)",
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     }
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "No touchdowns ",
+     "odds": 10000,
+     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Pod NFL Picks",
+     "play": "First TD Scorer - None",
+     "odds": 10000,
+     "note": "@wheatonbrando https://youtu.be/f_wv7F0Xztw?is=o6-rXYX7zBRV_E28",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    }
+   ],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Stuck 🚨",
+     "user": "Stuckey2",
+     "market": "teamtotal",
+     "side": "MIA under",
+     "value": 10.5,
+     "play": "MIA u10.5",
+     "odds": -155,
+     "units": 0.15,
+     "record": "10-13-1",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.608,
+      "edge": -0.108,
+      "odds": -155.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "teamtotal",
+     "side": "MIA under",
+     "value": 6.5,
+     "play": "MIA u6.5",
+     "odds": 196,
+     "units": 0.2,
+     "record": "24-84-2",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.338,
+      "edge": 0.162,
+      "odds": 196.0,
+      "status": "profitable",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
+   "model_home": 16.1
+  },
+  {
+   "id": 291017,
+   "game": "PHI @ ARI",
+   "away": "PHI",
+   "home": "ARI",
+   "start": "2026-12-06T21:05:00.000Z",
+   "kick_et": "Sun Dec 6, 4:05 PM ET",
+   "props": [
+    {
+     "player": "Zach Ertz",
+     "team": "PHI",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 1.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 2.2,
+     "best": {
+      "book": "Novig",
+      "line": 1.5,
+      "odds": 117,
+      "edge": 0.08,
+      "p": 0.541,
+      "stake": 42.74
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [
+      "Derek Carty: There is a value opportunity on Zach Ertz's receptions prop. THE BLITZ is projecting 2.06 receptions for him with a 57% chance that he exceeds 1.5 receptions. If you can get the over at +134 or better, there is some great value here. This play is good down to at least +103.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalytics.com/products"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": 117,
+       "edge": 0.08,
+       "p": 0.541,
+       "stake": 42.74
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 1.5,
+       "odds": 109,
+       "edge": 0.063,
+       "p": 0.541,
+       "stake": 45.87
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 1.5,
+       "odds": 114,
+       "edge": 0.074,
+       "p": 0.541,
+       "stake": 43.86
+      }
+     },
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    }
+   ],
+   "other_props": [],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "moneyline",
+     "side": "ARI",
+     "value": 200,
+     "play": "ARI +200",
+     "odds": 200,
+     "units": 0.5,
+     "record": "24-84-2",
+     "note": "",
+     "grade": {
+      "p": 0.359,
+      "be": 0.333,
+      "edge": 0.026,
+      "odds": 200.0,
+      "status": "profitable",
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has PHI by 4.0, so this side wins about 36% of the time (spread turned into a win chance).",
+      "model": -4.0
+     }
+    }
+   ],
+   "model_home": -4.0
+  },
+  {
+   "id": 291018,
+   "game": "BUF @ NE",
+   "away": "BUF",
+   "home": "NE",
+   "start": "2026-12-06T21:25:00.000Z",
+   "kick_et": "Sun Dec 6, 4:25 PM ET",
+   "props": [
+    {
+     "player": "James Cook",
+     "team": "BUF",
+     "stat": "rushing yards",
+     "side": "Over",
+     "expert_line": 91.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 107.5,
+     "best": {
+      "book": "Novig",
+      "line": 89.5,
+      "odds": -102,
+      "edge": 0.014,
+      "p": 0.519,
+      "stake": 51.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 89.5,
+       "odds": -102,
+       "edge": 0.014,
+       "p": 0.519,
+       "stake": 51.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 89.5,
+       "odds": -107,
+       "edge": 0.002,
+       "p": 0.519,
+       "stake": 53.5
+      },
+      "book": {
+       "book": "Fanatics",
+       "line": 90.5,
+       "odds": -110,
+       "edge": -0.01,
+       "p": 0.514,
+       "stake": 55.0
+      }
+     },
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
+     "player": "Rhamondre Stevenson",
+     "team": "NE",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 2.5,
+     "experts": [
+      "Action Pod NFL Picks (Action Network)",
+      "Brandon Anderson (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 3.1,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [
+      "Brandon Anderson: Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+      "Action Pod NFL Picks: @wheatonbrando https://youtu.be/f_wv7F0Xztw?is=o6-rXYX7zBRV_E28"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     }
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "R.Stevenson 40+ Receiving Yards Yes",
+     "odds": 525,
+     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.292,
+      "be": 0.16,
+      "edge": 0.132,
+      "odds": 525.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 29.8. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 39.5,
+      "type": "core_bet_type_530_1024_player_receiving_yards_milestones_40_or_more",
+      "pid": 166374,
+      "an_side": "noside",
+      "an_value": 40,
+      "name": "Rhamondre Stevenson",
+      "team": "NE"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "R.Stevenson 50+ Receiving Yards Yes",
+     "odds": 1011,
+     "note": "Brandon’s Playground Week 13 https://www.actionnetwork.com/nfl/nfl-week-13-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.197,
+      "be": 0.09,
+      "edge": 0.107,
+      "odds": 1011.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 29.8. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 49.5,
+      "type": "core_bet_type_530_1025_player_receiving_yards_milestones_50_or_more",
+      "pid": 166374,
+      "an_side": "noside",
+      "an_value": 50,
+      "name": "Rhamondre Stevenson",
+      "team": "NE"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Gilles Gallant",
+     "play": "J.Allen o0.5 Int",
+     "odds": 130,
+     "note": "NFL INT PICKS - W13",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    }
+   ],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "moneyline",
+     "side": "NE",
+     "value": 430,
+     "play": "NE +430",
+     "odds": 430,
+     "units": 0.25,
+     "record": "24-84-2",
+     "note": "",
+     "grade": {
+      "p": 0.219,
+      "be": 0.189,
+      "edge": 0.031,
+      "odds": 430.0,
+      "status": "profitable",
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has BUF by 8.6, so this side wins about 22% of the time (spread turned into a win chance).",
+      "model": -8.6
+     }
+    },
+    {
+     "src": "SportsLine",
+     "expert": "R.J. White",
+     "user": "",
+     "market": "teamtotal",
+     "side": "BUF over",
+     "value": 26.5,
+     "play": "Buffalo Over 26.5",
+     "odds": -119,
+     "units": "1",
+     "record": "11-7 in Last 18 NFL Team Props Picks",
+     "note": "The Bills have only crossed this number once in the last four games, but poor conditions suppressed both offenses against the Chiefs, and Buffalo stayed vanilla against the Dolphins the previous week while scoring 26. The third lower-scoring game came against a great Vikings defense where the Bills were in control the entire way. The Patriots defense has not been as formidable as expected, giving up 30+ in three of its last five games. The two good performances came against the Dolphins and a Ch",
+     "grade": {
+      "p": 0.5,
+      "be": 0.543,
+      "edge": -0.043,
+      "odds": -119.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
+   "model_home": -8.6
+  },
+  {
+   "id": 291019,
+   "game": "CAR @ MIN",
+   "away": "CAR",
+   "home": "MIN",
+   "start": "2026-12-06T21:25:00.000Z",
+   "kick_et": "Sun Dec 6, 4:25 PM ET",
+   "props": [
+    {
+     "player": "Jalen Coker",
+     "team": "CAR",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 3.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 3.5,
+     "best": {
+      "book": "Novig",
+      "line": 3.5,
+      "odds": -122,
+      "edge": -0.111,
+      "p": 0.439,
+      "stake": 61.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: THE BLITZ is forecasting 5.58 receptions for Jalen Coker.  The oddsmakers' implied projection is 4.21 receptions, so I believe there is some value here. If you take the over, you’d be projected to win 73% of the time resulting in a 32% ROI with expected value of $40.11 (based on a $100 wager). This play is good down to at least -176.\n\nLove THE BLITZ? Get all of Carty’s sports betting "
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 3.5,
+       "odds": -122,
+       "edge": -0.111,
+       "p": 0.439,
+       "stake": 61.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 3.5,
+       "odds": -131,
+       "edge": -0.128,
+       "p": 0.439,
+       "stake": 65.5
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 3.5,
+       "odds": -138,
+       "edge": -0.141,
+       "p": 0.439,
+       "stake": 69.0
+      }
+     }
+    },
+    {
+     "player": "Tommy Tremble",
+     "team": "CAR",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 2.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 1.8,
+     "best": {
+      "book": "Novig",
+      "line": 2.5,
+      "odds": 138,
+      "edge": -0.163,
+      "p": 0.257,
+      "stake": 36.23
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There is a value opportunity on Tommy Tremble's receptions prop. THE BLITZ is projecting 3.37 receptions for him with a 61% chance that he exceeds 2.5 receptions. If you can get the over at +144 or better, there is some great value here. This play is good down to at least -115.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://evanalytics.com/prod"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 2.5,
+       "odds": 138,
+       "edge": -0.163,
+       "p": 0.257,
+       "stake": 36.23
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 2.5,
+       "odds": 129,
+       "edge": -0.18,
+       "p": 0.257,
+       "stake": 38.76
+      },
+      "book": {
+       "book": "Fanatics",
+       "line": 2.5,
+       "odds": 130,
+       "edge": -0.178,
+       "p": 0.257,
+       "stake": 38.46
+      }
+     }
+    },
+    {
+     "player": "Justin Jefferson",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 84.5,
+     "experts": [
+      "Frank Ammirante (Action Network)",
+      "RoyalsProps (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 64.0,
+     "best": {
+      "book": "Novig",
+      "line": 83.5,
+      "odds": -104,
+      "edge": -0.283,
+      "p": 0.227,
+      "stake": 52.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 83.5,
+       "odds": -104,
+       "edge": -0.283,
+       "p": 0.227,
+       "stake": 52.0
+      },
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 82.5,
+       "odds": -113,
+       "edge": -0.296,
+       "p": 0.234,
+       "stake": 56.5
+      }
+     }
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "J.Addison Anytime TD Scorer Yes",
+     "odds": 210,
+     "note": "@GDAWG5000 https://www.youtube.com/live/yXsFvjHaloQ?is=VELbGxq5Dyv1sflQ",
+     "grade": {
+      "p": 0.163,
+      "be": 0.323,
+      "edge": -0.159,
+      "odds": 210.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.16 rush + rec TDs a game (weighted), opponent factor 0.88; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241831,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jordan Addison",
+      "team": "MIN"
+     }
+    }
+   ],
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "CAR",
+     "value": 7.0,
+     "play": "CAR +7",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.549,
+      "be": 0.524,
+      "edge": 0.025,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 4.0 points (grade B: its side covered 54.9% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": 3.0
+     },
+     "model_pick": true,
+     "tier": "B"
+    }
+   ],
+   "model_home": 3.0
   }
  ],
  "season": 2026,
@@ -1773,7 +2429,7 @@
  "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-01). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "tiers": {
   "A": 0.5489999999999999,
-  "B": 0.55,
+  "B": 0.5489999999999999,
   "C": 0.522,
   "D": 0.509
  },

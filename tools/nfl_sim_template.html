@@ -51,6 +51,7 @@ td .lg{margin-right:6px}
 .mx{display:inline-flex;align-items:center;gap:4px} .mx .at{color:var(--mute);font-size:12px;margin:0 2px} .mx .lg{margin:0}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:620px){.grid4{grid-template-columns:1fr}}
+.sf{font-size:.72em;font-weight:400;opacity:.7;letter-spacing:0;text-transform:none}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -59,12 +60,12 @@ td .lg{margin-right:6px}
 <header>
 <div class="eyebrow">NFL playoffs · from Week {{WEEK}} on · updated {{UPDATED}}</div>
 <h1>{{SEASON}} NFL Playoff Simulator</h1>
-<p class="lede">The bracket below is the "favorites win" path: each of the {{LEFT}} regular-season games left goes to the side your NFL model favors, then the NFL's seeding rules set the 14-team field. The tables give the odds when every game is left to chance. Rebuilt every time the NFL Team Grades refresh.</p>
+<p class="lede">The bracket below is the most common result in the simulation: each conference's seeds are the exact 1–7 seeding that came up most often when the {{LEFT}} regular-season games left were played out {{N}} times, and the highlighted winners are the most common full playoff result from those seeds in {{NB}} runs. The tables give the odds when every game is left to chance. Rebuilt every time the NFL Team Grades refresh.</p>
 </header>
 <section>
 <h2>Projected bracket</h2>
 {{BRACKET}}
-<p class="note">Percentages are each team's chance to win that game, from the model's grade gap plus the home team's home edge (the Super Bowl is neutral), turned into a win chance the way the NFL board does moneylines (results spread about 11.1 points). Highlighted teams are the favorites. Under each game: the model's projected spread and total (totals from your over/under model's scoring ratings, with no weather, QB or injury terms; January weather isn't in them). The top seed has a bye; after the wild-card round the top seed left hosts the lowest seed left.</p>
+<p class="note">Percentages are each team's chance to win that game, from the model's grade gap plus the home team's home edge (the Super Bowl is neutral), turned into a win chance the way the NFL board does moneylines (results spread about 11.1 points). Highlighted teams win in the most common playoff result, so a highlighted team can be the underdog in that game. Under each game: the model's projected spread and total (totals from your over/under model's scoring ratings, with no weather, QB or injury terms; January weather isn't in them). The top seed has a bye; after the wild-card round the top seed left hosts the lowest seed left.</p>
 </section>
 <section>
 <h2>Running this bracket</h2>

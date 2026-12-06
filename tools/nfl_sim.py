@@ -168,9 +168,12 @@ def seed(se):
 
 def pm(h, a, neutral=False, wk=None): return grw(TEAMS[h], wk) - grw(TEAMS[a], wk) + (0 if neutral else HE.get(TEAMS[h], 1.5))
 def pg(h, a, neutral=False, wk=None): return pwin(pm(h, a, neutral, wk))
-def playoffs(seeds, chalk=False, rr=None):
+def playoffs(seeds, chalk=False, rr=None, path=None):
     rr = rr or rng.random
-    play = lambda h, a, neu=False, wk=None: h if ((pg(h, a, neu, wk) >= .5) if chalk else (rr() < pg(h, a, neu, wk))) else a
+    def play(h, a, neu=False, wk=None):
+        w = h if ((pg(h, a, neu, wk) >= .5) if chalk else (rr() < pg(h, a, neu, wk))) else a
+        if path is not None: path.append(w)
+        return w
     reach = collections.defaultdict(set); champs = {}
     for cf, sd in seeds.items():
         rank = {t: i for i, t in enumerate(sd)}
@@ -183,25 +186,30 @@ def playoffs(seeds, chalk=False, rr=None):
 
 # ---- regular season + playoffs, N times ----
 R = rng.random((N, len(LG))) < P
+SEEDC = {'AFC': collections.Counter(), 'NFC': collections.Counter()}   # how often each exact 1-7 seeding comes up
 ST = {k: np.zeros((N, T), bool) for k in ('div', 'po', 'one', 'rdiv', 'conf', 'sb', 'ch')}; WINS = np.zeros((N, T))
 for i in range(N):
     res = FIXED.copy(); res[LEFTI] = R[i]; se = Season(res); WINS[i] = se.w
     sd = seed(se)
     for cf, x in sd.items():
+        SEEDC[cf][tuple(x)] += 1
         ST['one'][i, x[0]] = 1; ST['po'][i, x] = 1; ST['div'][i, x[:4]] = 1
     reach, ch = playoffs(sd)
     ST['rdiv'][i, list(reach['div'])] = 1; ST['conf'][i, list(reach['conf'])] = 1; ST['sb'][i, list(reach['sb'])] = 1; ST['ch'][i, ch] = 1
 M = {k: v.mean(0) for k, v in ST.items()}; PW = WINS.mean(0)
-# "favorites win" season and bracket
-res = FIXED.copy(); res[LEFTI] = P >= .5; CHALK = seed(Season(res))
-NB = 200000; BR = {k: collections.Counter() for k in ('div', 'conf', 'sb', 'ch')}
+# projected bracket: each conference's most common exact seeding in the simulation, then the most common playoff result from it
+CHALK = {}; SEEDF = {}
+for cf in ('AFC', 'NFC'):
+    tup, c = SEEDC[cf].most_common(1)[0]; CHALK[cf] = list(tup); SEEDF[cf] = c / N
+NB = 200000; BR = {k: collections.Counter() for k in ('div', 'conf', 'sb', 'ch')}; PATHC = collections.Counter()
 U = rng.random((NB, 13));
 for i in range(NB):
-    it = iter(U[i]); reach, ch = playoffs(CHALK, rr=lambda: next(it))
+    it = iter(U[i]); pth = []; reach, ch = playoffs(CHALK, rr=lambda: next(it), path=pth)
     for k in ('div', 'conf', 'sb'):
         for t in reach[k]: BR[k][t] += 1
-    BR['ch'][ch] += 1
-REACH_CH, CH_CH = playoffs(CHALK, chalk=True)
+    BR['ch'][ch] += 1; PATHC[tuple(pth)] += 1
+MPATH, MPC = PATHC.most_common(1)[0]; MPF = MPC / NB   # game winners in order: AFC wc x3, div x2, conf; NFC same; Super Bowl
+WIN = {'AFC': iter(MPATH[0:6]), 'NFC': iter(MPATH[6:12])}
 
 # ---- page ----
 e = html.escape
@@ -230,25 +238,25 @@ def rec(t):
 REC = {t: rec(t) for t in TEAMS}
 def bar(v, txt): return f'<span class="bar" style="--v:{min(100, v * 100):.1f}"></span>{txt}'
 
-def gm(label, h, a, sh, sa, neutral=False, bye=False, wk=None):
+def gm(label, h, a, sh, sa, neutral=False, bye=False, wk=None, win=None):
     if bye: return f'<div class="gm bye"><div class="gl">Bye</div><div class="tm w"><span class="sd">1</span>{lg(TEAMS[h])}<span class="nm">{NAME[TEAMS[h]]}</span><span class="pc">bye</span></div></div>'
     p = pg(h, a, neutral, wk); H, A = TEAMS[h], TEAMS[a]; m = pm(h, a, neutral, wk)
     row = lambda t, sdn, q, w: f'<div class="tm{" w" if w else ""}"><span class="sd">{sdn}</span>{lg(t)}<span class="nm">{NAME[t]}</span><span class="pc">{q * 100:.0f}%</span></div>'
-    return (f'<div class="gm"><div class="gl">{label}</div>{row(H, sh, p, p >= .5)}{row(A, sa, 1 - p, p < .5)}'
+    hw = (p >= .5) if win is None else (win == h)
+    return (f'<div class="gm"><div class="gl">{label}</div>{row(H, sh, p, hw)}{row(A, sa, 1 - p, not hw)}'
             f'<div class="ln">{spread(H, A, m)} · O/U {tot(proj_total(H, A))}</div></div>')
 
 def conf_bracket(cf):
-    sd = CHALK[cf]; rank = {t: i for i, t in enumerate(sd)}; sn = lambda t: rank[t] + 1
+    sd = CHALK[cf]; rank = {t: i for i, t in enumerate(sd)}; sn = lambda t: rank[t] + 1; W = WIN[cf]
     c1 = [gm('', sd[0], None, 1, 0, bye=True)]; alive = [sd[0]]
     for i in (1, 2, 3):
-        h, a = sd[i], sd[7 - i]; c1.append(gm(f'Wild card · at {NAME[TEAMS[h]]}', h, a, i + 1, 8 - i, wk=PO_WK['wc'])); alive.append(h if pg(h, a, False, PO_WK['wc']) >= .5 else a)
+        h, a = sd[i], sd[7 - i]; w = next(W); c1.append(gm(f'Wild card · at {NAME[TEAMS[h]]}', h, a, i + 1, 8 - i, wk=PO_WK['wc'], win=w)); alive.append(w)
     alive.sort(key=rank.get); c2 = []; nxt = []
     for h, a in ((alive[0], alive[3]), (alive[1], alive[2])):
-        c2.append(gm(f'Divisional · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['div'])); nxt.append(h if pg(h, a, False, PO_WK['div']) >= .5 else a)
+        w = next(W); c2.append(gm(f'Divisional · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['div'], win=w)); nxt.append(w)
     h, a = sorted(nxt, key=rank.get)
-    c3 = [gm(f'{cf} Championship · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['conf'])]
-    win = h if pg(h, a, False, PO_WK['conf']) >= .5 else a
-    return (f'<div class="conf"><div class="ch">{cf}</div><div class="bk"><div class="col">{"".join(c1)}</div><div class="col">{"".join(c2)}</div>'
+    win = next(W); c3 = [gm(f'{cf} Championship · at {NAME[TEAMS[h]]}', h, a, sn(h), sn(a), wk=PO_WK['conf'], win=win)]
+    return (f'<div class="conf"><div class="ch">{cf} <span class="sf">this seeding: {100 * SEEDF[cf]:.1f}% of runs</span></div><div class="bk"><div class="col">{"".join(c1)}</div><div class="col">{"".join(c2)}</div>'
             f'<div class="col">{"".join(c3)}</div></div></div>'), win, sn(win)
 
 ba, wa, sa = conf_bracket('AFC'); bn, wn, sn_ = conf_bracket('NFC')
@@ -257,10 +265,10 @@ def roman(x):
     for v, r in ((50, 'L'), (40, 'XL'), (10, 'X'), (9, 'IX'), (5, 'V'), (4, 'IV'), (1, 'I')):
         while x >= v: out += r; x -= v
     return out
-sb = gm(f'Super Bowl {roman(SEASON - 1965)} · neutral site', wa, wn, sa, sn_, neutral=True, wk=PO_WK['sb'])
-champ = wa if pg(wa, wn, True, PO_WK['sb']) >= .5 else wn
+champ = MPATH[12]
+sb = gm(f'Super Bowl {roman(SEASON - 1965)} · neutral site', wa, wn, sa, sn_, neutral=True, wk=PO_WK['sb'], win=champ)
 bracket = (f'<div class="bkwrap">{ba}{bn}<div class="sbx">{sb}<div class="champ">Projected champion<br><b>{NAME[TEAMS[champ]]}</b> · wins it all '
-           f'{100 * BR["ch"][champ] / NB:.1f}%</div></div></div>')
+           f'{100 * BR["ch"][champ] / NB:.1f}%<br><span class="sf">this exact playoff result: {100 * MPF:.2f}% of runs</span></div></div></div>')
 
 rows = []
 for cf in ('AFC', 'NFC'):

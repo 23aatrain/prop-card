@@ -518,20 +518,21 @@ function openK(team, keep){
 function drawCommittee(){
   if (!K || !$('#kTable')) return;
   const b = K.fit.backtest;
-  $('#kTiles').innerHTML = tile(`${b.top12}/12`, 'Top-12 teams matched per season') + tile(`${b.miss}`, 'Avg spots off (top 25)') + tile(`${b.s_miss}`, 'Spots off using strength only') + tile(K.fit.seasons.length, 'Seasons in the backtest');
+  $('#kTiles').innerHTML = tile(`${b.top12}/12`, 'Top-12 teams matched per season') + tile(`${b.miss}`, 'Avg spots off (top 25)') + (b.r_miss != null ? tile(`${b.r_miss}`, 'Spots off without its last ranking') : '') + tile(`${b.s_miss}`, 'Spots off using strength only') + tile(K.fit.seasons.length, 'Seasons in the backtest');
   const mw = Math.max(...K.weights.map(w => Math.abs(w.w)));
   $('#kWeights').innerHTML = [...K.weights].sort((a, b) => Math.abs(b.w) - Math.abs(a.w)).map(w => wbar(w.label, w.w, mw, v => (v > 0 ? '+' : '') + v.toFixed(2))).join('');
-  const rows = K.teams.filter(r => r.rank <= 30 || r.cfp || r.ccg).map(r => ({...r, rec: `${r.W}-${r.L}`, diff: r.grade_rank != null ? r.grade_rank - r.rank : null, tt: r.ccg ? (r.ccg.win ?? 99) : 999}));
+  const rows = K.teams.filter(r => r.rank <= 30 || r.cfp || r.ccg).map(r => ({...r, rec: `${r.W}-${r.L}`, diff: r.grade_rank != null ? (K.cfp_final && r.cfp ? r.grade_rank - r.cfp : r.grade_rank - r.rank) : null, tt: r.ccg ? (r.ccg.win ?? 99) : 999, cfps: r.cfp ?? 99}));
   $('#kCount').textContent = `${rows.length} teams · results through ${K.through} · tap a team to see why`;
   table($('#kTable'), [
-    {k:'rank',h:'#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'rec',h:'Rec'},
+    ...(K.cfp_final ? [{k:'cfps',h:'Final CFP',n:1,f:r=>r.cfp ? `<b>${r.cfp}</b>` : '<span class="hint">—</span>'}] : []),
+    {k:'rank',h:K.cfp_final ? 'Model #' : '#',n:1}, {k:'team',h:'Team',t:1,f:r=>`<b>${tm(r.team)}</b>`}, {k:'rec',h:'Rec'},
     {k:'score',h:'Résumé',n:1,f:r=>`<b>${r.score.toFixed(1)}</b>`},
-    {k:'cfp',h:`CFP ${K.cfp_date}`,n:1,f:r=>r.cfp ?? '<span class="hint">—</span>'},
+    ...(K.cfp_final ? [] : [{k:'cfp',h:`CFP ${K.cfp_date}`,n:1,f:r=>r.cfp ?? '<span class="hint">—</span>'}]),
     {k:'grade_rank',h:'Grade #',n:1,f:r=>r.grade_rank ?? ''},
     {k:'diff',h:'Committee vs grade',n:1,f:r=>r.diff == null || r.diff === 0 ? '' : `<span class="diffchip ${r.diff>0?'up':'down'}">${r.diff>0?'▲ '+r.diff:'▼ '+(-r.diff)}</span>`},
     {k:'tt',h:'Title game',w:1,f:r=>ttTxt(r.ccg)}
-  ], rows, 'rank', false, 'team', () => { if (OPEN_K) openK(OPEN_K, true); });
-  $('#kNote').innerHTML = `▲ = the committee should rank the team higher than your grades do; ▼ = lower. Résumé = 50 + the team's score (higher is better). Team strength here is the committee model's own margin-based rating, not your grade, so it is the same in every season of the backtest. Quality wins and bad losses use that strength rank. Title game: where the team would land if it wins or loses (by a touchdown) with the other title games still unplayed. Backtest: fit on all seasons but one, then rank the one left out, 2014–2025; ${b.top12} of the committee's top 12 matched on average and ${b.top25} of its top 25, vs ${b.s_top12} and ${b.s_top25} ranking by strength alone. Updated ${new Date(K.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET.`;
+  ], rows, K.cfp_final ? 'cfps' : 'rank', false, 'team', () => { if (OPEN_K) openK(OPEN_K, true); });
+  $('#kNote').innerHTML = (K.cfp_final ? `Listed in the committee's final order; Model # is where this model had them, and ▲/▼ compare the final ranking with your grades. ` : '') + `▲ = the committee should rank the team higher than your grades do; ▼ = lower. Résumé = 50 + the team's score (higher is better). Team strength here is the committee model's own margin-based rating, not your grade, so it is the same in every season of the backtest. Quality wins and bad losses use that strength rank. Title game: where the team would land if it wins or loses (by a touchdown) with the other title games still unplayed. The committee's previous ranking counts too, because it rarely reorders teams it already has ranked: the one before the title games (${esc(K.prev_date || 'latest')}). Backtest: fit on all seasons but one, then rank the one left out, 2014–2025; ${b.top12} of the committee's top 12 matched on average and ${b.top25} of its top 25, vs ${b.s_top12} and ${b.s_top25} ranking by strength alone${b.r_miss != null ? `; without the previous ranking it was ${b.r_top25} of 25 and ${b.r_miss} spots off on average` : ''}. Updated ${new Date(K.updated).toLocaleString('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} ET.`;
 }
 
 // ---------- matchup calculator ----------

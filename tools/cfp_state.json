@@ -1,5 +1,5 @@
 {
- "_about": "Inputs for tools/cfp_sim.py. ranking = the latest CFP committee top 25 in order. ccg = conference title games already set (team names as in the cfbfastR schedule). bracket = the 12 seeds in order once the committee releases the final bracket (leave [] until then). Update this file when a new CFP ranking comes out, title-game spots are clinched, or the bracket is set.",
+ "_about": "Inputs for tools/cfp_sim.py. ranking = the latest CFP committee top 25 in order. ccg = conference title games already set (team names as in the cfbfastR schedule). bracket = the 12 seeds in order once the committee releases the final bracket (leave [] until then). Update this file when a new CFP ranking comes out, title-game spots are clinched, or the bracket is set. pre_title_ranking = the committee's last ranking before the conference title games (the committee view's 'previous ranking' input; Dec 1 2026). final_ranking = the committee's final top 25 once released (leave [] until then); the committee view then lists that order first.",
  "ranking_date": "Dec. 1",
  "ranking": [
   "Georgia",
@@ -70,5 +70,34 @@
    "North Texas"
   ]
  },
- "bracket": []
+ "bracket": [],
+ "pre_title_ranking": [
+  "Georgia",
+  "Utah",
+  "Texas",
+  "Notre Dame",
+  "Tennessee",
+  "Miami",
+  "Wake Forest",
+  "BYU",
+  "Texas Tech",
+  "Iowa",
+  "Indiana",
+  "USC",
+  "Alabama",
+  "UCLA",
+  "Oklahoma",
+  "Arizona",
+  "Oregon",
+  "Houston",
+  "Florida",
+  "Ohio State",
+  "Ole Miss",
+  "Washington",
+  "Auburn",
+  "Kentucky",
+  "Wisconsin"
+ ],
+ "final_ranking": [],
+ "pre_title_date": "Dec. 1"
 }

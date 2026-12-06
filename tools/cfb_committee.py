@@ -22,12 +22,13 @@ import numpy as np, pandas as pd
 
 FIX = {'Miami (FL)': 'Miami', 'Appalachian State': 'App State'}
 P4 = {'SEC', 'Big Ten', 'Big 12', 'ACC'}
-FEATS = ['W', 'L', 'pr', 'sos', 'q10', 'q25', 'q50', 'bad', 'p4']
+FEATS = ['W', 'L', 'pr', 'sos', 'q10', 'q25', 'q50', 'bad', 'p4', 'prev']
 LABEL = {'W': 'Wins', 'L': 'Losses', 'pr': 'Team strength (eye test)', 'sos': 'Schedule strength',
          'q10': 'Wins over top-10 teams', 'q25': 'Wins over teams ranked 11-25', 'q50': 'Wins over teams ranked 26-50',
-         'bad': 'Bad losses (to a team outside the top 60 or FCS)', 'p4': 'Power-conference team (or Notre Dame)'}
+         'bad': 'Bad losses (to a team outside the top 60 or FCS)', 'p4': 'Power-conference team (or Notre Dame)',
+         'prev': "Committee's previous ranking (it rarely reorders teams)"}
 
-def features(s, y):
+def features(s, y, prev=None):
     s = s[(s.season_type == 'regular') & (s.completed == True) & s.home_points.notna() & s.away_points.notna()].copy()
     fbs = set(s.loc[s.home_division == 'fbs', 'home_team']) | set(s.loc[s.away_division == 'fbs', 'away_team'])
     conf = dict(zip(s.home_team, s.home_conference)) | dict(zip(s.away_team, s.away_conference))
@@ -53,6 +54,8 @@ def features(s, y):
             q50=sum(m > 0 and 25 < rk(o) <= 50 for o, m in res), bad=sum(m < 0 and rk(o) > 60 for o, m in res),
             p4=int(c in P4 or (c == 'Pac-12' and y <= 2023) or t == 'Notre Dame')))
     d = pd.DataFrame(rows).set_index('team')
+    pr_ = {FIX.get(t, t): i + 1 for i, t in enumerate(prev or [])}
+    d['prev'] = [max(0, 26 - pr_.get(t, 26)) for t in d.index]  # 25 for #1 down to 1 for #25, 0 unranked
     d['sosrk'] = d.sos.rank(ascending=False, method='min').astype(int)
     return d
 
@@ -80,17 +83,19 @@ def scores(d, coef): return pd.Series(z(d, pool(d)).values @ coef, d.index).sort
 
 def do_fit(sdir, out):
     hist = {int(k): [FIX.get(t, t) for t in v] for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'cfb_committee_history.json'))).items() if k.isdigit()}
-    data = {y: features(pd.read_csv(f'{sdir}/cfb_schedules_{y}.csv'), y) for y in hist}
+    prev = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(__file__), 'cfb_committee_prev_history.json'))).items() if k.isdigit()}
+    data = {y: features(pd.read_csv(f'{sdir}/cfb_schedules_{y}.csv'), y, prev[y]) for y in hist}
     bt = []
     for y in hist:
         c = fitc(data, hist, [x for x in hist if x != y]); a = hist[y]
         p = list(scores(data[y], c).index); q = list(data[y].sort_values('prk').index)
+        C0 = FEATS[:]; FEATS[:] = [x for x in C0 if x != 'prev']; c2 = fitc(data, hist, [x for x in hist if x != y]); r = list(scores(data[y], c2).index); FEATS[:] = C0
         f = lambda p: (len(set(p[:12]) & set(a[:12])), len(set(p[:25]) & set(a[:25])), float(np.mean([abs(p.index(t) - i) for i, t in enumerate(a)])))
-        bt.append(dict(season=y, model=f(p), strength_only=f(q)))
+        bt.append(dict(season=y, model=f(p), strength_only=f(q), resume_only=f(r)))
     coef = fitc(data, hist, list(hist))
-    m = np.array([b['model'] for b in bt]).mean(0); s = np.array([b['strength_only'] for b in bt]).mean(0)
+    m = np.array([b['model'] for b in bt]).mean(0); s = np.array([b['strength_only'] for b in bt]).mean(0); r = np.array([b['resume_only'] for b in bt]).mean(0)
     json.dump(dict(built=str(datetime.date.today()), seasons=sorted(hist), feats=FEATS, coef=[round(float(x), 4) for x in coef],
-        backtest=dict(top12=round(m[0], 1), top25=round(m[1], 1), miss=round(m[2], 1), s_top12=round(s[0], 1), s_top25=round(s[1], 1), s_miss=round(s[2], 1)),
+        backtest=dict(top12=round(m[0], 1), top25=round(m[1], 1), miss=round(m[2], 1), s_top12=round(s[0], 1), s_top25=round(s[1], 1), s_miss=round(s[2], 1), r_top25=round(r[1], 1), r_miss=round(r[2], 1)),
         by_season=bt), open(out, 'w'), indent=1)
     print(json.dumps(dict(zip(FEATS, coef.round(2)))), m.round(2), s.round(2))
 
@@ -120,8 +125,10 @@ def do_build(spath, gpath, state, fitp, out):
     full = pd.read_csv(spath); y = int(full.season.max()); F = json.load(open(fitp)); coef = np.array(F['coef'])
     full['completed'] = full.completed.astype(object); full = espn_fill(full)
     assert F['feats'] == FEATS
-    d = features(full, y); sc = scores(d, coef); rank = {t: i + 1 for i, t in enumerate(sc.index)}
-    Z = z(d, pool(d)); st = json.load(open(state)); crk = {t: i + 1 for i, t in enumerate(st.get('ranking', []))}
+    st = json.load(open(state)); prev = st.get('pre_title_ranking') or st.get('ranking', [])
+    final = st.get('final_ranking') or []
+    d = features(full, y, prev); sc = scores(d, coef); rank = {t: i + 1 for i, t in enumerate(sc.index)}
+    Z = z(d, pool(d)); crk = {t: i + 1 for i, t in enumerate(final or st.get('ranking', []))}
     g = pd.read_csv(gpath).set_index('team'); grk = g['rank'].to_dict()
     # conference title games not played yet: rank if each side wins (by 7)
     done = full[(full.completed == True)]
@@ -132,7 +139,7 @@ def do_build(spath, gpath, state, fitp, out):
         for win in (gm.home_team, gm.away_team):
             x = full.copy(); i = gm.name
             x.loc[i, 'completed'] = True; x.loc[i, 'home_points'] = 31 if win == gm.home_team else 24; x.loc[i, 'away_points'] = 24 if win == gm.home_team else 31
-            r = {t: k + 1 for k, t in enumerate(scores(features(x, y), coef).index)}
+            r = {t: k + 1 for k, t in enumerate(scores(features(x, y, prev), coef).index)}
             lose = gm.away_team if win == gm.home_team else gm.home_team
             ccg.setdefault(win, {'opp': lose, 'game': gm.notes if isinstance(gm.notes, str) else 'Conference title game', 'start': gm.start_date})['win'] = r[win]
             ccg.setdefault(lose, {'opp': win, 'game': gm.notes if isinstance(gm.notes, str) else 'Conference title game', 'start': gm.start_date})['lose'] = r[lose]
@@ -146,7 +153,7 @@ def do_build(spath, gpath, state, fitp, out):
             parts={k: round(4 * float(coef[j] * Z.loc[t, k]), 1) for j, k in enumerate(FEATS)}, ccg=ccg.get(t)))
     last = done[done.home_points.notna()].start_date.max()
     json.dump(dict(updated=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='minutes'), season=y, through=str(last)[:10],
-        cfp_date=st.get('ranking_date', ''), fit=dict(seasons=F['seasons'], backtest=F['backtest']),
+        cfp_date='Final' if final else st.get('ranking_date', ''), cfp_final=bool(final), prev_date=st.get('pre_title_date', st.get('ranking_date', '')), fit=dict(seasons=F['seasons'], backtest=F['backtest']),
         weights=[dict(k=k, label=LABEL[k], w=round(float(c), 2)) for k, c in zip(FEATS, coef)], teams=teams), open(out, 'w'), separators=(',', ':'))
     print('built', out, len(teams), 'teams; title games pending:', len(pend))
 

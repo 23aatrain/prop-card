@@ -68,5 +68,14 @@
   "stretched_model_loso": "model x1.4-1.6 (fit leaving each season out) went 38-19 on gaps of 3+ vs the close in CCG/CFP/NY6 games",
   "caveat": "pattern found by searching several cuts; 36 bets; plausible reason (best teams play full strength, no lookahead) but unproven",
   "action": "Discord alert, 1 unit, CFP favorites of 7+ (tools/cfb_optout_alerts.py); conference title games noted for next season"
+ },
+ "bowl_absences_totals": {
+  "built": "2026-12-07",
+  "games": "134 bowls + CFP 2023-25 with closing totals (2021-22 closing totals not in the free data; no opening totals)",
+  "raw_effect_vs_season_scoring": "per full offensive share -4.1 pts (t -0.7), per defensive share -4.8 (t -0.9), per starting QB out -0.2 (t -0.1): none significant",
+  "market_close_vs_season_scoring": "closing totals sit 2.4 pts lower per starting QB out (t -4.0) and 2.8 per offensive share (t -2.1): the market lowers them",
+  "actual_minus_close": "no absence measure predicts the result vs the close (all |t| < 0.8)",
+  "unders_at_close": "offensive share 0.5+: 19-17; both starting QBs out: 1-5; by season at share 0.25+: 11-12, 13-13, 13-11",
+  "verdict": "no adjustment: absences don't show up in bowl totals beyond what the close prices, so the Line Shop leaves model totals unchanged and there is no totals bet"
  }
 }

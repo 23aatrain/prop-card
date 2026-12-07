@@ -1187,7 +1187,7 @@ function flipModel(m){ const o = m.optout; return Object.assign({}, m, { away: m
 // current; the GitHub opt-out workflow values those absences every 10 minutes (tools/cfb_optouts.py: 7.0 x rush+rec share + 5.2 x
 // tackle share + 3.8 for the main QB; how far 2024-25 bowl lines moved for them) and publishes them per game in state.json on the
 // cfb-optout-data branch. Model spread += home points - away points (a team missing players gets less favored). A QB the weekly
-// model already took 4 points off for (qb_out) isn't counted again. Totals aren't changed (no backtested total effect).
+// model already took 4 points off for (qb_out) isn't counted again. Totals aren't changed: tools/research/cfb_bowl_absences_totals.py (Dec 7 2026) found no total effect beyond the close.
 let OPTOUT = null;
 async function loadOptouts(){
   if (OPTOUT) return OPTOUT;
@@ -1204,6 +1204,29 @@ function optAdjust(m){
   return Object.assign({}, m, { model_home_base: m.model_home, model_home: +(m.model_home + net).toFixed(1),
     proj_home: m.proj_home == null ? m.proj_home : +(m.proj_home - net / 2).toFixed(1), proj_away: m.proj_away == null ? m.proj_away : +(m.proj_away + net / 2).toFixed(1),
     optout: { home: x.home, away: x.away, ph, pa, net } });
+}
+// Dec 7 2026 (Aidan): list the opt-outs on the game cards too (games list tag + game view), including players who weren't
+// regulars (0 pts). Names come from the same feed; keyed by the schedule's away|home, either order.
+function optEntry(m){ const G = OPTOUT && OPTOUT.games; if (!G || !m) return null;
+  const k = G[m.away + '|' + m.home]; if (k) return { away: k.away, home: k.home };
+  const r = G[m.home + '|' + m.away]; return r ? { away: r.home, home: r.away } : null; }
+const optNames = e => e ? [e.counted, e.not_regulars].filter(x => x && x !== 'nan').join(', ').split(', ').filter(Boolean) : [];
+function optTag(g, m){
+  const x = optEntry(m); if (!x) return '';
+  const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const part = (t, e) => { const n = optNames(e); if (!n.length) return ''; const last = n.map(v => v.split(' ').filter(w => !/^(jr\.?|sr\.?|ii|iii|iv)$/i.test(w)).slice(-1)[0]);
+    const p = parseFloat(e.est_points) || 0;
+    return `${esc(t.abbr)} ${esc(last.slice(0, 3).join(', '))}${n.length > 3 ? ' +' + (n.length - 3) : ''}${p ? ' (' + p.toFixed(1) + ')' : ''}`; };
+  const txt = [part(away, x.away), part(home, x.home)].filter(Boolean).join(' · '); if (!txt) return '';
+  const full = [[away, x.away], [home, x.home]].map(([t, e]) => optNames(e).length ? t.display_name + ': ' + optNames(e).join(', ') : '').filter(Boolean).join('; ');
+  return `<span class="tag" title="Out: ${esc(full)} (points = how far the line should move)">Out: ${txt}</span>`;
+}
+function optList(g, m){
+  if (m.optout) return '';                              // optoutNote already lists them with the line move
+  const x = optEntry(m); if (!x) return '';
+  const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const who = [[away, x.away], [home, x.home]].map(([t, e]) => optNames(e).length ? `${esc(t.display_name)}: ${esc(optNames(e).join(', '))}` : '').filter(Boolean).join('; ');
+  return who ? `<p class="hint mt-foot"><b>Opt-outs:</b> ${who}. Not regulars this season, so 0 pts and no change to the model line.</p>` : '';
 }
 function optoutNote(g, m){
   const o = m.optout; if (!o) return '';
@@ -1259,7 +1282,7 @@ function modelGame(g, m, league){
     html += `<table class="mt mt-tt"><thead><tr><th>Team totals</th><th>${tp.how === 'model' ? 'Model' : 'Projected'}</th><th>Now</th><th>Lean</th></tr></thead><tbody>${tr(away, tp.away)}${tr(home, tp.home)}</tbody></table>` +
       (tp.how === 'model' ? '' : `<p class="hint mt-foot">Projected from the ${esc(tp.how)}.</p>`);
   }
-  html += optoutNote(g, m);
+  html += optoutNote(g, m) + optList(g, m);
   if (m.home_field != null) html += `<p class="hint mt-foot">${m.home_field ? `Home field in the model spread: ${m.home_field} points for ${esc(home.display_name)} (league home edge, travel, time zones, byes, surface and divisional games).` : 'Neutral site: no home field in the model spread.'}</p>`;
   if (m.home_qb || m.away_qb) html += `<p class="hint mt-foot">QBs in the model: ${esc(m.away_qb||'?')} (${esc(away.abbr)}) at ${esc(m.home_qb||'?')} (${esc(home.abbr)})</p>`;
   return html;
@@ -1733,7 +1756,8 @@ async function renderGames(){
         // Nov 28 2026: grade A-C shown on the games list (D = no edge, left off)
         const sgr = capGrade(betGrade(lg, 'spread', sg, c.home), m), tgr = betGrade(lg, 'total', tg);
         if (sgr && sgr !== 'D') tags.push(`<span class="tag${sgr === 'A' || sgr === 'B' ? ' good' : ''}">Spread ${grChip(sgr)}gap ${sg.toFixed(1)}</span>`);
-        if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`); }
+        if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`);
+        if (lg === 'ncaaf'){ const ot = optTag(g, m); if (ot) tags.push(ot); } }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)
       const legsHere = p => /^Parlay/i.test(p.text) ? p.text.replace(/^Parlay:\s*/i, '').split(' + ').filter(l => { const nm = l.replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, ''); return placedIs(a, nm, lg) || placedIs(h, nm, lg); }) : null;
       const teamOfP = p => { const lgs = legsHere(p); const nm = p.side || (lgs && lgs.length ? lgs[0].replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, '') : '');

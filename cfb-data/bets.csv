@@ -1,6 +1,2 @@
 matchup,away,home,grade,side,line,bet,market,stats_model,gap,sportsline,sportsline_agrees,qb_note,raw_grade,kind,rule
-UCLA at Indiana,UCLA,Indiana,D,UCLA,14.0,UCLA +14,Indiana -14,Indiana -11.6,2.4,Indiana -13,No,,D,conf title,
-Toledo at Buffalo,Toledo,Buffalo,D,Buffalo,7.5,Buffalo +7.5,Buffalo +7.5,Buffalo +5.3,2.2,Buffalo +8,No,,D,conf title,
-North Texas at UTSA,North Texas,UTSA,D,North Texas,4.5,North Texas +4.5,UTSA -4.5,UTSA -3,1.5,UTSA -4,No,,D,conf title,
-Wake Forest at Miami,Wake Forest,Miami,D,Wake Forest,3.0,Wake Forest +3,Miami -3,Miami -2.2,0.8,Miami -4,No,,D,conf title,
-Texas at Georgia,Texas,Georgia,D,Texas,8.5,Texas +8.5,Georgia -8.5,Georgia -7.9,0.6,Georgia -10,No,,D,conf title,
+Navy at Army,Navy,Army,D,Navy,1.5,Navy +1.5,Army -1.5,Army +0.6,2.1,Army -3,No,,D,regular,

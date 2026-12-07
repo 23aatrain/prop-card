@@ -186,6 +186,15 @@ def price_venues(B, AN, bands, nvf, kf=None):
                 if alt:
                     bk = top(alt); bk['alt'] = True
             p['venues'] = dict(novig=top([o for o in ok if o['book'] == 'Novig']), kalshi=top([o for o in ok if o['book'] == 'Kalshi']), book=bk)
+            # Dec 7 2026 (Aidan: Fanatics-only and bet365-only copies of the site, like aatrain-novig): the model's win chance at every
+            # half-point line inside the 5% window, so those copies can price each prop at their one book's line in the browser.
+            # Not read by this site's pages.
+            if proj is not None:
+                w = YARD_PCT * abs(el); pl = []
+                for k in range(math.ceil((el - w) * 2 - 1e-9), math.floor((el + w) * 2 + 1e-9) + 1):
+                    po = p_over(bands, sb, proj, k / 2)
+                    if po is not None: pl.append([k / 2, round(1 - po if under else po, 4)])
+                p['p_lines'] = pl
             old = p.get('best'); nb = top(ok)
             if (old or {}).get('odds') != (nb or {}).get('odds') or (old or {}).get('book') != (nb or {}).get('book'): moved += 1
             p['best'] = nb; p['price_ok'] = bool(nb)

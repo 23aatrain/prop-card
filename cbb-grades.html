@@ -5,7 +5,8 @@
 // POTENTIAL BETS PAGE (Aidan, Dec 5 2026: "move Future edges, Totals, and tracked overs to a new page similar to how it is for CFB This Week"):
 // cbb-bets.html loads this same file with data-view="bets", so the morning run still updates one page. Here (data-view unset) the
 // Future edges section is hidden; old links to cbb-grades.html#edges go to the new page.
-if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(location.hash==='#edges')location.replace('cbb-bets.html')}
+// Dec 7 2026 (Aidan: "move this to potential bets"): Upcoming games: model lines moved to Potential bets too.
+if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(location.hash==='#edges')location.replace('cbb-bets.html');if(location.hash==='#slate')location.replace('cbb-bets.html#slate')}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
@@ -103,15 +104,15 @@ html{scroll-padding-top:20px}
 @media(min-width:1000px){#edges .wrap{max-width:min(1680px,100%)}#edges th,#edges td{white-space:normal;vertical-align:top}#edges td:first-child{min-width:84px}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13px}th,td{padding:7px 6px}.hide-s{display:none}.rows .row{grid-template-columns:44px minmax(0,1fr) 56px 60px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .5s}}
-html[data-view=grades] #edges{display:none}
-html[data-view=bets] :is(#slate,#grades,#backtest,#analysts,#method,.board,#kpis,header .nav){display:none}
+html[data-view=grades] :is(#edges,#slate){display:none}
+html[data-view=bets] :is(#grades,#backtest,#analysts,#method,.board,#kpis,header .nav){display:none}
 html[data-view=bets] #edges{padding-top:clamp(18px,3vw,32px)}
 /* PHONE POLISH for the Potential bets page (Aidan, Dec 7 2026: "make this look better on mobile"): tracked overs become cards with
    Close / Final / Result on one line, each card is its own tile, the header band is shorter and section spacing is tighter. */
 @media(max-width:600px){
  html[data-view=bets] header.top{padding-top:20px;padding-bottom:18px}
  html[data-view=bets] h1{font-size:34px}
- html[data-view=bets] #edges h2{font-size:26px}
+ html[data-view=bets] :is(#edges,#slate) h2{font-size:26px}
  html[data-view=bets] #edges h3{font-size:19px;margin-top:26px!important}
  html[data-view=bets] #edges .scroll{border:0;background:none;overflow:visible}
  html[data-view=bets] table.stack tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
@@ -164,6 +165,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <header class="band top"><div class="wrap">
 <div class="eyebrow" id="peyebrow">College basketball · Team grades</div>
 <h1 id="ptitle">CBB Team Grades</h1>
+<script>if(document.documentElement.dataset.view==='bets'&&location.hash==='#slate')addEventListener('load',()=>setTimeout(()=>document.getElementById('slate')?.scrollIntoView(),400));</script>
 <script>if(document.documentElement.dataset.view==='bets'){document.getElementById('ptitle').textContent='Potential bets';document.getElementById('peyebrow').textContent='College basketball · Potential bets'}</script>
 <p class="mut" id="asof"></p>
 <div class="board" aria-label="Matchup scoreboard">
@@ -175,7 +177,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
  <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
 </div>
 <div class="kpis" id="kpis"></div>
-<nav class="nav"><a href="#slate">Upcoming games</a><a href="#grades">All 365 grades</a><a href="#backtest">Backtest</a><a href="#analysts">Analysts</a><a href="#method">How it works</a></nav>
+<nav class="nav"><a href="cbb-bets.html#slate">Upcoming games</a><a href="#grades">All 365 grades</a><a href="#backtest">Backtest</a><a href="#analysts">Analysts</a><a href="#method">How it works</a></nav>
 </div></header>
 
 <section class="band" id="edges"><div class="wrap">

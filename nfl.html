@@ -1077,6 +1077,7 @@ start();
 .pg .gname{font-family:var(--display);font-size:26px;letter-spacing:.02em}
 .pg .kick{color:var(--muted);font-size:13px}
 .pg .inner{padding:0 14px 12px}
+.pg ul.tz{margin:4px 0 8px;padding-left:18px}.pg ul.tz li{margin:3px 0}.pg ul.tz .sub{display:block;margin:1px 0 0}
 .pg h3{font-family:var(--cond);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px}
 .pg .chip{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
 .pg .chip.bet{background:var(--accent);color:#111}.pg .chip.good{color:var(--over)}.pg .chip.bad{color:var(--loss)}
@@ -1392,6 +1393,13 @@ start();
     D = d; if (!box.querySelector('.addform')) draw();
     refreshLive();
   }
+  // Dec 7 2026 (Aidan): teaser check for every game, built by the scheduled board runs (tools/nfl_teaser.py). Only underdog legs
+  // +1.5 to +2.5 count as profitable (they've beaten the 73.9% two-team break-even since 2021; favorite legs haven't).
+  function teaserHtml(g) {
+    const t = g.teaser; if (!t) return '';
+    const legs = t.legs.map(l => `<li><b>${esc(l.team)} ${esc((l.line > 0 ? '+' : '') + l.line)} → ${esc((l.teased > 0 ? '+' : '') + l.teased)}</b>${l.profitable ? ' <span class="chip good">teaser leg</span>' : ''} <span class="sub">${esc(l.note)}</span></li>`).join('');
+    return `<h3>Teaser check${t.teaserable ? ' <span class="chip good">teaserable</span>' : ' · not teaserable'}</h3><p class="sub">${esc(t.note)}</p><ul class="tz">${legs}</ul>`;
+  }
   function draw() {
     const d = D; if (!d) return;
     const open = new Set([...box.querySelectorAll('details[open]')].map(x => x.dataset.k).filter(Boolean));
@@ -1404,7 +1412,7 @@ start();
       if (e && e.state === 'post' && Math.abs(new Date(e.date) - new Date(g.start)) < 864e5) return true;
       return Date.now() - new Date(g.start) > 5 * 36e5; };
     if (d.games.every(gameDone)) { box.innerHTML = ''; box.hidden = true; box.dataset.done = 1; return; }
-    box.innerHTML = `<h2>Pre-game board <button class="xall" data-x="1">Expand all</button><button class="xall" data-x="0">Collapse all</button><button class="xall" data-all="1">${all ? 'Profitable only' : 'Show all picks'}</button></h2><p class="sub">From the NFL props pre-game check, updated ${esc(d.updated_et)}. ${all ? 'Showing every expert pick.' : 'Showing only the profitable plays (positive model edge at the price).'} Gold = the old one-bet rule's pick, green = profitable. ${esc(d.note || '')} ${esc(d.grades_note || '')}</p>` +
+    box.innerHTML = `<h2>Pre-game board <button class="xall" data-x="1">Expand all</button><button class="xall" data-x="0">Collapse all</button><button class="xall" data-all="1">${all ? 'Profitable only' : 'Show all picks'}</button></h2><p class="sub">From the NFL props pre-game check, updated ${esc(d.updated_et)}. ${all ? 'Showing every expert pick.' : 'Showing only the profitable plays (positive model edge at the price).'} Gold = the old one-bet rule's pick, green = profitable. ${esc(d.note || '')} ${esc(d.grades_note || '')} ${esc(d.teaser_note || '')}</p>` +
       d.games.map((g, gi) => {
         if (gameDone(g)) return '';
         const P = g.props.map((p, pi) => [p, pi]).filter(([p]) => all || goodP(p)), O = g.other_props.filter(x => all || good(x)), L = g.lines.filter(x => all || good(x));
@@ -1412,10 +1420,11 @@ start();
         // Nov 26 2026 (Aidan): the chip counts bets, not expert picks: same-line picks are one bet, and all spread picks are one spread bet
         const gk = [...new Set(g.lines.filter(good).map(l => l.market === 'spread' ? 'spread' : lineKey(l)))], ok = new Set(g.other_props.filter(good).map(o => o.play));
         const ng = gk.length + ok.size, tot = g.props.length + g.other_props.length + g.lines.length;
-        return `<details data-k="g${g.id}" ${first ? (live ? '' : 'open') : open.has('g' + g.id) ? 'open' : ''}><summary><span class="gname">${String(g.game).split(/(\b[A-Z]{2,3}\b)/).map(t => (t === g.away || t === g.home) ? logoHtml(t) + esc(t) : esc(t)).join('')}</span><span class="kick">${esc(g.kick_et)}${live ? ' · started' : ''}</span>${nb + ng ? `<span class="chip good">${nb + ng} profitable</span>` : '<span class="chip">no profitable plays</span>'}<span class="chip">${tot} expert picks</span></summary><div class="inner">` +
+        return `<details data-k="g${g.id}" ${first ? (live ? '' : 'open') : open.has('g' + g.id) ? 'open' : ''}><summary><span class="gname">${String(g.game).split(/(\b[A-Z]{2,3}\b)/).map(t => (t === g.away || t === g.home) ? logoHtml(t) + esc(t) : esc(t)).join('')}</span><span class="kick">${esc(g.kick_et)}${live ? ' · started' : ''}</span>${nb + ng ? `<span class="chip good">${nb + ng} profitable</span>` : '<span class="chip">no profitable plays</span>'}<span class="chip">${tot} expert picks</span>${g.teaser && g.teaser.teaserable ? '<span class="chip good">teaser leg</span>' : ''}</summary><div class="inner">` +
           // Nov 23 2026 (Aidan): one "Player props" list (yardage props and TD / milestone / other props together), best edge first.
           (P.length + O.length ? `<h3>Player props (${P.length + O.length})</h3>` + P.map(([p, pi]) => [(p.best || {}).edge ?? -9, prop(p, g, gi, pi)]).concat(othersParts(O, g, gi)).sort((x, y) => y[0] - x[0]).map(x => x[1]).join('') : '') +
           (L.length ? `<h3>Game lines (${L.length})${g.model_home != null ? ` · your team model: ${esc(+g.model_home >= 0 ? g.home : g.away)} by ${esc(Math.abs(+g.model_home).toFixed(1))}` : ''}</h3>${lines(L, g, gi)}` : '') +
+          teaserHtml(g) +
           (P.length + O.length + L.length ? '' : `<p class="sub">No expert pick in this game has a positive model edge at its price. Tap "Show all picks" to see all ${tot}.</p>`) + `</div></details>`;
       }).join('');
     const on = window.nflConnected && window.nflConnected();

@@ -1,1 +1,54 @@
-{"note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries.", "absences": []}
+{
+ "note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries.",
+ "absences": [
+  {
+   "team": "Alabama",
+   "player": "Ryan Coleman-Williams",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
+   "first_seen": "2026-12-07T16:34:00Z"
+  },
+  {
+   "team": "Alabama",
+   "player": "Zabien Brown",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
+   "first_seen": "2026-12-07T16:34:00Z"
+  },
+  {
+   "team": "Tennessee",
+   "player": "Faizon Brandon",
+   "reason": "injury",
+   "source": "https://www.wsmv.com/2026/11/30/tennessee-quarterback-faizon-brandon-out-remainder-season-after-vanderbilt-game-knee-injury/",
+   "first_seen": "2026-11-30T00:00:00Z"
+  },
+  {
+   "team": "Tennessee",
+   "player": "Edrees Farooq",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Dante Moore",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Aidan Anding",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Charles Ross",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  }
+ ]
+}

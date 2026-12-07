@@ -1027,6 +1027,7 @@ async function loadModel(){
     if (MODELS[lg]) return;
     try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
   }));
+  await loadCfbGrades();
   return MODELS;
 }
 // Nov 28 2026 (Aidan): bet grades, the same A-D scales as his Team Grades pages, from the gap at today's line.
@@ -1176,7 +1177,52 @@ function findModel(g, league){
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
   const m = M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)); if (m) return m;
   // Dec 3 2026 (Aidan): neutral-site games (title games) can list the teams the other way round; flip the model's numbers to match.
-  const r = M.games.find(m => modelNameMatch(away, m.home) && modelNameMatch(home, m.away)); return r ? flipModel(r) : null;
+  const r = M.games.find(m => modelNameMatch(away, m.home) && modelNameMatch(home, m.away)); if (r) return flipModel(r);
+  return (league || 'ncaaf') === 'ncaaf' ? cfbGradesModel(g) : null;
+}
+// ---------- Dec 7 2026 (Aidan): current CFB team grades in the Line Shop (cfb-data/grades.csv, the same file as the CFB Team Grades page).
+// Each CFB game shows both teams' grade and rank; a game the weekly run didn't cover (bowls, CFP) gets a line straight from the grades:
+// grade gap = spread, plus the home team's home field number unless it's a neutral site. From Dec 13 on, every game is neutral
+// except CFP first-round games (the higher seed hosts). Bowl and CFP games stay information only (grade capped at C, tools/cfb_post.py).
+let CFB_GRADES = null;
+async function loadCfbGrades(){
+  if (CFB_GRADES) return CFB_GRADES;
+  try{
+    const [csv, meta] = await Promise.all([
+      fetch('cfb-data/grades.csv?t=' + Date.now(), {cache: 'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }),
+      getJSON('cfb-data/meta.json?t=' + Date.now()).catch(() => ({}))]);
+    const [hdr, ...lines] = csv.trim().split(/\r?\n/), cols = hdr.split(',');
+    const rows = lines.map(l => { const v = l.split(','), o = {}; cols.forEach((c, i) => o[c] = v[i]); return o; })
+      .map(o => ({ team: o.team, rank: +o.rank, grade: +o.grade, rec: o.record, conf: o.conference, he: +o.home_edge || 0 })).filter(o => o.team && !isNaN(o.grade));
+    CFB_GRADES = { rows, run: meta.run || '', n: rows.length };
+  }catch(e){ CFB_GRADES = { rows: [], error: e.message }; }
+  return CFB_GRADES;
+}
+// the 12 CFP seeds in order (tools/cfp_state.json bracket, set Dec 6 2026); seeds 5-8 host the first round
+const CFP_BRACKET = ['Georgia', 'Utah', 'Notre Dame', 'Wake Forest', 'Texas', 'Tennessee', 'Miami', 'BYU', 'Indiana', 'Texas Tech', 'Iowa', 'Boise State'];
+// a team's grade row; when several names match ('Texas' also starts 'Texas State Bobcats') the longest name wins
+function cfbGradeOf(t){
+  if (!t || !CFB_GRADES || !CFB_GRADES.rows.length) return null;
+  return CFB_GRADES.rows.filter(r => modelNameMatch(t, r.team)).sort((a, b) => b.team.length - a.team.length)[0] || null;
+}
+function cfbGradesModel(g){
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const A = cfbGradeOf(away), H = cfbGradeOf(home); if (!A || !H) return null;
+  const post = Date.parse(g.start_time) >= Date.parse('2026-12-13T05:00:00Z');
+  const seed = r => CFP_BRACKET.indexOf(r.team) + 1, sa = seed(A), sh = seed(H), cfp = sa > 0 && sh > 0;
+  const firstRound = cfp && sh >= 5 && sh <= 8 && sa === 17 - sh;          // 5 v 12, 6 v 11, 7 v 10, 8 v 9 on the higher seed's campus
+  const armyNavy = [A.team, H.team].sort().join() === 'Army,Navy';      // always a neutral site
+  const neutral = (post && !firstRound) || armyNavy, hf = neutral ? 0 : H.he;
+  return { gradesOnly: true, away: A.team, home: H.team, model_home: +(-(H.grade + hf - A.grade)).toFixed(1), sl_home: null, tue_home: null,
+    model_total: null, home_field: +hf.toFixed(2),
+    cap: post ? 'C' : null, rule: !post ? '' : cfp ? 'CFP game: information only (rating models went 6-6 and 9-13 on CFP gaps of 3+)' : 'Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)' };
+}
+function cfbGradesLine(g){
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const A = cfbGradeOf(away), H = cfbGradeOf(home); if (!A && !H) return '';
+  const ord = n => n + (['th','st','nd','rd'][(n%100>10&&n%100<14)?0:n%10]||'th');
+  const one = (t, X) => X ? `${esc(t.display_name)} <b>${X.grade.toFixed(1)}</b> <span class="hint">(${ord(X.rank)} of ${CFB_GRADES.n}${X.rec ? ' · ' + esc(X.rec) : ''})</span>` : `${esc(t.display_name)} <span class="hint">(no grade)</span>`;
+  return `<p class="mt-foot" style="margin:6px 0 2px"><span class="mt-k">Team grades</span> ${one(away, A)} · ${one(home, H)}</p>`;
 }
 const negN = v => v == null ? v : +(-v).toFixed(1);
 function flipModel(m){ return Object.assign({}, m, { away: m.home, home: m.away, model_home: negN(m.model_home), sl_home: negN(m.sl_home), tue_home: negN(m.tue_home),
@@ -1199,6 +1245,9 @@ const fmtSideAb = (g, homeLine) => { const home = g.teams.find(t=>t.id===g.home_
   if (homeLine === 0) return 'PK'; return homeLine < 0 ? `${home.abbr} ${homeLine}` : `${away.abbr} -${homeLine}`; };
 function modelGame(g, m, league){
   if (league === 'ncaab') return cbbModelGame(g, m);
+  return (league === 'ncaaf' ? cfbGradesLine(g) : '') + modelGameCore(g, m, league) + (m.gradesOnly ? `<p class="hint mt-foot">This game isn\u2019t in the weekly model run, so the Model line is straight from your current team grades (${esc(CFB_GRADES.run || 'latest update')}): grade gap${m.home_field ? ' plus home field' : ''}. No total or SportsLine numbers for it.</p>` : '');
+}
+function modelGameCore(g, m, league){
   const c = consensus(g), rows = [], leans = [];
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
   const agree = (same, gap) => gap < 0.5 || same == null ? '' : same ? '<span class="mt-ok">SportsLine agrees</span>' : '<span class="anti">SportsLine disagrees</span>';

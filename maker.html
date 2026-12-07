@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en" data-sport="lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Maker Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Maker Lab (Dec 7 2026): is posting your own price on Novig profitable? Reads maker.json (maker-data branch, written by
+   tools/novig_maker.py every ~3 min). Your real orders live in this browser (localStorage); Export/Import moves them. */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0 0 8px;letter-spacing:.02em}
+p.sub{margin:0;color:var(--muted);font-size:14.5px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label.l{display:block;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+select,input,textarea,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+select,input{width:100%}
+textarea{width:100%;min-height:80px;resize:vertical;font-size:13px}
+button{cursor:pointer;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button.sm{padding:3px 10px;font-size:13px}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.calc{font-size:14px;margin-top:8px;min-height:21px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .mut{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-weight:400;line-height:1}
+.stat>span{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord{border-top:1px solid var(--line);padding:10px 0}
+.ord:first-child{border-top:0}
+.ord .g{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord .pk{font-family:var(--display);font-size:26px;line-height:1.05}
+.ord .ln{font-size:14px}
+.chip{display:inline-block;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.w{background:color-mix(in srgb,var(--good) 25%,var(--chip));color:var(--fg)} .chip.l{background:color-mix(in srgb,var(--bad) 25%,var(--chip));color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+#status{font-size:13.5px;color:var(--muted);margin:0}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Tools · Novig</div>
+    <h1>Maker Lab</h1>
+    <p class="sub no-fold">Does posting your own price on Novig make money? Your real orders graded against Novig's closing price, plus an automatic worst-case test.</p>
+  </header>
+  <p id="status">Loading…</p>
+
+  <section class="card">
+    <h2>Your scorecard</h2>
+    <div class="stats" id="myStats"></div>
+    <p class="hint">Beat the close is the number that matters: the average gap between your price and Novig's closing midpoint on orders that filled. If it stays positive over 50+ fills, posting your price is working. Results (won/lost in units) are noisier and take far longer to mean anything. Orders that didn't fill are shown but not counted.</p>
+  </section>
+
+  <section class="card">
+    <h2>Log an order</h2>
+    <div class="grid">
+      <div><label class="l" for="lg">Sport</label><select id="lg"></select></div>
+      <div><label class="l" for="gm">Game</label><select id="gm"></select></div>
+      <div><label class="l" for="mk">Market</label><select id="mk"></select></div>
+      <div><label class="l" for="sd">Side</label><select id="sd"></select></div>
+      <div><label class="l" for="px">Your price</label><input id="px" inputmode="text" placeholder="+108, -110 or 48 (cents)"></div>
+      <div><label class="l" for="un">Units</label><input id="un" inputmode="decimal" value="1"></div>
+      <div class="full"><label class="l" for="st">Status</label><select id="st">
+        <option value="posted">Posted, waiting</option><option value="filled">Filled</option><option value="none">Didn't fill (cancelled)</option></select></div>
+    </div>
+    <div class="calc" id="calc"></div>
+    <div class="row" style="margin-top:10px"><button class="primary" id="add">Log order</button></div>
+    <p class="hint">Novig prices here refresh about every 3 minutes. Partly filled? Log the filled part as Filled (set Units to that part) and the rest as Didn't fill. Your orders are saved in this browser; use Export / Import below to move them between your phone and PC.</p>
+  </section>
+
+  <section class="card">
+    <h2>Your orders</h2>
+    <div id="orders"></div>
+    <details style="margin-top:10px"><summary class="mut" style="cursor:pointer">Export / Import</summary>
+      <div class="row" style="margin:8px 0"><button class="sm" id="exp">Copy my orders</button><button class="sm" id="imp">Import pasted orders</button></div>
+      <textarea id="io" placeholder="Paste exported orders here, then tap Import"></textarea>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Automatic worst-case test</h2>
+    <div class="row" id="flt" style="margin-bottom:8px"></div>
+    <div class="row" id="flt2" style="margin-bottom:10px"></div>
+    <div class="tw"><table id="paperTbl"></table></div>
+    <p class="hint">How the bot's test works: the first time a game is within 24 hours of its start, it rests pretend orders 1, 2 and 3 cents better than Novig's midpoint on both sides of the moneyline, main spread and main total. Novig's public feed shows prices, not trades, so an order counts as filled only when Novig's price for that side later drops to it or lower before kickoff, meaning the market moved through it. Those are the fills that get you picked off, so the "Filled" columns are the worst case. The last two columns are the other side: orders still the best price on the board at the close that never got run over. If ordinary takers hit those, that's what they'd have earned against the close. Your real fills land somewhere between the two, and your scorecard above tells you where.</p>
+  </section>
+  <footer class="hint">Read-only: this page and its bot read Novig's and ESPN's public data and place nothing. Sizes are in units only.</footer>
+</div>
+<script>
+const DATA_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/maker-data/maker.json';
+const LS = 'makerLabOrders.v1';
+const LG = {nfl:'NFL', ncaaf:'College FB', nba:'NBA', nhl:'NHL', ncaab:'College BB'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D = {games:{}, paper:[]};
+let flt = {lg:'all', t:'all'};
+
+// ---------- prices ----------
+const amer = p => { if (!(p > 0 && p < 1)) return '—'; const v = p >= .5 ? -100 * p / (1 - p) : 100 * (1 - p) / p; return (v > 0 ? '+' : '') + Math.round(v); };
+const cents = p => (Math.round(p * 1000) / 10).toString().replace(/\.0$/, '') + '¢';
+const fair = (s, o) => (1 + s - o) / 2;
+function parsePrice(raw){
+  const s = String(raw || '').trim().replace(/¢|c$/i, ''); if (!s) return null;
+  const v = parseFloat(s); if (!isFinite(v)) return null;
+  if (/^[+-]/.test(s) && Math.abs(v) >= 100) return v > 0 ? 100 / (v + 100) : -v / (-v + 100);
+  if (v > 0 && v < 1) return v;
+  if (v >= 1 && v < 100) return v / 100;
+  return null;
+}
+const pct = (x, d = 1) => (x >= 0 ? '+' : '') + (x * 100).toFixed(d) + '%';
+const u = x => (x >= 0 ? '+' : '') + x.toFixed(2) + 'u';
+
+// ---------- names ----------
+const short = n => { const w = String(n || '?').split(' '); return w.length > 1 && !/state|college|university/i.test(n) ? w[w.length - 1] : n; };
+function sideLabel(g, key, s){
+  if (!g) return '?';
+  if (key === 'ml') return (s === 'a' ? g.away : g.home) + ' ML';
+  if (key.startsWith('sp:')){ const hl = parseFloat(key.slice(3)); const ln = s === 'a' ? -hl : hl; return (s === 'a' ? g.away : g.home) + ' ' + (ln > 0 ? '+' : '') + ln; }
+  return (s === 'a' ? 'Over ' : 'Under ') + key.slice(4);
+}
+const gameLabel = g => `${short(g.away)} @ ${short(g.home)} · ${new Date(g.start).toLocaleString([], {weekday:'short', hour:'numeric', minute:'2-digit'})}`;
+function outcome(key, s, r){
+  let d;
+  if (key === 'ml') d = r.a - r.h;
+  else if (key.startsWith('sp:')) d = -((r.h - r.a) + parseFloat(key.slice(3)));
+  else d = (r.a + r.h) - parseFloat(key.slice(4));
+  if (d === 0) return 'P';
+  return (d > 0) === (s === 'a') ? 'W' : 'L';
+}
+const profit = (r, p, units) => r === 'W' ? units * (1 - p) / p : r === 'L' ? -units : 0;
+
+// ---------- orders (this browser) ----------
+const load = () => { try { return JSON.parse(localStorage.getItem(LS) || '[]'); } catch (e) { return []; } };
+const save = o => { try { localStorage.setItem(LS, JSON.stringify(o)); } catch (e) { alert('Could not save in this browser: ' + e.message); } };
+let orders = load();
+
+function grade(o){
+  const g = D.games[o.e] || o.g;   // o.g: a copy of the game kept with the order, in case the feed has pruned it
+  const out = {g};
+  if (g && g.frozen && g.close){
+    const cv = g.close[o.k];
+    if (cv){ const ot = o.s === 'a' ? 'b' : 'a'; out.c = fair(cv[o.s], cv[ot]); out.clv = out.c / o.p - 1; }
+    else out.noClose = true;
+  }
+  if (g && g.res){ out.r = outcome(o.k, o.s, g.res); out.pl = profit(out.r, o.p, o.u); }
+  return out;
+}
+
+function renderOrders(){
+  const box = $('#orders');
+  if (!orders.length){ box.innerHTML = '<p class="hint">No orders logged yet.</p>'; renderMyStats(); return; }
+  const rows = orders.slice().sort((a, b) => (b.at || '').localeCompare(a.at || '')).map(o => {
+    const gr = grade(o), g = gr.g;
+    if (g && D.games[o.e]) o.g = {away:g.away, home:g.home, start:g.start, lg:g.lg, frozen:g.frozen, close:g.close ? {[o.k]: g.close[o.k]} : null, res:g.res};
+    const st = {posted:'Waiting', filled:'Filled', none:"Didn't fill"}[o.st];
+    const clv = gr.clv != null ? `<span class="${gr.clv >= 0 ? 'good' : 'bad'}">${pct(gr.clv)} vs close</span> (close ${cents(gr.c)})` : gr.noClose ? '<span class="mut">line gone at the close</span>' : '<span class="mut">close pending</span>';
+    const res = gr.r ? `<span class="chip ${gr.r === 'W' ? 'w' : gr.r === 'L' ? 'l' : ''}">${gr.r}</span> ${o.st === 'filled' ? u(gr.pl) : ''}` : '';
+    return `<div class="ord" data-id="${o.id}">
+      <div class="row" style="justify-content:space-between"><span class="g">${esc(LG[o.lg] || o.lg)} · ${g ? esc(gameLabel(g)) : ''}</span><span class="chip">${st}</span></div>
+      <div class="pk">${esc(sideLabel(g, o.k, o.s))}</div>
+      <div class="ln">Your price ${amer(o.p)} (${cents(o.p)}) · ${o.u}u · ${clv} ${res}</div>
+      <div class="row" style="margin-top:6px">
+        ${['posted', 'filled', 'none'].map(s => `<button class="sm ${o.st === s ? 'on' : ''}" data-st="${s}">${{posted:'Waiting', filled:'Filled', none:"Didn't fill"}[s]}</button>`).join('')}
+        <button class="sm" data-del="1" aria-label="Delete order">Delete</button></div></div>`;
+  });
+  save(orders);
+  box.innerHTML = rows.join('');
+  renderMyStats();
+}
+function renderMyStats(){
+  const f = orders.filter(o => o.st === 'filled').map(o => ({o, gr:grade(o)}));
+  const withC = f.filter(x => x.gr.clv != null), withR = f.filter(x => x.gr.r);
+  const avg = withC.length ? withC.reduce((a, x) => a + x.gr.clv, 0) / withC.length : null;
+  const risk = withR.reduce((a, x) => a + x.o.u, 0), pl = withR.reduce((a, x) => a + x.gr.pl, 0);
+  const rec = ['W', 'L', 'P'].map(k => withR.filter(x => x.gr.r === k).length).join('-');
+  const nf = orders.filter(o => o.st === 'none').length, waiting = orders.filter(o => o.st === 'posted').length;
+  $('#myStats').innerHTML = [
+    [f.length + (waiting ? ` <small class="mut" style="font-size:14px">+${waiting} waiting</small>` : ''), 'Fills' + (nf ? ` (${nf} didn't fill)` : '')],
+    [avg == null ? '—' : `<span class="${avg >= 0 ? 'good' : 'bad'}">${pct(avg)}</span>`, `Beat the close (${withC.length})`],
+    [withR.length ? rec : '—', 'Record'],
+    [withR.length ? `<span class="${pl >= 0 ? 'good' : 'bad'}">${u(pl)}</span>` : '—', risk ? `Units (${pct(pl / risk)} ROI)` : 'Units']
+  ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+$('#orders').addEventListener('click', e => {
+  const card = e.target.closest('.ord'); if (!card) return;
+  const o = orders.find(x => x.id === card.dataset.id); if (!o) return;
+  if (e.target.dataset.st){ o.st = e.target.dataset.st; }
+  else if (e.target.dataset.del){ if (!confirm('Delete this order?')) return; orders = orders.filter(x => x !== o); }
+  else return;
+  save(orders); renderOrders();
+});
+
+// ---------- log form ----------
+const upcoming = lg => Object.entries(D.games).filter(([, g]) => g.lg === lg && g.book && new Date(g.start) > new Date()).sort((a, b) => a[1].start.localeCompare(b[1].start));
+function fillLeagues(){
+  const lgs = Object.keys(LG).filter(l => upcoming(l).length);
+  $('#lg').innerHTML = lgs.length ? lgs.map(l => `<option value="${l}">${LG[l]}</option>`).join('') : '<option value="">No Novig games in the next 30 hours</option>';
+  fillGames();
+}
+function fillGames(){
+  const gs = upcoming($('#lg').value);
+  $('#gm').innerHTML = gs.map(([id, g]) => `<option value="${esc(id)}">${esc(gameLabel(g))}</option>`).join('');
+  fillMarkets();
+}
+function fillMarkets(){
+  const g = D.games[$('#gm').value]; if (!g){ $('#mk').innerHTML = ''; fillSides(); return; }
+  const keys = Object.keys(g.book), main = Object.values(g.main || {});
+  const order = k => k === 'ml' ? 0 : k.startsWith('sp:') ? 1 : 2;
+  keys.sort((a, b) => order(a) - order(b) || (main.includes(b) - main.includes(a)) || parseFloat(a.split(':')[1]) - parseFloat(b.split(':')[1]));
+  $('#mk').innerHTML = keys.map(k => {
+    const lb = k === 'ml' ? 'Moneyline' : k.startsWith('sp:') ? `Spread: ${short(g.home)} ${parseFloat(k.slice(3)) > 0 ? '+' : ''}${k.slice(3)}` : `Total ${k.slice(4)}`;
+    return `<option value="${k}">${esc(lb)}${main.includes(k) ? ' (main)' : ''}</option>`; }).join('');
+  fillSides();
+}
+function fillSides(){
+  const g = D.games[$('#gm').value], k = $('#mk').value, v = g && g.book[k];
+  $('#sd').innerHTML = v ? ['a', 'b'].map(s => `<option value="${s}">${esc(sideLabel(g, k, s))}</option>`).join('') : '';
+  calc();
+}
+function calc(){
+  const g = D.games[$('#gm').value], k = $('#mk').value, s = $('#sd').value, v = g && g.book[k];
+  if (!v){ $('#calc').innerHTML = ''; return; }
+  const ot = s === 'a' ? 'b' : 'a', f = fair(v[s], v[ot]), bid = 1 - v[ot];
+  let h = `Novig now: take ${amer(v[s])} (${cents(v[s])}) · best posted ${amer(bid)} (${cents(bid)}) · midpoint ${cents(f)}`;
+  const p = parsePrice($('#px').value);
+  if (p != null){
+    const edge = f / p - 1;
+    h += `<br>Your price ${amer(p)} = ${cents(p)}: <span class="${edge >= 0 ? 'good' : 'bad'}">${pct(edge)} vs the midpoint</span>`;
+    if (p >= v[s] - 1e-9) h += ` · <span class="warn">this would take the posted price right away (a taker fee), not rest as a maker order</span>`;
+    else if (p > bid + 1e-9) h += ' · best price on the board';
+    else h += ' · behind the best posted price';
+  }
+  $('#calc').innerHTML = h;
+}
+['#lg', '#gm', '#mk'].forEach((s, i) => $(s).addEventListener('change', [fillGames, fillMarkets, fillSides][i]));
+$('#sd').addEventListener('change', calc); $('#px').addEventListener('input', calc);
+$('#add').addEventListener('click', () => {
+  const e = $('#gm').value, g = D.games[e], k = $('#mk').value, s = $('#sd').value, p = parsePrice($('#px').value), units = parseFloat($('#un').value);
+  if (!g || !k || !s) return alert('Pick a game, market and side.');
+  if (p == null) return alert('Enter your price as American odds (+108, -110) or cents (48).');
+  if (!(units > 0)) return alert('Enter units.');
+  orders.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), e, lg:g.lg, k, s, p:Math.round(p * 10000) / 10000, u:units, st:$('#st').value, at:new Date().toISOString(),
+    g:{away:g.away, home:g.home, start:g.start, lg:g.lg}});
+  save(orders); $('#px').value = ''; calc(); renderOrders();
+});
+$('#exp').addEventListener('click', async () => {
+  const t = JSON.stringify(orders); $('#io').value = t;
+  try { await navigator.clipboard.writeText(t); $('#exp').textContent = 'Copied'; } catch (e) { $('#exp').textContent = 'Copy the text below'; }
+});
+$('#imp').addEventListener('click', () => {
+  let arr; try { arr = JSON.parse($('#io').value); } catch (e) { return alert('That text is not an export from this page.'); }
+  if (!Array.isArray(arr)) return alert('That text is not an export from this page.');
+  const have = new Set(orders.map(o => o.id)); let n = 0;
+  for (const o of arr) if (o && o.id && o.e && o.k && o.p && !have.has(o.id)){ orders.push(o); n++; }
+  save(orders); renderOrders(); alert(`Imported ${n} order${n === 1 ? '' : 's'}.`);
+});
+
+// ---------- automatic worst-case test ----------
+function renderPaper(){
+  const lgs = ['all', ...Object.keys(LG)], ts = [['all', 'All bets'], ['ml', 'Moneylines'], ['sp', 'Spreads'], ['tot', 'Totals']];
+  $('#flt').innerHTML = lgs.map(l => `<button class="sm ${flt.lg === l ? 'on' : ''}" data-lg="${l}">${l === 'all' ? 'All sports' : LG[l]}</button>`).join('');
+  $('#flt2').innerHTML = ts.map(([t, n]) => `<button class="sm ${flt.t === t ? 'on' : ''}" data-t="${t}">${n}</button>`).join('');
+  const P = (D.paper || []).filter(p => (flt.lg === 'all' || p.lg === flt.lg) && (flt.t === 'all' || p.t === flt.t) && p.c != null && p.c !== -1);
+  const pending = (D.paper || []).filter(p => (flt.lg === 'all' || p.lg === flt.lg) && (flt.t === 'all' || p.t === flt.t) && p.c == null).length;
+  const rows = [1, 2, 3].map(d => {
+    const all = P.filter(p => p.d === d), f = all.filter(p => p.f), fr = f.filter(p => p.r);
+    const clv = f.length ? f.reduce((a, p) => a + p.c / p.p - 1, 0) / f.length : null;
+    const pl = fr.reduce((a, p) => a + profit(p.r, p.p, 1), 0);
+    const top = all.filter(p => !p.f && p.top), tclv = top.length ? top.reduce((a, p) => a + p.c / p.p - 1, 0) / top.length : null;
+    const cell = (x, fmt) => x == null ? '<td class="mut">—</td>' : `<td class="${x >= 0 ? 'good' : 'bad'}">${fmt(x)}</td>`;
+    return `<tr><td>${d}¢ better</td><td>${all.length}</td><td>${f.length}${all.length ? ` <span class="mut">(${Math.round(100 * f.length / all.length)}%)</span>` : ''}</td>${cell(clv, pct)}${fr.length ? cell(pl / fr.length, x => pct(x)) : '<td class="mut">—</td>'}<td>${top.length}</td>${cell(tclv, pct)}</tr>`;
+  });
+  $('#paperTbl').innerHTML = `<thead><tr><th>Order</th><th>Graded</th><th>Filled</th><th>Filled: vs close</th><th>Filled: ROI</th><th>Best price, unfilled</th><th>Those: vs close</th></tr></thead><tbody>${rows.join('')}</tbody>` +
+    `<caption style="caption-side:bottom;text-align:left" class="hint">${P.length ? '' : 'No graded orders yet: the first ones grade when their games start. '}${pending} order${pending === 1 ? '' : 's'} resting on games that haven't started.</caption>`;
+}
+$('#flt').addEventListener('click', e => { if (e.target.dataset.lg){ flt.lg = e.target.dataset.lg; renderPaper(); } });
+$('#flt2').addEventListener('click', e => { if (e.target.dataset.t){ flt.t = e.target.dataset.t; renderPaper(); } });
+
+// ---------- load ----------
+async function boot(first){
+  try {
+    const r = await fetch(DATA_URL + '?t=' + Math.floor(Date.now() / 60000), {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    D = await r.json();
+    const age = Math.round((Date.now() - new Date(D.updated)) / 60000);
+    $('#status').textContent = `Novig prices updated ${age <= 1 ? 'just now' : age + ' min ago'}.` + ((D.errors || []).length ? ` (${D.errors.length} feed hiccups on the last read)` : '');
+  } catch (e) {
+    $('#status').textContent = first ? 'The Maker Lab feed isn’t up yet (the bot publishes it within a few minutes of its first run). Your logged orders still show below.' : $('#status').textContent;
+  }
+  if (first) fillLeagues(); else calc();
+  renderOrders(); renderPaper();
+}
+boot(true);
+setInterval(() => boot(false), 180000);
+</script>
+</body>
+</html>

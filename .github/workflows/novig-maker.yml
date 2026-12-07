@@ -1,0 +1,40 @@
+name: Novig Maker Lab feed
+# Reads Novig's public books every 3 minutes for the Maker Lab page (maker.html): closing prices, the automatic
+# worst-case paper maker test and ESPN finals. Read-only; no account, no orders.
+# GitHub starts scheduled runs late, so each run stays alive ~5h40m and loops itself (same pattern as bet-alerts.yml);
+# the hourly schedule only queues the next run to take over.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/novig_maker.py', '.github/workflows/novig-maker.yml']
+permissions:
+  contents: write
+concurrency:
+  group: novig-maker
+  cancel-in-progress: false
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Loop every 3 minutes for ~5h40m, publishing maker.json to the maker-data branch each time
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          if git fetch -q --depth 1 origin maker-data 2>/dev/null; then git show FETCH_HEAD:maker.json > /tmp/maker.json; else echo '{}' > /tmp/maker.json; fi
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            python3 tools/novig_maker.py /tmp/maker.json
+            rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+            git init -q -b maker-data && cp /tmp/maker.json .
+            git -c user.name="maker-lab-bot" -c user.email="actions@users.noreply.github.com" add maker.json
+            git -c user.name="maker-lab-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Maker Lab $(date -u +%FT%TZ)"
+            git push -q --force "$REPO_URL" maker-data
+            cd "$GITHUB_WORKSPACE"
+            sleep 180
+          done

@@ -34,7 +34,8 @@
     { id: 'golf', label: 'Golf', icon: '\u26f3', pages: [
       { href: 'golf-live.html', label: 'Live tracker', desc: 'Live hole scoring and follow a group' } ] },
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
-      { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' } ] },
+      { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' },
+      { href: 'maker.html', label: 'Maker lab', desc: 'Is posting your own price on Novig profitable?' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
       { href: 'https://23aatrain.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
   ];

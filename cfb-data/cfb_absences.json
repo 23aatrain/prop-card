@@ -98,6 +98,27 @@
    "reason": "injury",
    "source": "https://www.espn.com/college-football/story/_/id/50697026/college-football-playoff-2026-first-round-first-look",
    "first_seen": "2026-12-06T18:16:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Jaleel Skinner",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotowire.com/cfootball/headlines/jaleel-skinner-injury-wont-play-in-bowl-game-242768",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Nyck Harbor",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/nyck-harbor-injury-sitting-out-bowl-game-future-plans-unclear-242761",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Kaden Feagin",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/kaden-feagin-injury-undergoes-surgery-242744",
+   "first_seen": "2026-12-06T00:00:00Z"
   }
  ]
 }

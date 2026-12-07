@@ -1,22 +1,22 @@
 {
  "_about": "Inputs for tools/cfp_sim.py. ranking = the latest CFP committee top 25 in order. ccg = conference title games already set (team names as in the cfbfastR schedule). bracket = the 12 seeds in order once the committee releases the final bracket (leave [] until then). Update this file when a new CFP ranking comes out, title-game spots are clinched, or the bracket is set. pre_title_ranking = the committee's last ranking before the conference title games (the committee view's 'previous ranking' input; Dec 1 2026). final_ranking = the committee's final top 25 once released (leave [] until then); the committee view then lists that order first.",
- "ranking_date": "Dec. 1",
+ "ranking_date": "Dec. 6",
  "ranking": [
   "Georgia",
   "Utah",
-  "Texas",
   "Notre Dame",
+  "Wake Forest",
+  "Texas",
   "Tennessee",
   "Miami",
-  "Wake Forest",
   "BYU",
+  "Indiana",
   "Texas Tech",
   "Iowa",
-  "Indiana",
   "USC",
   "Alabama",
-  "UCLA",
   "Oklahoma",
+  "UCLA",
   "Arizona",
   "Oregon",
   "Houston",
@@ -138,5 +138,22 @@
   "Kentucky",
   "Wisconsin"
  ],
- "pre_title_date": "Dec. 1"
+ "pre_title_date": "Dec. 1",
+ "bracket_games": {
+  "_about": "Official game slots once the bracket is set (Dec 6 2026). first_round keyed by host seed; quarterfinal keyed by bye seed; semifinal = the two semi bowls (which side plays where not listed by NCAA.com).",
+  "first_round": {
+   "8": "Fri, Dec. 18 \u00b7 8 p.m. \u00b7 ESPN",
+   "6": "Sat, Dec. 19 \u00b7 noon \u00b7 ABC/ESPN",
+   "5": "Sat, Dec. 19 \u00b7 3:30 p.m. \u00b7 TNT",
+   "7": "Sat, Dec. 19 \u00b7 7:30 p.m. \u00b7 TNT"
+  },
+  "quarterfinal": {
+   "1": "Peach Bowl \u00b7 Jan. 1 \u00b7 4 p.m.",
+   "2": "Fiesta Bowl \u00b7 Dec. 30 \u00b7 7:30 p.m.",
+   "3": "Cotton Bowl \u00b7 Jan. 1 \u00b7 noon",
+   "4": "Rose Bowl \u00b7 Jan. 1 \u00b7 8 p.m."
+  },
+  "semifinal": "Orange Bowl (Jan. 14) or Sugar Bowl (Jan. 15)",
+  "title": "Jan. 25 \u00b7 Allegiant Stadium, Las Vegas \u00b7 7:30 p.m. \u00b7 ABC"
+ }
 }

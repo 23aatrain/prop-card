@@ -109,9 +109,9 @@
     "Boogie Fland"
    ],
    "model_total": 151.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 141.5,
+   "final": 134.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-06|Louisiana|Tulane",
@@ -127,9 +127,9 @@
     "Joah Chappelle"
    ],
    "model_total": 137.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 132.5,
+   "final": 151.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-08|Binghamton|Delaware State",
@@ -148,11 +148,45 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-09|UMass Lowell|Sacred Heart",
+   "date": "2026-12-09",
+   "start": "2026-12-09T11:00:00-05:00",
+   "away": "UMass Lowell",
+   "home": "Sacred Heart",
+   "miss_val": 0.319,
+   "away_out": [],
+   "home_out": [
+    "Jaylen Robinson",
+    "Jojo Wallace"
+   ],
+   "model_total": 158.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-09|Prairie View A&M|Pepperdine",
+   "date": "2026-12-09",
+   "start": "2026-12-09T21:30:00-05:00",
+   "away": "Prairie View A&M",
+   "home": "Pepperdine",
+   "miss_val": 0.318,
+   "away_out": [
+    "Anthony Gause",
+    "Davis Bynum"
+   ],
+   "home_out": [],
+   "model_total": 145.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 2,
-  "l": 3,
+  "w": 3,
+  "l": 4,
   "p": 0,
   "open": 3
  }

@@ -31,7 +31,7 @@
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
   background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
-.wrap{max-width:660px;margin:0 auto;padding-block:20px 56px;
+.wrap{max-width:1100px;margin:0 auto;padding-block:20px 56px;
   padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:16px}
 header{display:flex;flex-direction:column;gap:8px}
@@ -218,7 +218,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 :root{--accent:#ffcb3d}@media (prefers-color-scheme:light){:root{--accent:#9a5b00}}
 body{--turf:color-mix(in srgb,#2f8f4e 22%,var(--bg))}
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--turf),transparent 45%);opacity:.6}
-@media (max-width:760px){.wrap>header::after{right:0}}
+@media (max-width:1180px){.wrap>header::after{right:0}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

@@ -9,27 +9,6 @@ DAL,Tyler Smith,OL,90,current,noneL,1.0,0.93,0.75,0.15
 DAL,Cobie Durant,CB,79,current,noneL,0.88,0.93,0.48,0.18
 DAL,Joey Porter Jr.,CB,87,current,noneL,0.74,0.93,0.41,0.22
 DAL,Jalen Thompson,S,84,current,noneL,0.81,0.93,0.22,0.37
-HOU,Danielle Hunter,DL,90,current,out,0.72,0.0,0.51,-0.45
-HOU,Trent Brown,OL,79,current,noneN,0.78,0.03,0.74,-0.38
-HOU,Azeez Al-Shaair,LB,83,current,roster_out,0.95,0.0,0.57,-0.37
-HOU,Kayshon Boutte,WR,77,current,out,0.46,0.0,0.42,-0.2
-HOU,Will Anderson Jr.,DL,95,current,listedN,0.76,0.77,0.68,-0.1
-HOU,Jaylin Noel,WR,75,current,roster_out,0.47,0.0,0.23,-0.1
-HOU,Jalen Pitre,S,85,current,noneL,0.99,0.93,0.78,0.1
-HOU,Nico Collins,WR,89,current,noneL,0.85,0.93,0.66,0.11
-HOU,Reed Blankenship,S,78,current,noneL,0.83,0.93,0.55,0.11
-HOU,David Montgomery,RB,81,current,listedL,0.5,0.97,0.29,0.12
-HOU,Febechi Nwaiwu,OL,71,current,noneL,0.73,0.93,0.23,0.13
-HOU,Jadeveon Clowney,DL,82,current,noneL,0.7,0.93,0.43,0.14
-HOU,Wyatt Teller,OL,74,current,noneL,0.69,0.93,0.21,0.16
-HOU,Braden Smith,OL,82,current,noneL,0.77,0.93,0.24,0.3
-PIT,Mason McCormick,OL,81,current,roster_out,0.84,0.0,0.72,-0.43
-PIT,Derrick Harmon,DL,78,current,roster_out,0.33,0.0,0.27,-0.13
-PIT,Alex Highsmith,LB,87,current,listedN,0.49,0.77,0.52,-0.11
-PIT,Jack Sawyer,LB,72,current,out,0.42,0.0,0.33,-0.1
-PIT,Asante Samuel Jr.,CB,75,current,noneL,0.46,0.93,0.67,-0.1
-PIT,Jamel Dean,CB,88,current,noneL,0.99,0.93,0.74,0.15
-PIT,Michael Pittman,WR,81,current,qL,0.68,0.75,0.19,0.19
 SEA,Abraham Lucas,OL,84,current,out,0.81,0.0,0.81,-0.56
 SEA,Jarran Reed,DL,78,current,out,0.45,0.0,0.41,-0.21
 SEA,Anthony Bradford,OL,72,current,out,0.92,0.0,0.52,-0.16

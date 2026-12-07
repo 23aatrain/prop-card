@@ -1,3 +1,2 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-13,2026-12-06,HOU @ PIT,44.4,36.5,Over,7.9,A,23.8,20.6,"58F, wind 12 mph",1.6
-13,2026-12-07,DAL @ SEA,48.7,51.5,Under,2.8,C,22.6,26.1,"48F, wind 12 mph",1.8
+13,2026-12-07,DAL @ SEA,48.6,51.5,Under,2.9,C,22.6,26.0,"48F, wind 12 mph",1.8

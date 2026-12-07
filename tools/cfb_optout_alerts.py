@@ -140,6 +140,19 @@ def main(sin, sout):
         subprocess.run([sys.executable, os.path.join(ROOT, 'tools/cfb_optouts.py'), str(SEASON), '/tmp/oo_in.txt', '/tmp/oo_out.csv'], check=True, stdout=subprocess.DEVNULL)
         for r in csv.DictReader(open('/tmp/oo_out.csv')): est[r['team']] = r
     fresh_teams = {x['team'] for x in ab if x.get('first_seen') and now - datetime.fromisoformat(x['first_seen'].replace('Z', '+00:00')) < timedelta(hours=24)}
+    # ---- Line Shop feed (Aidan, Dec 7 2026: link the opt-out news check to the Line Shop's model lines). For each team's next
+    # postseason game: the absences' point value (est_points, same numbers the alerts use) and who is counted. lines.html reads this
+    # from the cfb-optout-data branch and moves the CFB model's spread by home est_points - away est_points.
+    nxt_game = {}
+    for r in sorted(upcoming, key=lambda r: r['start_date']):
+        for t in (r['home_team'], r['away_team']): nxt_game.setdefault(t, f"{r['away_team']}|{r['home_team']}")
+    keep = ('est_points', 'off_share', 'def_share', 'qb_out', 'counted', 'not_regulars')
+    feed = {}
+    for t, k in nxt_game.items():
+        if t in est:
+            side = 'home' if k.split('|')[1] == t else 'away'
+            feed.setdefault(k, {})[side] = {f: est[t].get(f) for f in keep}
+    st['absence_points'] = dict(updated=now.isoformat(timespec='minutes'), n_absences=len(ab), games=feed)
     # ---- edges
     for g in games:
         if g['ko'] <= now or g['open'] is None or g['cur'] is None: continue

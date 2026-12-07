@@ -1022,7 +1022,7 @@ let MATCHUPS = null; const MU_ALL = {}, MU_FILE = { ncaaf: 'cfb_matchups.json', 
 async function loadModel(){
   await Promise.all(Object.entries(MU_FILE).map(async ([lg, f]) => { if (MU_ALL[lg]) return; try{ MU_ALL[lg] = await getJSON(f + '?t=' + Date.now()); }catch(e){ MU_ALL[lg] = {games: []}; } }));
   MATCHUPS = MU_ALL.ncaaf;
-  await loadLogos(); await Promise.all([loadUfcPhotos(), loadUfcModel()]);
+  await loadLogos(); await Promise.all([loadUfcPhotos(), loadUfcModel(), loadOptouts()]);
   await Promise.all(Object.entries(MODEL_FILE).map(async ([lg, f]) => {
     if (MODELS[lg]) return;
     try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
@@ -1174,13 +1174,45 @@ function findModel(g, league){
   if (league === 'ncaab') return findCbbModel(g);
   const M = MODELS[league || 'ncaaf']; if (!M || !M.games) return null;
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
-  const m = M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)); if (m) return m;
+  const adj = m => league === 'nfl' ? m : optAdjust(m);
+  const m = M.games.find(m => modelNameMatch(away, m.away) && modelNameMatch(home, m.home)); if (m) return adj(m);
   // Dec 3 2026 (Aidan): neutral-site games (title games) can list the teams the other way round; flip the model's numbers to match.
-  const r = M.games.find(m => modelNameMatch(away, m.home) && modelNameMatch(home, m.away)); return r ? flipModel(r) : null;
+  const r = M.games.find(m => modelNameMatch(away, m.home) && modelNameMatch(home, m.away)); return r ? flipModel(adj(r)) : null;
 }
 const negN = v => v == null ? v : +(-v).toFixed(1);
-function flipModel(m){ return Object.assign({}, m, { away: m.home, home: m.away, model_home: negN(m.model_home), sl_home: negN(m.sl_home), tue_home: negN(m.tue_home),
+function flipModel(m){ const o = m.optout; return Object.assign({}, m, { away: m.home, home: m.away, model_home: negN(m.model_home), sl_home: negN(m.sl_home), tue_home: negN(m.tue_home),
+  model_home_base: negN(m.model_home_base), optout: o ? { home: o.away, away: o.home, ph: o.pa, pa: o.ph, net: negN(o.net) } : o,
   proj_away: m.proj_home, proj_home: m.proj_away, away_qb: m.home_qb, home_qb: m.away_qb }); }
+// ---------- Dec 7 2026 (Aidan): bowl opt-outs move the CFB model line. The "CFB bowl opt-out news check" keeps cfb-data/cfb_absences.json
+// current; the GitHub opt-out workflow values those absences every 10 minutes (tools/cfb_optouts.py: 7.0 x rush+rec share + 5.2 x
+// tackle share + 3.8 for the main QB; how far 2024-25 bowl lines moved for them) and publishes them per game in state.json on the
+// cfb-optout-data branch. Model spread += home points - away points (a team missing players gets less favored). A QB the weekly
+// model already took 4 points off for (qb_out) isn't counted again. Totals aren't changed (no backtested total effect).
+let OPTOUT = null;
+async function loadOptouts(){
+  if (OPTOUT) return OPTOUT;
+  try{ const st = await getJSON('https://raw.githubusercontent.com/23aatrain/prop-card/cfb-optout-data/state.json?t=' + Math.floor(Date.now()/60000)); OPTOUT = st.absence_points || { games: {} }; }
+  catch(e){ OPTOUT = { games: {}, error: e.message }; }
+  return OPTOUT;
+}
+function optAdjust(m){
+  const x = OPTOUT && OPTOUT.games && OPTOUT.games[m.away + '|' + m.home]; if (!x || m.model_home == null) return m;
+  const pts = side => { const e = x[side]; if (!e) return 0; let p = parseFloat(e.est_points) || 0;
+    if (+e.qb_out && (m.qb_out || []).includes(m[side])) p = Math.max(0, +(p - 3.8).toFixed(1)); return p; };
+  const ph = pts('home'), pa = pts('away'), net = +(ph - pa).toFixed(1);
+  if (!ph && !pa) return m;
+  return Object.assign({}, m, { model_home_base: m.model_home, model_home: +(m.model_home + net).toFixed(1),
+    proj_home: m.proj_home == null ? m.proj_home : +(m.proj_home - net / 2).toFixed(1), proj_away: m.proj_away == null ? m.proj_away : +(m.proj_away + net / 2).toFixed(1),
+    optout: { home: x.home, away: x.away, ph, pa, net } });
+}
+function optoutNote(g, m){
+  const o = m.optout; if (!o) return '';
+  const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const one = (t, e, p) => e && e.counted ? `${esc(t.display_name)}: ${esc(e.counted)} (${p.toFixed(1)} pts)` : '';
+  const who = [one(away, o.away, o.pa), one(home, o.home, o.ph)].filter(Boolean).join('; ');
+  const upd = OPTOUT && OPTOUT.updated ? new Date(OPTOUT.updated).toLocaleString('en-US', {timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) + ' ET' : '';
+  return `<p class="hint mt-foot"><b>Opt-outs in the model line:</b> ${esc(fmtSideAb(g, m.model_home_base))} before, ${esc(fmtSideAb(g, m.model_home))} after. Out: ${who || 'players who weren\u2019t regulars (0 pts)'}. From the bowl opt-out news check${upd ? ', valued ' + upd : ''}; points are how far 2024-25 bowl lines moved for similar absences.</p>`;
+}
 function consensus(g){
   const hs = [], ts = [];
   for (const bid of Object.keys(AN_BOOKS)){
@@ -1227,6 +1259,7 @@ function modelGame(g, m, league){
     html += `<table class="mt mt-tt"><thead><tr><th>Team totals</th><th>${tp.how === 'model' ? 'Model' : 'Projected'}</th><th>Now</th><th>Lean</th></tr></thead><tbody>${tr(away, tp.away)}${tr(home, tp.home)}</tbody></table>` +
       (tp.how === 'model' ? '' : `<p class="hint mt-foot">Projected from the ${esc(tp.how)}.</p>`);
   }
+  html += optoutNote(g, m);
   if (m.home_field != null) html += `<p class="hint mt-foot">${m.home_field ? `Home field in the model spread: ${m.home_field} points for ${esc(home.display_name)} (league home edge, travel, time zones, byes, surface and divisional games).` : 'Neutral site: no home field in the model spread.'}</p>`;
   if (m.home_qb || m.away_qb) html += `<p class="hint mt-foot">QBs in the model: ${esc(m.away_qb||'?')} (${esc(away.abbr)}) at ${esc(m.home_qb||'?')} (${esc(home.abbr)})</p>`;
   return html;

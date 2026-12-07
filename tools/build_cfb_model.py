@@ -64,6 +64,10 @@ for r in L.itertuples():
         weather=wx or o.get('weather', '') or '',
         proj_away=num(getattr(r, 'proj_away', None)),
         proj_home=num(getattr(r, 'proj_home', None)),
+        # Dec 7 2026: teams whose QB-out adjustment (qb_out.txt, 4 pts) is already in model_home, so the Line Shop's opt-out
+        # adjustment (cfb-optout-data state.json) doesn't count the same QB twice
+        qb_out=[x.split(':')[0].strip() for x in str(B.loc[r.matchup, 'qb_note']).split(';') if ':' in x]
+               if r.matchup in B.index and 'qb_note' in B.columns and isinstance(B.loc[r.matchup, 'qb_note'], str) else [],
     ))
 
 today = datetime.date.today().isoformat()

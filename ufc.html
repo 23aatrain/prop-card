@@ -206,7 +206,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .clip .twitter-tweet,.clip iframe{max-width:100%!important;margin:0!important}
 /* PC layout: wider page, bets in a grid on the left, finishes and past cards in a side column. Phones keep the single column. */
 @media (min-width:1000px){
-  .wrap{max-width:1280px}
+  .wrap{max-width:1100px}
   #betsPane{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;align-items:start}
   .side{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;display:flex;flex-direction:column;gap:18px}
   .side #clips{margin-top:0}
@@ -291,6 +291,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
 /* Edge sheet view (menu: Edge sheet) shows only the Edge Sheet: no bet-card header, tabs or footer (Aidan, Dec 5) */
 body.edgeMode .wrap>header,body.edgeMode .wrap>footer{display:none}
+@media (max-width:760px){.wrap>header::after{right:0}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

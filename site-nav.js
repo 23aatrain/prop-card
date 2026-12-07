@@ -62,7 +62,7 @@
     '.sn{position:sticky;top:0;z-index:1000;background:rgba(10,11,24,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);font-family:"Barlow Condensed","Arial Narrow",system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .22s ease;color:#f4f6fb}',
     '.sn.sn-hide{transform:translateY(-100%)}',
     '.sn *{box-sizing:border-box}',
-    '.sn-in{max-width:1100px;margin:0 auto;padding:0 max(10px,env(safe-area-inset-left,0px))}',
+    '.sn-in{max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}',
     '.sn-r1{display:flex;align-items:center;gap:6px;height:48px}',
     '.sn-brand{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 6px 4px;margin-right:4px;border-right:1px solid rgba(255,255,255,.12)}',
     '.sn-brand img{display:block;height:34px;width:auto;background:#000;border-radius:7px;padding:0;border:1px solid rgba(255,255,255,.14)}',
@@ -113,8 +113,9 @@
     if (s === cur) t.setAttribute('aria-current', 'true');
     tabs.appendChild(t);
   });
+  var r2 = null;
   if (cur && cur.pages.length > 1) {
-    var r2 = document.createElement('div'); r2.className = 'sn-r2'; inn.appendChild(r2);
+    r2 = document.createElement('div'); r2.className = 'sn-r2'; inn.appendChild(r2);
     cur.pages.forEach(function (p) { r2.appendChild(a('sn-s', p.href, esc(p.label), p === curPage, p.ext)); });
   }
 
@@ -127,7 +128,15 @@
     var px = function (k) { return parseFloat(bs['padding' + k]) + parseFloat(bs['margin' + k]) || 0; };
     nav.style.marginTop = -px('Top') + 'px'; nav.style.marginLeft = -px('Left') + 'px'; nav.style.marginRight = -px('Right') + 'px';
     if (parseFloat(bs.paddingTop) > 0) nav.style.marginBottom = bs.paddingTop;
-    var tcur = tabs.querySelector('[aria-current]'); if (tcur && tcur.scrollIntoView) { tabs.scrollLeft = Math.max(0, tcur.offsetLeft - 60); }
+    // Scroll the current sport tab and the current page tab fully into view (phones). offsetLeft is measured from the
+    // page, not the scroller, so use screen positions instead (it used to leave the current tab half cut off).
+    reveal(tabs, tabs.querySelector('[aria-current]'));
+    if (r2) reveal(r2, r2.querySelector('[aria-current]'));
+  }
+  function reveal(box, el) {
+    if (!box || !el || box.scrollWidth <= box.clientWidth) return;
+    var b = box.getBoundingClientRect(), e = el.getBoundingClientRect(), pad = 24;
+    if (e.left < b.left + pad || e.right > b.right - pad) box.scrollLeft += (e.left - b.left) - pad;
   }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
 

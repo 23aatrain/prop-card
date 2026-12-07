@@ -7,7 +7,7 @@
 // Future edges section is hidden; old links to cbb-grades.html#edges go to the new page.
 if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(location.hash==='#edges')location.replace('cbb-bets.html')}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* VOICE: a sportsbook-grade scouting sheet: blunt, numeric, no fluff
    IDEA: the arena scoreboard + scorer's table stat sheet
@@ -17,9 +17,9 @@ if(!document.documentElement.dataset.view){document.documentElement.dataset.view
 :root{color-scheme:light dark;--bg:light-dark(#f6efe2,#14110d);--card:light-dark(#fffaf1,#1e1a14);--ink:light-dark(#16130f,#f3ece0);--mut:light-dark(#6b6052,#a99d8c);--line:light-dark(#e2d6c2,#3a3328);--blue:light-dark(#123a6b,#0d2747);--or:#e8590c;--good:light-dark(#0f7a3a,#5fd38d);--bad:light-dark(#b42318,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
-h1,h2,.num{font-family:Oswald,Impact,sans-serif}
+h1,h2,.num{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
 h2{font-size:30px;line-height:1.1;margin:0 0 6px}
 p{margin:.3em 0 .9em;max-width:70ch}.mut{color:var(--mut);font-size:14px}
@@ -27,22 +27,22 @@ p{margin:.3em 0 .9em;max-width:70ch}.mut{color:var(--mut);font-size:14px}
 .board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:18px;background:#081a30;border-radius:14px;padding:18px;box-shadow:inset 0 0 0 2px #23466f,0 10px 30px #0006}
 .side{display:flex;flex-direction:column;gap:8px}
 .side label{font-size:13px;color:#b7c6dc}
-select,input{font:16px Inter,sans-serif;min-height:44px;border-radius:8px;border:1px solid #35587f;background:#0f2643;color:#fff;padding:0 10px;width:100%}
-.big{font-family:Oswald,sans-serif;font-size:clamp(40px,7vw,72px);color:var(--or);line-height:1;text-shadow:0 0 18px #e8590c66}
-.grd{font-family:Oswald,sans-serif;font-size:26px;color:#ffd7b8}
+select,input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid #35587f;background:#0f2643;color:#fff;padding:0 10px;width:100%}
+.big{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:clamp(40px,7vw,72px);color:var(--or);line-height:1;text-shadow:0 0 18px #e8590c66}
+.grd{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:26px;color:#ffd7b8}
 .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-width:190px;padding:0 6px}
 .mid .lab{font-size:13px;color:#b7c6dc}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.chk input{width:22px;min-height:22px}
 .lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px;flex:none}.grd .lg{width:40px;height:40px;margin-right:10px;background:#fff;border-radius:50%;padding:4px}
 .edge{font-size:15px;color:#fff;min-height:1.5em}
-.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.kpis b{font-family:Oswald,sans-serif;font-size:24px;color:#fff;display:block;line-height:1.1}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.kpis b{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:24px;color:#fff;display:block;line-height:1.1}
 .nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}.nav a{color:#fff;text-decoration:none;border:1px solid #35587f;border-radius:99px;padding:8px 14px;font-size:14px}
 .nav a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
 table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card);cursor:pointer}
 td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
-.gr{font-family:Oswald,sans-serif;font-size:18px}
+.gr{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:18px}
 .bar{display:inline-block;height:8px;border-radius:4px;background:var(--or);vertical-align:middle;margin-right:8px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{background:var(--card);color:var(--ink);border-color:var(--line);max-width:320px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
@@ -55,10 +55,10 @@ td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card)
 .scroll.tp-on{max-height:none}.tp .scroll{max-height:none}.tp td,.tp th{white-space:normal}.tp td.num,.tp td.r{white-space:nowrap}
 .tp-in th{position:static;cursor:default;background:none}
 .tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tp-head .lg{width:44px;height:44px;margin:0;background:#fff;border-radius:50%;padding:4px}
-.tp-head h4{margin:0;font-family:Oswald,sans-serif;font-size:26px;font-weight:600;line-height:1}
+.tp-head h4{margin:0;font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:26px;font-weight:600;line-height:1}
 .tp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
 .tp-tiles div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
-.tp-tiles b{display:block;font-family:Oswald,sans-serif;font-size:22px;font-weight:600;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
+.tp-tiles b{display:block;font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:22px;font-weight:600;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
 .tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
 .tp table{font-size:14px}.tp td,.tp th{padding:6px 8px}
 /* WINDOW SIZING (Aidan, Dec 4 2026: "size the windows to be better for pc and phone"): scrolling boxes follow the screen height
@@ -95,7 +95,7 @@ html .scroll.s2,html .scroll.tp-on,html .tp .scroll{max-height:none}
 .call{background:var(--blue);color:#f3f6fb;border-radius:12px;padding:18px 20px}.call b{color:#ffd7b8}
 .scroll{overflow-x:auto;max-height:640px;overflow-y:auto;border:1px solid var(--line);border-radius:10px}
 .s2{max-height:none}
-button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button{font:600 14px Barlow,system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 ul{padding-left:1.2em}li{margin:.3em 0;max-width:75ch}
 html{scroll-padding-top:20px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
@@ -122,14 +122,14 @@ html[data-view=bets] #edges{padding-top:clamp(18px,3vw,32px)}
  table.stack.po td:nth-child(2){font-weight:700;font-size:15.5px}
  table.stack.po td:nth-child(2)::before{display:none}
  table.stack.po td:nth-child(3){font-size:13.5px;line-height:1.45}
- table.stack.po td:nth-child(n+4){font-family:Oswald,Impact,sans-serif;font-size:17px;border-top:1px solid var(--line);padding-top:6px}
- table.stack.po td:nth-child(n+4)::before{font-family:Inter,sans-serif}
+ table.stack.po td:nth-child(n+4){font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:17px;border-top:1px solid var(--line);padding-top:6px}
+ table.stack.po td:nth-child(n+4)::before{font-family:Barlow,system-ui,sans-serif}
  table.stack.po td.r{text-align:left}
  #eb tr:not(:has(td[colspan])){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
  #eb td:first-child{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--or)}
  #eb td:first-child::before,#eb td:nth-child(2)::before,#eb td:nth-child(3)::before{display:none}
  #eb td:nth-child(2){font-weight:700;font-size:15.5px;margin-top:-4px}
- #eb td:nth-child(3){font-family:Oswald,Impact,sans-serif;font-size:22px;line-height:1.15}
+ #eb td:nth-child(3){font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:22px;line-height:1.15}
  #eb td:nth-child(4){grid-column:span 2}
  #eb td.r{text-align:left}
  #eb td:nth-child(n+4):not(:nth-child(n+10)){border-top:1px solid var(--line);padding-top:6px}
@@ -137,14 +137,34 @@ html[data-view=bets] #edges{padding-top:clamp(18px,3vw,32px)}
  #eb td:last-child::before{display:none}
  #eb td:nth-child(9){grid-column:span 2}
 }
+
+/* SITE LOOK (Dec 7 2026 site audit): same "night court" colors, type and header as every other prop-card page (this page used to be
+   hardwood brown with Oswald/Inter, so the College BB tabs flipped looks). Wide sections still use the full PC width. */
+:root:root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--blue:#14152b;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--sub:#aab2c8;--edge:#3a3d6b;--field:#0c0d1c}
+@media (prefers-color-scheme:light){:root:root:not([data-theme=dark]){color-scheme:light;--bg:#f1f2f8;--card:#ffffff;--ink:#12132a;--mut:#565d74;--line:#d9dcea;--blue:#1a1b33;--or:#c2410c;--good:#15803d;--bad:#c0262f}}
+html{background:var(--bg)}
+body{font-size:16px;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--or) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.band{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1072px}
+header.top{background:transparent;color:var(--ink);padding-top:20px}.top .mut{color:var(--mut)}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+h1{font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;letter-spacing:.02em;margin:4px 0 8px}
+h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spacing:.02em}
+.board{background:linear-gradient(180deg,#222440,#1a1b33);box-shadow:inset 0 0 0 1px var(--edge),0 10px 30px #0006}
+.board select,.board input:not([type=checkbox]){background:var(--field);border-color:var(--edge)}
+.side label,.mid .lab{color:var(--sub)}.grd,.call b{color:var(--hi)}.big{text-shadow:0 0 18px color-mix(in srgb,var(--or) 40%,transparent)}
+.kpis b{color:var(--ink)}.nav a{color:var(--ink);border-color:var(--line)}.nav a:hover{border-color:var(--or)}
+.call{background:#14152b;color:#f4f6fb;border:1px solid var(--line)}
+@media (max-width:600px){html[data-view=bets] h1{font-size:clamp(44px,13.4vw,64px)}}
 </style></head><body><script>
 // Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
 (async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
 </script>
 <script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
 <header class="band top"><div class="wrap">
+<div class="eyebrow" id="peyebrow">College basketball · Team grades</div>
 <h1 id="ptitle">CBB Team Grades</h1>
-<script>if(document.documentElement.dataset.view==='bets'){document.getElementById('ptitle').textContent='Potential bets'}</script>
+<script>if(document.documentElement.dataset.view==='bets'){document.getElementById('ptitle').textContent='Potential bets';document.getElementById('peyebrow').textContent='College basketball · Potential bets'}</script>
 <p class="mut" id="asof"></p>
 <div class="board" aria-label="Matchup scoreboard">
  <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>

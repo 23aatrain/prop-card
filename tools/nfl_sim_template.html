@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{SEASON}} NFL Playoff Simulator</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* NFL Playoff Simulator (built by tools/nfl_sim.py): same broadcast-graphics look as the CFP Simulator. Two conference brackets, the Super Bowl, then data tables */
 :root{--bg:#f3f5f1;--panel:#ffffff;--ink:#17211b;--mute:#5c6b61;--line:#d6ddd5;--turf:#1f5a3a;--gold:#c8962b;--win:#e7f2ea;
@@ -52,6 +52,18 @@ td .lg{margin-right:6px}
 .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:620px){.grid4{grid-template-columns:1fr}}
 .sf{font-size:.72em;font-weight:400;opacity:.7;letter-spacing:0;text-transform:none}
+
+/* SITE LOOK (Dec 7 2026 site audit): same "night court" colors, type and page width as every other prop-card page,
+   so clicking between tabs no longer flips from navy to green. Dark by default, light when the device is in light mode. */
+:root:root:root{--bg:#0c0d1c;--panel:#1a1b33;--ink:#f4f6fb;--mute:#9aa3b8;--line:#2c2e52;--turf:#ff8a3d;--gold:#ffc24b;--win:rgba(255,138,61,.13);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:root:root:not([data-theme="dark"]){--bg:#f1f2f8;--panel:#ffffff;--ink:#12132a;--mute:#565d74;--line:#d9dcea;--turf:#c2410c;--gold:#8a5a00;--win:#fdeee4;color-scheme:light}}
+:root:root:root[data-theme="light"]{--bg:#f1f2f8;--panel:#ffffff;--ink:#12132a;--mute:#565d74;--line:#d9dcea;--turf:#c2410c;--gold:#8a5a00;--win:#fdeee4;color-scheme:light}
+html{background:var(--bg)}
+body{font-size:16px;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--turf) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg);padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-top:20px}
+.wrap{max-width:1072px}
+h1{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;letter-spacing:.02em}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--turf)}
+.back{color:var(--turf)}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

@@ -217,6 +217,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .eyebrow::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 22v-9M5 13h14M5 13V2M19 13V2'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 22v-9M5 13h14M5 13V2M19 13V2'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (prefers-color-scheme:light){body::before{opacity:0.06}.wrap>header::after{opacity:.12}}
 body{background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 16%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+@media (max-width:760px){.wrap>header::after{right:0}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

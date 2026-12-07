@@ -218,6 +218,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 :root{--accent:#ffcb3d}@media (prefers-color-scheme:light){:root{--accent:#9a5b00}}
 body{--turf:color-mix(in srgb,#2f8f4e 22%,var(--bg))}
 body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--turf),transparent 45%);opacity:.6}
+@media (max-width:760px){.wrap>header::after{right:0}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

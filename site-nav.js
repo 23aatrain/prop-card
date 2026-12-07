@@ -37,7 +37,7 @@
       { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' },
       { href: 'maker.html', label: 'Maker lab', desc: 'Is posting your own price on Novig profitable?' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
-      { href: 'https://23aatrain.github.io/atrains-games/', label: "Atrain's Games", desc: "You're the Ref and Call the Play", ext: true } ] }
+      { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" } ] }
   ];
   window.PROP_SITE = SITE;
   // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.

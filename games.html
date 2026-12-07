@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atrain's Games</title>
+<style>
+/* Atrain's Games inside the prop-card site (Dec 7 2026, Aidan: "embed Atrains games into the prop-sheet like the other pages").
+   The site menu stays on top; the games site (23aatrain.github.io/atrains-games) fills the rest of the screen.
+   The game you're on is kept in the address (#youre-the-ref/ etc.) so a refresh or a shared link reopens it. */
+html,body{margin:0;height:100%;background:#0d1712;color-scheme:dark}
+body{display:flex;flex-direction:column;overflow:hidden}
+#game{flex:1 1 auto;width:100%;border:0;display:block;background:#0d1712}
+noscript a{color:#f4c430}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<iframe id="game" title="Atrain's Games" allow="fullscreen; clipboard-write" src="about:blank"></iframe>
+<noscript><p style="padding:20px">Open <a href="https://23aatrain.github.io/atrains-games/">Atrain's Games</a>.</p></noscript>
+<script>
+(function () {
+  var BASE = 'https://23aatrain.github.io/atrains-games/';
+  var f = document.getElementById('game');
+  // Only paths inside the games site (letters, digits, - _ / . ? = &), never another address.
+  function clean(p) { p = (p || '').replace(/^#/, ''); return /^[\w\-\/\.\?=&]*$/.test(p) && p.indexOf('..') < 0 ? p : ''; }
+  f.src = BASE + clean(location.hash);
+  // The nav hides itself on scroll; this page doesn't scroll, so pin it and size the game to the space left.
+  function fit() {
+    var nav = document.querySelector('nav.sn');
+    if (nav) { nav.style.transform = 'none'; nav.style.flex = '0 0 auto'; }
+  }
+  fit(); window.addEventListener('load', fit);
+  // Keep the address in step with the game being played (same site, so the frame's location is readable).
+  f.addEventListener('load', function () {
+    try {
+      var u = f.contentWindow.location.href;
+      if (u.indexOf(BASE) !== 0) return;
+      var rest = u.slice(BASE.length);
+      history.replaceState(null, '', rest ? '#' + rest : location.pathname + location.search);
+      var t = f.contentDocument && f.contentDocument.title;
+      document.title = t && t !== "Atrain's Games" ? t + " · Atrain's Games" : "Atrain's Games";
+    } catch (e) {}
+  });
+  window.addEventListener('hashchange', function () {
+    var want = BASE + clean(location.hash);
+    try { if (f.contentWindow.location.href === want) return; } catch (e) {}
+    f.src = want;
+  });
+})();
+</script>
+</body>
+</html>

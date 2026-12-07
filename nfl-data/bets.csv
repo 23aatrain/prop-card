@@ -1,7 +1,3 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-13,2026-12-06,CAR @ MIN,3.0,6.5,CAR,6.5,3.5,B,Kirk Cousins,Bryce Young
 13,2026-12-07,DAL @ SEA,3.5,7.0,DAL,7.0,3.5,B,Sam Darnold,Dak Prescott
 13,2026-12-06,HOU @ PIT,-3.2,-2.5,HOU,-2.5,0.7,D,Mason Rudolph,C.J. Stroud
-13,2026-12-06,MIA @ DEN,16.1,16.5,MIA,16.5,0.4,D,Bo Nix,Kyle McCord
-13,2026-12-06,PHI @ ARI,-3.9,-3.5,PHI,-3.5,0.4,D,Kedon Slovis,Joe Milton III
-13,2026-12-06,BUF @ NE,-8.6,-8.5,BUF,-8.5,0.1,D,Tommy DeVito,Josh Allen

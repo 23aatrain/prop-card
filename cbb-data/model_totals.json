@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-07T17:44:33.865305+00:00",
+"updated": "2026-12-07T22:49:48.192541+00:00",
 "bias": -0.02,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -240,12 +240,12 @@
 {
 "date": "2026-12-08",
 "start": "2026-12-09T00:00Z",
-"home": "Virginia",
-"away": "Bethune-Cookman",
+"home": "Minnesota",
+"away": "Illinois",
 "neutral": false,
-"total": 155.3,
-"poss": 70.4,
-"gp_home": 10,
+"total": 158.7,
+"poss": 70.6,
+"gp_home": 9,
 "gp_away": 9,
 "season_day": 37,
 "ok": true
@@ -253,12 +253,12 @@
 {
 "date": "2026-12-08",
 "start": "2026-12-09T00:00Z",
-"home": "Minnesota",
-"away": "Illinois",
+"home": "Virginia",
+"away": "Bethune-Cookman",
 "neutral": false,
-"total": 158.7,
-"poss": 70.6,
-"gp_home": 9,
+"total": 155.3,
+"poss": 70.4,
+"gp_home": 10,
 "gp_away": 9,
 "season_day": 37,
 "ok": true

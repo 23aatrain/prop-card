@@ -106,6 +106,37 @@ html{scroll-padding-top:20px}
 html[data-view=grades] #edges{display:none}
 html[data-view=bets] :is(#slate,#grades,#backtest,#analysts,#method,.board,#kpis,header .nav){display:none}
 html[data-view=bets] #edges{padding-top:clamp(18px,3vw,32px)}
+/* PHONE POLISH for the Potential bets page (Aidan, Dec 7 2026: "make this look better on mobile"): tracked overs become cards with
+   Close / Final / Result on one line, each card is its own tile, the header band is shorter and section spacing is tighter. */
+@media(max-width:600px){
+ html[data-view=bets] header.top{padding-top:20px;padding-bottom:18px}
+ html[data-view=bets] h1{font-size:34px}
+ html[data-view=bets] #edges h2{font-size:26px}
+ html[data-view=bets] #edges h3{font-size:19px;margin-top:26px!important}
+ html[data-view=bets] #edges .scroll{border:0;background:none;overflow:visible}
+ html[data-view=bets] table.stack tr{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;box-shadow:0 1px 0 var(--line)}
+ html[data-view=bets] table.stack td[colspan]{font-size:14px;color:var(--mut)}
+ table.stack.po tr{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 12px}
+ table.stack.po td:first-child{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--or)}
+ table.stack.po td:first-child::before{display:none}
+ table.stack.po td:nth-child(2){font-weight:700;font-size:15.5px}
+ table.stack.po td:nth-child(2)::before{display:none}
+ table.stack.po td:nth-child(3){font-size:13.5px;line-height:1.45}
+ table.stack.po td:nth-child(n+4){font-family:Oswald,Impact,sans-serif;font-size:17px;border-top:1px solid var(--line);padding-top:6px}
+ table.stack.po td:nth-child(n+4)::before{font-family:Inter,sans-serif}
+ table.stack.po td.r{text-align:left}
+ #eb tr:not(:has(td[colspan])){grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+ #eb td:first-child{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--or)}
+ #eb td:first-child::before,#eb td:nth-child(2)::before,#eb td:nth-child(3)::before{display:none}
+ #eb td:nth-child(2){font-weight:700;font-size:15.5px;margin-top:-4px}
+ #eb td:nth-child(3){font-family:Oswald,Impact,sans-serif;font-size:22px;line-height:1.15}
+ #eb td:nth-child(4){grid-column:span 2}
+ #eb td.r{text-align:left}
+ #eb td:nth-child(n+4):not(:nth-child(n+10)){border-top:1px solid var(--line);padding-top:6px}
+ #eb td:last-child button{width:100%}
+ #eb td:last-child::before{display:none}
+ #eb td:nth-child(9){grid-column:span 2}
+}
 </style></head><body><script>
 // Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
 (async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
@@ -354,7 +385,7 @@ const betTest=x=>{const u=(D.u||[]).find(u=>u.h===x.home&&u.a===x.away);if(!u)re
 const renderEdges=(EA,live)=>{window.__FE=EA;window.__FEmsg=live;for(const x of EA){const t=betTest(x);x.bet=t.ok;x.why=t.why||'';const w=x.w_ok!=null?x.w_ok:(x.w_ok0??=!!x.agree);x.agree=w&&t.ok}
  const E=EA.filter(x=>x.bet||(x.card||[]).length), NM=E.filter(x=>x.agree).length, NB=E.filter(x=>x.bet).length;
 document.getElementById('emeta').textContent=(E.length?`${NB} profitable bet${NB===1?'':'s'} in the next 3 days: ${NM} at 2 units (a profitable analyst agrees), ${NB-NM} at 1 unit (model only)${E.length>NB?`; ${E.length-NB} on your card no longer a bet at today's number`:''}.`:(D.m.odds?'No bets in the next 3 days yet.':'Lines could not be read this run.'))+(live?' '+live:'');
-document.getElementById('eb').innerHTML=E.map(x=>`<tr><td>${esc(x.time)}</td><td>${lg(x.away)}${esc(x.away)} ${x.neutral?'vs':'@'} ${lg(x.home)}${esc(x.home)}${siteNote(x)}</td><td><b>${esc(x.side)} ${esc(ln(x.side_line))}</b></td><td>${bestCell(x)}</td><td class="r num">${x.bet?`<b style="color:${x.agree?'var(--good)':'inherit'}">${x.agree?2:1}u</b><br><span class="mut" style="font-size:12px">to win</span>`:`<b style="color:var(--or)">No bet</b><br><span class="mut" style="font-size:12px;white-space:normal">${esc(x.why)}</span>`}</td><td class="r num">${(+(x.edge_best??x.edge)).toFixed(1)}</td><td>${x.kind==='open'?'Opener':x.kind==='card'?'<span class="mut">On card (no edge at today’s line)</span>':'Current'}</td><td class="r">${esc(ln(x.model_home_line))}</td><td class="r">${esc(ln(x.mine_line))} / ${x.tv_line==null?'–':esc(ln(x.tv_line))}</td><td>${(x.an_kept_on_game||[]).map(esc).join(', ')||'<span class="mut">none</span>'}${(x.against||[]).length?` <span class="mut">· against: ${(x.against||[]).map(esc).join(', ')}</span>`:''}</td><td>${addCell(x)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">No bets in the next 3 days yet.</td></tr>';};
+document.getElementById('eb').innerHTML=E.map(x=>`<tr><td>${esc(x.time)}</td><td>${lg(x.away)}${esc(x.away)} ${x.neutral?'vs':'@'} ${lg(x.home)}${esc(x.home)}${siteNote(x)}</td><td><b>${esc(x.side)} ${esc(ln(x.side_line))}</b></td><td>${bestCell(x)}</td><td class="r num">${x.bet?`<b style="color:${x.agree?'var(--good)':'inherit'}">${x.agree?2:1}u</b><br><span class="mut" style="font-size:12px">to win</span>`:`<b style="color:var(--or)">No bet</b><br><span class="mut" style="font-size:12px;white-space:normal">${esc(x.why)}</span>`}</td><td class="r num">${(+(x.edge_best??x.edge)).toFixed(1)}</td><td>${x.kind==='open'?'Opener':x.kind==='card'?'<span class="mut">On card (no edge at today’s line)</span>':'Current'}</td><td class="r">${esc(ln(x.model_home_line))}</td><td class="r">${esc(ln(x.mine_line))} / ${x.tv_line==null?'–':esc(ln(x.tv_line))}</td><td>${(x.an_kept_on_game||[]).map(esc).join(', ')||'<span class="mut">none</span>'}${(x.against||[]).length?` <span class="mut">· against: ${(x.against||[]).map(esc).join(', ')}</span>`:''}</td><td>${addCell(x)}</td></tr>`).join('')||'<tr><td colspan="11" class="mut">Nothing on the board yet. New bets get added through the day as lines move and analyst picks come in.</td></tr>';};
 renderEdges(futureEdges(),'');
 // GitHub copy only (Aidan, Nov 29 2026: "Can today's edges be fluid and add it if there's a pick?"): re-check the model edges against
 // the profitable CBB analysts' picks live, every time the page is open (Action Network's public picks, as the Line Shop reads them, and
@@ -620,7 +651,7 @@ document.getElementById('anb').innerHTML=D.b.an.an.filter(a=>window.GH?a.ok:(a.w
  function lab(){document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(th=>th.textContent.trim());
   t.querySelectorAll('tbody tr').forEach(tr=>{let i=0;[...tr.children].forEach(td=>{const span=+td.getAttribute('colspan')||1;const h=span===1?hs[i]:'';
    if(h){if(td.dataset.label!==h)td.dataset.label=h}else if(td.hasAttribute('data-label'))td.removeAttribute('data-label');
-   if(/^(game|bet|analysts with it|card)$/i.test(h||''))td.classList.add('sk-wide');i+=span})})})}
+   if(/^(game|bet|analysts with it|card|sat out last game)$/i.test(h||''))td.classList.add('sk-wide');i+=span})})})}
  lab();let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
@@ -629,10 +660,11 @@ document.getElementById('anb').innerHTML=D.b.an.an.filter(a=>window.GH?a.ok:(a.w
 // production. Written and graded by the daily run (cbb-data/paper_overs.json). Not bets.
 (async()=>{try{const P=await (await fetch('cbb-data/paper_overs.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();const el=document.getElementById('paperovers');if(!el||!P)return;
 const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const R=P.record||{w:0,l:0,p:0,open:0};
+const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
 const B=(P.bets||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
 const outs=b=>[[b.away,b.away_out],[b.home,b.home_out]].filter(x=>x[1]&&x[1].length).map(x=>e(x[0])+': '+x[1].map(e).join(', ')).join('; ');
 el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked overs (paper only, not bets)</h3><p class="mut">${e(P.rule||'Over the closing total when regulars who sat out their last game add up to 30%+ of the two teams’ production. Paper only, not a bet.')} Record so far: <b>${R.w}-${R.l}${R.p?'-'+R.p:''}</b>${R.open?`, ${R.open} open`:''}. Becomes a real bet only after 100+ graded games beat the close.</p>`+
-(B.length?`<div class="scroll s2"><table><thead><tr><th>Date</th><th>Game</th><th>Sat out last game</th><th class="r">Close</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(b.date)}</td><td>${e(b.away)} @ ${e(b.home)}</td><td class="mut">${outs(b)}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b class="${b.result==='Win'?'pos':b.result==='Loss'?'neg':''}">${e(b.result)}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet.</p>')}catch(_){}})();
+(B.length?`<div class="scroll s2"><table class="stack po"><thead><tr><th>Date</th><th>Game</th><th>Sat out last game</th><th class="r">Close</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} @ ${e(b.home)}</td><td class="mut">${outs(b)}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b class="${b.result==='Win'?'pos':b.result==='Loss'?'neg':''}">${e(b.result)}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet.</p>')}catch(_){}})();
 </script>
 
 </body></html>

@@ -84,6 +84,20 @@
    "reason": "draft opt-out",
    "source": "https://www.rotowire.com/cfootball/headlines/tre-richardson-injury-sitting-out-bowl-game-242767",
    "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "Tulsa",
+   "player": "Baylor Hayes",
+   "reason": "transfer portal",
+   "source": "https://www.rotowire.com/cfootball/headlines/baylor-hayes-news-wont-play-in-bowl-game-242772",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "Iowa",
+   "player": "Kamari Moulton",
+   "reason": "injury",
+   "source": "https://www.espn.com/college-football/story/_/id/50697026/college-football-playoff-2026-first-round-first-look",
+   "first_seen": "2026-12-06T18:16:00Z"
   }
  ]
 }

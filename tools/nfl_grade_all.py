@@ -722,6 +722,11 @@ def main(boardf, anf, slf, s1, s2, bandsf, betsf, tiersf, nvf='novig_offers.json
     print(f'left off {nd} picks from analysts who are not profitable', file=sys.stderr)
     try: print(f'added {add_model_spreads(B, betsf, T, B.get("games", []))} team model spread picks (grade A or B)', file=sys.stderr)
     except Exception as e: print(f'team model spreads failed ({e})', file=sys.stderr)
+    try:   # Dec 7 2026 (Aidan: "add to the pregame check for each future game as part of the scheduled run"): teaser check, tools/nfl_teaser.py
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nfl_teaser
+        tf = os.path.join(os.path.dirname(os.path.abspath(betsf)), 'totals.csv')
+        print(nfl_teaser.add_teasers(B, betsf, tf, AN.get('season'))[2], file=sys.stderr)
+    except Exception as e: print(f'teaser check failed ({e})', file=sys.stderr)
     B['games'] = sorted(held + B.get('games', []), key=lambda g: (g.get('start', ''), g.get('game', '')))
     B['tiers'] = {k: v for k, v in T.items()}
     B['grades_note'] = ("Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. "

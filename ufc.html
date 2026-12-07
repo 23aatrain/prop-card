@@ -291,7 +291,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 h1{text-shadow:0 2px 0 color-mix(in srgb,var(--accent) 45%,transparent)}
 /* Edge sheet view (menu: Edge sheet) shows only the Edge Sheet: no bet-card header, tabs or footer (Aidan, Dec 5) */
 body.edgeMode .wrap>header,body.edgeMode .wrap>footer{display:none}
-@media (max-width:1180px){.wrap>header::after{right:0}}
+@media (max-width:1180px){.wrap>header::after{right:0}.wrap>header{overflow-x:clip}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

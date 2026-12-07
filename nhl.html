@@ -150,7 +150,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 @media (prefers-color-scheme:light){body::before{opacity:0.1}.wrap>header::after{opacity:.12}}
 body{background:radial-gradient(120% 55% at 50% -10%,color-mix(in srgb,var(--accent) 22%,var(--bg2)) 0%,var(--bg) 58%) fixed,var(--bg)}
 .wrap>header{border-bottom:3px solid color-mix(in srgb,#d7263d 70%,transparent);box-shadow:0 10px 0 -7px color-mix(in srgb,var(--accent) 60%,transparent);padding-bottom:16px}
-@media (max-width:1180px){.wrap>header::after{right:0}}
+@media (max-width:1180px){.wrap>header::after{right:0}.wrap>header{overflow-x:clip}}
 </style>
 </head>
 <body><script src="site-nav.js"></script>

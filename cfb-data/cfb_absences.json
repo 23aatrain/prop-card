@@ -168,6 +168,20 @@
    "reason": "draft opt-out",
    "source": "https://sports.yahoo.com/college-football/articles/penn-state-football-opt-tracker-224434334.html",
    "first_seen": "2026-12-07T22:44:00Z"
+  },
+  {
+   "team": "Missouri",
+   "player": "Austin Simmons",
+   "reason": "draft opt-out",
+   "source": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+   "first_seen": "2026-12-07T22:57:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Lincoln Kienholz",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/lincoln-kienholz-injury-will-miss-gator-bowl-242765",
+   "first_seen": "2026-12-08T02:20:00Z"
   }
  ]
 }

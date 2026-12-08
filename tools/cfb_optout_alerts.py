@@ -133,6 +133,13 @@ def main(sin, sout):
         b = str(x.get('back_for') or '').strip().lower()
         return b in RND and RND.index(b) <= nxt_r.get(x['team'], 0)
     ab = [x for x in ab if not plays(x)]
+    # Aidan, Dec 7 2026: "Don't do opt-outs for the playoff games". A team whose next game is a CFP game gets no absences
+    # (no Line Shop model move, no opt-out list, no opt-out alert), even if the file lists a player for it.
+    cfp_next = {}
+    for r in sorted(upcoming, key=lambda r: r['start_date']):
+        is_cfp = bool(re.search('Playoff|CFP', r.get('notes', '') or ''))
+        for t in (r['home_team'], r['away_team']): cfp_next.setdefault(t, is_cfp)
+    ab = [x for x in ab if not cfp_next.get(x['team'])]
     est = {}
     if ab:
         with open('/tmp/oo_in.txt', 'w') as f:

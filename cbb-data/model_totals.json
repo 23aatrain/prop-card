@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-08T09:36:15.735479+00:00",
+"updated": "2026-12-08T17:39:34.570508+00:00",
 "bias": 0.09,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [

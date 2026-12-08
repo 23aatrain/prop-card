@@ -182,12 +182,32 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-10|Vermont|Merrimack",
+   "date": "2026-12-10",
+   "start": "2026-12-10T19:00:00-05:00",
+   "away": "Vermont",
+   "home": "Merrimack",
+   "miss_val": 0.589,
+   "away_out": [
+    "Gus Yalden",
+    "John Broom",
+    "Darrel Yepdo"
+   ],
+   "home_out": [
+    "Todd Brogna"
+   ],
+   "model_total": 131.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 3,
   "l": 4,
   "p": 0,
-  "open": 3
+  "open": 4
  }
 }

@@ -1,7 +1,7 @@
 {
- "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), update run (bowls and CFP added Dec 7 2026; no SportsLine projections posted for them yet) of 2026-12-07",
+ "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), update run of 2026-12-08; bowl and CFP entries kept from the Dec 7 update; Army-Navy reference line corrected to Army +1.5 (Sunday file had the sign flipped; DraftKings Navy -1.5, opened Navy -2.5)",
  "week": 15,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "games": [
   {
    "away": "Navy",
@@ -11,7 +11,7 @@
    "rule": "",
    "model_home": 0.6,
    "sl_home": -3.0,
-   "tue_home": -1.5,
+   "tue_home": 1.5,
    "model_total": 53.9,
    "sl_total": 49.0,
    "tue_total": 37.5,

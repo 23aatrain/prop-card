@@ -161,6 +161,13 @@
    "reason": "transfer portal",
    "source": "https://www.mprnews.org/story/2026/12/01/minnesota-quarterback-drake-lindsey-enters-the-transfer-portal-after-disappointing-season",
    "first_seen": "2026-12-01T15:35:00Z"
+  },
+  {
+   "team": "Penn State",
+   "player": "Andrew Rappleyea",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/penn-state-football-opt-tracker-224434334.html",
+   "first_seen": "2026-12-07T22:44:00Z"
   }
  ]
 }

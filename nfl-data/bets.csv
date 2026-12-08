@@ -1,16 +1,16 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-14,2026-12-13,TEN @ DET,12.1,8.5,DET,-8.5,3.6,B,Jared Goff,Cam Ward
-14,2026-12-13,NYG @ SEA,10.4,7.0,SEA,-7.0,3.4,B,Sam Darnold,J.J. McCarthy
-14,2026-12-10,MIN @ NE,-2.7,-5.5,NE,5.5,2.8,C,Tommy DeVito,Kirk Cousins
-14,2026-12-13,IND @ PHI,0.5,3.0,IND,3.0,2.5,C,Joe Milton III,Anthony Richardson
-14,2026-12-13,CHI @ MIA,-14.3,-16.5,MIA,16.5,2.2,C,Kyle McCord,Caleb Williams
-14,2026-12-13,NO @ CAR,7.3,5.5,CAR,-5.5,1.8,C,Bryce Young,Spencer Rattler
-14,2026-12-13,LAC @ LV,1.7,3.5,LAC,3.5,1.8,C,Fernando Mendoza,Justin Herbert
-14,2026-12-13,KC @ CIN,-1.4,-3.0,CIN,3.0,1.6,C,Joe Burrow,Patrick Mahomes
-14,2026-12-13,DEN @ NYJ,-4.5,-3.0,DEN,-3.0,1.5,D,Geno Smith,Bo Nix
-14,2026-12-13,LA @ SF,4.1,5.5,LA,5.5,1.4,D,Brock Purdy,Matthew Stafford
-14,2026-12-13,BUF @ GB,-1.5,-2.5,GB,2.5,1.0,D,Jordan Love,Josh Allen
+14,2026-12-13,IND @ PHI,-0.6,3.0,IND,3.0,3.6,B,Joe Milton III,Anthony Richardson
+14,2026-12-13,NYG @ SEA,10.1,7.0,SEA,-7.0,3.1,B,Sam Darnold,J.J. McCarthy
+14,2026-12-13,TEN @ DET,11.5,8.5,DET,-8.5,3.0,B,Jared Goff,Cam Ward
+14,2026-12-13,CHI @ MIA,-14.6,-16.5,MIA,16.5,1.9,C,Kyle McCord,Caleb Williams
+14,2026-12-13,LAC @ LV,1.6,3.5,LAC,3.5,1.9,C,Fernando Mendoza,Justin Herbert
+14,2026-12-13,NO @ CAR,7.2,5.5,CAR,-5.5,1.7,C,Bryce Young,Spencer Rattler
+14,2026-12-10,MIN @ NE,-2.8,-4.5,NE,4.5,1.7,C,Tommy DeVito,Kirk Cousins
+14,2026-12-13,DEN @ NYJ,-4.6,-3.0,DEN,-3.0,1.6,C,Geno Smith,Bo Nix
+14,2026-12-13,LA @ SF,4.0,5.5,LA,5.5,1.5,D,Brock Purdy,Matthew Stafford
+14,2026-12-13,KC @ CIN,-1.6,-3.0,CIN,3.0,1.4,D,Joe Burrow,Patrick Mahomes
 14,2026-12-14,PIT @ JAX,5.5,6.5,PIT,6.5,1.0,D,Trevor Lawrence,Mason Rudolph
-14,2026-12-13,HOU @ WAS,-3.8,-3.0,HOU,-3.0,0.8,D,Jayden Daniels,C.J. Stroud
-14,2026-12-13,ATL @ CLE,5.0,4.5,CLE,-4.5,0.5,D,Shedeur Sanders,Michael Penix Jr.
-14,2026-12-13,TB @ BAL,2.4,2.5,TB,2.5,0.1,D,Jacoby Brissett,Baker Mayfield
+14,2026-12-13,BUF @ GB,-1.6,-2.5,GB,2.5,0.9,D,Jordan Love,Josh Allen
+14,2026-12-13,HOU @ WAS,-3.7,-3.0,HOU,-3.0,0.7,D,Jayden Daniels,C.J. Stroud
+14,2026-12-13,ATL @ CLE,4.3,4.5,ATL,4.5,0.2,D,Shedeur Sanders,Michael Penix Jr.
+14,2026-12-13,TB @ BAL,2.5,2.5,BAL,-2.5,0.0,D,Jacoby Brissett,Baker Mayfield

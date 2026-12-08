@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # NFL team grades, v4 (Nov 25 2026): nfelo team rating + nfelo game context + rest + Madden-weighted injury adjustment,
+#   Dec 8 2026: players now rostered on another team no longer count for their old team (see ON / elsewhere below).
 #   plus an over/under model (scoring ratings, QBs, roof, wind, cold, injuries) and home field numbers.
 # Usage: nfl_weekly.py WORKDIR
 #   optional in WORKDIR: lines.txt "away|home|home_spread", nfl_bet_log.csv,
@@ -108,6 +109,16 @@ ij=pd.concat([pd.read_parquet(f) for f in sorted(glob.glob('inj/in_*.parquet'))]
 ST={(r.season,r.week,r.team,r.pfr):r.report_status for r in ij.dropna(subset=['pfr']).itertuples()}
 rw=pd.concat([pd.read_parquet(f,columns=['season','week','team','pfr_id','gsis_id','status']) for f in sorted(glob.glob('inj/rw_*.parquet'))]);rw['pfr_id']=rw.pfr_id.fillna(rw.gsis_id.map(g2p));rw=rw.dropna(subset=['pfr_id']);rw['team']=rw.team.replace(FR)
 RS={(r.season,r.week,r.team,r.pfr_id):r.status for r in rw.itertuples()}
+# Traded or signed elsewhere (Dec 8 2026, Aidan: drop traded players): a player whose weekly roster that week (or, for the
+# upcoming week, the latest roster file) has him on another team no longer counts in his old team's injury number.
+# Test switch: NFL_KEEP_MOVED=1 reproduces the old version (he counted as a fading loss for the old team).
+ON={(r.season,r.week,r.pfr_id):r.team for r in rw.itertuples()}
+_lw=rw.groupby('season').week.max().to_dict()
+KEEPMV=os.environ.get('NFL_KEEP_MOVED')=='1'
+def elsewhere(s_,w_,t_,pid_):
+    tm=ON.get((s_,w_,pid_))
+    if tm is None and w_>_lw.get(s_,0):tm=ON.get((s_,_lw.get(s_,0),pid_))
+    return tm is not None and tm!=t_
 g=pd.read_csv('games.csv');g=g[g.season>=2013].copy()
 for c in['home_team','away_team']:g[c]=g[c].replace(FR)
 g['date']=pd.to_datetime(g.gameday);g=g.sort_values(['date','game_id'])
@@ -155,6 +166,7 @@ for t,L in tgl.items():
             played=[pc for i,pc in h if pc>0.05][-4:]
             c=np.mean(played) if played else 0
             if c<0.3 and baked<0.15:continue
+            if not KEEPMV and elsewhere(s,w,t,pid):continue
             kk=key(s,w,t,pid,last.get(pid,0)>.05)[0];p=PR.get(kk,.5);ol=ovr_launch(s,pid)
             if (s,w,t,pid) in OV:p=OV[(s,w,t,pid)];kk='confirmed' if p>=.5 else 'ruled_out'
             ou=MCUR.get(pid,ol) if gid in UPC else ol       # latest EA rating for the upcoming week only

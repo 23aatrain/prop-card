@@ -186,7 +186,7 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
     <div class="row" style="margin-top:6px"><input id="cfbUrl" placeholder="Web app URL (https://script.google.com/macros/s/…/exec)" style="flex:1;min-width:240px"><input id="cfbKey" placeholder="Key" style="width:160px"><button id="cfbSave">Save</button><button id="cfbTest">Test</button></div>
     <p class="hint" id="cfbMsg"></p></details>
   <details class="card" id="alertsBox"><summary>Line alerts (<span id="alertsN">…</span>)</summary><div id="alertsList"><p class="hint">Loading…</p></div>
-    <p class="hint">Set one from any game (tap a game, then "Alert me" at the bottom). Your Apps Script checks FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi every 5 minutes and posts to your Discord bet-alerts channel. Each alert fires once and ends at game start.</p></details>
+    <p class="hint">Set one from any game (tap a game, then "Alert me" at the bottom). Your Apps Script checks FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi every 5 minutes and posts to your Discord bet-alerts channel. Each alert fires once, ends at game start and drops off this list once its game starts.</p></details>
   <details class="card" id="gamesBox"><summary>This weekend's games (tap one for every line)</summary><input id="gsearch" type="search" placeholder="Search a team (e.g. Duke, Bears, KC)" aria-label="Search a team" autocomplete="off" style="width:100%;margin-top:8px"><div class="glist" id="glist"><p class="hint">Loading…</p></div></details>
   <p id="status" role="status">Loading…</p>
   <details class="betsbox" id="betsBox" open><summary><span class="bbh">Your bets (<span id="betsN">0</span>)</span> <button class="x xb" data-xb="open" type="button">Expand all</button><button class="x xb" data-xb="close" type="button">Collapse all</button></summary>
@@ -1961,6 +1961,8 @@ async function loadAlerts(){
   try{
     const j = await (await fetch(conn.url + '?action=alerts&key=' + encodeURIComponent(conn.key))).json();
     if (!j.ok) throw new Error(j.error || 'no list');
+    // Dec 8 2026 (Aidan): drop an alert from the list once its game has started (pushed, active or ended alike).
+    j.alerts = j.alerts.filter(a => { const t = new Date(a.start).getTime(); return !t || t > Date.now(); });
     const act = j.alerts.filter(a => a.status === 'active');
     const now = await Promise.all(j.alerts.map(a => a.status === 'expired' ? null : alertNow(a).catch(() => null)));
     const live = now.filter(n => n && n.hits.length).length;

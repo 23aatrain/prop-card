@@ -1,0 +1,45 @@
+name: GoatCounter tag on every page
+# Aidan, Dec 7 2026: every page on his GitHub Pages sites counts visits in GoatCounter (23aatrain.goatcounter.com).
+# Any .html page pushed without the tag gets it added here. Open a page with ?me once to skip your own visits (?notme undoes it).
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', '.github/workflows/goatcounter.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: goatcounter
+  cancel-in-progress: false
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the tag to pages missing it
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          SNIP = ('<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->\n'
+                  '<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>\n'
+                  '<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n')
+          for p in pathlib.Path('.').rglob('*.html'):
+              if any(part.startswith('.') or part == 'node_modules' for part in p.parts):
+                  continue
+              s = p.read_text(encoding='utf-8', errors='surrogateescape')
+              if 'goatcounter' in s.lower() or not re.search(r'<html|<!doctype', s[:2000], re.I):
+                  continue
+              m = re.search(r'</head\s*>', s, re.I) or re.search(r'<body[^>]*>', s, re.I)
+              if not m:
+                  continue
+              s = s[:m.start()] + SNIP + s[m.start():] if m.group(0).lower().startswith('</head') else s[:m.end()] + '\n' + SNIP + s[m.end():]
+              p.write_text(s, encoding='utf-8', errors='surrogateescape')
+              print('tagged', p)
+          PY
+      - name: Commit if anything changed
+        run: |
+          git add -A -- '*.html'
+          if git diff --cached --quiet; then echo "all pages already tagged"; exit 0; fi
+          git -c user.name="goatcounter-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Add GoatCounter tag to new pages"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase -q; done; exit 1

@@ -158,7 +158,10 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 .kpis b{color:var(--ink)}.nav a{color:var(--ink);border-color:var(--line)}.nav a:hover{border-color:var(--or)}
 .call{background:#14152b;color:#f4f6fb;border:1px solid var(--line)}
 @media (max-width:600px){html[data-view=bets] h1{font-size:clamp(44px,13.4vw,64px)}}
-</style></head><body><script>
+</style><!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script>
 // Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
 (async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
 </script>

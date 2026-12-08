@@ -189,6 +189,13 @@
    "reason": "not expected to play (coach)",
    "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
    "first_seen": "2026-12-07T22:54:00Z"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Omarion Miller",
+   "reason": "out (coach, reason not given)",
+   "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/omarion-miller-independence-bowl-washington",
+   "first_seen": "2026-12-07T23:11:06Z"
   }
  ]
 }

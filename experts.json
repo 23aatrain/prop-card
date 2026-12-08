@@ -3517,9 +3517,9 @@
 "bboclive": "bboclive"
 },
 "nflprop": {
-"through": "2026-wk10 + logged board picks to 2026-12-01",
+"through": "2026-wk10 + logged board picks to 2026-12-08",
 "min_picks": 50,
-"rule": "NFL player props: kept if up in units on at least 50 graded NFL prop picks (records through 2026-wk10 + logged board picks to 2026-12-01).",
+"rule": "NFL player props: kept if up in units on at least 50 graded NFL prop picks (records through 2026-wk10 + logged board picks to 2026-12-08).",
 "an": {
 "stuck": {
 "name": "Stuck 🚨",
@@ -3555,10 +3555,10 @@
 "name": "Sean Koerner🔮",
 "ok": true,
 "rec": [
-461,
-381,
+466,
+386,
 2,
-79.25
+78.95
 ]
 },
 "dougziefel": {
@@ -3595,70 +3595,70 @@
 "name": "Collin Whitchurch",
 "ok": true,
 "rec": [
-511,
-555,
+521,
+561,
 5,
-97.38
+100.39
 ]
 },
 "propbomb": {
 "name": "Prop Bomb 🏝",
 "ok": true,
 "rec": [
-58,
+59,
 50,
 0,
-0.58
+1.49
 ]
 },
 "kylemurray": {
 "name": "Kyle Murray",
 "ok": false,
 "rec": [
-379,
-432,
+381,
+436,
 8,
--69.04
+-71.28
 ]
 },
 "kevinthomas": {
 "name": "Kevin Thomas",
 "ok": false,
 "rec": [
-32,
-55,
+33,
+57,
 1,
--19.42
+-20.54
 ]
 },
 "royalsprops": {
 "name": "RoyalsProps",
 "ok": true,
 "rec": [
-271,
+275,
 219,
 1,
-24.24
+27.79
 ]
 },
 "gillesgallant": {
 "name": "Gilles Gallant",
 "ok": false,
 "rec": [
-315,
-877,
+321,
+887,
 6,
--12.01
+-6.72
 ]
 },
 "nickgiffen": {
 "name": "Nick Giffen",
 "ok": true,
 "rec": [
-285,
-530,
+292,
+531,
 3,
-60.31
+68.06
 ]
 },
 "daletanhardt": {
@@ -3695,10 +3695,10 @@
 "name": "Action Island",
 "ok": false,
 "rec": [
-98,
-136,
+105,
+138,
 1,
--26.89
+-21.38
 ]
 },
 "camismoney": {
@@ -3725,10 +3725,10 @@
 "name": "Anthony Dabbundo",
 "ok": false,
 "rec": [
-36,
-65,
+37,
+66,
 1,
--27.12
+-27.24
 ]
 },
 "thedegenerates": {
@@ -3815,30 +3815,30 @@
 "name": "Brandon Anderson",
 "ok": true,
 "rec": [
-196,
-500,
+200,
+506,
 3,
-124.22
+127.58
 ]
 },
 "ryanminion": {
 "name": "Ryan Minion",
 "ok": false,
 "rec": [
-561,
-701,
+569,
+717,
 6,
--62.57
+-69.24
 ]
 },
 "grantneiffer": {
 "name": "Grant Neiffer",
 "ok": false,
 "rec": [
-245,
-478,
+249,
+487,
 12,
--28.47
+-31.14
 ]
 },
 "shanemcnichol": {
@@ -4015,20 +4015,20 @@
 "name": "Sandy Plashkes",
 "ok": false,
 "rec": [
-155,
-184,
+160,
+185,
 1,
--27.12
+-23.75
 ]
 },
 "mjc": {
 "name": "MJC",
 "ok": true,
 "rec": [
-62,
+63,
 82,
 0,
-22.17
+23.05
 ]
 },
 "kylejustbets": {
@@ -4246,9 +4246,9 @@
 "ok": false,
 "rec": [
 7,
-17,
+18,
 0,
--10.77
+-11.77
 ]
 },
 "playerprops": {
@@ -4315,10 +4315,10 @@
 "name": "Allan Lem",
 "ok": true,
 "rec": [
-178,
-121,
+180,
+122,
 2,
-33.26
+33.87
 ]
 },
 "rogergoodell": {
@@ -4355,10 +4355,10 @@
 "name": "Action Pod NFL Picks",
 "ok": true,
 "rec": [
-121,
-341,
+124,
+347,
 3,
-86.5
+88.98
 ]
 },
 "deadprespicks": {
@@ -4375,10 +4375,10 @@
 "name": "Derek Carty",
 "ok": true,
 "rec": [
-99,
-115,
+104,
+118,
 2,
-21.13
+24.24
 ]
 },
 "brandonkravitz": {
@@ -4386,9 +4386,9 @@
 "ok": false,
 "rec": [
 24,
-40,
+43,
 0,
--10.86
+-13.86
 ]
 },
 "kendramiddleton": {
@@ -4396,9 +4396,9 @@
 "ok": false,
 "rec": [
 19,
-34,
+35,
 0,
--7.71
+-8.71
 ]
 },
 "betlabs": {
@@ -4445,20 +4445,20 @@
 "name": "TAN Pod Touchdown Show",
 "ok": false,
 "rec": [
-163,
-545,
+169,
+565,
 19,
--95.18
+-94.03
 ]
 },
 "alexhinton": {
 "name": "Alex Hinton",
 "ok": false,
 "rec": [
+60,
 59,
-55,
 1,
--0.26
+-3.52
 ]
 },
 "adamkaufman": {
@@ -4475,40 +4475,40 @@
 "name": "Charlie DiSturco",
 "ok": false,
 "rec": [
-86,
-204,
+90,
+206,
 1,
--36.67
+-35.14
 ]
 },
 "samuelsfarley": {
 "name": "samuelsfarley",
 "ok": true,
 "rec": [
-55,
-40,
+59,
+46,
 0,
-22.02
+19.54
 ]
 },
 "frankammirante": {
 "name": "Frank Ammirante",
 "ok": true,
 "rec": [
-121,
-97,
+127,
+108,
 0,
-9.57
+4.01
 ]
 },
 "actionnetworklive": {
 "name": "Action Network Live!",
-"ok": false,
+"ok": true,
 "rec": [
-57,
-117,
+63,
+131,
 0,
--3.03
+0.02
 ]
 },
 "parlayscience": {
@@ -4536,9 +4536,9 @@
 "ok": false,
 "rec": [
 1,
+2,
 1,
-1,
--0.12
+-1.12
 ]
 },
 "kevmahserejian": {
@@ -4567,10 +4567,10 @@
 "name": "Prop Bet Guy",
 "ok": false,
 "rec": [
-243,
-214,
+247,
+221,
 0,
--2.75
+-5.96
 ]
 },
 "bradthomas": {
@@ -4578,9 +4578,9 @@
 "ok": false,
 "rec": [
 17,
-16,
+17,
 0,
--1.28
+-2.28
 ]
 },
 "rjwhite": {
@@ -4588,69 +4588,69 @@
 "ok": false,
 "rec": [
 163,
-153,
+155,
 0,
--7.14
+-9.14
 ]
 },
 "mattseverance": {
 "name": "Matt Severance",
 "ok": false,
 "rec": [
-159,
+160,
 142,
 0,
--4.42
+-3.56
 ]
 },
 "sianejad": {
 "name": "Sia Nejad",
 "ok": true,
 "rec": [
-151,
-114,
+153,
+116,
 0,
-15.56
+15.1
 ]
 },
 "davidbearman": {
 "name": "David Bearman",
 "ok": false,
 "rec": [
+34,
 33,
-29,
 0,
--1.14
+-4.37
 ]
 },
 "larryhartstein": {
 "name": "Larry Hartstein",
 "ok": false,
 "rec": [
-488,
-429,
+493,
+430,
 0,
--21.72
+-18.22
 ]
 },
 "micahroberts": {
 "name": "Micah Roberts",
 "ok": false,
 "rec": [
-17,
-20,
+18,
+21,
 0,
--4.85
+-4.97
 ]
 },
 "meganshoup": {
 "name": "Megan Shoup",
 "ok": false,
 "rec": [
-126,
-139,
+129,
+141,
 0,
--5.07
+-4.42
 ]
 },
 "zackcimini": {
@@ -4667,30 +4667,30 @@
 "name": "Alex Selesnick",
 "ok": false,
 "rec": [
-290,
-265,
+292,
+267,
 0,
--15.84
+-16.08
 ]
 },
 "willbrinson": {
 "name": "Will Brinson",
 "ok": false,
 "rec": [
-60,
-83,
+64,
+87,
 0,
--20.48
+-19.31
 ]
 },
 "ericcohen": {
 "name": "Eric Cohen",
 "ok": false,
 "rec": [
-132,
-142,
+134,
+143,
 0,
--27.01
+-26.21
 ]
 },
 "bobkonarski": {
@@ -4976,9 +4976,9 @@
 }
 },
 "nflml": {
-"through": "2026-11-27 + logged board picks to 2026-12-01",
+"through": "2026-11-27 + logged board picks to 2026-12-07",
 "min_picks": 50,
-"rule": "NFL moneylines: kept if up in units on at least 50 graded NFL moneyline picks (records through 2026-11-27 + logged board picks to 2026-12-01).",
+"rule": "NFL moneylines: kept if up in units on at least 50 graded NFL moneyline picks (records through 2026-11-27 + logged board picks to 2026-12-07).",
 "an": {
 "joedellera": {
 "name": "Joe Dellera",
@@ -4994,10 +4994,10 @@
 "name": "Ryan Minion",
 "ok": true,
 "rec": [
-133,
+134,
 87,
 0,
-32.79
+33.66
 ]
 },
 "thedegenerates": {
@@ -5044,10 +5044,10 @@
 "name": "Brandon Anderson",
 "ok": true,
 "rec": [
-38,
+41,
 69,
 0,
-4.49
+13.87
 ]
 },
 "kennyducey": {
@@ -5114,10 +5114,10 @@
 "name": "Action Pod NFL Picks",
 "ok": true,
 "rec": [
-23,
+25,
 29,
 0,
-14.27
+20.57
 ]
 },
 "vegasrefund": {
@@ -5284,20 +5284,20 @@
 "name": "Action Island",
 "ok": false,
 "rec": [
-1,
+2,
 0,
 0,
-0.89
+1.82
 ]
 },
 "anders": {
 "name": "Anders",
 "ok": true,
 "rec": [
-23,
+24,
 27,
 0,
-1.33
+2.18
 ]
 },
 "steakfriend": {
@@ -5385,9 +5385,9 @@
 "ok": true,
 "rec": [
 47,
-29,
+30,
 0,
-10.0
+9.0
 ]
 },
 "kylemurray": {
@@ -5504,10 +5504,10 @@
 "name": "Mike McNamara",
 "ok": false,
 "rec": [
-46,
+47,
 63,
 0,
--11.19
+-10.46
 ]
 },
 "jbbets": {
@@ -5534,10 +5534,10 @@
 "name": "Sandy Plashkes",
 "ok": false,
 "rec": [
-25,
+26,
 36,
 0,
--13.42
+-12.63
 ]
 },
 "linesatlunch": {
@@ -5734,10 +5734,10 @@
 "name": "Brandon Kravitz",
 "ok": false,
 "rec": [
-16,
+18,
 16,
 0,
-10.18
+15.08
 ]
 },
 "johnfeltman": {
@@ -5895,9 +5895,9 @@
 "ok": false,
 "rec": [
 11,
-9,
+10,
 1,
--0.09
+-1.09
 ]
 },
 "predictionpro": {
@@ -5924,10 +5924,10 @@
 "name": "Kev Mahserejian",
 "ok": false,
 "rec": [
-3,
+4,
 5,
 0,
--1.09
+0.68
 ]
 },
 "ybkpickscom": {
@@ -5956,10 +5956,10 @@
 "name": "Matt Severance",
 "ok": true,
 "rec": [
-159,
+160,
 81,
 0,
-19.93
+20.55
 ]
 },
 "micahroberts": {
@@ -6017,9 +6017,9 @@
 "ok": false,
 "rec": [
 11,
-17,
+18,
 0,
--8.12
+-9.12
 ]
 },
 "bobkonarski": {

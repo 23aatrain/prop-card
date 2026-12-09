@@ -1229,7 +1229,11 @@ function optList(g, m){
   const x = optEntry(m); if (!x) return '';
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
   const who = [[away, x.away], [home, x.home]].map(([t, e]) => optNames(e).length ? `${esc(t.display_name)}: ${esc(optNames(e).join(', '))}` : '').filter(Boolean).join('; ');
-  return who ? `<p class="hint mt-foot"><b>Opt-outs:</b> ${who}. Not regulars this season, so 0 pts and no change to the model line.</p>` : '';
+  const gone = [[away, x.away], [home, x.home]].map(([t, e]) => e && e.already_out && e.already_out !== 'nan' ? `${esc(t.display_name)}: ${esc(e.already_out)}` : '').filter(Boolean).join('; ');
+  const parts = [];
+  if (who) parts.push(`<b>Opt-outs:</b> ${who}. Not regulars this season, so 0 pts and no change to the model line.`);
+  if (gone) parts.push(`<b>Already out before the last game:</b> ${gone}. Old news, already in the opening line, so 0 pts.`);
+  return parts.length ? `<p class="hint mt-foot">${parts.join(' ')}</p>` : '';
 }
 function optoutNote(g, m){
   const o = m.optout; if (!o) return '';

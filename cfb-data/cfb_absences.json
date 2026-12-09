@@ -217,6 +217,13 @@
    "reason": "transfer portal",
    "source": "https://sports.yahoo.com/college-football/articles/auburn-running-back-enters-transfer-194057100.html",
    "first_seen": "2026-12-03T19:40:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Clev Lubin",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotoballer.com/player-news/lincoln-kienholz-among-louisville-players-skipping-bowl-game/2015280",
+   "first_seen": "2026-12-07T20:32:00Z"
   }
  ]
 }

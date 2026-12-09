@@ -10,7 +10,8 @@ Every 10 minutes in bowl season (.github/workflows/cfb-optout-alerts.yml):
      away est_points) - (consensus home spread - opener home spread). If the healthier side still has 3+ points the line
      hasn't given yet, the two teams' est_points differ by 2.5+, and at least one absence is under 24 hours old, post once
      (again only if a later absence adds 2+ points). "Fresh" means a COUNTED player (a regular who played the team's last game)
-     was first reported in the last 24 hours; players already out before the last game count 0 (Dec 9 2026). Backtest 2024-25: the healthier side went 19-6 at the open, 13-12 at the
+     was first reported in the last 24 hours; players already out before the last game count 0, and alerts value only absences
+     first reported after the bowl line opened (news before the opener is already priced) (Dec 9 2026). Backtest 2024-25: the healthier side went 19-6 at the open, 13-12 at the
      close, so the edge is speed. 1 unit max. Units only, no dollar amounts (GitHub/Discord rule, Nov 30 2026).
   4. Paper only: logs each game's consensus first-half total until kickoff (the last number = the close) and grades it from
      ESPN first-half scores; the paper bet is the 1H Under, 1 unit at -110 (Aidan, Dec 4 2026: "track, no bets").
@@ -27,6 +28,7 @@ ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/
 SCHED = f'https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_{SEASON}.csv'
 ET = timezone(timedelta(hours=-5))
 PAGE = 'https://23aatrain.github.io/prop-card/cfb-grades.html'
+SELECTION = os.environ.get('CFB_SELECTION', '2026-12-06T17:00:00+00:00')   # 2026 bowl selection day (matchups set Dec 6)
 
 
 def get(url):
@@ -69,7 +71,7 @@ def line(markets, book, period, typ, side):
 
 def main(sin, sout):
     st = json.load(open(sin)) if os.path.exists(sin) else {}
-    st.setdefault('alerts', []); st.setdefault('paper_1h', {}); st.setdefault('opens', {})
+    st.setdefault('alerts', []); st.setdefault('paper_1h', {}); st.setdefault('opens', {}); st.setdefault('open_at', {})
     now = datetime.fromisoformat(os.environ['NOW']) if os.environ.get('NOW') else datetime.now(timezone.utc)   # NOW / AN_FILE: testing only
     import csv, io
     sched = list(csv.DictReader(io.StringIO(get(SCHED).decode())))
@@ -92,7 +94,11 @@ def main(sin, sout):
             op, cs = (-op if op is not None else None), (-cs if cs is not None else None)
         key = f"{row['start_date'][:10]}|{row['away_team']}|{row['home_team']}"
         if op is None and key in st['opens']: op = st['opens'][key]
-        if op is not None: st['opens'].setdefault(key, op)
+        if op is not None:
+            # when the bowl line opened: first time this script saw an opener; games already open before Dec 9 2026 opened at or
+            # after bowl selection day (no bowl line exists before the matchup), so they get SELECTION.
+            st['open_at'].setdefault(key, SELECTION if key in st['opens'] else now.isoformat(timespec='minutes'))
+            st['opens'].setdefault(key, op)
         games.append(dict(key=key, row=row, ko=ko, open=op, cur=cs, h1=line(M, '15', 'firsthalf', 'total', 'over'), fg=line(M, '15', 'event', 'total', 'over'),
                           notes=row.get('notes', '')))
     # ---- paper: first-half unders (log until kickoff, grade from ESPN)
@@ -147,11 +153,27 @@ def main(sin, sout):
             for x in ab: f.write(f"{x['team']}|{x['player']}|{x.get('reason', '')}\n")
         subprocess.run([sys.executable, os.path.join(ROOT, 'tools/cfb_optouts.py'), str(SEASON), '/tmp/oo_in.txt', '/tmp/oo_out.csv'], check=True, stdout=subprocess.DEVNULL)
         for r in csv.DictReader(open('/tmp/oo_out.csv')): est[r['team']] = r
+    # Dec 9 2026 (Aidan: yes, count news that broke before the bowl line opened as already priced). For ALERTS only, value just the
+    # absences first reported after the team's bowl line opened (est_new). The Line Shop model move above still uses every absence,
+    # because the ratings model itself knows nothing about them. Note: the 2024-25 backtest (19-6 at the open) did not use this filter.
+    open_of = {}
+    for g in games:
+        oa = st['open_at'].get(g['key'])
+        if oa:
+            for t in (g['row']['home_team'], g['row']['away_team']): open_of.setdefault(t, datetime.fromisoformat(oa))
+    seen = lambda x: datetime.fromisoformat(x['first_seen'].replace('Z', '+00:00')) if x.get('first_seen') else now
+    ab_new = [x for x in ab if x['team'] in open_of and seen(x) >= open_of[x['team']]]
+    est_new = {}
+    if ab_new:
+        with open('/tmp/oo_new.txt', 'w') as f:
+            for x in ab_new: f.write(f"{x['team']}|{x['player']}|{x.get('reason', '')}\n")
+        subprocess.run([sys.executable, os.path.join(ROOT, 'tools/cfb_optouts.py'), str(SEASON), '/tmp/oo_new.txt', '/tmp/oo_new.csv'], check=True, stdout=subprocess.DEVNULL)
+        for r in csv.DictReader(open('/tmp/oo_new.csv')): est_new[r['team']] = r
     # Dec 9 2026 (Aidan: "check if the news is new"): a team is fresh only if a player who actually COUNTS (a regular who played
     # the team's last game, i.e. in est[team]['counted']) was first reported in the last 24 hours. A newly logged 0-point player, or an
     # old injury (already out before the last game, so already in the opener) can no longer trigger an alert.
     nn = lambda x: re.sub(r'(jr|sr|iii|ii|iv)$', '', norm(x))
-    def counted_names(t): return {nn(n) for n in str(est.get(t, {}).get('counted') or '').split(', ') if n and n != 'nan'}
+    def counted_names(t): return {nn(n) for n in str(est_new.get(t, {}).get('counted') or '').split(', ') if n and n != 'nan'}
     fresh_teams = {x['team'] for x in ab if x.get('first_seen') and now - datetime.fromisoformat(x['first_seen'].replace('Z', '+00:00')) < timedelta(hours=24)
                    and nn(x['player']) in counted_names(x['team'])}
     # ---- Line Shop feed (Aidan, Dec 7 2026: link the opt-out news check to the Line Shop's model lines). For each team's next
@@ -171,7 +193,7 @@ def main(sin, sout):
     for g in games:
         if g['ko'] <= now or g['open'] is None or g['cur'] is None: continue
         hm, aw = g['row']['home_team'], g['row']['away_team']
-        eh, ea = float(est.get(hm, {}).get('est_points', 0) or 0), float(est.get(aw, {}).get('est_points', 0) or 0)
+        eh, ea = float(est_new.get(hm, {}).get('est_points', 0) or 0), float(est_new.get(aw, {}).get('est_points', 0) or 0)
         net = eh - ea; move = g['cur'] - g['open']; left = net - move
         # only the healthier side, only when the market has moved LESS than the absences are worth (under-reaction; the backtest
         # edge). A line that already moved more than est_points is not a bet on the depleted team.
@@ -182,11 +204,11 @@ def main(sin, sout):
         prev = [x for x in st['alerts'] if x['key'] == g['key'] and x['side'] == side]
         if prev and abs(left) < max(abs(x['left']) for x in prev) + 2.0: continue
         fmt = lambda v: 'PK' if v == 0 else f'{v:+g}'
-        who = lambda t: est.get(t, {}).get('counted') or 'none'
+        who = lambda t: est_new.get(t, {}).get('counted') or 'none'
         kick = g['ko'].astimezone(ET).strftime('%a %-m/%-d %-I:%M %p ET')
         text = (f"**Opt-out edge: {side} {fmt(side_line)}** ({aw} at {hm}, {g['notes'] or 'bowl'}, {kick})\n"
                 f"Out for {hm}: {who(hm)} (~{eh:.1f} pts). Out for {aw}: {who(aw)} (~{ea:.1f} pts).\n"
-                f"Line moved {fmt(round(move, 1))} since the {fmt(g['open'])} open (home spread); about {abs(left):.1f} pts not priced yet. "
+                f"All reported after the line opened. Line moved {fmt(round(move, 1))} since the {fmt(g['open'])} open (home spread); about {abs(left):.1f} pts not priced yet. "
                 f"Bet {side} at {fmt(math.ceil(worst * 2) / 2)} or better, 1 unit.\n"
                 f"Small backtest: healthier side 19-6 at the open in 2024-25 bowls (13-12 at the close); speed is the edge. {PAGE}")
         if post(hook, text):
@@ -200,9 +222,11 @@ def main(sin, sout):
     # Alerts sent before the Dec 9 2026 last-game check, built only on players already out before the team's last regular-season
     # game (already priced in the opener). Kept in the log, marked void, left out of the alert record.
     VOID = {'2026-12-29|Oklahoma State|Clemson': 'Tait Reynolds out since Nov 14 (already priced)',
-            '2026-12-26|Virginia|Northwestern': 'Aidan Chiles out since Week 10 (already priced)'}
+            '2026-12-26|Virginia|Northwestern': 'Aidan Chiles out since Week 10 (already priced)',
+            '2026-12-15|Kennesaw State|Tulsa': 'Baylor Hayes portal plan reported Dec 1, before the bowl line opened',
+            '2027-01-02|Memphis|Louisiana Tech': 'Marcus Stokes portal plan reported Dec 1, before the bowl line opened; bowl absence unconfirmed'}
     for a in st['alerts']:
-        if a['key'] in VOID and a.get('at', '') < '2026-12-09T21:44': a['result'] = 'void'; a['void_reason'] = VOID[a['key']]
+        if a['key'] in VOID and a.get('at', '') < '2026-12-09T23:00': a['result'] = 'void'; a['void_reason'] = VOID[a['key']]
         if a.get('result') or a['key'] not in final: continue
         d, aw, hm = a['key'].split('|'); m = final[a['key']] if a['side'] == hm else -final[a['key']]
         a['result'] = 'W' if m + a['line'] > 0 else 'L' if m + a['line'] < 0 else 'P'

@@ -989,48 +989,8 @@ function nights(rs) {
 function renderHistory() {
   const box = document.getElementById('histBody'); box.textContent = '';
   if (!HX.rows.length) { box.append(h('p', 'hnote', 'No graded cards from the Octagon Edge Sheet yet.')); return; }
-  const years = [...new Set(HX.rows.map(r => r.date.slice(0, 4)))].sort();
-  const yb = h('div', 'hyears'); yb.setAttribute('role', 'group'); yb.setAttribute('aria-label', 'Season');
-  ['All', ...years].forEach(y => { const b = h('button', null, y === 'All' ? 'All time' : y); b.type = 'button'; b.setAttribute('aria-pressed', String(HX.year === y));
-    b.onclick = () => { HX.year = y; HX.shown = 12; renderHistory(); }; yb.append(b); });
-  box.append(yb);
-  const rs = HX.year === 'All' ? HX.rows : HX.rows.filter(r => r.date.startsWith(HX.year));
-  const ns = nights(rs), s = hstats(rs);
-  const up = ns.filter(n => n.u > 0).length;
-  const best = ns.reduce((a, n) => (!a || n.u > a.u ? n : a), null), worst = ns.reduce((a, n) => (!a || n.u < a.u ? n : a), null);
-  const tiles = h('div', 'htiles');
-  const tile = (lbl, val, cls, small) => { const d = h('div'); const b = h('b', cls, val); d.append(b, document.createTextNode(lbl)); if (small) d.append(h('small', null, small)); tiles.append(d); };
-  tile('Net units', hfu(s.u), hcls(s.u), 'all bets');
-  tile('Record', s.W + '-' + s.L, '', s.n + ' itemized bets');
-  tile('ROI', hroi(s), hcls(s.roi || 0), 'on bets with a stake logged');
-  tile('Winning nights', up + ' of ' + ns.length, '', ns.length ? Math.round(100 * up / ns.length) + '% of cards' : '');
-  if (best) tile('Best night', hfu(best.u), 'up', best.event);
-  if (worst) tile('Worst night', hfu(worst.u), 'down', worst.event);
-  box.append(tiles);
-
-  // Running units by card
-  const c1 = h('section', 'hcard'); c1.append(h('h3', null, 'Running units'), h('p', 'sub', 'Card by card, ' + (HX.year === 'All' ? 'since ' + hfmt(HX.rows[0].date, { month: 'short', day: 'numeric', year: 'numeric' }) : HX.year) + '. Hover or tap a point for the night.'));
-  const ch1 = h('div', 'hchart'); c1.append(ch1); box.append(c1); drawRunning(ch1, ns);
-
-  // Monthly units
-  const c2 = h('section', 'hcard'); c2.append(h('h3', null, 'Units by month'), h('p', 'sub', 'Green months made money, red months lost it.'));
-  const ch2 = h('div', 'hchart'); c2.append(ch2); box.append(c2); drawMonthly(ch2, rs);
-
-  // Splits
-  const grid = h('div', 'hgrid'); box.append(grid);
-  const it = rs.filter(ITEMIZED);
-  const group = (arr, keyFn, order) => { const m = new Map(); arr.forEach(r => { const k = keyFn(r); if (k == null) return; if (!m.has(k)) m.set(k, []); m.get(k).push(r); });
-    const ks = [...m.keys()]; if (order) ks.sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99)); else ks.sort((a, b) => hstats(m.get(b)).u - hstats(m.get(a)).u);
-    return ks.map(k => [k, m.get(k)]); };
-  if (HX.year === 'All') grid.append(splitTable('By season', 'Every card, including nights logged only as a total.', group(rs, r => r.date.slice(0, 4), years), true));
-  grid.append(splitTable('By bet type', 'Method of victory = how a fighter wins (KO, sub, decision). Exact round = a finish in a named round.', group(it, r => TYPE_NAME[r.type] || r.type)));
-  const BANDS = ['−200 or shorter', '−199 to −150', '−149 to −101', '+100 to +149', '+150 to +299', '+300 and longer'];
-  const band = o => o <= -200 ? BANDS[0] : o <= -150 ? BANDS[1] : o < -100 ? BANDS[2] : o < 150 ? BANDS[3] : o < 300 ? BANDS[4] : BANDS[5];
-  grid.append(splitTable('Straight bets by price', 'Every bet except parlays, grouped by the odds taken. Favorites are minus prices.', group(it.filter(r => r.type !== 'Parlay' && r.odds != null && !isNaN(r.odds)), r => band(r.odds), BANDS)));
-  const LEGS = ['2 legs', '3 legs', '4 legs', '5 legs', '6+ legs', 'Legs not listed'];
-  grid.append(splitTable('Parlays by size', 'Legs are counted where the parlay’s fighters were written out.', group(it.filter(r => r.type === 'Parlay'), r => !r.legs ? LEGS[5] : r.legs >= 6 ? LEGS[4] : r.legs + ' legs', LEGS)));
-  grid.append(splitTable('By sportsbook', 'Most older bets don’t name a book; those are grouped as Not recorded.', group(it, r => r.book || 'Not recorded')));
-
+  // Only the card list: every card bet from the Edge Sheet, newest first
+  const ns = nights(HX.rows);
   // Card log
   const ev = h('section', 'hevents'); ev.append(h('h3', null, 'Every card'));
   ev.firstChild.style.cssText = 'font:400 24px/1 var(--display);letter-spacing:.03em;margin:4px 0 10px';

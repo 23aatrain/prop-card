@@ -1405,10 +1405,12 @@ start();
   }
   // Dec 7 2026 (Aidan): teaser check for every game, built by the scheduled board runs (tools/nfl_teaser.py). Only underdog legs
   // +1.5 to +2.5 count as profitable (they've beaten the 73.9% two-team break-even since 2021; favorite legs haven't).
+  // Dec 9 2026 (Aidan): "each NFL game doesn't need a teaser check. Only show if a game is a teaser one" - only teaserable
+  // games get the section, and only their profitable legs are listed.
   function teaserHtml(g) {
-    const t = g.teaser; if (!t) return '';
-    const legs = t.legs.map(l => `<li><b>${esc(l.team)} ${esc((l.line > 0 ? '+' : '') + l.line)} → ${esc((l.teased > 0 ? '+' : '') + l.teased)}</b>${l.profitable ? ' <span class="chip good">teaser leg</span>' : ''} <span class="sub">${esc(l.note)}</span></li>`).join('');
-    return `<h3>Teaser check${t.teaserable ? ' <span class="chip good">teaserable</span>' : ' · not teaserable'}</h3><p class="sub">${esc(t.note)}</p><ul class="tz">${legs}</ul>`;
+    const t = g.teaser; if (!t || !t.teaserable || !t.legs.some(l => l.profitable)) return '';
+    const legs = t.legs.filter(l => l.profitable).map(l => `<li><b>${esc(l.team)} ${esc((l.line > 0 ? '+' : '') + l.line)} → ${esc((l.teased > 0 ? '+' : '') + l.teased)}</b>${l.profitable ? ' <span class="chip good">teaser leg</span>' : ''} <span class="sub">${esc(l.note)}</span></li>`).join('');
+    return `<h3>Teaser leg <span class="chip good">teaserable</span></h3><p class="sub">${esc(t.note)}</p><ul class="tz">${legs}</ul>`;
   }
   const allG = new Set();
   function draw() {

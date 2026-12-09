@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-08T17:22-05:00",
- "updated_et": "Tue Dec 8, 5:22 PM ET",
- "note": "Team grades as of Tue Dec 8 2026. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-09T17:19-05:00",
+ "updated_et": "Wed Dec 9, 5:19 PM ET",
+ "note": "Team grades as of Wed Dec 9 2026, 3:54 AM ET, automatic: new injury report, new roster file. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
    "id": 291022,
@@ -23,12 +23,12 @@
      "n_experts": 1,
      "model_proj": 12.0,
      "best": {
-      "book": "Novig",
+      "book": "FanDuel",
       "line": 14.5,
-      "odds": -104,
-      "edge": -0.213,
+      "odds": 102,
+      "edge": -0.198,
       "p": 0.297,
-      "stake": 52.0
+      "stake": 49.02
      },
      "price_ok": true,
      "injury": "",
@@ -54,12 +54,12 @@
        "stake": 53.5
       },
       "book": {
-       "book": "Fanatics",
+       "book": "FanDuel",
        "line": 14.5,
-       "odds": -105,
-       "edge": -0.215,
+       "odds": 102,
+       "edge": -0.198,
        "p": 0.297,
-       "stake": 52.5
+       "stake": 49.02
       }
      },
      "p_lines": [
@@ -76,11 +76,129 @@
        0.2768
       ]
      ]
+    },
+    {
+     "player": "T.J. Hockenson",
+     "team": "MIN",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 4.5,
+     "experts": [
+      "Topper (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 3.9,
+     "best": {
+      "book": "BetMGM",
+      "line": 4.5,
+      "odds": -115,
+      "edge": 0.143,
+      "p": 0.678,
+      "stake": 57.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 4.5,
+       "odds": -115,
+       "edge": 0.143,
+       "p": 0.678,
+       "stake": 57.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 4.5,
+       "odds": -126,
+       "edge": 0.121,
+       "p": 0.678,
+       "stake": 63.0
+      },
+      "book": {
+       "book": "BetMGM",
+       "line": 4.5,
+       "odds": -115,
+       "edge": 0.143,
+       "p": 0.678,
+       "stake": 57.5
+      }
+     },
+     "p_lines": [
+      [
+       4.5,
+       0.6783
+      ]
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
+     "player": "Eli Raridon",
+     "team": "NE",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 21.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 34.6,
+     "best": {
+      "book": "Novig",
+      "line": 20.5,
+      "odds": 102,
+      "edge": 0.121,
+      "p": 0.616,
+      "stake": 49.02
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 20.5,
+       "odds": 102,
+       "edge": 0.121,
+       "p": 0.616,
+       "stake": 49.02
+      },
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       20.5,
+       0.616
+      ],
+      [
+       21.0,
+       0.6085
+      ],
+      [
+       21.5,
+       0.601
+      ],
+      [
+       22.0,
+       0.596
+      ],
+      [
+       22.5,
+       0.5885
+      ]
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     }
    ],
    "other_props": [],
    "lines": [],
-   "model_home": -2.8,
+   "model_home": -3.2,
    "teaser": {
     "spread_home": -4.5,
     "total": 39.5,
@@ -116,26 +234,26 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 4.3,
+   "model_home": 3.6,
    "teaser": {
-    "spread_home": 4.5,
+    "spread_home": 3.5,
     "total": 36.5,
     "legs": [
      {
       "team": "ATL",
-      "line": 4.5,
-      "teased": 10.5,
+      "line": 3.5,
+      "teased": 9.5,
       "kind": null,
       "profitable": false,
-      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "CLE",
-      "line": -4.5,
-      "teased": 1.5,
+      "line": -3.5,
+      "teased": 2.5,
       "kind": null,
       "profitable": false,
-      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -152,7 +270,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -14.6,
+   "model_home": -15.0,
    "teaser": {
     "spread_home": -16.5,
     "total": 43.5,
@@ -188,7 +306,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -4.6,
+   "model_home": -4.7,
    "teaser": {
     "spread_home": -3.0,
     "total": 42.5,
@@ -259,56 +377,31 @@
    "kick_et": "Sun Dec 13, 1:00 PM ET",
    "props": [],
    "other_props": [],
-   "lines": [
-    {
-     "src": "Team model",
-     "expert": "Your team model",
-     "user": "",
-     "market": "spread",
-     "side": "IND",
-     "value": 3.0,
-     "play": "IND +3",
-     "odds": -110,
-     "units": 1,
-     "record": "",
-     "note": "",
-     "grade": {
-      "p": 0.563,
-      "be": 0.524,
-      "edge": 0.039,
-      "odds": -110.0,
-      "status": "profitable",
-      "note": "Your team model has this side by 3.6 points (grade B: its side covered 56.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
-      "model": -0.6
-     },
-     "model_pick": true,
-     "tier": "B"
-    }
-   ],
-   "model_home": -0.6,
+   "lines": [],
+   "model_home": -0.5,
    "teaser": {
-    "spread_home": 3.0,
+    "spread_home": 2.5,
     "total": 41.5,
     "legs": [
      {
       "team": "IND",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 31-8 (79.5%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
      },
      {
       "team": "PHI",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -2.5,
+      "teased": 3.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+    "teaserable": true,
+    "note": "Teaser leg: IND +8.5. Total 41.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -334,40 +427,40 @@
      "record": "3-2-1",
      "note": "",
      "grade": {
-      "p": 0.443,
+      "p": 0.436,
       "be": 0.488,
-      "edge": -0.045,
+      "edge": -0.052,
       "odds": 105.0,
       "status": "negative",
-      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has KC by 1.6, so this side wins about 44% of the time (spread turned into a win chance).",
-      "model": -1.6
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has KC by 1.8, so this side wins about 44% of the time (spread turned into a win chance).",
+      "model": -1.8
      }
     }
    ],
-   "model_home": -1.6,
+   "model_home": -1.8,
    "teaser": {
-    "spread_home": -3.0,
+    "spread_home": -2.5,
     "total": 47.5,
     "legs": [
      {
       "team": "KC",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -2.5,
+      "teased": 3.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
      },
      {
       "team": "CIN",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 31-8 (79.5%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
      }
     ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 47.5 (49 or under, where teasers do best)."
+    "teaserable": true,
+    "note": "Teaser leg: CIN +8.5. Total 47.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -380,7 +473,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 7.2,
+   "model_home": 7.0,
    "teaser": {
     "spread_home": 5.5,
     "total": 45.5,
@@ -416,7 +509,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 2.5,
+   "model_home": 2.4,
    "teaser": {
     "spread_home": 2.5,
     "total": 43.5,
@@ -458,19 +551,19 @@
      "user": "",
      "market": "spread",
      "side": "DET",
-     "value": -8.5,
-     "play": "DET -8.5",
+     "value": -7.5,
+     "play": "DET -7.5",
      "odds": -110,
      "units": 1,
      "record": "",
      "note": "",
      "grade": {
-      "p": 0.563,
+      "p": 0.561,
       "be": 0.524,
-      "edge": 0.039,
+      "edge": 0.037,
       "odds": -110.0,
       "status": "profitable",
-      "note": "Your team model has this side by 3.0 points (grade B: its side covered 56.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "note": "Your team model has this side by 4.0 points (grade B: its side covered 56.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
       "model": 11.5
      },
      "model_pick": true,
@@ -479,24 +572,24 @@
    ],
    "model_home": 11.5,
    "teaser": {
-    "spread_home": 8.5,
+    "spread_home": 7.5,
     "total": 54.5,
     "legs": [
      {
       "team": "TEN",
-      "line": 8.5,
-      "teased": 14.5,
+      "line": 7.5,
+      "teased": 13.5,
       "kind": null,
       "profitable": false,
-      "note": "+8.5 to +14.5 crosses neither key number: not a classic teaser leg."
+      "note": "+7.5 to +13.5 crosses neither key number: not a classic teaser leg."
      },
      {
       "team": "DET",
-      "line": -8.5,
-      "teased": -2.5,
+      "line": -7.5,
+      "teased": -1.5,
       "kind": "fav",
       "profitable": false,
-      "note": "Favorite leg -8.5 to -2.5 crosses the 3 and the 7. Since 2021: 81-35 (69.8%); this season: 11-6 (64.7%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg. Favorite legs have lost money since 2021, so this is not a bet."
+      "note": "Favorite leg -7.5 to -1.5 crosses the 3 and the 7. Since 2021: 81-35 (69.8%); this season: 11-6 (64.7%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg. Favorite legs have lost money since 2021, so this is not a bet."
      }
     ],
     "teaserable": false,
@@ -513,26 +606,26 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 1.6,
+   "model_home": 1.8,
    "teaser": {
-    "spread_home": 3.5,
+    "spread_home": 3.0,
     "total": 43.5,
     "legs": [
      {
       "team": "LAC",
-      "line": 3.5,
-      "teased": 9.5,
+      "line": 3.0,
+      "teased": 9.0,
       "kind": null,
       "profitable": false,
-      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
      },
      {
       "team": "LV",
-      "line": -3.5,
-      "teased": 2.5,
+      "line": -3.0,
+      "teased": 3.0,
       "kind": null,
       "profitable": false,
-      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -549,7 +642,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 4.0,
+   "model_home": 3.7,
    "teaser": {
     "spread_home": 5.5,
     "total": 46.5,
@@ -598,12 +691,12 @@
      "record": "",
      "note": "",
      "grade": {
-      "p": 0.563,
+      "p": 0.561,
       "be": 0.524,
-      "edge": 0.039,
+      "edge": 0.037,
       "odds": -110.0,
       "status": "profitable",
-      "note": "Your team model has this side by 3.1 points (grade B: its side covered 56.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "note": "Your team model has this side by 3.1 points (grade B: its side covered 56.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
       "model": 10.1
      },
      "model_pick": true,
@@ -646,7 +739,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -1.6,
+   "model_home": -1.9,
    "teaser": {
     "spread_home": -2.5,
     "total": 49.5,
@@ -705,10 +798,10 @@
      }
     }
    ],
-   "model_home": 5.5,
+   "model_home": 5.3,
    "teaser": {
     "spread_home": 6.5,
-    "total": 40.5,
+    "total": 39.5,
     "legs": [
      {
       "team": "PIT",
@@ -728,7 +821,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 40.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 39.5 (49 or under, where teasers do best)."
    }
   }
  ],
@@ -749,8 +842,8 @@
  "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 31-8 (79.5%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
  "tiers": {
   "A": 0.525,
-  "B": 0.563,
-  "C": 0.524,
+  "B": 0.561,
+  "C": 0.525,
   "D": 0.512
  },
  "grades_note": "Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. Other props: TD and milestone models calibrated on 2025-2026, at the expert's price; not backtested against prices. Player props are only shown at prices of -150 or better."

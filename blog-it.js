@@ -45,7 +45,7 @@
     const t = tok();
     if (!t) {
       window.open(`https://github.com/${GH_REPO}/new/main?filename=${encodeURIComponent(path)}&value=${encodeURIComponent(body)}`, '_blank', 'noopener');
-      msg.textContent = 'GitHub opened in a new tab: tap Commit changes there and ' + WRITER + ' writes it at the next writers’ run. (To skip that step, save a GitHub token on NFL Team Grades › Injuries › setup.)';
+      msg.textContent = 'GitHub opened in a new tab: tap Commit changes there and ' + WRITER + ' posts it within the hour (checks hourly, 10 AM–midnight ET). (To skip that step, save a GitHub token on NFL Team Grades › Injuries › setup.)';
       mark(b.id); return;
     }
     btn.disabled = true; btn.textContent = 'Sending…';
@@ -73,7 +73,7 @@
     btn.title = 'Have ' + WRITER + ' (AI writer) post a deep dive on this bet on the public blog';
     btn.onclick = e => { e.stopPropagation(); send(slip, box); };
     const msg = document.createElement('span');
-    if (sent) msg.textContent = WRITER + ' writes it at the next writers’ run.';
+    if (sent) msg.textContent = WRITER + ' posts it within the hour (checks hourly, 10 AM–midnight ET).';
     box.append(btn, msg);
   }
 

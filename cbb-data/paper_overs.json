@@ -145,9 +145,9 @@
     "Nehemiah Reedus"
    ],
    "model_total": 138.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 136.5,
+   "final": 131.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-09|UMass Lowell|Sacred Heart",
@@ -202,11 +202,28 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-11|Prairie View A&M|San Diego",
+   "date": "2026-12-11",
+   "start": "2026-12-11T21:30:00-05:00",
+   "away": "Prairie View A&M",
+   "home": "San Diego",
+   "miss_val": 0.318,
+   "away_out": [
+    "Anthony Gause",
+    "Davis Bynum"
+   ],
+   "home_out": [],
+   "model_total": 140.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 3,
-  "l": 4,
+  "l": 5,
   "p": 0,
   "open": 4
  }

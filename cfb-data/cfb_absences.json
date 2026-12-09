@@ -238,6 +238,13 @@
    "reason": "transfer portal",
    "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
    "first_seen": "2026-12-08T20:57:00Z"
+  },
+  {
+   "team": "UNLV",
+   "player": "Elias Rudolph",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
   }
  ]
 }

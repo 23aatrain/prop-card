@@ -17,6 +17,8 @@ smaller absence (absence gap 0.25+) went 19-6 at the OPENING line but 13-12 at t
 starting QB sat went 14-6 at the open and 10-10 at the close. So the edge is speed, not the closing number: bet
 when the news is out and the line hasn't moved yet. Compare est_points with the move since the open; the gap is
 the value left.
+Only regulars who played the team's last regular-season game count (as in the backtest); one already out before then
+(e.g. hurt since midseason) is listed in already_out with 0 points, since the opener already priced him (Dec 9 2026).
 """
 import sys, os, re, unicodedata, urllib.request
 import pandas as pd
@@ -45,22 +47,28 @@ def regulars(team):
     P = G.groupby(['athlete_id', 'athlete_name']).agg(gp=('game_id', 'nunique'), pa=('pa', 'sum'), off=('off', 'sum'), dfn=('dfn', 'sum')).reset_index()
     P['off_share'] = P.off / max(G.off.sum(), 1); P['def_share'] = P.dfn / max(G.dfn.sum(), 1)
     P['main_qb'] = P.pa >= 0.5 * max(G.pa.sum(), 1)
+    # Dec 9 2026: the backtest only counted regulars who played the team's last game, so a player already out before the
+    # bowl (hurt since midseason, like Northwestern QB Aidan Chiles) is already in the line and counts 0 here.
+    last = reg[(reg.home_id == tid) | (reg.away_id == tid)].sort_values('start_date').game_id.iloc[-1] if 'start_date' in reg else G.game_id.max()
+    P['played_last'] = P.athlete_id.isin(G[G.game_id == last].athlete_id)
     return P[P.gp >= max(3, n * 0.5)].sort_values(['off_share', 'def_share'], ascending=False)
 
 
 if sys.argv[2] == '--list':
     R = regulars(sys.argv[3])
-    print(R[['athlete_name', 'gp', 'off_share', 'def_share', 'main_qb']].round(3).to_string(index=False)); sys.exit()
+    print(R[['athlete_name', 'gp', 'off_share', 'def_share', 'main_qb', 'played_last']].round(3).to_string(index=False)); sys.exit()
 O = pd.read_csv(sys.argv[2], sep='|', names=['team', 'player', 'reason'], dtype=str).fillna('')
 out = []
 for team, d in O.groupby('team'):
     assert team in names, f'team not in schedule: {team}'
     R = regulars(team); R['k'] = R.athlete_name.map(norm)
     want = {norm(x): x for x in d.player}
-    hit = R[R.k.isin(want)]
+    allhit = R[R.k.isin(want)]
+    hit = allhit[allhit.played_last]
+    gone = ', '.join(allhit[~allhit.played_last].athlete_name)
     miss = [v for k, v in want.items() if k not in set(R.k)]
     off, dfn, qb = hit.off_share.sum(), hit.def_share.sum(), int(hit.main_qb.any())
     out.append(dict(team=team, off_share=round(off, 3), def_share=round(dfn, 3), qb_out=qb, est_points=round(7.0 * off + 5.2 * dfn + 3.8 * qb, 1),
-                    counted=', '.join(hit.athlete_name), not_regulars=', '.join(miss)))
+                    counted=', '.join(hit.athlete_name), not_regulars=', '.join(miss), already_out=gone))
 pd.DataFrame(out).sort_values('est_points', ascending=False).to_csv(sys.argv[3], index=False)
 print(pd.DataFrame(out).sort_values('est_points', ascending=False).to_string(index=False))

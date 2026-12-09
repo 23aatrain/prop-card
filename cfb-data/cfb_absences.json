@@ -485,6 +485,30 @@
    "reason": "transfer portal",
    "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
    "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Matthew Bailey",
+   "reason": "draft opt-out",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-12-09T22:26:26Z",
+   "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl"
+  },
+  {
+   "team": "Illinois",
+   "player": "Xavier Scott",
+   "reason": "opt-out (foot issue)",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-12-09T22:26:26Z",
+   "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl with a foot issue"
+  },
+  {
+   "team": "Illinois",
+   "player": "Katin Houser",
+   "reason": "injury",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-10-11T01:11:33Z",
+   "note": "bowl absence (hand fracture) reported Dec 9; first_seen = first report of his broken right hand (Oct 10 at Michigan State, https://clutchpoints.com/ncaa-sports/illinois-news-katin-houser-broken-hand-2026-msu-spartans); also broke his nose Nov 13; did not play the last regular-season game"
   }
  ]
 }

@@ -224,6 +224,20 @@
    "reason": "opt-out (reason not given)",
    "source": "https://www.rotoballer.com/player-news/lincoln-kienholz-among-louisville-players-skipping-bowl-game/2015280",
    "first_seen": "2026-12-07T20:32:00Z"
+  },
+  {
+   "team": "Memphis",
+   "player": "Marcus Stokes",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+   "first_seen": "2026-12-08T20:57:00Z"
+  },
+  {
+   "team": "Miami (OH)",
+   "player": "Roosevelt Andrews III",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+   "first_seen": "2026-12-08T20:57:00Z"
   }
  ]
 }

@@ -1,34 +1,8 @@
 {
-"updated": "2026-12-09T18:05:41.940042+00:00",
+"updated": "2026-12-09T22:52:44.596710+00:00",
 "bias": -0.18,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-09",
-"start": "2026-12-09T19:00Z",
-"home": "Weber State",
-"away": "Washington State",
-"neutral": false,
-"total": 160.8,
-"poss": 72.0,
-"gp_home": 10,
-"gp_away": 11,
-"season_day": 38,
-"ok": true
-},
-{
-"date": "2026-12-09",
-"start": "2026-12-09T21:00Z",
-"home": "Denver",
-"away": "Sam Houston",
-"neutral": true,
-"total": 149.3,
-"poss": 70.0,
-"gp_home": 10,
-"gp_away": 9,
-"season_day": 38,
-"ok": true
-},
 {
 "date": "2026-12-09",
 "start": "2026-12-09T23:00Z",

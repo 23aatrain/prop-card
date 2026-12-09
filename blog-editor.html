@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Blog Editor · AAtrain Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<!--
+  Blog editor (Aidan, Dec 9 2026: "instead of AI writing the blog posts, the AI builds a framework and I fill in the posts";
+  chose "AI drafts, I edit", numbers plus news links, keep the old posts).
+  The AI writers' scheduled runs save DRAFTS here in prop-card: blog-drafts/<slug>.json (title, summary, writer, sport, kind, date,
+  games, aatrain_bets, requests, body = the AI's draft in Markdown, facts = the framework: the bet, lines, model numbers, opt-outs and
+  dated news links, tweet = a suggested post for X, card = numbers for the share image, status draft|ready|published|discarded)
+  and list them in blog-drafts/index.json. This page edits a draft and PUBLISHES it to the public blog (23aatrain/aatrain-public:
+  blog/posts/<slug>.md + blog/index.json) with the GitHub token saved in this browser (same one Blog it uses, nflgrades.ghToken).
+  If the token can't write to aatrain-public, "Mark ready" saves it with status "ready" and the hourly Blog it run publishes it
+  exactly as written. Nothing is published until Aidan taps Publish or Mark ready.
+-->
+<style>
+:root{--bg:#0c0d1c;--bg2:#14152b;--surface:#1a1b33;--surface2:#222440;--fg:#f4f6fb;--muted:#9aa3b8;--line:#2c2e52;--accent:#ff8a3d;--up:#3ddc97;--down:#ff6b6b;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;--cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:dark}
+@media (prefers-color-scheme:light){:root{--bg:#f1f2f8;--bg2:#e7e9f4;--surface:#fff;--surface2:#f6f7fb;--fg:#12132a;--muted:#565d74;--line:#d9dcea;--accent:#c2410c;--up:#0f7a4d;--down:#c0262d;color-scheme:light}}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55;background:var(--bg);min-height:100vh}
+.wrap{max-width:1180px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-left,0px)) 60px}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(36px,7vw,52px);line-height:1;margin:4px 0 8px;letter-spacing:.02em}
+h2{font-family:var(--cond);font-size:22px;margin:18px 0 8px;letter-spacing:.03em}
+.muted{color:var(--muted)}.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+button,.btn{font:inherit;font-weight:700;font-size:15px;cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:7px 14px;text-decoration:none;display:inline-block}
+button.pri{background:var(--accent);border-color:var(--accent);color:#1b0d03}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.list{display:grid;gap:10px;margin-top:10px}
+.it{display:block;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.it:hover{border-color:var(--accent)}.it .k{font-family:var(--cond);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--muted)}
+.it h3{margin:2px 0;font-family:var(--cond);font-size:22px;line-height:1.15}
+.st{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-family:var(--cond);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line)}
+.st.draft{color:var(--accent);border-color:var(--accent)}.st.ready{color:var(--up);border-color:var(--up)}.st.published{color:var(--muted)}.st.discarded{color:var(--down)}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+label{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;color:var(--muted);margin:10px 0 3px}
+input,select,textarea{width:100%;font:inherit;color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+textarea{min-height:52vh;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;resize:vertical}
+textarea.tw{min-height:110px;font-family:var(--body);font-size:15px}
+.msg{min-height:1.4em;margin:8px 0;font-weight:600}.msg.err{color:var(--down)}.msg.ok{color:var(--up)}
+.md h2{font-size:22px}.md h3{font-family:var(--cond);font-size:19px;margin:14px 0 4px}.md p,.md li{font-size:15.5px}.md a{color:var(--accent)}
+.md table{border-collapse:collapse;width:100%;font-size:14px}.md th,.md td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.md blockquote{margin:8px 0;padding:4px 12px;border-left:3px solid var(--accent);color:var(--muted)}
+.mybet{margin:10px 0;padding:10px 14px;border:2px solid var(--accent);border-radius:12px;background:color-mix(in srgb,var(--accent) 13%,var(--surface))}
+.mybet .lbl{display:block;font-family:var(--cond);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--accent)}
+.tblw{overflow-x:auto}
+canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block;margin-top:8px}
+.cnt{font-size:13px}.cnt.over{color:var(--down);font-weight:700}
+</style>
+</head>
+<body>
+<script src="site-nav.js"></script>
+<main class="wrap" id="main"><p class="muted">Loading…</p></main>
+<script>
+'use strict';
+const PC = '23aatrain/prop-card', PUB = '23aatrain/aatrain-public', TOK_KEY = 'nflgrades.ghToken';
+const SITE = 'https://aatrainsports.aatrain.workers.dev/';
+const WRITERS = { vic: 'Vic Vector (AI, NFL)', penny: 'Penny Pocket (AI, college football)', tess: 'Tempo Tess (AI, college basketball)', rex: 'Rex Rounds (AI, UFC)', desk: 'The AI desk' };
+const BY_SPORT = { nfl: 'vic', ncaaf: 'penny', ncaab: 'tess', ufc: 'rex', all: 'desk' };
+const SPORT = { nfl: 'NFL', ncaaf: 'College football', ncaab: 'College basketball', ufc: 'UFC', all: 'All sports' };
+const KIND = { preview: 'Preview', recap: 'Recap', edges: 'Weekly edges', bet: 'Bet breakdown' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tok = () => { try { return localStorage.getItem(TOK_KEY) || ''; } catch (e) { return ''; } };
+const b64e = t => btoa(unescape(encodeURIComponent(t)));
+const b64d = t => decodeURIComponent(escape(atob(String(t).replace(/\n/g, ''))));
+const nowISO = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+const etDate = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+
+// ---- GitHub contents API
+async function gh(path, opt = {}){
+  const h = { Accept: 'application/vnd.github+json' }; const t = tok(); if (t) h.Authorization = 'Bearer ' + t;
+  if (opt.body) h['Content-Type'] = 'application/json';
+  const r = await fetch('https://api.github.com/' + path, Object.assign({ cache: 'no-store' }, opt, { headers: h }));
+  if (!r.ok){ const e = new Error('GitHub ' + r.status); e.status = r.status; throw e; }
+  return r.status === 204 ? null : r.json();
+}
+async function getFile(repo, path){
+  try { const j = await gh(`repos/${repo}/contents/${path}?ref=main&t=${Date.now()}`); return { sha: j.sha, text: b64d(j.content) }; }
+  catch (e){ if (e.status === 404) return { sha: null, text: null }; throw e; }
+}
+const putFile = (repo, path, text, sha, message) => gh(`repos/${repo}/contents/${path}`, { method: 'PUT',
+  body: JSON.stringify(Object.assign({ message, content: b64e(text), branch: 'main' }, sha ? { sha } : {})) });
+// read-modify-write a JSON file, retrying once if someone else changed it in between
+async function editJSON(repo, path, fn, message){
+  for (let i = 0; i < 2; i++){
+    const f = await getFile(repo, path); const j = f.text ? JSON.parse(f.text) : null;
+    const out = fn(j);
+    try { return await putFile(repo, path, JSON.stringify(out, null, 1) + '\n', f.sha, message); }
+    catch (e){ if (i || (e.status !== 409 && e.status !== 422)) throw e; }
+  }
+}
+
+// ---- Markdown preview (same subset as the public blog page)
+function inline(s){
+  s = esc(s);
+  s = s.replace(/\[([^\]]+)\]\(((?:https?:\/\/|[a-z0-9_-]+\.html)[^\s)]*)\)/gi, (m, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t}</a>`);
+  return s.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<i>$2</i>');
+}
+function md(src){
+  const L = String(src || '').replace(/\r/g, '').split('\n'), out = []; let i = 0;
+  const isTable = (a, b) => /^\s*\|.*\|\s*$/.test(a || '') && /^\s*\|[\s:|-]+\|\s*$/.test(b || '');
+  while (i < L.length){
+    const l = L[i]; let m;
+    if (!l.trim()){ i++; continue; }
+    if ((m = /^(#{1,3})\s+(.*)$/.exec(l))){ const n = Math.min(3, m[1].length + 1); out.push(`<h${n}>${inline(m[2])}</h${n}>`); i++; continue; }
+    if (isTable(l, L[i+1])){
+      const row = r => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const h = row(l); i += 2; const rows = [];
+      while (i < L.length && /^\s*\|.*\|\s*$/.test(L[i])){ rows.push(row(L[i])); i++; }
+      out.push(`<div class="tblw"><table><thead><tr>${h.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); continue;
+    }
+    if (/^\s*[-*]\s+/.test(l) || /^\s*\d+[.)]\s+/.test(l)){
+      const ol = /^\s*\d/.test(l), items = [];
+      while (i < L.length && (ol ? /^\s*\d+[.)]\s+/ : /^\s*[-*]\s+/).test(L[i])){ items.push(L[i].replace(/^\s*(?:[-*]|\d+[.)])\s+/, '')); i++; }
+      out.push(`<${ol ? 'ol' : 'ul'}>${items.map(t => `<li>${inline(t)}</li>`).join('')}</${ol ? 'ol' : 'ul'}>`); continue;
+    }
+    if (/^>\s?/.test(l)){
+      const q = []; while (i < L.length && /^>\s?/.test(L[i])){ q.push(L[i].replace(/^>\s?/, '')); i++; }
+      const s = q.join(' '), m2 = /^\*\*AAtrain['’]s bet:?\*\*:?\s*(.*)$/i.exec(s);
+      out.push(m2 ? `<div class="mybet"><span class="lbl">🎯 AAtrain's bet</span>${inline(m2[1])}</div>` : `<blockquote>${inline(s)}</blockquote>`); continue;
+    }
+    if (/^---+\s*$/.test(l)){ out.push('<hr>'); i++; continue; }
+    const p = []; while (i < L.length && L[i].trim() && !/^(#{1,3}\s|>|\s*[-*]\s|\s*\d+[.)]\s)/.test(L[i]) && !isTable(L[i], L[i+1])){ p.push(L[i]); i++; }
+    out.push(`<p>${inline(p.join(' '))}</p>`);
+  }
+  return out.join('\n');
+}
+
+// ---- data
+let IDX = { drafts: [] }, CUR = null, CUR_SHA = null;
+async function loadIndex(){
+  const f = await getFile(PC, 'blog-drafts/index.json');
+  IDX = f.text ? JSON.parse(f.text) : { drafts: [] }; IDX.drafts = IDX.drafts || [];
+}
+function tokenNote(){
+  return tok() ? '' : `<div class="panel" style="margin:10px 0"><b>No GitHub token in this browser.</b> You can read drafts, but saving and publishing need the token. Save one on NFL Team Grades › Injuries › setup (the same one Blog it uses). It needs Contents read/write on <b>prop-card</b> and <b>aatrain-public</b>.</div>`;
+}
+
+// ---- list view
+let FILTER = 'draft';
+async function showList(){
+  $('#main').innerHTML = '<p class="muted">Loading drafts…</p>';
+  try { await loadIndex(); } catch (e){ $('#main').innerHTML = `<p class="msg err">Couldn't load drafts (${esc(e.message)}).</p>`; return; }
+  const ds = IDX.drafts.slice().sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
+  const n = s => ds.filter(d => (d.status || 'draft') === s).length;
+  const list = ds.filter(d => (d.status || 'draft') === FILTER);
+  $('#main').innerHTML = `<div class="eyebrow">Private · prop-card</div><h1>Blog editor</h1>
+    <p class="muted" style="max-width:70ch">The AI writers draft; you edit and publish. Nothing goes on the public blog until you tap Publish. Tap Blog it on any bet to get a draft within the hour, or start your own.</p>
+    ${tokenNote()}
+    <div class="row" style="margin:10px 0">${['draft', 'ready', 'published', 'discarded'].map(s => `<button data-f="${s}" aria-pressed="${FILTER === s}">${s[0].toUpperCase() + s.slice(1)} (${n(s)})</button>`).join('')}
+      <span style="flex:1"></span><button class="pri" id="new">+ New post</button></div>
+    <div class="list">${list.length ? list.map(d => `<a class="it" href="?d=${encodeURIComponent(d.slug)}"><div class="k">${esc(KIND[d.kind] || d.kind || '')} · ${esc(SPORT[d.sport] || '')} · ${esc(d.date || '')} <span class="st ${esc(d.status || 'draft')}">${esc(d.status || 'draft')}</span></div><h3>${esc(d.title || d.slug)}</h3><div class="muted">${esc(d.summary || '')}</div></a>`).join('') : '<p class="muted">Nothing here.</p>'}</div>`;
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FILTER = b.dataset.f; showList(); });
+  $('#new').onclick = newPost;
+}
+
+function blankBody(sport){
+  return `One short paragraph to open.\n\n## AAtrain's bets\n\n> **AAtrain's bet:** **<bet> <odds>** (<book>) · <game>, <day time ET>\n\n## The numbers\n\n- Market: \n- Model: \n\n## Why it works\n\n- \n\n## What could go wrong\n\n- \n\n## Verdict\n\n`;
+}
+async function newPost(){
+  const sport = prompt('Sport: nfl, ncaaf, ncaab or ufc', 'ncaaf'); if (!sport || !SPORT[sport]) return;
+  const title = prompt('Title'); if (!title) return;
+  const date = etDate(), base = `${date}-${sport}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}`;
+  let slug = base, k = 2; while (IDX.drafts.some(d => d.slug === slug)) slug = base + '-' + k++;
+  CUR = { slug, title, summary: '', writer: 'aatrain', drafted_by: null, sport, kind: 'bet', date, games: [], aatrain_bets: [], requests: [],
+          body: blankBody(sport), facts: '', tweet: '', card: null, status: 'draft', created: nowISO() };
+  CUR_SHA = null; drawEditor(); say('New post: Save to keep it as a draft.', 'ok');
+}
+
+// ---- editor
+async function openDraft(slug){
+  $('#main').innerHTML = '<p class="muted">Loading draft…</p>';
+  try {
+    await loadIndex();
+    const f = await getFile(PC, `blog-drafts/${slug}.json`); if (!f.text) throw new Error('draft not found');
+    CUR = JSON.parse(f.text); CUR_SHA = f.sha; drawEditor();
+  } catch (e){ $('#main').innerHTML = `<a class="btn" href="blog-editor.html">← Drafts</a><p class="msg err">${esc(e.message)}</p>`; }
+}
+function say(t, cls){ const m = $('#msg'); if (m){ m.textContent = t; m.className = 'msg ' + (cls || ''); } }
+function drawEditor(){
+  const d = CUR, writer = d.writer || BY_SPORT[d.sport] || 'desk';
+  const byOpts = [['aatrain', 'AAtrain (you)' + (d.drafted_by ? ', AI-assisted' : '')]].concat(Object.entries(WRITERS).map(([k, v]) => [k, v + (d.drafted_by ? ', edited by you' : '')]));
+  $('#main').innerHTML = `<div class="row"><a class="btn" href="blog-editor.html">← Drafts</a><span class="st ${esc(d.status || 'draft')}">${esc(d.status || 'draft')}</span>
+      ${d.published_slug ? `<a class="btn" target="_blank" rel="noopener" href="${SITE}blog.html?p=${encodeURIComponent(d.published_slug)}">View on the blog ↗</a>` : ''}</div>
+    ${tokenNote()}
+    <div class="grid" style="margin-top:12px">
+      <section>
+        <label for="ti">Title</label><input id="ti" value="${esc(d.title)}">
+        <label for="su">One-sentence summary</label><input id="su" value="${esc(d.summary)}">
+        <div class="row"><div style="flex:1;min-width:200px"><label for="by">Byline</label><select id="by">${byOpts.map(([k, v]) => `<option value="${k}"${(d.byline || (d.drafted_by ? 'aatrain' : writer)) === k ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>
+          <div style="width:160px"><label for="dt">Date</label><input id="dt" value="${esc(d.date)}"></div></div>
+        <label for="bd">Post (Markdown)${d.drafted_by ? ' · AI draft by ' + esc(WRITERS[d.drafted_by] || d.drafted_by) + ': make it yours' : ''}</label>
+        <div class="row" style="margin-bottom:6px"><button id="tE" aria-pressed="true">Write</button><button id="tP" aria-pressed="false">Preview</button></div>
+        <textarea id="bd" spellcheck="true">${esc(d.body)}</textarea>
+        <div id="pv" class="panel md" hidden></div>
+        <div class="msg" id="msg"></div>
+        <div class="row"><button id="sv">Save draft</button><button class="pri" id="pb">Publish to the blog</button><button id="rd" title="If your token can't write to aatrain-public: the hourly run publishes it exactly as written">Mark ready</button><button id="dc">Discard</button></div>
+        <p class="muted" style="font-size:14px">Rules that still apply: units only (never dollars), no analysts' or tout services' picks, and say so when the model disagrees with the bet.</p>
+      </section>
+      <aside>
+        <div class="panel"><h2 style="margin-top:0">Framework</h2><div class="md">${d.facts ? md(d.facts) : '<p class="muted">No framework on this draft.</p>'}</div></div>
+        <div class="panel" style="margin-top:12px"><h2 style="margin-top:0">Share on X</h2>
+          <textarea class="tw" id="tw">${esc(d.tweet || defaultTweet(d))}</textarea>
+          <div class="row" style="justify-content:space-between"><span class="cnt" id="cn"></span><span class="row"><button id="cp">Copy</button><button id="xo">Open in X</button></span></div>
+          <canvas id="cv" width="1200" height="675"></canvas>
+          <div class="row" style="margin-top:8px"><button id="im">Save image</button><span class="muted" style="font-size:13px">Attach it to the post on X.</span></div>
+        </div>
+      </aside>
+    </div>`;
+  const bd = $('#bd'), pv = $('#pv');
+  $('#tE').onclick = () => { bd.hidden = false; pv.hidden = true; $('#tE').setAttribute('aria-pressed', 'true'); $('#tP').setAttribute('aria-pressed', 'false'); };
+  $('#tP').onclick = () => { pv.innerHTML = md(bd.value); bd.hidden = true; pv.hidden = false; $('#tP').setAttribute('aria-pressed', 'true'); $('#tE').setAttribute('aria-pressed', 'false'); };
+  const cnt = () => { const n = tweetLen($('#tw').value); $('#cn').textContent = n + ' / 280'; $('#cn').className = 'cnt' + (n > 280 ? ' over' : ''); };
+  $('#tw').oninput = cnt; cnt();
+  $('#cp').onclick = async () => { try { await navigator.clipboard.writeText($('#tw').value); say('Copied.', 'ok'); } catch (e){ say('Copy failed: select the text and copy it.', 'err'); } };
+  $('#xo').onclick = () => window.open('https://x.com/intent/post?text=' + encodeURIComponent($('#tw').value), '_blank', 'noopener');
+  $('#im').onclick = saveImage;
+  $('#sv').onclick = () => save('draft');
+  $('#rd').onclick = () => save('ready');
+  $('#dc').onclick = () => { if (confirm('Discard this draft? It stays in the repo but won’t be published.')) save('discarded'); };
+  $('#pb').onclick = publish;
+  ['#ti', '#bd'].forEach(s => $(s).addEventListener('input', () => drawCard()));
+  drawCard();
+}
+function collect(){
+  const by = $('#by').value;
+  return Object.assign({}, CUR, { title: $('#ti').value.trim(), summary: $('#su').value.trim(), date: $('#dt').value.trim(), byline: by, body: $('#bd').value, tweet: $('#tw').value, updated: nowISO() });
+}
+async function save(status){
+  if (!tok()){ say('Save a GitHub token first (see the note above).', 'err'); return; }
+  const d = collect(); d.status = status;
+  if (!d.title) return say('Add a title.', 'err');
+  say('Saving…');
+  try {
+    const r = await putFile(PC, `blog-drafts/${d.slug}.json`, JSON.stringify(d, null, 1) + '\n', CUR_SHA, `Blog draft: ${status} ${d.slug}`);
+    CUR = d; CUR_SHA = r.content.sha;
+    await editJSON(PC, 'blog-drafts/index.json', j => { j = j || { drafts: [] }; j.drafts = (j.drafts || []).filter(x => x.slug !== d.slug);
+      j.drafts.unshift({ slug: d.slug, title: d.title, summary: d.summary, sport: d.sport, kind: d.kind, date: d.date, status, requests: d.requests || [], created: d.created, updated: d.updated, published_slug: d.published_slug || null }); return j; }, `Blog drafts index: ${d.slug} ${status}`);
+    say(status === 'ready' ? 'Marked ready: the hourly run publishes it as written (10 AM–midnight ET).' : status === 'discarded' ? 'Discarded.' : 'Saved.', 'ok');
+    drawStatus(status);
+  } catch (e){ say('Not saved: ' + (e.status === 409 ? 'this draft changed somewhere else; reload and try again.' : e.status === 401 ? 'GitHub didn’t accept the saved token.' : e.message), 'err'); }
+}
+function drawStatus(s){ const el = document.querySelector('.st'); if (el){ el.className = 'st ' + s; el.textContent = s; } }
+
+async function publish(){
+  if (!tok()){ say('Save a GitHub token first (see the note above).', 'err'); return; }
+  const d = collect();
+  if (!d.title || !d.summary) return say('Add a title and a one-sentence summary.', 'err');
+  if (/\$\s?\d|\d+\s?(dollars|bucks)\b/i.test(d.body)) return say('The post mentions dollars. Units only: edit and try again.', 'err');
+  if (!confirm('Publish "' + d.title + '" to the public blog now?')) return;
+  say('Publishing…');
+  try {
+    const ix = await getFile(PUB, 'blog/index.json'); const J = JSON.parse(ix.text);
+    let slug = d.published_slug || d.slug, k = 2; const base = slug;
+    if (!d.published_slug) while (J.posts.some(p => p.slug === slug)) slug = base + '-' + k++;
+    const post = await getFile(PUB, `blog/posts/${slug}.md`);
+    await putFile(PUB, `blog/posts/${slug}.md`, d.body.replace(/\s*$/, '\n'), post.sha, `Blog: ${d.title} (published by AAtrain)`);
+    const ai = d.drafted_by || null, mine = d.byline === 'aatrain';
+    const entry = { slug, title: d.title, writer: mine ? 'aatrain' : d.byline, sport: d.sport, kind: d.kind, date: d.date, published: nowISO(), summary: d.summary,
+      games: d.games || [], aatrain_bets: d.aatrain_bets || [] };
+    if ((d.requests || []).length) entry.requests = d.requests;
+    if (mine && ai) entry.drafted_by = ai;
+    if (!mine && ai) entry.edited_by = 'aatrain';
+    await editJSON(PUB, 'blog/index.json', j => { j.posts = (j.posts || []).filter(p => p.slug !== slug); j.posts.unshift(entry); return j; }, `Blog: ${d.title} (index)`);
+    CUR.published_slug = slug; CUR.title = d.title;
+    $('#bd').value = d.body;
+    await save('published');
+    say('Published. It shows on the blog within a minute.', 'ok');
+  } catch (e){
+    if (e.status === 403 || e.status === 404) say('Your token can’t write to aatrain-public. Add that repo to the token, or tap Mark ready and the hourly run publishes it as written.', 'err');
+    else say('Not published: ' + e.message, 'err');
+  }
+}
+
+// ---- X post + share image
+const tweetLen = t => String(t).replace(/https?:\/\/\S+/g, 'x'.repeat(23)).length;
+function defaultTweet(d){
+  const bets = (d.aatrain_bets || []).slice(0, 2).join(' · ');
+  return `${d.title}${bets ? '\n\n🎯 ' + bets : ''}\n\n${SITE}blog.html?p=${encodeURIComponent(d.published_slug || d.slug)}`;
+}
+function wrap(ctx, text, x, y, maxW, lh, maxLines){
+  const words = String(text).split(/\s+/); let line = '', n = 0;
+  for (const w of words){
+    const t = line ? line + ' ' + w : w;
+    if (ctx.measureText(t).width > maxW && line){ ctx.fillText(line, x, y); y += lh; line = w; if (++n >= maxLines - 1) { line = words.slice(words.indexOf(w)).join(' '); break; } }
+    else line = t;
+  }
+  while (line && ctx.measureText(line).width > maxW) line = line.slice(0, -2) + '…';
+  if (line) ctx.fillText(line, x, y); return y + lh;
+}
+function drawCard(){
+  const c = $('#cv'); if (!c) return; const x = c.getContext('2d'), d = CUR, card = d.card || {};
+  const title = ($('#ti') || {}).value || d.title, W = 1200, H = 675;
+  const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#1d1530'); g.addColorStop(1, '#0c0d1c'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#ff8a3d'; x.fillRect(0, 0, W, 10);
+  x.font = '700 30px "Barlow Condensed", "Arial Narrow", sans-serif'; x.fillStyle = '#ff8a3d'; x.fillText('AATRAIN SPORTS · ' + (SPORT[d.sport] || '').toUpperCase(), 60, 74);
+  x.font = '400 70px "Bebas Neue", "Arial Narrow", sans-serif'; x.fillStyle = '#f4f6fb';
+  let y = wrap(x, title.toUpperCase(), 60, 160, W - 120, 70, 2);
+  const bet = card.bet || (d.aatrain_bets || [])[0];
+  if (bet){
+    y += 10; x.fillStyle = 'rgba(255,138,61,.14)'; x.strokeStyle = '#ff8a3d'; x.lineWidth = 4;
+    x.beginPath(); x.roundRect ? x.roundRect(60, y, W - 120, 110, 20) : x.rect(60, y, W - 120, 110); x.fill(); x.stroke();
+    x.font = '700 26px "Barlow Condensed", sans-serif'; x.fillStyle = '#ff8a3d'; x.fillText('🎯 AATRAIN’S BET', 90, y + 40);
+    x.font = '700 44px "Barlow", sans-serif'; x.fillStyle = '#f4f6fb'; wrap(x, bet, 90, y + 88, W - 180, 44, 1); y += 140;
+  }
+  // Model vs market: the thing nobody else's bet tweets show
+  if (card.model != null || card.market != null){
+    const box = (lbl, val, bx, col) => { x.font = '700 24px "Barlow Condensed", sans-serif'; x.fillStyle = '#9aa3b8'; x.fillText(lbl, bx, y + 26);
+      x.font = '400 64px "Bebas Neue", sans-serif'; x.fillStyle = col; x.fillText(String(val ?? '—'), bx, y + 92); };
+    box('MARKET', card.market, 60, '#f4f6fb'); box('AATRAIN MODEL', card.model, 440, '#3ddc97'); if (card.gap != null) box('GAP', card.gap, 860, '#ff8a3d');
+  }
+  x.font = '600 24px "Barlow", sans-serif'; x.fillStyle = '#9aa3b8'; x.fillText('aatrainsports · units only · 21+ · 1-800-GAMBLER', 60, H - 34);
+}
+function saveImage(){
+  drawCard(); const c = $('#cv');
+  c.toBlob(async b => {
+    const f = new File([b], (CUR.slug || 'aatrain') + '.png', { type: 'image/png' });
+    try { if (navigator.canShare && navigator.canShare({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch (e){ if (e.name === 'AbortError') return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+
+const q = new URLSearchParams(location.search).get('d');
+if (q && /^[a-z0-9-]+$/.test(q)) openDraft(q); else showList();
+</script>
+</body>
+</html>

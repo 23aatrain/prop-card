@@ -1,0 +1,4 @@
+{
+ "note": "AI drafts for the blog (Aidan, Dec 9 2026: AI drafts, Aidan edits and publishes in blog-editor.html). One file per draft: blog-drafts/<slug>.json. status: draft | ready | published | discarded.",
+ "drafts": []
+}

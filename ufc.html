@@ -223,7 +223,7 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <style>:root{--accent:#ff5a5f}@media (prefers-color-scheme:light){:root{--accent:#b4232a}}</style>
 
 <style>
-/* History tab: every UFC bet since 2023 (Bet History tab of the feed sheet + graded report bets) */
+/* History tab: UFC bets on cards bet from the Octagon Edge Sheet (graded report bets, or Bet History rows for those cards) */
 #histPane{display:flex;flex-direction:column;gap:16px}
 .hnote{margin:0;font-size:14px;color:var(--muted)}
 .hyears{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:22px;width:max-content;max-width:100%}
@@ -924,7 +924,7 @@ async function tick() { await loadFeed(); await loadLive(); await Promise.all([l
 tick(); loadPast(); setInterval(tick, 60000); setInterval(loadPast, 600000);
 </script>
 <script>
-// ---- History tab: all UFC bets since 2023 ----
+// ---- History tab: cards bet from the Octagon Edge Sheet only ----
 // Source 1: "Bet History" tab of the feed sheet (gid 1002): every bet from Aidan's season sheets, plus a night total for cards with no bet-by-bet tab.
 //           New bets go here too; a card logged here replaces that card's report bets below so nothing counts twice.
 // Source 2: "History" tab (gid 1001): graded bets from the weekly edge report, used for any card not in Bet History.
@@ -948,8 +948,14 @@ async function loadHistoryTab() {
     const rows = arch.filter(r => r.date && r.event).map(r => ({
       event: r.event, date: r.date, bet: r.bet, type: r.type || 'Other', legs: +r.legs || 0, odds: r.odds === '' ? null : +r.odds,
       book: r.book, stakeU: (+r.stake || 0) / UNIT, units: r.units !== '' ? +r.units : (+r.profit || 0) / UNIT, result: r.result, note: r.note, src: 'sheet' }));
+    // Only cards bet from the Octagon Edge Sheet: a card counts once the weekly edge report has a graded bet for it.
+    const graded = rep.filter(r => r.date && /^(Win|Loss|Push|Void)$/.test(r.result));
+    const edgeDates = new Set(graded.map(r => r.date));
+    // a card itemized bet by bet in Bet History uses those rows; otherwise (e.g. only a night total there) the edge report's bets
+    const itemized = rows.filter(r => edgeDates.has(r.date) && ITEMIZED(r));
+    rows.length = 0; rows.push(...itemized);
     const have = new Set(rows.map(r => r.date));
-    rep.filter(r => r.date && /^(Win|Loss|Push|Void)$/.test(r.result) && !have.has(r.date)).forEach(r => {
+    graded.filter(r => !have.has(r.date)).forEach(r => {
       const straight = r.type === 'Straight';
       rows.push({ event: r.event, date: r.date, bet: r.bet, type: straight ? (/ ML$/i.test(r.bet) ? 'Moneyline' : 'Straight') : (r.type || 'Other'),
         legs: r.type === 'Parlay' ? (r.pick || '').split(',').filter(s => s.trim()).length : 0, odds: r.odds === '' ? null : parseFloat(r.odds),
@@ -982,6 +988,7 @@ function nights(rs) {
 
 function renderHistory() {
   const box = document.getElementById('histBody'); box.textContent = '';
+  if (!HX.rows.length) { box.append(h('p', 'hnote', 'No graded cards from the Octagon Edge Sheet yet.')); return; }
   const years = [...new Set(HX.rows.map(r => r.date.slice(0, 4)))].sort();
   const yb = h('div', 'hyears'); yb.setAttribute('role', 'group'); yb.setAttribute('aria-label', 'Season');
   ['All', ...years].forEach(y => { const b = h('button', null, y === 'All' ? 'All time' : y); b.type = 'button'; b.setAttribute('aria-pressed', String(HX.year === y));
@@ -1002,7 +1009,7 @@ function renderHistory() {
   box.append(tiles);
 
   // Running units by card
-  const c1 = h('section', 'hcard'); c1.append(h('h3', null, 'Running units'), h('p', 'sub', 'Card by card, ' + (HX.year === 'All' ? 'since Sept 2023' : HX.year) + '. Hover or tap a point for the night.'));
+  const c1 = h('section', 'hcard'); c1.append(h('h3', null, 'Running units'), h('p', 'sub', 'Card by card, ' + (HX.year === 'All' ? 'since ' + hfmt(HX.rows[0].date, { month: 'short', day: 'numeric', year: 'numeric' }) : HX.year) + '. Hover or tap a point for the night.'));
   const ch1 = h('div', 'hchart'); c1.append(ch1); box.append(c1); drawRunning(ch1, ns);
 
   // Monthly units
@@ -1040,7 +1047,7 @@ function renderHistory() {
   });
   if (list.length > HX.shown) { const mb = h('button', 'hmore', 'Show ' + Math.min(24, list.length - HX.shown) + ' more cards'); mb.type = 'button'; mb.onclick = () => { HX.shown += 24; renderHistory(); }; ev.append(mb); }
   box.append(ev);
-  box.append(h('p', 'hsrc', 'From the Bet History tab of the UFC Bet Card feed sheet (your 2023–26 UFC sheets) plus graded bets from the weekly edge report. Nights marked “Only the night total was logged” count toward units and nights but not toward the record, ROI or the splits.'));
+  box.append(h('p', 'hsrc', 'Only cards you bet from the Octagon Edge Sheet: the graded bets from the weekly edge report, or that card’s bet-by-bet rows in the Bet History tab of the UFC Bet Card feed sheet when it has them. Older cards from your 2023–26 season sheets are left out.'));
 }
 
 function splitTable(title, sub, groups, nightsMode) {

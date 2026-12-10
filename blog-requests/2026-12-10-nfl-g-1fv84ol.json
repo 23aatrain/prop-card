@@ -1,0 +1,48 @@
+{
+ "requested_at": "2026-12-10T21:33:06.426Z",
+ "id": "nfl-g-1fv84ol",
+ "kind": "game",
+ "sport": "nfl",
+ "page": "nfl.html",
+ "game": "MIN @ NE",
+ "date": "2026-12-10",
+ "kickoff": "Thu 8:15 PM",
+ "bets": [
+  {
+   "id": "nfl-klxc3t",
+   "sport": "nfl",
+   "page": "nfl.html",
+   "player": "Eli Raridon",
+   "bet": "Over 19.5 Receiving Yards",
+   "odds": "+109",
+   "book": "Novig",
+   "size": "0.46u to win 0.50u",
+   "game": "MIN @ NEThu 8:15 PMNot started🔔",
+   "legs": [],
+   "status": "open",
+   "result": "",
+   "why": "Summary: Eli Raridon needs 20+ receiving yards against MIN.Model: 61.6% to hit vs 47.8% break-even at +109 (Novig), a 13.8-point edge (projection 34.6). The model's chance is for the board's line, 20.5.Experts: Frank Ammirante (Action Network) (expert line 21.5); their write-ups are on the pre-game board.Caution: a profitable expert prop, not the old rule's pick; this kind of bet wasn't backtested."
+  },
+  {
+   "id": "nfl-t9u15a",
+   "sport": "nfl",
+   "page": "nfl.html",
+   "player": "T.J. Hockenson",
+   "bet": "Under 4.5 Receptions",
+   "odds": "-137",
+   "book": "NoVig",
+   "size": "0.69u to win 0.50u Now u 4.5 -148 FanDuel",
+   "game": "MIN @ NEThu 8:15 PMNot started🔔",
+   "legs": [],
+   "status": "open",
+   "result": "",
+   "why": "Summary: T.J. Hockenson needs 4 or fewer receptions against NE.Model: 67.8% to hit vs 57.8% break-even at -137 (NoVig), a 10.0-point edge (projection 3.9).Experts: Topper (Action Network) (expert line 4.5); their write-ups are on the pre-game board.Caution: a profitable expert prop, not the old rule's pick; this kind of bet wasn't backtested."
+  }
+ ],
+ "bet": "MIN @ NE: 2 bets",
+ "player": "",
+ "odds": "",
+ "book": "",
+ "legs": [],
+ "why": ""
+}

@@ -120,7 +120,6 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
     <button role="tab" data-t="grades" aria-selected="true">Team grades</button>
     <button role="tab" data-t="spreads" aria-selected="false">This week</button>
     <button role="tab" data-t="inj" aria-selected="false">Injuries</button>
-    <button role="tab" data-t="totals" aria-selected="false">Over/unders</button>
     <button role="tab" data-t="hfa" aria-selected="false">Home field</button>
     <button role="tab" data-t="model" aria-selected="false">Model bets</button>
     <button role="tab" data-t="tiers" aria-selected="false">Record by bet grade</button>
@@ -139,8 +138,12 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
     <div class="scroll"><table id="sTable"></table></div>
     </div></details>
     <details class="wk" open><summary><span class="wkn">Over/unders</span><span class="wks" id="wCount"></span></summary><div class="wkb">
-    <p class="hint" style="margin-bottom:8px">Over/under model total against the market total when the model ran, with each team's projected points. Its track record is on the Over/unders tab.</p>
+    <p class="hint" style="margin-bottom:8px">Over/under model total against the market total when the model ran, with each team's projected points. The total comes from each team's scoring and defense ratings (updated after every game), both QBs, the roof, wind and cold, and injuries on offense and defense. It never looks at the betting line.</p>
     <div class="scroll"><table id="wTable"></table></div>
+    <h3>How the over/under model has done</h3>
+    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
+    <div class="scroll"><table id="otTable"></table></div>
     </div></details>
   </section>
   <section class="card" id="p-inj" hidden>
@@ -156,14 +159,6 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
       <p class="hint" style="margin:6px 0">So this page can save without opening GitHub, give it an access token that can only write to this repo. On GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">create a fine-grained token</a>, set Repository access to <b>Only select repositories: prop-card</b>, and under Repository permissions set <b>Contents: Read and write</b>. Paste it here. It is stored only in this browser, so do this once on each device you use; without it, a tap opens GitHub's pre-filled page instead.</p>
       <div class="row"><input id="oTok" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub access token" style="flex:1;min-width:180px"><button type="button" id="oTokSave">Save token</button><button type="button" id="oTokDel">Remove</button></div>
     </details>
-  </section>
-  <section class="card" id="p-totals" hidden>
-    <p class="hint" style="margin-bottom:8px">Model total against the market total when the model ran, with each team's projected points (the model total split by the model spread). The total comes from each team's scoring and defense ratings (updated after every game), both QBs, the roof, wind and cold, and injuries on offense and defense. It never looks at the betting line.</p>
-    <div class="scroll"><table id="oTable"></table></div>
-    <h3>How the over/under model has done</h3>
-    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
-    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
-    <div class="scroll"><table id="otTable"></table></div>
   </section>
   <section class="card" id="p-hfa" hidden>
     <div class="tiles" id="hTiles" style="margin-bottom:10px"></div>
@@ -453,14 +448,6 @@ function drawModel(){
   ], M, 'week', true);
 }
 function drawTotals(){
-  const [aw, hm] = [r => r.matchup.split('@')[0].trim(), r => r.matchup.split('@')[1].trim()];
-  table($('#oTable'), [
-    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>`<a href="lines.html" style="text-decoration:none;color:inherit">${mx(r.matchup)}</a>`},
-    {k:'side',h:'Model side',f:r=>r.side ? `<b>${esc(r.side)} ${esc(r.market_total)}</b>` : ''}, {k:'gap',h:'Gap',n:1},
-    {k:'model_total',h:'Model',n:1}, {k:'market_total',h:'Market',n:1},
-    {k:'proj_away',h:'Projected score',f:r=>r.proj_away === '' ? '' : `${esc(aw(r))} ${esc(r.proj_away)}, ${esc(hm(r))} ${esc(r.proj_home)}`},
-    {k:'weather',h:'Weather',f:r=>`<span class="hint">${esc(r.weather)}</span>`}
-  ], O, 'gap', true);
   $('#oTiles').innerHTML = OSUM.games ? `<div class="tile"><b>${esc(OSUM.model_miss)}</b><span>Model miss (pts)</span></div>
     <div class="tile"><b>${esc(OSUM.market_miss)}</b><span>Market miss (pts)</span></div>
     <div class="tile"><b>${esc(OSUM.ab_record)}</b><span>A+B since ${esc(OSUM.first_season)}</span></div>
@@ -536,10 +523,19 @@ async function init(){
   $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
   drawCalc(); drawGrades(); drawSpreads(); drawInj(); drawTotals(); drawHfa(); drawModel(); drawTiers(); drawSeasons();
 }
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
-  ['grades','spreads','inj','totals','hfa','model','tiers','seasons'].forEach(t => $('#p-' + t).hidden = t !== b.dataset.t);
-}));
+// Dec 9 2026 (Aidan): the site menu's NFL "This week" opens nfl-grades.html#week on the This week tab.
+function showTab(t){
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
+  ['grades','spreads','inj','hfa','model','tiers','seasons'].forEach(x => $('#p-' + x).hidden = x !== t);
+  const week = t === 'spreads';
+  if ((location.hash === '#week') !== week) history.replaceState(null, '', location.pathname + location.search + (week ? '#week' : ''));
+  document.querySelectorAll('.sn a.sn-s').forEach(a => { const h = a.getAttribute('href') || '';
+    if (h === 'nfl-grades.html#week' ? week : h === 'nfl-grades.html' ? !week : false) a.setAttribute('aria-current', 'page');
+    else if (h.startsWith('nfl-grades.html')) a.removeAttribute('aria-current'); });
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.t)));
+addEventListener('hashchange', () => showTab(location.hash === '#week' ? 'spreads' : 'grades'));
+if (location.hash === '#week') showTab('spreads');
 init();
 </script>
 <script src="units.js" data-unit="100"></script>

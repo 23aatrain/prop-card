@@ -1,0 +1,36 @@
+date,week,player,team,side,line,stat,game,odds,book,actual,result,units
+2026-11-19,11,Tank Dell,HOU,Over,36.5,Receiving Yards,IND @ HOU,-122,Novig,27,Loss,-1.22
+2026-11-22,11,Emeka Egbuka,TB,Under,50.5,Receiving Yards,TB @ DET,-115,BetMGM,18,Win,1
+2026-11-22,11,Devin Duvernay,ARI,Under,8.5,Receiving Yards,ARI @ KC,104,Novig,0,Win,1
+2026-11-22,11,Ray Davis,BUF,Under,19.5,Rushing Yards,MIA @ BUF,-127,Novig,3,Win,1
+2026-11-22,11,Jalen Coker,CAR,Under,41.5,Receiving Yards,BAL @ CAR,-106,Novig,47,Loss,-1.06
+2026-11-22,11,Devin Bush,CHI,Under,6.5,Tackles + Assists,NO @ CHI,-150,Novig,8,Loss,-1.5
+2026-11-22,11,Kyle Monangai,CHI,Over,46.5,Rushing Yards,NO @ CHI,100,Novig,18,Loss,-1
+2026-11-22,11,Kenyon Sadiq,NYJ,Under,24.5,Receiving Yards,NYJ @ LAC,-115,BetMGM,30,Loss,-1.15
+2026-11-22,11,Cam Skattebo,NYG,Under,54.5,Rushing Yards,JAX @ NYG,120,Novig,34,Win,1
+2026-11-22,11,Ashton Jeanty,LV,Over,29.5,Receiving Yards,LV @ DEN,117,Novig,90,Win,1
+2026-11-22,11,T.J. Hockenson,MIN,Under,46.5,Receiving Yards,MIN @ SF,-102,Novig,55,Loss,-1.02
+2026-11-22,11,Christian McCaffrey,SF,Over,0.5,Anytime TD,MIN @ SF,-113,Caesars,1,Win,1.13
+2026-11-23,11,SGP: Chase ATD + Higgins ATD + Burrow 300+ Pass Yds,CIN,Parlay,,3-leg SGP (20% profit boost),CIN @ WAS,438,FanDuel,,Loss,-0.8
+2026-11-23,11,Austin Ekeler,WAS,Over,1.5,Receptions,CIN @ WAS,135,Fanatics,2,Win,1
+2026-11-23,11,Mike Gesicki,CIN,Over,24.5,Receiving Yards,CIN @ WAS,-113,FanDuel,77,Win,1
+2026-11-25,12,LA ML,LA,LA,-127,Moneyline,GB @ LA,-122,NoVig,,Win,1
+2026-11-25,12,Blake Corum,LA,Over,0.5,Anytime TD,GB @ LA,135,Caesars,1,Win,0.5
+2026-11-26,12,Derrick Barnes,DET,Under,5.5,Tackles + Assists,CHI @ DET,-117,Novig,3,Win,0.5
+2026-11-26,12,Kyle Monangai,CHI,Over,8.5,Rush Attempts,CHI @ DET,103,Novig,8,Loss,-0.49
+2026-11-26,12,Under 55.5,DET,Under,55.5,Total,CHI @ DET,109,NoVig,,Loss,-0.92
+2026-11-26,12,Xavier Worthy,KC,Over,19.5,Receiving Yards,KC @ BUF,-108,Novig,0,Loss,-0.54
+2026-11-26,12,DJ Moore,BUF,Under,3.5,Receptions,KC @ BUF,112,FanDuel,2,Win,0.5
+2026-11-26,12,Khalil Shakir,BUF,Over,39.5,Receiving Yards,KC @ BUF,104,FanDuel,33,Loss,-0.48
+2026-11-29,12,Parlay: HOU ML + IND +10.5 + JAX ML,,Parlay,0,Parlay,BAL @ HOU + NYG @ IND + TEN @ JAX,110,Novig,,Win,1
+2026-11-29,12,SEA ML,SEA,SEA,-106,Moneyline,SEA @ SF,-106,Novig,,Loss,-1.06
+2026-11-30,12,Emeka Egbuka,TB,Under,34.5,Receiving Yards,CAR @ TB,127,Novig,74,Loss,-0.39
+2026-11-30,12,Jalen Coker,CAR,Under,45.5,Receiving Yards,CAR @ TB,-107,Novig,162,Loss,-0.54
+2026-12-06,13,Ja'Marr Chase,CIN,Under,74.5,Receiving Yards,CIN @ CLE,-113,FanDuel,172,Loss,-0.56
+2026-12-06,13,Chris Rodriguez,JAX,Under,49.5,Rushing Yards,JAX @ CHI,-106,Novig,17,Win,0.5
+2026-12-06,13,Bo Nix,DEN,Under,9.5,Rushing Yards,MIA @ DEN,-120,Novig,1,Win,0.5
+2026-12-06,13,CAR +7,CAR,CAR,7,Spread,CAR @ MIN,-115,FanDuel,,Loss,-1.15
+2026-12-06,13,C.J. Stroud,HOU,Under,12.5,Rushing Yards,HOU @ PIT,-112,Novig,3,Win,0.5
+2026-12-07,13,Emanuel Wilson,SEA,Over,20.5,Rushing Yards,DAL @ SEA,-111,Novig,87,Win,0.5
+2026-12-07,13,Tory Horton,SEA,Over,6.5,Receiving Yards,DAL @ SEA,-111,FanDuel,0,Loss,-0.56
+2026-12-03,13,Parlay: LA +7.5 + Toledo -1.5 + Georgia -2,,Parlay,0,Parlay (6-pt teaser),KC @ LA + Toledo @ Buffalo + Texas @ Georgia,160,SportsbookRI,,Loss,-1

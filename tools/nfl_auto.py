@@ -110,7 +110,7 @@ def decide(now, sig, st):
         if sig[k] and sig[k] != st.get(k):
             why.append('new ' + names[k])
     lines = market_lines(now)
-    if lines and st.get('lines') and lines != st['lines']:
+    if lines and lines != st.get('lines'):
         why.append('line move')
     if st.get('day') != now.strftime('%Y-%m-%d') and now.hour >= 9:
         why.append('daily refresh')

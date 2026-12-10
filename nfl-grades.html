@@ -62,8 +62,24 @@ a{color:var(--accent)}
 .wp{display:grid;grid-template-columns:2.7em 3.2em;column-gap:4px;white-space:nowrap} .wp b:nth-child(odd){text-align:left} .wp b:nth-child(even){text-align:right}
 h3{font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
 [hidden]{display:none!important}
-#gTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
-#gTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#gTable tbody tr.tr-team,#sTable tbody tr.tr-team,#wTable tbody tr.tr-team{cursor:pointer} #gTable tbody tr.tr-team:hover td,#sTable tbody tr.tr-team:hover td,#wTable tbody tr.tr-team:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+#gTable tbody tr.tr-team.open td,#sTable tbody tr.tr-team.open td,#wTable tbody tr.tr-team.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+#sTable td.tp,#wTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
+details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
+details.wk>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:12px;padding:10px 12px;font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+details.wk>summary::-webkit-details-marker{display:none}
+details.wk>summary::before{content:'▸';color:var(--muted);transition:transform .15s}
+details.wk[open]>summary::before{transform:rotate(90deg)}
+details.wk>summary .wkn{font-size:16px}
+details.wk>summary .wks{font-size:13px;color:var(--muted)}
+details.wk>summary .wkp{margin-left:auto;font-size:15px}
+details.wk>.wkb{padding:0 10px 10px}
+.lm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px} .lm-grid h3{margin:4px 0 2px}
+.lm svg{width:100%;height:auto;display:block} .lm .ax{fill:var(--muted);font-size:10px;font-family:var(--body)} .lm .gl{stroke:var(--line);stroke-width:1}
+.lm .mk{fill:none;stroke:var(--accent);stroke-width:2.5} .lm .md{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 4;opacity:.7}
+.lm .dot{fill:var(--accent)} .lm-key{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:2px 0 4px}
+.lm-key i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--accent);vertical-align:middle;margin-right:5px} .lm-key i.d{border-top:1.5px dashed var(--fg);opacity:.7}
+.lm-sum{font-size:14px;margin:0 0 2px} table.lm-t{font-size:13px;margin-top:6px} table.lm-t td,table.lm-t th{padding:4px 8px}
 #gTable td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface)}
 .tp-in{position:sticky;left:8px}
 .tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:8px}
@@ -117,8 +133,15 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
     <div class="scroll"><table id="gTable"></table></div>
   </section>
   <section class="card" id="p-spreads" hidden>
-    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab shows how often each grade's side covered. The Injuries tab lists the players moving each team's number. Tap a game for every live line in the <a href="lines.html">Line Shop</a>.</p>
+    <p class="hint" style="margin-bottom:10px"><b>Tap any game</b> to see how its spread and total have moved this week, next to the model's numbers.</p>
+    <details class="wk" open><summary><span class="wkn">Spreads</span><span class="wks" id="sCount"></span></summary><div class="wkb">
+    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab shows how often each grade's side covered. The Injuries tab lists the players moving each team's number.</p>
     <div class="scroll"><table id="sTable"></table></div>
+    </div></details>
+    <details class="wk" open><summary><span class="wkn">Over/unders</span><span class="wks" id="wCount"></span></summary><div class="wkb">
+    <p class="hint" style="margin-bottom:8px">Over/under model total against the market total when the model ran, with each team's projected points. Its track record is on the Over/unders tab.</p>
+    <div class="scroll"><table id="wTable"></table></div>
+    </div></details>
   </section>
   <section class="card" id="p-inj" hidden>
     <div class="row" style="margin-bottom:8px"><select id="iPick" aria-label="Game or team"></select><span class="hint" id="iSum"></span></div>
@@ -269,18 +292,86 @@ function openTeam(team, keep){
 const PHI = x => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2),
   q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x >= 0 ? 1 - q : q; };
 function drawSpreads(){
+  // Dec 9 2026 (Aidan): "This week" shows spreads and over/unders, each in its own collapsible section; tapping a game opens its line movement.
   S.forEach(r => { const m = num(r.model_home); const [a, h] = r.matchup.split('@').map(x => x.trim());
     r.ph = m == null ? null : PHI(m / 11.1); r.win_home = h; r.win_away = a;
     r.win_side = r.ph == null ? '' : (r.side === h ? r.ph : 1 - r.ph) * 100; });
+  $('#sCount').textContent = `${S.length} games`; $('#wCount').textContent = `${O.length} games`;
+  const reopen = id => () => { if (OPEN_GAME && OPEN_GAME.id === id) openGame(id, OPEN_GAME.m, true); };
   table($('#sTable'), [
-    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>`<a href="lines.html" style="text-decoration:none;color:inherit">${mx(r.matchup)}</a>`},
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>mx(r.matchup)},
     {k:'side',h:'Model side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
     {k:'win_side',h:'Win %',n:1,f:r=>{ if (r.ph == null) return ''; const ph = Math.round(r.ph * 100), pa = 100 - ph;
       return `<span class="wp"><b>${esc(r.win_away)}</b><b>${pa}%</b><b>${esc(r.win_home)}</b><b>${ph}%</b></span>`; }},
     {k:'gap',h:'Gap',n:1},
     {k:'model_home',h:'Model',f:r=>fav(r,'model_home')}, {k:'market_home',h:'Market',f:r=>fav(r,'market_home')},
     {k:'away_qb',h:'QBs',f:r=>`<span class="hint">${esc(r.away_qb)} at ${esc(r.home_qb)}</span>`}
-  ], S, 'gap', true);
+  ], S, 'gap', true, 'matchup', reopen('sTable'));
+  const [aw, hm] = [r => r.matchup.split('@')[0].trim(), r => r.matchup.split('@')[1].trim()];
+  table($('#wTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'date',h:'Date'}, {k:'matchup',h:'Game',f:r=>mx(r.matchup)},
+    {k:'side',h:'Model side',f:r=>r.side ? `<b>${esc(r.side)} ${esc(r.market_total)}</b>` : ''}, {k:'gap',h:'Gap',n:1},
+    {k:'model_total',h:'Model',n:1}, {k:'market_total',h:'Market',n:1},
+    {k:'proj_away',h:'Projected score',f:r=>r.proj_away === '' ? '' : `${esc(aw(r))} ${esc(r.proj_away)}, ${esc(hm(r))} ${esc(r.proj_home)}`},
+    {k:'weather',h:'Weather',f:r=>`<span class="hint">${esc(r.weather)}</span>`}
+  ], O, 'gap', true, 'matchup', reopen('wTable'));
+}
+// Line movement (Dec 9 2026): nfl-data/line_history.csv gets a row for a game each time the model run sees its market line, market
+// total, model spread or model total change (tools/nfl_auto.py; a line move on nflverse also triggers a run). market_home/model_home =
+// points the home team is favored by.
+let LH = [], OPEN_GAME = null;
+const fmtT = d => d.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+function lmChart(pts, key, mkey, label){
+  // pts: [{t: Date, v, m}] step lines; y = value, x = time
+  const P = pts.filter(p => p[key] != null || p[mkey] != null); if (!P.length) return '<p class="hint">No numbers yet.</p>';
+  const W = 340, Hh = 150, l = 34, r = 10, tp = 10, b = 22, now = new Date(), t0 = +P[0].t, t1 = Math.max(+now, t0 + 3600e3);
+  const vals = P.flatMap(p => [p[key], p[mkey]]).filter(v => v != null); let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max(0.5, (hi - lo) * 0.15); lo = Math.floor((lo - pad) * 2) / 2; hi = Math.ceil((hi + pad) * 2) / 2;
+  const X = t => l + (W - l - r) * (t - t0) / (t1 - t0), Y = v => tp + (Hh - tp - b) * (hi - v) / (hi - lo);
+  const step = k => { let d = '', prev = null; P.forEach(p => { const v = p[k]; if (v == null) return;
+      d += prev == null ? `M${X(+p.t).toFixed(1)},${Y(v).toFixed(1)}` : `H${X(+p.t).toFixed(1)}V${Y(v).toFixed(1)}`; prev = v; });
+    return d ? d + `H${X(t1).toFixed(1)}` : ''; };
+  const ystep = (hi - lo) > 6 ? 2 : (hi - lo) > 3 ? 1 : 0.5; let grid = '';
+  for (let v = Math.ceil(lo / ystep) * ystep; v <= hi + 1e-9; v += ystep) grid += `<line class="gl" x1="${l}" x2="${W - r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${l - 4}" y="${Y(v) + 3}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  const days = []; const d0 = new Date(t0); d0.setHours(0, 0, 0, 0);
+  for (let d = new Date(+d0 + 864e5); +d < t1; d = new Date(+d + 864e5)) days.push(d);
+  const every = Math.ceil(days.length / 6) || 1;
+  grid += days.map((d, i) => i % every ? '' : `<line class="gl" x1="${X(+d)}" x2="${X(+d)}" y1="${tp}" y2="${Hh - b}" opacity=".5"/><text class="ax" x="${X(+d)}" y="${Hh - 6}" text-anchor="middle">${d.toLocaleDateString('en-US', { weekday: 'short' })}</text>`).join('');
+  const dots = P.filter(p => p[key] != null).map(p => `<circle class="dot" cx="${X(+p.t).toFixed(1)}" cy="${Y(p[key]).toFixed(1)}" r="2.6"/>`).join('');
+  return `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(label)}">${grid}<path class="md" d="${step(mkey)}"/><path class="mk" d="${step(key)}"/>${dots}</svg>`;
+}
+function gamePanel(m){
+  const [a, h] = m.split('@').map(x => x.trim()), rows = LH.filter(r => r.matchup === m), S0 = S.find(r => r.matchup === m) || {};
+  const head = `<div class="tp-head">${logo(a)}<h4>${esc(a)} @ ${esc(h)}</h4>${logo(h)}<span class="hint">${esc(S0.date || '')}</span></div>`;
+  if (!rows.length) return head + '<p class="hint">No line history for this game yet: it is recorded each time the model runs.</p>';
+  const P = rows.map(r => ({ t: new Date(r.at), mh: num(r.market_home), dh: num(r.model_home), mt: num(r.market_total), dt: num(r.model_total) }));
+  // spread chart from the side the market favors now: y = points that team is favored by
+  const lastMh = [...P].reverse().find(p => p.mh != null), favH = !lastMh || lastMh.mh >= 0, ft = favH ? h : a, sg = favH ? 1 : -1;
+  P.forEach(p => { p.fs = p.mh == null ? null : sg * p.mh; p.fd = p.dh == null ? null : sg * p.dh; });
+  const first = k => P.find(p => p[k] != null), last = k => [...P].reverse().find(p => p[k] != null);
+  const spr = v => v == null ? '' : v === 0 ? 'PK' : `${v > 0 ? h : a} -${Math.abs(v)}`;
+  const mv = (k, unit) => { const f = first(k), l = last(k); if (!f || !l) return ''; const d = +(l[k] - f[k]).toFixed(1);
+    return d === 0 ? '<span class="hint">no move</span>' : `<b class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</b> <span class="hint">${unit}</span>`; };
+  const fS = first('mh'), lS = last('mh'), fT = first('mt'), lT = last('mt'), lD = last('dh'), lDt = last('dt');
+  const sSum = fS ? `<p class="lm-sum">First seen <b>${esc(spr(fS.mh))}</b> → now <b>${esc(spr(lS.mh))}</b> · ${mv('fs', 'pts toward ' + ft)}</p><p class="hint" style="margin:0">Model: ${esc(spr(lD ? lD.dh : null))}</p>` : '';
+  const tSum = fT ? `<p class="lm-sum">First seen <b>${esc(fT.mt)}</b> → now <b>${esc(lT.mt)}</b> · ${mv('mt', 'pts')}</p><p class="hint" style="margin:0">Model: ${esc(lDt ? lDt.dt : '')}</p>` : '';
+  const key = `<div class="lm-key"><span><i></i>Market</span><span><i class="d"></i>Model</span></div>`;
+  const log = `<details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Every change (${P.length})</summary><table class="lm-t"><thead><tr><th>When (ET)</th><th>Market spread</th><th>Model spread</th><th class="n">Market total</th><th class="n">Model total</th></tr></thead><tbody>${
+    [...P].reverse().map(p => `<tr><td>${esc(fmtT(p.t))}</td><td>${esc(spr(p.mh))}</td><td class="hint">${esc(spr(p.dh))}</td><td class="n">${p.mt ?? ''}</td><td class="n hint">${p.dt ?? ''}</td></tr>`).join('')}</tbody></table></details>`;
+  return head + `<div class="lm-grid"><div class="lm"><h3>Spread · ${esc(ft)} favored by</h3>${sSum}${key}${lmChart(P, 'fs', 'fd', 'Spread movement')}</div>
+    <div class="lm"><h3>Total</h3>${tSum}${key}${lmChart(P, 'mt', 'dt', 'Total movement')}</div></div>${log}
+    <p class="hint" style="margin:8px 0 0">Lines are the consensus numbers the model uses, recorded whenever they or the model change (checked every 15 minutes), starting when the game joined this week's card. Every book's live price is in the <a href="lines.html">Line Shop</a>.</p>`;
+}
+function openGame(id, m, keep){
+  const tb = $('#' + id + ' tbody'); if (!tb) return;
+  document.querySelectorAll('#sTable tr.tp-row, #wTable tr.tp-row').forEach(r => r.remove());
+  document.querySelectorAll('#sTable tr.tr-team.open, #wTable tr.tr-team.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_GAME && OPEN_GAME.id === id && OPEN_GAME.m === m){ OPEN_GAME = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-team')].find(r => r.dataset.key === m); if (!tr){ OPEN_GAME = null; return; }
+  OPEN_GAME = { id, m }; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  const vis = $('#' + id).parentElement.clientWidth - 16;
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${gamePanel(m)}</div></td>`; tr.after(row);
 }
 // Injuries tab (Nov 25 2026): nfl-data/injury_detail.csv, the players behind each team's injury number this week.
 // Hand-set statuses (Nov 25 2026): one small file per change in nfl-data/madden/overrides/; tools/nfl_auto.py merges them (later files win)
@@ -424,6 +515,7 @@ async function init(){
     SUM = (await load('summary.csv'))[0] || {};
     try{ [O, OT, H, HS] = await Promise.all(['totals.csv','total_tiers.csv','hfa.csv','hfa_seasons.csv'].map(load)); OSUM = (await load('total_summary.csv'))[0] || {}; }catch(e){}
     try{ INJ = await load('injury_detail.csv'); }catch(e){ INJ = []; }
+    try{ LH = await load('line_history.csv'); }catch(e){ LH = []; }
     try{ MU = await (await fetch('nfl_matchups.json?t=' + Math.floor(Date.now()/60000))).json(); }catch(e){ MU = null; }
     meta = await (await fetch('nfl-data/meta.json?t=' + Date.now())).json();
   }catch(e){ $('#foot').textContent = 'Could not load the model data: ' + e.message; return; }
@@ -438,6 +530,9 @@ async function init(){
   ['#cAway','#cHome','#cNeutral'].forEach(s => $(s).addEventListener('change', drawCalc));
   $('#q').addEventListener('input', drawGrades);
   $('#gTable').addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th')) openTeam(tr.dataset.key); });
+  ['sTable', 'wTable'].forEach(id => {
+    $('#' + id).addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th') && !e.target.closest('a')) openGame(id, tr.dataset.key); });
+    $('#' + id).addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openGame(id, tr.dataset.key); } }); });
   $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
   drawCalc(); drawGrades(); drawSpreads(); drawInj(); drawTotals(); drawHfa(); drawModel(); drawTiers(); drawSeasons();
 }

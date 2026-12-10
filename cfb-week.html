@@ -104,14 +104,17 @@ details.wk>.wkb{padding:0 10px 10px}
 
 
   <section class="card" id="p-week">
-    <h2>Spreads</h2>
+    <details class="wk" open><summary><span class="wkn">Spreads</span><span class="wks" id="sCount"></span></summary><div class="wkb">
     <p class="hint" style="margin-bottom:8px">Model spread against the <b>live market line</b> (the most common line at FanDuel, BetMGM, Caesars and Fanatics, the same one the Line Shop shows), with the gap and grade worked out again from it every few minutes. Every line is shown from the bet's side: <b>Model</b> is the model's line for that team, <b>SportsLine</b> theirs (green when they agree). Gap = how far apart they are; A and B grades are the model's bets (A: 7+ points, B: 5 to 7, C: 3 to 5, D: under 3). <b>Win %</b> is the bet team's chance to win outright, from the model spread. Once a game starts its line stops updating.</p>
     <p class="hint" id="liveNote" style="margin-bottom:8px"></p>
+    <p class="hint" id="ruleNote" style="margin-bottom:8px"></p>
     <div class="scroll"><table id="sTable"></table></div>
-    <h2 style="margin-top:22px">Over/unders</h2>
+    </div></details>
+    <details class="wk" open><summary><span class="wkn">Over/unders</span><span class="wks" id="tCount"></span></summary><div class="wkb">
     <p class="hint" style="margin-bottom:8px">Totals model (adjusted for the kickoff weather forecast) against the <b>live market total</b>, the most common total at your books, with the gap and grade worked out again from it (A: 10+ points, B: 7 to 10, C: 4 to 7, D: under 4). SportsLine is green when it agrees. The totals model has leaned Over against this market. Once a game starts its total stops updating.</p>
     <p class="hint" id="liveNoteT" style="margin-bottom:8px"></p>
     <div class="scroll"><table id="tTable"></table></div>
+    </div></details>
   </section>
   <p class="hint" id="foot"></p>
 </div>
@@ -250,7 +253,7 @@ function buildRows(){
         const ph = PHI(-m.model_home / SD_MARGIN);
         W.push({ homeSide, matchup: mu, m, date: lv ? lv.start : '', started: lv && lv.started, live: !!(lv && lv.home != null), grade: gap > 0 ? capGrade(SPR(gap), m) : 'D', tue_grade: m.grade || '',
           bet: gap > 0 ? spr(team, line) : '', side_win: (homeSide ? ph : 1 - ph) * 100, ph, gap, mk, model: m.model_home, tue: m.tue_home,
-          moved: m.tue_home != null && mk !== m.tue_home ? r1(mk - m.tue_home) : null, sl: m.sl_home, sl_agrees: slSame ? 'Yes' : 'No', qb_note: [b.qb_note, m.rule].filter(Boolean).join('; ') });
+          moved: m.tue_home != null && mk !== m.tue_home ? r1(mk - m.tue_home) : null, sl: m.sl_home, sl_agrees: slSame ? 'Yes' : 'No', qb_note: b.qb_note || '', rule: m.rule || '' });
       }
     }
     if (m.model_total != null){
@@ -274,6 +277,10 @@ const sv = v => v == null ? '' : v === 0 ? 'PK' : (v > 0 ? '+' : '') + v;
 const sideV = (r, home) => home == null ? null : (r.homeSide ? home : -home);   // a home spread from the bet team's side
 function drawSpreads(){
   if (!$('#sTable')) return;
+  // Dec 9 2026 (Aidan): the bowl / CFP "information only" rule is shown once here, not on every game
+  const rules = [...new Set(W.map(r => r.rule).filter(Boolean))];
+  if ($('#ruleNote')) $('#ruleNote').innerHTML = rules.map(x => esc(x)).join('<br>');
+  if ($('#sCount')) $('#sCount').textContent = `${W.length} games`; if ($('#tCount')) $('#tCount').textContent = `${TT.length} games`;
   W.forEach(r => { r.model_s = sideV(r, r.model); r.sl_s = sideV(r, r.sl); });   // sort by the numbers shown
   table($('#sTable'), [
     {k:'matchup',h:'Game',t:1,f:r=>`<span class="gm">${game(r.matchup)}</span>`}, {k:'grade',h:'Grade',f:gradeCell},

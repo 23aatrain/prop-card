@@ -2,7 +2,7 @@
 """Automatic NFL Team Grades refresh, run by .github/workflows/nfl-grades.yml.
 
   nfl_auto.py check   -> prints run=true/false (and writes it to $GITHUB_OUTPUT): true when nflverse has published a new
-                         injury report or weekly roster file, or the saved Madden ratings changed, since the last refresh, or once a day after 9 AM ET (line moves)
+                         injury report or weekly roster file, or the saved Madden ratings changed, since the last refresh, or the spread/total moved on any game in the next 8 days, or once a day after 9 AM ET
   nfl_auto.py run     -> reruns the model (nfl-data/madden/nfl_weekly.py) and rewrites nfl-data/ grades, bets, tiers,
                          seasons, summary, inputs, totals, home field, injury_detail and meta.json, plus nfl_model.json (Line Shop). In bet_log.csv it regrades this week's unplayed entries and grades finished ones
                          but never adds a bet (the Tuesday and Sunday Claude runs do that). It never touches pregame.json or the Madden files.
@@ -50,6 +50,52 @@ def signature(now):
             'madden': madden_iteration()}
 
 
+GAMES = 'https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv'
+HIST = os.path.join(ND, 'line_history.csv')
+HIST_F = ['at', 'week', 'date', 'matchup', 'market_home', 'model_home', 'market_total', 'model_total']
+
+
+def market_lines(now):
+    """Dec 9 2026 (Aidan: line movement through the week): spread and total for every unplayed game in the next 8 days, from
+    nflverse games.csv (the same lines the model uses). {} if the download fails, so a hiccup never triggers a run."""
+    import csv, urllib.request
+    try:
+        txt = urllib.request.urlopen(GAMES, timeout=30).read().decode('utf-8')
+    except Exception:
+        return {}
+    lo, hi = now.strftime('%Y-%m-%d'), (now + datetime.timedelta(days=8)).strftime('%Y-%m-%d')
+    try:     # only this week's games (the ones on the This week tab)
+        wk = {r['matchup'] for r in csv.DictReader(open(os.path.join(ND, 'bets.csv')))}
+    except Exception:
+        wk = None
+    return {f"{r['away_team']} @ {r['home_team']}": f"{r['spread_line']}|{r['total_line']}" for r in csv.DictReader(txt.splitlines())
+            if lo <= r['gameday'] <= hi and r['result'] == '' and (not wk or f"{r['away_team']} @ {r['home_team']}" in wk)}
+
+
+def log_lines(now):
+    """Append this run's market and model numbers to nfl-data/line_history.csv, one row per game whose numbers changed
+    since its last row. The This week tab draws each game's line movement from it."""
+    import csv
+    rd = lambda f: {r['matchup'] + '|' + r['week']: r for r in csv.DictReader(open(os.path.join(ND, f)))}
+    B, T = rd('bets.csv'), rd('totals.csv')
+    last = {}
+    if os.path.exists(HIST):
+        for r in csv.DictReader(open(HIST)): last[r['matchup'] + '|' + r['week']] = tuple(r[f] for f in HIST_F[4:])
+    new = []
+    for k in sorted(set(B) | set(T)):
+        b, x = B.get(k, {}), T.get(k, {}); base = b or x
+        row = dict(at=now.isoformat(timespec='minutes'), week=base['week'], date=base['date'], matchup=base['matchup'],
+                   market_home=b.get('market_home', ''), model_home=b.get('model_home', ''), market_total=x.get('market_total', ''), model_total=x.get('model_total', ''))
+        if last.get(k) != tuple(row[f] for f in HIST_F[4:]): new.append(row)
+    if not new: return 0
+    head = not os.path.exists(HIST)
+    with open(HIST, 'a', newline='') as fh:
+        w = csv.DictWriter(fh, fieldnames=HIST_F)
+        if head: w.writeheader()
+        w.writerows(new)
+    return len(new)
+
+
 def load():
     try:
         return json.load(open(STATE))
@@ -63,6 +109,9 @@ def decide(now, sig, st):
     for k in names:
         if sig[k] and sig[k] != st.get(k):
             why.append('new ' + names[k])
+    lines = market_lines(now)
+    if lines and st.get('lines') and lines != st['lines']:
+        why.append('line move')
     if st.get('day') != now.strftime('%Y-%m-%d') and now.hour >= 9:
         why.append('daily refresh')
     # weather: an outdoor game still has no forecast (retry every 2 hours), or it's a game day and the forecast is 3+ hours old
@@ -127,6 +176,8 @@ def main():
     new = dict(st, day=now.strftime('%Y-%m-%d'), wx_at=now.isoformat(timespec='seconds'))
     for k in ('injuries', 'rosters', 'madden'):
         if sig[k]: new[k] = sig[k]
+    ml = market_lines(now)
+    if ml: new['lines'] = ml
     if r.returncode:
         tail = (r.stdout + r.stderr)[-1500:]
         if 'No games left this season' in tail:
@@ -152,6 +203,8 @@ def main():
     # NFL Playoff Simulator page (nfl-sim.html) from the new grades. A failure here never blocks the grades.
     sm = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'nfl_sim.py'), os.path.join(wd, 'games.csv'), ND, os.path.join(ROOT, 'nfl-sim.html')], capture_output=True, text=True)
     print('playoff sim:', (sm.stdout + sm.stderr).strip()[-300:])
+    try: print('line history rows added:', log_lines(now))
+    except Exception as e: print('line history failed:', e)
     meta = json.load(open(os.path.join(ND, 'meta.json')))
     wk = rows['bets'][1][0] if len(rows['bets']) > 1 else None
     if wk: meta['label'] = f'Week {wk} grades'

@@ -1,5 +1,5 @@
 {
- "note": "AI drafts for the blog (Aidan, Dec 9 2026: AI drafts, Aidan edits and publishes in blog-editor.html). One file per draft: blog-drafts/<slug>.json. status: draft | ready | published | discarded.",
+ "note": "Drafts for the blog. Since Dec 10 2026 the AI writers post automatically; AAtrain can edit any live post afterward in blog-editor.html (Live posts). One file per draft or edit: blog-drafts/<slug>.json. status: draft | ready | published | discarded.",
  "drafts": [
   {
    "slug": "2026-12-10-ncaab-bet-coppin-state",
@@ -8,11 +8,13 @@
    "sport": "ncaab",
    "kind": "bet",
    "date": "2026-12-10",
-   "status": "draft",
+   "status": "published",
    "requests": [
     "ncaab-25knj3"
    ],
-   "created": "2026-12-10T16:10:38Z"
+   "created": "2026-12-10T16:10:38Z",
+   "published_slug": "2026-12-10-ncaab-bet-coppin-state",
+   "updated": "2026-12-10T16:17:50Z"
   }
  ]
 }

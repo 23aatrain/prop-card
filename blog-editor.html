@@ -14,10 +14,11 @@
   The AI writers' scheduled runs save DRAFTS here in prop-card: blog-drafts/<slug>.json (title, summary, writer, sport, kind, date,
   games, aatrain_bets, requests, body = the AI's draft in Markdown, facts = the framework: the bet, lines, model numbers, opt-outs and
   dated news links, tweet = a suggested post for X, card = numbers for the share image, status draft|ready|published|discarded)
-  and list them in blog-drafts/index.json. This page edits a draft and PUBLISHES it to the public blog (23aatrain/aatrain-public:
+  and list them in blog-drafts/index.json. Since Dec 10 2026 the AI writers auto-post; "Live posts" opens any published post
+  (?p=<slug>) so Aidan can edit it afterward and republish it in place. This page edits a draft and PUBLISHES it to the public blog (23aatrain/aatrain-public:
   blog/posts/<slug>.md + blog/index.json) with the GitHub token saved in this browser (same one Blog it uses, nflgrades.ghToken).
   If the token can't write to aatrain-public, "Mark ready" saves it with status "ready" and the hourly Blog it run publishes it
-  exactly as written. Nothing is published until Aidan taps Publish or Mark ready.
+  exactly as written. His own drafts aren't published until he taps Publish or Mark ready.
 -->
 <style>
 :root{--bg:#0c0d1c;--bg2:#14152b;--surface:#1a1b33;--surface2:#222440;--fg:#f4f6fb;--muted:#9aa3b8;--line:#2c2e52;--accent:#ff8a3d;--up:#3ddc97;--down:#ff6b6b;
@@ -151,18 +152,27 @@ function tokenNote(){
 
 // ---- list view
 let FILTER = 'draft';
+async function liveIndex(){
+  const f = await getFile(PUB, 'blog/index.json'); return f.text ? (JSON.parse(f.text).posts || []) : [];
+}
 async function showList(){
   $('#main').innerHTML = '<p class="muted">Loading drafts…</p>';
   try { await loadIndex(); } catch (e){ $('#main').innerHTML = `<p class="msg err">Couldn't load drafts (${esc(e.message)}).</p>`; return; }
   const ds = IDX.drafts.slice().sort((a, b) => String(b.created || '').localeCompare(String(a.created || '')));
   const n = s => ds.filter(d => (d.status || 'draft') === s).length;
+  let live = [];
+  if (FILTER === 'live'){ try { live = await liveIndex(); } catch (e){ live = null; } }
   const list = ds.filter(d => (d.status || 'draft') === FILTER);
+  const who = x => x.writer === 'aatrain' ? 'AAtrain' : (WRITERS[x.writer] || x.writer || '') + (x.edited_by === 'aatrain' ? ', edited by you' : '');
+  const body = FILTER === 'live'
+    ? (live === null ? '<p class="msg err">Couldn\'t load the live blog index.</p>' : live.length ? live.map(x => `<a class="it" href="?p=${encodeURIComponent(x.slug)}"><div class="k">${esc(KIND[x.kind] || x.kind || '')} · ${esc(SPORT[x.sport] || '')} · ${esc(x.date || '')} · ${esc(who(x))}${x.updated ? ' · edited ' + esc(String(x.updated).slice(0, 10)) : ''}</div><h3>${esc(x.title || x.slug)}</h3><div class="muted">${esc(x.summary || '')}</div></a>`).join('') : '<p class="muted">Nothing here.</p>')
+    : (list.length ? list.map(d => `<a class="it" href="?d=${encodeURIComponent(d.slug)}"><div class="k">${esc(KIND[d.kind] || d.kind || '')} · ${esc(SPORT[d.sport] || '')} · ${esc(d.date || '')} <span class="st ${esc(d.status || 'draft')}">${esc(d.status || 'draft')}</span></div><h3>${esc(d.title || d.slug)}</h3><div class="muted">${esc(d.summary || '')}</div></a>`).join('') : '<p class="muted">Nothing here.</p>');
   $('#main').innerHTML = `<div class="eyebrow">Private · prop-card</div><h1>Blog editor</h1>
-    <p class="muted" style="max-width:70ch">The AI writers draft; you edit and publish. Nothing goes on the public blog until you tap Publish. Tap Blog it on any bet to get a draft within the hour, or start your own.</p>
+    <p class="muted" style="max-width:70ch">The AI writers post to the blog automatically. To change one after it's up, open <b>Live posts</b>, edit it, and tap Publish: it's updated in place. You can also write your own post here.</p>
     ${tokenNote()}
-    <div class="row" style="margin:10px 0">${['draft', 'ready', 'published', 'discarded'].map(s => `<button data-f="${s}" aria-pressed="${FILTER === s}">${s[0].toUpperCase() + s.slice(1)} (${n(s)})</button>`).join('')}
+    <div class="row" style="margin:10px 0"><button data-f="live" aria-pressed="${FILTER === 'live'}">Live posts</button>${['draft', 'ready', 'published', 'discarded'].map(s => `<button data-f="${s}" aria-pressed="${FILTER === s}">${s[0].toUpperCase() + s.slice(1)} (${n(s)})</button>`).join('')}
       <span style="flex:1"></span><button class="pri" id="new">+ New post</button></div>
-    <div class="list">${list.length ? list.map(d => `<a class="it" href="?d=${encodeURIComponent(d.slug)}"><div class="k">${esc(KIND[d.kind] || d.kind || '')} · ${esc(SPORT[d.sport] || '')} · ${esc(d.date || '')} <span class="st ${esc(d.status || 'draft')}">${esc(d.status || 'draft')}</span></div><h3>${esc(d.title || d.slug)}</h3><div class="muted">${esc(d.summary || '')}</div></a>`).join('') : '<p class="muted">Nothing here.</p>'}</div>`;
+    <div class="list">${body}</div>`;
   document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FILTER = b.dataset.f; showList(); });
   $('#new').onclick = newPost;
 }
@@ -187,6 +197,24 @@ async function openDraft(slug){
     await loadIndex();
     const f = await getFile(PC, `blog-drafts/${slug}.json`); if (!f.text) throw new Error('draft not found');
     CUR = JSON.parse(f.text); CUR_SHA = f.sha; drawEditor();
+  } catch (e){ $('#main').innerHTML = `<a class="btn" href="blog-editor.html">← Drafts</a><p class="msg err">${esc(e.message)}</p>`; }
+}
+// open a post that is already on the blog (AI-written or his), to edit it after the fact
+async function openPublished(slug){
+  $('#main').innerHTML = '<p class="muted">Loading post…</p>';
+  try {
+    await loadIndex();
+    const own = IDX.drafts.find(x => x.published_slug === slug);
+    if (own) return openDraft(own.slug);
+    const e = (await liveIndex()).find(x => x.slug === slug); if (!e) throw new Error('post not found on the blog');
+    const md0 = await getFile(PUB, `blog/posts/${slug}.md`); if (!md0.text) throw new Error('post file not found');
+    let dslug = slug; const ex = await getFile(PC, `blog-drafts/${dslug}.json`);
+    if (ex.text){ const j = JSON.parse(ex.text); if (!j.published_slug || j.published_slug === slug){ CUR = Object.assign(j, { body: md0.text, published_slug: slug, status: 'published' }); CUR_SHA = ex.sha; drawEditor(); return; } dslug = slug + '-edit'; }
+    const ai = e.writer && e.writer !== 'aatrain' ? (e.drafted_by || e.writer) : (e.drafted_by || null);
+    CUR = { slug: dslug, title: e.title || '', summary: e.summary || '', writer: e.writer, drafted_by: ai, byline: e.writer, sport: e.sport, kind: e.kind, date: e.date,
+            games: e.games || [], aatrain_bets: e.aatrain_bets || [], requests: e.requests || [], body: md0.text, facts: '', tweet: '', card: null,
+            status: 'published', published_slug: slug, created: e.published || nowISO() };
+    CUR_SHA = null; drawEditor(); say('This post is live. Edit it and tap Publish to update it in place.', 'ok');
   } catch (e){ $('#main').innerHTML = `<a class="btn" href="blog-editor.html">← Drafts</a><p class="msg err">${esc(e.message)}</p>`; }
 }
 function say(t, cls){ const m = $('#msg'); if (m){ m.textContent = t; m.className = 'msg ' + (cls || ''); } }
@@ -274,11 +302,16 @@ async function publish(){
     if ((d.requests || []).length) entry.requests = d.requests;
     if (mine && ai) entry.drafted_by = ai;
     if (!mine && ai) entry.edited_by = 'aatrain';
-    await editJSON(PUB, 'blog/index.json', j => { j.posts = (j.posts || []).filter(p => p.slug !== slug); j.posts.unshift(entry); return j; }, `Blog: ${d.title} (index)`);
+    // already on the blog: update it where it is, keep its first-published time, stamp "updated"
+    await editJSON(PUB, 'blog/index.json', j => { j.posts = j.posts || []; const at = j.posts.findIndex(p => p.slug === slug);
+      if (at >= 0){ const old = j.posts[at]; const upd = Object.assign({}, old, entry, { published: old.published || entry.published, updated: nowISO() });
+        if (mine) delete upd.edited_by; else delete upd.drafted_by; j.posts[at] = upd; }
+      else j.posts.unshift(entry);
+      return j; }, `Blog: ${d.title} (index)`);
     CUR.published_slug = slug; CUR.title = d.title;
     $('#bd').value = d.body;
     await save('published');
-    say('Published. It shows on the blog within a minute.', 'ok');
+    say(d.published_slug ? 'Updated on the blog. Changes show within a minute.' : 'Published. It shows on the blog within a minute.', 'ok');
   } catch (e){
     if (e.status === 403 || e.status === 404) say('Your token can’t write to aatrain-public. Add that repo to the token, or tap Mark ready and the hourly run publishes it as written.', 'err');
     else say('Not published: ' + e.message, 'err');
@@ -333,8 +366,8 @@ function saveImage(){
   }, 'image/png');
 }
 
-const q = new URLSearchParams(location.search).get('d');
-if (q && /^[a-z0-9-]+$/.test(q)) openDraft(q); else showList();
+const Q = new URLSearchParams(location.search), qd = Q.get('d'), qp = Q.get('p');
+if (qd && /^[a-z0-9-]+$/.test(qd)) openDraft(qd); else if (qp && /^[a-z0-9-]+$/.test(qp)) openPublished(qp); else { if (Q.get('f') === 'live') FILTER = 'live'; showList(); }
 </script>
 </body>
 </html>

@@ -8,7 +8,9 @@ Reads nfl-data/pregame.json (written by the NFL props pre-game check before each
     Nov 26 2026), never anytime TD, never over the -150 limit.
   - Aidan, Dec 10 2026: also plays in a "No backtested edge" market when the model edge is positive and a (profitable) analyst
     is on it. Those are tagged "No backtested edge" in the message so they read apart from backtested plays. Anytime TD stays out.
-The board page also re-prices plays live; this job uses the prices the board was built with. Units / odds only, no dollars.
+Dec 10 2026 (Aidan: "make sure bets in pregame board lines are up to date"): player props are re-priced live before each alert
+(Action Network odds at his books + Novig, at the lines the model graded, -150 or better) and only sent while the edge at the
+current price is still positive; the message shows the current price. Game lines use the board's prices. Units / odds only, no dollars.
 Run every 5 minutes by .github/workflows/nfl-bet-alerts.yml.
 
 usage: python3 tools/nfl_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)"""
@@ -34,6 +36,119 @@ def post(hook, text):
         except Exception as e:
             print('discord error', e); time.sleep(2)
     return False
+
+
+BOOKS = {69: 'FanDuel', 75: 'BetMGM', 49: 'Caesars', 2988: 'Fanatics', 4620: 'theScore Bet'}
+AN = 'https://api.actionnetwork.com/web/v2/scoreboard/nfl'
+NV = 'https://api.novig.us'
+TYPES = [(r'tackle', 'core_bet_type_70_tackles_assists', 'TACKLES_ASSISTS'), (r'completion', 'core_bet_type_10_pass_completions', 'PASSING_COMPLETIONS'),
+         (r'pass(ing)? att', 'core_bet_type_30_passing_attempts', 'PASSING_ATTEMPTS'), (r'pass(ing)? (yd|yard)', 'core_bet_type_9_passing_yards', 'PASSING_YARDS'),
+         (r'pass(ing)? td', 'core_bet_type_11_passing_tds', 'PASSING_TOUCHDOWNS'), (r'anytime|touchdown|\btds?\b', None, None),
+         (r'rush(ing)? att|carries', 'core_bet_type_18_rushing_attempts', 'RUSHING_ATTEMPTS'),
+         (r'rush(ing)? (\+|and|&) ?rec', 'core_bet_type_66_rushing_receiving_yards', 'RUSHING_AND_RECEIVING_YARDS'),
+         (r'rush', 'core_bet_type_12_rushing_yards', 'RUSHING_YARDS'), (r'reception', 'core_bet_type_15_receptions', 'RECEPTIONS'),
+         (r'rec', 'core_bet_type_16_receiving_yards', 'RECEIVING_YARDS')]
+NVC = {'JAC': 'JAX', 'LAR': 'LA', 'WSH': 'WAS', 'LVR': 'LV'}
+
+
+def mtype(stat):
+    st = str(stat).lower()
+    for rx, an, nv in TYPES:
+        if re.search(rx, st): return an, nv
+    return None, None
+
+
+def norm(x):
+    import unicodedata
+    x = unicodedata.normalize('NFD', str(x or '')); x = ''.join(c for c in x if not unicodedata.combining(c)).lower()
+    x = re.sub(r"[.'’`-]", ' ', x); x = re.sub(r'\b(jr|sr|ii|iii|iv|v)\b', '', x)
+    return re.sub(r'\s+', ' ', x).strip()
+
+
+def getj(url):
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (prop-card nfl alerts)', 'Accept': 'application/json'})
+    return json.loads(urllib.request.urlopen(req, timeout=30).read())
+
+
+def brk(o):
+    o = float(o); return -o / (100 - o) if o < 0 else 100 / (o + 100)
+
+
+def nv_am(p):
+    return round(-100 * p / (1 - p)) if p >= 0.5 else round(100 * (1 - p) / p)
+
+
+class Live:
+    """Current prices for the board's player props (same sources and rules as the board page's live prices)."""
+    def __init__(self, d):
+        self.d, self.an, self.players, self.ok, self.nv, self.nv_ev = d, {}, {}, set(), {}, None
+
+    def an_type(self, t):
+        if t in self.ok or t in self.an: return
+        try:
+            j = getj(f"{AN}/markets?customPickTypes={t}&season={self.d.get('season')}&week={self.d.get('week')}&bookIds={','.join(map(str, BOOKS))}")
+            arr = []
+            for bk, m in (j.get('markets') or {}).items():
+                if int(bk) in BOOKS:
+                    arr += [dict(o, book=BOOKS[int(bk)]) for o in ((m.get('event') or {}).get(t) or [])]
+            self.an[t] = arr; self.ok.add(t)
+            for pl in j.get('players') or []: self.players.setdefault(norm(pl.get('full_name')), set()).add(pl['id'])
+        except Exception as e:
+            print('action network error', t, e); self.an[t] = []
+
+    def novig(self, g):
+        if g['id'] in self.nv: return self.nv[g['id']]
+        out = []
+        try:
+            if self.nv_ev is None: self.nv_ev = getj(NV + '/nbx/v1/events/league-list?league=NFL&displayUnseededMarkets=true').get('events') or []
+            st = datetime.fromisoformat(str(g['start']).replace('Z', '+00:00'))
+            ev = next((e for e in self.nv_ev if NVC.get(e['homeTeam']['symbol'], e['homeTeam']['symbol']) == g.get('home')
+                       and NVC.get(e['awayTeam']['symbol'], e['awayTeam']['symbol']) == g.get('away')
+                       and abs((datetime.fromisoformat(e['scheduledStart'].replace('Z', '+00:00')) - st).total_seconds()) < 6 * 3600), None)
+            if ev:
+                M = getj(f"{NV}/nbx/v1/event-details/{ev['eventId']}/markets?displayUnseededMarkets=true")
+                pn = lambda i: norm(((M.get('players') or {}).get(i) or {}).get('fullName'))
+                want = [(norm(p['player']), mtype(p['stat'])[1], {float(l) for l, _ in p.get('p_lines') or []}, p.get('side')) for p in g.get('props') or []]
+                for m in M.get('markets') or []:
+                    oc = m.get('outcomes') or []
+                    if not m.get('playerId') or len(oc) != 2: continue
+                    k = float(m['strike'])
+                    if not any(w[0] == pn(m['playerId']) and w[1] == m['type'] and w[2] and (k <= max(w[2]) if w[3] == 'Over' else k >= min(w[2])) for w in want): continue
+                    c = getj(f"{NV}/v3/public/catalog/markets/{m['id']}")
+                    if c.get('status') != 'OPEN': continue
+                    bid = {o['outcomeId']: float(o['bid']['price']) if o.get('bid') else 0 for o in c.get('outcomes') or []}
+                    for i, o in enumerate(oc):
+                        ob = bid.get(oc[1 - i]['id'])
+                        if not ob: continue
+                        ask = round(1 - ob, 3)
+                        if .05 <= ask <= .95:
+                            out.append({'player': pn(m['playerId']), 'type': m['type'], 'line': k, 'odds': nv_am(ask),
+                                        'side': 'over' if str(o.get('description', '')).lower().startswith('over') else 'under'})
+        except Exception as e:
+            print('novig error', e)
+        self.nv[g['id']] = out
+        return out
+
+    def best(self, g, p):
+        """best price now {book, line, odds, p, edge}, {} if nothing at -150 or better, None if prices couldn't be read"""
+        an, nv = mtype(p.get('stat'))
+        if not an or not p.get('p_lines'): return None
+        self.an_type(an)
+        if an not in self.ok: return None
+        G = [(float(l), float(q)) for l, q in p['p_lines']]
+        sd, n = ('over' if p.get('side') == 'Over' else 'under'), norm(p['player'])
+        ids, out = self.players.get(n, set()), []
+
+        def add(book, line, odds):   # model chance at the line: exact, or the nearest harder graded line (same as the board page)
+            c = sorted([x for x in G if (x[0] >= line if sd == 'over' else x[0] <= line)], key=lambda x: x[0] if sd == 'over' else -x[0])
+            if c and odds >= -150: out.append({'book': book, 'line': line, 'odds': odds, 'p': c[0][1], 'at': c[0][0]})
+        for x in self.an.get(an) or []:
+            if x.get('player_id') in ids and x.get('event_id') == g.get('id') and not x.get('is_live') and x.get('side') == sd and x.get('odds') is not None:
+                add(x['book'], float(x['value']), float(x['odds']))
+        for x in self.novig(g):
+            if x['player'] == n and x['type'] == nv and x['side'] == sd: add('Novig', x['line'], float(x['odds']))
+        for x in out: x['edge'] = x['p'] - brk(x['odds'])
+        return max(out, key=lambda x: x['edge']) if out else {}
 
 
 def odds_txt(o):
@@ -63,12 +178,18 @@ def prop_ok(p):
     return bool(p.get('no_bt')) and e is not None and e > 0
 
 
-def plays(g):
+def plays(g, live=None):
     """[(key, text)] for this game's profitable plays."""
     out = []
     for p in g.get('props') or []:
         if not prop_ok(p): continue
         b = p.get('best') or {}
+        if live:
+            now = live.best(g, p)
+            if now == {} or (now and now['edge'] <= 0):
+                print(f"skip {p['player']} {p.get('side')} {p.get('stat')}: no edge at current prices ({now or 'no price at -150 or better'})"); continue
+            if now: b = dict(now, book=now['book'] + ' (now)')
+        if b.get('line') is not None: b = dict(b, line=f"{float(b['line']):g}")
         ex = ', '.join(re.sub(r'\s*\((Action Network|SportsLine)\)$', '', e) for e in p.get('experts') or [])
         stat = str(p.get('stat', '')).title()
         txt = (f"**{p['player']} ({p.get('team', '')}) {p.get('side', '')} {b.get('line', p.get('expert_line', ''))} {stat}** "
@@ -118,12 +239,13 @@ def main(sp, op):
     except Exception as e:
         json.dump(state, open(op, 'w')); print('no pre-game board', e); return
     sent = n = 0
+    live = Live(d)
     for g in d.get('games') or []:
         try: start = datetime.fromisoformat(str(g['start']).replace('Z', '+00:00'))
         except Exception: continue
         if start <= now: continue   # only before kickoff
         kick = start.astimezone(ET).strftime('%a %-I:%M %p ET')
-        for k, txt in plays(g):
+        for k, txt in plays(g, live):
             n += 1
             key = f"{g.get('id')}|{k}"
             if key in state['sent']: continue

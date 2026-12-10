@@ -1151,18 +1151,21 @@ start();
   const brk = o => o < 0 ? -o / (100 - o) : 100 / (o + 100);
   async function liveFor(g) {
     const c = LIVE[g.id]; if (c && Date.now() - c.at < 5 * 60000) return c;
-    const r = { at: Date.now(), game: null, props: {} };
+    const r = { at: Date.now(), game: null, props: {}, players: [], ok: {} };
     const ymd = new Date(g.start).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }).replace(/-/g, '');
     try { const j = await (await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/nfl?bookIds=${BIDS}&date=${ymd}`)).json(); r.game = (j.games || []).find(x => x.id === g.id) || null; } catch (e) {}
-    const types = [...new Set(g.other_props.map(o => o.bet && o.bet.type).filter(Boolean))];
+    // Dec 10 2026 (Aidan: "make sure bets in pregame board lines are up to date"): the yardage / receptions / attempts props are
+    // re-priced live here too (they used to show only the price from the scheduled run).
+    const types = [...new Set(g.other_props.map(o => o.bet && o.bet.type).concat((g.props || []).map(p => mktType(p.stat))).filter(t => t && (!/anytime/.test(t) || g.other_props.some(o => o.bet && o.bet.type === t))))];
     if (D.season && D.week) await Promise.all(types.map(async t => {
       try {
         const j = await (await fetch(`https://api.actionnetwork.com/web/v2/scoreboard/nfl/markets?customPickTypes=${t}&season=${D.season}&week=${D.week}&bookIds=${BIDS}`)).json();
         const arr = []; for (const [bk, m] of Object.entries(j.markets || {})) { if (!MYB[bk]) continue; for (const o of ((m.event || {})[t] || [])) if (o.event_id === g.id && !o.is_live) arr.push(Object.assign({ book: MYB[bk] }, o)); }
-        r.props[t] = arr;
+        r.props[t] = arr; r.ok[t] = true; for (const pl of j.players || []) r.players.push(pl);
       } catch (e) {}
     }));
     try { r.novig = await novigLines(g); } catch (e) { r.novig = []; }
+    try { r.nvp = await novigProps(g); } catch (e) { r.nvp = null; }
     return (LIVE[g.id] = r);
   }
   // Novig game lines (read only, public endpoints, no sign-in): the event's market list, then each wanted market's best bids.
@@ -1199,6 +1202,56 @@ start();
       } catch (e) {}
     }));
     return out;
+  }
+  // Dec 10 2026: Novig player props for the board's yardage / count props (same ask math as the game lines), at the lines the
+  // scheduled run graded (p.p_lines). Kalshi isn't read live; its board price is from the scheduled run.
+  const NVT = { core_bet_type_15_receptions: 'RECEPTIONS', core_bet_type_16_receiving_yards: 'RECEIVING_YARDS', core_bet_type_12_rushing_yards: 'RUSHING_YARDS',
+    core_bet_type_18_rushing_attempts: 'RUSHING_ATTEMPTS', core_bet_type_9_passing_yards: 'PASSING_YARDS', core_bet_type_10_pass_completions: 'PASSING_COMPLETIONS',
+    core_bet_type_30_passing_attempts: 'PASSING_ATTEMPTS', core_bet_type_11_passing_tds: 'PASSING_TOUCHDOWNS', core_bet_type_66_rushing_receiving_yards: 'RUSHING_AND_RECEIVING_YARDS',
+    core_bet_type_70_tackles_assists: 'TACKLES_ASSISTS' };
+  async function novigProps(g) {
+    const want = (g.props || []).filter(p => NVT[mktType(p.stat)] && p.p_lines); if (!want.length) return [];
+    if (!NVL || Date.now() - NVL.at > 30 * 60000) NVL = { at: Date.now(), ev: (await (await fetch(NV + '/nbx/v1/events/league-list?league=NFL&displayUnseededMarkets=true')).json()).events || [] };
+    const ev = NVL.ev.find(e => nvCanon(e.homeTeam.symbol) === g.home && nvCanon(e.awayTeam.symbol) === g.away && Math.abs(Date.parse(e.scheduledStart) - Date.parse(g.start)) < 6 * 3600e3);
+    if (!ev) return [];
+    const M = await (await fetch(`${NV}/nbx/v1/event-details/${ev.eventId}/markets?displayUnseededMarkets=true`)).json();
+    const pn = id => norm(((M.players || {})[id] || {}).fullName || '');
+    const picks = [];
+    for (const m of M.markets || []) {
+      if (!m.playerId || (m.outcomes || []).length !== 2) continue;
+      const k = +m.strike, w = want.find(p => NVT[mktType(p.stat)] === m.type && norm(p.player) === pn(m.playerId) && (p.side === 'Over' ? k <= Math.max(...p.p_lines.map(([l]) => +l)) : k >= Math.min(...p.p_lines.map(([l]) => +l))));
+      if (w) picks.push([m, w]);
+    }
+    const out = [];
+    await Promise.all(picks.slice(0, 30).map(async ([m, p]) => {
+      try {
+        const c = await (await fetch(`${NV}/v3/public/catalog/markets/${m.id}`)).json(); if (c.status !== 'OPEN') return;
+        const bid = Object.fromEntries((c.outcomes || []).map(o => [o.outcomeId, o.bid ? +o.bid.price : 0]));
+        m.outcomes.forEach((o, i) => { const ob = bid[m.outcomes[1 - i].id]; if (!ob) return; const ask = Math.round((1 - ob) * 1000) / 1000; if (ask < 0.05 || ask > 0.95) return;
+          out.push({ player: norm(p.player), type: mktType(p.stat), side: /^over/i.test(o.description || '') ? 'over' : 'under', line: +m.strike, odds: nvAm(ask) }); });
+      } catch (e) {}
+    }));
+    return out;
+  }
+  // Best price now for a board prop at the lines the model graded, -150 or better: {book, line, odds, p, edge, nv?} like liveLine,
+  // {none: true} when the books were read and none has it at -150 or better, null when the prices couldn't be read.
+  // The model's win chance at line L, from the lines the scheduled run graded (p.p_lines): exact when graded; when the line has moved
+  // the bettor's way (lower for an Over, higher for an Under) the chance at the nearest graded line that's harder to hit, which can
+  // only understate it; never for a line that moved against the bet past the graded ones. Returns [p, graded line] or null.
+  const pAt = p => { const G = (p.p_lines || []).map(([l, q]) => [+l, +q]), ov = p.side === 'Over';
+    return L => { const c = G.filter(([l]) => ov ? l >= L : l <= L).sort((a, b) => ov ? a[0] - b[0] : b[0] - a[0])[0]; return c ? [c[1], c[0]] : null; }; };
+  function livePropY(g, p, r) {
+    const t = mktType(p.stat); if (!t || !p.p_lines || !r.ok[t]) return null;
+    const sd = p.side === 'Over' ? 'over' : 'under', n = norm(p.player), pa = pAt(p);
+    const ids = new Set(r.players.filter(x => norm(x.full_name) === n).map(x => x.id)), out = [];
+    const add = (book, line, odds) => { const q = pa(line); if (q && odds >= -150) out.push({ book, line, odds, p: q[0], at: q[1] }); };
+    for (const x of r.props[t] || []) if (ids.has(x.player_id) && !x.is_live && x.side === sd && x.odds != null) add(x.book, +x.value, +x.odds);
+    for (const x of r.nvp || []) if (x.player === n && x.type === t && x.side === sd) add('Novig', x.line, x.odds);
+    out.forEach(x => x.edge = x.p - brk(x.odds));
+    const top = a => a.sort((x, y) => y.edge - x.edge)[0] || null;
+    const bk = top(out.filter(x => x.book !== 'Novig')), nv = top(out.filter(x => x.book === 'Novig'));
+    if (!bk) return nv ? Object.assign({ only: true }, nv) : { none: true };
+    return nv && nv.edge > bk.edge ? Object.assign({ nv }, bk) : bk;
   }
   const teamId = (gm, ab) => ((gm.teams || []).find(t => t.abbr === ab || (ab === 'WAS' && t.abbr === 'WSH') || (ab === 'JAX' && t.abbr === 'JAC') || (ab === 'LA' && t.abbr === 'LAR')) || {}).id;
   function spreadP(g, team, v) {   // same as tools/nfl_grade_all.py spread_grade: tiers by how far your team model is from the line
@@ -1242,6 +1295,10 @@ start();
   // Every pre-game price check is saved on this device; once the game starts (in-game prices aren't read) the saved prices are used.
   const lineKey = l => l.market + '|' + l.side + (l.market === 'total' || l.market === 'teamtotal' ? '|' + l.value : '');
   const propKey = o => o.expert + '|' + o.play;
+  const ypKey = p => p.player + '|' + p.stat + '|' + p.side;
+  // A board prop's edge now: the live price when there is one, else the scheduled run's price; -9 when no book has it at -150 or better.
+  const nowB = p => { const lv = p.live; if (!lv) return p.best || {}; if (lv.none) return {}; return lv.nv && lv.nv.edge > lv.edge ? lv.nv : lv; };
+  const effP = p => { const b = nowB(p); return b.edge != null ? b.edge : -9; };
   const LASTK = id => 'nflpg.last.' + id;
   async function refreshLive() {
     if (!D) return;
@@ -1251,14 +1308,17 @@ start();
         const fz = v => v ? Object.assign({}, v, { frozen: sv.at }) : null;
         for (const l of g.lines) l.live = fz((sv.lines || {})[lineKey(l)]);
         for (const o of g.other_props) o.live = fz((sv.props || {})[propKey(o)]);
+        for (const p of g.props || []) p.live = fz((sv.yprops || {})[ypKey(p)]);
         continue;
       }
       const r = await liveFor(g);
       const by = new Map(); for (const l of g.lines) { const k = lineKey(l); if (!by.has(k)) by.set(k, []); by.get(k).push(l); }
       for (const grp of by.values()) { const lv = liveLine(g, grp[0], r); grp.forEach(x => x.live = lv); }
       for (const o of g.other_props) o.live = liveProp(o, r);
+      for (const p of g.props || []) p.live = livePropY(g, p, r);
       // merge: a check that finds no price (books pull pre-game lines near kickoff) keeps the last price it had
-      const pv = lsGet(LASTK(g.id), null) || {}, sv = { at: Date.now(), lines: Object.assign({}, pv.lines), props: Object.assign({}, pv.props) };
+      const pv = lsGet(LASTK(g.id), null) || {}, sv = { at: Date.now(), lines: Object.assign({}, pv.lines), props: Object.assign({}, pv.props), yprops: Object.assign({}, pv.yprops) };
+      for (const p of g.props || []) if (p.live && !p.live.none) sv.yprops[ypKey(p)] = p.live;
       for (const l of g.lines) if (l.live) sv.lines[lineKey(l)] = l.live;
       for (const o of g.other_props) if (o.live) sv.props[propKey(o)] = o.live;
       lsSet(LASTK(g.id), sv);
@@ -1278,7 +1338,7 @@ start();
   const goodX = x => !isTot(x) && eff(x) > 0;
   // "Add to my bets" (Nov 23 2026): puts the prop on your card on this device and copies a message to send Claude so it gets logged.
   function asBet(g, p) {
-    const b = p.best || {};
+    const b = nowB(p).book ? nowB(p) : (p.best || {});
     return { date: new Date(g.start).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }), game: g.game,
       kick: new Date(g.start).toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }), player: p.player, team: p.team, side: p.side,
       line: +b.line, stat: String(p.stat).replace(/\b[a-z]/g, c => c.toUpperCase()), odds: +b.odds, book: b.book, stake: +stakeOf(+b.odds, PROP_WIN).toFixed(2), worst: -150, proj: p.model_proj != null ? +p.model_proj : NaN, model: NaN,
@@ -1343,11 +1403,20 @@ start();
   const exRow = list => { const seen = new Set(), L = list.filter(([n, s]) => { const k = n + '|' + s; if (seen.has(k)) return false; seen.add(k); return true; });
     return L.length ? `<div class="row exl"><span>Expert${L.length > 1 ? 's' : ''}: ${L.map(([n, s]) => `<b>${esc(n)}</b>${s ? ` <span class="tm">(${esc(SRC(s))})</span>` : ''}`).join(', ')}</span></div>` : ''; };
   const splitEx = x => { const m = String(x).match(/^(.*?)\s*\((Action Network|SportsLine)\)\s*$/); return m ? [m[1], m[2]] : [String(x), '']; };
+  // Dec 10 2026: the live price row for a board prop (best sportsbook, plus Novig when it's better), like the game lines' "Best now".
+  function liveRowY(p) {
+    const lv = p.live, ou = p.side === 'Over' ? 'o' : 'u', lbl = lv.frozen ? liveLbl(lv).replace(/:$/, '') : 'Best now';
+    if (lv.none) return `<span>${lbl}: <span class="tm">no price at -150 or better at your books or Novig</span></span>`;
+    const px = (x, l) => `<span>${l}: <b>${esc(x.book)} ${ou}${esc(x.line)} ${am(x.odds)}</b> <span class="ge ${x.edge > 0 ? 'pos' : 'neg'}">${pts(x.edge)}</span>${x.at != null && +x.at !== +x.line ? ` <span class="tm">(model chance at ${esc(x.at)}, at least)</span>` : ''} <span class="tm">risk ${(stakeOf(+x.odds, PROP_WIN) / 100).toFixed(2)}u</span></span>`;
+    if (lv.only) return px(lv, lbl) + '<span>Sportsbook: <span class="tm">no price at -150 or better</span></span>';
+    return lv.nv ? px(lv.nv, lbl) + px(lv, 'Sportsbook') : px(lv, lbl);
+  }
   function prop(p, g, gi, pi) {
-    const b = p.best || {}, cls = p.status.replace(/ /g, ''), [cc, lbl] = ST[p.status] || ['', p.status];
+    const b = nowB(p), gone = (p.status === 'bet' || p.status === 'profitable') && effP(p) <= 0;
+    const cls = gone ? 'negative' : p.status.replace(/ /g, ''), [cc, lbl] = gone ? ['bad', p.live && p.live.none ? 'No price at -150 or better now' : 'Edge gone at current prices'] : ST[p.status] || ['', p.status];
     const edge = b.edge != null ? `<span class="edge ${b.edge > 0 ? 'pos' : 'neg'}">${pts(b.edge)}</span>` : '';
     return `<details class="prop ${cls}"><summary><div class="row" style="justify-content:space-between;margin:0"><span>${headshotHtml(p.player, p.team)}<span class="pl">${esc(p.player)}</span><span class="tm">${esc(p.team)}</span> ${esc(p.side)} ${esc(b.line != null ? b.line : p.expert_line)} ${esc(p.stat)}${b.line != null && +b.line !== +p.expert_line ? ` <span class="tm">(experts ${esc(p.expert_line)})</span>` : ''}</span><span>${edge} <span class="chip ${cc}">${esc(lbl)}</span></span></div>` +
-      `<div class="row venues">${venueRow(p)}${p.injury ? `<span style="color:var(--warn)">${esc(p.injury)}</span>` : ''}${addBtn(g, p, gi, pi)}</div>${exRow((p.experts || []).map(splitEx))}</summary>` +
+      `<div class="row venues">${p.live ? liveRowY(p) : venueRow(p)}${p.injury ? `<span style="color:var(--warn)">${esc(p.injury)}</span>` : ''}${addBtn(g, p, gi, pi)}</div>${exRow((p.experts || []).map(splitEx))}</summary>` +
       `<div class="row">${p.model_proj != null ? `<span>Model ${esc(p.model_proj)}</span>` : ''}${p.tkl_note ? `<span class="tm">(${esc(p.tkl_note)})</span>` : ''}${b.p != null ? `<span>Win chance ${(b.p * 100).toFixed(1)}%</span>` : ''}${p.proj_note ? `<span class="tm">${esc(p.proj_note)}</span>` : ''}</div>` +
       `<ul>${(p.experts || []).map(splitEx).map(([n, s]) => { const w = (p.why || []).find(x => String(x).split(':')[0].trim() === n);
         return `<li><b>${esc(n)}</b> <span class="tm">(${esc(s || 'expert')})</span>${w ? `<div class="why"><b>${esc(n.split(' ')[0])}'s analysis:</b> ${esc(String(w).slice(String(w).indexOf(':') + 1).trim())}</div>` : ' <span class="tm">· no write-up</span>'}</li>`; }).join('')}</ul></details>`;
@@ -1418,7 +1487,7 @@ start();
     const open = new Set([...box.querySelectorAll('details[open]')].map(x => x.dataset.k).filter(Boolean));
     const first = !box.dataset.done;
     // Nov 23 2026 (Aidan): "for Pre-game board only include profitable plays". The rest stay in the data; "Show all picks" brings them back.
-    const allTop = box.dataset.all === '1', good = goodX, goodP = p => p.status === 'bet' || p.status === 'profitable';
+    const allTop = box.dataset.all === '1', good = goodX, goodP = p => (p.status === 'bet' || p.status === 'profitable') && effP(p) > 0;
     // Nov 24 2026 (Aidan): "remove the pregame board after the game is played". A game drops off once ESPN has it final
     // (or 5 hours after kickoff if ESPN can't be reached); with every game played the board is hidden.
     const gameDone = g => { const e = (typeof NFL !== 'undefined' && NFL.byTeam) ? NFL.byTeam[g.home] : null;
@@ -1438,7 +1507,7 @@ start();
         const shown = P.length + O.length + L.length, nGood = g.props.filter(goodP).length + g.other_props.filter(good).length + g.lines.filter(good).length, gBtn = allTop || nGood === tot ? '' : `<div class="row"><button type="button" class="xall" data-gall="${esc(g.id)}">${all ? 'Profitable only' : `Show all ${tot} picks`}</button></div>`;
         return `<details data-k="g${g.id}" ${first ? (live ? '' : 'open') : open.has('g' + g.id) ? 'open' : ''}><summary><span class="gname">${String(g.game).split(/(\b[A-Z]{2,3}\b)/).map(t => (t === g.away || t === g.home) ? logoHtml(t) + esc(t) : esc(t)).join('')}</span><span class="kick">${esc(g.kick_et)}${live ? ' · started' : ''}</span>${nb + ng ? `<span class="chip good">${nb + ng} profitable</span>` : '<span class="chip">no profitable plays</span>'}<span class="chip">${tot} expert picks</span>${g.teaser && g.teaser.teaserable ? '<span class="chip good">teaser leg</span>' : ''}</summary><div class="inner">` + gBtn +
           // Nov 23 2026 (Aidan): one "Player props" list (yardage props and TD / milestone / other props together), best edge first.
-          (P.length + O.length ? `<h3>Player props (${P.length + O.length})</h3>` + P.map(([p, pi]) => [(p.best || {}).edge ?? -9, prop(p, g, gi, pi)]).concat(othersParts(O, g, gi)).sort((x, y) => y[0] - x[0]).map(x => x[1]).join('') : '') +
+          (P.length + O.length ? `<h3>Player props (${P.length + O.length})</h3>` + P.map(([p, pi]) => [effP(p), prop(p, g, gi, pi)]).concat(othersParts(O, g, gi)).sort((x, y) => y[0] - x[0]).map(x => x[1]).join('') : '') +
           (L.length ? `<h3>Game lines (${L.length})${g.model_home != null ? ` · your team model: ${esc(+g.model_home >= 0 ? g.home : g.away)} by ${esc(Math.abs(+g.model_home).toFixed(1))}` : ''}</h3>${lines(L, g, gi)}` : '') +
           teaserHtml(g) +
           (shown ? '' : `<p class="sub">None of the ${tot} expert picks in this game grades as profitable. Tap "Show all ${tot} picks" above to see them.</p>`) + `</div></details>`;

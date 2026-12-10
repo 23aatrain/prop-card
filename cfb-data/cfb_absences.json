@@ -544,6 +544,14 @@
    "first_seen": "2026-10-03T01:46:08Z",
    "out_since": "2026-10-02",
    "note": "torn ACL at Virginia Tech Oct 2, season over; listed out for the Fenway Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "Air Force",
+   "player": "Liam Szarka",
+   "reason": "injury",
+   "source": "https://krdo.com/news/sports-news/2026/10/18/air-force-soars-behind-sophomore-signal-caller-evan-medders/",
+   "first_seen": "2026-10-04T12:00:00Z",
+   "note": "hurt in Week 4; KRDO Oct 18: ruled out for the remainder of the season two weeks ago (first_seen approximate, about Oct 4); listed out for the Armed Forces Bowl on Yahoo tracker Dec 9"
   }
  ]
 }

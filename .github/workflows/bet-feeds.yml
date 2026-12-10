@@ -1,0 +1,45 @@
+name: Bet feeds copy (for the blog)
+# Dec 10 2026 (Aidan): the blog's Claude runs can't reach docs.google.com, so this copies the published bet-card sheets
+# to the bet-feeds-data branch every 3 minutes (NFL dollar stakes become units). Read them at
+# https://raw.githubusercontent.com/23aatrain/prop-card/bet-feeds-data/<cfb|cbb|nfl|nfl-history|ufc|ufc-history>.csv
+# and status.json (per-feed ok + last_good). Same pattern as bet-alerts: one long run, the hourly schedule queues the next.
+on:
+  schedule:
+    - cron: '13 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/mirror_bet_feeds.py', '.github/workflows/bet-feeds.yml']
+permissions:
+  contents: write
+concurrency:
+  group: bet-feeds
+  cancel-in-progress: false
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the bet feeds every 3 minutes (~5h45m)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          rm -rf /tmp/feeds
+          git clone -q --depth 1 -b bet-feeds-data "$REPO" /tmp/feeds 2>/dev/null || { mkdir -p /tmp/feeds && cd /tmp/feeds && git init -q -b bet-feeds-data && cd "$GITHUB_WORKSPACE"; }
+          end=$((SECONDS + 345*60)); last_save=0
+          while [ $SECONDS -lt $end ]; do
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/mirror_bet_feeds.py || true
+            python3 tools/mirror_bet_feeds.py /tmp/feeds || echo "some feeds failed at $(date -u +%T)"
+            cd /tmp/feeds
+            git add -A
+            changed=$(git diff --cached --name-only | grep -v '^status.json$' | wc -l)
+            if [ "$changed" -gt 0 ] || [ $((SECONDS - last_save)) -gt 1800 ]; then
+              git -c user.name="bet-feeds-bot" -c user.email="actions@users.noreply.github.com" commit -qm "bet feeds $(date -u +%FT%TZ)" || true
+              git push -q "$REPO" HEAD:bet-feeds-data || git push -q --force "$REPO" HEAD:bet-feeds-data || echo "push failed"
+              last_save=$SECONDS
+            fi
+            cd "$GITHUB_WORKSPACE"
+            sleep 180
+          done

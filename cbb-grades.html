@@ -211,7 +211,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <h2>Every D1 team, graded 1–100</h2>
 <p class="mut">Grade = 50 + points better than an average D1 team on a neutral floor: a blend of my stats model and the outside rating (TeamRankings' predictive rating, with 25% Torvik from December on) weighted by month (outside rating alone in November and December; my model 20% in January, 40% in February, 50% in March), like the CFB grades blend outside ratings. Gap between two grades is the spread; add home court for true road games.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search team" aria-label="Search team"><select id="cf" aria-label="Conference"></select></div>
-<div class="scroll"><table><thead><tr><th class="r" data-k="r">#</th><th data-k="t">Team</th><th class="hide-s" data-k="c">Conf</th><th data-k="w">Rec</th><th class="r" data-k="g">Grade</th><th class="r" data-k="wk" title="Grade change from one AP poll Monday to the next" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
+<div class="scroll"><table><thead><tr><th class="r" data-k="r">#</th><th data-k="t">Team</th><th class="hide-s" data-k="c">Conf</th><th data-k="w">Rec</th><th class="r" data-k="g">Grade</th><th class="r" data-k="wk" title="Grade change from one AP poll Monday to the next" id="wkh">Wk chg</th><th class="r" data-k="o" title="Offense rank (adjusted points per 100 possessions)">Off</th><th class="r" data-k="d" title="Defense rank (adjusted points allowed per 100 possessions)">Def</th></tr></thead><tbody id="gb"></tbody></table></div>
 <p class="mut">Off/Def = adjusted points scored/allowed per 100 possessions (lower Def is better). Tempo = possessions per 40 minutes. Tap a column to sort. <b>Tap a team for its profile</b>: season stats and ranks, records, schedule strength, results, upcoming games with the model’s line, and its bracket outlook.</p>
 </div></section>
 
@@ -595,7 +595,7 @@ if(window.GH){
 const cf=document.getElementById('cf'),q=document.getElementById('q');
 cf.innerHTML='<option value="">All conferences</option>'+[...new Set(G.map(x=>x.c))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
 let sk='r',sd=1;
-// Main table (Aidan, Dec 10 2026): only #, Team, Conf, Rec, Grade, Wk chg, in the CFB Team Grades order; the rest lives in the team
+// Main table (Aidan, Dec 10 2026): #, Team, Conf, Rec, Grade, Wk chg (CFB Team Grades order), then Off and Def ranks (adj value beside); the rest lives in the team
 // profile. Wk chg = grade change from one AP poll Monday (noon ET) to the next, fixed all week; cbb-data/grades_wk.json (tools/cbb_week_change.py, daily profiles job).
 let WK={};const gmax=Math.max(...G.map(x=>x.g));
 const wkc=v=>v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(1)}</span>`;
@@ -603,7 +603,7 @@ fetch('cbb-data/grades_wk.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.js
 function grades(){const s=q.value.toLowerCase(),c=cf.value;
  const val=(x,k)=>k==='w'?(x.w-x.l)+x.w/1e3:k==='wk'?(WK[x.t]??-1e9):x[k];
  const r=G.filter(x=>(!c||x.c===c)&&(!s||x.t.toLowerCase().includes(s))).sort((a,b)=>{const A=val(a,sk),B=val(b,sk);return (A>B?1:A<B?-1:0)*sd});
- document.getElementById('gb').innerHTML=r.map(x=>`<tr class="tr-team" data-key="${esc(x.t)}" tabindex="0" aria-expanded="false"><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b></td><td class="hide-s">${esc(x.c)}</td><td>${x.w}-${x.l}</td><td class="r gr"><span class="bar" style="width:${Math.max(4,Math.round(60*x.g/gmax))}px"></span><b>${x.g.toFixed(1)}</b></td><td class="r num">${wkc(WK[x.t])}</td></tr>`).join('');tpReopen()}
+ document.getElementById('gb').innerHTML=r.map(x=>`<tr class="tr-team" data-key="${esc(x.t)}" tabindex="0" aria-expanded="false"><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b></td><td class="hide-s">${esc(x.c)}</td><td>${x.w}-${x.l}</td><td class="r gr"><span class="bar" style="width:${Math.max(4,Math.round(60*x.g/gmax))}px"></span><b>${x.g.toFixed(1)}</b></td><td class="r num">${wkc(WK[x.t])}</td><td class="r"><b class="rk ${rkc(rkO[x.t])}">${ordn(rkO[x.t])}</b> <span class="mut" style="font-size:12px">${x.o.toFixed(1)}</span></td><td class="r"><b class="rk ${rkc(rkD[x.t])}">${ordn(rkD[x.t])}</b> <span class="mut" style="font-size:12px">${x.d.toFixed(1)}</span></td></tr>`).join('');tpReopen()}
 document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=sk===k?-sd:(k==='t'||k==='c'||k==='r'||k==='d'?1:-1);sk=k;grades()}));
 // ---------- TEAM PROFILES (Aidan, Dec 4 2026: "add team profiles for CBB similar to what we have for NFL") ----------
 // Tap a team row: its profile opens underneath, like the NFL team panel. Season stats, records and schedule come from

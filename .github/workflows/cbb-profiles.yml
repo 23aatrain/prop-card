@@ -22,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2500   # Dec 10 2026: enough history for the 7-day grade change (Wk chg)
+          fetch-depth: 4000   # Dec 10 2026: enough history for Wk chg (AP poll Monday to Monday, up to 14 days back)
       - run: pip install -q numpy pandas pyarrow
       - name: Build team profiles
         run: |

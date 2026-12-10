@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['cbb-grades.html', 'tools/cbb_profiles.py', 'tools/cbb_rotations.py', '.github/workflows/cbb-profiles.yml']
+    paths: ['cbb-grades.html', 'tools/cbb_profiles.py', 'tools/cbb_rotations.py', 'tools/cbb_week_change.py', '.github/workflows/cbb-profiles.yml']
 permissions:
   contents: write
 concurrency:
@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2500   # Dec 10 2026: enough history for the 7-day grade change (Wk chg)
       - run: pip install -q numpy pandas pyarrow
       - name: Build team profiles
         run: |
@@ -33,10 +35,11 @@ jobs:
           # Dec 10 2026: starting five, bench rotation and best player per team (player box scores)
           curl -sfL -o /tmp/pbox.parquet "$B/player_box/parquet/player_box_${S}.parquet"
           python3 tools/cbb_rotations.py cbb-grades.html /tmp/pbox.parquet cbb-data/rotations.json
+          python3 tools/cbb_week_change.py cbb-grades.html cbb-data/grades_wk.json
       - name: Commit
         run: |
           git config user.name "cbb-profiles-bot"; git config user.email "actions@users.noreply.github.com"
-          git add cbb-data/profiles.json cbb-data/rotations.json
+          git add cbb-data/profiles.json cbb-data/rotations.json cbb-data/grades_wk.json
           git diff --cached --quiet && exit 0
           git commit -qm "CBB team profiles $(TZ=America/New_York date +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

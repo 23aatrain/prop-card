@@ -154,7 +154,7 @@ footer p:last-child{margin-bottom:0}
   </section>
   <p class="status" id="status"></p>
   <footer>
-    <p>Scores, tee times and groups come from ESPN's public leaderboard feed, checked every 60 seconds; ESPN can lag the course by a few minutes. Hole history (2024–25 averages) and the hole diagrams come from the PGA Tour's hole stats and the tournament's hole-by-hole guide; diagrams place hazards by side and are not to scale; the doglegs on Nos. 3, 6, 11, 16 and 18 come from course write-ups. There is no shot-by-shot ball tracking: the PGA Tour's shot data isn't public.</p>
+    <p>Scores, tee times and groups come from ESPN's public leaderboard feed, checked every 60 seconds; ESPN can lag the course by a few minutes. Hole history (the last two years' averages) comes from the PGA Tour's hole stats, and the hole diagrams from each course's hole-by-hole guide and course write-ups; diagrams place hazards by side and are not to scale. There is no shot-by-shot ball tracking: the PGA Tour's shot data isn't public.</p>
     <p>For entertainment, not betting advice. Bet only what you can afford to lose.</p>
   </footer>
 </main>
@@ -179,7 +179,7 @@ const photo = (n, sm) => { const k = nkey(n); return `<div class="ph ${sm ? 'sm'
 async function getJSON(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.json(); }
 
 async function load() {
-  const d = qs.get('dates');
+  const d = qs.get('dates') || (!qs.has('live') && FEATURE && new Date() < new Date(FEATURE.until) ? FEATURE.dates : null);
   const sb = await getJSON(API + '/pga/scoreboard' + (d ? '?dates=' + encodeURIComponent(d) : ''));
   const ev = (sb.events || [])[0]; if (!ev) throw new Error('No PGA Tour event on ESPN this week.');
   const lb = await getJSON(API + '/leaderboard?event=' + encodeURIComponent(ev.id));
@@ -217,7 +217,7 @@ async function load() {
   if (CS && !CS.some((c) => c.code === VIEWC)) VIEWC = R >= 4 ? course.code : course.code;
   if (CS && R >= 4) VIEWC = course.code;
 }
-var VIEWC = null;
+var VIEWC = null, FEATURE = null;
 // the course the hole board is showing (the host course unless a multi-course event is switched)
 const VC = () => !S || !S.course ? null : S.CS ? (S.CS.find((c) => c.code === VIEWC) || S.course) : S.course;
 
@@ -236,7 +236,11 @@ function render() {
   $('dot').className = 'dot' + (live ? ' on' : '');
   $('eyebrow').textContent = 'Golf · live tracker · ' + (S.playoff ? 'Playoff' : live ? 'Round ' + R + ' in progress' : players.every((p) => p.state === 'pre') ? 'Round ' + R + ' not started' : 'Round ' + R);
   $('evName').textContent = ev.name;
-  $('evSub').textContent = (S.course ? S.course.course + ' · ' : '') + 'Scores from ESPN, refreshed every 60 seconds.';
+  const feat = !qs.get('dates') && !qs.has('live') && FEATURE && new Date() < new Date(FEATURE.until);
+  const pre = players.length === 0 || players.every((p) => p.state === 'pre');
+  const fd = ev.date ? new Date(ev.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }) : '';
+  $('evSub').innerHTML = esc((S.course ? S.course.course + ' · ' : '') + (feat && pre ? 'Starts ' + fd + (players.length ? '' : '; the field and tee times post closer to the event') + '. ' : '') + 'Scores from ESPN, refreshed every 60 seconds.')
+    + (feat ? ' <a href="?live=1" style="color:var(--gold)">Show this week\'s event instead</a>' : qs.has('live') && FEATURE && new Date() < new Date(FEATURE.until) ? ' <a href="golf-live.html" style="color:var(--gold)">Back to ' + esc(FEATURE.event) + '</a>' : '');
   const started = players.filter((p) => p.total != null).sort((a, b) => a.sort - b.sort);
   const lead = started[0], nextTee = players.filter((p) => p.state === 'pre' && p.tee).map((p) => p.tee).sort()[0];
   const onCourse = players.filter((p) => p.state === 'in').length;
@@ -495,6 +499,7 @@ async function tick() {
 }
 (async () => {
   try { const [ph, cs] = await Promise.all([getJSON('golf-data/photos.json'), getJSON('golf-data/courses.json')]); PHOTOS = new Set(ph); COURSES = cs; } catch (e) { }
+  try { FEATURE = await getJSON('golf-data/feature.json'); } catch (e) { }
   try { WATCH = await getJSON('golf-data/watch.json'); } catch (e) { }
   try { TV = await getJSON('golf-data/tv.json'); } catch (e) { }
   try { PGAIDS = await getJSON('golf-data/pga_ids.json'); } catch (e) { }

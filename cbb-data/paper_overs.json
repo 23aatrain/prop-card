@@ -162,9 +162,9 @@
     "Jojo Wallace"
    ],
    "model_total": 158.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 150.5,
+   "final": 125.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-09|Prairie View A&M|Pepperdine",
@@ -179,9 +179,9 @@
    ],
    "home_out": [],
    "model_total": 145.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 144.5,
+   "final": 143.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-10|Vermont|Merrimack",
@@ -219,12 +219,177 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-12|Missouri State|Tarleton State",
+   "date": "2026-12-12",
+   "start": "2026-12-12T13:00:00-05:00",
+   "away": "Missouri State",
+   "home": "Tarleton State",
+   "miss_val": 0.419,
+   "away_out": [
+    "Trey Williams Jr."
+   ],
+   "home_out": [
+    "Franck Emmou",
+    "Kade Douglas"
+   ],
+   "model_total": 141.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Princeton|Long Island University",
+   "date": "2026-12-12",
+   "start": "2026-12-12T13:00:00-05:00",
+   "away": "Princeton",
+   "home": "Long Island University",
+   "miss_val": 0.439,
+   "away_out": [
+    "Jackson Hicke",
+    "Dalen Davis"
+   ],
+   "home_out": [
+    "Vasean Allette"
+   ],
+   "model_total": 141.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Tennessee Tech|Arizona",
+   "date": "2026-12-12",
+   "start": "2026-12-12T14:30:00-05:00",
+   "away": "Tennessee Tech",
+   "home": "Arizona",
+   "miss_val": 0.408,
+   "away_out": [
+    "De'Ante Green",
+    "Trent Mosquera",
+    "Caleb Sanders"
+   ],
+   "home_out": [],
+   "model_total": 176.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Louisiana|Oral Roberts",
+   "date": "2026-12-12",
+   "start": "2026-12-12T15:00:00-05:00",
+   "away": "Louisiana",
+   "home": "Oral Roberts",
+   "miss_val": 0.447,
+   "away_out": [
+    "Jamyron Keller",
+    "Mekhi Cooper",
+    "Isaiah Wilks"
+   ],
+   "home_out": [],
+   "model_total": 135.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Arkansas-Pine Bluff|Eastern Illinois",
+   "date": "2026-12-12",
+   "start": "2026-12-12T15:00:00-05:00",
+   "away": "Arkansas-Pine Bluff",
+   "home": "Eastern Illinois",
+   "miss_val": 0.354,
+   "away_out": [
+    "Harrison Pickett"
+   ],
+   "home_out": [
+    "Tanner Vogel",
+    "Jaden Miller"
+   ],
+   "model_total": 150.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Florida State|Texas A&M",
+   "date": "2026-12-12",
+   "start": "2026-12-12T15:00:00-05:00",
+   "away": "Florida State",
+   "home": "Texas A&M",
+   "miss_val": 0.307,
+   "away_out": [
+    "Shon Abaev"
+   ],
+   "home_out": [
+    "PJ Haggerty"
+   ],
+   "model_total": 177.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|San Francisco|Fresno State",
+   "date": "2026-12-12",
+   "start": "2026-12-12T16:30:00-05:00",
+   "away": "San Francisco",
+   "home": "Fresno State",
+   "miss_val": 0.374,
+   "away_out": [
+    "Ben Oosterbaan",
+    "Gustav Knudsen"
+   ],
+   "home_out": [],
+   "model_total": 148.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Mercyhurst|Syracuse",
+   "date": "2026-12-12",
+   "start": "2026-12-12T17:00:00-05:00",
+   "away": "Mercyhurst",
+   "home": "Syracuse",
+   "miss_val": 0.351,
+   "away_out": [
+    "Hunter Te Ratana"
+   ],
+   "home_out": [
+    "Garwey Dual",
+    "Gavin Doty"
+   ],
+   "model_total": 142.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-12|Colgate|Iona",
+   "date": "2026-12-12",
+   "start": "2026-12-12T19:00:00-05:00",
+   "away": "Colgate",
+   "home": "Iona",
+   "miss_val": 0.336,
+   "away_out": [
+    "Andrew Alekseyenko"
+   ],
+   "home_out": [
+    "Kosy Akametu"
+   ],
+   "model_total": 134.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 3,
-  "l": 5,
+  "l": 7,
   "p": 0,
-  "open": 4
+  "open": 11
  }
 }

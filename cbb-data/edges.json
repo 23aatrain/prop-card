@@ -1,1 +1,30 @@
-[]
+[
+ {
+  "kind": "open",
+  "date": "2026-12-10",
+  "start": "2026-12-10T19:00:00-05:00",
+  "time": "Thu Dec 10 7:00 PM",
+  "home": "Coppin State",
+  "away": "Mount St. Mary's",
+  "neutral": false,
+  "site": "home",
+  "venue": "Physical Education Complex",
+  "city": "Baltimore, MD",
+  "book_home_line": 1.5,
+  "model_home_line": -3.0,
+  "edge": 4.5,
+  "side": "Coppin State",
+  "side_line": 1.5,
+  "mine_line": -3.0,
+  "tv_line": -2.5,
+  "torvik_line": -3.0,
+  "miss_adj": -0.0,
+  "home_out": [],
+  "away_out": [],
+  "outside": "TeamRankings + 25% Torvik",
+  "an_kept_on_game": [],
+  "against": [],
+  "agree": false,
+  "cur_side_line": 1.5
+ }
+]

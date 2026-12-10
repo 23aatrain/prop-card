@@ -77,6 +77,18 @@ td.n,th.n{text-align:right}
 table.stack td.t .lg{width:26px;height:26px}
 .calc b .lg{width:30px;height:30px}
 .calc{font-size:17px} .calc b{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.02em}
+tr.tr-game{cursor:pointer} tr.tr-game:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+tr.tr-game.open,tr.tr-game.open td{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+tr.tp-row td.tp{white-space:normal;padding:12px 8px 16px;background:var(--surface);border-top:0}
+table.stack tr.tp-row{display:block;padding:0;border-top:0} table.stack tr.tp-row td.tp{display:block} table.stack tr.tp-row td.tp::before{display:none}
+.tp-in{position:sticky;left:8px}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:6px;font-size:17px}
+.lm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px} .lm-grid h3{margin:4px 0 2px;font-family:var(--cond);font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lm svg{width:100%;height:auto;display:block} .lm .ax{fill:var(--muted);font-size:10px;font-family:var(--body)} .lm .gl{stroke:var(--line);stroke-width:1}
+.lm .mk{fill:none;stroke:var(--accent);stroke-width:2.5} .lm .md{fill:none;stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 4;opacity:.7}
+.lm .dot{fill:var(--accent)} .lm-key{display:flex;gap:14px;font-size:12.5px;color:var(--muted);margin:2px 0 4px}
+.lm-key i{display:inline-block;width:18px;height:0;border-top:2.5px solid var(--accent);vertical-align:middle;margin-right:5px} .lm-key i.d{border-top:1.5px dashed var(--fg);opacity:.7}
+.lm-sum{font-size:14px;margin:0 0 2px} table.lm-t{font-size:13px;margin-top:6px;width:auto} table.lm-t td,table.lm-t th{padding:4px 8px;position:static}
 a{color:var(--accent)}
 [hidden]{display:none!important}
 details.wk{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--surface)}
@@ -105,7 +117,7 @@ details.wk>.wkb{padding:0 10px 10px}
 
   <section class="card" id="p-week">
     <details class="wk" open><summary><span class="wkn">Spreads</span><span class="wks" id="sCount"></span></summary><div class="wkb">
-    <p class="hint" style="margin-bottom:8px">Model spread against the <b>live market line</b> (the most common line at FanDuel, BetMGM, Caesars and Fanatics, the same one the Line Shop shows), with the gap and grade worked out again from it every few minutes. Every line is shown from the bet's side: <b>Model</b> is the model's line for that team, <b>SportsLine</b> theirs (green when they agree). Gap = how far apart they are; A and B grades are the model's bets (A: 7+ points, B: 5 to 7, C: 3 to 5, D: under 3). <b>Win %</b> is the bet team's chance to win outright, from the model spread. Once a game starts its line stops updating.</p>
+    <p class="hint" style="margin-bottom:8px">Model spread against the <b>live market line</b> (the most common line at FanDuel, BetMGM, Caesars and Fanatics, the same one the Line Shop shows), with the gap and grade worked out again from it every few minutes. Every line is shown from the bet's side: <b>Model</b> is the model's line for that team, <b>SportsLine</b> theirs (green when they agree). Gap = how far apart they are; A and B grades are the model's bets (A: 7+ points, B: 5 to 7, C: 3 to 5, D: under 3). <b>Win %</b> is the bet team's chance to win outright, from the model spread. Once a game starts its line stops updating. <b>Tap a game</b> to see how its spread and total have moved since the model ran.</p>
     <p class="hint" id="liveNote" style="margin-bottom:8px"></p>
     <p class="hint" id="ruleNote" style="margin-bottom:8px"></p>
     <div class="scroll"><table id="sTable"></table></div>
@@ -139,7 +151,7 @@ const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
 const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
 
 // ---------- sortable table ----------
-function table(el, cols, rows, sortKey, desc){
+function table(el, cols, rows, sortKey, desc, rowKey, onDraw){
   let key = sortKey, d = desc;
   const box = el.parentElement;
   let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
@@ -152,10 +164,11 @@ function table(el, cols, rows, sortKey, desc){
     const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
       const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
     el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
-      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+      <tbody>${sorted.map(r=>`<tr${rowKey ? ` class="tr-game" tabindex="0" data-key="${esc(r[rowKey])}"` : ''}>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
     sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
     fit(el);
+    if (onDraw) onDraw();
   };
   el._fit = () => fit(el);
   draw();
@@ -290,7 +303,7 @@ function drawSpreads(){
     {k:'sl_s',h:'SportsLine',n:1,f:r=>r.sl == null ? '' : `<span class="${r.sl_agrees==='Yes'?'up':''}" title="${r.sl_agrees==='Yes'?'SportsLine agrees':'SportsLine doesn’t agree'}">${esc(sv(r.sl_s))}</span>`},
     {k:'side_win',h:'Win %',n:1,f:r=>Math.round(r.side_win) + '%'}, {k:'date',h:'Kickoff',f:dateCell},
     {k:'qb_note',h:'QB note',w:1,f:r=>r.qb_note ? `<span class="hint">${esc(r.qb_note)}</span>` : ''}
-  ], W, 'gap', true);
+  ], W, 'gap', true, 'matchup', () => { if (OPEN_GAME && OPEN_GAME.id === 'sTable') openGame('sTable', OPEN_GAME.m, true); });
 }
 function drawTotals(){
   if (!$('#tTable')) return;
@@ -300,8 +313,67 @@ function drawTotals(){
     {k:'gap',h:'Gap',n:1,f:r=>`<b>${r.gap}</b>`}, {k:'model',h:'Model',n:1},
     {k:'sl',h:'SportsLine',n:1,f:r=>r.sl == null ? '' : `<span class="${r.sl != r.mk && (r.sl > r.mk) === (r.model > r.mk) ? 'up' : ''}">${esc(r.sl)}</span>`},
     {k:'date',h:'Kickoff',f:dateCell}, {k:'proj',h:'Projected score',f:r=>r.proj ? `<span class="hint">${esc(r.proj)}</span>` : ''}, {k:'weather',h:'Weather',w:1,f:r=>r.weather ? `<span class="hint">${esc(r.weather)}</span>` : ''}
-  ], TT, 'gap', true);
+  ], TT, 'gap', true, 'matchup', () => { if (OPEN_GAME && OPEN_GAME.id === 'tTable') openGame('tTable', OPEN_GAME.m, true); });
 }
+// ---------- Line movement (Dec 9 2026, Aidan): tap a game on This week for how its spread and total moved ----------
+// gameday.json's hist (tools/cfb_gameday.py, every 15 minutes until kickoff): [time, market home spread, market total, model home, model total],
+// starting from the model run's line; the live line on this page is added as the latest point. Home spread: negative = home favored.
+let OPEN_GAME = null;
+const fmtT = d => d.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });
+function lmChart(P, key, mkey, label){
+  P = P.filter(p => p[key] != null || p[mkey] != null); if (!P.length) return '<p class="hint">No numbers yet.</p>';
+  const W_ = 340, Hh = 150, l = 34, r = 10, tp = 10, b = 22, t0 = +P[0].t, t1 = Math.max(Date.now(), +P[P.length - 1].t, t0 + 3600e3);
+  const vals = P.flatMap(p => [p[key], p[mkey]]).filter(v => v != null); let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max(0.5, (hi - lo) * 0.15); lo = Math.floor((lo - pad) * 2) / 2; hi = Math.ceil((hi + pad) * 2) / 2;
+  const X = t => l + (W_ - l - r) * (t - t0) / (t1 - t0), Y = v => tp + (Hh - tp - b) * (hi - v) / (hi - lo);
+  const step = k => { let d = '', prev = null; P.forEach(p => { const v = p[k]; if (v == null) return;
+      d += prev == null ? `M${X(+p.t).toFixed(1)},${Y(v).toFixed(1)}` : `H${X(+p.t).toFixed(1)}V${Y(v).toFixed(1)}`; prev = v; });
+    return d ? d + `H${X(t1).toFixed(1)}` : ''; };
+  const ystep = (hi - lo) > 12 ? 4 : (hi - lo) > 6 ? 2 : (hi - lo) > 3 ? 1 : 0.5; let grid = '';
+  for (let v = Math.ceil(lo / ystep) * ystep; v <= hi + 1e-9; v += ystep) grid += `<line class="gl" x1="${l}" x2="${W_ - r}" y1="${Y(v)}" y2="${Y(v)}"/><text class="ax" x="${l - 4}" y="${Y(v) + 3}" text-anchor="end">${+v.toFixed(1)}</text>`;
+  const days = []; const d0 = new Date(t0); d0.setHours(0, 0, 0, 0);
+  for (let d = new Date(+d0 + 864e5); +d < t1; d = new Date(+d + 864e5)) days.push(d);
+  const every = Math.ceil(days.length / 6) || 1;
+  grid += days.map((d, i) => i % every ? '' : `<line class="gl" x1="${X(+d)}" x2="${X(+d)}" y1="${tp}" y2="${Hh - b}" opacity=".5"/><text class="ax" x="${X(+d)}" y="${Hh - 6}" text-anchor="middle">${d.toLocaleDateString('en-US', { weekday: 'short' })}</text>`).join('');
+  const dots = P.filter(p => p[key] != null).map(p => `<circle class="dot" cx="${X(+p.t).toFixed(1)}" cy="${Y(p[key]).toFixed(1)}" r="2.6"/>`).join('');
+  return `<svg viewBox="0 0 ${W_} ${Hh}" role="img" aria-label="${esc(label)}">${grid}<path class="md" d="${step(mkey)}"/><path class="mk" d="${step(key)}"/>${dots}</svg>`;
+}
+function gamePanel(mu){
+  const sr = W.find(r => r.matchup === mu), tr = TT.find(r => r.matchup === mu), m = (sr || tr || {}).m; if (!m) return '';
+  const e = gdFor(m) || {}, P = (e.hist || []).map(h => ({ t: new Date(h[0]), mh: h[1], mt: h[2], dh: h[3], dt: h[4] }));
+  const live = { mh: sr ? sr.mk : null, mt: tr ? tr.mk : null, dh: m.model_home, dt: m.model_total }, L = P[P.length - 1];
+  if (!(sr && sr.started) && (sr && sr.live || tr && tr.live) && (!L || L.mh !== live.mh || L.mt !== live.mt)) P.push({ t: new Date(), ...live, now: true });
+  const head = `<div class="tp-head">${game(mu)}</div>`;
+  if (!P.length) return head + '<p class="hint">No line history for this game yet: it is saved every 15 minutes once the game is within a week.</p>';
+  const lastMh = [...P].reverse().find(p => p.mh != null), favH = !lastMh || lastMh.mh <= 0, ft = favH ? m.home : m.away, sg = favH ? -1 : 1;
+  P.forEach(p => { p.fs = p.mh == null ? null : sg * p.mh; p.fd = p.dh == null ? null : r1(sg * p.dh); });
+  const first = k => P.find(p => p[k] != null), last = k => [...P].reverse().find(p => p[k] != null);
+  const mv = (k, unit) => { const f = first(k), l = last(k); if (!f || !l) return ''; const d = r1(l[k] - f[k]);
+    return d === 0 ? '<span class="hint">no move</span>' : `<b class="${d > 0 ? 'up' : 'down'}">${d > 0 ? '+' : ''}${d}</b> <span class="hint">${esc(unit)}</span>`; };
+  const fS = first('mh'), lS = last('mh'), fT = first('mt'), lT = last('mt'), lD = last('dh'), lDt = last('dt');
+  const key = `<div class="lm-key"><span><i></i>Market</span><span><i class="d"></i>Model</span></div>`;
+  const sSum = fS ? `<p class="lm-sum">Model run <b>${esc(favTxt(m, fS.mh))}</b> → now <b>${esc(favTxt(m, lS.mh))}</b> · ${mv('fs', 'pts toward ' + ft)}</p><p class="hint" style="margin:0">Model: ${esc(lD ? favTxt(m, r1(lD.dh)) : '')}</p>` : '';
+  const tSum = fT ? `<p class="lm-sum">Model run <b>${esc(fT.mt)}</b> → now <b>${esc(lT.mt)}</b> · ${mv('mt', 'pts')}</p><p class="hint" style="margin:0">Model: ${esc(lDt ? r1(lDt.dt) : '')}</p>` : '';
+  const log = `<details style="margin-top:8px"><summary class="hint" style="cursor:pointer">Every change (${P.length})</summary><table class="lm-t"><thead><tr><th>When (ET)</th><th>Market spread</th><th>Model spread</th><th class="n">Market total</th><th class="n">Model total</th></tr></thead><tbody>${
+    [...P].reverse().map(p => `<tr><td>${esc(p.now ? 'Now (live)' : fmtT(p.t))}</td><td>${esc(favTxt(m, p.mh))}</td><td class="hint">${esc(p.dh == null ? '' : favTxt(m, r1(p.dh)))}</td><td class="n">${p.mt ?? ''}</td><td class="n hint">${p.dt == null ? '' : r1(p.dt)}</td></tr>`).join('')}</tbody></table></details>`;
+  return head + `<div class="lm-grid"><div class="lm"><h3>Spread · ${esc(ft)} favored by</h3>${sSum}${key}${lmChart(P, 'fs', 'fd', 'Spread movement')}</div>
+    <div class="lm"><h3>Total</h3>${tSum}${key}${lmChart(P, 'mt', 'dt', 'Total movement')}</div></div>${log}
+    <p class="hint" style="margin:8px 0 0">The first point is the line when the model ran; after that the most common line at FanDuel, BetMGM, Caesars and Fanatics, saved every 15 minutes until kickoff when it (or the model) changes.</p>`;
+}
+function openGame(id, mu, keep){
+  const tb = $('#' + id + ' tbody'); if (!tb) return;
+  document.querySelectorAll('#sTable tr.tp-row, #tTable tr.tp-row').forEach(r => r.remove());
+  document.querySelectorAll('#sTable tr.tr-game.open, #tTable tr.tr-game.open').forEach(r => { r.classList.remove('open'); r.setAttribute('aria-expanded', 'false'); });
+  if (!keep && OPEN_GAME && OPEN_GAME.id === id && OPEN_GAME.m === mu){ OPEN_GAME = null; return; }
+  const tr = [...tb.querySelectorAll('tr.tr-game')].find(r => r.dataset.key === mu); if (!tr){ OPEN_GAME = null; return; }
+  OPEN_GAME = { id, m: mu }; tr.classList.add('open'); tr.setAttribute('aria-expanded', 'true');
+  const row = document.createElement('tr'); row.className = 'tp-row';
+  const vis = $('#' + id).parentElement.clientWidth - 16;
+  row.innerHTML = `<td class="tp" colspan="${tr.children.length}"><div class="tp-in" style="max-width:${vis}px">${gamePanel(mu)}</div></td>`; tr.after(row);
+}
+['sTable', 'tTable'].forEach(id => { const el = $('#' + id); if (!el) return;
+  el.addEventListener('click', e => { const tr = e.target.closest('tr.tr-game'); if (tr && !e.target.closest('th,a,.tp-row')) openGame(id, tr.dataset.key); });
+  el.addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-game'); if (tr && e.target === tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openGame(id, tr.dataset.key); } }); });
 async function liveRefresh(){ if (!$('#sTable')) return; await loadLines(); buildRows(); drawSpreads(); drawTotals(); }
 function record(rows, res, pl){ let w=0,l=0,p=0; rows.forEach(r=>{ const x=(r[res]||'').toUpperCase(); if (x==='W'||x==='WIN') w++; else if (x==='L'||x==='LOSS') l++; else if (x==='P'||x==='PUSH') p++; }); return {w,l,p}; }
 // ---------- Model bets (Nov 27 2026, Aidan): a Tuesday grade and a gameday grade for every model bet ----------

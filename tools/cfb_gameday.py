@@ -92,8 +92,17 @@ def main(prev_path, out_path):
                      ('tue_model_total', m.get('model_total')), ('tue_grade', m.get('grade')), ('tue_total_grade', m.get('total_grade'))):
             e.setdefault(k, v)
         started = now >= datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')) or g.get('status') in ('inprogress', 'complete')
+        # Dec 9 2026 (Aidan): line movement through the week. hist = [[time, market home spread, market total, model home, model total], ...],
+        # one entry each time any of them changes, starting from the model run's own line; drawn on CFB This Week when a game is tapped.
+        hist = e.setdefault('hist', [])
+        if not hist and (m.get('tue_home') is not None or m.get('tue_total') is not None):
+            ran = model.get('updated') or ''
+            hist.append([ran + 'T15:00:00Z' if len(ran) == 10 else ran, m.get('tue_home'), m.get('tue_total'), m.get('model_home'), m.get('model_total')])
         if not started:   # gameday: keep updating until kickoff
             h, t = consensus(g)
+            last = hist[-1] if hist else [None] * 5
+            cur = [h if h is not None else last[1], t if t is not None else last[2], m.get('model_home'), m.get('model_total')]
+            if cur != last[1:]: hist.append([now.strftime('%Y-%m-%dT%H:%M:%SZ')] + cur)
             if h is not None: e['close_home'] = h
             if t is not None: e['close_total'] = t
             e['close_at'] = now.strftime('%Y-%m-%dT%H:%M:%SZ')

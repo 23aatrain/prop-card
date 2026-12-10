@@ -26,7 +26,8 @@
   const css = document.createElement('style');
   css.textContent = '.blogit{grid-column:1/-1;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:12.5px}' +
     '.blogit button,.blogit a{font:inherit;font-weight:600;border:1px solid var(--line,#333);background:transparent;color:var(--accent,#6cf);border-radius:999px;padding:4px 11px;cursor:pointer;text-decoration:none}' +
-    '.blogit button:disabled{opacity:.6;cursor:default}.blogit span{color:var(--muted,#999)}';
+    '.blogit button:disabled{opacity:.6;cursor:default}.blogit span{color:var(--muted,#999)}' +
+    '.blogit-game{margin:2px 0 -6px;padding:8px 12px;border:1px dashed var(--line,#333);border-radius:12px;font-size:13px}.blogit-game b{margin-right:4px}';
   document.head.appendChild(css);
 
   function info(slip) {
@@ -86,7 +87,61 @@
     box.append(btn, msg);
   }
 
+  // ---- Game posts (Aidan, Dec 10 2026: "add a blog it button for games that updates when I add player props"). One button per game
+  // on the card. The request carries every bet he has on that game; the hourly Blog it run writes one game post by the sport's
+  // writer and, until kickoff, rewrites that same post whenever the bets on that game change (added or removed), reading the
+  // sport's bet feed. The request id is fixed per game, so the post keeps its link.
+  const gname = slip => txt(slip.querySelector('.game > span')) || txt(slip.querySelector('.game')).replace(/\s*(Not started|Final|Live).*$/i, '');
+  const gdate = slip => (String(slip.dataset.k || '').match(/^\d{4}-\d{2}-\d{2}/) || [new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' })])[0];
+  function gid(name, date) { const k = [SPORT, 'game', name, date].join('|').toLowerCase(); let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) | 0; return SPORT + '-g-' + (h >>> 0).toString(36); }
+  async function sendGame(name, date, slips, box) {
+    const id = gid(name, date), bets = slips.map(info).map(b => { const x = Object.assign({}, b); delete x.key; return x; });
+    const req = { requested_at: new Date().toISOString(), id, kind: 'game', sport: SPORT, page: PAGE + '.html', game: name, date,
+      kickoff: txt(slips[0].querySelector('.game .clock')), bets, bet: `${name}: ${bets.length} bet${bets.length > 1 ? 's' : ''}`, player: '', odds: '', book: '', legs: [], why: '' };
+    const path = `blog-requests/${date}-${id}.json`, body = JSON.stringify(req, null, 1) + '\n', t = tok(), btn = box.querySelector('button'), msg = box.querySelector('span');
+    if (!t) {
+      window.open(`https://github.com/${GH_REPO}/new/main?filename=${encodeURIComponent(path)}&value=${encodeURIComponent(body)}`, '_blank', 'noopener');
+      msg.textContent = 'GitHub opened in a new tab: tap Commit changes there.'; mark(id); return;
+    }
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    try {
+      const r = await fetch(`https://api.github.com/repos/${GH_REPO}/contents/${path}`, { method: 'PUT',
+        headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: `Blog request: ${name} game post (${bets.length} bets)`, content: btoa(unescape(encodeURIComponent(body))), branch: 'main' }) });
+      if (!r.ok && r.status !== 422) throw new Error(r.status === 401 ? 'GitHub didn’t accept the saved token' : 'GitHub error ' + r.status);
+      mark(id); box.dataset.sig = ''; decorate();
+    } catch (e) { if (btn) { btn.disabled = false; btn.textContent = '📝 Blog this game'; } msg.textContent = 'Not sent: ' + e.message + '.'; }
+  }
+  function decorateGames() {
+    const byG = new Map();
+    document.querySelectorAll('article.slip').forEach(slip => { const n = gname(slip); if (!n) return; const k = n + '|' + gdate(slip); if (!byG.has(k)) byG.set(k, []); byG.get(k).push(slip); });
+    const keep = new Set();
+    for (const [k, slips] of byG) {
+      const [name, date] = k.split('|'), id = gid(name, date), first = slips[0]; keep.add(id);
+      const sent = get(SENT_KEY, {})[id], slug = POSTS[id], sig = [id, slips.length, !!sent, slug || ''].join('|');
+      let box = first.previousElementSibling && first.previousElementSibling.classList.contains('blogit-game') && first.previousElementSibling.dataset.id === id ? first.previousElementSibling : null;
+      if (box && box.dataset.sig === sig) continue;
+      if (!box) { document.querySelectorAll(`.blogit-game[data-id="${id}"]`).forEach(x => x.remove()); box = document.createElement('div'); box.className = 'blogit blogit-game'; box.dataset.id = id; first.before(box); }
+      box.dataset.sig = sig; box.textContent = '';
+      const n = slips.length, lbl = document.createElement('b'); lbl.textContent = `${name} · ${n} bet${n > 1 ? 's' : ''}`; box.append(lbl);
+      const msg = document.createElement('span');
+      if (slug) {
+        const a = document.createElement('a'); a.href = SITE + 'blog.html?p=' + encodeURIComponent(slug); a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = '📝 Read ' + WRITER.split(' ')[0] + '’s game post'; box.append(a);
+        msg.textContent = 'Bets you add or remove on this game update the post until kickoff (hourly, 10 AM–midnight ET).';
+      } else {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.textContent = sent ? '📝 Game post requested' : '📝 Blog this game'; btn.disabled = !!sent;
+        btn.title = 'Have ' + WRITER + ' (AI writer) write one post on all your bets in this game; it updates as you add bets';
+        btn.onclick = e => { e.stopPropagation(); sendGame(name, date, slips, box); }; box.append(btn);
+        msg.textContent = sent ? WRITER + '’s game post goes up within the hour, then updates as you add or remove bets on this game until kickoff.' : 'One post on every bet you have on this game; it updates as you add props.';
+      }
+      box.append(msg);
+    }
+    document.querySelectorAll('.blogit-game').forEach(x => { if (!keep.has(x.dataset.id)) x.remove(); });
+  }
+
   function decorate() {
+    decorateGames();
     document.querySelectorAll('article.slip').forEach(slip => {
       let box = slip.querySelector(':scope > .blogit');
       const id = info(slip).id;

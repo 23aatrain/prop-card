@@ -90,6 +90,7 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
 @media (max-width:480px){table.ts{font-size:12.5px} table.ts th,table.ts td{padding:4px 3px} table.ts tbody th{font-size:12.5px;width:34%} table.ts .rk{min-width:2.5em} table.ts thead th{font-size:11px;letter-spacing:.04em;white-space:normal}} table.ts th,table.ts td{position:static;background:none;padding:5px 6px} table.ts tbody th{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--fg);font-weight:500;white-space:normal}
 .simbtn{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-family:var(--cond);font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--bg);background:var(--accent);padding:9px 16px;border-radius:999px}
 .simbtn:hover{filter:brightness(1.08)} .simbtn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+body.week-only header .sub,body.week-only header .sn-fold-btn,body.week-only header .simbtn,body.week-only #sumTiles,body.week-only section[aria-label="Matchup calculator"],body.week-only .tabs{display:none!important}
 </style>
 <!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
@@ -113,12 +114,11 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
       <label class="row" style="gap:6px"><input type="checkbox" id="cNeutral"> Neutral site</label>
     </div>
     <p class="calc" id="cOut" style="margin:10px 0 0"></p>
-    <p class="hint" style="margin-top:6px">A quick estimate: the rating gap (team rating + QB adjustment + injuries, times the model's 1.048 weight) plus the typical home edge (see the Home field tab). The weekly model also adds game context (byes, travel, divisional games) and rest, so its numbers on the "This week" tab can differ by a point or two.</p>
+    <p class="hint" style="margin-top:6px">A quick estimate: the rating gap (team rating + QB adjustment + injuries, times the model's 1.048 weight) plus the typical home edge (see the Home field tab). The weekly model also adds game context (byes, travel, divisional games) and rest, so its numbers on the This week page can differ by a point or two.</p>
   </section>
 
   <div class="tabs" role="tablist">
     <button role="tab" data-t="grades" aria-selected="true">Team grades</button>
-    <button role="tab" data-t="spreads" aria-selected="false">This week</button>
     <button role="tab" data-t="inj" aria-selected="false">Injuries</button>
     <button role="tab" data-t="hfa" aria-selected="false">Home field</button>
     <button role="tab" data-t="model" aria-selected="false">Model bets</button>
@@ -134,16 +134,12 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
   <section class="card" id="p-spreads" hidden>
     <p class="hint" style="margin-bottom:10px"><b>Tap any game</b> to see how its spread and total have moved this week, next to the model's numbers.</p>
     <details class="wk" open><summary><span class="wkn">Spreads</span><span class="wks" id="sCount"></span></summary><div class="wkb">
-    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab shows how often each grade's side covered. The Injuries tab lists the players moving each team's number.</p>
+    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab on Team grades shows how each grade has done.</p>
     <div class="scroll"><table id="sTable"></table></div>
     </div></details>
     <details class="wk" open><summary><span class="wkn">Over/unders</span><span class="wks" id="wCount"></span></summary><div class="wkb">
     <p class="hint" style="margin-bottom:8px">Over/under model total against the market total when the model ran, with each team's projected points. The total comes from each team's scoring and defense ratings (updated after every game), both QBs, the roof, wind and cold, and injuries on offense and defense. It never looks at the betting line.</p>
     <div class="scroll"><table id="wTable"></table></div>
-    <h3>How the over/under model has done</h3>
-    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
-    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
-    <div class="scroll"><table id="otTable"></table></div>
     </div></details>
   </section>
   <section class="card" id="p-inj" hidden>
@@ -176,6 +172,10 @@ table.ts{max-width:560px;font-size:14px} table.ts .rk{display:inline-block;min-w
   <section class="card" id="p-tiers" hidden>
     <p class="hint" style="margin-bottom:8px">Walk-forward results against closing lines, 2016 through this season, by how far the model was from the line. 52.4% covers break even at -110.</p>
     <div class="scroll"><table id="tTable"></table></div>
+    <h3>Over/unders: how the model has done</h3>
+    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
+    <div class="scroll"><table id="otTable"></table></div>
   </section>
   <section class="card" id="p-seasons" hidden>
     <p class="hint" style="margin-bottom:8px">Average miss on the final margin (lower is better) for the model, the model without injuries, and the market's closing line, plus the A and B bets' record each season.</p>
@@ -525,6 +525,8 @@ async function init(){
 }
 // Dec 9 2026 (Aidan): the site menu's NFL "This week" opens nfl-grades.html#week on the This week tab.
 function showTab(t){
+  // Dec 9 2026 (Aidan: "for this week all I want is the week's spreads and over/unders"): #week shows only that section.
+  document.body.classList.toggle('week-only', t === 'spreads'); $('header h1').textContent = t === 'spreads' ? 'NFL This Week' : 'NFL Team Grades';
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
   ['grades','spreads','inj','hfa','model','tiers','seasons'].forEach(x => $('#p-' + x).hidden = x !== t);
   const week = t === 'spreads';
@@ -534,7 +536,7 @@ function showTab(t){
     else if (h.startsWith('nfl-grades.html')) a.removeAttribute('aria-current'); });
 }
 document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.t)));
-addEventListener('hashchange', () => showTab(location.hash === '#week' ? 'spreads' : 'grades'));
+addEventListener('hashchange', () => { showTab(location.hash === '#week' ? 'spreads' : 'grades'); scrollTo(0, 0); });
 if (location.hash === '#week') showTab('spreads');
 init();
 </script>

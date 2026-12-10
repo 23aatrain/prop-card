@@ -99,12 +99,36 @@ details.wk>.wkb{padding:0 10px 10px}
   <header>
     <div class="eyebrow">NFL · bet history</div>
     <h1>NFL Bet History</h1>
-    <p class="sub">Your graded NFL bets by week (props, spreads, moneylines, totals and parlays), from the Props History tab of your NFL card sheet. Amounts in units.</p>
+    <p class="sub">Your graded NFL bets by week, plus the team grades model's record (Model bets, Record by grade, By season). Your bets: graded NFL bets (props, spreads, moneylines, totals and parlays), from the Props History tab of your NFL card sheet. Amounts in units.</p>
   </header>
+  <div class="tabs" role="tablist" style="margin:14px 0 12px">
+    <button role="tab" data-t="mine" aria-selected="true">Your bets</button>
+    <button role="tab" data-t="model" aria-selected="false">Model bets</button>
+    <button role="tab" data-t="tiers" aria-selected="false">Record by grade</button>
+    <button role="tab" data-t="seasons" aria-selected="false">By season</button>
+  </div>
   <section class="card" id="p-mine">
     <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
     <div id="yWeeks"><p class="hint">Loading your bet history…</p></div>
     <p class="hint" style="margin-top:8px">Graded weeks move here after Monday night. This week's bets are on the <a href="nfl.html">NFL bet card</a>.</p>
+  </section>
+  <section class="card" id="p-model" hidden>
+    <p class="hint" style="margin-bottom:8px">Every A and B spread bet from the NFL team grades model, logged when the model ran, with how it finished. Margin = the bet side's final margin against the line.</p>
+    <div class="tiles" id="mTiles" style="margin-bottom:12px"></div>
+    <div class="scroll"><table id="mTable"></table></div>
+  </section>
+  <section class="card" id="p-tiers" hidden>
+    <h2>Spreads</h2>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing lines, 2016 through this season, by how far the model was from the line. 52.4% covers break even at -110.</p>
+    <div class="scroll"><table id="tTable"></table></div>
+    <h2 style="margin-top:20px">Over/unders</h2>
+    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
+    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
+    <div class="scroll"><table id="otTable"></table></div>
+  </section>
+  <section class="card" id="p-seasons" hidden>
+    <p class="hint" style="margin-bottom:8px">Average miss on the final margin (lower is better) for the model, the model without injuries, and the market's closing line, plus the A and B bets' record each season.</p>
+    <div class="scroll"><table id="ssTable"></table></div>
   </section>
   <p class="hint" id="foot"></p>
 </div>
@@ -216,6 +240,48 @@ async function init(){
   $('#foot').textContent = `${Y.length} graded bets across ${weeks.length} week${weeks.length===1?'':'s'}. Updates when the sheet does.`;
 }
 init();
+// ---------- Model record (Dec 9 2026, Aidan: Bet history holds Model bets, Record by grade and By season, moved from Team grades) ----------
+const loadND = async f => parseCSV(await (await fetch('nfl-data/' + f + '?t=' + Math.floor(Date.now()/60000))).text());
+const grade = g => g ? `<span class="gr ${esc(g)}">${esc(g)}</span>` : '';
+const pm = v => { const n = num(v); return n == null ? '' : `<span class="${n>0?'up':n<0?'down':''}">${sgn(n.toFixed(1))}</span>`; };
+const gm = m => { const [a, h] = String(m).split('@').map(x => x.trim()); return `<span class="tm">${logo(a)}${esc(a)} <span class="hint">@</span> ${logo(h)}${esc(h)}</span>`; };
+const cov = (r, k) => `<span class="${+r[k]>=52.4?'up':'down'}">${esc(r[k])}</span>`;
+let MDONE = false;
+async function drawModelRecord(){
+  if (MDONE) return; MDONE = true;
+  let M = [], T = [], SS = [], OT = [], OSUM = {};
+  try { [M, T, SS] = await Promise.all(['bet_log.csv','tiers.csv','seasons.csv'].map(loadND)); } catch (e) { $('#mTiles').innerHTML = '<p class="hint">Could not load the model record.</p>'; return; }
+  try { [OT] = await Promise.all(['total_tiers.csv'].map(loadND)); OSUM = (await loadND('total_summary.csv'))[0] || {}; } catch (e) {}
+  let w=0,l=0,p=0; M.forEach(r=>{ if(r.result==='W') w++; else if(r.result==='L') l++; else if(r.result==='P') p++; });
+  $('#mTiles').innerHTML = `<div class="tile"><b>${w}-${l}${p?'-'+p:''}</b><span>Logged model bets</span></div><div class="tile"><b>${sgn((w*100/110-l).toFixed(2))}u</b><span>Units at -110</span></div>`;
+  table($('#mTable'), [
+    {k:'week',h:'Wk',n:1}, {k:'matchup',h:'Game',t:1,f:r=>gm(r.matchup)}, {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'side',h:'Side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
+    {k:'gap',h:'Gap',n:1}, {k:'side_margin',h:'Margin',n:1,f:r=>pm(r.side_margin)},
+    {k:'result',h:'Result',f:r=>r.result==='W'?'<span class="up">Win</span>':r.result==='L'?'<span class="down">Loss</span>':r.result==='P'?'Push':'<span class="hint">Pending</span>'}, {k:'logged',h:'Logged'}
+  ], M, 'week', true);
+  table($('#tTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Cover %',n:1,f:r=>cov(r,'cover')},
+    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Recent'}, {k:'recent_cover',h:'Recent %',n:1}, {k:'no_injury_record',h:'Without injuries'}
+  ], T, 'grade', false);
+  $('#oTiles').innerHTML = OSUM.games ? `<div class="tile"><b>${esc(OSUM.model_miss)}</b><span>Model miss (pts)</span></div>
+    <div class="tile"><b>${esc(OSUM.market_miss)}</b><span>Market miss (pts)</span></div>
+    <div class="tile"><b>${esc(OSUM.ab_record)}</b><span>A+B since ${esc(OSUM.first_season)}</span></div>
+    <div class="tile"><b>${esc(OSUM.ab_cover)}%</b><span>A+B hit rate</span></div>` : '';
+  table($('#otTable'), [
+    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Hit %',n:1,f:r=>cov(r,'cover')},
+    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Since 2024'}, {k:'recent_cover',h:'Since 2024 %',n:1}, {k:'over_record',h:'Overs'}, {k:'under_record',h:'Unders'}
+  ], OT, 'grade', false);
+  table($('#ssTable'), [
+    {k:'season',h:'Season',n:1}, {k:'games',h:'Games',n:1}, {k:'model_miss',h:'Model miss',n:1,f:r=>`<span class="${+r.model_miss<=+r.market_miss?'up':''}">${esc(r.model_miss)}</span>`},
+    {k:'no_injury_miss',h:'No-injury miss',n:1}, {k:'market_miss',h:'Market miss',n:1}, {k:'ab_record',h:'A+B record'}, {k:'ab_cover',h:'A+B cover %',n:1,f:r=>cov(r,'ab_cover')}
+  ], SS, 'season', true);
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', async () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['mine','model','tiers','seasons'].forEach(t => $('#p-' + t).hidden = t !== b.dataset.t);
+  if (b.dataset.t !== 'mine') await drawModelRecord();
+  document.querySelectorAll('#p-' + b.dataset.t + ' table').forEach(t => t._fit && t._fit());
+}));
 </script>
 <script src="units.js" data-unit="100"></script>
 </body>

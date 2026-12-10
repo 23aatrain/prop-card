@@ -121,9 +121,6 @@ body.week-only header .sub,body.week-only header .sn-fold-btn,body.week-only hea
     <button role="tab" data-t="grades" aria-selected="true">Team grades</button>
     <button role="tab" data-t="inj" aria-selected="false">Injuries</button>
     <button role="tab" data-t="hfa" aria-selected="false">Home field</button>
-    <button role="tab" data-t="model" aria-selected="false">Model bets</button>
-    <button role="tab" data-t="tiers" aria-selected="false">Record by bet grade</button>
-    <button role="tab" data-t="seasons" aria-selected="false">By season</button>
   </div>
 
   <section class="card" id="p-grades">
@@ -134,7 +131,7 @@ body.week-only header .sub,body.week-only header .sn-fold-btn,body.week-only hea
   <section class="card" id="p-spreads" hidden>
     <p class="hint" style="margin-bottom:10px"><b>Tap any game</b> to see how its spread and total have moved this week, next to the model's numbers.</p>
     <details class="wk" open><summary><span class="wkn">Spreads</span><span class="wks" id="sCount"></span></summary><div class="wkb">
-    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). The Record by bet grade tab on Team grades shows how each grade has done.</p>
+    <p class="hint" style="margin-bottom:8px">Model spread against the market line when the model ran. Gap = how far apart they are; A and B grades are the model's bets. <b>Win %</b> is each team's chance to win the game outright, from the model spread (model margin turned into a win chance; a little overconfident, and not tested against moneyline prices). Bet history shows how each grade has done.</p>
     <div class="scroll"><table id="sTable"></table></div>
     </div></details>
     <details class="wk" open><summary><span class="wkn">Over/unders</span><span class="wks" id="wCount"></span></summary><div class="wkb">
@@ -165,23 +162,7 @@ body.week-only header .sub,body.week-only header .sn-fold-btn,body.week-only hea
     <p class="hint" style="margin-bottom:8px">Home edge = how many points better home teams did than the ratings, rest and injuries said, in non-neutral games.</p>
     <div class="scroll"><table id="hsTable"></table></div>
   </section>
-  <section class="card" id="p-model" hidden>
-    <div class="tiles" id="mTiles" style="margin-bottom:12px"></div>
-    <div class="scroll"><table id="mTable"></table></div>
-  </section>
-  <section class="card" id="p-tiers" hidden>
-    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing lines, 2016 through this season, by how far the model was from the line. 52.4% covers break even at -110.</p>
-    <div class="scroll"><table id="tTable"></table></div>
-    <h3>Over/unders: how the model has done</h3>
-    <div class="tiles" id="oTiles" style="margin-bottom:10px"></div>
-    <p class="hint" style="margin-bottom:8px">Walk-forward results against closing totals, by how far the model was from the line. 52.4% breaks even at -110. No grade has cleared that, so treat these as information, not bets.</p>
-    <div class="scroll"><table id="otTable"></table></div>
-  </section>
-  <section class="card" id="p-seasons" hidden>
-    <p class="hint" style="margin-bottom:8px">Average miss on the final margin (lower is better) for the model, the model without injuries, and the market's closing line, plus the A and B bets' record each season.</p>
-    <div class="scroll"><table id="ssTable"></table></div>
-  </section>
-  <p class="hint" id="foot"></p>
+        <p class="hint" id="foot"></p>
 </div>
 <script>
 'use strict';
@@ -438,25 +419,6 @@ function drawInj(){
     {k:'already_in_results',h:'Already in results',n:1,f:r=>Math.round(100 * +r.already_in_results) + '%'}, {k:'madden',h:'Madden',n:1}
   ], rows, 'points', false);
 }
-function drawModel(){
-  let w=0,l=0,p=0; M.forEach(r=>{ if(r.result==='W') w++; else if(r.result==='L') l++; else if(r.result==='P') p++; });
-  $('#mTiles').innerHTML = `<div class="tile"><b>${w}-${l}${p?'-'+p:''}</b><span>Logged model bets</span></div><div class="tile"><b>${sgn((w*100/110-l).toFixed(2))}u</b><span>Units at -110</span></div>`;
-  table($('#mTable'), [
-    {k:'week',h:'Wk',n:1}, {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'matchup',h:'Game',f:r=>mx(r.matchup)}, {k:'side',h:'Side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
-    {k:'gap',h:'Gap',n:1}, {k:'side_margin',h:'Margin',n:1,f:r=>pm(r.side_margin)},
-    {k:'result',h:'Result',f:r=>r.result==='W'?'<span class="up">Win</span>':r.result==='L'?'<span class="down">Loss</span>':r.result==='P'?'Push':'<span class="hint">Pending</span>'}, {k:'logged',h:'Logged'}
-  ], M, 'week', true);
-}
-function drawTotals(){
-  $('#oTiles').innerHTML = OSUM.games ? `<div class="tile"><b>${esc(OSUM.model_miss)}</b><span>Model miss (pts)</span></div>
-    <div class="tile"><b>${esc(OSUM.market_miss)}</b><span>Market miss (pts)</span></div>
-    <div class="tile"><b>${esc(OSUM.ab_record)}</b><span>A+B since ${esc(OSUM.first_season)}</span></div>
-    <div class="tile"><b>${esc(OSUM.ab_cover)}%</b><span>A+B hit rate</span></div>` : '';
-  table($('#otTable'), [
-    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Hit %',n:1,f:r=>`<span class="${+r.cover>=52.4?'up':'down'}">${esc(r.cover)}</span>`},
-    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Since 2024'}, {k:'recent_cover',h:'Since 2024 %',n:1}, {k:'over_record',h:'Overs'}, {k:'under_record',h:'Unders'}
-  ], OT, 'grade', false);
-}
 function drawHfa(){
   const cur = HS[HS.length - 1] || {}, he = SUM.home_edge;
   $('#hTiles').innerHTML = `<div class="tile"><b>${esc(he)}</b><span>League home edge (pts)</span></div>
@@ -474,18 +436,6 @@ function drawHfa(){
   table($('#hsTable'), [
     {k:'season',h:'Season',n:1}, {k:'games',h:'Games',n:1}, {k:'home_edge',h:'Home edge',n:1,f:r=>pm(r.home_edge)}, {k:'home_margin',h:'Avg home margin',n:1,f:r=>pm(r.home_margin)}, {k:'home_win_pct',h:'Home win %',n:1}
   ], HS, 'season', true);
-}
-function drawTiers(){
-  table($('#tTable'), [
-    {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'gap',h:'Gap'}, {k:'record',h:'Record'}, {k:'cover',h:'Cover %',n:1,f:r=>`<span class="${+r.cover>=52.4?'up':'down'}">${esc(r.cover)}</span>`},
-    {k:'roi',h:'ROI %',n:1,f:r=>pm(r.roi)}, {k:'recent_record',h:'Recent'}, {k:'recent_cover',h:'Recent %',n:1}, {k:'no_injury_record',h:'Without injuries'}
-  ], T, 'grade', false);
-}
-function drawSeasons(){
-  table($('#ssTable'), [
-    {k:'season',h:'Season',n:1}, {k:'games',h:'Games',n:1}, {k:'model_miss',h:'Model miss',n:1,f:r=>`<span class="${+r.model_miss<=+r.market_miss?'up':''}">${esc(r.model_miss)}</span>`},
-    {k:'no_injury_miss',h:'No-injury miss',n:1}, {k:'market_miss',h:'Market miss',n:1}, {k:'ab_record',h:'A+B record'}, {k:'ab_cover',h:'A+B cover %',n:1,f:r=>`<span class="${+r.ab_cover>=52.4?'up':'down'}">${esc(r.ab_cover)}</span>`}
-  ], SS, 'season', true);
 }
 function drawCalc(){
   const a = G.find(t=>t.team===$('#cAway').value), h = G.find(t=>t.team===$('#cHome').value);
@@ -521,14 +471,14 @@ async function init(){
     $('#' + id).addEventListener('click', e => { const tr = e.target.closest('tr.tr-team'); if (tr && !e.target.closest('th') && !e.target.closest('a')) openGame(id, tr.dataset.key); });
     $('#' + id).addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openGame(id, tr.dataset.key); } }); });
   $('#gTable').addEventListener('keydown', e => { const tr = e.target.closest('tr.tr-team'); if (tr && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openTeam(tr.dataset.key); } });
-  drawCalc(); drawGrades(); drawSpreads(); drawInj(); drawTotals(); drawHfa(); drawModel(); drawTiers(); drawSeasons();
+  drawCalc(); drawGrades(); drawSpreads(); drawInj(); drawHfa();
 }
 // Dec 9 2026 (Aidan): the site menu's NFL "This week" opens nfl-grades.html#week on the This week tab.
 function showTab(t){
   // Dec 9 2026 (Aidan: "for this week all I want is the week's spreads and over/unders"): #week shows only that section.
   document.body.classList.toggle('week-only', t === 'spreads'); $('header h1').textContent = t === 'spreads' ? 'NFL This Week' : 'NFL Team Grades';
   document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x.dataset.t === t));
-  ['grades','spreads','inj','hfa','model','tiers','seasons'].forEach(x => $('#p-' + x).hidden = x !== t);
+  ['grades','spreads','inj','hfa'].forEach(x => $('#p-' + x).hidden = x !== t);
   const week = t === 'spreads';
   if ((location.hash === '#week') !== week) history.replaceState(null, '', location.pathname + location.search + (week ? '#week' : ''));
   document.querySelectorAll('.sn a.sn-s').forEach(a => { const h = a.getAttribute('href') || '';

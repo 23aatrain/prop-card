@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-10T17:21-05:00",
- "updated_et": "Thu Dec 10, 5:21 PM ET",
- "note": "Team grades as of Thu Dec 10 2026, 3:07 PM ET, automatic: line move, game-day weather. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-10T18:44-05:00",
+ "updated_et": "Thu Dec 10, 6:44 PM ET",
+ "note": "Team grades as of Thu Dec 10 2026, 5:54 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Tommy DeVito rushing yards; Justin Jefferson receiving yards; Eli Raridon receiving yards.",
  "games": [
   {
    "id": 291022,
@@ -11,6 +11,235 @@
    "start": "2026-12-11T01:15:00.000Z",
    "kick_et": "Thu Dec 10, 8:15 PM ET",
    "props": [
+    {
+     "player": "T.J. Hockenson",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Under",
+     "expert_line": 44.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 41.9,
+     "best": {
+      "book": "Novig",
+      "line": 43.5,
+      "odds": -115,
+      "edge": 0.086,
+      "p": 0.621,
+      "stake": 57.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "bet",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 43.5,
+       "odds": -115,
+       "edge": 0.086,
+       "p": 0.621,
+       "stake": 57.5
+      },
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       42.5,
+       0.606
+      ],
+      [
+       43.0,
+       0.6135
+      ],
+      [
+       43.5,
+       0.6209
+      ],
+      [
+       44.0,
+       0.6259
+      ],
+      [
+       44.5,
+       0.6309
+      ],
+      [
+       45.0,
+       0.6359
+      ],
+      [
+       45.5,
+       0.6409
+      ],
+      [
+       46.0,
+       0.6434
+      ],
+      [
+       46.5,
+       0.6484
+      ]
+     ]
+    },
+    {
+     "player": "Jordan Addison",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 39.5,
+     "experts": [
+      "Charlie DiSturco (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 39.9,
+     "best": {
+      "book": "Novig",
+      "line": 39.5,
+      "odds": -106,
+      "edge": -0.108,
+      "p": 0.406,
+      "stake": 53.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Charlie DiSturco: New England plays man-to-man at an extremely high rate and with Gonzalez shadowing Jettas, this could be a spot for a home run ball or two for Addison.\n\nAddison was eased into action in his return, with just over 50% routes run rate. That number will increase. But notable from that number — he had 4 receptions (5 targets).\n\nIf New England provides safety help or brackets Jettas i"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 39.5,
+       "odds": -106,
+       "edge": -0.108,
+       "p": 0.406,
+       "stake": 53.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 39.5,
+       "odds": -116,
+       "edge": -0.131,
+       "p": 0.406,
+       "stake": 58.0
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 40.5,
+       "odds": -113,
+       "edge": -0.137,
+       "p": 0.394,
+       "stake": 56.5
+      }
+     },
+     "p_lines": [
+      [
+       38.0,
+       0.4264
+      ],
+      [
+       38.5,
+       0.4165
+      ],
+      [
+       39.0,
+       0.414
+      ],
+      [
+       39.5,
+       0.4065
+      ],
+      [
+       40.0,
+       0.399
+      ],
+      [
+       40.5,
+       0.394
+      ],
+      [
+       41.0,
+       0.3865
+      ]
+     ]
+    },
+    {
+     "player": "DeMario Douglas",
+     "team": "NE",
+     "stat": "receiving yards",
+     "side": "Under",
+     "expert_line": 25.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 41.2,
+     "best": {
+      "book": "Novig",
+      "line": 24.5,
+      "odds": -102,
+      "edge": -0.131,
+      "p": 0.374,
+      "stake": 51.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 24.5,
+       "odds": -102,
+       "edge": -0.131,
+       "p": 0.374,
+       "stake": 51.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 24.5,
+       "odds": -107,
+       "edge": -0.143,
+       "p": 0.374,
+       "stake": 53.5
+      },
+      "book": {
+       "book": "BetMGM",
+       "line": 25.5,
+       "odds": -115,
+       "edge": -0.148,
+       "p": 0.387,
+       "stake": 57.5
+      }
+     },
+     "p_lines": [
+      [
+       24.5,
+       0.3741
+      ],
+      [
+       25.0,
+       0.3791
+      ],
+      [
+       25.5,
+       0.3865
+      ],
+      [
+       26.0,
+       0.394
+      ],
+      [
+       26.5,
+       0.404
+      ]
+     ]
+    },
     {
      "player": "Rhamondre Stevenson",
      "team": "NE",
@@ -23,12 +252,12 @@
      "n_experts": 1,
      "model_proj": 12.0,
      "best": {
-      "book": "Kalshi",
+      "book": "FanDuel",
       "line": 14.5,
-      "odds": -112,
-      "edge": -0.232,
+      "odds": 102,
+      "edge": -0.198,
       "p": 0.297,
-      "stake": 56.0
+      "stake": 49.02
      },
      "price_ok": true,
      "injury": "",
@@ -37,16 +266,30 @@
       "Sia Nejad: There isn't much competition in the backfield these days for Rhamondre Stevenson which should give him ample opportunity to sail past this 14.5 rush attempt number.  Since coming off their bye, he's hit this easily in both games (18 rush attempts against the Chargers and 17 against the Bills).  It's a short week, but there's no time to rest Rhamondre as the Patriots need to continue to "
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 14.5,
+       "odds": -111,
+       "edge": -0.229,
+       "p": 0.297,
+       "stake": 55.5
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 14.5,
-       "odds": -112,
-       "edge": -0.232,
+       "odds": -116,
+       "edge": -0.24,
        "p": 0.297,
-       "stake": 56.0
+       "stake": 58.0
       },
-      "book": null
+      "book": {
+       "book": "FanDuel",
+       "line": 14.5,
+       "odds": 102,
+       "edge": -0.198,
+       "p": 0.297,
+       "stake": 49.02
+      }
      },
      "p_lines": [
       [
@@ -64,6 +307,66 @@
      ]
     },
     {
+     "player": "Tai Felton",
+     "team": "MIN",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 1.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 1.8,
+     "best": {
+      "book": "Novig",
+      "line": 1.5,
+      "odds": 233,
+      "edge": 0.171,
+      "p": 0.471,
+      "stake": 21.46
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [
+      "Derek Carty: There may be some value on the receptions prop for Tai Felton. THE BLITZ is projecting him to record 1.50 receptions, and the oddsmakers are implying 1.13. The model believes there is a 40% chance he records at least 1.5 receptions, so there is value on the over at +228. This play is good down to at least +190.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analy"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": 233,
+       "edge": 0.171,
+       "p": 0.471,
+       "stake": 21.46
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 1.5,
+       "odds": 229,
+       "edge": 0.167,
+       "p": 0.471,
+       "stake": 21.83
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 1.5,
+       "odds": 140,
+       "edge": 0.055,
+       "p": 0.471,
+       "stake": 35.71
+      }
+     },
+     "p_lines": [
+      [
+       1.5,
+       0.4713
+      ]
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
      "player": "T.J. Hockenson",
      "team": "MIN",
      "stat": "receptions",
@@ -75,19 +378,26 @@
      "n_experts": 1,
      "model_proj": 3.9,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 4.5,
-      "odds": -142,
-      "edge": 0.092,
+      "odds": -135,
+      "edge": 0.104,
       "p": 0.678,
-      "stake": 71.0
+      "stake": 67.5
      },
      "price_ok": true,
      "injury": "",
      "status": "no edge",
      "why": [],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 4.5,
+       "odds": -135,
+       "edge": 0.104,
+       "p": 0.678,
+       "stake": 67.5
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 4.5,
@@ -96,7 +406,14 @@
        "p": 0.678,
        "stake": 71.0
       },
-      "book": null
+      "book": {
+       "book": "FanDuel",
+       "line": 4.5,
+       "odds": -148,
+       "edge": 0.082,
+       "p": 0.678,
+       "stake": 74.0
+      }
      },
      "p_lines": [
       [
@@ -108,21 +425,29 @@
      "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     },
     {
-     "player": "Eli Raridon",
-     "team": "NE",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 21.5,
+     "player": "Eric Wilson",
+     "team": "MIN",
+     "stat": "tackles + assists",
+     "side": "Under",
+     "expert_line": 6.5,
      "experts": [
-      "Frank Ammirante (Action Network)"
+      "Allan Lem (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
      ],
-     "n_experts": 1,
-     "model_proj": 34.6,
+     "n_experts": 2,
+     "model_proj": 6.05,
      "best": null,
      "price_ok": false,
      "injury": "",
      "status": "no price",
-     "why": [],
+     "why": [
+      "Sean Koerner🔮: Wilson is a fascinating tackle prop because his average and median are both 6.0 tackles per game, but he hasn’t actually finished a game with exactly 6 tackles all season. His distribution has been much more bi-modal, where he usually goes well under or well over.\n\nThe key underlying metric has been how often he lines up in the box as an off-ball LB. Every game Wilson has logged 36+",
+      "Allan Lem: Tailing @The_Oddsmaker"
+     ],
+     "model_proj_old": 6.1,
+     "model_proj_snap": 6.0,
+     "band_key": "tkl_u_LB",
+     "tkl_note": "blend: current 6.1, snap share 6.0 (0.107 a snap x 94% x 60 snaps)",
      "venues": {
       "novig": null,
       "kalshi": null,
@@ -130,36 +455,54 @@
      },
      "p_lines": [
       [
-       20.5,
-       0.616
-      ],
-      [
-       21.0,
-       0.6085
-      ],
-      [
-       21.5,
-       0.601
-      ],
-      [
-       22.0,
-       0.596
-      ],
-      [
-       22.5,
-       0.5885
+       6.5,
+       0.5736
       ]
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+     ]
     }
    ],
    "other_props": [],
    "lines": [],
    "model_home": -2.1,
+   "split": [
+    {
+     "player": "Tommy DeVito",
+     "stat": "rushing yards",
+     "over": [
+      "Action Island (Action Network)"
+     ],
+     "under": [
+      "Action Island (Action Network)",
+      "Nick Giffen (Action Network)"
+     ]
+    },
+    {
+     "player": "Justin Jefferson",
+     "stat": "receiving yards",
+     "over": [
+      "Will Brinson (SportsLine)",
+      "samuelsfarley (Action Network)"
+     ],
+     "under": [
+      "Sandy Plashkes (Action Network)"
+     ]
+    },
+    {
+     "player": "Eli Raridon",
+     "stat": "receiving yards",
+     "over": [
+      "Action Island (Action Network)",
+      "Frank Ammirante (Action Network)",
+      "samuelsfarley (Action Network)"
+     ],
+     "under": [
+      "Topper (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": -4.5,
-    "total": 40.5,
+    "total": 39.5,
     "legs": [
      {
       "team": "MIN",
@@ -179,7 +522,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 40.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 39.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -423,7 +766,7 @@
    "model_home": -2.0,
    "teaser": {
     "spread_home": -2.5,
-    "total": 46.5,
+    "total": 47.5,
     "legs": [
      {
       "team": "KC",
@@ -443,7 +786,7 @@
      }
     ],
     "teaserable": true,
-    "note": "Teaser leg: CIN +8.5. Total 46.5 (49 or under, where teasers do best)."
+    "note": "Teaser leg: CIN +8.5. Total 47.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -504,10 +847,10 @@
      "best": {
       "book": "Kalshi",
       "line": 39.5,
-      "odds": -126,
-      "edge": -0.034,
+      "odds": -142,
+      "edge": -0.063,
       "p": 0.524,
-      "stake": 63.0
+      "stake": 71.0
      },
      "price_ok": true,
      "injury": "",
@@ -516,21 +859,14 @@
       "Sia Nejad: We're starting to see some consistency with Emeka Egbuka as he's had 7 receptions for 74 yards and 5 receptions for 57 yards over his last two games. I don't expect that to slow down in what should be a good matchup and game script for the Bucs.  Look for the Bucs to run the ball with Bucky Irving, but the first option for Baker in the passing game should be Egbuka (nearly a 30% target "
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 39.5,
-       "odds": -130,
-       "edge": -0.042,
-       "p": 0.524,
-       "stake": 65.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 39.5,
-       "odds": -126,
-       "edge": -0.034,
+       "odds": -142,
+       "edge": -0.063,
        "p": 0.524,
-       "stake": 63.0
+       "stake": 71.0
       },
       "book": null
      },

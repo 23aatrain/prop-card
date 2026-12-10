@@ -55,6 +55,7 @@ select:focus-visible,button:focus-visible,a:focus-visible,[tabindex]:focus-visib
 .cs.now{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
 .holes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
 @media (max-width:620px){.holes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.crst{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.crst button{all:unset;cursor:pointer;padding:6px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--tr);font:600 14px/1.2 var(--body);display:grid}.crst button small{font-weight:400;font-size:11px;color:var(--mu)}.crst button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.crst .sub2{flex-basis:100%;margin:0;font-size:12px;color:var(--mu)}
 .hb{all:unset;cursor:pointer;border-radius:12px;padding:8px 8px 7px;background:var(--tr);border:1px solid var(--ln);display:grid;gap:2px;position:relative}
 .hb:hover{filter:brightness(1.1)} .hb:focus-visible{outline:2px solid var(--gold)}
 .hb .n{font:400 26px/1 var(--dsp)} .hb .p{font:700 11px var(--cnd);letter-spacing:.08em;color:var(--mu);text-transform:uppercase}
@@ -206,16 +207,29 @@ async function load() {
   });
   const R = Math.max(1, ...players.map((p) => p.per)), playoff = (lcomp.competitors || []).some((c) => (c.status || {}).period > 4 || (c.status || {}).playoff);
   const course = COURSES.find((x) => (x.espn_names || []).includes(ev.name) || new RegExp(x.match, 'i').test(ev.name)) || null;
-  S = { ev, R, playoff, players, course, status: lcomp.status || (ev.competitions[0] || {}).status, at: new Date() };
+  // Multi-course events (The American Express, Dec 10 2026): ESPN doesn't say which course a player is on,
+  // so match the pars of the holes he has played to each course's par list. A round 4+ is on the host course.
+  const CS = course && course.alts ? [course].concat(course.alts) : null;
+  if (CS) for (const p of players) { p.crs = {}; for (const r in p.rounds) { if (+r >= 4) { p.crs[r] = course.code; continue; }
+    const known = (p.rounds[r] || []).filter((x) => Number.isFinite(x.tp)); if (!known.length) continue;
+    const ok = CS.filter((c) => known.every((x) => c.holes[x.h - 1] && c.holes[x.h - 1][0] === x.s - x.tp)); if (ok.length === 1) p.crs[r] = ok[0].code; } }
+  S = { ev, R, playoff, players, course, CS, status: lcomp.status || (ev.competitions[0] || {}).status, at: new Date() };
+  if (CS && !CS.some((c) => c.code === VIEWC)) VIEWC = R >= 4 ? course.code : course.code;
+  if (CS && R >= 4) VIEWC = course.code;
 }
+var VIEWC = null;
+// the course the hole board is showing (the host course unless a multi-course event is switched)
+const VC = () => !S || !S.course ? null : S.CS ? (S.CS.find((c) => c.code === VIEWC) || S.course) : S.course;
 
 function holeStats(h, rounds) {
-  const xs = []; for (const p of S.players) for (const r of rounds) { const x = (p.rounds[r] || []).find((q) => q.h === h); if (x) xs.push({ p, tp: x.tp, s: x.s }); }
+  const cc = S.CS ? VC().code : null;
+  const xs = []; for (const p of S.players) for (const r of rounds) { if (cc && (p.crs || {})[r] !== cc) continue; const x = (p.rounds[r] || []).find((q) => q.h === h); if (x) xs.push({ p, tp: x.tp, s: x.s }); }
   const n = xs.length, avg = n ? xs.reduce((a, b) => a + b.tp, 0) / n : null;
   return { xs, n, avg, bird: xs.filter((x) => x.tp < 0).length, bog: xs.filter((x) => x.tp > 0).length };
 }
-const parOf = (h) => { if (S.course) return S.course.holes[h - 1][0]; for (const p of S.players) for (const r in p.rounds) { const x = p.rounds[r].find((q) => q.h === h); if (x) return x.s - x.tp; } return null; };
-const histAvg = (h) => S.course ? (S.course.holes[h - 1][2] + S.course.holes[h - 1][3]) / 2 : null;
+const parOf = (h) => { if (S.course) return VC().holes[h - 1][0]; for (const p of S.players) for (const r in p.rounds) { const x = p.rounds[r].find((q) => q.h === h); if (x) return x.s - x.tp; } return null; };
+const histAvg = (h) => { if (!S.course) return null; const x = VC().holes[h - 1], v = [x[2], x[3]].filter((q) => q != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+const usualYears = () => { const sc = (S.course && S.course.scoring || []).map((q) => q[0]).sort(); return sc.length ? (sc.length > 1 ? sc[0] + '–' + String(sc[sc.length - 1]).slice(2) : String(sc[0])) : ''; };
 
 function render() {
   const { ev, R, players } = S, live = players.some((p) => p.state === 'in');
@@ -302,14 +316,20 @@ function renderFollow() {
 
 function renderHoles() {
   const fol = followed(), R = S.R;
-  $('holesTitle').textContent = 'Holes today · Round ' + R;
+  $('holesTitle').textContent = 'Holes today · Round ' + R + (S.CS ? ' · ' + VC().course.replace(/^PGA West \((.*)\)$/, '$1') : '');
+  let tb = $('crsTabs'); if (!tb) { tb = document.createElement('div'); tb.id = 'crsTabs'; tb.className = 'crst'; $('holes').before(tb); }
+  tb.hidden = !S.CS;
+  if (S.CS) { const cnt = (c) => S.players.filter((p) => (p.crs || {})[R] === c.code).length;
+    tb.innerHTML = S.CS.map((c) => `<button type="button" data-c="${c.code}" aria-pressed="${VC().code === c.code}">${esc(c.course.replace(/^PGA West \((.*)\)$/, '$1'))}<small>${R >= 4 && c.code !== S.course.code ? 'not used today' : cnt(c) + ' playing today'}</small></button>`).join('')
+      + `<p class="sub2">Rounds 1–3 rotate through three courses; each player's course is worked out from the pars of the holes he has played (unknown until his first holes post). Round 4 is all ${esc(S.course.course)}.</p>`;
+    tb.querySelectorAll('[data-c]').forEach((b) => b.addEventListener('click', () => { VIEWC = b.dataset.c; renderHoles(); })); }
   $('holes').innerHTML = Array.from({ length: 18 }, (_, i) => {
     const h = i + 1, t = holeStats(h, [R]), ha = histAvg(h), pr = parOf(h), diff = t.avg != null && ha != null ? t.avg - ha : null;
     const here = fol.filter((p) => p.cur === h).map((p) => `<span class="pin">${esc(p.name.split(' ').slice(-1)[0])}</span>`).join('');
     const c = diff == null ? '' : diff >= 0.15 ? 'hard' : diff <= -0.15 ? 'easy' : '';
-    return `<button type="button" class="hb ${c}" data-h="${h}"><span class="n">${h}</span><span class="p">Par ${pr ?? '–'}${S.course ? ' · ' + S.course.holes[i][1] : ''}</span><span class="a ${t.avg == null ? '' : cls(Math.round(t.avg * 100))}">${t.avg == null ? '—' : (t.avg > 0 ? '+' : '') + t.avg.toFixed(2)}</span><span class="d">${t.n ? t.bird + ' bird · ' + t.bog + ' bog' : 'no scores yet'}${ha != null ? '<br>usual ' + (ha > 0 ? '+' : '') + ha.toFixed(2) : ''}</span><span class="pins">${here}</span></button>`;
+    return `<button type="button" class="hb ${c}" data-h="${h}"><span class="n">${h}</span><span class="p">Par ${pr ?? '–'}${S.course ? ' · ' + VC().holes[i][1] : ''}</span><span class="a ${t.avg == null ? '' : cls(Math.round(t.avg * 100))}">${t.avg == null ? '—' : (t.avg > 0 ? '+' : '') + t.avg.toFixed(2)}</span><span class="d">${t.n ? t.bird + ' bird · ' + t.bog + ' bog' : 'no scores yet'}${ha != null ? '<br>usual ' + (ha > 0 ? '+' : '') + ha.toFixed(2) : ''}</span><span class="pins">${here}</span></button>`;
   }).join('');
-  $('holesLegend').innerHTML = `<span>Big number = today's average vs par</span><span class="u">Green border: playing easier than usual</span><span class="o">Red border: playing harder</span>${S.course ? '<span>"Usual" = 2024–25 average</span>' : ''}<span>Gold tags = golfers you follow, on that hole now</span>`;
+  $('holesLegend').innerHTML = `<span>Big number = today's average vs par</span><span class="u">Green border: playing easier than usual</span><span class="o">Red border: playing harder</span>${S.course && usualYears() ? '<span>"Usual" = ' + usualYears() + ' average' + (S.CS ? ' (host course only)' : '') + '</span>' : ''}<span>Gold tags = golfers you follow, on that hole now</span>`;
   $('holes').querySelectorAll('.hb').forEach((b) => b.addEventListener('click', () => openHole(+b.dataset.h)));
 }
 
@@ -446,19 +466,19 @@ function greenHTML(G, no, live) {
     <p class="sub2">${esc(G.src || '')}${G.slope_src ? ' ' + esc(G.slope_src) : ''}</p></div>`;
 }
 function openHole(h) {
-  const m = $('hm'), C = S.course, x = C ? C.holes[h - 1] : null, L = C && C.maps ? C.maps[h - 1] : null;
+  const m = $('hm'), C = VC(), x = C ? C.holes[h - 1] : null, L = C && C.maps ? C.maps[h - 1] : null;
   const t = holeStats(h, [S.R]), wk = holeStats(h, [1, 2, 3, 4]), pr = parOf(h), ha = histAvg(h);
   const f = (v) => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(2);
   const now = S.players.filter((p) => p.cur === h).map((p) => p.name);
-  const lp = PINS && S && PINS.round === S.R && PINS.holes && PINS.holes[h] && (!PINS.event || nkey(PINS.event) === nkey(S.ev.name)) ? { [h]: { ...PINS.holes[h], avg: t.n && pr != null && t.avg != null ? pr + t.avg : null, b: t.n ? t.bird : null, bo: t.n ? t.bog : null } } : null;
+  const lp = PINS && S && (!S.CS || C.code === S.course.code) && PINS.round === S.R && PINS.holes && PINS.holes[h] && (!PINS.event || nkey(PINS.event) === nkey(S.ev.name)) ? { [h]: { ...PINS.holes[h], avg: t.n && pr != null && t.avg != null ? pr + t.avg : null, b: t.n ? t.bird : null, bo: t.n ? t.bog : null } } : null;
   const who = t.xs.slice().sort((a, b) => a.tp - b.tp || a.p.name.localeCompare(b.p.name)).map((q) => `<div><span>${esc(q.p.name)}</span><b class="${cls(q.tp)}">${q.s} (${par(q.tp)})</b></div>`).join('');
   m.innerHTML = `<div class="hmc" role="dialog" aria-modal="true" aria-label="Hole ${h}"><button type="button" class="hx" aria-label="Close">×</button><div class="hmg">${L ? holeSVG(pr, x[1], L, h) : ''}<div>
     <div class="eb">${esc(C ? C.course : S.ev.name)} · hole ${h}</div><h3 class="hmt">No. ${h} <span>Par ${pr ?? '–'}${x ? ' · ' + x[1] + ' yds' : ''}</span></h3>
-    <div class="st4"><span><b>${f(t.avg)}</b>Today (${t.n})</span><span><b>${f(wk.avg)}</b>This week</span><span><b>${f(ha)}</b>Usual 24–25</span><span><b>${t.bird}/${t.bog}</b>Birdie/bogey today</span></div>
+    <div class="st4"><span><b>${f(t.avg)}</b>Today (${t.n})</span><span><b>${f(wk.avg)}</b>This week</span><span><b>${f(ha)}</b>Usual ${usualYears() ? usualYears().replace(/^20/, '') : ''}</span><span><b>${t.bird}/${t.bog}</b>Birdie/bogey today</span></div>
     ${now.length ? `<p class="sub" style="margin-top:10px">On this hole now: <b style="color:var(--gold)">${now.map(esc).join(', ')}</b></p>` : ''}
     ${L ? `<ul style="margin:10px 0 0;padding-left:18px;font-size:14px">${L.t.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>` : ''}
-    ${C && C.notes && C.notes[h] ? `<p style="font-size:14px">${esc(C.notes[h])}</p>` : ''}
-    ${greenHTML(C && C.greens ? { ...C.greens, last: null, pending: S ? 'Round ' + S.R + ' hole location not posted yet; it appears here once the Tour posts it.' : '' } : null, h, lp)}
+    ${C && C.notes && C.notes[h] ? `<p style="font-size:14px">${esc(C.notes[h])}</p>` : ''}${C && C.src && S.CS && C !== S.course ? `<p style="font-size:12px;color:var(--mu);margin:6px 0 0">${esc(C.src)}</p>` : ''}
+    ${greenHTML(C && C.greens ? { ...C.greens, last: null, pending: S && (!S.CS || C === S.course) ? 'Round ' + S.R + ' hole location not posted yet; it appears here once the Tour posts it.' : '' } : null, h, lp)}
     <div class="who">${who || '<div>No scores on this hole yet today.</div>'}</div>
     <div class="nav2"><button type="button" data-s="-1">← No. ${h === 1 ? 18 : h - 1}</button><button type="button" data-s="1">No. ${h === 18 ? 1 : h + 1} →</button></div></div></div></div>`;
   m.hidden = false; m.dataset.h = h; m.querySelector('.hx').focus();

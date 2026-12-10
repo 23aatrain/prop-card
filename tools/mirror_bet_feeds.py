@@ -2,7 +2,7 @@
 
 Dec 10 2026 (Aidan): the blog's Claude runs can't reach docs.google.com, so the bet-feeds workflow saves these
 CSVs to the bet-feeds-data branch, where the runs read them from raw.githubusercontent.com.
-The NFL sheets' dollar "stake" column is never copied: it is replaced by "units" (1 unit = $100).
+Dollar columns are never copied: NFL "stake" becomes "units" (1 unit = $100); the CBB card's "unit" setting is dropped.
 Usage: python3 tools/mirror_bet_feeds.py OUT_DIR   (exit 1 if any feed failed; a failed feed keeps its last good file)
 """
 import csv, io, json, os, sys, time, urllib.request
@@ -16,6 +16,7 @@ FEEDS = {
     'ufc-history.csv': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRh_THlcmqAy7wyBjr-m4bEveLMNB-vbmKJfgzxejyBgaFZz-w15E8mFYWXNQ3pNZ7bBf0AGYq1ny_l/pub?gid=1002&single=true&output=csv',
 }
 DOLLAR_COLS = {'stake'}  # dollar amounts; converted to units, never copied
+DROP_COLS = {'unit'}  # CBB card's dollars-per-unit setting; never copied
 
 
 def fetch(url):
@@ -34,12 +35,14 @@ def strip_dollars(text):
     rows = list(csv.reader(io.StringIO(text)))
     if not rows: return text
     head = [h.strip().lower() for h in rows[0]]
+    gone = [i for i, h in enumerate(head) if h in DROP_COLS]
     drop = [i for i, h in enumerate(head) if h in DOLLAR_COLS]
-    if not drop: return text
+    if not drop and not gone: return text
     out = io.StringIO(); w = csv.writer(out, lineterminator='\n')
     for n, r in enumerate(rows):
-        keep = [v for i, v in enumerate(r) if i not in drop]
-        if n == 0:
+        keep = [v for i, v in enumerate(r) if i not in drop and i not in gone]
+        if not drop: pass
+        elif n == 0:
             keep.append('units')
         else:
             try: u = f'{float(r[drop[0]]) / 100:.2f}' if drop[0] < len(r) and r[drop[0]].strip() else ''
@@ -61,7 +64,7 @@ def main():
             txt = fetch(url)
             if txt.lstrip().lower().startswith('<!doctype') or txt.lstrip().startswith('<'):
                 raise ValueError('got an HTML page, not CSV')
-            if name.startswith('nfl'): txt = strip_dollars(txt)
+            txt = strip_dollars(txt)
             with open(os.path.join(out, name), 'w') as f: f.write(txt)
             status[name] = {'ok': True, 'last_good': now}
         except Exception as e:

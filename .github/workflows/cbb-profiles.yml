@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['cbb-grades.html', 'tools/cbb_profiles.py', '.github/workflows/cbb-profiles.yml']
+    paths: ['cbb-grades.html', 'tools/cbb_profiles.py', 'tools/cbb_rotations.py', '.github/workflows/cbb-profiles.yml']
 permissions:
   contents: write
 concurrency:
@@ -30,10 +30,13 @@ jobs:
           curl -sfL -o /tmp/sched.parquet "$B/schedules/parquet/mbb_schedule_${S}.parquet"
           curl -sfL -o /tmp/box.parquet "$B/team_box/parquet/team_box_${S}.parquet"
           python3 tools/cbb_profiles.py cbb-grades.html /tmp/sched.parquet /tmp/box.parquet cbb-data/profiles.json
+          # Dec 10 2026: starting five, bench rotation and best player per team (player box scores)
+          curl -sfL -o /tmp/pbox.parquet "$B/player_box/parquet/player_box_${S}.parquet"
+          python3 tools/cbb_rotations.py cbb-grades.html /tmp/pbox.parquet cbb-data/rotations.json
       - name: Commit
         run: |
           git config user.name "cbb-profiles-bot"; git config user.email "actions@users.noreply.github.com"
-          git add cbb-data/profiles.json
+          git add cbb-data/profiles.json cbb-data/rotations.json
           git diff --cached --quiet && exit 0
           git commit -qm "CBB team profiles $(TZ=America/New_York date +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

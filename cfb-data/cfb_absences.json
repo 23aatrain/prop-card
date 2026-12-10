@@ -527,6 +527,23 @@
    "first_seen": "2026-10-17T12:00:00Z",
    "out_since": "2026-10-17",
    "note": "suspended for Georgia game Oct 17, dismissed Oct 19 (https://clutchpoints.com/ncaa-football/auburn-football-news-tigers-makes-final-decision-on-suspended-linebacker-xavier-atkins); listed out for Gator Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "LSU",
+   "player": "Jayce Brown",
+   "reason": "transfer portal",
+   "source": "https://www.rotowire.com/cfootball/headlines/jayce-brown-news-set-to-enter-portal-242806",
+   "first_seen": "2026-12-09T16:52:43Z",
+   "note": "portal plan first reported Dec 9 by On3 (earliest timed: https://clutchpoints.com/ncaa-football/lsu-football-news-jayce-brown-wr-transfer-portal); RotoWire Dec 9: doubtful for the Liberty Bowl; listed out on Yahoo tracker"
+  },
+  {
+   "team": "Pittsburgh",
+   "player": "Mason Heintschel",
+   "reason": "injury",
+   "source": "https://www.wpxi.com/sports/college/pitt-qb-mason-heintschel-done-season-with-torn-acl/7OPMZ4XCWFDOPI7NPYNEDPCZBM/",
+   "first_seen": "2026-10-03T01:46:08Z",
+   "out_since": "2026-10-02",
+   "note": "torn ACL at Virginia Tech Oct 2, season over; listed out for the Fenway Bowl on Yahoo tracker Dec 9"
   }
  ]
 }

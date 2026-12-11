@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-11T18:10:03.486819+00:00",
+"updated": "2026-12-11T22:49:57.316621+00:00",
 "bias": -0.67,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -2706,36 +2706,6 @@
 {
 "date": "2026-12-12",
 "start": "2026-12-13T00:00Z",
-"home": "Murray State",
-"away": "Santa Clara",
-"neutral": true,
-"total": 164.7,
-"poss": 77.0,
-"gp_home": 11,
-"gp_away": 11,
-"season_day": 41,
-"ok": true,
-"v2": {
-"p_poss": 77.0274,
-"raw_total": 165.3551,
-"pace_gap": 1.0997,
-"dn": 41.0,
-"neu": 1.0,
-"gp_min": 11.0,
-"tp_sum": 0.713,
-"otp_sum": 0.6443,
-"tpr_sum": 0.9224,
-"ftr_sum": 0.7233,
-"luck3_h": 0.0291,
-"luck3_a": 0.0076,
-"res3": -9.3333,
-"res5": -11.7083,
-"rest_min": 3.0
-}
-},
-{
-"date": "2026-12-12",
-"start": "2026-12-13T00:00Z",
 "home": "Dayton",
 "away": "South Florida",
 "neutral": false,
@@ -3151,6 +3121,36 @@
 "res3": -10.8333,
 "res5": -12.2,
 "rest_min": 2.0
+}
+},
+{
+"date": "2026-12-12",
+"start": "2026-12-13T04:59Z",
+"home": "Murray State",
+"away": "Santa Clara",
+"neutral": true,
+"total": 164.7,
+"poss": 77.0,
+"gp_home": 11,
+"gp_away": 11,
+"season_day": 41,
+"ok": true,
+"v2": {
+"p_poss": 77.0274,
+"raw_total": 165.3551,
+"pace_gap": 1.0997,
+"dn": 41.0,
+"neu": 1.0,
+"gp_min": 11.0,
+"tp_sum": 0.713,
+"otp_sum": 0.6443,
+"tpr_sum": 0.9224,
+"ftr_sum": 0.7233,
+"luck3_h": 0.0291,
+"luck3_a": 0.0076,
+"res3": -9.3333,
+"res5": -11.7083,
+"rest_min": 3.0
 }
 },
 {

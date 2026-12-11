@@ -13,7 +13,7 @@
 "p": 0,
 "units": 0.0
 },
-"open": 1,
+"open": 2,
 "clv_n": 0,
 "clv_avg": null,
 "clv_beat": 0,
@@ -50,7 +50,27 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-11|Lamar|Oregon State",
+"date": "2026-12-11",
+"start": "2026-12-12T02:30Z",
+"away": "Lamar",
+"home": "Oregon State",
+"neutral": false,
+"an_id": 299779,
+"side": "Under",
+"line": 168.5,
+"model_total": 163.5,
+"edge": 5.0,
+"cons_at_log": 167.5,
+"logged": "2026-12-11T04:22:51.914670+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-11T02:12:47.627508+00:00"
+"updated": "2026-12-11T04:22:51.914670+00:00"
 }

@@ -1,21 +1,8 @@
 {
-"updated": "2026-12-11T02:12:46.715390+00:00",
+"updated": "2026-12-11T04:22:51.005618+00:00",
 "bias": -0.43,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-10",
-"start": "2026-12-11T03:00Z",
-"home": "California",
-"away": "SE Louisiana",
-"neutral": false,
-"total": 147.1,
-"poss": 67.9,
-"gp_home": 10,
-"gp_away": 10,
-"season_day": 39,
-"ok": true
-},
 {
 "date": "2026-12-11",
 "start": "2026-12-11T17:00Z",

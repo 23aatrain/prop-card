@@ -1,15 +1,15 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
 14,2026-12-13,IND @ PHI,-0.0,3.0,IND,3.0,3.0,B,Joe Milton III,Anthony Richardson
-14,2026-12-13,LA @ SF,3.8,6.5,LA,6.5,2.7,C,Brock Purdy,Matthew Stafford
-14,2026-12-13,DEN @ NYJ,-4.7,-2.5,DEN,-2.5,2.2,C,Geno Smith,Bo Nix
-14,2026-12-13,NYG @ SEA,9.3,7.5,SEA,-7.5,1.8,C,Sam Darnold,J.J. McCarthy
+14,2026-12-13,DEN @ NYJ,-4.7,-3.0,DEN,-3.0,1.7,C,Geno Smith,Bo Nix
+14,2026-12-13,LA @ SF,3.8,5.5,LA,5.5,1.7,C,Brock Purdy,Matthew Stafford
 14,2026-12-13,LAC @ LV,2.0,3.0,LAC,3.0,1.0,D,Fernando Mendoza,Justin Herbert
 14,2026-12-13,TEN @ DET,11.0,10.0,DET,-10.0,1.0,D,Jared Goff,Cam Ward
 14,2026-12-13,NO @ CAR,6.4,5.5,CAR,-5.5,0.9,D,Bryce Young,Spencer Rattler
-14,2026-12-13,ATL @ CLE,2.7,3.5,ATL,3.5,0.8,D,Shedeur Sanders,Andy Dalton
 14,2026-12-13,BUF @ GB,-1.8,-2.5,GB,2.5,0.7,D,Jordan Love,Josh Allen
 14,2026-12-13,CHI @ MIA,-14.8,-15.5,MIA,15.5,0.7,D,Kyle McCord,Caleb Williams
 14,2026-12-13,KC @ CIN,-2.0,-2.5,CIN,2.5,0.5,D,Joe Burrow,Patrick Mahomes
 14,2026-12-14,PIT @ JAX,6.1,6.5,PIT,6.5,0.4,D,Trevor Lawrence,Mason Rudolph
 14,2026-12-13,HOU @ WAS,-3.3,-3.0,HOU,-3.0,0.3,D,Jayden Daniels,C.J. Stroud
+14,2026-12-13,ATL @ CLE,2.7,3.0,ATL,3.0,0.3,D,Shedeur Sanders,Andy Dalton
+14,2026-12-13,NYG @ SEA,9.3,9.5,NYG,9.5,0.2,D,Sam Darnold,J.J. McCarthy
 14,2026-12-13,TB @ BAL,2.6,2.5,BAL,-2.5,0.1,D,Jacoby Brissett,Baker Mayfield

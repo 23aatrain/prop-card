@@ -13,7 +13,7 @@
 "p": 0,
 "units": 0.0
 },
-"open": 2,
+"open": 3,
 "clv_n": 0,
 "clv_avg": null,
 "clv_beat": 0,
@@ -74,7 +74,29 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-12|Colgate|Iona",
+"date": "2026-12-12",
+"start": "2026-12-13T00:00Z",
+"away": "Colgate",
+"home": "Iona",
+"neutral": false,
+"an_id": 298220,
+"side": "Over",
+"line": 128.5,
+"model_total": 132.8,
+"base_total": 131.6,
+"edge": 4.3,
+"model": "v2",
+"cons_at_log": 128.5,
+"logged": "2026-12-11T18:10:04.383721+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-11T05:59:51.658382+00:00"
+"updated": "2026-12-11T18:10:04.383721+00:00"
 }

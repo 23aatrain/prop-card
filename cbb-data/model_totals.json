@@ -1,38 +1,8 @@
 {
-"updated": "2026-12-11T10:05:32.164684+00:00",
+"updated": "2026-12-11T18:10:03.486819+00:00",
 "bias": -0.67,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-11",
-"start": "2026-12-11T17:00Z",
-"home": "UTSA",
-"away": "Denver",
-"neutral": false,
-"total": 148.0,
-"poss": 69.1,
-"gp_home": 10,
-"gp_away": 11,
-"season_day": 40,
-"ok": true,
-"v2": {
-"p_poss": 69.1471,
-"raw_total": 148.661,
-"pace_gap": 3.9506,
-"dn": 40.0,
-"neu": 0.0,
-"gp_min": 10.0,
-"tp_sum": 0.589,
-"otp_sum": 0.6736,
-"tpr_sum": 0.8291,
-"ftr_sum": 0.602,
-"luck3_h": -0.0603,
-"luck3_a": 0.0098,
-"res3": -10.5,
-"res5": -15.35,
-"rest_min": 2.0
-}
-},
 {
 "date": "2026-12-11",
 "start": "2026-12-12T00:00Z",
@@ -2586,8 +2556,8 @@
 {
 "date": "2026-12-12",
 "start": "2026-12-13T00:00Z",
-"home": "Missouri",
-"away": "Nebraska",
+"home": "Nebraska",
+"away": "Missouri",
 "neutral": true,
 "total": 150.9,
 "poss": 69.0,
@@ -2606,8 +2576,8 @@
 "otp_sum": 0.6655,
 "tpr_sum": 0.8454,
 "ftr_sum": 0.7995,
-"luck3_h": -0.0879,
-"luck3_a": 0.0216,
+"luck3_h": 0.0216,
+"luck3_a": -0.0879,
 "res3": 4.6667,
 "res5": 8.825,
 "rest_min": 4.0

@@ -643,6 +643,30 @@
    "source": "https://sports.yahoo.com/college-football/articles/ole-miss-rb-entering-transfer-203908433.html",
    "first_seen": "2026-12-09T20:39:00Z",
    "note": "On3 (Hayes Fawcett) reported his portal plan Dec 9; Ole Miss On SI says he likely won't play the Las Vegas Bowl; had missed the last two SEC games injured"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jaylon Hawkins",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Portal plan first reported Dec 10 (247Sports/San Diego Union-Tribune, no time); Sean Lewis: portal entrants will not play in the Hawaii Bowl"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jackson Ford",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Starting TE; SDSU portal entrants barred from the Hawaii Bowl per Sean Lewis (Union-Tribune, Dec 10)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Kalan Ellis",
+   "reason": "left team",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Starting left guard; left the team per San Diego Union-Tribune (Dec 10)"
   }
  ]
 }

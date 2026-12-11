@@ -144,6 +144,19 @@ dialog#tpd::backdrop{background:rgba(5,6,15,.6)}
 .tp .r{text-align:right}
 .rk{font-weight:700;font-size:13px}.rk.up{color:var(--good)}.rk.down{color:var(--bad)}
 .tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
+/* Rotation + best player with headshots (Aidan, Dec 11 2026: "add the player images and profiles from team grades to bracketology"):
+   same section as the CBB Team Grades profile, from cbb-data/rotations.json and headshots/cbb/<ESPN id>.jpg. */
+.tp-best{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg2)}
+.tp-best img,.tp-best .hs0{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.tp-best b.nm{display:block;font-family:var(--display);font-size:24px;font-weight:400;letter-spacing:.02em;line-height:1.1}
+.tp-best .ln{font-size:14px}
+.tp-best .tag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tp-rot td.pl{display:flex;align-items:center;gap:8px;min-width:170px}
+.tp-rot td.pl img,.tp-rot td.pl .hs0{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.hs0{display:inline-block;background:var(--chip)!important}
+.tp-rot tr.sub th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding-top:10px}
+.tp-rot .star{color:var(--good);font-weight:700}
+.tp-rot .out{color:var(--bad);font-size:12px}
 .tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){.tr{grid-template-columns:28px minmax(0,1fr);row-gap:0}.tr .pct{grid-column:2;text-align:left;padding-left:30px}.tn{flex-wrap:wrap;row-gap:0}.tn .rec{flex-basis:100%;padding-left:30px}.tn b{white-space:normal}}
 </style>
@@ -177,7 +190,7 @@ const logo = n => { const f = LOGO[nrm(n)]; return f ? `<img class="lg" src="cbb
 const pc = v => v == null ? '–' : v >= 99.5 ? '>99%' : v > 0 && v < 0.5 ? '<1%' : Math.round(v) + '%';
 const rec = t => `${t.w}-${t.l}`;
 // ---- team grade info: grades, schedule lines and home court come from cbb-grades.html (the morning run's page), stats from cbb-data/profiles.json ----
-let GD = null, byT = {}, G = [], U = [], H = 3.5, TP = null, B = null, rkO = {}, rkD = {}, NT = 0;
+let GD = null, byT = {}, G = [], U = [], H = 3.5, TP = null, TPR = null, B = null, rkO = {}, rkD = {}, NT = 0;
 const gchip = t => { const g = byT[t.team]; const v = g ? g.g : t.grade; return v == null ? '' : `<span class="gc" title="CBB Team Grades grade${g ? ', rank #' + g.r : ''}">${v.toFixed(1)}${g ? ` <small>#${g.r}</small>` : ''}</span>`; };
 const tattr = n => ` data-team="${esc(n)}" tabindex="0" role="button" aria-label="${esc(n)}: team profile"`;
 function row(t, seed, ff){
@@ -224,6 +237,7 @@ async function loadGrades(){
   const [h, p] = await Promise.all([fetch('cbb-grades.html?t=' + v).then(r => r.ok ? r.text() : '').catch(() => ''),
     fetch('cbb-data/profiles.json?t=' + v).then(r => r.ok ? r.json() : null).catch(() => null)]);
   TP = p;
+  fetch('cbb-data/rotations.json?t=' + v).then(r => r.ok ? r.json() : null).catch(() => null).then(ro => { TPR = ro; if (dlg.open && dlg.dataset.team) $('#tpc').innerHTML = tpPanel(dlg.dataset.team); });
   try { const m = /const D=(\{.*?\});\nconst esc/s.exec(h); if (!m) return; GD = JSON.parse(m[1]); } catch (e) { return; }
   G = GD.g || []; U = GD.u || []; H = (GD.m && GD.m.hca) || 3.5; NT = G.length;
   byT = Object.fromEntries(G.map(x => [x.t, x]));
@@ -253,6 +267,18 @@ function tpBracket(t){let e=null,reg=null;
  if(!e)return '<p class="mut" style="margin:0">Not in the projected field or the bubble today.</p>';
  const sd=e.seed?`${e.seed} seed${reg?' · '+esc(reg):''}`:'Not in the projected field';
  return `<div class="tp-tiles"><div><b>${esc(sd)}</b><span>Projected</span></div>${e.p_in!=null?`<div><b>${e.p_in.toFixed(e.p_in>=99.95?0:1)}%</b><span>Makes the tournament</span></div>`:''}${e.proj_w!=null?`<div><b>${Math.round(e.proj_w)}-${Math.round(e.proj_l)}</b><span>Projected record</span></div>`:''}${e.avg_seed!=null?`<div><b>${e.avg_seed.toFixed(1)}</b><span>Average seed</span></div>`:''}${e.s16!=null?`<div><b>${e.s16.toFixed(1)}%</b><span>Sweet 16</span></div>`:''}${e.f4!=null?`<div><b>${e.f4.toFixed(1)}%</b><span>Final Four</span></div>`:''}${e.champ!=null?`<div><b>${e.champ.toFixed(1)}%</b><span>Wins it all</span></div>`:''}</div>`}
+// ROTATION + BEST PLAYER: copied from CBB Team Grades (keep the two in step).
+const hsImg=(p,cls)=>`<img src="${p.img?'headshots/cbb/'+p.id+'.jpg':'https://a.espncdn.com/i/headshots/mens-college-basketball/players/full/'+p.id+'.png'}" alt="" loading="lazy"${cls?` class="${cls}"`:''} onerror="this.outerHTML='<span class=&quot;hs0&quot;></span>'">`;
+const p3=v=>v==null?'–':(v*100).toFixed(1);
+function tpRot(t){const R=TPR&&TPR.teams&&TPR.teams[t];if(!R)return TPR?'<p class="mut">No player box scores for this team yet.</p>':'';
+ const all=R.start.concat(R.bench),b=all.find(p=>p.id===R.best);
+ const who=p=>`${esc(p.n)}${p.j?` <span class="mut">#${esc(p.j)}</span>`:''}`;
+ let h='';
+ if(b)h+=`<div class="tp-best">${hsImg(b)}<div><span class="tag">Best player</span><b class="nm">${esc(b.n)}</b><span class="ln">${[b.pos,b.cl].filter(Boolean).map(esc).join(' · ')}${b.pos||b.cl?' · ':''}<b>${b.ppg.toFixed(1)}</b> pts · <b>${b.rpg.toFixed(1)}</b> reb · <b>${b.apg.toFixed(1)}</b> ast · ${b.mpg.toFixed(1)} min</span><br><span class="mut" style="font-size:13px">FG ${p3(b.fg)}% · 3P ${p3(b.fg3)}% · FT ${p3(b.ft)}% · Game Score ${b.gsc.toFixed(1)}${b.lastg===false?' · <span style="color:var(--bad)">out last game</span>':''}</span></div></div>`;
+ const tr=p=>`<tr><td class="pl">${hsImg(p)}<span>${who(p)}${p.id===R.best?' <span class="star" title="Best player">★</span>':''}${p.lastg===false?'<br><span class="out">Out last game</span>':''}</span></td><td>${esc([p.pos,p.cl].filter(Boolean).join(' · '))}</td><td class="r num">${p.gp}${p.gs_n?`<span class="mut">/${p.gs_n}</span>`:''}</td><td class="r num">${p.mpg.toFixed(1)}</td><td class="r num">${p.ppg.toFixed(1)}</td><td class="r num">${p.rpg.toFixed(1)}</td><td class="r num">${p.apg.toFixed(1)}</td><td class="r num">${p3(p.fg)}</td><td class="r num">${p3(p.fg3)}</td><td class="r num">${p.gsc.toFixed(1)}</td></tr>`;
+ const lastD=new Date(R.last+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ h+=`<div class="scroll s2 tp-rot"><table><thead><tr><th>Player</th><th>Pos</th><th class="r">GP/GS</th><th class="r">MIN</th><th class="r">PTS</th><th class="r">REB</th><th class="r">AST</th><th class="r">FG%</th><th class="r">3P%</th><th class="r">GmSc</th></tr></thead><tbody><tr class="sub"><th colspan="10">Starting five (started ${esc(lastD)})</th></tr>${R.start.map(tr).join('')}${R.bench.length?`<tr class="sub"><th colspan="10">Bench rotation (10+ min a game)</th></tr>${R.bench.map(tr).join('')}`:''}</tbody></table></div>`;
+ return h}
 function tpPanel(t){const g=byT[t];
  if(!g)return `<div class="tp-head">${logo(t)}<h4>${esc(t)}</h4></div><p class="mut">Team grades aren’t available right now.</p><h5>Bracket outlook</h5>${tpBracket(t)}`;
  const P=TP&&TP.teams&&TP.teams[t];
@@ -260,6 +286,7 @@ function tpPanel(t){const g=byT[t];
  h+=`<div class="tp-tiles"><div><b class="rk ${rkc(rkO[t])}" style="font-size:26px">${ordn(rkO[t])}</b><span>Offense (adj ${g.o.toFixed(1)})</span></div><div><b class="rk ${rkc(rkD[t])}" style="font-size:26px">${ordn(rkD[t])}</b><span>Defense (adj ${g.d.toFixed(1)})</span></div>${P&&P.tempo?`<div><b>${P.tempo[0].toFixed(1)}</b><span>Tempo, ${ordn(P.tempo[1])} fastest</span></div>`:''}${P&&P.sos!=null?`<div><b>${ordn(P.sos_rank)}</b><span>Schedule so far (avg opp ${P.sos.toFixed(1)})</span></div>`:''}${P&&P.rsos!=null?`<div><b>${ordn(P.rsos_rank)}</b><span>Schedule left (avg opp ${P.rsos.toFixed(1)})</span></div>`:''}${P&&P.place?`<div><b>${ordn(P.place[0])}</b><span>in the ${esc(g.c)} (${rc2(P.conf)})</span></div>`:''}</div>`;
  h+=`<h5>Bracket outlook</h5>${tpBracket(t)}`;
  if(!P)return h+'<p class="mut">Stats and schedule aren’t available right now.</p>';
+ h+=`<h5>Rotation & best player</h5>${tpRot(t)}`;
  h+=`<h5>Records</h5><div class="tp-tiles">${[['Home',P.home],['Away',P.away],['Neutral',P.neu],['Last 10',P.l10],['Vs top 50',P.top50],['Vs top 100',P.top100]].map(([l,a])=>`<div><b>${rc2(a)}</b><span>${l}</span></div>`).join('')}</div>`;
  h+=`<h5>Season stats</h5>${tpStats(P)}`;
  const nx=(P.next||[]).filter(x=>!x[0]||new Date(x[0]).getTime()>Date.now()-3*3600e3).slice(0,12);
@@ -268,10 +295,11 @@ function tpPanel(t){const g=byT[t];
  const lgx=(P.log||[]).slice().reverse();
  const res=lgx.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Opponent</th><th>Result</th></tr></thead><tbody>${lgx.map(([d,o,ha,r,pf,pa,note])=>{const ob=byT[o];return `<tr><td>${esc(new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}))}</td><td><span class="tm">${haTxt(ha)} ${logo(o)}${esc(o)}</span>${ob?` <span class="mut">#${ob.r}</span>`:' <span class="mut">(non-D1)</span>'}${siteW(ha)}${note?`<br><span class="mut" style="font-size:12px">${esc(note)}</span>`:''}</td><td><span class="${r}">${r}</span> ${pf}-${pa}</td></tr>`}).join('')}</tbody></table></div>`:'<p class="mut">No games played yet.</p>';
  h+=`<div class="tp-cols"><div><h5>Upcoming</h5>${up}</div><div><h5>Results</h5>${res}</div></div>`;
- h+=`<p class="mut" style="margin:0;font-size:13px">Same profile as CBB Team Grades. Season stats from ESPN box scores, updated ${esc(TP.updated)}. Ranks are out of ${NT}, 1st = best (green = top 50, red = bottom 50); <i>adj</i> = rank after adjusting for opponents. Schedule strength = average grade of D1 opponents (1st = hardest). Model line and win % use today’s grades with home court ${H.toFixed(1)} points (the morning run’s line when the game is on the slate).</p>`;
+ h+=`<p class="mut" style="margin:0;font-size:13px">Same profile as CBB Team Grades. Season stats from ESPN box scores, updated ${esc(TP.updated)}. Ranks are out of ${NT}, 1st = best (green = top 50, red = bottom 50); <i>adj</i> = rank after adjusting for opponents. Schedule strength = average grade of D1 opponents (1st = hardest). Rotation: the starting five is who started the last game; bench = everyone else averaging 10+ minutes (ESPN player box scores). Best player = highest average Game Score among players who played at least half the games. Model line and win % use today’s grades with home court ${H.toFixed(1)} points (the morning run’s line when the game is on the slate).</p>`;
  return h}
 const dlg = document.getElementById('tpd');
 function openTeam(t){
+  dlg.dataset.team = t;
   $('#tpc').innerHTML = tpPanel(t); $('#tpc').scrollTop = 0;
   $('#tpl').href = 'cbb-grades.html#team=' + encodeURIComponent(t);
   try { history.replaceState(null, '', '#team=' + encodeURIComponent(t)); } catch (e) {}

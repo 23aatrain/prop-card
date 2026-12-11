@@ -609,6 +609,32 @@
    "source": "https://www.yardbarker.com/college_football/articles/dabo_swinney_clemson_dealt_major_qb_blow_before_pop_tarts_bowl/s1_17615_44693140",
    "first_seen": "2026-12-10T16:50:54Z",
    "note": "Portal plan first reported Dec 10 (CBS Sports/TigerNet); Athlon says walk-on Trent Pearman starts the bowl. Out since Nov 14 concussion, missed last 2 regular-season games."
+  },
+  {
+   "team": "Arizona State",
+   "player": "Cutter Boley",
+   "reason": "transfer portal",
+   "source": "https://www.on3.com/news/arizona-state-qb-cutter-boley-plans-to-enter-ncaa-transfer-portal/",
+   "first_seen": "2026-12-10T13:07:05Z",
+   "note": "backup QB (benched midseason); On3 Dec 10: plans to enter portal, will not suit up for the Independence Bowl; On3 metadata shows both 13:07Z and 19:07Z, earlier used; not at bowl practices (Arizona Sports)"
+  },
+  {
+   "team": "Arizona",
+   "player": "Tre Spivey",
+   "reason": "injury",
+   "source": "https://arizonasports.com/ncaa/arizona-wildcats/uofa-football/report-arizonas-tre-spivey-expected-to-miss-rest-of-the-season-with-a-broken-foot",
+   "first_seen": "2026-10-04T15:19:00Z",
+   "out_since": "2026-10-03",
+   "note": "broken foot vs Cincinnati, out for the season; listed lost to injury on Yahoo bowl tracker Dec 9"
+  },
+  {
+   "team": "Arizona",
+   "player": "RJ Mosley",
+   "reason": "injury",
+   "source": "https://www.ajc.com/news/2026/10/arizona-freshman-rj-mosley-taken-off-on-cart-with-left-leg-injury-against-texas-tech/",
+   "first_seen": "2026-10-31T12:00:00Z",
+   "out_since": "2026-10-31",
+   "note": "left leg injury at Texas Tech Oct 31 (carted off); listed lost to injury on Yahoo bowl tracker Dec 9"
   }
  ]
 }

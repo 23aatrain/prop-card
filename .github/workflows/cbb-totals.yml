@@ -7,6 +7,7 @@ on:
     - cron: '20 8 * * *'    # 3:20 AM ET, after the night's games are final
     - cron: '50 16 * * *'   # 11:50 AM ET, picks up schedule changes
     - cron: '50 21 * * *'   # 4:50 PM ET, before the next day's openers post
+    - cron: '50 2 * * *'    # 9:50 PM ET, logs paper totals on the next day's openers (Dec 10 2026)
   workflow_dispatch:
   push:
     branches: [main]
@@ -34,10 +35,12 @@ jobs:
         run: |
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
           python3 tools/totals/log.py /tmp/state.json /tmp/data cbb-data/totals_log.json
+      - name: Paper totals (paper only, not bets; Aidan, Dec 10 2026)
+        run: python3 tools/totals/paper.py cbb-data/model_totals.json /tmp/data cbb-data/paper_totals.json || echo 'paper totals failed'
       - name: Commit
         run: |
           git config user.name "cbb-totals-bot"; git config user.email "actions@users.noreply.github.com"
-          git add cbb-data/model_totals.json cbb-data/totals_log.json
+          git add cbb-data/model_totals.json cbb-data/totals_log.json cbb-data/paper_totals.json
           git diff --cached --quiet && exit 0
           git commit -qm "CBB model totals $(date -u +%FT%RZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

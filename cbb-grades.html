@@ -195,7 +195,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <h2>Future edges</h2>
 <p class="mut" id="emeta"></p>
 <div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th>Vs</th><th class="r">Blend line</th><th class="r">Mine / TR</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody id="eb"></tbody></table></div>
-<div id="totedges"></div><div id="paperovers"></div>
+<div id="totedges"></div><div id="papertotals"></div><div id="paperovers"></div>
 <p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November: 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on the model alone (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets), <b>2 units</b> when at least one profitable CBB analyst (Action Network or SportsLine list) is on the same side and none is on the other. <b>Only profitable bets are listed</b> (Dec 2 2026), checked at today's best number for every unit: 7+ points from the model at any price (58.2% against the close over six seasons), or 4+ at the opener's number or better at a price better than -115. 5–7 points at a moved number went 52.8% against the close, about break-even, so it is not a bet. The extra unit for analyst agreement is not backtested yet; the edges log grades both. Games with a Massachusetts team (Boston College, Boston University, Harvard, Holy Cross, Merrimack, Northeastern, Stonehill, UMass, UMass Lowell) can only be bet at Novig, so only Novig's line is shown for them. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
 </div></section>
 <section class="band" id="slate"><div class="wrap">
@@ -720,4 +720,17 @@ el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked overs (paper only, not bets)
 (B.length?`<div class="scroll s2"><table class="stack po"><thead><tr><th>Date</th><th>Game</th><th>Sat out last game</th><th class="r">Close</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} @ ${e(b.home)}</td><td class="mut">${outs(b)}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b class="${b.result==='Win'?'pos':b.result==='Loss'?'neg':''}">${e(b.result)}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet.</p>')}catch(_){}})();
 </script>
 
+<script>
+// PAPER TOTALS (Aidan, Dec 10 2026: "track over/unders regularly ... based on your model. Not just players sitting out"): the totals
+// model (tempo x efficiency, tools/totals/model.py) 4+ off the opening total, Over or Under. Written and graded by the cbb-totals
+// workflow (cbb-data/paper_totals.json). Paper only, not bets: totals stay information only (Dec 4 2026).
+(async()=>{try{const P=await (await fetch('cbb-data/paper_totals.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();const el=document.getElementById('papertotals');if(!el||!P)return;
+const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));const R=P.record||{};
+const r=x=>x?`${x.w}-${x.l}${x.p?'-'+x.p:''}`:'0-0';
+const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
+const B=(P.bets||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
+const res=x=>x?`<b class="${x==='Win'?'pos':x==='Loss'?'neg':''}">${e(x)}</b>`:'<span class="mut">open</span>';
+el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked totals: model over/unders (paper only, not bets)</h3><p class="mut">${e(P.rule)} At the opener: <b>${r(R.at_open)}</b> · vs the close: <b>${r(R.vs_close)}</b> · Overs ${r(R.overs)}, Unders ${r(R.unders)}${R.open?` · ${R.open} open`:''}${R.clv_n?` · avg CLV ${R.clv_avg>0?'+':''}${R.clv_avg} pts, beat the close ${R.clv_beat}/${R.clv_n}`:''}.</p>`+
+(B.length?`<div class="scroll s2"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th class="r">Model</th><th class="r">Edge</th><th class="r">Close</th><th class="r">Final</th><th>At opener</th><th>Vs close</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} ${b.neutral?'vs':'@'} ${e(b.home)}</td><td><b>${e(b.side)} ${e(b.line)}</b></td><td class="r">${b.model_total}</td><td class="r">${b.edge}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${res(b.result)}</td><td>${res(b.result_close)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet: picks appear as openers post.</p>')}catch(_){}})();
+</script>
 </body></html>

@@ -1,0 +1,94 @@
+"""Paper totals from the totals model (Aidan, Dec 10 2026: "Can we track over/unders regularly on there based on your model? Not just
+players sitting out"). PAPER ONLY, NOT BETS: totals stay information only (Dec 4 2026), no Discord alerts, nothing on the card.
+
+Rule (the old total-bet rule, tracked instead of bet): the model total (cbb-data/model_totals.json) is 4+ points off Action Network's
+opening total (book 30), December on, both teams 8+ games ("ok"). Logged once, the first run that sees it, on the model's side
+(Over or Under), at the opener's number, with the consensus total at the time. Graded two ways once final: at the opener's number
+(what the rule was built on) and against the closing consensus total (the honest test: the backtest went ~49-50% there).
+Units only, at -110. Writes cbb-data/paper_totals.json.
+usage: python3 tools/totals/paper.py <model_totals.json> <data dir with an_games.json.gz> <cbb-data/paper_totals.json>"""
+import json, gzip, sys, os
+from datetime import datetime, timedelta, timezone
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from cbb_bet_alerts import norm, team_is, get, AN_LINES, ET
+
+EDGE = 4.0
+RULE = ("Model total 4+ points off the opening total, December on, both teams 8+ games: Over or Under, whichever side the model is on. "
+        "Paper only, not a bet. Graded at the opener's number and against the closing total (the old totals backtest: 54.2% at the opener, about 49-50% against the close).")
+
+
+def tot(g, book, side='over'):
+    ev = ((g.get('markets') or {}).get(str(book)) or {}).get('event') or {}
+    o = next((o for o in ev.get('total') or [] if not o.get('is_live') and o.get('side') == side and o.get('value') is not None), None)
+    return None if o is None else float(o['value'])
+
+
+def grade(final, line, sg):
+    if final is None or line is None: return ''
+    d = (final - line) * sg
+    return 'Win' if d > 0 else 'Loss' if d < 0 else 'Push'
+
+
+def rec(G, k):
+    w = sum(b.get(k) == 'Win' for b in G); l = sum(b.get(k) == 'Loss' for b in G); p = sum(b.get(k) == 'Push' for b in G)
+    return dict(w=w, l=l, p=p, units=round(w - 1.1 * l, 2))
+
+
+def main(mp, dd, pp):
+    try: P = json.load(open(pp))
+    except Exception: P = {}
+    bets = {b['key']: b for b in P.get('bets') or []}
+    now = datetime.now(timezone.utc)
+    try: MT = json.load(open(mp))
+    except Exception as e: print('model totals unavailable', e); MT = {}
+    rows = [m for m in MT.get('games') or [] if m.get('ok') and m.get('total') is not None and str(m.get('date', ''))[5:7] != '11'
+            and m.get('start') and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now]
+    board = []
+    for d in (0, 1, 2):
+        try: board += get(AN_LINES.format((now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d'))).get('games') or []
+        except Exception as e: print('AN lines failed', d, e)
+    added = 0
+    for m in rows:
+        k = f"{m['date']}|{m['away']}|{m['home']}"
+        if k in bets: continue
+        g = None
+        for x in board:
+            T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
+            if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
+        if not g or g.get('status') not in (None, 'scheduled'): continue
+        opn = tot(g, 30)
+        if opn is None or abs(m['total'] - opn) < EDGE: continue
+        sg = 1 if m['total'] > opn else -1
+        bets[k] = dict(key=k, date=m['date'], start=m.get('start'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), an_id=g['id'],
+                       side='Over' if sg > 0 else 'Under', line=opn, model_total=round(m['total'], 1), edge=round(abs(m['total'] - opn), 1),
+                       cons_at_log=tot(g, 15), logged=now.isoformat(), final=None, close=None, result='', result_close='', clv_pts=None)
+        added += 1
+    # grade from Action Network's finals and closing consensus totals (this run's an_games pull)
+    try: A = json.load(gzip.open(os.path.join(dd, 'an_games.json.gz'), 'rt'))
+    except Exception as e: print('an_games unavailable', e); A = []
+    byid = {g['id']: g for g in A}
+    for b in bets.values():
+        if b['result']: continue
+        g = byid.get(b.get('an_id'))
+        if g is None:
+            c = [g for g in A if g['day'] == b['date'] and {norm(g.get('home')), norm(g.get('away'))} == {norm(b['home']), norm(b['away'])}]
+            g = c[0] if len(c) == 1 else None
+        if not g or g.get('status') != 'complete' or g.get('hp') is None or g.get('ap') is None: continue
+        sg = 1 if b['side'] == 'Over' else -1
+        cl = (g.get('close') or {}).get('over'); close = cl[0] if cl else (g.get('latest') or [None])[0]
+        b['final'] = g['hp'] + g['ap']; b['result'] = grade(b['final'], b['line'], sg)
+        if close is not None:
+            b['close'] = close; b['result_close'] = grade(b['final'], close, sg); b['clv_pts'] = round((close - b['line']) * sg, 1)
+    B = sorted(bets.values(), key=lambda b: (b['date'], b.get('start') or '', b['key']))
+    G = [b for b in B if b['result']]; C = [b for b in G if b.get('clv_pts') is not None]
+    R = dict(at_open=rec(G, 'result'), vs_close=rec([b for b in G if b.get('result_close')], 'result_close'), open=len(B) - len(G),
+             clv_n=len(C), clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None, clv_beat=sum(b['clv_pts'] > 0 for b in C),
+             overs=rec([b for b in G if b['side'] == 'Over'], 'result'), unders=rec([b for b in G if b['side'] == 'Under'], 'result'))
+    new = {'rule': RULE, 'record': R, 'bets': B}
+    if new != {k: P.get(k) for k in ('rule', 'record', 'bets')}:
+        new['updated'] = now.isoformat(); json.dump(new, open(pp, 'w'), indent=0)
+    print('paper totals', len(B), 'tracked,', added, 'added today;', R)
+
+
+if __name__ == '__main__':
+    main(*sys.argv[1:4])

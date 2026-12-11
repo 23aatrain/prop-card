@@ -199,9 +199,9 @@
     "Todd Brogna"
    ],
    "model_total": 131.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 125.5,
+   "final": 158.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-11|Prairie View A&M|San Diego",
@@ -384,12 +384,69 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-13|LSU New Orleans|Grambling",
+   "date": "2026-12-13",
+   "start": "2026-12-13T15:00:00-05:00",
+   "away": "LSU New Orleans",
+   "home": "Grambling",
+   "miss_val": 0.419,
+   "away_out": [
+    "Enzo Boudouma"
+   ],
+   "home_out": [
+    "Isaiah Miranda",
+    "Brandon Hardy"
+   ],
+   "model_total": 156.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-13|Lipscomb|Eastern Kentucky",
+   "date": "2026-12-13",
+   "start": "2026-12-13T16:00:00-05:00",
+   "away": "Lipscomb",
+   "home": "Eastern Kentucky",
+   "miss_val": 0.474,
+   "away_out": [
+    "Truman Byrne",
+    "Devyn Martin"
+   ],
+   "home_out": [
+    "Shadrak Lasu"
+   ],
+   "model_total": 154.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-13|North Dakota State|Illinois State",
+   "date": "2026-12-13",
+   "start": "2026-12-13T17:00:00-05:00",
+   "away": "North Dakota State",
+   "home": "Illinois State",
+   "miss_val": 0.375,
+   "away_out": [
+    "Andy Stefonowicz"
+   ],
+   "home_out": [
+    "Malik Messina-Moore",
+    "Demarion Burch"
+   ],
+   "model_total": 155.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 3,
+  "w": 4,
   "l": 7,
   "p": 0,
-  "open": 11
+  "open": 13
  }
 }

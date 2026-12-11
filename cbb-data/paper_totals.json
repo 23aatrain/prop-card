@@ -1,0 +1,56 @@
+{
+"rule": "Model total 4+ points off the opening total, December on, both teams 8+ games: Over or Under, whichever side the model is on. Paper only, not a bet. Graded at the opener's number and against the closing total (the old totals backtest: 54.2% at the opener, about 49-50% against the close).",
+"record": {
+"at_open": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0.0
+},
+"vs_close": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0.0
+},
+"open": 1,
+"clv_n": 0,
+"clv_avg": null,
+"clv_beat": 0,
+"overs": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0.0
+},
+"unders": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0.0
+}
+},
+"bets": [
+{
+"key": "2026-12-11|Tennessee State|Western Illinois",
+"date": "2026-12-11",
+"start": "2026-12-12T00:00Z",
+"away": "Tennessee State",
+"home": "Western Illinois",
+"neutral": false,
+"an_id": 298203,
+"side": "Over",
+"line": 143.5,
+"model_total": 150.4,
+"edge": 6.9,
+"cons_at_log": 144.5,
+"logged": "2026-12-11T02:12:47.627508+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+}
+],
+"updated": "2026-12-11T02:12:47.627508+00:00"
+}

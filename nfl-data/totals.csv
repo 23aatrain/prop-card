@@ -8,7 +8,7 @@ week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,we
 14,2026-12-13,NYG @ SEA,41.0,39.5,Over,1.5,D,16.2,24.8,"45F, wind 10 mph",1.8
 14,2026-12-13,TEN @ DET,52.0,53.5,Under,1.5,C,20.4,31.5,indoors,2.0
 14,2026-12-13,CHI @ MIA,41.9,40.5,Over,1.4,D,28.4,13.5,"80F, wind 20 mph",1.6
-14,2026-12-10,MIN @ NE,40.8,39.5,Over,1.3,D,21.4,19.3,"36F, wind 5 mph",1.3
+14,2026-12-10,MIN @ NE,40.6,39.5,Over,1.1,D,21.4,19.3,"34F, wind 5 mph",1.3
 14,2026-12-13,LA @ SF,47.4,46.5,Over,0.9,D,21.9,25.6,"58F, wind 3 mph",1.4
 14,2026-12-13,LAC @ LV,44.3,43.5,Over,0.8,D,21.2,23.1,indoors,1.7
 14,2026-12-13,KC @ CIN,47.4,47.5,Under,0.1,D,24.7,22.7,"45F, wind 3 mph",2.0

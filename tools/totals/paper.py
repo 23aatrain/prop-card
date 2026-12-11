@@ -1,9 +1,13 @@
 """Paper totals from the totals model (Aidan, Dec 10 2026: "Can we track over/unders regularly on there based on your model? Not just
 players sitting out"). PAPER ONLY, NOT BETS: totals stay information only (Dec 4 2026), no Discord alerts, nothing on the card.
 
-Rule (the old total-bet rule, tracked instead of bet): the model total (cbb-data/model_totals.json) is 4+ points off Action Network's
-opening total (book 30), December on, both teams 8+ games ("ok"). Logged once, the first run that sees it, on the model's side
-(Over or Under), at the opener's number, with the consensus total at the time. Graded two ways once final: at the opener's number
+Model v2 (Aidan, Dec 11 2026: "build and use a model based on things other than players sitting out"): a ridge model
+(tools/totals/v2_coef.json) predicts the final total minus Action Network's opening total (book 30) from the tempo x efficiency
+model's total and pace, both teams' 3-point attempt rate, 3-point % for and against (and last-3-game luck), free-throw rate, pace
+mismatch, recent overs/unders against the close, rest, games played, season day and neutral site. Pick = 3+ points predicted off
+the opener, December on, both teams 8+ games ("ok"). Tested blind (fit on one season, tested on the other, 2024-25 and 2025-26):
+550-404 (57.7%) at the opener, 501-449 (52.7%) against the close, average CLV +2.0 points. Logged once, the first run that sees it,
+on the predicted side, at the opener's number, with the consensus total at the time. Graded two ways once final: at the opener's number
 (what the rule was built on) and against the closing consensus total (the honest test: the backtest went ~49-50% there).
 Units only, at -110. Writes cbb-data/paper_totals.json.
 usage: python3 tools/totals/paper.py <model_totals.json> <data dir with an_games.json.gz> <cbb-data/paper_totals.json>"""
@@ -12,9 +16,17 @@ from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from cbb_bet_alerts import norm, team_is, get, AN_LINES, ET
 
-EDGE = 4.0
-RULE = ("Model total 4+ points off the opening total, December on, both teams 8+ games: Over or Under, whichever side the model is on. "
-        "Paper only, not a bet. Graded at the opener's number and against the closing total (the old totals backtest: 54.2% at the opener, about 49-50% against the close).")
+EDGE = 3.0
+V2 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'v2_coef.json')))
+RULE = ("Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, "
+        "predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: "
+        "57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.")
+
+
+def v2_pred(m, opn):
+    x = dict(m.get('v2') or {}); x['diff'] = (x.get('raw_total') if x.get('raw_total') is not None else m['total']) - opn; x['open'] = opn
+    return V2['intercept'] + sum(c * (((x.get(f) if x.get(f) is not None else md)) - mu) / sd
+                                 for f, c, mu, sd, md in zip(V2['features'], V2['coef'], V2['mu'], V2['sd'], V2['median']))
 
 
 def tot(g, book, side='over'):
@@ -57,10 +69,12 @@ def main(mp, dd, pp):
             if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
         if not g or g.get('status') not in (None, 'scheduled'): continue
         opn = tot(g, 30)
-        if opn is None or abs(m['total'] - opn) < EDGE: continue
-        sg = 1 if m['total'] > opn else -1
+        if opn is None or not m.get('v2'): continue
+        pr = v2_pred(m, opn)
+        if abs(pr) < EDGE: continue
+        sg = 1 if pr > 0 else -1
         bets[k] = dict(key=k, date=m['date'], start=m.get('start'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), an_id=g['id'],
-                       side='Over' if sg > 0 else 'Under', line=opn, model_total=round(m['total'], 1), edge=round(abs(m['total'] - opn), 1),
+                       side='Over' if sg > 0 else 'Under', line=opn, model_total=round(opn + pr, 1), base_total=round(m['total'], 1), edge=round(abs(pr), 1), model='v2',
                        cons_at_log=tot(g, 15), logged=now.isoformat(), final=None, close=None, result='', result_close='', clv_pts=None)
         added += 1
     # grade from Action Network's finals and closing consensus totals (this run's an_games pull)

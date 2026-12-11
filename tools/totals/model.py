@@ -170,8 +170,29 @@ if os.environ.get('TOTALS_OUT') and os.path.exists(up_path):
         tot = ph * (2 * L['mu_e'] + L['o'][h] + L['d'][a] + L['o'][a] + L['d'][h]) + bias
         dn = (date.fromisoformat(u['day']) - L['first']).days
         gh, ga = len(L['log'][u['home']['id']]), len(L['log'][u['away']['id']])
+        # v2 features (Dec 11 2026; tools/totals/v2_coef.json, used by tools/totals/paper.py with the opener): the same pre-game
+        # numbers the walk-forward loop above records for each game
+        v2 = {'p_poss': float(ph), 'raw_total': float(tot - bias), 'pace_gap': abs(float(L['t'][h] - L['t'][a])), 'dn': dn, 'neu': 1.0 if u['neutral'] else 0.0, 'gp_min': min(gh, ga)}
+        fx = {}
+        for s, k in (('home', 'h'), ('away', 'a')):
+            T = L['log'][u[s]['id']]
+            if not T: continue
+            l3 = T[-3:]; l5 = T[-5:]
+            fx['res3_' + k] = float(np.mean([x['res'] for x in l3 if x['res'] is not None])) if any(x['res'] is not None for x in l3) else 0.0
+            fx['res5_' + k] = float(np.mean([x['res'] for x in l5 if x['res'] is not None])) if any(x['res'] is not None for x in l5) else 0.0
+            tpa = sum(x['tpa'] for x in T); tpm = sum(x['tpm'] for x in T); otpa = sum(x['otpa'] for x in T); otpm = sum(x['otpm'] for x in T); fga = max(1, sum(x['fga'] for x in T))
+            fx['tp_' + k] = tpm / tpa if tpa else None; fx['otp_' + k] = otpm / otpa if otpa else None
+            r3a = sum(x['tpa'] for x in l3); fx['tp3_' + k] = sum(x['tpm'] for x in l3) / r3a if r3a else None
+            fx['ftr_' + k] = sum(x['fta'] for x in T) / fga; fx['tpr_' + k] = tpa / fga
+            fx['rest_' + k] = (date.fromisoformat(u['day']) - date.fromisoformat(T[-1]['day'])).days
+        sm = lambda a, b: None if fx.get(a) is None or fx.get(b) is None else fx[a] + fx[b]
+        v2.update(tp_sum=sm('tp_h', 'tp_a'), otp_sum=sm('otp_h', 'otp_a'), tpr_sum=sm('tpr_h', 'tpr_a'), ftr_sum=sm('ftr_h', 'ftr_a'),
+                  luck3_h=None if fx.get('tp3_h') is None or fx.get('tp_h') is None else fx['tp3_h'] - fx['tp_h'],
+                  luck3_a=None if fx.get('tp3_a') is None or fx.get('tp_a') is None else fx['tp3_a'] - fx['tp_a'],
+                  res3=fx.get('res3_h', 0.0) + fx.get('res3_a', 0.0), res5=fx.get('res5_h', 0.0) + fx.get('res5_a', 0.0),
+                  rest_min=None if fx.get('rest_h') is None or fx.get('rest_a') is None else max(0, min(10, min(fx['rest_h'], fx['rest_a']))))
         rows.append({'date': u['day'], 'start': u['utc'], 'home': u['home']['name'], 'away': u['away']['name'], 'neutral': u['neutral'], 'total': round(float(tot), 1), 'poss': round(float(ph), 1),
-                     'gp_home': gh, 'gp_away': ga, 'season_day': dn, 'ok': bool(dn >= 30 and min(gh, ga) >= 8)})
+                     'gp_home': gh, 'gp_away': ga, 'season_day': dn, 'ok': bool(dn >= 30 and min(gh, ga) >= 8), 'v2': {k2: (None if v is None else round(float(v), 4)) for k2, v in v2.items()}})
     json.dump({'updated': datetime.now(timezone.utc).isoformat(), 'bias': round(bias, 2),
                'rule': 'Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.',
                'games': rows}, open(os.environ['TOTALS_OUT'], 'w'), indent=0)

@@ -13,7 +13,7 @@
 "p": 0,
 "units": -0.1
 },
-"open": 12,
+"open": 14,
 "clv_n": 2,
 "clv_avg": 3.0,
 "clv_beat": 2,
@@ -338,7 +338,51 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-13|Eastern Washington|Portland",
+"date": "2026-12-13",
+"start": "2026-12-13T21:00Z",
+"away": "Eastern Washington",
+"home": "Portland",
+"neutral": false,
+"an_id": 298228,
+"side": "Over",
+"line": 153.5,
+"model_total": 157.3,
+"base_total": 159.8,
+"edge": 3.8,
+"model": "v2",
+"cons_at_log": 153.5,
+"logged": "2026-12-12T22:46:01.813259+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+},
+{
+"key": "2026-12-13|Pepperdine|Sacramento State",
+"date": "2026-12-13",
+"start": "2026-12-13T22:00Z",
+"away": "Pepperdine",
+"home": "Sacramento State",
+"neutral": false,
+"an_id": 298226,
+"side": "Over",
+"line": 152.5,
+"model_total": 155.6,
+"base_total": 159.3,
+"edge": 3.1,
+"model": "v2",
+"cons_at_log": 153.5,
+"logged": "2026-12-12T22:46:01.813259+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-12T09:45:53.795369+00:00"
+"updated": "2026-12-12T22:46:01.813259+00:00"
 }

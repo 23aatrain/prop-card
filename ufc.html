@@ -700,7 +700,9 @@ function render() {
     const oddsTxt = /^\d+(\.\d+)?$/.test(String(b.odds || '').trim()) ? '+' + String(b.odds).trim() : (b.odds || '');
     const pr = h('div', 'price'); pr.append(h('span', 'odds', oddsTxt));
     if (b.book) pr.append(h('small', null, b.book));
-    if (b.units) pr.append(h('small', null, b.units + 'u'));
+    if (b.units) pr.append(h('small', 'units', b.units + 'u'));
+    // Dec 12 2026 (Aidan): what the bet wins, in units, under the stake
+    { const tw0 = toWin(b), u0 = parseFloat(feed.unit || 100); if (tw0 != null && b.units) pr.append(h('small', 'units', 'to win ' + (tw0 / u0).toFixed(2) + 'u')); }
     const why = h('div', 'why');
     if (b.type) why.append(h('span', 'chip', b.type));
     if (b.note) why.append(h('span', 'chip', b.note));

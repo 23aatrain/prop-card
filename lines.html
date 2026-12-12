@@ -154,7 +154,7 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
   <header>
     <div class="eyebrow">Weekend bets · best price</div>
     <h1>Line Shop</h1>
-    <p class="sub">Type the bets you're thinking about and see every book's line and price side by side: FanDuel, BetMGM, Caesars and Fanatics (from Action Network's public odds), plus Novig and Kalshi (their public market data, every alt line). Game lines: spread, total, moneyline and team totals (UFC: fighter moneyline, total rounds and method, with your UFC model's win %, fair price and edge from the Octagon Edge Sheet, plus a matchup panel). NFL also has player props (Novig and Kalshi). Nothing is ever placed.</p>
+    <p class="sub">Type the bets you're thinking about and see every book's line and price side by side: FanDuel, DraftKings, BetMGM, Caesars, Fanatics, bet365, BetRivers and Hard Rock (from Action Network's public odds), plus Novig and Kalshi (their public market data, every alt line). Game lines: spread, total, moneyline and team totals (UFC: fighter moneyline, total rounds and method, with your UFC model's win %, fair price and edge from the Octagon Edge Sheet, plus a matchup panel). NFL also has player props (Novig and Kalshi). Nothing is ever placed.</p>
   </header>
 
   <section class="card" aria-label="Add bets">
@@ -177,7 +177,7 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
       <button id="refresh">Refresh prices</button>
       <button id="clear">Clear all</button>
     </div>
-    <p class="hint">Spread: team and number ("Duke -12.5"). Moneyline: team and "ML". Total: either team (or both) and o/u with the number ("Duke u41.5"). The number is the line you want: any book at that line or better counts, and the best price among those is highlighted. Prices worse than -150 are shown in red. Team total: team, TT and o/u ("Vikings TT o20.5"). First half or first quarter: add 1H or 1Q ("Duke 1H -3.5", "Bears 1Q +0.5", "Duke Clemson 1H o24.5", "Oregon 1H ML"); first halves at FanDuel, BetMGM, Caesars, Fanatics, theScore, Novig and Kalshi; first quarters at FanDuel, BetMGM, Fanatics, theScore and Kalshi (Kalshi’s half and quarter winner markets lose on a tie). First half team totals too ("Duke 1H TT o17.5"; books and Kalshi). NFL player props: player, o/u and number, and the stat ("Jefferson o82.5 rec yds", "Purdy u1.5 pass TDs", "McCaffrey anytime TD", "Kittle 2+ TD"); stats: pass/rush/rec yds, rush+rec yds, pass+rush yds, receptions, completions, pass or rush attempts, pass TDs, INTs, longest reception, rush or completion, TDs, first TD scorer ("McCaffrey first TD"), kicker field goals made and kicking points ("Reichard o1.5 FGs", "Reichard o7.5 kicking pts"). Leave out the number to get the main line. UFC: a fighter's name (or name and "ML") for the moneyline, both fighters and o/u for total rounds ("Prochazka Stirling o1.5"). Methods: "Prochazka by KO", "Stirling sub", "Prochazka dec"; the fight as a whole: "Prochazka Stirling ends by KO", "Prochazka Stirling goes distance" or "doesn't go distance".</p>
+    <p class="hint">Spread: team and number ("Duke -12.5"). Moneyline: team and "ML". Total: either team (or both) and o/u with the number ("Duke u41.5"). The number is the line you want: any book at that line or better counts, and the best price among those is highlighted. Prices worse than -150 are shown in red. Team total: team, TT and o/u ("Vikings TT o20.5"). First half or first quarter: add 1H or 1Q ("Duke 1H -3.5", "Bears 1Q +0.5", "Duke Clemson 1H o24.5", "Oregon 1H ML"); first halves at FanDuel, DraftKings, BetMGM, Caesars, Fanatics, bet365, BetRivers, Hard Rock, theScore, Novig and Kalshi; first quarters at the same books except Caesars and Novig, plus Kalshi (Kalshi’s half and quarter winner markets lose on a tie). First half team totals too ("Duke 1H TT o17.5"; books and Kalshi). NFL player props: player, o/u and number, and the stat ("Jefferson o82.5 rec yds", "Purdy u1.5 pass TDs", "McCaffrey anytime TD", "Kittle 2+ TD"); stats: pass/rush/rec yds, rush+rec yds, pass+rush yds, receptions, completions, pass or rush attempts, pass TDs, INTs, longest reception, rush or completion, TDs, first TD scorer ("McCaffrey first TD"), kicker field goals made and kicking points ("Reichard o1.5 FGs", "Reichard o7.5 kicking pts"). Leave out the number to get the main line. UFC: a fighter's name (or name and "ML") for the moneyline, both fighters and o/u for total rounds ("Prochazka Stirling o1.5"). Methods: "Prochazka by KO", "Stirling sub", "Prochazka dec"; the fight as a whole: "Prochazka Stirling ends by KO", "Prochazka Stirling goes distance" or "doesn't go distance".</p>
   </section>
 
   <p class="hint" id="cfbOn" hidden>Bet cards (College football, UFC): connected · <a href="#" id="cfbChange">change</a> · <a href="#" id="cfbLink">copy phone link</a> <span id="cfbLinkMsg"></span></p>
@@ -197,12 +197,15 @@ details.grp>summary{color:inherit;font-size:15px;padding:2px 0} details.grp[open
 <script src="experts.js"></script>
 <script>
 'use strict';
-const AN_BOOKS = {69:'FanDuel', 75:'BetMGM', 49:'Caesars', 2988:'Fanatics'};
+const AN_BOOKS = {69:'FanDuel', 75:'BetMGM', 49:'Caesars', 2988:'Fanatics', 68:'DraftKings', 79:'bet365', 71:'BetRivers', 2724:'Hard Rock'};
+// Dec 12 2026 (Aidan asked for more books): DraftKings (NJ 68), bet365 (NJ 79), BetRivers (NJ 71) and Hard Rock (NJ 2724) added from Action Network's
+// public feed. Bally Bet (MA 3882) posts the same Kambi prices as BetRivers, and DraftKings Predictions / FanDuel Predicts mirror their sportsbooks, so they're left out.
+// theScore stays off full-game lines (Aidan dropped it Nov 20: numbers seemed off) and only fills in first halves and quarters.
 // first half / first quarter lines also include theScore Bet (Massachusetts feed, 4616); Caesars has no first quarter lines on Action Network
 const PER_BOOKS = Object.assign({}, AN_BOOKS, {4616:'theScore'});
 // Dec 4 2026 (Aidan): UFC from every book of his. Action Network's NJ FanDuel and NV Caesars feeds skip some fights, so a fight missing
 // there takes that book's other state feed (FanDuel NY; Caesars NJ, NY, NC). theScore (MA) posts UFC total rounds only; Fanatics posts no UFC odds there.
-const UFC_FALLBACK = { 69: [69, 1006], 75: [75], 49: [49, 123, 1005, 3120], 2988: [2988], 4616: [4616] };
+const UFC_FALLBACK = { 69: [69, 1006], 75: [75], 49: [49, 123, 1005, 3120], 2988: [2988], 68: [68], 79: [79, 2161], 71: [71, 972], 2724: [2724], 4616: [4616] };
 const UFC_BOOK_IDS = [...new Set(Object.values(UFC_FALLBACK).flat())].join(',');
 const NOVIG_LEAGUE = {ncaaf:'NCAAF', nfl:'NFL', ncaab:'NCAAB', nba:'NBA', nhl:'NHL', ufc:'UFC'};
 const LEAGUE_NAME = {ncaaf:'CFB', nfl:'NFL', ncaab:'CBB', nba:'NBA', nhl:'NHL', ufc:'UFC'};
@@ -240,7 +243,7 @@ async function loadAN(league, force){
   if (cache.an[league] && !force) return cache.an[league];
   const dates = [0,1,2,3].map(etDate);
   const games = new Map();
-  const res = await Promise.allSettled(dates.map(d => getJSON(`https://api.actionnetwork.com/web/v2/scoreboard/${league}?bookIds=${league === 'ufc' ? UFC_BOOK_IDS : '69,75,49,2988,4616'}&date=${d}${league === 'ufc' ? '' : '&periods=event,firsthalf,firstquarter'}`)));
+  const res = await Promise.allSettled(dates.map(d => getJSON(`https://api.actionnetwork.com/web/v2/scoreboard/${league}?bookIds=${league === 'ufc' ? UFC_BOOK_IDS : Object.keys(PER_BOOKS).join(',')}&date=${d}${league === 'ufc' ? '' : '&periods=event,firsthalf,firstquarter'}`)));
   let ok = 0;
   for (const r of res){
     if (r.status !== 'fulfilled') continue; ok++;
@@ -1618,7 +1621,7 @@ async function openGame(league, gameId){
       if (c != null && x.value != null && (k==='tO' ? x.value < c : k==='tU' ? x.value > c : x.value > c)) cls.push('betterln');
       return `<td class="c"><button class="${cls.join(' ')}" data-add="1" data-period="${pk}" data-market="${market}" data-side="${side}" data-line="${x.value ?? ''}" title="Add this ${P.name.toLowerCase()} bet">${esc(market==='moneyline' ? '' : fmtLine(market, x.value) + ' ')}${fmtA(x.odds)}</button></td>`; };
     const pt = (title, kA, kB, hA, hB) => live.some(r => r[kA] || r[kB]) ? `<details class="sec" open><summary><h3>${P.name} ${title} (${P.lb})</h3></summary><table><thead><tr><th>Book</th><th class="c">${esc(hA)}</th><th class="c">${esc(hB)}</th></tr></thead><tbody>${live.map(r=>`<tr><td>${esc(r.book)}${r.novig||r.kalshi?'<span class="tag">main</span>':''}</td>${pc(kA,r[kA])}${pc(kB,r[kB])}</tr>`).join('')}</tbody></table></details>` : '';
-    perHtml += `<div class="per">${pt('spread','sA','sH',away.display_name,home.display_name)}${pt('total','tO','tU','Over','Under')}${pt('moneyline','mA','mH',away.display_name,home.display_name)}${pk === 'firsthalf' ? ttBlock(g, null, kg, pk) : ''}<p class="hint">${P.nv ? 'Caesars, Novig and Kalshi carry first halves when posted; first half team totals are from the books and Kalshi (Novig doesn\u2019t offer them).' : 'Caesars and Novig don\u2019t offer first quarter lines, so this is FanDuel, BetMGM, Fanatics, theScore and Kalshi.'} Kalshi\u2019s ${P.name.toLowerCase()} winner loses on a tie.</p></div>`;
+    perHtml += `<div class="per">${pt('spread','sA','sH',away.display_name,home.display_name)}${pt('total','tO','tU','Over','Under')}${pt('moneyline','mA','mH',away.display_name,home.display_name)}${pk === 'firsthalf' ? ttBlock(g, null, kg, pk) : ''}<p class="hint">${P.nv ? 'Caesars, Novig and Kalshi carry first halves when posted; first half team totals are from the books and Kalshi (Novig doesn\u2019t offer them).' : 'Caesars and Novig don\u2019t offer first quarter lines, so this is FanDuel, DraftKings, BetMGM, Fanatics, bet365, BetRivers, Hard Rock, theScore and Kalshi.'} Kalshi\u2019s ${P.name.toLowerCase()} winner loses on a tie.</p></div>`;
   }
   let meth = '';
   if (g.ufc){
@@ -1690,7 +1693,7 @@ async function openGame(league, gameId){
     ${g.ufc ? '' : tbl('Spread','sA','sH',away.display_name,home.display_name)}
     ${tbl(g.ufc ? 'Total rounds' : 'Total','tO','tU','Over','Under')}
     ${tbl('Moneyline','mA','mH',away.display_name,home.display_name)}
-    ${g.ufc ? '<p class="hint">UFC books: FanDuel, BetMGM and Caesars (a fight missing from one state\u2019s feed uses that book\u2019s other state), theScore for total rounds (it posts no UFC moneylines on Action Network), plus Novig and Kalshi. Fanatics posts no UFC odds on Action Network\u2019s free feed, so check its app.</p>' : ''}
+    ${g.ufc ? '<p class="hint">UFC books: FanDuel, DraftKings, BetMGM, Caesars, bet365, BetRivers and Hard Rock where posted (a fight missing from one state\u2019s feed uses that book\u2019s other state), theScore for total rounds (it posts no UFC moneylines on Action Network), plus Novig and Kalshi. Fanatics posts no UFC odds on Action Network\u2019s free feed, so check its app.</p>' : ''}
     ${ttb}
     ${perHtml}
     ${props}

@@ -50,6 +50,53 @@
    "win": "b",
    "m": "Decision - Unanimous",
    "w": "Flyweight"
+  },
+  "Angela Hill": {
+   "judges": [
+    {
+     "name": "Mike Bell",
+     "a": [
+      10,
+      10,
+      9
+     ],
+     "b": [
+      9,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "Derek Cleary",
+     "a": [
+      10,
+      10,
+      9
+     ],
+     "b": [
+      9,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      10,
+      10,
+      9
+     ],
+     "b": [
+      9,
+      9,
+      10
+     ]
+    }
+   ],
+   "b": "Shanelle Dyer",
+   "win": "a",
+   "m": "Decision - Unanimous",
+   "w": "Women's Strawweight"
   }
  }
 }

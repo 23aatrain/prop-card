@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 12 23:12 UTC",
+  "updated": "Dec 12 23:30 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -45,6 +45,13 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Hill landing heavy shots"
+    },
+    {
+      "fight": "Angela Hill vs Shanelle Dyer",
+      "url": "https://x.com/UFConParamount/status/2131890186652893437",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Hill gets her hand raised"
     }
   ]
 }

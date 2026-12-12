@@ -1,157 +1,29 @@
 {
- "date": "20261205",
+ "date": "20261212",
  "source": "UFC.com official scorecards (linked from @UFCNews)",
- "event": "UFC Fight Night: Adesanya vs. Kopylov (Riyadh)",
- "event_date": "2026-12-05",
+ "event": "UFC 335: Oliveira vs. Lopes",
+ "event_date": "2026-12-12",
  "fights": {
-  "Anvarbek Daniyalbekov": {
+  "Nilson Rojas": {
    "judges": [
     {
-     "name": "Sal D'Amato",
+     "name": "Junichiro Kamijo",
      "a": [
       10,
-      10,
-      10
-     ],
-     "b": [
-      9,
-      9,
-      9
-     ]
-    },
-    {
-     "name": "Anders Ohlsson",
-     "a": [
-      10,
-      10,
-      10
-     ],
-     "b": [
-      9,
       8,
       9
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      10,
-      10,
-      10
      ],
      "b": [
       9,
-      9,
-      9
-     ]
-    }
-   ],
-   "b": "Robert Bryczek",
-   "win": "a",
-   "m": "Decision - Unanimous",
-   "w": "Middleweight"
-  },
-  "Marco Tulio": {
-   "judges": [
-    {
-     "name": "David Lethaby",
-     "a": [
-      9,
       10,
-      9
-     ],
-     "b": [
-      10,
-      9,
       10
      ]
     },
     {
-     "name": "Scott Manhardt",
+     "name": "Chris Lee",
      "a": [
       10,
-      10,
-      9
-     ],
-     "b": [
-      9,
-      9,
-      10
-     ]
-    },
-    {
-     "name": "Vito Paolillo",
-     "a": [
-      9,
-      10,
-      9
-     ],
-     "b": [
-      10,
-      9,
-      10
-     ]
-    }
-   ],
-   "b": "JunYong Park",
-   "win": "b",
-   "m": "Decision - Split",
-   "w": "Middleweight"
-  },
-  "Pavel Andrusca": {
-   "judges": [
-    {
-     "name": "Sal D'Amato",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    },
-    {
-     "name": "Vito Paolillo",
-     "a": [
-      9,
-      10,
-      9
-     ],
-     "b": [
-      10,
-      9,
-      10
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    }
-   ],
-   "b": "Mahammadali Osmanli",
-   "win": "a",
-   "m": "Decision - Split",
-   "w": "Bantamweight"
-  },
-  "Modestino Rodrigues": {
-   "judges": [
-    {
-     "name": "Scott Manhardt",
-     "a": [
-      10,
-      9,
+      8,
       9
      ],
      "b": [
@@ -161,283 +33,23 @@
      ]
     },
     {
-     "name": "Vito Paolillo",
+     "name": "Tony Weeks",
      "a": [
-      10,
+      9,
       9,
       9
      ],
      "b": [
-      9,
       10,
-      10
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      10,
-      9,
-      9
-     ],
-     "b": [
-      9,
       10,
       10
      ]
     }
    ],
-   "b": "Matthieu Duclos",
+   "b": "Roque Conceicao",
    "win": "b",
    "m": "Decision - Unanimous",
-   "w": "Middleweight"
-  },
-  "Abdul Hussein": {
-   "judges": [
-    {
-     "name": "Sal D'Amato",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    },
-    {
-     "name": "Anders Ohlsson",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    }
-   ],
-   "b": "Hecher Sosa",
-   "win": "a",
-   "m": "Decision - Unanimous",
-   "w": "Bantamweight"
-  },
-  "Magomed Tuchalov": {
-   "judges": [
-    {
-     "name": "Sal D'Amato",
-     "a": [
-      9,
-      10,
-      9
-     ],
-     "b": [
-      10,
-      9,
-      10
-     ]
-    },
-    {
-     "name": "Vito Paolillo",
-     "a": [
-      10,
-      10,
-      9
-     ],
-     "b": [
-      9,
-      9,
-      10
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      10,
-      10,
-      9
-     ],
-     "b": [
-      9,
-      9,
-      10
-     ]
-    }
-   ],
-   "b": "Ion Cutelaba",
-   "win": "a",
-   "m": "Decision - Split",
-   "w": "Light Heavyweight"
-  },
-  "Levan Chokheli": {
-   "judges": [
-    {
-     "name": "Scott Manhardt",
-     "a": [
-      9,
-      9,
-      10
-     ],
-     "b": [
-      10,
-      10,
-      9
-     ]
-    },
-    {
-     "name": "David Lethaby",
-     "a": [
-      10,
-      10,
-      10
-     ],
-     "b": [
-      9,
-      9,
-      9
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      9,
-      10,
-      10
-     ],
-     "b": [
-      10,
-      9,
-      9
-     ]
-    }
-   ],
-   "b": "Islam Dulatov",
-   "win": "a",
-   "m": "Decision - Split",
-   "w": "Welterweight"
-  },
-  "Luke Riley": {
-   "judges": [
-    {
-     "name": "Sal D'Amato",
-     "a": [
-      10,
-      9,
-      10
-     ],
-     "b": [
-      9,
-      10,
-      9
-     ]
-    },
-    {
-     "name": "Vito Paolillo",
-     "a": [
-      10,
-      9,
-      10
-     ],
-     "b": [
-      9,
-      10,
-      9
-     ]
-    },
-    {
-     "name": "Anders Ohlsson",
-     "a": [
-      10,
-      9,
-      10
-     ],
-     "b": [
-      9,
-      10,
-      9
-     ]
-    }
-   ],
-   "b": "Gabriel Santos",
-   "win": "a",
-   "m": "Decision - Unanimous",
-   "w": "Featherweight"
-  },
-  "Israel Adesanya": {
-   "judges": [
-    {
-     "name": "Sal D'Amato",
-     "a": [
-      10,
-      9,
-      10,
-      9,
-      9
-     ],
-     "b": [
-      9,
-      10,
-      9,
-      10,
-      10
-     ]
-    },
-    {
-     "name": "Vito Paolillo",
-     "a": [
-      10,
-      9,
-      9,
-      9,
-      9
-     ],
-     "b": [
-      9,
-      10,
-      10,
-      10,
-      10
-     ]
-    },
-    {
-     "name": "Cezar Wojciechowski",
-     "a": [
-      10,
-      9,
-      10,
-      9,
-      9
-     ],
-     "b": [
-      9,
-      10,
-      9,
-      10,
-      10
-     ]
-    }
-   ],
-   "b": "Roman Kopylov",
-   "win": "b",
-   "m": "Decision - Unanimous",
-   "w": "Middleweight"
+   "w": "Flyweight"
   }
  }
 }

@@ -1,258 +1,50 @@
 {
- "date": "20261205",
- "updated": "Dec 05 16:48 UTC",
- "clips": [
-  {
-   "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
-   "url": "https://x.com/UFCNews/status/2129235259120296033",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous decision (30-27, 30-27, 30-26)",
-   "method": "Decision (unanimous)"
-  },
-  {
-   "fight": "Anvarbek Daniyalbekov vs Robert Bryczek",
-   "url": "https://x.com/ufc/status/2129233366331633667",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Daniyalbekov's early dominance"
-  },
-  {
-   "fight": "Marco Tulio vs JunYong Park",
-   "url": "https://x.com/UFCNews/status/2129241968844951862",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Park by split decision (29-28, 29-28, 28-29)",
-   "method": "Decision (split)"
-  },
-  {
-   "fight": "Marco Tulio vs JunYong Park",
-   "url": "https://x.com/ufc/status/2129242190388072830",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Park gets his hand raised"
-  },
-  {
-   "fight": "Pavel Andrusca vs Mahammadali Osmanli",
-   "url": "https://x.com/UFCNews/status/2129248730461471082",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Andrusca by split decision (29-28, 29-28, 28-29)",
-   "method": "Decision (split)"
-  },
-  {
-   "fight": "Pavel Andrusca vs Mahammadali Osmanli",
-   "url": "https://x.com/ufc/status/2129245394299421172",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Osmanli's round 1 knockdown"
-  },
-  {
-   "fight": "Bruno Silva vs Jafel Filho",
-   "url": "https://x.com/ufc/status/2129252704132481174",
-   "by": "@ufc",
-   "kind": "finish",
-   "note": "Filho Sub (triangle) · R1 3:23"
-  },
-  {
-   "fight": "Bruno Silva vs Jafel Filho",
-   "url": "https://x.com/UFCNews/status/2129251410118410588",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Submission · R1 3:23",
-   "method": "Submission (triangle choke)"
-  },
-  {
-   "fight": "Modestino Rodrigues vs Matthieu Duclos",
-   "url": "https://x.com/UFCNews/status/2129259102220214431",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Duclos by unanimous decision (29-28, 29-28, 29-28)",
-   "method": "Decision (unanimous)"
-  },
-  {
-   "fight": "Modestino Rodrigues vs Matthieu Duclos",
-   "url": "https://x.com/ufc/status/2129256031297667566",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Back-and-forth round 1"
-  },
-  {
-   "fight": "Mateusz Rebecki vs Elves Brener",
-   "url": "https://x.com/UFConParamount/status/2129263478967845152",
-   "by": "@UFConParamount",
-   "kind": "finish",
-   "note": "Brener TKO (ground and pound) · R2 4:01"
-  },
-  {
-   "fight": "Mateusz Rebecki vs Elves Brener",
-   "url": "https://x.com/UFCNews/status/2129263715174457382",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "TKO · R2 4:01",
-   "method": "KO/TKO (ground and pound)"
-  },
-  {
-   "fight": "Mateusz Rebecki vs Elves Brener",
-   "url": "https://x.com/UFConParamount/status/2129263712565445032",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Brener turns it around in round 2"
-  },
-  {
-   "fight": "Abdul Hussein vs Hecher Sosa",
-   "url": "https://x.com/UFCNews/status/2129270912986091704",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Hussein by unanimous decision (29-28, 29-28, 29-28)",
-   "method": "Decision (unanimous)"
-  },
-  {
-   "fight": "Abdul Hussein vs Hecher Sosa",
-   "url": "https://x.com/ufc/status/2129271815264776332",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Hussein digs deep for the win"
-  },
-  {
-   "fight": "Uran Satybaldiev vs Ivan Gnizditskiy",
-   "url": "https://x.com/UFConParamount/status/2129275832694640762",
-   "by": "@UFConParamount",
-   "kind": "finish",
-   "note": "Satybaldiev TKO (ground and pound) · R2 4:03"
-  },
-  {
-   "fight": "Uran Satybaldiev vs Ivan Gnizditskiy",
-   "url": "https://x.com/UFCNews/status/2129275812767773156",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "TKO · R2 4:03",
-   "method": "KO/TKO (ground and pound)"
-  },
-  {
-   "fight": "Magomed Tuchalov vs Ion Cutelaba",
-   "url": "https://x.com/UFCNews/status/2129285932222386482",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Split decision · 29-28, 29-28, 28-29",
-   "method": "Decision (split)"
-  },
-  {
-   "fight": "Magomed Tuchalov vs Ion Cutelaba",
-   "url": "https://x.com/UFConParamount/status/2129286243364012262",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Tuchalov wins by split decision"
-  },
-  {
-   "fight": "Magomed Tuchalov vs Ion Cutelaba",
-   "url": "https://x.com/ufc/status/2129286389477015571",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Tuchalov stays unbeaten, 8-0"
-  },
-  {
-   "fight": "Mairon Santos vs Akbar Abdullaev",
-   "url": "https://x.com/UFCNews/status/2129292119508713872",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "KO · R2 0:44",
-   "method": "KO/TKO (head kick)"
-  },
-  {
-   "fight": "Mairon Santos vs Akbar Abdullaev",
-   "url": "https://x.com/ufc/status/2129291274234544335",
-   "by": "@ufc",
-   "kind": "finish",
-   "note": "Santos KO (head kick) · R2 0:44"
-  },
-  {
-   "fight": "Mairon Santos vs Akbar Abdullaev",
-   "url": "https://x.com/UFConParamount/status/2129291780885463151",
-   "by": "@UFConParamount",
-   "kind": "finish",
-   "note": "Santos KO (head kick) · R2 0:44"
-  },
-  {
-   "fight": "Levan Chokheli vs Islam Dulatov",
-   "url": "https://x.com/UFCNews/status/2129300819531174177",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Split decision · 29-28, 30-27, 28-29",
-   "method": "Decision (split)"
-  },
-  {
-   "fight": "Levan Chokheli vs Islam Dulatov",
-   "url": "https://x.com/UFConParamount/status/2129301186503184700",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Chokheli wins by split decision"
-  },
-  {
-   "fight": "Levan Chokheli vs Islam Dulatov",
-   "url": "https://x.com/ufc/status/2129301148955975786",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Chokheli gets his hand raised"
-  },
-  {
-   "fight": "Luke Riley vs Gabriel Santos",
-   "url": "https://x.com/UFCNews/status/2129308945370292382",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous decision · 29-28 x3",
-   "method": "Decision (unanimous)"
-  },
-  {
-   "fight": "Luke Riley vs Gabriel Santos",
-   "url": "https://x.com/UFConParamount/status/2129309262874628226",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Riley sweeps the scorecards"
-  },
-  {
-   "fight": "Ian Machado Garry vs Yaroslav Amosov",
-   "url": "https://x.com/UFCNews/status/2129318462678086038",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "TKO · R4 3:48",
-   "method": "KO/TKO"
-  },
-  {
-   "fight": "Ian Machado Garry vs Yaroslav Amosov",
-   "url": "https://x.com/UFConParamount/status/2129318559905956165",
-   "by": "@UFConParamount",
-   "kind": "finish",
-   "note": "Machado Garry TKO · R4 3:48"
-  },
-  {
-   "fight": "Ian Machado Garry vs Yaroslav Amosov",
-   "url": "https://x.com/UFConParamount/status/2129318305135554636",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Machado Garry hurts Amosov"
-  },
-  {
-   "fight": "Israel Adesanya vs Roman Kopylov",
-   "url": "https://x.com/UFCNews/status/2129331264247537679",
-   "by": "@UFCNews",
-   "kind": "result",
-   "note": "Unanimous decision · 48-47, 49-46, 48-47",
-   "method": "Decision (unanimous)"
-  },
-  {
-   "fight": "Israel Adesanya vs Roman Kopylov",
-   "url": "https://x.com/UFConParamount/status/2129331710974140696",
-   "by": "@UFConParamount",
-   "kind": "moment",
-   "note": "Kopylov wins on three days' notice"
-  },
-  {
-   "fight": "Israel Adesanya vs Roman Kopylov",
-   "url": "https://x.com/ufc/status/2129329778214023372",
-   "by": "@ufc",
-   "kind": "moment",
-   "note": "Kopylov's pressure going into round 5"
-  }
- ]
+  "date": "20261212",
+  "updated": "Dec 12 23:12 UTC",
+  "clips": [
+    {
+      "fight": "Nilson Rojas vs Roque Conceicao",
+      "url": "https://x.com/UFCNews/status/2131880650169057610",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Conceicao by unanimous decision (30-27, 29-27, 29-27)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "Nilson Rojas vs Roque Conceicao",
+      "url": "https://x.com/UFConParamount/status/2131877792182571199",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Conceicao's knockdown"
+    },
+    {
+      "fight": "Nilson Rojas vs Roque Conceicao",
+      "url": "https://x.com/UFConParamount/status/2131880837842952368",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Conceicao gets his hand raised"
+    },
+    {
+      "fight": "Angela Hill vs Shanelle Dyer",
+      "url": "https://x.com/UFCNews/status/2131889728631025992",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Hill by unanimous decision (29-28, 29-28, 29-28)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "Angela Hill vs Shanelle Dyer",
+      "url": "https://x.com/UFConParamount/status/2131885480174039209",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Hill rocks Dyer"
+    },
+    {
+      "fight": "Angela Hill vs Shanelle Dyer",
+      "url": "https://x.com/UFConParamount/status/2131887229475709044",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Hill landing heavy shots"
+    }
+  ]
 }

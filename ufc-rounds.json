@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 06:55:01 PM ET",
+ "updated": "Dec 12 06:55:43 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -228,10 +228,10 @@
   "Jacqueline Cavalcanti": {
    "1": {
     "a": {
-     "sig": 23.0,
-     "sigatt": 89.0,
-     "tot": 23.0,
-     "head": 14.0,
+     "sig": 24.0,
+     "sigatt": 81.0,
+     "tot": 24.0,
+     "head": 12.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -240,7 +240,7 @@
     },
     "b": {
      "sig": 8.0,
-     "sigatt": 53.0,
+     "sigatt": 42.0,
      "tot": 8.0,
      "head": 8.0,
      "kd": 0,
@@ -252,10 +252,10 @@
    },
    "2": {
     "a": {
-     "sig": 12.0,
-     "sigatt": 35.0,
-     "tot": 12.0,
-     "head": 11.0,
+     "sig": 13.0,
+     "sigatt": 32.0,
+     "tot": 13.0,
+     "head": 10.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -263,10 +263,10 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 9.0,
-     "sigatt": 32.0,
-     "tot": 9.0,
-     "head": 9.0,
+     "sig": 8.0,
+     "sigatt": 26.0,
+     "tot": 8.0,
+     "head": 8.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 1.0,
@@ -578,10 +578,10 @@
    "_final_at": 1797119598.7348342,
    "_final": {
     "a": {
-     "sig": 35.0,
-     "sigatt": 124.0,
-     "tot": 35.0,
-     "head": 25.0,
+     "sig": 37.0,
+     "sigatt": 113.0,
+     "tot": 37.0,
+     "head": 22.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -589,10 +589,10 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 17.0,
-     "sigatt": 85.0,
-     "tot": 17.0,
-     "head": 17.0,
+     "sig": 16.0,
+     "sigatt": 68.0,
+     "tot": 16.0,
+     "head": 16.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 1.0,

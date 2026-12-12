@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 12 23:30 UTC",
+  "updated": "Dec 12 23:47 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -52,6 +52,21 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Hill gets her hand raised"
+    },
+    {
+      "fight": "John Yannis vs Malcolm Wellmaker",
+      "url": "https://x.com/UFCNews/status/2131896568932671954",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Yannis by split decision (29-28, 28-29, 29-28)",
+      "method": "Decision (split)"
+    },
+    {
+      "fight": "John Yannis vs Malcolm Wellmaker",
+      "url": "https://x.com/UFConParamount/status/2131896801657598293",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Yannis gets the split decision"
     }
   ]
 }

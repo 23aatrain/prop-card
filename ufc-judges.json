@@ -97,6 +97,53 @@
    "win": "a",
    "m": "Decision - Unanimous",
    "w": "Women's Strawweight"
+  },
+  "John Yannis": {
+   "judges": [
+    {
+     "name": "Ben Cartlidge",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Mark Smith",
+     "a": [
+      9,
+      9,
+      10
+     ],
+     "b": [
+      10,
+      10,
+      9
+     ]
+    },
+    {
+     "name": "Clemens Werner",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    }
+   ],
+   "b": "Malcolm Wellmaker",
+   "win": "a",
+   "m": "Decision - Split",
+   "w": "Featherweight"
   }
  }
 }

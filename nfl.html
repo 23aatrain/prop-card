@@ -1140,7 +1140,7 @@ start();
     const part = t => { const r = INJD.filter(x => x.team === t && Math.abs(+x.points) >= 0.15).sort((a, b) => Math.abs(+b.points) - Math.abs(+a.points)).slice(0, 8);
       return r.length ? `<div><b>${esc(t)}:</b> ` + r.map(x => `${esc(x.player)} <span class="ge ${+x.points > 0 ? 'pos' : 'neg'}">${+x.points > 0 ? '+' : ''}${(+x.points).toFixed(1)}</span> <span class="tm">(${esc(INJ_ST[x.status] || x.status)}${/^(q|listed)/.test(x.status) ? ', ' + Math.round(100 * +x.chance_to_play) + '% to play' : ''})</span>`).join(', ') + '</div>' : ''; };
     const h = part(G.away) + part(G.home);
-    return h ? `<div class="why gnote" style="white-space:normal"><b>Injuries in your team model</b> (points against the team; a long-absent player costs little, and a returning player counts as zero). <a href="nfl-grades.html">All players</a>${h}</div>` : '';
+    return h ? `<div class="why gnote" style="white-space:normal"><b>Injuries in your team model</b> (points for or against the team; a returning player is a plus, a long-absent one costs little). <a href="nfl-grades.html">All players</a>${h}</div>` : '';
   }
   // ---- Live best prices for game lines and the TD / milestone / other props (Nov 23 2026, Aidan: "list best market price for all profitable bets").
   // Read in the browser from Action Network's public odds for his books (FanDuel, BetMGM, Caesars, Fanatics, theScore Bet), pre-game only,

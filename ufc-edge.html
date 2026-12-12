@@ -1019,7 +1019,9 @@ function scoreCards(comp) {
     if (live && per >= 1) { snaps['e' + per] = { a: cumA, b: cumB }; saveSnap(); }   // latest totals seen in this round = its end-of-round totals once the next round starts
     if (!live && dec0(f, st)) { snaps['e' + per] = { a: cumA, b: cumB }; }
     const dec = !live && per >= (f.rounds || 3) && clk === '5:00';
-    const brk = live && /END_OF_ROUND/.test(((st.type || {}).name) || '');   // between rounds: the round just ended can be scored now
+    // between rounds, or the fight is over and the decision isn't read yet (ESPN: END_OF_FIGHT): the round just ended can be scored now
+    // (Dec 12 2026: Hill vs Dyer's round 3 stayed blank while the judges' cards were being read)
+    const brk = live && (/END_OF_ROUND|END_OF_FIGHT/.test(((st.type || {}).name) || '') || (per >= (f.rounds || 3) && /^0?:?0?0:00$|^0\.0$/.test(clk)));
     const done = live ? (brk ? per : per - 1) : (dec ? per : per - 1);   // finished rounds (a finished fight's last round is scored only if it went the distance)
     const rows = [];
     for (let n = 1; n <= done; n++) {

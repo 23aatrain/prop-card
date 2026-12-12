@@ -186,6 +186,8 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .lface{grid-row:1/3;display:flex;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--line,#ddd);align-items:flex-end;justify-content:center}
 .lface img{width:56px;height:41px;object-fit:cover;object-position:top center;flex:none}
 .lface.two img,.lface.two .fini{width:20px;flex:none}.lface.two img{object-fit:cover}
+.lface.hascut{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--accent) 55%,var(--surface2)),var(--surface) 80%);align-items:flex-start}
+.lface img.cut{width:100%;height:auto;object-fit:initial;margin-top:2px}.lface.two img.cut{width:50%}
 .fini{width:100%;height:100%;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:.02em;opacity:.75}
 .leg .lpk{grid-column:3}
 .leg .lic{font-weight:700;text-align:center}
@@ -543,6 +545,10 @@ function legFace(L) {
   if (list.length > 1) box.classList.add('two');
   list.forEach(c => {
     const ini = () => { const sp = h('span', 'fini', String(c.name || '?').split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase()); sp.title = c.name; return sp; };
+    // Dec 12 2026 (Aidan): the fighter cutouts from ufc-fighters.json first (same photos as the bet's header), then ESPN, then initials
+    const cut = photoFor(c.name);
+    if (cut) { const ci = document.createElement('img'); ci.className = 'cut'; ci.alt = c.name; ci.title = c.name; ci.loading = 'lazy'; ci.src = cut.src;
+      ci.onerror = () => ci.replaceWith(ini()); box.classList.add('hascut'); box.append(ci); return; }
     if (!c.id) { box.append(ini()); return; }
     const im = document.createElement('img'); im.alt = c.name; im.title = c.name; im.loading = 'lazy';
     im.src = 'https://a.espncdn.com/combiner/i?img=/i/headshots/mma/players/full/' + encodeURIComponent(c.id) + '.png&w=96&h=70';

@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 06:08:33 PM ET",
+ "updated": "Dec 12 06:12:52 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -128,10 +128,10 @@
    },
    "3": {
     "a": {
-     "sig": 27.0,
-     "sigatt": 54.0,
-     "tot": 36.0,
-     "head": 22.0,
+     "sig": 35.0,
+     "sigatt": 75.0,
+     "tot": 32.0,
+     "head": 29.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 1.0,
@@ -139,10 +139,10 @@
      "ctrl": 0.75
     },
     "b": {
-     "sig": 38.0,
-     "sigatt": 106.0,
-     "tot": 49.0,
-     "head": 20.0,
+     "sig": 63.0,
+     "sigatt": 113.0,
+     "tot": 100.0,
+     "head": 44.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -279,10 +279,10 @@
    },
    "3": {
     "a": {
-     "sig": 89.0,
-     "sigatt": 168.0,
-     "tot": 120.0,
-     "head": 71.0,
+     "sig": 97.0,
+     "sigatt": 189.0,
+     "tot": 116.0,
+     "head": 78.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 2.0,
@@ -290,17 +290,19 @@
      "ctrl": 2.82
     },
     "b": {
-     "sig": 96.0,
-     "sigatt": 254.0,
-     "tot": 125.0,
-     "head": 49.0,
+     "sig": 121.0,
+     "sigatt": 261.0,
+     "tot": 176.0,
+     "head": 73.0,
      "kd": 0,
      "td": 0,
      "tdatt": 3.0,
      "sub": 0,
      "ctrl": 0.95
     }
-   }
-  }
+   },
+   "_final_at": 1797117172.5836108
+  },
+  "John Yannis": {}
  }
 }

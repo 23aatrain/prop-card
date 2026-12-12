@@ -1,0 +1,44 @@
+{
+ "up": {
+  "600062700|401933605": "2026-12-05T16:46:41.164734+00:00",
+  "600062700|401933602": "2026-12-05T17:46:10.461698+00:00",
+  "600062700|401933600": "2026-12-05T18:21:03.214022+00:00",
+  "600062700|401933598": "2026-12-05T19:10:14.257571+00:00"
+ },
+ "final": {
+  "600062700|401933605": "2026-12-05T16:59:02.111019+00:00",
+  "600062700|401933602": "2026-12-05T18:03:37.338209+00:00",
+  "600062700|401933600": "2026-12-05T18:45:38.475455+00:00",
+  "600062700|401933598": "2026-12-05T19:45:01.905329+00:00"
+ },
+ "post_seen": {
+  "600062700|401933605": "2026-12-05T16:59:02.111019+00:00",
+  "600062700|401933602": "2026-12-05T18:03:37.338209+00:00",
+  "600062700|401933600": "2026-12-05T18:45:38.475455+00:00",
+  "600062700|401933598": "2026-12-05T19:45:01.905329+00:00"
+ },
+ "dead": {
+  "Ion Cutelaba vs M. Tuchalov + Dulatov vs L. Chokheli|Parlay: M. Tuchalov ML + L. Chokheli ML|Novig|+231": 1
+ },
+ "updated": "2026-12-12T05:54:07.680237+00:00",
+ "debug": {
+  "bets": [],
+  "fights": [
+   "Roque Concei\u00e7\u00e3o vs Nilson Rojas: pre",
+   "Angela Hill vs Shanelle Dyer: pre",
+   "John Yannis vs Malcolm Wellmaker: pre",
+   "Jacqueline Cavalcanti vs Michelle Montague: pre",
+   "Junior Tafa vs Quentin Pasley: pre",
+   "Chris Gutierrez vs Cody Haddon: pre",
+   "Chris Padilla vs Chase Hooper: pre",
+   "Kyler Phillips vs Ethyn Ewing: pre",
+   "Chris Ewert vs Damian Pinas: pre",
+   "King Green vs Jared Gordon: pre",
+   "Brandon Moreno vs Charles Johnson: pre",
+   "Sergei Pavlovich vs Alex Pereira: pre",
+   "Charles Oliveira vs Diego Lopes: pre"
+  ],
+  "matched": [],
+  "on_deck": []
+ }
+}

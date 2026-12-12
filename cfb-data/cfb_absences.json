@@ -708,6 +708,22 @@
    "source": "https://www.wafb.com/2026/12/11/lsu-star-te-officially-declares-2027-nfl-draft/",
    "first_seen": "2026-12-11T19:37:40Z",
    "note": "declared for the 2027 NFL Draft Dec 11 (Tiger Rag 19:37 UTC); WAFB says he will forgo the bowl, LSU Reveille says expected to opt out of the Liberty Bowl"
+  },
+  {
+   "team": "USC",
+   "player": "Jide Abasiri",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/trojans-down-two-starters-defense-002515635.html",
+   "first_seen": "2026-12-10T13:21:05Z",
+   "note": "declared for 2027 NFL Draft Dec 10 (earliest: On3 https://www.on3.com/teams/usc-trojans/news/usc-football-dl-jide-abasiri-declares-for-2027-nfl-draft/); Roundtable Dec 11: not expected to be available for the Las Vegas Bowl"
+  },
+  {
+   "team": "USC",
+   "player": "Marcelles Williams",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/trojans-down-two-starters-defense-002515635.html",
+   "first_seen": "2026-12-09T12:00:00Z",
+   "note": "starting CB; portal plan first reported night of Dec 9 by On3 (Pete Nakos), no time; Roundtable Dec 11: not expected to be available for the Las Vegas Bowl unless special arrangements"
   }
  ]
 }

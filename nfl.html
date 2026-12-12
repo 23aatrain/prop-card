@@ -455,6 +455,25 @@ function findPlayer(name) {
   const j = joinInit(n), k = Object.keys(NFL.players).find(x => joinInit(x) === j); return k ? NFL.players[k] : undefined;
 }
 const gameOf = team => NFL.byTeam[tm(team)] || null;
+// Dec 12 2026: ESPN's per-game roster (core API) says who dressed and who didNotPlay. Names there are short ("Da. Jones").
+const GROSTER = {}, GROSTER_REQ = {};
+async function loadGameRoster(g, team) {
+  const k = g.id + '|' + team; if (GROSTER_REQ[k]) return; GROSTER_REQ[k] = 1;
+  try {
+    const tid = (g.ids || {})[team] || (NFL.teams[team] && NFL.teams[team].id); if (!tid) { GROSTER_REQ[k] = 0; return; }
+    const d = await (await fetch('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/events/' + g.id + '/competitions/' + g.id + '/competitors/' + tid + '/roster', { cache: 'no-store' })).json();
+    GROSTER[k] = (d.entries || []).map(e => ({ n: norm(e.displayName || '').replace(/\./g, ''), jersey: String(e.jersey || ''), dnp: !!e.didNotPlay }));
+    render();
+  } catch (e) { GROSTER_REQ[k] = 0; }
+}
+function gameRosterStatus(g, name, team) {
+  if (!g) return null; const t = tm(team), k = g.id + '|' + t, R = GROSTER[k];
+  if (!R) { loadGameRoster(g, t); return null; }
+  const w = norm(name).replace(/\./g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').trim().split(/\s+/), last = w.slice(1).join(' ');
+  let hits = R.filter(x => { const xs = x.n.split(' '); const xl = xs.length > 1 ? xs.slice(1).join(' ') : xs[0]; return xl === last && (xs.length === 1 || w[0].startsWith(xs[0])); });
+  if (hits.length !== 1) { const ri = rosterInfo(name, t); if (ri) hits = R.filter(x => x.jersey === String(ri.jersey)); else loadRoster(t); }
+  return hits.length === 1 ? (hits[0].dnp ? 'dnp' : 'played') : null;
+}
 // Dec 5 2026 (Aidan): college football legs in NFL-card parlays ("TOLEDO -1.5", game "Toledo @ Buffalo") get their game's score,
 // TV, Gamecast and live grading from ESPN's college football scoreboard (FBS), matched by school name.
 const CFB_ESPN = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/';
@@ -799,8 +818,17 @@ function evalPick(p) {
   const st = statOf(p.stat), state = g ? g.state : 'pre';
   const cur = P && P.seen ? st.get(P) : (state === 'pre' ? null : 0);
   let res = 'idle', label = 'Not started';
+  // Dec 12 2026 (Aidan): Eli Raridon played 32 snaps with no target, so he never showed in ESPN's box score and the card called
+  // his Over a Void (DNP) when it lost. Now a graded result on the sheet wins, and a player missing from the box score only voids
+  // when ESPN's game roster marks him didNotPlay; on the roster and active means he played: graded at 0.
+  const sheetRes = String(p.result || '').trim().toLowerCase();
+  if (state === 'post' && /^(win|won|loss|lost|push|void)$/.test(sheetRes)) {
+    const r = /^w/.test(sheetRes) ? 'win' : /^l/.test(sheetRes) ? 'loss' : 'push';
+    return { g, P, st, state, cur: P && P.seen ? st.get(P) : 0, res: r, label: r === 'win' ? 'Won' : r === 'loss' ? 'Lost' : sheetRes === 'void' ? 'Void' : 'Push', pace: null };
+  }
   if (state === 'post') {
-    if (!P || !P.seen) { res = 'push'; label = 'Void (DNP)'; }
+    const gr = !P || !P.seen ? gameRosterStatus(g, p.player, p.team) : null;
+    if ((!P || !P.seen) && gr !== 'played') { res = gr === 'dnp' ? 'push' : 'idle'; label = gr === 'dnp' ? 'Void (DNP)' : 'Checking…'; }
     else if (cur === p.line) { res = 'push'; label = 'Push'; }
     else { const won = (cur > p.line) === (p.side === 'Over'); res = won ? 'win' : 'loss'; label = won ? 'Won' : 'Lost'; }
   } else if (state === 'in') {

@@ -10,6 +10,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Octagon Edge">
+<script>
+// Dec 5 2026 (Aidan): the Edge Sheet lives in the Edge sheet tab of ufc.html. Opened on its own in a browser tab, go there;
+// the home-screen app (standalone) and the framed copy stay here.
+(function(){
+  var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  var app = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  if (framed) document.documentElement.classList.add('embed');
+  else if (!app && !/[?&]solo=1/.test(location.search)) location.replace('ufc.html#edge');
+})();
+</script>
+<style>html.embed body{padding-block:4px 16px;padding-left:0;padding-right:0}</style>
 <script>if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('ufc-edge-sw.js', { scope: './ufc-edge' }).catch(() => {}));</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -95,6 +106,11 @@ tr:last-child td{border-bottom:0}
 .chip{font:500 12px var(--mono);padding:3px 8px;background:var(--chipok);color:var(--good)}
 .chip.bad{background:var(--chipbad);color:var(--bad)} .chip.warn{background:var(--chipwarn);color:var(--warn)}
 .take{font-size:14px} .sl{font-size:13px;color:var(--muted)}
+.howgo{margin-top:10px;padding:10px 12px;border-left:3px solid var(--accent,#c0392b);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:0 8px 8px 0;font-size:14px}.howgo b{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:4px}.howgo p{margin:0}
+.pref>summary{cursor:pointer;font:600 13px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.05em;padding:4px 0}
+.pref{margin-top:6px}
+.sc-h b{font-weight:inherit}.sc-h .sh{display:none}
+@media (max-width:640px){.sc-h .lg{display:none}.sc-h .sh{display:inline}.sc-h>span{font-size:9px;overflow:hidden}.sc-fn{font-size:9.5px}.sc-ln{font-size:12px;overflow-wrap:anywhere}.sc-band b{font-size:11.5px}}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .grid2>*{min-width:0}
 .chartbox{background:var(--panel);border:1px solid var(--line);padding:12px;overflow-x:auto}
@@ -282,6 +298,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Vithlani Charles Oliveira; SL-Marley Charles Oliveira; SL-Severance Charles Oliveira; AN-Zerillo Charles Oliveira; AN-Ward Charles Oliveira; BM-MrBlonde Charles Oliveira; SL-Nagel Diego Lopes; AN-Ziefel Diego Lopes.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Oliveira 2u · Marley: Oliveira by UD · Nagel: Lopes 2u · Severance: Oliveira 1u · AN: Ward Oliveira, Ziefel Lopes, Zerillo Oliveira by DEC / -5.5 · Zerillo proj: no edge (Oliveira -2.3)</p>
+<div class="howgo"><b>How it plays out: Oliveira, by submission or decision (lean)</b><p>Most of the analysts are on Oliveira: Vithlani (2u), Severance, Marley (by decision), Zerillo (by decision, -5.5) and Ward. Only Nagel (2u) and Ziefel take Lopes, and Zerillo&#x27;s projection shows no value on either side. The likely flow: Lopes is the busier striker (about 60 significant strikes per fight to Oliveira&#x27;s 29), so he should win the early exchanges and threaten with power. Oliveira, 37 and back after a 9-month layoff, looks for takedowns and scrambles to drag it to the mat, where his submission game is his best path. The model&#x27;s most likely single result is an Oliveira submission (26%), then a Lopes KO (24%). It gives only 30% that this goes 25 minutes, so expect a finish. Model: Oliveira 57%, the same as the market.</p></div>
 </article><article class="fight" id="f-pereira">
 <header><div><div class="eyebrow">Main card · Heavyweight · 3 rds · <span class="ftime" data-f="Alex Pereira">≈10:25 PM ET</span></div><div class="lstat" data-f="Alex Pereira"></div><h3>Alex Pereira <span class="vs">vs</span> Sergei Pavlovich</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:33.8%">Pereira 34%</span><span class="pb">66% Pavlovich</span><i style="left:38.4%" title="Market no-vig 38%"></i></div>
@@ -304,6 +321,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Vithlani Alex Pereira; SL-Marley Alex Pereira; AN-Ward Sergei Pavlovich; AN-Tom Sergei Pavlovich.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Pereira 1u · Marley: Pereira by KO · AN: Ward Pavlovich, Tom Pavlovich (bets Under 1.5) · Zerillo proj: no edge (Pavlovich -1.4)</p>
+<div class="howgo"><b>How it plays out: Split: Pereira by KO (SportsLine) vs Pavlovich (Action Network)</b><p>SportsLine&#x27;s Vithlani and Marley (by KO) are on Pereira, while Action Network&#x27;s Ward and Dan Tom take Pavlovich, Tom adding the Under 1.5 rounds. Both are knockout artists, so expect a short, explosive fight. Pavlovich has a 5-inch reach edge (84 vs 79 inches) and has won three straight. Pereira, 39 and coming off a loss, wants to land his left hook and kicks in counters. The model leans Pavlovich (66%) and makes a Pavlovich KO the most likely result (39%), with a 45% chance it&#x27;s over inside the first round and a half. Pereira&#x27;s path is landing first.</p></div>
 </article><article class="fight" id="f-moreno">
 <header><div><div class="eyebrow">Main card · Flyweight · 3 rds · <span class="ftime" data-f="Brandon Moreno">≈9:55 PM ET</span></div><div class="lstat" data-f="Brandon Moreno"></div><h3>Brandon Moreno <span class="vs">vs</span> Charles Johnson</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:71.6%">Moreno 72%</span><span class="pb">28% Johnson</span><i style="left:68.5%" title="Market no-vig 68%"></i></div>
@@ -326,6 +344,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Vithlani Brandon Moreno; SL-Marley Brandon Moreno; AN-Zerillo Charles Johnson.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Moreno by DEC 1u · Marley: Moreno by UD · AN: Zerillo Johnson by DEC +392 (+ Johnson +3.5); Ward sig-strikes over, no side · Zerillo proj: Johnson +0.6</p>
+<div class="howgo"><b>How it plays out: Moreno by decision</b><p>Vithlani and Marley both take Moreno by decision. Zerillo is the lone dissent, with Johnson by decision as a long shot (+392) and Johnson +3.5. Moreno averages about 86 significant strikes and about 2 takedowns per fight and has won 5-round decisions over Albazi and Erceg, so expect him to set a high pace, mix in wrestling, and pull away on volume. Johnson&#x27;s path is landing the cleaner single shots on the feet and keeping it standing to win close rounds. Model: Moreno 72%, with a decision win his most likely result (43%) and a 64% chance it goes the distance.</p></div>
 </article><article class="fight" id="f-green">
 <header><div><div class="eyebrow">Main card · Catchweight (165) · 3 rds · <span class="ftime" data-f="King Green">≈9:30 PM ET</span></div><div class="lstat" data-f="King Green"></div><h3>King Green <span class="vs">vs</span> Jared Gordon</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:66.2%">Green 66%</span><span class="pb">34% Gordon</span><i style="left:66.7%" title="Market no-vig 67%"></i></div>
@@ -348,6 +367,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Marley King Green; AN-Ward Jared Gordon.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: No pick · Marley: Green by UD · AN: Ward Gordon by KO +500 (+ Gordon +5.5); Zerillo Gordon TD/+7.5 props, no side · Zerillo proj: no edge</p>
+<div class="howgo"><b>How it plays out: Green by decision (split)</b><p>Marley has Green by decision. Ward goes the other way with a Gordon KO long shot (+500) and Gordon +5.5. Green, 40, is the busier striker (about 69 significant strikes per fight) and is coming off a loss. Gordon has lost three straight and is fighting again just four weeks after his last bout. Expect Green to stay at range and outland him, while Gordon tries to pressure and wrestle (1.5 takedowns per fight) to make it ugly. Model: Green 66%, with a decision his most likely win (33%) and about a coin flip (52%) on the distance.</p></div>
 </article><article class="fight" id="f-ewert">
 <header><div><div class="eyebrow">Main card · Light Heavyweight · 3 rds · <span class="ftime" data-f="Chris Ewert">≈9:00 PM ET</span></div><div class="lstat" data-f="Chris Ewert"></div><h3>Chris Ewert <span class="vs">vs</span> Damian Pinas</h3></div><span class="verdict lean">Parlay leg only</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:8.5%">Ewert 8%</span><span class="pb">92% Pinas</span><i style="left:11.2%" title="Market no-vig 11%"></i></div>
@@ -370,6 +390,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Vithlani, Marley, Zerillo on Pinas, nobody on the other side, but -1408 is shorter than -200, so it&#x27;s used only as a parlay leg. Model check: 92% (-1.9 pts).</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Pinas R1 KO 1u · Marley: Pinas by KO · AN: Zerillo Pinas KO R1 SGP; Ward Pinas under 26.5 strikes · Zerillo proj: no edge</p>
+<div class="howgo"><b>How it plays out: Pinas by KO, likely early</b><p>Vithlani (round 1 KO), Marley (by KO) and Zerillo (round 1 KO) all take Pinas, and nobody is on Ewert. Pinas is 3-0 in the UFC with three first-round knockouts and has a 4-inch reach edge. Ewert makes his UFC debut. Expect Pinas to pressure and look for the finish early, while Ewert has to survive the opening minutes and drag it into deep water. Model: Pinas 91%, with a KO his most likely result (50%) and a 45% chance it ends inside the first round and a half.</p></div>
 </article><article class="fight" id="f-ewing">
 <header><div><div class="eyebrow">Prelims · Bantamweight · 3 rds · <span class="ftime" data-f="Ethyn Ewing">≈8:30 PM ET</span></div><div class="lstat" data-f="Ethyn Ewing"></div><h3>Ethyn Ewing <span class="vs">vs</span> Kyler Phillips</h3></div><span class="verdict lean">Parlay leg only</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:69.4%">Ewing 69%</span><span class="pb">31% Phillips</span><i style="left:69.8%" title="Market no-vig 70%"></i></div>
@@ -392,6 +413,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Vithlani, Marley, Zerillo on Ewing, nobody on the other side, but -278 is shorter than -200, so it&#x27;s used only as a parlay leg. Model check: 69% (-4.1 pts).</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Ewing by KO 0.5u · Marley: Ewing by UD · AN: Zerillo Ewing wins R3 +1300 · Zerillo proj: no edge (Ewing -2.1)</p>
+<div class="howgo"><b>How it plays out: Ewing by decision</b><p>Vithlani (by KO), Marley (by decision) and Zerillo (round 3 long shot) are all on Ewing, and nobody is on Phillips. Ewing is 2-0 in the UFC and throws a lot, about 100 significant strikes per fight. Phillips has lost three straight decisions and is the stronger wrestler on paper (2.6 takedowns per fight). Expect Ewing to win the striking volume over three rounds while Phillips mixes in takedown attempts to steal rounds. Model: Ewing 69%, a decision win his most likely result (43%), and a 63% chance it goes the distance.</p></div>
 </article><article class="fight" id="f-hooper">
 <header><div><div class="eyebrow">Prelims · Lightweight · 3 rds · <span class="ftime" data-f="Chase Hooper">≈8:00 PM ET</span></div><div class="lstat" data-f="Chase Hooper"></div><h3>Chase Hooper <span class="vs">vs</span> Chris Padilla</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:40.4%">Hooper 40%</span><span class="pb">60% Padilla</span><i style="left:38.1%" title="Market no-vig 38%"></i></div>
@@ -414,6 +436,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Vithlani Chris Padilla; SL-Marley Chris Padilla; AN-Ward Chase Hooper.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Padilla KO/Sub 0.5u · Marley: Padilla by KO · AN: Ward Hooper +185; Zerillo Hooper +3.5 (no side) · Zerillo proj: no edge</p>
+<div class="howgo"><b>How it plays out: Split: Padilla by KO (SportsLine) vs Hooper (Ward)</b><p>Vithlani (KO/sub) and Marley (by KO) take Padilla, while Ward takes Hooper at +185. Padilla is unbeaten in the UFC (5-0 with a no contest) and lands about twice as many significant strikes per fight. Hooper&#x27;s two most recent losses were first-round knockouts, but his last win was a first-round submission. Expect Padilla to keep it standing and hunt a stoppage, while Hooper shoots and scrambles for a submission. Model: Padilla 60%, a Padilla KO the most likely single result (26%), and 59% that it ends early.</p></div>
 </article><article class="fight" id="f-gutierrez">
 <header><div><div class="eyebrow">Prelims · Bantamweight · 3 rds · <span class="ftime" data-f="Chris Gutierrez">≈7:30 PM ET</span></div><div class="lstat" data-f="Chris Gutierrez"></div><h3>Chris Gutierrez <span class="vs">vs</span> Cody Haddon</h3></div><span class="verdict lean">Parlay leg only</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:19.1%">Gutierrez 19%</span><span class="pb">81% Haddon</span><i style="left:25.3%" title="Market no-vig 25%"></i></div>
@@ -436,6 +459,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Vithlani, Marley on Haddon, nobody on the other side, but -370 is shorter than -200, so it&#x27;s used only as a parlay leg. Model check: 81% (+2.2 pts).</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Haddon by DEC 0.5u · Marley: Haddon by UD · AN: Zerillo Gutierrez +3.5 (no side) · Zerillo proj: no edge</p>
+<div class="howgo"><b>How it plays out: Haddon by decision</b><p>Vithlani and Marley both have Haddon by decision, and nobody picks Gutierrez to win (Zerillo only likes Gutierrez +3.5). Haddon is 2-0 in the UFC and very busy, about 98 significant strikes and 2 takedowns per fight. Gutierrez, 35, is a decision fighter who lost his last one. Expect Haddon to set the pace and win rounds on volume and takedowns, while Gutierrez tries to make it a kickboxing fight with leg kicks and counters. Model: Haddon 81%, a decision win his most likely result (45%), and 59% that it goes the distance.</p></div>
 </article><article class="fight" id="f-tafa">
 <header><div><div class="eyebrow">Prelims · Catchweight (222, Tafa missed by 16.5) · 3 rds · <span class="ftime" data-f="Junior Tafa">≈7:00 PM ET</span></div><div class="lstat" data-f="Junior Tafa"></div><h3>Junior Tafa <span class="vs">vs</span> Quentin Pasley</h3></div><span class="verdict lean">Parlay leg only</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:26.8%">Tafa 27%</span><span class="pb">73% Pasley</span><i style="left:26.4%" title="Market no-vig 26%"></i></div>
@@ -458,6 +482,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Vithlani, Marley on Pasley, nobody on the other side, but -340 is shorter than -200, so it&#x27;s used only as a parlay leg. Model check: 73% (-4.1 pts).</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Pasley KO/Sub 1u · Marley: Pasley ITD · AN: Zerillo over 1.5 / goes distance (no side) · Tafa missed weight (222-lb catchweight)</p>
+<div class="howgo"><b>How it plays out: Pasley inside the distance</b><p>Vithlani (KO/sub) and Marley (inside the distance) are both on Pasley, and nobody is on Tafa. Zerillo leans toward the fight going longer but picks no side. Tafa missed weight by 16.5 pounds (222-pound catchweight), is 3-6 in the UFC, and his last two losses were stoppages. Pasley makes his UFC debut. Expect Pasley to push the pace and hunt a stoppage on the feet or the mat. Tafa&#x27;s path is a big early shot. Model: Pasley 73%, with a KO (31%) or submission (24%) more likely than a decision, and only a 33% chance it goes the distance.</p></div>
 </article><article class="fight" id="f-cavalcanti">
 <header><div><div class="eyebrow">Early prelims · Women&#x27;s Bantamweight · 3 rds · <span class="ftime" data-f="Jacqueline Cavalcanti">≈6:30 PM ET</span></div><div class="lstat" data-f="Jacqueline Cavalcanti"></div><h3>Jacqueline Cavalcanti <span class="vs">vs</span> Michelle Montague</h3></div><span class="verdict bet">Montague ML</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:41.3%">Cavalcanti 41%</span><span class="pb">59% Montague</span><i style="left:41.3%" title="Market no-vig 41%"></i></div>
@@ -480,6 +505,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Vithlani, Marley, Zerillo on Montague, nobody on the other side. Model check: 59% vs a -162 price (-3.1 pts), model mildly disagrees, but Action Network is on it, full size.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Montague 1u · Marley: Montague by UD · AN: Zerillo Montague by DEC +208 · Zerillo proj: Montague +1.1</p>
+<div class="howgo"><b>How it plays out: Montague by decision</b><p>Vithlani, Marley (by decision) and Zerillo (by decision, +208) are all on Montague, and Zerillo&#x27;s projection has slight value on her too. Nobody is on Cavalcanti. Montague is 2-0 in the UFC, both wins by decision, and wrestles (3.5 takedowns per fight). Cavalcanti is the busier striker (about 80 significant strikes per fight) with a 2-inch reach edge. Expect Montague to mix takedowns and control into the striking and edge the rounds, while Cavalcanti needs to stuff the shots and outland her standing. Model: 78% that it goes the distance, so a decision either way is the most likely result. Montague 59%.</p></div>
 </article><article class="fight" id="f-yannis">
 <header><div><div class="eyebrow">Early prelims · Featherweight · 3 rds · <span class="ftime" data-f="John Yannis">≈6:00 PM ET</span></div><div class="lstat" data-f="John Yannis"></div><h3>John Yannis <span class="vs">vs</span> Malcolm Wellmaker</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:40.7%">Yannis 41%</span><span class="pb">59% Wellmaker</span><i style="left:41.3%" title="Market no-vig 41%"></i></div>
@@ -502,6 +528,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Nagel John Yannis; AN-Ward John Yannis; AN-Zerillo John Yannis; SL-Marley Malcolm Wellmaker.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: No pick · Marley: Wellmaker by KO · Nagel: Yannis 1u · AN: Ward Yannis +132, Zerillo Yannis by KO +515, Tom Yannis +3.5 · Zerillo proj: no edge</p>
+<div class="howgo"><b>How it plays out: Split: Yannis (Action Network) vs Wellmaker by KO (Marley)</b><p>Action Network&#x27;s Ward, Zerillo (by KO long shot) and Dan Tom (+3.5) plus SportsLine&#x27;s Nagel (1u) are on Yannis. Marley takes Wellmaker by KO. Both are coming off losses, and Wellmaker has lost three straight. Neither wrestles much (under one takedown per fight), so expect a standing fight with knockdown threats on both sides. Model: Wellmaker 59% with an even spread of outcomes, and 58% that it ends before the final bell. The analysts are on Yannis, the model leans the other way.</p></div>
 </article><article class="fight" id="f-hill">
 <header><div><div class="eyebrow">Early prelims · Women&#x27;s Strawweight · 3 rds · <span class="ftime" data-f="Angela Hill">≈5:30 PM ET</span></div><div class="lstat" data-f="Angela Hill"></div><h3>Angela Hill <span class="vs">vs</span> Shanelle Dyer</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:24.2%">Hill 24%</span><span class="pb">76% Dyer</span><i style="left:30.5%" title="Market no-vig 30%"></i></div>
@@ -524,6 +551,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Marley Shanelle Dyer; AN-Zerillo Shanelle Dyer; AN-Ward Shanelle Dyer; AN-ZerilloProj Shanelle Dyer; SL-Vithlani Angela Hill.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: Hill 1u · Marley: Dyer by UD · AN: Zerillo Dyer -260, Ward Dyer ITD +325 · Zerillo proj: Dyer +2.6</p>
+<div class="howgo"><b>How it plays out: Dyer by decision</b><p>Marley (by decision), Zerillo (-260), Ward (inside the distance) and Zerillo&#x27;s projection are all on Dyer. Vithlani is the lone Hill pick. Dyer, 25, is 2-0 in the UFC with two stoppages and is very busy (about 93 significant strikes per fight). Hill, 41 with 30 UFC fights, is also high-volume but has lost two of her last three on points. Expect a fast standing fight with Dyer&#x27;s pace and power taking the later rounds. Model: Dyer 76%, a Dyer decision the most likely result (44%), and 68% that it goes the distance.</p></div>
 </article><article class="fight" id="f-rojas">
 <header><div><div class="eyebrow">Early prelims · Flyweight · 3 rds · <span class="ftime" data-f="Nilson Rojas">≈5:00 PM ET</span></div><div class="lstat" data-f="Nilson Rojas"></div><h3>Nilson Rojas <span class="vs">vs</span> Roque Conceicao</h3></div><span class="verdict pass">No consensus</span></header>
 <div class="probbar" aria-label="Model win probability"><span class="pa" style="width:35.8%">Rojas 36%</span><span class="pb">64% Conceicao</span><i style="left:34.6%" title="Market no-vig 35%"></i></div>
@@ -546,6 +574,7 @@ tr:last-child td{border-bottom:0}
 </details>
 <p class="take">Analysts split: SL-Marley Roque Conceicao; AN-Zerillo Nilson Rojas.</p>
 <p class="sl"><b>SportsLine:</b> Vithlani: No pick · Marley: Conceicao ITD · AN: Zerillo Rojas by DEC +600 · Zerillo proj: Rojas +0.2</p>
+<div class="howgo"><b>How it plays out: Conceicao inside the distance (split)</b><p>Marley has Conceicao inside the distance. Zerillo takes Rojas by decision as a long shot (+600) and his projection shows a hair of value on Rojas. Conceicao makes his UFC debut, and Rojas lost his debut by KO. Expect Conceicao to come forward looking for a stoppage, while Rojas tries to survive the pressure and win rounds on points. Model: Conceicao 64%, with a Conceicao KO the most likely result (30%) and a 60% chance it doesn&#x27;t go the distance.</p></div>
 </article></div>
 </section>
 
@@ -788,7 +817,7 @@ function scoreCards(comp) {
   const statsDone = {}; let comps0 = null;
   // Finished fight layout: names (header), scorecard, fight stats, then the X posts. Only moves what's out of place (moving an embed reloads it).
   function arrange(art) {
-    const want = [art.querySelector('header'), art.querySelector('.lodds'), art.querySelector('.fscore'), art.querySelector('.fstats'), art.querySelector('.fclip')].filter(Boolean);
+    const want = [art.querySelector('header'), art.querySelector('.lodds'), art.querySelector('.fscore'), art.querySelector(':scope > .rscore'), art.querySelector('.fstats'), art.querySelector('.fclip')].filter(Boolean);
     for (let i = 1; i < want.length; i++) if (want[i].previousElementSibling !== want[i - 1]) want[i - 1].after(want[i]);
   }
   async function fightStats(f, c, eid) {
@@ -842,14 +871,23 @@ function scoreCards(comp) {
     // Combine the stats call with the market move during the round (weights refit Nov 21 2026 for the new stats model on 193 decisions,
     // Nov 2025-Oct 2026, judges' cards; beat stats-only in both half-season tests). Without a market move, the stats call stands alone.
     const lgt = p => { p = Math.min(Math.max(p, 0.005), 0.995); return Math.log(p / (1 - p)); };
-    if (mv) rrows.forEach(r => { if (!mv[r.n] || r.miss) return; r.mv = mv[r.n]; r.ps = r.p;
-      r.p = 1 / (1 + Math.exp(-(0.865 * lgt(r.ps) + 1.081 * (lgt(r.mv.to) - lgt(r.mv.from))))); });
+    // Guards (Dec 5 2026, after the Riyadh card): Polymarket's UFC prices went thin and pinned near 0/100% in the middle of fights that went
+    // to split decisions, and the blend flipped 2 correct stats calls (25/29 stats-only vs 23/29 blended vs the judges). The market move is
+    // now ignored when either price is outside 4-96% (settled or no liquidity), when the round has under 3 price points, or when the price
+    // jumps 15+ pts in the break after the round (noise, not the round); and its push is capped at 1.5 log-odds so the stats call leads.
+    const MVCAP = 1.5, mvSkip = m => Math.min(m.from, m.to) < 0.04 || Math.max(m.from, m.to) > 0.96 ? 'price pinned near 0/100%'
+      : (m.n != null && m.n < 3) ? 'too few trades' : (m.brk != null && m.brk >= 0.15) ? 'price swung ' + Math.round(m.brk * 100) + ' pts in the break' : '';
+    if (mv) rrows.forEach(r => { if (!mv[r.n] || r.miss) return; const why = mvSkip(mv[r.n]); if (why) { r.mvSkip = why; return; }
+      r.mv = mv[r.n]; r.ps = r.p;
+      const mvz = Math.max(-MVCAP, Math.min(MVCAP, lgt(r.mv.to) - lgt(r.mv.from)));
+      r.p = 1 / (1 + Math.exp(-(0.865 * lgt(r.ps) + 1.081 * mvz))); });
     const sc = (c.competitors || []).map(x => (((x.linescores || [])[0] || {}).linescores || []).map(l => +l.value));
     const wIdx = c.competitors.indexOf(ca);
     const judges = !live && sc[0] && sc[0].length && sc[1] && sc[1].length ? sc[wIdx].map((v, i) => v + '-' + sc[1 - wIdx][i]).join(', ') : '';
     const rb = roundBlock(f, rrows, judges, live, live ? ((c.status || {}).period || 0) : 0);
-    const old2 = d.querySelector('.rscore'); if (old2) old2.remove();
-    if (rb) { const hm = d.querySelector('.heat'); hm ? hm.after(rb) : d.querySelector('summary').after(rb); }
+    // Round-by-round scoring sits right under the live odds (Aidan, Dec 5), not inside Fight stats
+    art.querySelectorAll('.rscore').forEach(x => x.remove());
+    if (rb) { d.before(rb); arrange(art); }
   }
   // ---- Market read of each round: how Polymarket's price for the fight moved from the start to the end of the round ----
   // (Backtest Nov 2025-Oct 2026: the move picked the judges' winner on 92% of clear rounds; shown beside the stats call, not blended in.)
@@ -927,7 +965,9 @@ function scoreCards(comp) {
         let adj = 0;   // a pause whose unpause wasn't logged stops at the round end (or 10 minutes)
         (FOULS[f.a] || []).filter(p => p.r === k && p.t0 && p.t1).forEach(p => { const t1 = Math.min(p.t1, en[k], p.t0 + 600); if (t1 <= p.t0) return; const a0 = before(p.t0 - 5), a1 = before(t1); if (a0 != null && a1 != null) adj += aIs0 ? a1 - a0 : a0 - a1; });
         eA -= adj;
-        moves[k] = { from: sA, to: Math.min(Math.max(eA, 0.005), 0.995), pts: Math.round((eA - sA) * 100), foulAdj: Math.round(adj * 100) };
+        const nPts = H.filter(h => h.t >= st[k] - (k === 1 ? 60 : 5) && h.t <= en[k] + 5).length;   // trades/price points in the round
+        const b1 = before((st[k + 1] || en[k] + 65) - 5), brk = b1 == null ? null : Math.abs(b1 - e0);   // move during the break after it
+        moves[k] = { from: sA, to: Math.min(Math.max(eA, 0.005), 0.995), pts: Math.round((eA - sA) * 100), foulAdj: Math.round(adj * 100), n: nPts, brk };
       }
       MV[key] = { at: Date.now(), final: !live, moves };
       return moves;
@@ -943,7 +983,7 @@ function scoreCards(comp) {
   const rv = X => ({ sig: X.sigStrikesLanded || 0, head: ['Distance', 'Clinch', 'Ground'].reduce((t, p) => t + (X['sig' + p + 'HeadStrikesLanded'] || 0), 0),
     tot: X.totalStrikesLanded || 0, kd: X.knockDowns || 0, td: X.takedownsLanded || 0, ctrl: (s => { const m = String(s || '0:00').split(':'); return (+m[0] || 0) + (+m[1] || 0) / 60; })(X.timeInControl_d),
     sub: X.submissions || 0, sigatt: X.sigStrikesAttempted || 0, tdatt: X.takedownsAttempted || 0 });
-  const minus = (a, b) => Object.fromEntries(Object.keys(a).map(k => [k, a[k] - ((b || {})[k] || 0)]));
+  const minus = (a, b) => Object.fromEntries(Object.keys(a).map(k => [k, Math.max(0, a[k] - ((b || {})[k] || 0))]));   // ESPN revises live totals down sometimes: never a negative round
   function roundProb(a, b) {   // P(fighter a wins the round)
     const d = { lr_sig: Math.log(((a.sig || 0) + 2) / ((b.sig || 0) + 2)), lr_tot: Math.log(((a.tot || 0) + 2) / ((b.tot || 0) + 2)),
       tdfail: (((a.tdatt || 0) - (a.td || 0)) - ((b.tdatt || 0) - (b.td || 0))) };
@@ -979,7 +1019,8 @@ function scoreCards(comp) {
     if (live && per >= 1) { snaps['e' + per] = { a: cumA, b: cumB }; saveSnap(); }   // latest totals seen in this round = its end-of-round totals once the next round starts
     if (!live && dec0(f, st)) { snaps['e' + per] = { a: cumA, b: cumB }; }
     const dec = !live && per >= (f.rounds || 3) && clk === '5:00';
-    const done = live ? per - 1 : (dec ? per : per - 1);   // finished rounds (a finished fight's last round is scored only if it went the distance)
+    const brk = live && /END_OF_ROUND/.test(((st.type || {}).name) || '');   // between rounds: the round just ended can be scored now
+    const done = live ? (brk ? per : per - 1) : (dec ? per : per - 1);   // finished rounds (a finished fight's last round is scored only if it went the distance)
     const rows = [];
     for (let n = 1; n <= done; n++) {
       let ra = null, rb = null, src = 'espn';
@@ -1068,7 +1109,7 @@ function scoreCards(comp) {
         const sw = r.ps >= 0.5 ? f.a : f.b, sp = Math.round(Math.max(r.ps, 1 - r.ps) * 100);
         mk = "<span class='mkt " + (flat ? 'flat' : agree ? 'agree' : 'dis') + "' title='Polymarket win chance for " + nm(f.a) + ": " + Math.round(r.mv.from * 100) + "% to " + Math.round(r.mv.to * 100) + "% during the round'>Stats: " + nm(sw) + ' ' + sp + '% · Market: ' +
           (flat ? 'no move' : '+' + Math.abs(r.mv.pts) + ' pts toward ' + nm(toA ? f.a : f.b)) + (r.mv.foulAdj ? ' (foul pause removed)' : '') + "</span>";
-      }
+      } else if (r.mvSkip) mk = "<span class='mkt flat' title='The market move was left out of this round call'>Market ignored: " + r.mvSkip + "</span>";
       let jd = '';
       if (JD.length && JD[0].a[r.n - 1] != null) {
         const va = JD.filter(j => j.a[r.n - 1] > j.b[r.n - 1]).length, vb = JD.filter(j => j.b[r.n - 1] > j.a[r.n - 1]).length;
@@ -1085,7 +1126,8 @@ function scoreCards(comp) {
     const scored = rows.filter(r => !r.miss).length;
     const tot = scored ? "<div class='rtot'>" + (rows.length < (f.rounds || 3) ? (live ? 'My card so far' : 'My card before the finish') : 'My card') + ": <b>" + nm(f.a) + " " + ta + "-" + tb + " " + nm(f.b) + "</b>" +
       (anyDed ? " <span class='muted sm'>(after " + (DD.official ? 'official' : 'marked') + " deductions)</span>" : '') + (judges ? " · judges: " + judges : '') +
-      (!DD.official ? " <button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken in another round?') + '</button>' : '') + "</div>" : '';
+      (!DD.official ? " <button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken in another round?') + '</button>' : '') + "</div>"
+      : (!DD.official && (rows.length || cur) ? "<div class='rtot'><button type='button' class='dedall' data-f='" + f.a.replace(/'/g, '&#39;') + "'>" + (SHOWALL[f.a] ? 'Hide deduction buttons' : 'Point taken? Mark a deduction') + '</button></div>' : '');
     const d = document.createElement('div'); d.className = 'rscore';
     let card = '';
     if (JD.length) {
@@ -1096,7 +1138,7 @@ function scoreCards(comp) {
       const A = f.a.split(' '), B = f.b.split(' ');
       const nmTop = x => "<span class='sc-fn'>" + x.slice(0, -1).join(' ') + "</span><span class='sc-ln'>" + x.slice(-1)[0] + '</span>';
       const head = "<div class='sc-corners'><div class='sc-c red'><i>Red corner</i>" + nmTop(A) + "</div><div class='sc-c blue'><i>Blue corner</i>" + nmTop(B) + '</div></div>' +
-        "<div class='sc-row sc-h'><span>Round score</span><span>Point deduct.</span><span>Round</span><span>Point deduct.</span><span>Round score</span></div>";
+        "<div class='sc-row sc-h'><span><b class=\'lg\'>Round score</b><b class=\'sh\'>Score</b></span><span><b class=\'lg\'>Point deduct.</b><b class=\'sh\'>Ded.</b></span><span><b class=\'lg\'>Round</b><b class=\'sh\'>Rd</b></span><span><b class=\'lg\'>Point deduct.</b><b class=\'sh\'>Ded.</b></span><span><b class=\'lg\'>Round score</b><b class=\'sh\'>Score</b></span></div>";
       const one = (sa, sb, da, db, band, name, conf) => {
         let ta = 0, tb = 0, rr = '';
         for (let i = 0; i < R; i++) {
@@ -1227,6 +1269,8 @@ function scoreCards(comp) {
     const props = [['Goes the distance', yes(/go the distance/i)], ['KO/TKO', yes(/^Will the fight be won by KO/i)], ['Submission', yes(/won by submission/i)]];
     const ou = ms.filter(m => m.sportsMarketType === 'totals').map(m => [m.question.replace('O/U ', 'Over '), pmPrice(m)]).filter(x => x[1] != null && x[1] > 0.06 && x[1] < 0.94);
     const cell = (lbl, p) => p == null ? '' : "<span class='lo'><b>" + lbl + "</b> " + Math.round(p * 100) + "% <small>" + amer(Math.min(Math.max(p, 0.01), 0.99)) + "</small></span>";
+    // two refreshes can overlap while the Polymarket fetch is in flight: re-check after it and keep a single box
+    const boxes = art.querySelectorAll('.lodds'); box = boxes[0] || null; for (let i = 1; i < boxes.length; i++) boxes[i].remove();
     if (!box) { box = document.createElement('div'); box.className = 'lodds'; art.querySelector('header').after(box); }
     const nm = n => n.split(' ').slice(1).join(' ') || n;
     box.innerHTML = "<div class='loh'><span class='chip warn'>Live odds</span><a href='https://polymarket.com/event/" + ev.slug + "' target='_blank' rel='noopener'>Polymarket ↗</a></div>" +
@@ -1245,6 +1289,22 @@ function scoreCards(comp) {
     if (!comps.length) return;
     comps0 = comps;
     const find = f => comps.find(c => { const ns = c.competitors.map(x => last(x.athlete && x.athlete.displayName)); return ns.includes(last(f.a)) && ns.includes(last(f.b)); });
+    // Pre-fight section (odds, lines, tale of the tape, analysts, how it plays out) folds into one collapsible block like Fight stats.
+    // Open before the fight; closes itself once when the fight goes live or ends; after that, the viewer's own open/close sticks.
+    L.fights.forEach(f => {
+      const art = document.getElementById('f-' + f.a.split(' ').pop().toLowerCase()); if (!art) return;
+      let pre = art.querySelector(':scope > details.pref');
+      if (!pre) {
+        const keep = el => el.matches('header, .lodds, .fscore, .rscore, .fstats, .fclip, details.pref, script, style');
+        const move = [...art.children].filter(el => !keep(el)); if (!move.length) return;
+        pre = document.createElement('details'); pre.className = 'pref'; pre.open = true;
+        pre.innerHTML = '<summary>Pre-fight edge</summary>'; move[0].before(pre); move.forEach(el => pre.appendChild(el));
+      } else {   // anything the page added later at the article's end (not live pieces) goes inside too
+        [...art.children].filter(el => el !== pre && !el.matches('header, .lodds, .fscore, .rscore, .fstats, .fclip, script, style') && pre.compareDocumentPosition(el) & 4).forEach(el => pre.appendChild(el));
+      }
+      const c = find(f), stt = c && ((c.status || {}).type || {}).state;
+      if ((stt === 'in' || stt === 'post') && !pre.dataset.auto) { pre.dataset.auto = '1'; pre.open = false; }
+    });
     // Country flags next to each fighter's name (from ESPN), added once
     L.fights.forEach(f => {
       const c = find(f), art = document.getElementById('f-' + f.a.split(' ').pop().toLowerCase()), h3 = art && art.querySelector('h3');

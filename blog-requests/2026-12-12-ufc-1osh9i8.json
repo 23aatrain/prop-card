@@ -1,0 +1,21 @@
+{
+ "requested_at": "2026-12-12T20:47:00.000Z",
+ "id": "ufc-1osh9i8",
+ "sport": "ufc",
+ "page": "ufc.html",
+ "player": "",
+ "bet": "4-leg ML parlay: Pasley ML + Haddon ML + Ewing ML + Pinas ML",
+ "odds": "+182",
+ "book": "FanDuel",
+ "size": "0.35u to win 0.64u (profit boost)",
+ "game": "UFC 335 4-leg parlay · Pasley vs Tafa, Haddon vs Gutierrez, Ewing vs Phillips, Pinas vs Ewert",
+ "legs": [
+  "Quentin Pasley ML -340 (vs Junior Tafa, who missed weight by 15.5 lbs)",
+  "Cody Haddon ML -370 (vs Chris Gutierrez)",
+  "Ethyn Ewing ML -278 (vs Kyler Phillips)",
+  "Damian Pinas ML -1408 (vs short-notice debutant Chris Ewert)"
+ ],
+ "status": "open",
+ "result": "Pending",
+ "why": "All four legs are the edge report's parlay-only picks: SportsLine's Vithlani and Marley on every leg with no analyst on the other side (Zerillo also on Ewing and Pinas). The model gives all four about a 38% chance, so break-even is about +166; FanDuel's profit boost took it from about +139 to +182."
+}

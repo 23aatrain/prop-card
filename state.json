@@ -1,0 +1,990 @@
+{
+ "alerts": [
+  {
+   "key": "2026-12-15|Kennesaw State|Tulsa",
+   "side": "Kennesaw State",
+   "line": 7,
+   "left": 3.5,
+   "est_home": 4.0,
+   "est_away": 0.0,
+   "at": "2026-12-07T21:19+00:00",
+   "result": "void",
+   "void_reason": "Baylor Hayes portal plan reported Dec 1, before the bowl line opened"
+  },
+  {
+   "key": "2027-01-02|Memphis|Louisiana Tech",
+   "side": "Louisiana Tech",
+   "line": -2.5,
+   "left": -5.2,
+   "est_home": 0.0,
+   "est_away": 4.2,
+   "at": "2026-12-09T13:24+00:00",
+   "result": "void",
+   "void_reason": "Marcus Stokes portal plan reported Dec 1, before the bowl line opened; bowl absence unconfirmed"
+  },
+  {
+   "key": "2026-12-26|Virginia|Northwestern",
+   "side": "Virginia",
+   "line": 1.5,
+   "left": 6.9,
+   "est_home": 4.2,
+   "est_away": 0.3,
+   "at": "2026-12-09T21:27+00:00",
+   "result": "void",
+   "void_reason": "Aidan Chiles out since Week 10 (already priced)"
+  },
+  {
+   "key": "2026-12-29|Oklahoma State|Clemson",
+   "side": "Oklahoma State",
+   "line": -2.5,
+   "left": 3.4,
+   "est_home": 4.4,
+   "est_away": 0.0,
+   "at": "2026-12-09T21:27+00:00",
+   "result": "void",
+   "void_reason": "Tait Reynolds out since Nov 14 (already priced)"
+  }
+ ],
+ "paper_1h": {
+  "2026-12-15|Kennesaw State|Tulsa": {
+   "kickoff": "2026-12-15T22:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-16|North Texas|Buffalo": {
+   "kickoff": "2026-12-16T02:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-17|South Alabama|Fresno State": {
+   "kickoff": "2026-12-17T00:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-18|UConn|Florida Atlantic": {
+   "kickoff": "2026-12-18T16:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-18|Cincinnati|Alabama": {
+   "kickoff": "2026-12-18T19:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-19|Indiana|BYU": {
+   "kickoff": "2026-12-19T01:00:00+00:00",
+   "open_1h": 21.5,
+   "line_1h": 21.5,
+   "line_fg": 43.5,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-19|Iowa|Tennessee": {
+   "kickoff": "2026-12-19T17:00:00+00:00",
+   "open_1h": 17.5,
+   "line_1h": 17.5,
+   "line_fg": 37.5,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-19|Boise State|Texas": {
+   "kickoff": "2026-12-19T20:30:00+00:00",
+   "open_1h": 27.5,
+   "line_1h": 27.5,
+   "line_fg": 51.5,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-21|App State|Middle Tennessee": {
+   "kickoff": "2026-12-21T16:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-21|Western Michigan|Texas State": {
+   "kickoff": "2026-12-21T19:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-22|Delaware|Miami (OH)": {
+   "kickoff": "2026-12-22T18:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-22|Toledo|Georgia Southern": {
+   "kickoff": "2026-12-22T22:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-23|Arizona State|Washington": {
+   "kickoff": "2026-12-23T01:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-23|Louisiana|Jacksonville State": {
+   "kickoff": "2026-12-23T19:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-23|UTSA|Air Force": {
+   "kickoff": "2026-12-23T22:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-24|Stanford|Oregon State": {
+   "kickoff": "2026-12-24T00:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-24|Liberty|New Mexico": {
+   "kickoff": "2026-12-24T02:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-24|Wyoming|Tulane": {
+   "kickoff": "2026-12-24T19:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-25|San Diego State|UNLV": {
+   "kickoff": "2026-12-25T00:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-26|Virginia|Northwestern": {
+   "kickoff": "2026-12-26T17:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-26|James Madison|Pittsburgh": {
+   "kickoff": "2026-12-26T19:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-26|Illinois|North Carolina": {
+   "kickoff": "2026-12-26T20:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-26|Marshall|Central Michigan": {
+   "kickoff": "2026-12-26T22:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-27|Minnesota|UCF": {
+   "kickoff": "2026-12-27T00:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-28|Army|Virginia Tech": {
+   "kickoff": "2026-12-28T19:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-28|Duke|Arizona": {
+   "kickoff": "2026-12-28T22:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-29|East Carolina|South Carolina": {
+   "kickoff": "2026-12-29T19:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-29|Oklahoma State|Clemson": {
+   "kickoff": "2026-12-29T22:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-30|Houston|Oregon": {
+   "kickoff": "2026-12-30T02:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-30|Louisville|Auburn": {
+   "kickoff": "2026-12-30T16:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-30|Penn State|Kentucky": {
+   "kickoff": "2026-12-30T20:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-31|Florida|Nebraska": {
+   "kickoff": "2026-12-31T17:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-31|SMU|UCLA": {
+   "kickoff": "2026-12-31T19:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-31|USC|Ole Miss": {
+   "kickoff": "2026-12-31T20:45:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2027-01-01|Baylor|Missouri": {
+   "kickoff": "2027-01-01T00:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2027-01-02|Oklahoma|Wisconsin": {
+   "kickoff": "2027-01-02T17:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2027-01-02|Memphis|Louisiana Tech": {
+   "kickoff": "2027-01-02T20:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2027-01-02|Ohio|North Dakota State": {
+   "kickoff": "2027-01-02T21:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2027-01-03|Iowa State|LSU": {
+   "kickoff": "2027-01-03T00:30:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  },
+  "2026-12-16|Buffalo|North Texas": {
+   "kickoff": "2026-12-16T02:00:00+00:00",
+   "open_1h": null,
+   "line_1h": null,
+   "line_fg": null,
+   "h1": null,
+   "result": null
+  }
+ },
+ "opens": {
+  "2026-12-15|Kennesaw State|Tulsa": -7.5,
+  "2026-12-16|North Texas|Buffalo": 8.5,
+  "2026-12-17|South Alabama|Fresno State": -6.5,
+  "2026-12-18|UConn|Florida Atlantic": 6.5,
+  "2026-12-18|Cincinnati|Alabama": -16.5,
+  "2026-12-19|Indiana|BYU": 2.5,
+  "2026-12-19|Iowa|Tennessee": -6.5,
+  "2026-12-19|Boise State|Texas": -21.5,
+  "2026-12-21|App State|Middle Tennessee": 3.5,
+  "2026-12-21|Western Michigan|Texas State": -6.5,
+  "2026-12-22|Delaware|Miami (OH)": -2.5,
+  "2026-12-22|Toledo|Georgia Southern": -7.5,
+  "2026-12-23|Arizona State|Washington": -3.5,
+  "2026-12-23|Louisiana|Jacksonville State": 1.5,
+  "2026-12-23|UTSA|Air Force": -7.5,
+  "2026-12-24|Stanford|Oregon State": -1.5,
+  "2026-12-24|Liberty|New Mexico": 3.5,
+  "2026-12-24|Wyoming|Tulane": 3.5,
+  "2026-12-25|San Diego State|UNLV": -2.5,
+  "2026-12-26|Virginia|Northwestern": 1.5,
+  "2026-12-26|James Madison|Pittsburgh": 3.5,
+  "2026-12-26|Illinois|North Carolina": -2.5,
+  "2026-12-26|Marshall|Central Michigan": 2.5,
+  "2026-12-27|Minnesota|UCF": -1.5,
+  "2026-12-28|Army|Virginia Tech": -2.5,
+  "2026-12-28|Duke|Arizona": -6.5,
+  "2026-12-29|East Carolina|South Carolina": -12.5,
+  "2026-12-29|Oklahoma State|Clemson": 1.5,
+  "2026-12-30|Houston|Oregon": -4.5,
+  "2026-12-30|Louisville|Auburn": -1.5,
+  "2026-12-30|Penn State|Kentucky": -2.5,
+  "2026-12-31|Florida|Nebraska": 2.5,
+  "2026-12-31|SMU|UCLA": -4.5,
+  "2026-12-31|USC|Ole Miss": 2.5,
+  "2027-01-01|Baylor|Missouri": -7.5,
+  "2027-01-02|Oklahoma|Wisconsin": 5.5,
+  "2027-01-02|Memphis|Louisiana Tech": -3.5,
+  "2027-01-02|Ohio|North Dakota State": -10.5,
+  "2027-01-03|Iowa State|LSU": -7.5,
+  "2026-12-16|Buffalo|North Texas": -8.5
+ },
+ "paper_1h_record": {
+  "under": 0,
+  "over": 0,
+  "push": 0,
+  "units": 0.0
+ },
+ "updated": "2026-12-12T14:47+00:00",
+ "close": {
+  "2026-12-15|Kennesaw State|Tulsa": -6.5,
+  "2026-12-16|North Texas|Buffalo": 11.5,
+  "2026-12-17|South Alabama|Fresno State": -4.5,
+  "2026-12-18|UConn|Florida Atlantic": 2.5,
+  "2026-12-18|Cincinnati|Alabama": -13.5,
+  "2026-12-19|Indiana|BYU": -1.5,
+  "2026-12-19|Iowa|Tennessee": -4.5,
+  "2026-12-19|Boise State|Texas": -20.5,
+  "2026-12-21|App State|Middle Tennessee": 4.5,
+  "2026-12-21|Western Michigan|Texas State": -12.5,
+  "2026-12-22|Delaware|Miami (OH)": 2.5,
+  "2026-12-22|Toledo|Georgia Southern": -7.5,
+  "2026-12-23|Arizona State|Washington": -5,
+  "2026-12-23|Louisiana|Jacksonville State": 2.5,
+  "2026-12-23|UTSA|Air Force": -7.5,
+  "2026-12-24|Stanford|Oregon State": -2.5,
+  "2026-12-24|Liberty|New Mexico": 3,
+  "2026-12-24|Wyoming|Tulane": 2.5,
+  "2026-12-25|San Diego State|UNLV": -2.5,
+  "2026-12-26|Virginia|Northwestern": -1.5,
+  "2026-12-26|James Madison|Pittsburgh": 3.5,
+  "2026-12-26|Illinois|North Carolina": -6.5,
+  "2026-12-26|Marshall|Central Michigan": 2.5,
+  "2026-12-27|Minnesota|UCF": -3.5,
+  "2026-12-28|Army|Virginia Tech": -3.5,
+  "2026-12-28|Duke|Arizona": -4.5,
+  "2026-12-29|East Carolina|South Carolina": -11.5,
+  "2026-12-29|Oklahoma State|Clemson": -2.5,
+  "2026-12-30|Houston|Oregon": -4,
+  "2026-12-30|Louisville|Auburn": -7.5,
+  "2026-12-30|Penn State|Kentucky": -3,
+  "2026-12-31|Florida|Nebraska": 2.5,
+  "2026-12-31|SMU|UCLA": -4.5,
+  "2026-12-31|USC|Ole Miss": 1,
+  "2027-01-01|Baylor|Missouri": -3.5,
+  "2027-01-02|Oklahoma|Wisconsin": 4.5,
+  "2027-01-02|Memphis|Louisiana Tech": 3,
+  "2027-01-02|Ohio|North Dakota State": -10.5,
+  "2027-01-03|Iowa State|LSU": -6.5,
+  "2026-12-16|Buffalo|North Texas": -11.5
+ },
+ "cfp_trends": {
+  "2026-12-19|Boise State|Texas|favorite 7+ (alerted, 1u)": {
+   "trend": "favorite 7+ (alerted, 1u)",
+   "side": "Texas",
+   "line": -20.5
+  }
+ },
+ "alert_record": {
+  "w": 0,
+  "l": 0,
+  "p": 0,
+  "avg_clv": null
+ },
+ "cfp_value_sent": [],
+ "bigfav_sent": [
+  "2026-12-19|Boise State|Texas"
+ ],
+ "absence_points": {
+  "updated": "2026-12-12T14:47+00:00",
+  "n_absences": 98,
+  "games": {
+   "Kennesaw State|Tulsa": {
+    "home": {
+     "est_points": "4.0",
+     "off_share": "0.022",
+     "def_share": "0.0",
+     "qb_out": "1",
+     "counted": "Baylor Hayes",
+     "not_regulars": "",
+     "already_out": ""
+    }
+   },
+   "Buffalo|North Texas": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Chris Jimerson Jr."
+    }
+   },
+   "South Alabama|Fresno State": {
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Jamal Siler",
+     "already_out": ""
+    }
+   },
+   "Cincinnati|Alabama": {
+    "home": {
+     "est_points": "1.0",
+     "off_share": "0.12",
+     "def_share": "0.025",
+     "qb_out": "0",
+     "counted": "Ryan Coleman-Williams, Zabien Brown",
+     "not_regulars": "Josh Ford",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Malachi Henry"
+    }
+   },
+   "App State|Middle Tennessee": {
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Devon Manuel",
+     "already_out": "Alex Mitchell"
+    }
+   },
+   "Delaware|Miami (OH)": {
+    "home": {
+     "est_points": "0.4",
+     "off_share": "0.0",
+     "def_share": "0.084",
+     "qb_out": "0",
+     "counted": "Roosevelt Andrews III",
+     "not_regulars": "David McComb",
+     "already_out": ""
+    }
+   },
+   "Arizona State|Washington": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Julian McMahan",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Omarion Miller, Cutter Boley, Rodney Bimage Jr."
+    }
+   },
+   "UTSA|Air Force": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Liam Szarka",
+     "already_out": "Noah Daniels"
+    }
+   },
+   "Liberty|New Mexico": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Kaden Robnett",
+     "already_out": ""
+    }
+   },
+   "Wyoming|Tulane": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Ryan Mickow",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.3",
+     "off_share": "0.0",
+     "def_share": "0.055",
+     "qb_out": "0",
+     "counted": "Esaia Bogar",
+     "not_regulars": "",
+     "already_out": ""
+    }
+   },
+   "San Diego State|UNLV": {
+    "home": {
+     "est_points": "0.2",
+     "off_share": "0.0",
+     "def_share": "0.042",
+     "qb_out": "0",
+     "counted": "Elias Rudolph",
+     "not_regulars": "",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.9",
+     "off_share": "0.132",
+     "def_share": "0.001",
+     "qb_out": "0",
+     "counted": "Jaylon Hawkins",
+     "not_regulars": "Jackson Ford, Kalan Ellis",
+     "already_out": "Bert Emanuel Jr., Josh Hunter"
+    }
+   },
+   "Virginia|Northwestern": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Aidan Chiles"
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Omillio Agard",
+     "already_out": "Maddox Marcellus"
+    }
+   },
+   "James Madison|Pittsburgh": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Mason Heintschel",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "DJ Fox",
+     "already_out": ""
+    }
+   },
+   "Illinois|North Carolina": {
+    "away": {
+     "est_points": "2.7",
+     "off_share": "0.265",
+     "def_share": "0.169",
+     "qb_out": "0",
+     "counted": "Collin Dixon, Matthew Bailey, Xavier Scott",
+     "not_regulars": "Michael Clayton II",
+     "already_out": "Hudson Clement, Kaden Feagin, Katin Houser"
+    }
+   },
+   "Marshall|Central Michigan": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Angel Flores, Langston Lewis, Korver Demma"
+    }
+   },
+   "Minnesota|UCF": {
+    "home": {
+     "est_points": "0.3",
+     "off_share": "0.0",
+     "def_share": "0.054",
+     "qb_out": "0",
+     "counted": "Antione Jackson",
+     "not_regulars": "",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "3.6",
+     "off_share": "-0.027",
+     "def_share": "0.0",
+     "qb_out": "1",
+     "counted": "Drake Lindsey",
+     "not_regulars": "Ashton Beers",
+     "already_out": ""
+    }
+   },
+   "Army|Virginia Tech": {
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Kyle Kloska",
+     "already_out": ""
+    }
+   },
+   "Duke|Arizona": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Tre Spivey, RJ Mosley",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Luke Mergott"
+    }
+   },
+   "East Carolina|South Carolina": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Matt Fuller, Nyck Harbor, Dylan Stewart"
+    }
+   },
+   "Oklahoma State|Clemson": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Corian Gipson, Champ Thompson, Christopher Vizzina",
+     "already_out": "Tait Reynolds"
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Mose Phillips",
+     "already_out": ""
+    }
+   },
+   "Houston|Oregon": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Dante Moore, Trent Ferguson, Dave Iuli",
+     "already_out": "Teitum Tuioti"
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Carmycah Glass"
+    }
+   },
+   "Louisville|Auburn": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Xavier Atkins",
+     "already_out": "Bryson Washington"
+    },
+    "away": {
+     "est_points": "8.1",
+     "off_share": "0.461",
+     "def_share": "0.204",
+     "qb_out": "1",
+     "counted": "Tre Richardson, Isaac Brown, Lincoln Kienholz, Clev Lubin, Benjamin Perry, Tayon Holloway",
+     "not_regulars": "Eryx Daugherty",
+     "already_out": "Jaleel Skinner"
+    }
+   },
+   "Penn State|Kentucky": {
+    "away": {
+     "est_points": "0.5",
+     "off_share": "0.067",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "Andrew Rappleyea",
+     "not_regulars": "",
+     "already_out": ""
+    }
+   },
+   "Florida|Nebraska": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Jahsear Whittington, Andrew Marshall"
+    }
+   },
+   "SMU|UCLA": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Nico Iamaleava, Mikey Matthews, LaRue Zamorano III, Malaki Soliai-Tui",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Jimmy Wyrick"
+    }
+   },
+   "USC|Ole Miss": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "",
+     "already_out": "Makhi Frazier, Kewan Lacy"
+    },
+    "away": {
+     "est_points": "0.3",
+     "off_share": "0.0",
+     "def_share": "0.067",
+     "qb_out": "0",
+     "counted": "Jide Abasiri, Marcelles Williams",
+     "not_regulars": "Hayden Treter",
+     "already_out": ""
+    }
+   },
+   "Baylor|Missouri": {
+    "home": {
+     "est_points": "3.8",
+     "off_share": "0.005",
+     "def_share": "0.0",
+     "qb_out": "1",
+     "counted": "Austin Simmons",
+     "not_regulars": "",
+     "already_out": "Langden Kitchen"
+    },
+    "away": {
+     "est_points": "4.1",
+     "off_share": "0.041",
+     "def_share": "0.0",
+     "qb_out": "1",
+     "counted": "DJ Lagway",
+     "not_regulars": "",
+     "already_out": ""
+    }
+   },
+   "Oklahoma|Wisconsin": {
+    "home": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Kevin Heywood",
+     "already_out": "Matthew Jung"
+    }
+   },
+   "Memphis|Louisiana Tech": {
+    "away": {
+     "est_points": "4.2",
+     "off_share": "0.061",
+     "def_share": "0.001",
+     "qb_out": "1",
+     "counted": "Marcus Stokes",
+     "not_regulars": "",
+     "already_out": ""
+    }
+   },
+   "Iowa State|LSU": {
+    "home": {
+     "est_points": "0.7",
+     "off_share": "0.1",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "Trey'Dez Green",
+     "not_regulars": "Aidan Anding, Charles Ross, Phillip Wright III, Whit Weeks, Jayce Brown",
+     "already_out": ""
+    },
+    "away": {
+     "est_points": "0.0",
+     "off_share": "0.0",
+     "def_share": "0.0",
+     "qb_out": "0",
+     "counted": "",
+     "not_regulars": "Cody Jackson, Dominic Overby",
+     "already_out": ""
+    }
+   }
+  }
+ },
+ "open_at": {
+  "2026-12-15|Kennesaw State|Tulsa": "2026-12-06T17:00:00+00:00",
+  "2026-12-16|Buffalo|North Texas": "2026-12-06T17:00:00+00:00",
+  "2026-12-17|South Alabama|Fresno State": "2026-12-06T17:00:00+00:00",
+  "2026-12-18|UConn|Florida Atlantic": "2026-12-06T17:00:00+00:00",
+  "2026-12-18|Cincinnati|Alabama": "2026-12-06T17:00:00+00:00",
+  "2026-12-19|Indiana|BYU": "2026-12-06T17:00:00+00:00",
+  "2026-12-19|Iowa|Tennessee": "2026-12-06T17:00:00+00:00",
+  "2026-12-19|Boise State|Texas": "2026-12-06T17:00:00+00:00",
+  "2026-12-21|App State|Middle Tennessee": "2026-12-06T17:00:00+00:00",
+  "2026-12-21|Western Michigan|Texas State": "2026-12-06T17:00:00+00:00",
+  "2026-12-22|Delaware|Miami (OH)": "2026-12-06T17:00:00+00:00",
+  "2026-12-22|Toledo|Georgia Southern": "2026-12-06T17:00:00+00:00",
+  "2026-12-23|Arizona State|Washington": "2026-12-06T17:00:00+00:00",
+  "2026-12-23|Louisiana|Jacksonville State": "2026-12-06T17:00:00+00:00",
+  "2026-12-23|UTSA|Air Force": "2026-12-06T17:00:00+00:00",
+  "2026-12-24|Stanford|Oregon State": "2026-12-06T17:00:00+00:00",
+  "2026-12-24|Liberty|New Mexico": "2026-12-06T17:00:00+00:00",
+  "2026-12-24|Wyoming|Tulane": "2026-12-06T17:00:00+00:00",
+  "2026-12-25|San Diego State|UNLV": "2026-12-06T17:00:00+00:00",
+  "2026-12-26|Virginia|Northwestern": "2026-12-06T17:00:00+00:00",
+  "2026-12-26|James Madison|Pittsburgh": "2026-12-06T17:00:00+00:00",
+  "2026-12-26|Illinois|North Carolina": "2026-12-06T17:00:00+00:00",
+  "2026-12-26|Marshall|Central Michigan": "2026-12-06T17:00:00+00:00",
+  "2026-12-27|Minnesota|UCF": "2026-12-06T17:00:00+00:00",
+  "2026-12-28|Army|Virginia Tech": "2026-12-06T17:00:00+00:00",
+  "2026-12-28|Duke|Arizona": "2026-12-06T17:00:00+00:00",
+  "2026-12-29|East Carolina|South Carolina": "2026-12-06T17:00:00+00:00",
+  "2026-12-29|Oklahoma State|Clemson": "2026-12-06T17:00:00+00:00",
+  "2026-12-30|Houston|Oregon": "2026-12-06T17:00:00+00:00",
+  "2026-12-30|Louisville|Auburn": "2026-12-06T17:00:00+00:00",
+  "2026-12-30|Penn State|Kentucky": "2026-12-06T17:00:00+00:00",
+  "2026-12-31|Florida|Nebraska": "2026-12-06T17:00:00+00:00",
+  "2026-12-31|SMU|UCLA": "2026-12-06T17:00:00+00:00",
+  "2026-12-31|USC|Ole Miss": "2026-12-06T17:00:00+00:00",
+  "2027-01-01|Baylor|Missouri": "2026-12-06T17:00:00+00:00",
+  "2027-01-02|Oklahoma|Wisconsin": "2026-12-06T17:00:00+00:00",
+  "2027-01-02|Memphis|Louisiana Tech": "2026-12-06T17:00:00+00:00",
+  "2027-01-02|Ohio|North Dakota State": "2026-12-06T17:00:00+00:00",
+  "2027-01-03|Iowa State|LSU": "2026-12-06T17:00:00+00:00"
+ }
+}

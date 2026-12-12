@@ -216,9 +216,9 @@
    ],
    "home_out": [],
    "model_total": 140.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 136.5,
+   "final": 153.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|Missouri State|Tarleton State",
@@ -441,12 +441,48 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-14|Queens University|Sacred Heart",
+   "date": "2026-12-14",
+   "start": "2026-12-14T11:00:00-05:00",
+   "away": "Queens University",
+   "home": "Sacred Heart",
+   "miss_val": 0.33,
+   "away_out": [],
+   "home_out": [
+    "Jaylen Robinson",
+    "Jojo Wallace"
+   ],
+   "model_total": 176.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-14|Charleston|Belmont",
+   "date": "2026-12-14",
+   "start": "2026-12-14T19:30:00-05:00",
+   "away": "Charleston",
+   "home": "Belmont",
+   "miss_val": 0.401,
+   "away_out": [
+    "Eli Ellis"
+   ],
+   "home_out": [
+    "Eoin Dillon",
+    "Jack Smiley"
+   ],
+   "model_total": 154.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 4,
+  "w": 5,
   "l": 7,
   "p": 0,
-  "open": 13
+  "open": 14
  }
 }

@@ -110,7 +110,7 @@ details.wk>.wkb{padding:0 10px 10px}
   <section class="card" id="p-mine">
     <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
     <div id="yWeeks"><p class="hint">Loading your bet history…</p></div>
-    <p class="hint" style="margin-top:8px">Graded weeks move here after Monday night. This week's bets are on the <a href="nfl.html">NFL bet card</a>.</p>
+    <p class="hint" style="margin-top:8px">Bets show up here as soon as they're graded (this week's are also on the <a href="nfl.html">NFL bet card</a>).</p>
   </section>
   <section class="card" id="p-model" hidden>
     <p class="hint" style="margin-bottom:8px">Every A and B spread bet from the NFL team grades model, logged when the model ran, with how it finished. Margin = the bet side's final margin against the line.</p>
@@ -145,6 +145,20 @@ function parseCSV(t){ const rows=[]; let r=[], f='', q=false; for (let i=0;i<t.l
 // The same published sheet the NFL bet card reads ("NFL Card feed (props + StackLine)"), Props History tab.
 const PUB = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFDjXnJ_DHrTGWyx9-s4oyjqhQHyQ2ZCoBw_Iwkm2ZP2RylC5r2nt_t9eIWGHy7rTfx0FFplBZOcb2/pub";
 const HISTORY_URL = PUB + "?gid=1001&single=true&output=csv";
+// Dec 11 2026 (Aidan): bets graded mid-week (e.g. Thursday night's, graded Friday morning) count right away. They stay on the
+// Props tab (this week's card) until the Tuesday run moves them to Props History; until then they are added here from the
+// Props tab, skipping any already in history, with units worked out from the stake (1 unit = $100) and the odds.
+const FEED_URL = PUB + "?gid=0&single=true&output=csv";
+const betKeyH = r => [r.date, r.player, r.side, r.line, r.stat].map(x => String(x || '').trim().toLowerCase()).join('|');
+function fromFeed(feed, hist){
+  const have = new Set(hist.map(betKeyH)), wk = (feed.find(r => r.week) || {}).week || '';
+  return feed.filter(r => r.player && /^(win|loss|push|void)$/i.test(r.result || '') && !have.has(betKeyH(r))).map(r => {
+    const st = num(r.stake), o = num(r.odds), m = mult(o), res = r.result.toLowerCase();
+    const u = st == null ? null : res === 'win' ? (m ? +(st / 100 * m).toFixed(2) : null) : res === 'loss' ? -(st / 100) : 0;
+    return { date: r.date, week: r.week || wk, player: r.player, team: r.team, side: r.side, line: r.line, stat: r.stat, game: r.game,
+      odds: r.odds, book: r.book, actual: '', result: r.result.charAt(0).toUpperCase() + r.result.slice(1).toLowerCase(), units: u == null ? '' : String(u) };
+  });
+}
 const num = v => v === '' || v == null || isNaN(+v) ? null : +v;
 const sgn = v => v > 0 ? '+' + v : String(v);
 const fu = u => (u > 0.0001 ? '+' : u < -0.0001 ? '−' : '') + Math.abs(u).toFixed(2) + 'u';
@@ -207,8 +221,9 @@ async function init(){
   let rows;
   try { rows = parseCSV(await (await fetch(HISTORY_URL + '&t=' + Date.now(), { cache: 'no-store' })).text()).filter(r => r.player && r.result && r.result !== 'Pending'); }
   catch (e) { $('#yWeeks').innerHTML = '<p class="hint">Could not load your bet history right now. Refresh in a minute.</p>'; return; }
+  try { rows = rows.concat(fromFeed(parseCSV(await (await fetch(FEED_URL + '&t=' + Date.now(), { cache: 'no-store' })).text()), rows)); } catch (e) {}
   const Y = rows.map(shape);
-  if (!Y.length){ $('#yWeeks').innerHTML = '<p class="hint">Graded weeks show up here after Monday night.</p>'; return; }
+  if (!Y.length){ $('#yWeeks').innerHTML = '<p class="hint">Graded bets show up here as soon as they are graded.</p>'; return; }
   const g = Y.filter(r => /win|loss|push/i.test(r.result)), rec = record(g);
   const pl = Y.reduce((s,r) => s + (r.pl || 0), 0), staked = g.reduce((s,r) => s + (r.risk || 0), 0);
   const byType = {}; g.forEach(r => (byType[r.type] = byType[r.type] || []).push(r));

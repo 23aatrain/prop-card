@@ -473,7 +473,7 @@ def main(sp, op):
         text = (f"**CBB bet ({head}): {side} {L(side_line)}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                 + edge_txt
                 + f"(mine {L(m['mine_line'])}, TR {L(m['tv_line']) if m.get('tv_line') is not None else '-'}).\n"
-                + ((f"Sat out last game (model line moved {abs(m.get('miss_adj') or 0):.1f} pts for it): "
+                + ((f"Sat out last game (not in the model line since Dec 11 2026; check injury news): "
                     + '; '.join(f"{t}: {', '.join(n)}" for t, n in ((m['away'], m.get('away_out') or []), (m['home'], m.get('home_out') or [])) if n) + ".\n")
                    if (m.get('away_out') or m.get('home_out')) else '')
                 + fade_txt + site_txt + "\n"

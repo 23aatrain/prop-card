@@ -6,8 +6,8 @@ Reads nfl-data/pregame.json (written by the NFL props pre-game check before each
   - player props marked "bet" or "profitable" (analysts up on that prop type, priced -150 or better, backtested markets only)
   - game lines (spread / moneyline) and other props whose grade has a positive edge; never game totals or team totals (not bet,
     Nov 26 2026), never anytime TD, never over the -150 limit.
-  - Aidan, Dec 10 2026: also plays in a "No backtested edge" market when the model edge is positive and a (profitable) analyst
-    is on it. Those are tagged "No backtested edge" in the message so they read apart from backtested plays. Anytime TD stays out.
+  - Aidan, Dec 12 2026: only plays with a positive backtested edge are sent. Anything the board marks "No backtested edge"
+    (no_bt) is never posted, even with a positive model edge and an analyst on it (undoes the Dec 10 2026 change).
 Dec 10 2026 (Aidan: "make sure bets in pregame board lines are up to date"): player props are re-priced live before each alert
 (Action Network odds at his books + Novig, at the lines the model graded, -150 or better) and only sent while the edge at the
 current price is still positive; the message shows the current price. Game lines use the board's prices. Units / odds only, no dollars.
@@ -162,20 +162,15 @@ def is_td(x):
     return bool(g.get('td_bt')) or str(b.get('stat', '')) in ('Anytime TD', 'Touchdowns') or 'anytime' in str(x.get('stat', '')).lower()
 
 
-def good_x(x):   # the board's goodX at the board's built prices, but no-backtest markets allowed (Dec 10 2026)
+def good_x(x):   # the board's goodX at the board's built prices; backtested markets only (Dec 12 2026)
     g = x.get('grade') or {}
-    if x.get('market') in ('total', 'teamtotal') or is_td(x) or g.get('over_limit'): return False
+    if x.get('market') in ('total', 'teamtotal') or is_td(x) or g.get('over_limit') or g.get('no_bt'): return False
     return g.get('edge') is not None and g['edge'] > 0
 
 
-NOBT = '\n⚠️ No backtested edge (market lost or was flat in the every-prop backtest)'
-
-
-def prop_ok(p):
-    if not p.get('price_ok', True) or not p.get('experts') or is_td(p): return False
-    if p.get('status') in ('bet', 'profitable'): return True
-    e = (p.get('best') or {}).get('edge')
-    return bool(p.get('no_bt')) and e is not None and e > 0
+def prop_ok(p):   # backtested markets only: the board's "bet" / "profitable" props, never no_bt (Dec 12 2026)
+    if not p.get('price_ok', True) or not p.get('experts') or is_td(p) or p.get('no_bt'): return False
+    return p.get('status') in ('bet', 'profitable')
 
 
 def plays(g, live=None):
@@ -197,7 +192,6 @@ def plays(g, live=None):
         if b.get('edge') is not None: txt += f", edge {b['edge'] * 100:.1f}%"
         if p.get('model_proj') is not None: txt += f", model {p['model_proj']:g}"
         if ex: txt += f". Analysts: {ex}"
-        if p.get('status') not in ('bet', 'profitable'): txt += NOBT
         out.append((f"prop|{p['player']}|{p.get('stat')}|{p.get('side')}", txt))
     seen = set()
     for l in g.get('lines') or []:
@@ -211,7 +205,6 @@ def plays(g, live=None):
         txt = f"**{l.get('play')}** {odds_txt(gr.get('odds', l.get('odds')))}, edge {gr['edge'] * 100:.1f}%"
         if l.get('tier'): txt += f" (model grade {l['tier']})"
         txt += f". With it: {', '.join(who)}"
-        if gr.get('no_bt'): txt += NOBT
         out.append((k, txt))
     for o in g.get('other_props') or []:
         if not good_x(o): continue
@@ -220,8 +213,7 @@ def plays(g, live=None):
         seen.add(k)
         gr = o['grade']
         if not o.get('expert'): continue
-        out.append((k, f"**{o.get('play')}** {odds_txt(gr.get('odds', o.get('odds')))}, edge {gr['edge'] * 100:.1f}%. Analyst: {o.get('expert', '')}"
-                       + (NOBT if gr.get('no_bt') else '')))
+        out.append((k, f"**{o.get('play')}** {odds_txt(gr.get('odds', o.get('odds')))}, edge {gr['edge'] * 100:.1f}%. Analyst: {o.get('expert', '')}"))
     return out
 
 

@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 06:37:11 PM ET",
+ "updated": "Dec 12 06:37:53 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -154,9 +154,9 @@
   "John Yannis": {
    "1": {
     "a": {
-     "sig": 19.0,
-     "sigatt": 42.0,
-     "tot": 19.0,
+     "sig": 18.0,
+     "sigatt": 39.0,
+     "tot": 18.0,
      "head": 3.0,
      "kd": 0,
      "td": 0,
@@ -167,8 +167,8 @@
     "b": {
      "sig": 14.0,
      "sigatt": 28.0,
-     "tot": 14.0,
-     "head": 7.0,
+     "tot": 13.0,
+     "head": 6.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -178,10 +178,10 @@
    },
    "2": {
     "a": {
-     "sig": 45.0,
-     "sigatt": 78.0,
-     "tot": 51.0,
-     "head": 35.0,
+     "sig": 42.0,
+     "sigatt": 73.0,
+     "tot": 48.0,
+     "head": 31.0,
      "kd": 2.0,
      "td": 1.0,
      "tdatt": 1.0,
@@ -190,9 +190,9 @@
     },
     "b": {
      "sig": 29.0,
-     "sigatt": 57.0,
-     "tot": 31.0,
-     "head": 15.0,
+     "sigatt": 56.0,
+     "tot": 30.0,
+     "head": 13.0,
      "kd": 0,
      "td": 0,
      "tdatt": 1.0,
@@ -202,10 +202,10 @@
    },
    "3": {
     "a": {
-     "sig": 47.0,
-     "sigatt": 81.0,
-     "tot": 47.0,
-     "head": 35.0,
+     "sig": 43.0,
+     "sigatt": 76.0,
+     "tot": 43.0,
+     "head": 31.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -213,10 +213,10 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 41.0,
-     "sigatt": 84.0,
-     "tot": 41.0,
-     "head": 20.0,
+     "sig": 40.0,
+     "sigatt": 83.0,
+     "tot": 40.0,
+     "head": 17.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -450,7 +450,31 @@
      "ctrl": 0.25
     }
    },
-   "_final_at": 1797118630.9894338
+   "_final_at": 1797118630.9894338,
+   "_final": {
+    "a": {
+     "sig": 103.0,
+     "sigatt": 188.0,
+     "tot": 109.0,
+     "head": 65.0,
+     "kd": 2.0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.4
+    },
+    "b": {
+     "sig": 83.0,
+     "sigatt": 167.0,
+     "tot": 83.0,
+     "head": 36.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.25
+    }
+   }
   },
   "Jacqueline Cavalcanti": {}
  }

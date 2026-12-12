@@ -693,8 +693,12 @@ function render() {
     if (b.card && b.card !== lastCard) { slips.append(h('div', 'card-h', b.card)); lastCard = b.card; }
     const a = h('article', 'slip');
     const gb = gradeBet(b), ftl = slipTime(gb);
-    const gh = h('div', 'game'); gh.append(h('span', null, b.fight || ''), h('span', 'ftime', ftl || when(feed.date, b.time)));
-    const pr = h('div', 'price'); pr.append(h('span', 'odds', b.odds || ''));
+    // Dec 12 2026: a parlay across fights shows "4-leg parlay" in its header instead of every fight joined together;
+    // odds keep their sign even when the sheet stores +239 as the number 239.
+    const nLegs = legsOf(b).length, fightTxt = nLegs > 1 ? nLegs + '-leg parlay · ' + nLegs + ' fights' : (b.fight || '');
+    const gh = h('div', 'game'); gh.append(h('span', null, fightTxt), h('span', 'ftime', ftl || when(feed.date, b.time)));
+    const oddsTxt = /^\d+(\.\d+)?$/.test(String(b.odds || '').trim()) ? '+' + String(b.odds).trim() : (b.odds || '');
+    const pr = h('div', 'price'); pr.append(h('span', 'odds', oddsTxt));
     if (b.book) pr.append(h('small', null, b.book));
     if (b.units) pr.append(h('small', null, b.units + 'u'));
     const why = h('div', 'why');

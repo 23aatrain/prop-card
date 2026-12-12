@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 05:20:32 PM ET",
+ "updated": "Dec 12 05:23:38 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -14,13 +14,13 @@
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.35
+     "ctrl": 0.37
     },
     "b": {
-     "sig": 33.0,
-     "sigatt": 77.0,
-     "tot": 33.0,
-     "head": 22.0,
+     "sig": 35.0,
+     "sigatt": 79.0,
+     "tot": 35.0,
+     "head": 23.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 3.0,
@@ -42,13 +42,13 @@
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.35
+     "ctrl": 0.37
     },
     "b": {
-     "sig": 33.0,
-     "sigatt": 77.0,
-     "tot": 33.0,
-     "head": 22.0,
+     "sig": 35.0,
+     "sigatt": 79.0,
+     "tot": 35.0,
+     "head": 23.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 3.0,

@@ -110,6 +110,25 @@ html{scroll-padding-top:20px}
 @media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
 /* Future edges on a PC (Aidan, Nov 30 2026: "make it wider on pc so I don't need to scroll") */
 @media(min-width:1000px){#edges .wrap{max-width:min(1680px,100%)}#edges th,#edges td{white-space:normal;vertical-align:top}#edges td:first-child{min-width:84px}}
+/* Future edges column alignment (Aidan, Dec 11 2026: "make the columns for future bets look more aligned"): fixed column widths,
+   short number columns centered under their headers, headers on one line, every cell centered vertically in its row. */
+@media(min-width:1000px){#edges table.stack{table-layout:fixed;width:100%;min-width:1180px}
+#edges table.stack th{white-space:nowrap;vertical-align:bottom}
+#edges table.stack td{vertical-align:middle}
+#edges table.stack th:nth-child(1){width:118px}
+#edges table.stack th:nth-child(2){width:19%}
+#edges table.stack th:nth-child(3){width:12%}
+#edges table.stack th:nth-child(4){width:16%}
+#edges table.stack th:nth-child(5){width:64px}
+#edges table.stack th:nth-child(6){width:60px}
+#edges table.stack th:nth-child(7){width:78px}
+#edges table.stack th:nth-child(8){width:88px}
+#edges table.stack th:nth-child(9){width:108px}
+#edges table.stack th:nth-child(10){width:11%}
+#edges table.stack th:nth-child(11){width:200px}
+#edges table.stack :is(th,td):nth-child(n+5):nth-child(-n+9){text-align:center}
+#edges table.stack td:nth-child(9){white-space:nowrap}
+#edges table.stack td[colspan]{text-align:left}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13px}th,td{padding:7px 6px}.hide-s{display:none}.rows .row{grid-template-columns:44px minmax(0,1fr) 56px 60px}}
 @media(prefers-reduced-motion:no-preference){.fill{transition:width .5s}}
 html[data-view=grades] :is(#edges,#slate,#backtest,#analysts,#method){display:none}

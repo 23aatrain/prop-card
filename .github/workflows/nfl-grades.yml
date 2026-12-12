@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:            # Aidan sets a player's status by hand from the Injuries tab (a small file in overrides/): rerun right away
     branches: [main]
-    paths: ['nfl-data/madden/overrides/**', 'nfl-data/madden/status_overrides.csv']
+    paths: ['nfl-data/madden/overrides/**', 'nfl-data/madden/status_overrides.csv', 'nfl-data/madden/nfl_weekly.py']   # and when the model itself changes
 permissions:
   contents: write
 concurrency:

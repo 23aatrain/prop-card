@@ -172,6 +172,11 @@ for t,L in tgl.items():
             ou=MCUR.get(pid,ol) if gid in UPC else ol       # latest EA rating for the upcoming week only
             prow.append((gid,t,s,pid,pinfo.get(pid),c,p,baked,c*p-baked,kk,ol,ou))
 PP=pd.DataFrame(prow,columns=['game_id','team','season','pid','grp','c','p','baked','contrib','status','ovr_launch','ovr'])
+# Dec 11 2026 (Aidan: "remove the player returning from injury effect on spreads ... or player sitting out last game"): a player
+# only counts against his team when he is expected to miss more than recent results already contain. No team gets points
+# for a player coming back (or for one who sat out recently and is now expected to play). NFL_INJ_RETURN=1 restores the old way.
+NO_RETURN=os.environ.get('NFL_INJ_RETURN','0')!='1'
+if NO_RETURN:PP['contrib']=PP.contrib.clip(upper=0)
 _st=(PP.c>=0.5)&(PP.season>=2015)&PP.pid.notna()
 MNORM=float((PP.ovr_launch[_st]-MBASE).clip(lower=0).mean())      # average regular starter's rating above 62
 PP['w']=1. if FLAT else (PP.ovr-MBASE).clip(lower=0)/MNORM

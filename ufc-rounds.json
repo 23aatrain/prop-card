@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 05:34:44 PM ET",
+ "updated": "Dec 12 05:55:39 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -74,6 +74,32 @@
      "tdatt": 1.0,
      "sub": 0,
      "ctrl": 2.87
+    }
+   }
+  },
+  "Angela Hill": {
+   "1": {
+    "a": {
+     "sig": 34.0,
+     "sigatt": 62.0,
+     "tot": 43.0,
+     "head": 29.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 1.1
+    },
+    "b": {
+     "sig": 29.0,
+     "sigatt": 77.0,
+     "tot": 40.0,
+     "head": 11.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0
     }
    }
   }
@@ -150,6 +176,33 @@
      "tdatt": 4.0,
      "sub": 0,
      "ctrl": 7.57
+    }
+   },
+   "_final_at": 1797116139.2927785
+  },
+  "Angela Hill": {
+   "1": {
+    "a": {
+     "sig": 34.0,
+     "sigatt": 62.0,
+     "tot": 43.0,
+     "head": 29.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 1.1
+    },
+    "b": {
+     "sig": 29.0,
+     "sigatt": 77.0,
+     "tot": 40.0,
+     "head": 11.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
     }
    }
   }

@@ -1,705 +1,705 @@
 {
-  "note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries.",
-  "absences": [
-    {
-      "team": "Alabama",
-      "player": "Ryan Coleman-Williams",
-      "reason": "draft opt-out",
-      "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
-      "first_seen": "2026-12-07T16:34:00Z"
-    },
-    {
-      "team": "Alabama",
-      "player": "Zabien Brown",
-      "reason": "opt-out (reason not given)",
-      "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
-      "first_seen": "2026-12-07T16:34:00Z"
-    },
-    {
-      "team": "Oregon",
-      "player": "Dante Moore",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "LSU",
-      "player": "Aidan Anding",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "LSU",
-      "player": "Charles Ross",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Iowa State",
-      "player": "Cody Jackson",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Iowa State",
-      "player": "Dominic Overby",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "LSU",
-      "player": "Phillip Wright III",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Louisville",
-      "player": "Tre Richardson",
-      "reason": "draft opt-out",
-      "source": "https://www.rotowire.com/cfootball/headlines/tre-richardson-injury-sitting-out-bowl-game-242767",
-      "first_seen": "2026-11-30T12:00:00Z",
-      "note": "declared for the 2027 NFL Draft Nov 30 (247Sports, https://247sports.com/college/louisville/article/louisville-wr-tre-richardson-declares-for-2027-nfl-draft-293675895/, per Top Tier tracker; no time found); bowl absence reported Dec 7 by On3"
-    },
-    {
-      "team": "Tulsa",
-      "player": "Baylor Hayes",
-      "reason": "transfer portal",
-      "source": "https://www.rotowire.com/cfootball/headlines/baylor-hayes-news-wont-play-in-bowl-game-242772",
-      "first_seen": "2026-12-01T17:00:00Z",
-      "note": "portal plan first reported Dec 1 (ESPN via Heavy, https://heavy.com/sports/college-football/tulsa-qb-baylor-hayes-makes-major-transfer-decision/); bowl absence confirmed Dec 7"
-    },
-    {
-      "team": "Louisville",
-      "player": "Jaleel Skinner",
-      "reason": "opt-out (reason not given)",
-      "source": "https://www.rotowire.com/cfootball/headlines/jaleel-skinner-injury-wont-play-in-bowl-game-242768",
-      "first_seen": "2026-12-07T00:00:00Z"
-    },
-    {
-      "team": "South Carolina",
-      "player": "Nyck Harbor",
-      "reason": "injury",
-      "source": "https://www.rotowire.com/cfootball/headlines/nyck-harbor-injury-sitting-out-bowl-game-future-plans-unclear-242761",
-      "first_seen": "2026-12-07T00:00:00Z"
-    },
-    {
-      "team": "Illinois",
-      "player": "Kaden Feagin",
-      "reason": "injury",
-      "source": "https://www.rotowire.com/cfootball/headlines/kaden-feagin-injury-undergoes-surgery-242744",
-      "first_seen": "2026-12-06T00:00:00Z"
-    },
-    {
-      "team": "Oregon",
-      "player": "Trent Ferguson",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Oregon",
-      "player": "Teitum Tuioti",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Alabama",
-      "player": "Josh Ford",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Louisville",
-      "player": "Isaac Brown",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Washington",
-      "player": "Julian McMahan",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Nebraska",
-      "player": "Andrew Marshall",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Nebraska",
-      "player": "Jahsear Whittington",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Clemson",
-      "player": "Corian Gipson",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Clemson",
-      "player": "Tait Reynolds",
-      "reason": "injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-06T23:00:00Z"
-    },
-    {
-      "team": "Minnesota",
-      "player": "Drake Lindsey",
-      "reason": "transfer portal",
-      "source": "https://www.mprnews.org/story/2026/12/01/minnesota-quarterback-drake-lindsey-enters-the-transfer-portal-after-disappointing-season",
-      "first_seen": "2026-12-01T15:35:00Z"
-    },
-    {
-      "team": "Penn State",
-      "player": "Andrew Rappleyea",
-      "reason": "draft opt-out",
-      "source": "https://sports.yahoo.com/college-football/articles/penn-state-football-opt-tracker-224434334.html",
-      "first_seen": "2026-12-07T22:44:00Z"
-    },
-    {
-      "team": "Missouri",
-      "player": "Austin Simmons",
-      "reason": "draft opt-out",
-      "source": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
-      "first_seen": "2026-12-07T22:57:00Z"
-    },
-    {
-      "team": "Louisville",
-      "player": "Lincoln Kienholz",
-      "reason": "injury",
-      "source": "https://www.rotowire.com/cfootball/headlines/lincoln-kienholz-injury-will-miss-gator-bowl-242765",
-      "first_seen": "2026-12-08T02:20:00Z"
-    },
-    {
-      "team": "South Carolina",
-      "player": "Matt Fuller",
-      "reason": "not expected to play (coach)",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-07T22:54:00Z"
-    },
-    {
-      "team": "Arizona State",
-      "player": "Omarion Miller",
-      "reason": "out (coach, reason not given)",
-      "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/omarion-miller-independence-bowl-washington",
-      "first_seen": "2026-12-07T23:11:06Z"
-    },
-    {
-      "team": "LSU",
-      "player": "Whit Weeks",
-      "reason": "draft opt-out",
-      "source": "https://www.tigerrag.com/lsu-favorite-son-whit-weeks-will-enter-2027-nfl-draft-but-plans-to-bleed-purple-and-gold-forever/",
-      "first_seen": "2026-12-06T20:51:23Z"
-    },
-    {
-      "team": "Wyoming",
-      "player": "Esaia Bogar",
-      "reason": "transfer portal",
-      "source": "https://kgab.com/ixp/1004/p/esaia-bogar-wyoming-football-transfer-portal/",
-      "first_seen": "2026-12-03T00:00:00Z"
-    },
-    {
-      "team": "Auburn",
-      "player": "Bryson Washington",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/auburn-running-back-enters-transfer-194057100.html",
-      "first_seen": "2026-12-03T19:40:00Z"
-    },
-    {
-      "team": "Louisville",
-      "player": "Clev Lubin",
-      "reason": "opt-out (reason not given)",
-      "source": "https://www.rotoballer.com/player-news/lincoln-kienholz-among-louisville-players-skipping-bowl-game/2015280",
-      "first_seen": "2026-12-07T20:32:00Z"
-    },
-    {
-      "team": "Memphis",
-      "player": "Marcus Stokes",
-      "reason": "transfer portal",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-01T22:15:00Z",
-      "note": "portal plan first reported Dec 1 (https://heavy.com/sports/college-football/memphis-tigers-qb-marcus-stokes-transfer-decision/); no report yet that he will miss the bowl"
-    },
-    {
-      "team": "Miami (OH)",
-      "player": "Roosevelt Andrews III",
-      "reason": "transfer portal",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-08T20:57:00Z"
-    },
-    {
-      "team": "UNLV",
-      "player": "Elias Rudolph",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Cincinnati",
-      "player": "Malachi Henry",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "App State",
-      "player": "Alex Mitchell",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "App State",
-      "player": "Devon Manuel",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Illinois",
-      "player": "Hudson Clement",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Minnesota",
-      "player": "Ashton Beers",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Virginia",
-      "player": "Maddox Marcellus",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Virginia",
-      "player": "Omillio Agard",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Duke",
-      "player": "Luke Mergott",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Clemson",
-      "player": "Champ Thompson",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Houston",
-      "player": "Carmycah Glass",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Wisconsin",
-      "player": "Kevin Heywood",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Wisconsin",
-      "player": "Matthew Jung",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "USC",
-      "player": "Hayden Treter",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Missouri",
-      "player": "Langden Kitchen",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Oregon",
-      "player": "Dave Iuli",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Ole Miss",
-      "player": "Kewan Lacy",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "UCLA",
-      "player": "Nico Iamaleava",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "SMU",
-      "player": "Jimmy Wyrick",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Tulane",
-      "player": "Ryan Mickow",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "San Diego State",
-      "player": "Josh Hunter",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "San Diego State",
-      "player": "Bert Emanuel Jr.",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "James Madison",
-      "player": "DJ Fox",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Central Michigan",
-      "player": "Angel Flores",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Central Michigan",
-      "player": "Langston Lewis",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Central Michigan",
-      "player": "Korver Demma",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Army",
-      "player": "Kyle Kloska",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Arizona State",
-      "player": "Rodney Bimage",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Air Force",
-      "player": "Noah Daniels",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "New Mexico",
-      "player": "Kaden Robnett",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Oklahoma State",
-      "player": "Mose Phillips",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "South Alabama",
-      "player": "Jamal Siler",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Miami (OH)",
-      "player": "David McComb",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "UCF",
-      "player": "Antione Jackson",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Northwestern",
-      "player": "Aidan Chiles",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-12-09T17:00:00Z"
-    },
-    {
-      "team": "Illinois",
-      "player": "Matthew Bailey",
-      "reason": "draft opt-out",
-      "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
-      "first_seen": "2026-12-09T22:26:26Z",
-      "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl"
-    },
-    {
-      "team": "Illinois",
-      "player": "Xavier Scott",
-      "reason": "opt-out (foot issue)",
-      "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
-      "first_seen": "2026-12-09T22:26:26Z",
-      "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl with a foot issue"
-    },
-    {
-      "team": "Illinois",
-      "player": "Katin Houser",
-      "reason": "injury",
-      "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
-      "first_seen": "2026-10-11T01:11:33Z",
-      "note": "bowl absence (hand fracture) reported Dec 9; first_seen = first report of his broken right hand (Oct 10 at Michigan State, https://clutchpoints.com/ncaa-sports/illinois-news-katin-houser-broken-hand-2026-msu-spartans); also broke his nose Nov 13; did not play the last regular-season game"
-    },
-    {
-      "team": "UCLA",
-      "player": "Mikey Matthews",
-      "reason": "injury",
-      "source": "https://www.si.com/college/ucla/bruins-what-mikey-matthews-season-ending-injury-means",
-      "first_seen": "2026-09-22T11:30:01Z",
-      "out_since": "2026-09-12",
-      "note": "foot surgery after injury early vs San Diego State (Sep 12); season over per Chesney; listed out on bowl trackers Dec 9"
-    },
-    {
-      "team": "Auburn",
-      "player": "Xavier Atkins",
-      "reason": "suspension",
-      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-      "first_seen": "2026-10-17T12:00:00Z",
-      "out_since": "2026-10-17",
-      "note": "suspended for Georgia game Oct 17, dismissed Oct 19 (https://clutchpoints.com/ncaa-football/auburn-football-news-tigers-makes-final-decision-on-suspended-linebacker-xavier-atkins); listed out for Gator Bowl on Yahoo tracker Dec 9"
-    },
-    {
-      "team": "LSU",
-      "player": "Jayce Brown",
-      "reason": "transfer portal",
-      "source": "https://www.rotowire.com/cfootball/headlines/jayce-brown-news-set-to-enter-portal-242806",
-      "first_seen": "2026-12-09T16:52:43Z",
-      "note": "portal plan first reported Dec 9 by On3 (earliest timed: https://clutchpoints.com/ncaa-football/lsu-football-news-jayce-brown-wr-transfer-portal); RotoWire Dec 9: doubtful for the Liberty Bowl; listed out on Yahoo tracker"
-    },
-    {
-      "team": "Pittsburgh",
-      "player": "Mason Heintschel",
-      "reason": "injury",
-      "source": "https://www.wpxi.com/sports/college/pitt-qb-mason-heintschel-done-season-with-torn-acl/7OPMZ4XCWFDOPI7NPYNEDPCZBM/",
-      "first_seen": "2026-10-03T01:46:08Z",
-      "out_since": "2026-10-02",
-      "note": "torn ACL at Virginia Tech Oct 2, season over; listed out for the Fenway Bowl on Yahoo tracker Dec 9"
-    },
-    {
-      "team": "Air Force",
-      "player": "Liam Szarka",
-      "reason": "injury",
-      "source": "https://krdo.com/news/sports-news/2026/10/18/air-force-soars-behind-sophomore-signal-caller-evan-medders/",
-      "first_seen": "2026-10-04T12:00:00Z",
-      "note": "hurt in Week 4; KRDO Oct 18: ruled out for the remainder of the season two weeks ago (first_seen approximate, about Oct 4); listed out for the Armed Forces Bowl on Yahoo tracker Dec 9"
-    },
-    {
-      "team": "UCLA",
-      "player": "LaRue Zamorano III",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
-      "first_seen": "2026-12-09T22:32:00Z",
-      "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
-    },
-    {
-      "team": "UCLA",
-      "player": "Malaki Soliai-Tui",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
-      "first_seen": "2026-12-09T22:32:00Z",
-      "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
-    },
-    {
-      "team": "Baylor",
-      "player": "DJ Lagway",
-      "reason": "transfer portal",
-      "source": "https://africa.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game",
-      "first_seen": "2026-12-10T08:30:00Z",
-      "note": "starting QB; first reported Dec 10 by SicEm365 (https://sicem365.com/s/22596/dj-lagway-to-enter-transfer-portal-opt-out-of-texas-bowl), ESPN: will not play in the Texas Bowl; Nate Bennett likely starts; OC Jake Spavital leaving for Arkansas"
-    },
-    {
-      "team": "Illinois",
-      "player": "Michael Clayton II",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/three-key-illinois-veterans-miss-142859695.html",
-      "first_seen": "2026-12-07T19:31:00Z",
-      "note": "freshman QB; portal plan first reported Dec 7 by On3 (earliest timed: https://heavy.com/sports/college-football/illinois-losing-history-making-qb-transfer-portal/); SB Nation Dec 10: Illinois has just two QBs available (Boyd, Eisenmenger) for the Duke's Mayo Bowl"
-    },
-    {
-      "team": "South Carolina",
-      "player": "Dylan Stewart",
-      "reason": "draft opt-out",
-      "source": "https://www.beloud.com/news/151796322",
-      "first_seen": "2026-12-10T18:04:29Z",
-      "note": "edge; declared Dec 10 (earliest timed: On3 https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-edge-dylan-stewart-declares-for-nfl-draft/); Post and Courier via Beloud: will sit out the Birmingham Bowl (told ESPN's Thamel); did not play the regular-season finale at Clemson Nov 28"
-    },
-    {
-      "team": "Illinois",
-      "player": "Collin Dixon",
-      "reason": "draft opt-out",
-      "source": "https://www.profootballrumors.com/2026/12/illinois-wr-collin-dixon-declares-for-2027-nfl-draft",
-      "first_seen": "2026-12-10T15:42:00Z",
-      "note": "declared for 2027 NFL Draft Dec 10 (X post); PFR 10:42 am byline, timezone not stated, ET assumed; will not play in Duke's Mayo Bowl"
-    },
-    {
-      "team": "Clemson",
-      "player": "Christopher Vizzina",
-      "reason": "transfer portal",
-      "source": "https://www.yardbarker.com/college_football/articles/dabo_swinney_clemson_dealt_major_qb_blow_before_pop_tarts_bowl/s1_17615_44693140",
-      "first_seen": "2026-12-10T16:50:54Z",
-      "note": "Portal plan first reported Dec 10 (CBS Sports/TigerNet); Athlon says walk-on Trent Pearman starts the bowl. Out since Nov 14 concussion, missed last 2 regular-season games."
-    },
-    {
-      "team": "Arizona State",
-      "player": "Cutter Boley",
-      "reason": "transfer portal",
-      "source": "https://www.on3.com/news/arizona-state-qb-cutter-boley-plans-to-enter-ncaa-transfer-portal/",
-      "first_seen": "2026-12-10T13:07:05Z",
-      "note": "backup QB (benched midseason); On3 Dec 10: plans to enter portal, will not suit up for the Independence Bowl; On3 metadata shows both 13:07Z and 19:07Z, earlier used; not at bowl practices (Arizona Sports)"
-    },
-    {
-      "team": "Arizona",
-      "player": "Tre Spivey",
-      "reason": "injury",
-      "source": "https://arizonasports.com/ncaa/arizona-wildcats/uofa-football/report-arizonas-tre-spivey-expected-to-miss-rest-of-the-season-with-a-broken-foot",
-      "first_seen": "2026-10-04T15:19:00Z",
-      "out_since": "2026-10-03",
-      "note": "broken foot vs Cincinnati, out for the season; listed lost to injury on Yahoo bowl tracker Dec 9"
-    },
-    {
-      "team": "Arizona",
-      "player": "RJ Mosley",
-      "reason": "injury",
-      "source": "https://www.ajc.com/news/2026/10/arizona-freshman-rj-mosley-taken-off-on-cart-with-left-leg-injury-against-texas-tech/",
-      "first_seen": "2026-10-31T12:00:00Z",
-      "out_since": "2026-10-31",
-      "note": "left leg injury at Texas Tech Oct 31 (carted off); listed lost to injury on Yahoo bowl tracker Dec 9"
-    },
-    {
-      "team": "Ole Miss",
-      "player": "Makhi Frazier",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/ole-miss-rb-entering-transfer-203908433.html",
-      "first_seen": "2026-12-09T20:39:00Z",
-      "note": "On3 (Hayes Fawcett) reported his portal plan Dec 9; Ole Miss On SI says he likely won't play the Las Vegas Bowl; had missed the last two SEC games injured"
-    },
-    {
-      "team": "San Diego State",
-      "player": "Jaylon Hawkins",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
-      "first_seen": "2026-12-10T12:00:00Z",
-      "note": "Portal plan first reported Dec 10 (247Sports/San Diego Union-Tribune, no time); Sean Lewis: portal entrants will not play in the Hawaii Bowl"
-    },
-    {
-      "team": "San Diego State",
-      "player": "Jackson Ford",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
-      "first_seen": "2026-12-10T12:00:00Z",
-      "note": "Starting TE; SDSU portal entrants barred from the Hawaii Bowl per Sean Lewis (Union-Tribune, Dec 10)"
-    },
-    {
-      "team": "San Diego State",
-      "player": "Kalan Ellis",
-      "reason": "left team",
-      "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
-      "first_seen": "2026-12-10T12:00:00Z",
-      "note": "Starting left guard; left the team per San Diego Union-Tribune (Dec 10)"
-    },
-    {
-      "team": "Louisville",
-      "player": "Benjamin Perry",
-      "reason": "opt-out (reason not given)",
-      "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
-      "first_seen": "2026-12-10T18:33:00Z",
-      "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
-    },
-    {
-      "team": "Louisville",
-      "player": "Tayon Holloway",
-      "reason": "opt-out (reason not given)",
-      "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
-      "first_seen": "2026-12-10T18:33:00Z",
-      "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
-    },
-    {
-      "team": "Louisville",
-      "player": "Eryx Daugherty",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
-      "first_seen": "2026-12-10T18:33:00Z",
-      "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated); Courier Journal: reportedly plans to enter the transfer portal"
-    },
-    {
-      "team": "North Texas",
-      "player": "Chris Jimerson Jr.",
-      "reason": "injury",
-      "source": "https://sports.yahoo.com/college-football/articles/inside-north-texas-improbable-quarterback-120000035.html",
-      "first_seen": "2026-11-21T12:00:00Z",
-      "out_since": "2026-11-21",
-      "note": "season-ending knee injury vs Tulane Nov 21 (per Dallas Morning News Dec 3); old news, before last regular-season game"
-    }
-  ]
+ "note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries.",
+ "absences": [
+  {
+   "team": "Alabama",
+   "player": "Ryan Coleman-Williams",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
+   "first_seen": "2026-12-07T16:34:00Z"
+  },
+  {
+   "team": "Alabama",
+   "player": "Zabien Brown",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-gasparilla-bowl-opt-163402772.html",
+   "first_seen": "2026-12-07T16:34:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Dante Moore",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Aidan Anding",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Charles Ross",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Iowa State",
+   "player": "Cody Jackson",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Iowa State",
+   "player": "Dominic Overby",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Phillip Wright III",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Tre Richardson",
+   "reason": "draft opt-out",
+   "source": "https://www.rotowire.com/cfootball/headlines/tre-richardson-injury-sitting-out-bowl-game-242767",
+   "first_seen": "2026-11-30T12:00:00Z",
+   "note": "declared for the 2027 NFL Draft Nov 30 (247Sports, https://247sports.com/college/louisville/article/louisville-wr-tre-richardson-declares-for-2027-nfl-draft-293675895/, per Top Tier tracker; no time found); bowl absence reported Dec 7 by On3"
+  },
+  {
+   "team": "Tulsa",
+   "player": "Baylor Hayes",
+   "reason": "transfer portal",
+   "source": "https://www.rotowire.com/cfootball/headlines/baylor-hayes-news-wont-play-in-bowl-game-242772",
+   "first_seen": "2026-12-01T17:00:00Z",
+   "note": "portal plan first reported Dec 1 (ESPN via Heavy, https://heavy.com/sports/college-football/tulsa-qb-baylor-hayes-makes-major-transfer-decision/); bowl absence confirmed Dec 7"
+  },
+  {
+   "team": "Louisville",
+   "player": "Jaleel Skinner",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotowire.com/cfootball/headlines/jaleel-skinner-injury-wont-play-in-bowl-game-242768",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Nyck Harbor",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/nyck-harbor-injury-sitting-out-bowl-game-future-plans-unclear-242761",
+   "first_seen": "2026-12-07T00:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Kaden Feagin",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/kaden-feagin-injury-undergoes-surgery-242744",
+   "first_seen": "2026-12-06T00:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Trent Ferguson",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Teitum Tuioti",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Alabama",
+   "player": "Josh Ford",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Isaac Brown",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Washington",
+   "player": "Julian McMahan",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Nebraska",
+   "player": "Andrew Marshall",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Nebraska",
+   "player": "Jahsear Whittington",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Clemson",
+   "player": "Corian Gipson",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Clemson",
+   "player": "Tait Reynolds",
+   "reason": "injury",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-06T23:00:00Z"
+  },
+  {
+   "team": "Minnesota",
+   "player": "Drake Lindsey",
+   "reason": "transfer portal",
+   "source": "https://www.mprnews.org/story/2026/12/01/minnesota-quarterback-drake-lindsey-enters-the-transfer-portal-after-disappointing-season",
+   "first_seen": "2026-12-01T15:35:00Z"
+  },
+  {
+   "team": "Penn State",
+   "player": "Andrew Rappleyea",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/penn-state-football-opt-tracker-224434334.html",
+   "first_seen": "2026-12-07T22:44:00Z"
+  },
+  {
+   "team": "Missouri",
+   "player": "Austin Simmons",
+   "reason": "draft opt-out",
+   "source": "https://www.foxsports.com/stories/nfl/2027-nfl-draft-declarations-tracker-missouri-qb-austin-simmons-declares",
+   "first_seen": "2026-12-07T22:57:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Lincoln Kienholz",
+   "reason": "injury",
+   "source": "https://www.rotowire.com/cfootball/headlines/lincoln-kienholz-injury-will-miss-gator-bowl-242765",
+   "first_seen": "2026-12-08T02:20:00Z"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Matt Fuller",
+   "reason": "not expected to play (coach)",
+   "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+   "first_seen": "2026-12-07T22:54:00Z"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Omarion Miller",
+   "reason": "out (coach, reason not given)",
+   "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/omarion-miller-independence-bowl-washington",
+   "first_seen": "2026-12-07T23:11:06Z"
+  },
+  {
+   "team": "LSU",
+   "player": "Whit Weeks",
+   "reason": "draft opt-out",
+   "source": "https://www.tigerrag.com/lsu-favorite-son-whit-weeks-will-enter-2027-nfl-draft-but-plans-to-bleed-purple-and-gold-forever/",
+   "first_seen": "2026-12-06T20:51:23Z"
+  },
+  {
+   "team": "Wyoming",
+   "player": "Esaia Bogar",
+   "reason": "transfer portal",
+   "source": "https://kgab.com/ixp/1004/p/esaia-bogar-wyoming-football-transfer-portal/",
+   "first_seen": "2026-12-03T00:00:00Z"
+  },
+  {
+   "team": "Auburn",
+   "player": "Bryson Washington",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/auburn-running-back-enters-transfer-194057100.html",
+   "first_seen": "2026-12-03T19:40:00Z"
+  },
+  {
+   "team": "Louisville",
+   "player": "Clev Lubin",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotoballer.com/player-news/lincoln-kienholz-among-louisville-players-skipping-bowl-game/2015280",
+   "first_seen": "2026-12-07T20:32:00Z"
+  },
+  {
+   "team": "Memphis",
+   "player": "Marcus Stokes",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+   "first_seen": "2026-12-01T22:15:00Z",
+   "note": "portal plan first reported Dec 1 (https://heavy.com/sports/college-football/memphis-tigers-qb-marcus-stokes-transfer-decision/); no report yet that he will miss the bowl"
+  },
+  {
+   "team": "Miami (OH)",
+   "player": "Roosevelt Andrews III",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+   "first_seen": "2026-12-08T20:57:00Z"
+  },
+  {
+   "team": "UNLV",
+   "player": "Elias Rudolph",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Cincinnati",
+   "player": "Malachi Henry",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "App State",
+   "player": "Alex Mitchell",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "App State",
+   "player": "Devon Manuel",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Hudson Clement",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Minnesota",
+   "player": "Ashton Beers",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Virginia",
+   "player": "Maddox Marcellus",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Virginia",
+   "player": "Omillio Agard",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Duke",
+   "player": "Luke Mergott",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Clemson",
+   "player": "Champ Thompson",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Houston",
+   "player": "Carmycah Glass",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Wisconsin",
+   "player": "Kevin Heywood",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Wisconsin",
+   "player": "Matthew Jung",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "USC",
+   "player": "Hayden Treter",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Missouri",
+   "player": "Langden Kitchen",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Oregon",
+   "player": "Dave Iuli",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Ole Miss",
+   "player": "Kewan Lacy",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "UCLA",
+   "player": "Nico Iamaleava",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "SMU",
+   "player": "Jimmy Wyrick",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Tulane",
+   "player": "Ryan Mickow",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Josh Hunter",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Bert Emanuel Jr.",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "James Madison",
+   "player": "DJ Fox",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Central Michigan",
+   "player": "Angel Flores",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Central Michigan",
+   "player": "Langston Lewis",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Central Michigan",
+   "player": "Korver Demma",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Army",
+   "player": "Kyle Kloska",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Rodney Bimage",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Air Force",
+   "player": "Noah Daniels",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "New Mexico",
+   "player": "Kaden Robnett",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Oklahoma State",
+   "player": "Mose Phillips",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "South Alabama",
+   "player": "Jamal Siler",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Miami (OH)",
+   "player": "David McComb",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "UCF",
+   "player": "Antione Jackson",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Northwestern",
+   "player": "Aidan Chiles",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-12-09T17:00:00Z"
+  },
+  {
+   "team": "Illinois",
+   "player": "Matthew Bailey",
+   "reason": "draft opt-out",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-12-09T22:26:26Z",
+   "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl"
+  },
+  {
+   "team": "Illinois",
+   "player": "Xavier Scott",
+   "reason": "opt-out (foot issue)",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-12-09T22:26:26Z",
+   "note": "announced Wednesday Dec 9: opting out of the Duke's Mayo Bowl with a foot issue"
+  },
+  {
+   "team": "Illinois",
+   "player": "Katin Houser",
+   "reason": "injury",
+   "source": "https://writingillini.com/bret-bielema-needs-to-work-magic-as-illinois-football-enters-north-carolina-game-without-key-players",
+   "first_seen": "2026-10-11T01:11:33Z",
+   "note": "bowl absence (hand fracture) reported Dec 9; first_seen = first report of his broken right hand (Oct 10 at Michigan State, https://clutchpoints.com/ncaa-sports/illinois-news-katin-houser-broken-hand-2026-msu-spartans); also broke his nose Nov 13; did not play the last regular-season game"
+  },
+  {
+   "team": "UCLA",
+   "player": "Mikey Matthews",
+   "reason": "injury",
+   "source": "https://www.si.com/college/ucla/bruins-what-mikey-matthews-season-ending-injury-means",
+   "first_seen": "2026-09-22T11:30:01Z",
+   "out_since": "2026-09-12",
+   "note": "foot surgery after injury early vs San Diego State (Sep 12); season over per Chesney; listed out on bowl trackers Dec 9"
+  },
+  {
+   "team": "Auburn",
+   "player": "Xavier Atkins",
+   "reason": "suspension",
+   "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+   "first_seen": "2026-10-17T12:00:00Z",
+   "out_since": "2026-10-17",
+   "note": "suspended for Georgia game Oct 17, dismissed Oct 19 (https://clutchpoints.com/ncaa-football/auburn-football-news-tigers-makes-final-decision-on-suspended-linebacker-xavier-atkins); listed out for Gator Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "LSU",
+   "player": "Jayce Brown",
+   "reason": "transfer portal",
+   "source": "https://www.rotowire.com/cfootball/headlines/jayce-brown-news-set-to-enter-portal-242806",
+   "first_seen": "2026-12-09T16:52:43Z",
+   "note": "portal plan first reported Dec 9 by On3 (earliest timed: https://clutchpoints.com/ncaa-football/lsu-football-news-jayce-brown-wr-transfer-portal); RotoWire Dec 9: doubtful for the Liberty Bowl; listed out on Yahoo tracker"
+  },
+  {
+   "team": "Pittsburgh",
+   "player": "Mason Heintschel",
+   "reason": "injury",
+   "source": "https://www.wpxi.com/sports/college/pitt-qb-mason-heintschel-done-season-with-torn-acl/7OPMZ4XCWFDOPI7NPYNEDPCZBM/",
+   "first_seen": "2026-10-03T01:46:08Z",
+   "out_since": "2026-10-02",
+   "note": "torn ACL at Virginia Tech Oct 2, season over; listed out for the Fenway Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "Air Force",
+   "player": "Liam Szarka",
+   "reason": "injury",
+   "source": "https://krdo.com/news/sports-news/2026/10/18/air-force-soars-behind-sophomore-signal-caller-evan-medders/",
+   "first_seen": "2026-10-04T12:00:00Z",
+   "note": "hurt in Week 4; KRDO Oct 18: ruled out for the remainder of the season two weeks ago (first_seen approximate, about Oct 4); listed out for the Armed Forces Bowl on Yahoo tracker Dec 9"
+  },
+  {
+   "team": "UCLA",
+   "player": "LaRue Zamorano III",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
+   "first_seen": "2026-12-09T22:32:00Z",
+   "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
+  },
+  {
+   "team": "UCLA",
+   "player": "Malaki Soliai-Tui",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/pair-ucla-bruins-hit-transfer-223213027.html",
+   "first_seen": "2026-12-09T22:32:00Z",
+   "note": "entered the portal Wed Dec 9; LA Sports Report: will not play in the Sun Bowl vs SMU"
+  },
+  {
+   "team": "Baylor",
+   "player": "DJ Lagway",
+   "reason": "transfer portal",
+   "source": "https://africa.espn.com/college-football/story/_/id/50742166/baylor-dj-lagway-enter-transfer-portal-miss-bowl-game",
+   "first_seen": "2026-12-10T08:30:00Z",
+   "note": "starting QB; first reported Dec 10 by SicEm365 (https://sicem365.com/s/22596/dj-lagway-to-enter-transfer-portal-opt-out-of-texas-bowl), ESPN: will not play in the Texas Bowl; Nate Bennett likely starts; OC Jake Spavital leaving for Arkansas"
+  },
+  {
+   "team": "Illinois",
+   "player": "Michael Clayton II",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/three-key-illinois-veterans-miss-142859695.html",
+   "first_seen": "2026-12-07T19:31:00Z",
+   "note": "freshman QB; portal plan first reported Dec 7 by On3 (earliest timed: https://heavy.com/sports/college-football/illinois-losing-history-making-qb-transfer-portal/); SB Nation Dec 10: Illinois has just two QBs available (Boyd, Eisenmenger) for the Duke's Mayo Bowl"
+  },
+  {
+   "team": "South Carolina",
+   "player": "Dylan Stewart",
+   "reason": "draft opt-out",
+   "source": "https://www.beloud.com/news/151796322",
+   "first_seen": "2026-12-10T18:04:29Z",
+   "note": "edge; declared Dec 10 (earliest timed: On3 https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-edge-dylan-stewart-declares-for-nfl-draft/); Post and Courier via Beloud: will sit out the Birmingham Bowl (told ESPN's Thamel); did not play the regular-season finale at Clemson Nov 28"
+  },
+  {
+   "team": "Illinois",
+   "player": "Collin Dixon",
+   "reason": "draft opt-out",
+   "source": "https://www.profootballrumors.com/2026/12/illinois-wr-collin-dixon-declares-for-2027-nfl-draft",
+   "first_seen": "2026-12-10T15:42:00Z",
+   "note": "declared for 2027 NFL Draft Dec 10 (X post); PFR 10:42 am byline, timezone not stated, ET assumed; will not play in Duke's Mayo Bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Christopher Vizzina",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/dabo_swinney_clemson_dealt_major_qb_blow_before_pop_tarts_bowl/s1_17615_44693140",
+   "first_seen": "2026-12-10T16:50:54Z",
+   "note": "Portal plan first reported Dec 10 (CBS Sports/TigerNet); Athlon says walk-on Trent Pearman starts the bowl. Out since Nov 14 concussion, missed last 2 regular-season games."
+  },
+  {
+   "team": "Arizona State",
+   "player": "Cutter Boley",
+   "reason": "transfer portal",
+   "source": "https://www.on3.com/news/arizona-state-qb-cutter-boley-plans-to-enter-ncaa-transfer-portal/",
+   "first_seen": "2026-12-10T13:07:05Z",
+   "note": "backup QB (benched midseason); On3 Dec 10: plans to enter portal, will not suit up for the Independence Bowl; On3 metadata shows both 13:07Z and 19:07Z, earlier used; not at bowl practices (Arizona Sports)"
+  },
+  {
+   "team": "Arizona",
+   "player": "Tre Spivey",
+   "reason": "injury",
+   "source": "https://arizonasports.com/ncaa/arizona-wildcats/uofa-football/report-arizonas-tre-spivey-expected-to-miss-rest-of-the-season-with-a-broken-foot",
+   "first_seen": "2026-10-04T15:19:00Z",
+   "out_since": "2026-10-03",
+   "note": "broken foot vs Cincinnati, out for the season; listed lost to injury on Yahoo bowl tracker Dec 9"
+  },
+  {
+   "team": "Arizona",
+   "player": "RJ Mosley",
+   "reason": "injury",
+   "source": "https://www.ajc.com/news/2026/10/arizona-freshman-rj-mosley-taken-off-on-cart-with-left-leg-injury-against-texas-tech/",
+   "first_seen": "2026-10-31T12:00:00Z",
+   "out_since": "2026-10-31",
+   "note": "left leg injury at Texas Tech Oct 31 (carted off); listed lost to injury on Yahoo bowl tracker Dec 9"
+  },
+  {
+   "team": "Ole Miss",
+   "player": "Makhi Frazier",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/ole-miss-rb-entering-transfer-203908433.html",
+   "first_seen": "2026-12-09T20:39:00Z",
+   "note": "On3 (Hayes Fawcett) reported his portal plan Dec 9; Ole Miss On SI says he likely won't play the Las Vegas Bowl; had missed the last two SEC games injured"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jaylon Hawkins",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Portal plan first reported Dec 10 (247Sports/San Diego Union-Tribune, no time); Sean Lewis: portal entrants will not play in the Hawaii Bowl"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jackson Ford",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Starting TE; SDSU portal entrants barred from the Hawaii Bowl per Sean Lewis (Union-Tribune, Dec 10)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Kalan Ellis",
+   "reason": "left team",
+   "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Starting left guard; left the team per San Diego Union-Tribune (Dec 10)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Benjamin Perry",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Tayon Holloway",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Eryx Daugherty",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated); Courier Journal: reportedly plans to enter the transfer portal"
+  },
+  {
+   "team": "North Texas",
+   "player": "Chris Jimerson Jr.",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/inside-north-texas-improbable-quarterback-120000035.html",
+   "first_seen": "2026-11-21T12:00:00Z",
+   "out_since": "2026-11-21",
+   "note": "season-ending knee injury vs Tulane Nov 21 (per Dallas Morning News Dec 3); old news, before last regular-season game"
+  }
+ ]
 }

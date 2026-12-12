@@ -1,2 +1,7 @@
 matchup,away,home,grade,side,line,bet,market,stats_model,gap,sportsline,sportsline_agrees,qb_note,raw_grade,kind,rule
-Navy at Army,Navy,Army,D,Army,1.5,Army +1.5,Army +1.5,Army +0.6,0.9,Army -3,Yes,,D,regular,
+Cincinnati at Alabama,Cincinnati,Alabama,C,Alabama,-13.5,Alabama -13.5,Alabama -13.5,Alabama -22,8.5,Alabama -23,Yes,,A,bowl,Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)
+UConn at Florida Atlantic,UConn,Florida Atlantic,C,Florida Atlantic,3.0,Florida Atlantic +3,Florida Atlantic +3,Florida Atlantic -3.8,6.8,Florida Atlantic -1,Yes,,B,bowl,Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)
+Indiana at BYU,Indiana,BYU,C,Indiana,1.5,Indiana +1.5,BYU -1.5,BYU +2.1,3.6,BYU +2,Yes,,C,CFP,CFP game: information only (rating models went 6-6 and 9-13 on CFP gaps of 3+; cfb-data/postseason_research.json)
+Navy at Army,Navy,Army,D,Army,3.0,Army +3,Army +3,Army +0.6,2.4,Army -1,Yes,,D,regular,
+South Alabama at Fresno State,South Alabama,Fresno State,D,Fresno State,-4.0,Fresno State -4,Fresno State -4,Fresno State -5.6,1.6,Fresno State -14,Yes,,D,bowl,Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)
+Kennesaw State at Tulsa,Kennesaw State,Tulsa,D,Tulsa,-6.5,Tulsa -6.5,Tulsa -6.5,Tulsa -7.4,0.9,Tulsa -12,Yes,,D,bowl,Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)

@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 0,
-"l": 0,
+"w": 1,
+"l": 1,
 "p": 0,
-"units": 0.0
+"units": -0.1
 },
 "vs_close": {
-"w": 0,
-"l": 0,
+"w": 1,
+"l": 1,
 "p": 0,
-"units": 0.0
+"units": -0.1
 },
-"open": 13,
-"clv_n": 0,
-"clv_avg": null,
-"clv_beat": 0,
+"open": 12,
+"clv_n": 2,
+"clv_avg": 3.0,
+"clv_beat": 2,
 "overs": {
-"w": 0,
-"l": 0,
+"w": 1,
+"l": 1,
 "p": 0,
-"units": 0.0
+"units": -0.1
 },
 "unders": {
 "w": 0,
@@ -47,11 +47,11 @@
 "model": "v2",
 "cons_at_log": 137.5,
 "logged": "2026-12-11T05:59:51.658382+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 170,
+"close": 139.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-11|Tennessee State|Western Illinois",
@@ -69,11 +69,11 @@
 "model": "v2",
 "cons_at_log": 144.5,
 "logged": "2026-12-11T05:59:51.658382+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 126,
+"close": 146.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-12|Dartmouth|New Hampshire",
@@ -252,6 +252,28 @@
 "clv_pts": null
 },
 {
+"key": "2026-12-12|Mercyhurst|Syracuse",
+"date": "2026-12-12",
+"start": "2026-12-12T22:00Z",
+"away": "Mercyhurst",
+"home": "Syracuse",
+"neutral": false,
+"an_id": 299788,
+"side": "Over",
+"line": 135.5,
+"model_total": 138.5,
+"base_total": 139.4,
+"edge": 3.0,
+"model": "v2",
+"cons_at_log": 135.5,
+"logged": "2026-12-12T09:45:53.795369+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+},
+{
 "key": "2026-12-12|DePaul|Saint Louis",
 "date": "2026-12-12",
 "start": "2026-12-12T23:30Z",
@@ -318,5 +340,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-12T04:17:51.767146+00:00"
+"updated": "2026-12-12T09:45:53.795369+00:00"
 }

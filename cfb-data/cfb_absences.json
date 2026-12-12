@@ -667,6 +667,30 @@
    "source": "https://sports.yahoo.com/college-football/articles/san-diego-state-dealt-major-002230546.html",
    "first_seen": "2026-12-10T12:00:00Z",
    "note": "Starting left guard; left the team per San Diego Union-Tribune (Dec 10)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Benjamin Perry",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Tayon Holloway",
+   "reason": "opt-out (reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated)"
+  },
+  {
+   "team": "Louisville",
+   "player": "Eryx Daugherty",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/louisville-football-down-8-starters-183311863.html",
+   "first_seen": "2026-12-10T18:33:00Z",
+   "note": "Courier Journal Dec 10 listed him among 8 Louisville starters out of the Gator Bowl; Brohm confirmed he opted out (WLKY, https://www.wlky.com/article/brohm-updates-roster-heading-into-taxslayer-gator-bowl/74670630, Dec 10 10:13 PM ET); no earlier dated report found (SBD tracker listed him undated); Courier Journal: reportedly plans to enter the transfer portal"
   }
  ]
 }

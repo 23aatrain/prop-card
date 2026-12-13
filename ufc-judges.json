@@ -191,6 +191,66 @@
    "win": "a",
    "m": "Decision - Unanimous",
    "w": "Bantamweight"
+  },
+  "King Green": {
+   "judges": [
+    {
+     "name": "Mike Bell",
+     "a": [
+      9,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Eric Colon",
+     "a": [
+      9,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "Clemens Werner",
+     "a": [
+      9,
+      9,
+      9
+     ],
+     "b": [
+      9,
+      10,
+      10
+     ]
+    }
+   ],
+   "ded": {
+    "a": [
+     1,
+     0,
+     0
+    ],
+    "b": [
+     0,
+     0,
+     0
+    ]
+   },
+   "note": "Green docked 1 point in R1 for fingers to the eye (all three judges had R1 10-9 Green before the deduction)",
+   "b": "Jared Gordon",
+   "win": "b",
+   "m": "Decision - Unanimous",
+   "w": "Catch Weight"
   }
  }
 }

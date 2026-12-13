@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 02:52 UTC",
+  "updated": "Dec 13 03:26 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -241,6 +241,28 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Pinas with Dana White"
+    },
+    {
+      "fight": "King Green vs Jared Gordon",
+      "url": "https://x.com/UFCNews/status/2131952102327111770",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Gordon by unanimous decision (29-27 x3; Green docked a point in R1)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "King Green vs Jared Gordon",
+      "url": "https://x.com/UFConParamount/status/2131952120001613978",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Gordon gets the decision, 29-27 across the board"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFCNews/status/2131950698296381810",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Ewing's post-fight interview"
     }
   ]
 }

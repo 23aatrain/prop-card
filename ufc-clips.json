@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 02:03 UTC",
+  "updated": "Dec 13 02:36 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -205,6 +205,28 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Ewing gets his hand raised"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFCNews/status/2131940452735868995",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Pinas by KO (punch) · R1 2:31",
+      "method": "KO/TKO (punch)"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131940011478044973",
+      "by": "@UFConParamount",
+      "kind": "finish",
+      "note": "Pinas KO (punch) · R1 2:31"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131940475883913648",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Pinas's knockout, replayed"
     }
   ]
 }

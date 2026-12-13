@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 00:55 UTC",
+  "updated": "Dec 13 01:12 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -154,6 +154,13 @@
       "by": "@UFCNews",
       "kind": "moment",
       "note": "Montague's post-fight interview"
+    },
+    {
+      "fight": "Junior Tafa vs Quentin Pasley",
+      "url": "https://x.com/UFCNews/status/2131917081922949245",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Tafa recaps his first-round win"
     }
   ]
 }

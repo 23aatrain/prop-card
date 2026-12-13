@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 06:55:43 PM ET",
+ "updated": "Dec 12 07:16:08 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -271,6 +271,32 @@
      "td": 1.0,
      "tdatt": 1.0,
      "sub": 1.0,
+     "ctrl": 0.7
+    }
+   }
+  },
+  "Junior Tafa": {
+   "1": {
+    "a": {
+     "sig": 10.0,
+     "sigatt": 20.0,
+     "tot": 10.0,
+     "head": 7.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0
+    },
+    "b": {
+     "sig": 11.0,
+     "sigatt": 32.0,
+     "tot": 12.0,
+     "head": 0,
+     "kd": 0,
+     "td": 2.0,
+     "tdatt": 3.0,
+     "sub": 0,
      "ctrl": 0.7
     }
    }
@@ -600,6 +626,34 @@
      "ctrl": 0.7
     }
    }
-  }
+  },
+  "Junior Tafa": {
+   "1": {
+    "a": {
+     "sig": 10.0,
+     "sigatt": 20.0,
+     "tot": 10.0,
+     "head": 7.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 11.0,
+     "sigatt": 32.0,
+     "tot": 12.0,
+     "head": 0,
+     "kd": 0,
+     "td": 2.0,
+     "tdatt": 3.0,
+     "sub": 0,
+     "ctrl": 0.7
+    }
+   },
+   "_final_at": 1797120968.42808
+  },
+  "Chris Gutierrez": {}
  }
 }

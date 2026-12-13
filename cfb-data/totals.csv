@@ -1,7 +1,6 @@
 matchup,grade,side,market,model,gap,sportsline,weather
-Navy at Army,A,Over 39.5,39.5,53.9,14.4,49,
-UConn at Florida Atlantic,D,Over 65.5,65.5,69.2,3.7,65,
-Indiana at BYU,D,Over 43.5,43.5,46.0,2.5,46,
-Kennesaw State at Tulsa,D,Over 53.5,53.5,54.7,1.2,52,
+UConn at Florida Atlantic,D,Over 65.5,65.5,69.1,3.6,65,"Wind 13-14 mph (gusts 15), 75F, dry (Open-Meteo forecast Dec 13)"
+Indiana at BYU,D,Over 43.5,43.5,46.2,2.7,46,
+Kennesaw State at Tulsa,D,Over 53.5,53.5,54.8,1.3,52,
 South Alabama at Fresno State,D,Over 55.5,55.5,56.7,1.2,52,
-Cincinnati at Alabama,D,Over 54.5,54.5,54.9,0.4,53,
+Cincinnati at Alabama,D,Over 54.5,54.5,54.8,0.3,53,

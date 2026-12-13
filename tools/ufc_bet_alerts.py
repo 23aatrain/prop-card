@@ -5,6 +5,9 @@ For every fight with one of his bets on the UFC Bet Card feed (bets he placed hi
   * ROUND     (Dec 12 2026, Aidan: "send discord messages with your round score after each round") after each round of a fight
               he bet on: the Edge Sheet's round model score for that round (stats call, same weights as ufc-edge.html), its
               confidence, the main reason, and the running card. Round stats come from ufc-rounds.json (tools/ufc_live_rounds.py).
+  * FOUL      (Dec 12 2026, Aidan: "send discord message if I maybe need to deduct point") when ESPN's play-by-play logs a low-blow or
+              eye-poke pause in any fight on the card: round, clock and fight, so he can tap -1 on the Edge Sheet if the referee took
+              a point (ESPN doesn't say whether a point was taken or who fouled).
   * FINAL     when the fight ends: winner, method (KO/TKO, submission, decision with scorecards) and each bet's result in
               units (never dollars). Parlays show the leg result and, once settled, the parlay result; a dead parlay is
               dropped from later alerts.
@@ -186,6 +189,47 @@ def bet_line(b):
     return f"{b['bet']} ({b['odds']}{', ' + b['book'] if b['book'] else ''})" + (f" · {b['units']}u" if b['units'] else '')
 
 
+CORE = 'https://sports.core.api.espn.com/v2/sports/mma/leagues/ufc/events/{e}/competitions/{c}/plays?limit=1000'
+FOULR = {'Low Blow': 'Low blow', 'Eye Poke': 'Eye poke'}
+NOTES_API = 'https://api.github.com/repos/23aatrain/prop-card/contents/ufc-live-notes.json?ref=main'
+
+
+def gh_json(url, env_file):
+    if os.environ.get(env_file): return json.load(open(os.environ[env_file]))
+    h = {'Accept': 'application/vnd.github.raw', 'User-Agent': 'ufc-bet-alerts (prop-card, 1.0)'}
+    if os.environ.get('GH_TOKEN'): h['Authorization'] = 'Bearer ' + os.environ['GH_TOKEN']
+    try: return json.loads(urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30).read())
+    except Exception as e: print('gh', url, e); return {}
+
+
+def foul_alerts(S, fights, hook, t):
+    """A Discord note for every low-blow / eye-poke pause ESPN logs in a fight on the card (live, or ended in the last 10 minutes)."""
+    S.setdefault('fouls', {}); S.setdefault('foul_seen_post', {})
+    for f in fights:
+        k = f"{f['event']}|{f['id']}"
+        if f['state'] == 'pre': continue
+        quiet = False
+        if f['state'] == 'post':
+            if k not in S['foul_seen_post'] and k not in S['fouls']: quiet = True   # already over when first seen: record its fouls, don't post them
+            first = S['foul_seen_post'].setdefault(k, t.isoformat())
+            if not quiet and (t - datetime.fromisoformat(first)).total_seconds() > 600: continue
+        try:
+            if os.environ.get('UFC_PLAYS_FILE'): items = json.load(open(os.environ['UFC_PLAYS_FILE'])).get(k, [])
+            else: items = (get(CORE.format(e=f['event'], c=f['id'])) or {}).get('items', [])
+        except Exception as e: print('plays', k, e); continue
+        done = S['fouls'].setdefault(k, [])
+        for p in items:
+            m = re.match(r'^Pause Reason (.*)$', (p.get('type') or {}).get('text', ''))
+            if not m or m.group(1) not in FOULR: continue
+            r, clk = (p.get('period') or {}).get('number'), (p.get('clock') or {}).get('displayValue', '')
+            fid = str(p.get('id') or f"{r}|{clk}|{m.group(1)}")
+            if fid in done: continue
+            msg = (f"⚠️ **{FOULR[m.group(1)]} pause: {short_fight(f)}** · R{r} {clk}\n"
+                   "ESPN doesn't say who fouled or if a point was taken. If the ref takes a point, tap **−1** for that fighter in this round on the Edge Sheet "
+                   "so my round score counts it: <https://23aatrain.github.io/prop-card/ufc.html#edge>")
+            if quiet or post(hook, msg): done.append(fid)
+
+
 # ---------- round scores (same stats model as ufc-edge.html roundProb / roundWhy) ----------
 RW = {"sig": 0.04438, "head": 0.05796, "tot": 0.00314, "kd": 2.09019, "td": 0.36351, "ctrl": 0.51407, "sub": 0.88042, "sigatt": -0.00025,
       "lr_sig": 0.83678, "lr_tot": 0.65511, "tdfail": -0.10725}
@@ -225,9 +269,15 @@ def round_why(ra, rb, a_win, nw, nl):
     return '; '.join(say[k]() for k in order)
 
 
+NOTES = {}
+
+
 def round_alerts(S, per, hook, t):
     """One Discord message per finished round of each fight he bet on (straight bets and parlay legs)."""
     R = (load_rounds() or {}).get('fights') or {}
+    global NOTES
+    nj = gh_json(NOTES_API, 'UFC_NOTES_FILE') or {}
+    NOTES = (nj.get('fights') or {}) if str(nj.get('date', '')) in {(now().astimezone(ETZ) - timedelta(days=d)).strftime('%Y%m%d') for d in (0, 1)} or os.environ.get('UFC_NOTES_FILE') else {}
     if not R: return
     S.setdefault('rounds', {})
     for fid, (f, items) in sorted(per.items(), key=lambda x: (x[1][0]['event'], x[1][0]['idx'])):
@@ -240,6 +290,7 @@ def round_alerts(S, per, hook, t):
         a = next(c['name'] for c in f['cs'] if norm(c['name']) == norm(key) or last(c['name']) == last(key))
         b = next(c['name'] for c in f['cs'] if c['name'] != a)
         rounds = R[key]; done = S['rounds'].setdefault(k, [])
+        DED = ((NOTES.get(key) or {}).get('ded') or {})
         new = sorted((n for n in rounds if n not in done and isinstance(rounds[n], dict) and 'a' in rounds[n]), key=int)
         if f['state'] == 'post' and not f['how'] and str(f['period']) in new and not fin: new = [n for n in new if n != str(f['period'])]   # wait for the method
         if not new: continue
@@ -250,7 +301,10 @@ def round_alerts(S, per, hook, t):
             if not any((ra.get(x) or 0) + (rb.get(x) or 0) for x in ('sig', 'tot', 'td', 'ctrl')): break
             p = round_prob(ra, rb); aw = p >= 0.5
             ten8 = abs((ra.get('kd') or 0) - (rb.get('kd') or 0)) >= 2 or abs((ra.get('sig') or 0) - (rb.get('sig') or 0)) >= 40
-            tally['a' if aw else 'b'] += 10; tally['b' if aw else 'a'] += 9
+            sa, sb = (10, 9) if aw else (9, 10)
+            da, db = int((DED.get('a') or {}).get(str(n), 0) or 0), int((DED.get('b') or {}).get(str(n), 0) or 0)
+            sa -= da; sb -= db
+            tally['a'] += sa; tally['b'] += sb
             if n not in new: continue
             if f['state'] == 'post' and not is_dec(f) and int(n) >= (f['period'] or 0):   # the round that ended in a finish: no round score
                 done.append(n); continue
@@ -260,7 +314,8 @@ def round_alerts(S, per, hook, t):
             bets = []
             for bb, i in items:
                 bets.append(f"parlay leg {bb['legs'][i]['text']}" if bb['parlay'] else bb['bet'])
-            msg = (f"🥊 **R{n}: {win} 10-9** ({conf}, {round(c * 100)}%) · {sl(a)} vs {sl(b)}\n"
+            dtxt = (f" (after −{da} {sl(a)}" if da else '') + (f"{', ' if da else ' ('}−{db} {sl(b)}" if db else '') + (')' if da or db else '')
+            msg = (f"🥊 **R{n}: {win} 10-9{(' → ' + sl(a) + ' ' + str(sa) + '-' + str(sb) + ' ' + sl(b) + dtxt) if da or db else ''}** ({conf}, {round(c * 100)}%) · {sl(a)} vs {sl(b)}\n"
                    f"{sl(win)} {round_why(ra, rb, aw, sl(win), sl(lose))}." + (" Could be a 10-8." if ten8 else '') + "\n"
                    f"My card after R{n}: {sl(a)} {tally['a']}-{tally['b']} {sl(b)}" + (f" · your bet: {'; '.join(bets)}" if bets else ''))
             if post(hook, msg): done.append(n)
@@ -334,6 +389,8 @@ def main(sin, sout, hook):
                     lines.append(s)
             if post(hook, '\n'.join([head] + lines)): S['final'][k] = t.isoformat()
 
+    try: foul_alerts(S, fights, hook, t)
+    except Exception as e: print('foul alerts failed', e)
     try: round_alerts(S, per, hook, t)
     except Exception as e: print('round alerts failed', e)
     S['debug'] = {'bets': [[l['fight'] for l in b['legs']] for b in bets], 'fights': [f"{short_fight(f)}: {f['state']}" for f in fights],

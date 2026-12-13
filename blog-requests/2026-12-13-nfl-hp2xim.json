@@ -1,0 +1,19 @@
+{
+ "requested_at": "2026-12-13T18:01:08.000Z",
+ "id": "nfl-hp2xim",
+ "sport": "nfl",
+ "page": "nfl.html",
+ "player": "2-leg parlay",
+ "bet": "Parlay",
+ "odds": "-120",
+ "book": "",
+ "size": "1.20u to win 1.00u",
+ "game": "KC @ CIN + TB @ BAL Sun 1:00 PM",
+ "legs": [
+  "CIN +8.5",
+  "TB +8.5"
+ ],
+ "status": "open",
+ "result": "",
+ "why": "Parlay: CIN +8.5 (KC @ CIN) and TB +8.5 (TB @ BAL), both must cover; -120. No \"Why this bet\" was written for this parlay."
+}

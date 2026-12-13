@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 12 23:47 UTC",
+  "updated": "Dec 13 00:04 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -67,6 +67,35 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Yannis gets the split decision"
+    },
+    {
+      "fight": "Jacqueline Cavalcanti vs Michelle Montague",
+      "url": "https://x.com/UFCNews/status/2131901190262968762",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Montague by technical submission (kimura) · R2 2:20",
+      "method": "Technical Submission (kimura)"
+    },
+    {
+      "fight": "Jacqueline Cavalcanti vs Michelle Montague",
+      "url": "https://x.com/UFConParamount/status/2131901270055436703",
+      "by": "@UFConParamount",
+      "kind": "finish",
+      "note": "Montague Tech Sub (kimura) · R2 2:20"
+    },
+    {
+      "fight": "Jacqueline Cavalcanti vs Michelle Montague",
+      "url": "https://x.com/UFConParamount/status/2131902368526528886",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Montague's finish, replayed"
+    },
+    {
+      "fight": "Nilson Rojas vs Roque Conceicao",
+      "url": "https://x.com/UFCNews/status/2131898637416624308",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Conceicao's post-fight message"
     }
   ]
 }

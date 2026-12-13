@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 09:29:52 PM ET",
+ "updated": "Dec 12 09:30:13 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -478,10 +478,10 @@
   "Chris Ewert": {
    "1": {
     "a": {
-     "sig": 18.0,
-     "sigatt": 43.0,
-     "tot": 18.0,
-     "head": 8.0,
+     "sig": 22.0,
+     "sigatt": 51.0,
+     "tot": 22.0,
+     "head": 11.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -489,11 +489,11 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 21.0,
-     "sigatt": 32.0,
-     "tot": 21.0,
-     "head": 7.0,
-     "kd": 0,
+     "sig": 33.0,
+     "sigatt": 47.0,
+     "tot": 33.0,
+     "head": 16.0,
+     "kd": 1.0,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
@@ -1058,10 +1058,10 @@
   "Chris Ewert": {
    "1": {
     "a": {
-     "sig": 18.0,
-     "sigatt": 43.0,
-     "tot": 18.0,
-     "head": 8.0,
+     "sig": 22.0,
+     "sigatt": 51.0,
+     "tot": 22.0,
+     "head": 11.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -1069,11 +1069,11 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 21.0,
-     "sigatt": 32.0,
-     "tot": 21.0,
-     "head": 7.0,
-     "kd": 0,
+     "sig": 33.0,
+     "sigatt": 47.0,
+     "tot": 33.0,
+     "head": 16.0,
+     "kd": 1.0,
      "td": 0,
      "tdatt": 0,
      "sub": 0,

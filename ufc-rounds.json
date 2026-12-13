@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 10:16:32 PM ET",
+ "updated": "Dec 12 10:38:05 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -572,6 +572,32 @@
      "tdatt": 4.0,
      "sub": 0,
      "ctrl": 3.93
+    }
+   }
+  },
+  "Brandon Moreno": {
+   "1": {
+    "a": {
+     "sig": 6.0,
+     "sigatt": 15.0,
+     "tot": 6.0,
+     "head": 6.0,
+     "kd": 0,
+     "td": 3.0,
+     "tdatt": 5.0,
+     "sub": 0,
+     "ctrl": 1.58
+    },
+    "b": {
+     "sig": 6.0,
+     "sigatt": 14.0,
+     "tot": 29.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.57
     }
    }
   }
@@ -1252,8 +1278,34 @@
      "sub": 0,
      "ctrl": 5.68
     }
-   }
+   },
+   "_final_at": 1797133085.3101885
   },
-  "Brandon Moreno": {}
+  "Brandon Moreno": {
+   "1": {
+    "a": {
+     "sig": 6.0,
+     "sigatt": 15.0,
+     "tot": 6.0,
+     "head": 6.0,
+     "kd": 0,
+     "td": 3.0,
+     "tdatt": 5.0,
+     "sub": 0,
+     "ctrl": 1.58
+    },
+    "b": {
+     "sig": 6.0,
+     "sigatt": 14.0,
+     "tot": 29.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 1.0,
+     "sub": 0,
+     "ctrl": 0.57
+    }
+   }
+  }
  }
 }

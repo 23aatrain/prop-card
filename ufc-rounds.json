@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 09:30:13 PM ET",
+ "updated": "Dec 12 09:32:37 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -497,7 +497,7 @@
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0.03
     }
    }
   }
@@ -1077,9 +1077,11 @@
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.0
+     "ctrl": 0.03
     }
-   }
-  }
+   },
+   "_final_at": 1797129157.7625363
+  },
+  "King Green": {}
  }
 }

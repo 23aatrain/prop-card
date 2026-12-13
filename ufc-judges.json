@@ -144,6 +144,53 @@
    "win": "a",
    "m": "Decision - Split",
    "w": "Featherweight"
+  },
+  "Ethyn Ewing": {
+   "judges": [
+    {
+     "name": "Mike Bell",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Sal D'Amato",
+     "a": [
+      10,
+      10,
+      10
+     ],
+     "b": [
+      9,
+      9,
+      9
+     ]
+    },
+    {
+     "name": "Ron McCarthy",
+     "a": [
+      9,
+      10,
+      10
+     ],
+     "b": [
+      10,
+      9,
+      9
+     ]
+    }
+   ],
+   "b": "Kyler Phillips",
+   "win": "a",
+   "m": "Decision - Unanimous",
+   "w": "Bantamweight"
   }
  }
 }

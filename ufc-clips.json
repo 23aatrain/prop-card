@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 01:45 UTC",
+  "updated": "Dec 13 02:03 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -183,6 +183,28 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Padilla helped to the locker room after the low blow"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFCNews/status/2131932149054120417",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Ewing by unanimous decision (29-28, 29-28, 30-27)",
+      "method": "Decision (unanimous)"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFConParamount/status/2131931831758954575",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Ewing goes all out at the end"
+    },
+    {
+      "fight": "Ethyn Ewing vs Kyler Phillips",
+      "url": "https://x.com/UFConParamount/status/2131932435667427552",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Ewing gets his hand raised"
     }
   ]
 }

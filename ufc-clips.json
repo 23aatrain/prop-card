@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 00:04 UTC",
+  "updated": "Dec 13 00:21 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -96,6 +96,28 @@
       "by": "@UFCNews",
       "kind": "moment",
       "note": "Conceicao's post-fight message"
+    },
+    {
+      "fight": "Junior Tafa vs Quentin Pasley",
+      "url": "https://x.com/UFCNews/status/2131906595944808904",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Tafa by TKO (punches) · R1 3:54",
+      "method": "KO/TKO (punches)"
+    },
+    {
+      "fight": "Junior Tafa vs Quentin Pasley",
+      "url": "https://x.com/UFConParamount/status/2131906360501571890",
+      "by": "@UFConParamount",
+      "kind": "finish",
+      "note": "Tafa KO/TKO (punches) · R1 3:54"
+    },
+    {
+      "fight": "Angela Hill vs Shanelle Dyer",
+      "url": "https://x.com/UFCNews/status/2131904229212401870",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Hill's post-fight interview"
     }
   ]
 }

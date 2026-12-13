@@ -16,7 +16,7 @@
    "total_grade": "A",
    "proj_away": 20.0,
    "proj_home": 22.8,
-   "weather": "47F, wind 8 mph",
+   "weather": "48F, wind 9 mph",
    "home_field": 1.8,
    "home_qb": "Shedeur Sanders",
    "away_qb": "Andy Dalton"
@@ -44,7 +44,7 @@
    "date": "2026-12-13",
    "grade": "C",
    "model_home": 14.9,
-   "tue_home": 17.5,
+   "tue_home": 16.5,
    "model_total": 42.6,
    "tue_total": 39.5,
    "total_grade": "B",
@@ -67,7 +67,7 @@
    "total_grade": "C",
    "proj_away": 24.5,
    "proj_home": 19.7,
-   "weather": "54F, wind 10 mph",
+   "weather": "53F, wind 8 mph",
    "home_field": 2.4,
    "home_qb": "Geno Smith",
    "away_qb": "Bo Nix"
@@ -101,7 +101,7 @@
    "total_grade": "C",
    "proj_away": 23.1,
    "proj_home": 22.1,
-   "weather": "53F, wind 8 mph",
+   "weather": "52F, wind 8 mph",
    "home_field": 1.8,
    "home_qb": "Joe Milton III",
    "away_qb": "Anthony Richardson"
@@ -118,7 +118,7 @@
    "total_grade": "D",
    "proj_away": 24.6,
    "proj_home": 22.6,
-   "weather": "49F, wind 7 mph",
+   "weather": "50F, wind 8 mph",
    "home_field": 2.0,
    "home_qb": "Joe Burrow",
    "away_qb": "Patrick Mahomes"
@@ -169,7 +169,7 @@
    "total_grade": "D",
    "proj_away": 19.6,
    "proj_home": 26.2,
-   "weather": "54F, wind 5 mph",
+   "weather": "52F, wind 4 mph",
    "home_field": 1.5,
    "home_qb": "Bryce Young",
    "away_qb": "Spencer Rattler"

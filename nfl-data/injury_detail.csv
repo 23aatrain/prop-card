@@ -37,7 +37,7 @@ DEN,Talanoa Hufanga,S,89,current,noneL,0.82,0.93,0.62,0.11
 DEN,Pat Surtain II,CB,96,current,noneL,0.91,0.93,0.7,0.14
 DEN,Kris Abrams-Draine,CB,75,current,noneL,0.68,0.93,0.25,0.14
 DEN,Jonah Coleman,RB,80,current,noneL,0.71,0.93,0.38,0.14
-DET,Penei Sewell,OL,98,current,out,0.75,0.0,0.88,-0.87
+DET,Penei Sewell,OL,98,current,roster_out,0.75,0.0,0.88,-0.87
 DET,Jahmyr Gibbs,RB,98,current,ruled_out,0.69,0.0,0.73,-0.72
 DET,Aidan Hutchinson,DL,94,current,roster_out,0.71,0.0,0.56,-0.49
 DET,Jack Campbell,LB,86,current,roster_out,0.94,0.0,0.51,-0.34

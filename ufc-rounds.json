@@ -1,727 +1,727 @@
 {
  "date": "20261212",
- "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 11:58:21 PM ET",
+ "source": "UFCStats official per-round stats (tools/ufc_official_rounds.py)",
+ "updated": "Dec 13 10:15:02 AM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
     "a": {
-     "sig": 37.0,
-     "sigatt": 68.0,
-     "tot": 39.0,
-     "head": 21.0,
      "kd": 0,
+     "sig": 37,
+     "sigatt": 65,
+     "tot": 40,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.37
+     "ctrl": 0.37,
+     "head": 14
     },
     "b": {
-     "sig": 35.0,
-     "sigatt": 79.0,
-     "tot": 35.0,
-     "head": 23.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 3.0,
+     "sig": 31,
+     "sigatt": 72,
+     "tot": 33,
+     "td": 1,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 0.17
+     "ctrl": 0.17,
+     "head": 20
     }
    },
    "2": {
     "a": {
-     "sig": 3.0,
-     "sigatt": 8.0,
-     "tot": 11.0,
-     "head": 1.0,
      "kd": 0,
+     "sig": 1,
+     "sigatt": 8,
+     "tot": 18,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 0
     },
     "b": {
-     "sig": 58.0,
-     "sigatt": 68.0,
-     "tot": 97.0,
-     "head": 57.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 34,
+     "sigatt": 57,
+     "tot": 95,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 4.53
+     "ctrl": 4.55,
+     "head": 33
     }
    },
    "3": {
     "a": {
-     "sig": 13.0,
-     "sigatt": 28.0,
-     "tot": 27.0,
-     "head": 0,
      "kd": 0,
+     "sig": 15,
+     "sigatt": 31,
+     "tot": 19,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 6
     },
     "b": {
-     "sig": 0,
-     "sigatt": 30.0,
-     "tot": 43.0,
-     "head": 0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 19,
+     "sigatt": 48,
+     "tot": 47,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 2.87
+     "ctrl": 2.85,
+     "head": 17
     }
    }
   },
   "Angela Hill": {
    "1": {
     "a": {
-     "sig": 38.0,
-     "sigatt": 74.0,
-     "tot": 47.0,
-     "head": 33.0,
      "kd": 0,
+     "sig": 33,
+     "sigatt": 73,
+     "tot": 41,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 1.03
+     "ctrl": 1.03,
+     "head": 27
     },
     "b": {
-     "sig": 38.0,
-     "sigatt": 92.0,
-     "tot": 49.0,
-     "head": 16.0,
      "kd": 0,
+     "sig": 40,
+     "sigatt": 86,
+     "tot": 60,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 21
     }
    },
    "2": {
     "a": {
-     "sig": 24.0,
-     "sigatt": 40.0,
-     "tot": 37.0,
-     "head": 16.0,
      "kd": 0,
+     "sig": 31,
+     "sigatt": 53,
+     "tot": 42,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.04
+     "ctrl": 0.98,
+     "head": 25
     },
     "b": {
-     "sig": 20.0,
-     "sigatt": 56.0,
-     "tot": 27.0,
-     "head": 13.0,
      "kd": 0,
+     "sig": 33,
+     "sigatt": 65,
+     "tot": 53,
      "td": 0,
-     "tdatt": 3.0,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 0.88
+     "ctrl": 0.88,
+     "head": 21
     }
    },
    "3": {
     "a": {
-     "sig": 35.0,
-     "sigatt": 75.0,
-     "tot": 32.0,
-     "head": 29.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 33,
+     "sigatt": 63,
+     "tot": 33,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.75
+     "ctrl": 0.8,
+     "head": 26
     },
     "b": {
-     "sig": 63.0,
-     "sigatt": 113.0,
-     "tot": 100.0,
-     "head": 44.0,
      "kd": 0,
+     "sig": 48,
+     "sigatt": 110,
+     "tot": 63,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.07
+     "ctrl": 0.07,
+     "head": 31
     }
    }
   },
   "John Yannis": {
    "1": {
     "a": {
-     "sig": 18.0,
-     "sigatt": 39.0,
-     "tot": 18.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 19,
+     "sigatt": 36,
+     "tot": 19,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 1
     },
     "b": {
-     "sig": 14.0,
-     "sigatt": 28.0,
-     "tot": 13.0,
-     "head": 6.0,
      "kd": 0,
+     "sig": 13,
+     "sigatt": 29,
+     "tot": 13,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 4
     }
    },
    "2": {
     "a": {
-     "sig": 42.0,
-     "sigatt": 73.0,
-     "tot": 48.0,
-     "head": 31.0,
-     "kd": 2.0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "kd": 2,
+     "sig": 41,
+     "sigatt": 75,
+     "tot": 47,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.4
+     "ctrl": 0.4,
+     "head": 32
     },
     "b": {
-     "sig": 29.0,
-     "sigatt": 56.0,
-     "tot": 30.0,
-     "head": 13.0,
      "kd": 0,
+     "sig": 34,
+     "sigatt": 60,
+     "tot": 34,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.25
+     "ctrl": 0.25,
+     "head": 16
     }
    },
    "3": {
     "a": {
-     "sig": 43.0,
-     "sigatt": 76.0,
-     "tot": 43.0,
-     "head": 31.0,
      "kd": 0,
+     "sig": 43,
+     "sigatt": 77,
+     "tot": 43,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 32
     },
     "b": {
-     "sig": 40.0,
-     "sigatt": 83.0,
-     "tot": 40.0,
-     "head": 17.0,
      "kd": 0,
+     "sig": 36,
+     "sigatt": 78,
+     "tot": 36,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 16
     }
    }
   },
   "Jacqueline Cavalcanti": {
    "1": {
     "a": {
-     "sig": 24.0,
-     "sigatt": 81.0,
-     "tot": 24.0,
-     "head": 12.0,
      "kd": 0,
+     "sig": 24,
+     "sigatt": 82,
+     "tot": 24,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 11
     },
     "b": {
-     "sig": 8.0,
-     "sigatt": 42.0,
-     "tot": 8.0,
-     "head": 8.0,
      "kd": 0,
+     "sig": 9,
+     "sigatt": 43,
+     "tot": 9,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 9
     }
    },
    "2": {
     "a": {
-     "sig": 13.0,
-     "sigatt": 32.0,
-     "tot": 13.0,
-     "head": 10.0,
      "kd": 0,
+     "sig": 13,
+     "sigatt": 31,
+     "tot": 13,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 11
     },
     "b": {
-     "sig": 8.0,
-     "sigatt": 26.0,
-     "tot": 8.0,
-     "head": 8.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
-     "sub": 1.0,
-     "ctrl": 0.7
+     "sig": 7,
+     "sigatt": 25,
+     "tot": 7,
+     "td": 1,
+     "tdatt": 1,
+     "sub": 1,
+     "ctrl": 0.7,
+     "head": 7
     }
    }
   },
   "Junior Tafa": {
    "1": {
     "a": {
-     "sig": 13.0,
-     "sigatt": 28.0,
-     "tot": 14.0,
-     "head": 9.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 13,
+     "sigatt": 28,
+     "tot": 14,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.05
+     "ctrl": 0.05,
+     "head": 9
     },
     "b": {
-     "sig": 21.0,
-     "sigatt": 36.0,
-     "tot": 22.0,
-     "head": 5.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 3.0,
+     "sig": 21,
+     "sigatt": 36,
+     "tot": 22,
+     "td": 2,
+     "tdatt": 3,
      "sub": 0,
-     "ctrl": 0.7
+     "ctrl": 0.7,
+     "head": 5
     }
    }
   },
   "Chris Gutierrez": {
    "1": {
     "a": {
-     "sig": 7.0,
-     "sigatt": 21.0,
-     "tot": 9.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 8,
+     "sigatt": 18,
+     "tot": 11,
      "td": 0,
      "tdatt": 0,
-     "sub": 1.0,
-     "ctrl": 0
+     "sub": 1,
+     "ctrl": 0,
+     "head": 2
     },
     "b": {
-     "sig": 7.0,
-     "sigatt": 17.0,
-     "tot": 22.0,
-     "head": 5.0,
      "kd": 0,
-     "td": 3.0,
-     "tdatt": 4.0,
+     "sig": 4,
+     "sigatt": 10,
+     "tot": 24,
+     "td": 3,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 3.7
+     "ctrl": 3.7,
+     "head": 2
     }
    },
    "2": {
     "a": {
-     "sig": 3.0,
-     "sigatt": 6.0,
-     "tot": 4.0,
-     "head": 0,
      "kd": 0,
+     "sig": 2,
+     "sigatt": 9,
+     "tot": 2,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 0
     },
     "b": {
-     "sig": 5.0,
-     "sigatt": 7.0,
-     "tot": 38.0,
-     "head": 3.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
-     "sub": 1.0,
-     "ctrl": 0.8
+     "sig": 8,
+     "sigatt": 14,
+     "tot": 36,
+     "td": 1,
+     "tdatt": 1,
+     "sub": 1,
+     "ctrl": 0.8,
+     "head": 6
     }
    }
   },
   "Chase Hooper": {
    "1": {
     "a": {
-     "sig": 18.0,
-     "sigatt": 36.0,
-     "tot": 22.0,
-     "head": 13.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 4.0,
+     "sig": 19,
+     "sigatt": 34,
+     "tot": 29,
+     "td": 1,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 1.13
+     "ctrl": 1.13,
+     "head": 11
     },
     "b": {
-     "sig": 12.0,
-     "sigatt": 29.0,
-     "tot": 17.0,
-     "head": 5.0,
      "kd": 0,
+     "sig": 11,
+     "sigatt": 22,
+     "tot": 16,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.5
+     "ctrl": 0.5,
+     "head": 5
     }
    },
    "2": {
     "a": {
-     "sig": 5.0,
-     "sigatt": 6.0,
-     "tot": 11.0,
-     "head": 0,
      "kd": 0,
+     "sig": 4,
+     "sigatt": 8,
+     "tot": 4,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 2
     },
     "b": {
-     "sig": 3.0,
-     "sigatt": 1.0,
-     "tot": 3.0,
-     "head": 0,
      "kd": 0,
+     "sig": 4,
+     "sigatt": 8,
+     "tot": 4,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 0
     }
    }
   },
   "Ethyn Ewing": {
    "1": {
     "a": {
-     "sig": 26.0,
-     "sigatt": 63.0,
-     "tot": 26.0,
-     "head": 19.0,
      "kd": 0,
+     "sig": 25,
+     "sigatt": 50,
+     "tot": 25,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 19
     },
     "b": {
-     "sig": 34.0,
-     "sigatt": 89.0,
-     "tot": 34.0,
-     "head": 19.0,
      "kd": 0,
+     "sig": 27,
+     "sigatt": 78,
+     "tot": 27,
      "td": 0,
-     "tdatt": 2.0,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 16
     }
    },
    "2": {
     "a": {
-     "sig": 45.0,
-     "sigatt": 102.0,
-     "tot": 45.0,
-     "head": 38.0,
      "kd": 0,
+     "sig": 47,
+     "sigatt": 98,
+     "tot": 47,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 35
     },
     "b": {
-     "sig": 31.0,
-     "sigatt": 87.0,
-     "tot": 31.0,
-     "head": 20.0,
      "kd": 0,
+     "sig": 24,
+     "sigatt": 80,
+     "tot": 24,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.1
+     "ctrl": 0.1,
+     "head": 18
     }
    },
    "3": {
     "a": {
-     "sig": 58.0,
-     "sigatt": 89.0,
-     "tot": 63.0,
-     "head": 37.0,
      "kd": 0,
+     "sig": 57,
+     "sigatt": 106,
+     "tot": 62,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.12
+     "ctrl": 0.12,
+     "head": 40
     },
     "b": {
-     "sig": 17.0,
-     "sigatt": 76.0,
-     "tot": 17.0,
-     "head": 14.0,
      "kd": 0,
+     "sig": 31,
+     "sigatt": 94,
+     "tot": 31,
      "td": 0,
-     "tdatt": 4.0,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 0.07
+     "ctrl": 0.07,
+     "head": 19
     }
    }
   },
   "Chris Ewert": {
    "1": {
     "a": {
-     "sig": 19.0,
-     "sigatt": 45.0,
-     "tot": 19.0,
-     "head": 10.0,
      "kd": 0,
+     "sig": 19,
+     "sigatt": 45,
+     "tot": 19,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 10
     },
     "b": {
-     "sig": 27.0,
-     "sigatt": 40.0,
-     "tot": 27.0,
-     "head": 14.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 27,
+     "sigatt": 40,
+     "tot": 27,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.03
+     "ctrl": 0.03,
+     "head": 14
     }
    }
   },
   "King Green": {
    "1": {
     "a": {
-     "sig": 23.0,
-     "sigatt": 54.0,
-     "tot": 26.0,
-     "head": 13.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 20,
+     "sigatt": 44,
+     "tot": 22,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.05
+     "ctrl": 1.05,
+     "head": 8
     },
     "b": {
-     "sig": 18.0,
-     "sigatt": 44.0,
-     "tot": 20.0,
-     "head": 10.0,
      "kd": 0,
+     "sig": 16,
+     "sigatt": 42,
+     "tot": 20,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.02
+     "ctrl": 0.02,
+     "head": 10
     }
    },
    "2": {
     "a": {
-     "sig": 19.0,
-     "sigatt": 43.0,
-     "tot": 31.0,
-     "head": 8.0,
      "kd": 0,
+     "sig": 15,
+     "sigatt": 34,
+     "tot": 24,
      "td": 0,
-     "tdatt": 2.0,
+     "tdatt": 2,
      "sub": 0,
-     "ctrl": 0.8
+     "ctrl": 0.8,
+     "head": 7
     },
     "b": {
-     "sig": 19.0,
-     "sigatt": 54.0,
-     "tot": 23.0,
-     "head": 12.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 21,
+     "sigatt": 40,
+     "tot": 32,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.73
+     "ctrl": 1.73,
+     "head": 13
     }
    },
    "3": {
     "a": {
-     "sig": 5.0,
-     "sigatt": 0,
-     "tot": 5.0,
-     "head": 3.0,
      "kd": 0,
+     "sig": 12,
+     "sigatt": 19,
+     "tot": 16,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.2
+     "ctrl": 0.2,
+     "head": 9
     },
     "b": {
-     "sig": 3.0,
-     "sigatt": 0,
-     "tot": 58.0,
-     "head": 2.0,
      "kd": 0,
-     "td": 2.0,
-     "tdatt": 4.0,
+     "sig": 3,
+     "sigatt": 9,
+     "tot": 49,
+     "td": 2,
+     "tdatt": 4,
      "sub": 0,
-     "ctrl": 3.93
+     "ctrl": 3.93,
+     "head": 1
     }
    }
   },
   "Brandon Moreno": {
    "1": {
     "a": {
-     "sig": 7.0,
-     "sigatt": 19.0,
-     "tot": 7.0,
-     "head": 6.0,
      "kd": 0,
-     "td": 3.0,
-     "tdatt": 5.0,
+     "sig": 8,
+     "sigatt": 22,
+     "tot": 14,
+     "td": 3,
+     "tdatt": 5,
      "sub": 0,
-     "ctrl": 1.6
+     "ctrl": 1.6,
+     "head": 5
     },
     "b": {
-     "sig": 10.0,
-     "sigatt": 18.0,
-     "tot": 33.0,
-     "head": 5.0,
      "kd": 0,
-     "td": 1.0,
-     "tdatt": 1.0,
+     "sig": 14,
+     "sigatt": 20,
+     "tot": 35,
+     "td": 1,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0.55
+     "ctrl": 0.55,
+     "head": 8
     }
    },
    "2": {
     "a": {
-     "sig": 47.0,
-     "sigatt": 98.0,
-     "tot": 47.0,
-     "head": 30.0,
      "kd": 0,
+     "sig": 35,
+     "sigatt": 77,
+     "tot": 35,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.5
+     "ctrl": 0.5,
+     "head": 26
     },
     "b": {
-     "sig": 13.0,
-     "sigatt": 38.0,
-     "tot": 20.0,
-     "head": 6.0,
      "kd": 0,
+     "sig": 23,
+     "sigatt": 52,
+     "tot": 27,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 15
     }
    },
    "3": {
     "a": {
-     "sig": 45.0,
-     "sigatt": 95.0,
-     "tot": 51.0,
-     "head": 31.0,
      "kd": 0,
+     "sig": 56,
+     "sigatt": 113,
+     "tot": 56,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.07
+     "ctrl": 0.07,
+     "head": 36
     },
     "b": {
-     "sig": 33.0,
-     "sigatt": 56.0,
-     "tot": 28.0,
-     "head": 24.0,
      "kd": 0,
+     "sig": 19,
+     "sigatt": 40,
+     "tot": 19,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 12
     }
    }
   },
   "Alex Pereira": {
    "1": {
     "a": {
-     "sig": 14.0,
-     "sigatt": 46.0,
-     "tot": 14.0,
-     "head": 7.0,
      "kd": 0,
+     "sig": 17,
+     "sigatt": 41,
+     "tot": 17,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 7
     },
     "b": {
-     "sig": 12.0,
-     "sigatt": 35.0,
-     "tot": 12.0,
-     "head": 9.0,
      "kd": 0,
+     "sig": 9,
+     "sigatt": 33,
+     "tot": 9,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 6
     }
    },
    "2": {
     "a": {
-     "sig": 14.0,
-     "sigatt": 23.0,
-     "tot": 17.0,
-     "head": 6.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 11,
+     "sigatt": 28,
+     "tot": 14,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.02
+     "ctrl": 0.02,
+     "head": 6
     },
     "b": {
-     "sig": 13.0,
-     "sigatt": 31.0,
-     "tot": 19.0,
-     "head": 12.0,
      "kd": 0,
+     "sig": 16,
+     "sigatt": 33,
+     "tot": 22,
      "td": 0,
-     "tdatt": 1.0,
+     "tdatt": 1,
      "sub": 0,
-     "ctrl": 1.05
+     "ctrl": 1.05,
+     "head": 15
     }
    }
   },
   "Charles Oliveira": {
    "1": {
     "a": {
-     "sig": 7.0,
-     "sigatt": 13.0,
-     "tot": 7.0,
-     "head": 2.0,
      "kd": 0,
+     "sig": 7,
+     "sigatt": 13,
+     "tot": 7,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0
+     "ctrl": 0,
+     "head": 2
     },
     "b": {
-     "sig": 7.0,
-     "sigatt": 10.0,
-     "tot": 7.0,
-     "head": 5.0,
-     "kd": 1.0,
+     "kd": 1,
+     "sig": 7,
+     "sigatt": 10,
+     "tot": 7,
      "td": 0,
      "tdatt": 0,
      "sub": 0,
-     "ctrl": 0.02
+     "ctrl": 0.02,
+     "head": 5
     }
    }
   }
@@ -1558,5 +1558,21 @@
    },
    "_final_at": 1797137901.030579
   }
- }
+ },
+ "official": [
+  "Alex Pereira",
+  "Angela Hill",
+  "Brandon Moreno",
+  "Charles Oliveira",
+  "Chase Hooper",
+  "Chris Ewert",
+  "Chris Gutierrez",
+  "Ethyn Ewing",
+  "Jacqueline Cavalcanti",
+  "John Yannis",
+  "Junior Tafa",
+  "King Green",
+  "Nilson Rojas"
+ ],
+ "event": "UFC 335: Oliveira vs. Lopes"
 }

@@ -2,32 +2,32 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 1,
-"l": 1,
+"w": 9,
+"l": 5,
 "p": 0,
-"units": -0.1
+"units": 3.5
 },
 "vs_close": {
-"w": 1,
-"l": 1,
-"p": 0,
-"units": -0.1
+"w": 8,
+"l": 5,
+"p": 1,
+"units": 2.5
 },
-"open": 15,
-"clv_n": 2,
-"clv_avg": 3.0,
-"clv_beat": 2,
+"open": 3,
+"clv_n": 14,
+"clv_avg": 1.07,
+"clv_beat": 10,
 "overs": {
-"w": 1,
-"l": 1,
+"w": 8,
+"l": 5,
 "p": 0,
-"units": -0.1
+"units": 2.5
 },
 "unders": {
-"w": 0,
+"w": 1,
 "l": 0,
 "p": 0,
-"units": 0.0
+"units": 1.0
 }
 },
 "bets": [
@@ -91,11 +91,11 @@
 "model": "v2",
 "cons_at_log": 140.5,
 "logged": "2026-12-12T04:17:51.767146+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 162,
+"close": 140.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": -1.0
 },
 {
 "key": "2026-12-12|UMBC|Wagner",
@@ -113,11 +113,11 @@
 "model": "v2",
 "cons_at_log": 134.5,
 "logged": "2026-12-12T04:17:51.767146+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 113,
+"close": 130.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": -4.0
 },
 {
 "key": "2026-12-12|Butler|Providence",
@@ -135,11 +135,11 @@
 "model": "v2",
 "cons_at_log": 149.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 164,
+"close": 153,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 2.5
 },
 {
 "key": "2026-12-12|Northern Illinois|Lindenwood",
@@ -157,11 +157,11 @@
 "model": "v2",
 "cons_at_log": 143.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 128,
+"close": 144.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 1.0
 },
 {
 "key": "2026-12-12|Stonehill|UMass Lowell",
@@ -179,11 +179,11 @@
 "model": "v2",
 "cons_at_log": 137.5,
 "logged": "2026-12-12T04:17:51.767146+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 138,
+"close": 138,
+"result": "Win",
+"result_close": "Push",
+"clv_pts": 0.5
 },
 {
 "key": "2026-12-12|North Carolina A&T|Furman",
@@ -201,11 +201,11 @@
 "model": "v2",
 "cons_at_log": 146.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 167,
+"close": 145.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": -1.0
 },
 {
 "key": "2026-12-12|Clemson|TCU",
@@ -223,11 +223,11 @@
 "model": "v2",
 "cons_at_log": 145.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 122,
+"close": 143.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-12|East Tennessee State|Jacksonville State",
@@ -245,11 +245,11 @@
 "model": "v2",
 "cons_at_log": 133.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 147,
+"close": 135.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-12|Mercyhurst|Syracuse",
@@ -267,11 +267,11 @@
 "model": "v2",
 "cons_at_log": 135.5,
 "logged": "2026-12-12T09:45:53.795369+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 142,
+"close": 134.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": -1.0
 },
 {
 "key": "2026-12-12|DePaul|Saint Louis",
@@ -289,11 +289,11 @@
 "model": "v2",
 "cons_at_log": 147.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 170,
+"close": 149.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-12|Colgate|Iona",
@@ -311,11 +311,11 @@
 "model": "v2",
 "cons_at_log": 128.5,
 "logged": "2026-12-11T18:10:04.383721+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 117,
+"close": 132.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 4.0
 },
 {
 "key": "2026-12-12|Central Arkansas|Colorado",
@@ -333,11 +333,11 @@
 "model": "v2",
 "cons_at_log": 147.5,
 "logged": "2026-12-11T22:49:57.983206+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 142,
+"close": 149.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-13|Eastern Washington|Portland",
@@ -406,5 +406,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-13T04:32:19.744125+00:00"
+"updated": "2026-12-13T09:59:55.180451+00:00"
 }

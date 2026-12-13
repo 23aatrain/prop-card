@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 00:37 UTC",
+  "updated": "Dec 13 00:55 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -132,6 +132,28 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Tafa's post-fight interview"
+    },
+    {
+      "fight": "Chris Gutierrez vs Cody Haddon",
+      "url": "https://x.com/UFCNews/status/2131914607023571279",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "Haddon by submission (rear-naked choke) · R2 1:36",
+      "method": "Submission (rear-naked choke)"
+    },
+    {
+      "fight": "Chris Gutierrez vs Cody Haddon",
+      "url": "https://x.com/UFConParamount/status/2131913794284658994",
+      "by": "@UFConParamount",
+      "kind": "finish",
+      "note": "Haddon Sub (rear-naked choke) · R2 1:36"
+    },
+    {
+      "fight": "Jacqueline Cavalcanti vs Michelle Montague",
+      "url": "https://x.com/UFCNews/status/2131912837031497925",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Montague's post-fight interview"
     }
   ]
 }

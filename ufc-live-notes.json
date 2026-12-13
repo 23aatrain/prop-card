@@ -1,41 +1,22 @@
 {
- "date": "20261205",
+ "date": "20261212",
  "fights": {
-  "Marco Tulio": {
-   "moments": [
-    {
-     "r": 2,
-     "text": "Tulio hurts Park, nearly finishes him",
-     "url": "https://x.com/UFCEspanol/status/2129240018254237792"
+  "King Green": {
+   "ded": {
+    "a": {
+     "1": 1
     }
-   ]
-  },
-  "Pavel Andrusca": {
+   },
    "moments": [
     {
      "r": 1,
-     "text": "Osmanli drops Andrusca late in round 1",
-     "url": "https://x.com/mma_kings/status/2129245041130627386"
+     "text": "Green docked a point for fingers to the eye",
+     "url": "https://x.com/UFCNews/status/2131952102327111770"
     }
-   ]
-  },
-  "Modestino Rodrigues": {
-   "moments": [
-    {
-     "r": 1,
-     "text": "Rodrigues drops Duclos in round 1",
-     "url": "https://x.com/Unquietsilver11/status/2129255795606872434"
-    }
-   ]
-  },
-  "Levan Chokheli": {
-   "moments": [
-    {
-     "r": 1,
-     "text": "Chokheli drops Dulatov in round 1",
-     "url": "https://www.espn.com/mma/fightcenter/_/id/600062700/league/ufc"
-    }
-   ]
+   ],
+   "src": {
+    "1": "https://x.com/UFCNews/status/2131952102327111770"
+   }
   }
  }
 }

@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-13T15:24-05:00",
- "updated_et": "Sun Dec 13, 3:24 PM ET",
- "note": "Team grades as of Sun Dec 13 2026, 1:56 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-13T18:44-05:00",
+ "updated_et": "Sun Dec 13, 6:44 PM ET",
+ "note": "Team grades as of Sun Dec 13 2026, 4:39 PM ET, automatic: line move, weather forecast missing. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Dalton Kincaid receiving yards.",
  "games": [
   {
    "id": 291030,
@@ -4274,6 +4274,90 @@
    "other_props": [
     {
      "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "J.Allen Anytime TD Scorer Yes",
+     "odds": -160,
+     "note": "",
+     "grade": {
+      "p": 0.313,
+      "be": 0.615,
+      "edge": -0.302,
+      "odds": -160.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.72 rush + rec TDs a game (weighted), opponent factor 0.70; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 82643,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Josh Allen",
+      "team": "BUF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "J.Allen 2+ TDs Yes",
+     "odds": 350,
+     "note": "",
+     "grade": {
+      "p": 0.055,
+      "be": 0.222,
+      "edge": -0.167,
+      "odds": 350.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.72 rush + rec TDs a game (weighted), opponent factor 0.70; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Touchdowns",
+      "side": "Over",
+      "line": 1.5,
+      "type": "core_bet_type_67_to_score_2_or_more_touchdowns",
+      "pid": 82643,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Josh Allen",
+      "team": "BUF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "J.Cook Anytime TD Scorer Yes",
+     "odds": -145,
+     "note": "Week 14 playground: https://www.actionnetwork.com/nfl/nfl-week-14-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.558,
+      "be": 0.592,
+      "edge": -0.034,
+      "odds": -145.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.99 rush + rec TDs a game (weighted), opponent factor 1.31; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195079,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "James Cook",
+      "team": "BUF"
+     }
+    },
+    {
+     "src": "Action Network",
      "expert": "Action Pod NFL Picks",
      "play": "J.Cook Anytime TD Scorer Yes",
      "odds": -145,
@@ -4284,14 +4368,76 @@
       "edge": -0.034,
       "odds": -145.0,
       "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.99 rush + rec TDs a game (weighted), opponent factor 1.32; calibrated on 2025-2026.",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.99 rush + rec TDs a game (weighted), opponent factor 1.31; calibrated on 2025-2026.",
       "model": null,
       "td_bt": true
      },
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195079,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "James Cook",
+      "team": "BUF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "D.Moore Anytime TD Scorer Yes",
+     "odds": 230,
+     "note": "@GDAWG5000 https://www.youtube.com/live/b06WzH-zK4A?is=THqVg8JJP1XhsD0N",
+     "grade": {
+      "p": 0.276,
+      "be": 0.303,
+      "edge": -0.027,
+      "odds": 230.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.40 rush + rec TDs a game (weighted), opponent factor 1.01; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 84216,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "D.J. Moore",
+      "team": "BUF"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "T.Kraft Anytime TD Scorer Yes",
+     "odds": 240,
+     "note": "@gneiffer07 https://www.youtube.com/live/b06WzH-zK4A?is=THqVg8JJP1XhsD0N",
+     "grade": {
+      "p": 0.19,
+      "be": 0.294,
+      "edge": -0.104,
+      "odds": 240.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.29 rush + rec TDs a game (weighted), opponent factor 0.70; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241911,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Tucker Kraft",
+      "team": "GB"
      }
     },
     {
@@ -4301,10 +4447,25 @@
      "odds": -147,
      "note": "The Bills haven't seen a ton of good quarterbacks as of late (they faced Mahomes in a bad weather game) but they face a great quarterback Sunday night in Jordan Love. The juice is high here, but I'm expecting a high scoring affair and I'm expecting the Packer points to come through the air attack. As long as Jordan Love has both Watson and Golden, he's a good bet for 2 TD passes against just about",
      "grade": {
-      "status": "no model",
-      "note": "No model for this market."
+      "p": 0.488,
+      "be": 0.595,
+      "edge": -0.107,
+      "odds": -147.0,
+      "status": "negative",
+      "note": "Model: 1.95 passing TDs a game (weighted), expects 1.64 here after calibration. At the expert's price; not backtested against prices.",
+      "model": null
      },
-     "bet": null
+     "bet": {
+      "stat": "Passing TDs",
+      "side": "Over",
+      "line": 1.5,
+      "name": "Jordan Love",
+      "team": "GB",
+      "pid": 146731,
+      "type": "core_bet_type_11_passing_tds",
+      "an_side": "over",
+      "an_value": 1.5
+     }
     }
    ],
    "lines": [
@@ -4318,7 +4479,7 @@
      "play": "GB o23.5",
      "odds": -125,
      "units": 1.88,
-     "record": "33-21-1",
+     "record": "36-22-1",
      "note": "",
      "grade": {
       "p": 0.5,
@@ -4332,6 +4493,20 @@
     }
    ],
    "model_home": -1.4,
+   "split": [
+    {
+     "player": "Dalton Kincaid",
+     "stat": "receiving yards",
+     "over": [
+      "samuelsfarley (Action Network)"
+     ],
+     "under": [
+      "Action Network Live! (Action Network)",
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": -2.5,
     "total": 51.5,
@@ -4350,7 +4525,7 @@
       "teased": 8.5,
       "kind": "dog",
       "profitable": true,
-      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 31-8 (79.5%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 33-8 (80.5%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
      }
     ],
     "teaserable": true,
@@ -4468,7 +4643,7 @@
  "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-08). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "teaser_records": {
   "dog": {
-   "season": "31-8 (79.5%)",
+   "season": "33-8 (80.5%)",
    "since2021": "209-61 (77.4%)"
   },
   "fav": {
@@ -4476,10 +4651,10 @@
    "since2021": "81-35 (69.8%)"
   }
  },
- "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 31-8 (79.5%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
+ "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 33-8 (80.5%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
  "tiers": {
   "A": 0.535,
-  "B": 0.551,
+  "B": 0.5529999999999999,
   "C": 0.5429999999999999,
   "D": 0.496
  },

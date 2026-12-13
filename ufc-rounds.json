@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 11:21:30 PM ET",
+ "updated": "Dec 12 11:22:33 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -652,10 +652,10 @@
   "Alex Pereira": {
    "1": {
     "a": {
-     "sig": 10.0,
-     "sigatt": 36.0,
-     "tot": 10.0,
-     "head": 3.0,
+     "sig": 14.0,
+     "sigatt": 46.0,
+     "tot": 14.0,
+     "head": 7.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -663,10 +663,10 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 8.0,
-     "sigatt": 25.0,
-     "tot": 8.0,
-     "head": 5.0,
+     "sig": 12.0,
+     "sigatt": 35.0,
+     "tot": 12.0,
+     "head": 9.0,
      "kd": 0,
      "td": 0,
      "tdatt": 1.0,
@@ -1433,10 +1433,10 @@
   "Alex Pereira": {
    "1": {
     "a": {
-     "sig": 10.0,
-     "sigatt": 36.0,
-     "tot": 10.0,
-     "head": 3.0,
+     "sig": 14.0,
+     "sigatt": 46.0,
+     "tot": 14.0,
+     "head": 7.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -1444,10 +1444,10 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 8.0,
-     "sigatt": 25.0,
-     "tot": 8.0,
-     "head": 5.0,
+     "sig": 12.0,
+     "sigatt": 35.0,
+     "tot": 12.0,
+     "head": 9.0,
      "kd": 0,
      "td": 0,
      "tdatt": 1.0,

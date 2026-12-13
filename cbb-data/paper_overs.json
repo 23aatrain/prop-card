@@ -235,9 +235,9 @@
     "Kade Douglas"
    ],
    "model_total": 141.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 136.5,
+   "final": 124.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-12|Princeton|Long Island University",
@@ -254,9 +254,9 @@
     "Vasean Allette"
    ],
    "model_total": 141.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 143.5,
+   "final": 167.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|Tennessee Tech|Arizona",
@@ -272,9 +272,9 @@
    ],
    "home_out": [],
    "model_total": 176.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 175.5,
+   "final": 233.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|Louisiana|Oral Roberts",
@@ -290,9 +290,9 @@
    ],
    "home_out": [],
    "model_total": 135.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 132.5,
+   "final": 135.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|Arkansas-Pine Bluff|Eastern Illinois",
@@ -309,9 +309,9 @@
     "Jaden Miller"
    ],
    "model_total": 150.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 140.5,
+   "final": 115.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-12|Florida State|Texas A&M",
@@ -327,9 +327,9 @@
     "PJ Haggerty"
    ],
    "model_total": 177.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 171.5,
+   "final": 185.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|San Francisco|Fresno State",
@@ -344,9 +344,9 @@
    ],
    "home_out": [],
    "model_total": 148.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 145.5,
+   "final": 116.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-12|Mercyhurst|Syracuse",
@@ -363,9 +363,9 @@
     "Gavin Doty"
    ],
    "model_total": 142.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 133.5,
+   "final": 142.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-12|Colgate|Iona",
@@ -381,9 +381,9 @@
     "Kosy Akametu"
    ],
    "model_total": 134.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 132.5,
+   "final": 117.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-13|LSU New Orleans|Grambling",
@@ -477,12 +477,66 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-15|Florida A&M|Saint Louis",
+   "date": "2026-12-15",
+   "start": "2026-12-15T20:00:00-05:00",
+   "away": "Florida A&M",
+   "home": "Saint Louis",
+   "miss_val": 0.396,
+   "away_out": [
+    "Antonio Baker Jr.",
+    "Ben Ndour"
+   ],
+   "home_out": [],
+   "model_total": 158.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-15|UC San Diego|St. Thomas",
+   "date": "2026-12-15",
+   "start": "2026-12-15T20:00:00-05:00",
+   "away": "UC San Diego",
+   "home": "St. Thomas",
+   "miss_val": 0.428,
+   "away_out": [
+    "Rahmir Barno",
+    "Treysen Eaglestaff",
+    "Tom Beattie"
+   ],
+   "home_out": [],
+   "model_total": 161.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-15|Austin Peay|Seattle U",
+   "date": "2026-12-15",
+   "start": "2026-12-15T22:00:00-05:00",
+   "away": "Austin Peay",
+   "home": "Seattle U",
+   "miss_val": 0.579,
+   "away_out": [],
+   "home_out": [
+    "Maleek Arington",
+    "Mason Williams",
+    "Junseok Yeo",
+    "Will Heimbrodt"
+   ],
+   "model_total": 144.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 5,
-  "l": 7,
+  "w": 10,
+  "l": 11,
   "p": 0,
-  "open": 14
+  "open": 8
  }
 }

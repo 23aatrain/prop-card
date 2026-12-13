@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 07:18:32 PM ET",
+ "updated": "Dec 12 07:42:45 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -298,6 +298,32 @@
      "tdatt": 3.0,
      "sub": 0,
      "ctrl": 0.7
+    }
+   }
+  },
+  "Chris Gutierrez": {
+   "1": {
+    "a": {
+     "sig": 5.0,
+     "sigatt": 16.0,
+     "tot": 7.0,
+     "head": 1.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 1.0,
+     "ctrl": 0
+    },
+    "b": {
+     "sig": 5.0,
+     "sigatt": 11.0,
+     "tot": 20.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 3.0,
+     "tdatt": 4.0,
+     "sub": 0,
+     "ctrl": 3.78
     }
    }
   }
@@ -678,6 +704,31 @@
     }
    }
   },
-  "Chris Gutierrez": {}
+  "Chris Gutierrez": {
+   "1": {
+    "a": {
+     "sig": 5.0,
+     "sigatt": 16.0,
+     "tot": 7.0,
+     "head": 1.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 1.0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 5.0,
+     "sigatt": 11.0,
+     "tot": 20.0,
+     "head": 3.0,
+     "kd": 0,
+     "td": 3.0,
+     "tdatt": 4.0,
+     "sub": 0,
+     "ctrl": 3.78
+    }
+   }
+  }
  }
 }

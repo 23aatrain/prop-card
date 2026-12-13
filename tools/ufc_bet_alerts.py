@@ -241,6 +241,7 @@ def round_alerts(S, per, hook, t):
         b = next(c['name'] for c in f['cs'] if c['name'] != a)
         rounds = R[key]; done = S['rounds'].setdefault(k, [])
         new = sorted((n for n in rounds if n not in done and isinstance(rounds[n], dict) and 'a' in rounds[n]), key=int)
+        if f['state'] == 'post' and not f['how'] and str(f['period']) in new and not fin: new = [n for n in new if n != str(f['period'])]   # wait for the method
         if not new: continue
         # skip a round with no recorded action yet (ESPN lag): it is posted on a later check
         tally = {'a': 0, 'b': 0}
@@ -251,6 +252,8 @@ def round_alerts(S, per, hook, t):
             ten8 = abs((ra.get('kd') or 0) - (rb.get('kd') or 0)) >= 2 or abs((ra.get('sig') or 0) - (rb.get('sig') or 0)) >= 40
             tally['a' if aw else 'b'] += 10; tally['b' if aw else 'a'] += 9
             if n not in new: continue
+            if f['state'] == 'post' and not is_dec(f) and int(n) >= (f['period'] or 0):   # the round that ended in a finish: no round score
+                done.append(n); continue
             c = max(p, 1 - p); conf = 'High' if c >= 0.85 else 'Medium' if c >= 0.65 else 'Toss-up'
             win, lose = (a, b) if aw else (b, a)
             sl = lambda x: x.split(' ')[-1]

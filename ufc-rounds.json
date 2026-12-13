@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 09:32:37 PM ET",
+ "updated": "Dec 12 09:33:19 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -478,10 +478,10 @@
   "Chris Ewert": {
    "1": {
     "a": {
-     "sig": 22.0,
-     "sigatt": 51.0,
-     "tot": 22.0,
-     "head": 11.0,
+     "sig": 19.0,
+     "sigatt": 45.0,
+     "tot": 19.0,
+     "head": 10.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -489,10 +489,10 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 33.0,
-     "sigatt": 47.0,
-     "tot": 33.0,
-     "head": 16.0,
+     "sig": 27.0,
+     "sigatt": 40.0,
+     "tot": 27.0,
+     "head": 14.0,
      "kd": 1.0,
      "td": 0,
      "tdatt": 0,
@@ -1080,7 +1080,31 @@
      "ctrl": 0.03
     }
    },
-   "_final_at": 1797129157.7625363
+   "_final_at": 1797129157.7625363,
+   "_final": {
+    "a": {
+     "sig": 19.0,
+     "sigatt": 45.0,
+     "tot": 19.0,
+     "head": 10.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.0
+    },
+    "b": {
+     "sig": 27.0,
+     "sigatt": 40.0,
+     "tot": 27.0,
+     "head": 14.0,
+     "kd": 1.0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.03
+    }
+   }
   },
   "King Green": {}
  }

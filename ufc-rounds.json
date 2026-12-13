@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 07:47:13 PM ET",
+ "updated": "Dec 12 08:18:55 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -348,6 +348,32 @@
      "tdatt": 1.0,
      "sub": 1.0,
      "ctrl": 0.8
+    }
+   }
+  },
+  "Chase Hooper": {
+   "1": {
+    "a": {
+     "sig": 15.0,
+     "sigatt": 33.0,
+     "tot": 16.0,
+     "head": 10.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 4.0,
+     "sub": 0,
+     "ctrl": 1.0
+    },
+    "b": {
+     "sig": 12.0,
+     "sigatt": 29.0,
+     "tot": 17.0,
+     "head": 5.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.47
     }
    }
   }
@@ -779,6 +805,31 @@
    },
    "_final_at": 1797122833.432107
   },
-  "Chase Hooper": {}
+  "Chase Hooper": {
+   "1": {
+    "a": {
+     "sig": 15.0,
+     "sigatt": 33.0,
+     "tot": 16.0,
+     "head": 10.0,
+     "kd": 0,
+     "td": 1.0,
+     "tdatt": 4.0,
+     "sub": 0,
+     "ctrl": 1.0
+    },
+    "b": {
+     "sig": 12.0,
+     "sigatt": 29.0,
+     "tot": 17.0,
+     "head": 5.0,
+     "kd": 0,
+     "td": 0,
+     "tdatt": 0,
+     "sub": 0,
+     "ctrl": 0.47
+    }
+   }
+  }
  }
 }

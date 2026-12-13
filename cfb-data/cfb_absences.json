@@ -756,6 +756,15 @@
    "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
    "first_seen": "2026-12-09T17:00:00Z",
    "note": "listed under Florida transfer portal in Yahoo bowl tracker (Dec 9); Blue Chip lists him as a confirmed ReliaQuest Bowl absence Dec 12"
+  },
+  {
+   "team": "Nebraska",
+   "player": "Dylan Berymon",
+   "reason": "suspension",
+   "source": "https://www.wowt.com/2026/12/11/nebraska-suspends-dylan-berymon-indefinitely-after-louisiana-arrest/",
+   "first_seen": "2026-12-09T23:54:50Z",
+   "out_since": "2026-12-11",
+   "note": "suspended indefinitely Dec 11 (WOWT, per SportsBettingDime tracker); first_seen = first report of his Dec 6 arrest (WOWT, Dec 9)"
   }
  ]
 }

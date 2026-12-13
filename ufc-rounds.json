@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 07:42:45 PM ET",
+ "updated": "Dec 12 07:43:28 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -304,10 +304,10 @@
   "Chris Gutierrez": {
    "1": {
     "a": {
-     "sig": 5.0,
-     "sigatt": 16.0,
-     "tot": 7.0,
-     "head": 1.0,
+     "sig": 7.0,
+     "sigatt": 21.0,
+     "tot": 9.0,
+     "head": 3.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -315,15 +315,15 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 5.0,
-     "sigatt": 11.0,
-     "tot": 20.0,
-     "head": 3.0,
+     "sig": 7.0,
+     "sigatt": 17.0,
+     "tot": 22.0,
+     "head": 5.0,
      "kd": 0,
      "td": 3.0,
      "tdatt": 4.0,
      "sub": 0,
-     "ctrl": 3.78
+     "ctrl": 3.7
     }
    }
   }
@@ -707,10 +707,10 @@
   "Chris Gutierrez": {
    "1": {
     "a": {
-     "sig": 5.0,
-     "sigatt": 16.0,
-     "tot": 7.0,
-     "head": 1.0,
+     "sig": 7.0,
+     "sigatt": 21.0,
+     "tot": 9.0,
+     "head": 3.0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -718,15 +718,15 @@
      "ctrl": 0.0
     },
     "b": {
-     "sig": 5.0,
-     "sigatt": 11.0,
-     "tot": 20.0,
-     "head": 3.0,
+     "sig": 7.0,
+     "sigatt": 17.0,
+     "tot": 22.0,
+     "head": 5.0,
      "kd": 0,
      "td": 3.0,
      "tdatt": 4.0,
      "sub": 0,
-     "ctrl": 3.78
+     "ctrl": 3.7
     }
    }
   }

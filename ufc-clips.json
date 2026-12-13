@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 00:21 UTC",
+  "updated": "Dec 13 00:37 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -118,6 +118,20 @@
       "by": "@UFCNews",
       "kind": "moment",
       "note": "Hill's post-fight interview"
+    },
+    {
+      "fight": "Junior Tafa vs Quentin Pasley",
+      "url": "https://x.com/UFConParamount/status/2131908921485091227",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Tafa knockout, another angle"
+    },
+    {
+      "fight": "Junior Tafa vs Quentin Pasley",
+      "url": "https://x.com/UFConParamount/status/2131907649474109489",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Tafa's post-fight interview"
     }
   ]
 }

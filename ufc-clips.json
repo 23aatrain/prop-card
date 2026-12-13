@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 02:36 UTC",
+  "updated": "Dec 13 02:52 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -227,6 +227,20 @@
       "by": "@UFConParamount",
       "kind": "moment",
       "note": "Pinas's knockout, replayed"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFCNews/status/2131941206372581439",
+      "by": "@UFCNews",
+      "kind": "moment",
+      "note": "Pinas: four straight first-round knockouts"
+    },
+    {
+      "fight": "Chris Ewert vs Damian Pinas",
+      "url": "https://x.com/UFConParamount/status/2131942369373085954",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Pinas with Dana White"
     }
   ]
 }

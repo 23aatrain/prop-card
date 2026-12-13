@@ -1,7 +1,7 @@
 {
  "date": "20261212",
  "source": "ESPN live (end-of-round totals, recorded by tools/ufc_live_rounds.py)",
- "updated": "Dec 12 08:26:47 PM ET",
+ "updated": "Dec 12 08:33:14 PM ET",
  "fights": {
   "Nilson Rojas": {
    "1": {
@@ -378,10 +378,10 @@
    },
    "2": {
     "a": {
-     "sig": 4.0,
-     "sigatt": 9.0,
-     "tot": 4.0,
-     "head": 1.0,
+     "sig": 5.0,
+     "sigatt": 6.0,
+     "tot": 11.0,
+     "head": 0,
      "kd": 0,
      "td": 0,
      "tdatt": 0,
@@ -389,9 +389,9 @@
      "ctrl": 0
     },
     "b": {
-     "sig": 2.0,
-     "sigatt": 8.0,
-     "tot": 2.0,
+     "sig": 3.0,
+     "sigatt": 1.0,
+     "tot": 3.0,
      "head": 0,
      "kd": 0,
      "td": 0,
@@ -856,10 +856,10 @@
    },
    "2": {
     "a": {
-     "sig": 22.0,
-     "sigatt": 45.0,
-     "tot": 26.0,
-     "head": 14.0,
+     "sig": 23.0,
+     "sigatt": 42.0,
+     "tot": 33.0,
+     "head": 13.0,
      "kd": 0,
      "td": 1.0,
      "tdatt": 4.0,
@@ -867,9 +867,9 @@
      "ctrl": 1.13
     },
     "b": {
-     "sig": 14.0,
-     "sigatt": 37.0,
-     "tot": 19.0,
+     "sig": 15.0,
+     "sigatt": 30.0,
+     "tot": 20.0,
      "head": 5.0,
      "kd": 0,
      "td": 0,
@@ -877,7 +877,9 @@
      "sub": 0,
      "ctrl": 0.5
     }
-   }
-  }
+   },
+   "_final_at": 1797125594.9118376
+  },
+  "Ethyn Ewing": {}
  }
 }

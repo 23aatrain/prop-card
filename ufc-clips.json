@@ -1,6 +1,6 @@
 {
   "date": "20261212",
-  "updated": "Dec 13 01:12 UTC",
+  "updated": "Dec 13 01:45 UTC",
   "clips": [
     {
       "fight": "Nilson Rojas vs Roque Conceicao",
@@ -161,6 +161,28 @@
       "by": "@UFCNews",
       "kind": "moment",
       "note": "Tafa recaps his first-round win"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFCNews/status/2131925683152851242",
+      "by": "@UFCNews",
+      "kind": "result",
+      "note": "No contest: accidental low blow · R2 1:28",
+      "method": "No Contest"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFConParamount/status/2131924755728986151",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Fight waved off: no contest"
+    },
+    {
+      "fight": "Chase Hooper vs Chris Padilla",
+      "url": "https://x.com/UFConParamount/status/2131925351378923532",
+      "by": "@UFConParamount",
+      "kind": "moment",
+      "note": "Padilla helped to the locker room after the low blow"
     }
   ]
 }

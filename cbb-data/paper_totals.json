@@ -13,7 +13,7 @@
 "p": 1,
 "units": 2.5
 },
-"open": 3,
+"open": 5,
 "clv_n": 14,
 "clv_avg": 1.07,
 "clv_beat": 10,
@@ -404,7 +404,51 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-14|Denver|Utah Tech",
+"date": "2026-12-14",
+"start": "2026-12-15T02:00Z",
+"away": "Denver",
+"home": "Utah Tech",
+"neutral": false,
+"an_id": 298237,
+"side": "Over",
+"line": 145.5,
+"model_total": 148.6,
+"base_total": 150.6,
+"edge": 3.1,
+"model": "v2",
+"cons_at_log": 145.5,
+"logged": "2026-12-13T22:50:31.904526+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+},
+{
+"key": "2026-12-14|Northern Colorado|Stanford",
+"date": "2026-12-14",
+"start": "2026-12-15T03:00Z",
+"away": "Northern Colorado",
+"home": "Stanford",
+"neutral": false,
+"an_id": 298230,
+"side": "Over",
+"line": 139.5,
+"model_total": 143.1,
+"base_total": 140.8,
+"edge": 3.6,
+"model": "v2",
+"cons_at_log": 139.5,
+"logged": "2026-12-13T22:50:31.904526+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-13T09:59:55.180451+00:00"
+"updated": "2026-12-13T22:50:31.904526+00:00"
 }

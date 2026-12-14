@@ -1,5 +1,5 @@
 week,updated,rec_w,rec_l,rec_p,rec_units,date,game,kick,player,team,side,line,stat,odds,book,expert,model,worst,result,proj,units
-14,Dec 13 4:40 PM,17,21,0,-3.18,2026-12-10,MIN @ NE,8:15 PM,Eli Raridon,NE,Over,19.5,Receiving Yards,109,Novig,Frank Ammirante,61.60%,-150,Loss,34.6,0.46
+14,Dec 14 4:57 PM,17,21,0,-3.18,2026-12-10,MIN @ NE,8:15 PM,Eli Raridon,NE,Over,19.5,Receiving Yards,109,Novig,Frank Ammirante,61.60%,-150,Loss,34.6,0.46
 ,,,,,,2026-12-10,MIN @ NE,8:15 PM,T.J. Hockenson,MIN,Under,4.5,Receptions,-137,NoVig,Topper,67.80%,-150,Loss,3.9,0.69
 ,,,,,,2026-12-10,MIN @ NE,8:15 PM,Tai Felton,MIN,Over,1.5,Receptions,225,NoVig,Derek Carty,47.13%,-150,Loss,1.8,0.22
 ,,,,,,2026-12-13,KC @ CIN + TB @ BAL,1:00 PM,Parlay: CIN +8.5 + TB +8.5,,Parlay,0,Parlay,-120,,,,-150,,,1.20
@@ -7,3 +7,4 @@ week,updated,rec_w,rec_l,rec_p,rec_units,date,game,kick,player,team,side,line,st
 ,,,,,,2026-12-13,IND @ PHI,1:00 PM,IND +3,IND,IND,3,Spread,-118,BetMGM,Your team model,55.10%,,,,1.18
 ,,,,,,2026-12-13,DEN @ NYJ,1:00 PM,Jaylen Waddle,DEN,Under,39.5,Receiving Yards,-126,Novig,"Sean Koerner, Collin Whitchurch",63.84%,-150,,36.7,0.63
 ,,,,,,2026-12-13,NYG @ SEA,,Isaiah Likely,NYG,Under,45.5,Receiving Yards,-113,FanDuel,,,-150,,,0.56
+,,,,,,2026-12-14,PIT @ JAX,8:15 PM,Rico Dowdle,PIT,Under,30.5,Rushing Yards,-115,BetMGM,Frank Ammirante,63.84%,-150,,30.4,0.57

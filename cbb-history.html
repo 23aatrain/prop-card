@@ -96,6 +96,14 @@ details.wk>.wkb{padding:0 10px 10px}
 <style>
 td.why{white-space:normal;min-width:220px;max-width:420px;color:var(--muted);font-size:13px}
 .clvp{font-size:12.5px;color:var(--muted)}
+.ev{font-family:var(--cond);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:14px;margin:12px 0 6px}
+.ladder{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.ladder span{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.ladder span.ok{background:color-mix(in srgb,var(--good) 30%,var(--chip));color:var(--fg)}
+.ladder span.no{background:color-mix(in srgb,var(--bad) 22%,var(--chip));color:var(--fg)}
+table.sc{width:100%;border-collapse:collapse;font-size:14px} table.sc th,table.sc td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+table.sc th:first-child,table.sc td:first-child{text-align:left}
+table.sc th{font-family:var(--cond);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body><script src="site-nav.js"></script>
@@ -109,6 +117,16 @@ td.why{white-space:normal;min-width:220px;max-width:420px;color:var(--muted);fon
     <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
     <div id="yWeeks"><p class="hint">Loading…</p></div>
     <p class="hint" style="margin-top:8px">Tonight's open bets are on the <a href="cbb.html">CBB bet card</a>. Graded bets move here every morning. CLV = how far the closing line (DraftKings, via ESPN) moved from the number you took: + means you beat the close.</p>
+  </section>
+  <section class="card" id="edgeCard">
+    <h2 style="margin:0 0 4px">Is the edge real?</h2>
+    <p class="hint" style="margin:0 0 10px">Luck can look like skill for a long time. These checks (from Jasper Bell's statistics guide, Dec 2026) ask whether your bets beat the price, not just whether they won. A t-stat above 2 is the usual bar for "probably not luck".</p>
+    <div class="ev">Your bets</div>
+    <div class="tiles" id="eTiles"></div>
+    <div class="ladder" id="eLadder"></div>
+    <div id="eNote" style="font-size:15px;line-height:1.45;margin:0 0 4px"></div>
+    <div class="ev">The model on every game it priced</div>
+    <div id="mBox"><p class="hint">Loading…</p></div>
   </section>
   <p class="hint" id="foot"></p>
 </div>
@@ -207,12 +225,62 @@ function draw(Y, src){
   });
   $('#foot').textContent = 'Source: ' + src + '. Units only.';
 }
+// "Is the edge real?" (Aidan, Dec 14 2026, after Jasper Bell's "How to Use Statistics to Win on Prediction Markets"):
+// t-stats on CLV and profit, the evidence ladder (win rate < profit < edge over price < CLV) and how many bets proving it would take.
+function tst(xs){ const n = xs.length; if (n < 3) return null; const m = xs.reduce((a,b)=>a+b,0)/n;
+  const sd = Math.sqrt(xs.reduce((a,x)=>a+(x-m)**2,0)/(n-1)); return sd > 0 ? { m, sd, t: m/(sd/Math.sqrt(n)), n } : null; }
+const tTxt = o => o ? `t = ${o.t.toFixed(1)}` : 'need 3+ bets';
+function drawEdge(g){
+  const s = g.filter(r => r.result === 'Win' || r.result === 'Loss');
+  const pts = tst(g.filter(r=>r.clvpts!=null).map(r=>r.clvpts)), pct = tst(g.filter(r=>r.clvp!=null).map(r=>r.clvp)), pl = tst(g.map(r=>r.pl));
+  const brk = s.length ? s.reduce((a,r)=>a + r.risk/(r.risk+r.towin), 0)/s.length : null, wr = s.length ? s.filter(r=>r.result==='Win').length/s.length : null;
+  const tile = (v, lab, cls) => `<div class="tile"><b class="${cls||''}">${v}</b><span>${lab}</span></div>`;
+  const cl = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+  $('#eTiles').innerHTML =
+    tile(wr==null?'–':(100*wr).toFixed(1)+'%', `Win rate · break-even ${brk==null?'–':(100*brk).toFixed(1)+'%'}`, wr!=null&&brk!=null?cl(wr-brk):'') +
+    tile(pl?sgn(pl.m.toFixed(2))+'u':'–', `Profit per bet · ${tTxt(pl)}`, pl?cl(pl.m):'') +
+    tile(pts?sgn(pts.m.toFixed(1)):'–', `CLV points per bet · ${tTxt(pts)}`, pts?cl(pts.m):'') +
+    tile(pct?sgn(pct.m.toFixed(1))+'%':'–', `CLV after price · ${tTxt(pct)}`, pct?cl(pct.m):'');
+  const ok = o => o && o.t >= 2, bad = o => o && o.m <= 0;
+  const rung = (name, good, poor) => `<span class="${good?'ok':poor?'no':''}">${name}</span>`;
+  $('#eLadder').innerHTML = '<span style="background:none;padding-left:0">Evidence, weakest to strongest:</span>' +
+    rung('Win rate', wr!=null&&brk!=null&&wr>brk, wr!=null&&brk!=null&&wr<=brk) + rung('Profit', ok(pl), bad(pl)) +
+    rung('Beat the number', ok(pts), bad(pts)) + rung('Beat the close after price', ok(pct), bad(pct));
+  let note;
+  if (!pct) note = 'Not enough graded bets yet.';
+  else if (ok(pct)) note = `Your bets beat the closing price by ${pct.m.toFixed(1)}% a bet, and that's unlikely to be luck (t = ${pct.t.toFixed(1)}). That's the strongest sign of an edge.`;
+  else if (ok(pts)) note = `You're getting better numbers than the close (${sgn(pts.m.toFixed(1))} pts a bet, t = ${pts.t.toFixed(1)}), but after the price you paid it shrinks to ${sgn(pct.m.toFixed(1))}% (t = ${pct.t.toFixed(1)}). The vig you pay is eating most of the line value, so the best price matters as much as the best number (reduced juice, Novig).`;
+  else note = `Your CLV isn't clearly above zero yet (t = ${pct.t.toFixed(1)}). Keep sizes small until it is.`;
+  if (pct && pct.m > 0){ const n = Math.round((2.33*0.5/(pct.m/100))**2);
+    note += ` At ${pct.m.toFixed(1)}% a bet, proving it from wins and losses alone would take about ${n.toLocaleString()} bets (you have ${s.length}), which is why CLV is the number to watch.`; }
+  $('#eNote').textContent = note;
+}
+async function drawModel(){
+  const box = $('#mBox');
+  let S; try { const r = await fetch('cbb-data/scorecard.json?t=' + Math.floor(Date.now()/60000)); if (!r.ok) throw 0; S = await r.json(); }
+  catch (e) { box.innerHTML = '<p class="hint">Starts after the next morning grading run: every game the model priced gets graded against ESPN\'s final score, opener and close.</p>'; return; }
+  if (!S.with_close){ box.innerHTML = '<p class="hint">No graded games with an opener and close yet.</p>'; return; }
+  const rc = o => o && (o.w+o.l) ? `${o.w}-${o.l}${o.p?'-'+o.p:''} <span class="hint">${o.pct}%</span>` : '–';
+  const mv = b => b.move==null ? '–' : `<span class="${b.move>0?'up':b.move<0?'down':''}">${sgn(b.move.toFixed(2))}</span> <span class="hint">t ${b.move_t==null?'–':b.move_t.toFixed(1)} · ${b.toward}/${b.away}</span>`;
+  const mae = S.mae || {}, br = S.brier || {};
+  box.innerHTML = `<div class="tiles" style="margin-bottom:10px">
+      <div class="tile"><b>${S.with_close}</b><span>Games graded · ${esc(S.first||'')} to ${esc(S.last||'')}</span></div>
+      <div class="tile"><b>${mae.model??'–'}</b><span>Model miss (pts) · opener ${mae.opener??'–'} · close ${mae.close??'–'}</span></div>
+      <div class="tile"><b class="${br.skill>0?'up':br.skill<0?'down':''}">${br.skill==null?'–':sgn((100*br.skill).toFixed(1))+'%'}</b><span>Brier skill vs the close · 0 = coin flip</span></div>
+    </div>
+    <div class="scroll"><table class="sc"><thead><tr><th>Model vs opener</th><th>Games</th><th>ATS at opener</th><th>ATS at close</th><th>Close moved toward model (pts · toward/away)</th></tr></thead><tbody>
+    ${(S.buckets||[]).map(b=>`<tr><td>${esc(b.name)}</td><td>${b.n}</td><td>${rc(b.vs_open)}</td><td>${rc(b.vs_close)}</td><td>${mv(b)}</td></tr>`).join('')}
+    </tbody></table></div>
+    ${(S.calibration||[]).length?`<div class="scroll" style="margin-top:10px"><table class="sc"><thead><tr><th>Calibration: model said</th><th>Games</th><th>Avg said</th><th>Actually covered</th></tr></thead><tbody>
+    ${S.calibration.map(c=>`<tr><td>${esc(c.band)}</td><td>${c.n}</td><td>${c.said}%</td><td>${c.hit}%</td></tr>`).join('')}</tbody></table></div>`:''}
+    <p class="hint" style="margin-top:8px">The model side is whichever side the model likes at the ESPN/DraftKings opener. 52.4% beats -110. "Close moved toward model" is CLV for every game, bet or not: if the market keeps moving to the model's number, the model knows something. Brier and calibration use the model's cover chance at the closing line (normal curve, SD ${S.sd||11} pts). Miss = average points between the line and the final margin; lower is better. Updated ${esc((S.updated||'').replace('T',' ').slice(0,16))} UTC.</p>`;
+}
 async function init(){
   try { const j = await (await fetch('cbb-data/logos.json')).json(); for (const k in j) LOGO[nrm(k)] = j[k]; } catch (e) {}
   let rows = null, src = '';
   try { const r = await fetch(HIST_PUB + '&t=' + Math.floor(Date.now()/60000)); if (r.ok){ const t = await r.text(); if (/^week,/.test(t)) { rows = parseCSV(t); src = 'your CBB Bet Card sheet (History tab), live'; } } } catch (e) {}
   if (!rows){ try { rows = parseCSV(await (await fetch('cbb-data/bet_history.csv?t=' + Math.floor(Date.now()/60000))).text()); src = 'the morning run’s copy of your History tab'; } catch (e) { rows = []; } }
-  draw(rows.map(norm), src);
+  const R = rows.map(norm); draw(R, src); drawEdge(R.filter(r => r.result)); drawModel();
 }
 init();
 </script>

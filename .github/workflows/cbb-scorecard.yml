@@ -1,0 +1,34 @@
+name: CBB model scorecard (daily)
+# Aidan, Dec 14 2026: "can you do this for CBB?" (Jasper Bell's statistics guide: score the forecasts, check the edge against the close).
+# Grades every game the morning run priced (cbb-data/model_lines.json and its git history) with ESPN's final score, opener and close,
+# and writes cbb-data/scorecard.json for the "Is the edge real?" section of cbb-history.html. Runs after the night games are final.
+on:
+  schedule:
+    - cron: '47 11 * 11,12,1,2,3,4 *'   # 6:47 AM ET (EST), Nov-Apr
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cbb_scorecard.py', '.github/workflows/cbb-scorecard.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cbb-scorecard
+  cancel-in-progress: false
+jobs:
+  scorecard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          filter: blob:none
+      - name: Grade the model against finals, openers and closes
+        run: python3 tools/cbb_scorecard.py
+      - name: Commit
+        run: |
+          git config user.name "cbb-scorecard-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cbb-data/scorecard.json cbb-data/scorecard_games.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CBB model scorecard $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

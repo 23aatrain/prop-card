@@ -12,5 +12,5 @@ week,matchup,side,line,grade,gap,side_margin,result,logged
 13,CAR @ MIN,CAR,6.5,B,3.5,-13.0,L,2026-12-01
 13,DAL @ SEA,DAL,6.5,B,3.0,-26.0,L,2026-12-01
 14,TEN @ DET,DET,-8.5,D,1.2,7.0,L,2026-12-08
-14,NYG @ SEA,SEA,-7.0,D,1.4,,,2026-12-08
+14,NYG @ SEA,SEA,-7.0,D,1.4,28.0,W,2026-12-08
 14,IND @ PHI,IND,3.0,B,4.1,27.0,W,2026-12-08

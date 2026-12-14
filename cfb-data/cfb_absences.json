@@ -864,6 +864,22 @@
    "source": "https://www.on3.com/teams/penn-state-nittany-lions/news/penn-state-linebacker-tony-rojas-declares-for-the-2027-nfl-draft/",
    "first_seen": "2026-12-14T12:02:29Z",
    "note": "Announced on social media Mon Dec 14; On3: not expected to play in the Music City Bowl (page metadata gives 12:02 or 18:02 UTC; earlier used)"
+  },
+  {
+   "team": "Ole Miss",
+   "player": "Traylon Ray",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/ole-miss-football-las-vegas-201048695.html",
+   "first_seen": "2026-12-14T20:05:00Z",
+   "note": "Golding said Dec 14 he will not play in the Las Vegas Bowl (knee banged up); missed the regular-season finale, so the knee issue predates it (earliest injury report not found); The Rebel Walk also reported Dec 14 he plans to transfer"
+  },
+  {
+   "team": "Ole Miss",
+   "player": "Enoch Wangoy",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/ole-miss-football-las-vegas-201048695.html",
+   "first_seen": "2026-12-14T20:03:00Z",
+   "note": "OL; Golding said Dec 14 he announced plans to transfer and will not play in the Las Vegas Bowl; no earlier report of his transfer plan found"
   }
  ]
 }

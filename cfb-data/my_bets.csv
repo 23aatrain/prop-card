@@ -1,4 +1,6 @@
 key,week,date,bet,type,stake,to_win,result,pl,notes
+p127,15,Dec 12 3:00 PM,Navy ML vs Army,Moneyline,61,50,Loss,-61,"Novig, odds -122. Army-Navy (neutral site). Final: Army 27, Navy 24"
+p128,15,Dec 12 3:00 PM,Over 36.5 (Navy vs Army),Total,58.5,50,Win,50,"Novig, odds -117. Army-Navy (neutral site). Final: Army 27, Navy 24 (51 points)"
 p123,14,Dec 4 9:00 PM,Parlay: New Mexico ML + New Mexico team total Over 23.5,Parlay,114,100,Win,100,"Novig, odds -114. Final: New Mexico 30, North Dakota State 27 (both legs hit)"
 p124,14,Dec 4 6:00 PM,Liberty -11.5 vs Jacksonville State,Spread,56.5,50,Loss,-56.5,"Novig, odds -113. Final: Jacksonville State 20, Liberty 17"
 p125,14,Dec 5 8:00 PM,UCLA +14.5 vs Indiana,Spread,55.5,50,Win,50,"Novig, odds -111. Big Ten title game. Final: Indiana 31, UCLA 21"

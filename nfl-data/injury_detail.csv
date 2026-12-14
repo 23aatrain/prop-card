@@ -1,14 +1,4 @@
 team,player,grp,madden,madden_source,status,snap_share,chance_to_play,already_in_results,points
-BUF,Greg Rousseau,LB,93,current,out,0.63,0.0,0.69,-0.59
-BUF,Keon Coleman,WR,77,current,noneN,0.61,0.03,0.57,-0.23
-BUF,C.J. Gardner-Johnson,S,75,launch or unrated,noneN,0.84,0.03,0.32,-0.11
-BUF,Ed Oliver,DL,82,current,listedL,0.62,0.97,0.41,0.1
-BUF,Amani Hooker,S,83,current,noneL,0.95,0.93,0.37,0.3
-GB,Edgerrin Cooper,LB,80,current,roster_out,0.82,0.0,0.26,-0.13
-GB,Josh Jacobs,RB,85,current,qL,0.51,0.75,0.22,0.1
-GB,Kevin Zeitler,OL,79,current,listedN,0.41,0.77,0.08,0.11
-GB,Zaire Franklin,LB,78,current,noneL,0.98,0.93,0.48,0.19
-GB,Micah Parsons,DL,98,current,listedL,0.58,0.97,0.13,0.43
 JAX,Parker Washington,WR,85,current,out,0.74,0.0,0.59,-0.37
 JAX,Walker Little,OL,80,current,roster_out,0.84,0.0,0.57,-0.28
 JAX,Jarrian Jones,CB,77,current,roster_out,0.45,0.0,0.52,-0.22
@@ -19,6 +9,6 @@ JAX,Jordan Davis,DL,81,current,noneL,0.46,0.93,0.14,0.15
 JAX,Jessie Bates,S,95,current,noneL,0.98,0.93,0.29,0.56
 PIT,Mason McCormick,OL,81,current,roster_out,0.84,0.0,0.64,-0.34
 PIT,Asante Samuel Jr.,CB,75,current,noneL,0.23,0.93,0.61,-0.14
-PIT,Derrick Harmon,DL,78,current,roster_out,0.33,0.0,0.24,-0.11
+PIT,Derrick Harmon,DL,78,current,roster_out,0.33,0.0,0.24,-0.1
 PIT,Jamel Dean,CB,88,current,noneL,0.99,0.93,0.76,0.11
 PIT,Michael Pittman,WR,81,current,noneL,0.52,0.93,0.2,0.15

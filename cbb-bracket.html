@@ -169,8 +169,9 @@ dialog#tpd::backdrop{background:rgba(5,6,15,.6)}
     <p class="sub" id="sub">Loading…</p>
   </header>
   <div class="tiles" id="tiles"></div>
-  <section class="card"><h2>The field of 68</h2><p class="hint" id="semis" style="margin-bottom:12px"></p><div class="regions" id="regions"></div></section>
-  <section class="card"><h2>First Four (Dayton)</h2><div class="ff4" id="ff4"></div></section>
+  <section class="card"><h2 id="fieldh">The field of 76</h2><p class="hint" id="semis" style="margin-bottom:12px"></p><div class="regions" id="regions"></div></section>
+  <section class="card"><h2>Opening Round</h2><p class="hint" style="margin-bottom:8px">The 12 lowest at-large teams and the 12 lowest auto bids play first (Dayton and a second site); the winner takes the slot in the bracket.</p><div class="ff4" id="ff4"></div></section>
+  <section class="card"><h2>Bracketing rules applied</h2><p class="hint" style="margin-bottom:8px">The committee keeps conference rivals apart: the top four teams from one league on seed lines 1-4 go to four different regions; league teams that play three times (counting the conference tournament) can't meet before the Elite Eight, twice: not before the Sweet 16, once: not in the first round. Non-conference rematches are avoided in the first round. Teams are swapped between regions on their seed line first, and moved one line only if that fails.</p><ul id="rules" class="hint"></ul></section>
   <section class="card"><h2>Bubble</h2><div class="bub" id="bub"></div><p class="hint" style="margin-top:8px">% = share of simulated seasons the team makes the field.</p></section>
   <section class="card"><h2>Title odds</h2><div class="scroll"><table id="odds"></table></div></section>
   <section class="card"><h2>Conference auto bids</h2><p class="hint" style="margin-bottom:8px">Projected champion of each conference tournament, how often it wins it, and how many bids the league gets in this bracket.</p><div class="scroll"><table id="autos"></table></div></section>
@@ -198,7 +199,7 @@ function row(t, seed, ff){
   return `<div class="tr${ff?' ffrow':''}"${tattr(t.team)}><span class="sd">${seed ?? ''}</span><span class="tn">${logo(t.team)}<b>${esc(t.team)}</b></span></div>`;
 }
 function slotRows(s){
-  if (s.ff) return `<div class="ffb">First Four</div>` + s.ff.map(t => row(t, s.seed, true)).join('');
+  if (s.ff) return `<div class="ffb">Opening Round</div>` + s.ff.map(t => row(t, s.seed, true)).join('');
   return row(s, s.seed);
 }
 async function init(){
@@ -220,6 +221,8 @@ async function init(){
   }).join('');
   const ffs = []; B.regions.forEach(r => r.slots.forEach(s => { if (s.ff) ffs.push([r.name, s]); }));
   $('#ff4').innerHTML = ffs.sort((a,b)=>a[1].seed-b[1].seed).map(([nm,s]) => `<div><div class="hint" style="margin-bottom:4px">${s.seed} seeds · winner to the ${esc(nm)}</div><div class="mu">${s.ff.map(t=>row(t,s.seed,true)).join('')}</div></div>`).join('');
+  if (B.field) $('#fieldh').textContent = 'The field of ' + B.field;
+  $('#rules').innerHTML = (B.rule_notes||[]).length ? B.rule_notes.map(n => `<li>${esc(n)}</li>`).join('') : '<li>No adjustments needed today.</li>';
   const L = { last_four_byes: 'Last four byes', last_four_in: 'Last four in', first_four_out: 'First four out', next_four_out: 'Next four out' };
   $('#bub').innerHTML = Object.entries(L).map(([k,h]) => `<div><h3>${h}</h3><ol>${(B.bubble[k]||[]).map(t=>`<li${tattr(t.team)}><span class="tn">${logo(t.team)}<b>${esc(t.team)}</b>${gchip(t)}</span><div class="pct">${esc(t.conf)} · ${rec(t)} · ${pc(t.p_in)}</div></li>`).join('')}</ol></div>`).join('');
   const seedOf = {}; B.regions.forEach(r => r.slots.forEach(s => (s.ff || [s]).forEach(t => seedOf[t.team] = s.seed)));
@@ -228,7 +231,7 @@ async function init(){
   const bids = Object.fromEntries(B.multi_bid);
   $('#autos').innerHTML = `<thead><tr><th>Conference</th><th>Projected champion</th><th class="n">Grade</th><th class="n">Wins the tournament</th><th class="n">Seed</th><th class="n">Bids</th></tr></thead><tbody>` +
     B.autos.sort((a,b)=>(bids[b.conf]||0)-(bids[a.conf]||0) || a.conf.localeCompare(b.conf)).map(t => `<tr${tattr(t.team)}><td>${esc(t.conf)}</td><td><span class="tm">${logo(t.team)}<span>${esc(t.team)}</span></span></td><td class="n">${gchip(t)}</td><td class="n">${pc(t.p_auto)}</td><td class="n">${seedOf[t.team] ?? '–'}</td><td class="n">${bids[t.conf]||1}</td></tr>`).join('') + '</tbody>';
-  $('#foot').innerHTML = `How it works: the model's team grades (the same blend as CBB Team Grades) play out every remaining regular-season game ${B.sims.toLocaleString()} times, with home court worth 3.5 points and each team's true level allowed to drift ±${B.rating_spread} points from today's grade (less as the season goes on). Each conference tournament is played with every team, seeded by league record; the winner gets the auto bid. The committee is modeled as half résumé (wins above bubble: wins minus what a bubble-level team would win against the same schedule and sites) and half team strength. The projected bracket ranks teams by their average committee score across all simulations; the four lowest at-large teams and four lowest auto bids play in the First Four. Not modeled: postseason bans or teams still transitioning to D1, the committee's rule against same-conference early matchups, and conference tournament formats. For entertainment, not betting advice.`;
+  $('#foot').innerHTML = `How it works: the model's team grades (the same blend as CBB Team Grades) play out every remaining regular-season game ${B.sims.toLocaleString()} times, with home court worth 3.5 points and each team's true level allowed to drift ±${B.rating_spread} points from today's grade (less as the season goes on). Each conference tournament is played with every team, seeded by league record; the winner gets the auto bid. The committee is modeled as half résumé (wins above bubble: wins minus what a bubble-level team would win against the same schedule and sites) and half team strength. The projected bracket ranks teams by their average committee score across all simulations; the 2027 field has 76 teams: the 12 lowest at-large teams and 12 lowest auto bids play in the Opening Round, then the committee's bracketing rules are applied (see Bracketing rules applied). Not modeled: postseason bans or teams still transitioning to D1, and conference tournament formats. For entertainment, not betting advice.`;
 }
 
 // ---------- TEAM PROFILE (same panel as CBB Team Grades; tap a team anywhere on this page) ----------

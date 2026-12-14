@@ -56,6 +56,7 @@ button:hover{border-color:var(--or)}
 .gc .tm{display:flex;align-items:center;font-weight:600}.gc .tm small{color:var(--mut);font-weight:400;margin-left:6px}
 .gc .ln{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:20px;text-align:right}
 .gc .meta{grid-column:1/-1;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
+.gc .inj{grid-column:1/-1;font-size:12.5px;color:var(--bad);line-height:1.35}.gc .inj span{color:var(--mut)}
 .wp{height:6px;border-radius:3px;background:var(--line);overflow:hidden;grid-column:1/-1}.wp i{display:block;height:100%;background:var(--or)}
 /* team profiles */
 tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
@@ -105,7 +106,8 @@ html[data-view=bets] #slate{padding-top:8px}
 
 <section class="band" id="slate"><div class="wrap">
 <h2>Upcoming games: model lines</h2>
-<p class="mut">The model's spread, total and win chance for each game. For information only: it doesn't know about injuries or rest, and the sportsbooks' lines beat it (see How it works), so it isn't a bet signal.</p>
+<p class="mut">The model's spread, total and win chance for each game, adjusted for who's on ESPN's injury report (each missing regular valued with his NBA 2K rating). For information only: the sportsbooks' lines still beat it (see How it works), so it isn't a bet signal.</p>
+<p class="mut" id="injsrc"></p>
 <div id="ub"></div>
 <p><button id="more" type="button">Show the next 10 days</button></p>
 </div></section>
@@ -149,6 +151,7 @@ async function boot(){
  $('aw').innerHTML=opts;$('hm').innerHTML=opts;
  const nx=D.up[0];$('aw').value=nx?nx.a:D.g[1].t;$('hm').value=nx?nx.h:D.g[0].t;
  ['aw','hm','neu'].forEach(i=>$(i).addEventListener('change',board));board();
+ if(M.inj)$('injsrc').textContent=M.inj.src==='ESPN injury report'?`Injuries: ESPN injury report, ${M.inj.updated}. Number after each player = points he's worth to the spread (from his 2K rating and usual minutes).`:'Injuries: ESPN\u2019s report wasn\u2019t available, so regulars who sat out their team\u2019s last game count as out for its next game.';
  renderSlate();$('more').onclick=()=>{showDays=showDays===3?10:3;$('more').textContent=showDays===3?'Show the next 10 days':'Show fewer days';renderSlate()};
  $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to} (Monday noon to Monday noon)`;
  document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
@@ -178,7 +181,14 @@ function card(g){
  return `<div class="gc"><span class="tm">${logo(g.a)}${esc(a.sn)}<small>${a.w}-${a.l}</small></span><span class="ln">${g.sp<0?'−'+half(-g.sp).toFixed(1):''}</span>
  <span class="tm">${g.neu?'':'@ '}${logo(g.h)}${esc(h.sn)}<small>${h.w}-${h.l}</small></span><span class="ln">${g.sp>0?'−'+half(g.sp).toFixed(1):g.sp===0?'Pick':''}</span>
  <div class="wp" title="${esc(h.sn)} win chance"><i style="width:${(g.ph*100).toFixed(0)}%"></i></div>
+ ${injTxt(g)}
  <div class="meta"><span>${g.live?'<b style="color:var(--bad)">LIVE</b> ':''}${tm}${g.note?' · '+esc(g.note):''}${g.neu?' · neutral':''}</span><span>O/U ${half(g.tot).toFixed(1)} · ${esc(h.sn)} ${pct(g.ph)}</span></div></div>`;
+}
+function injTxt(g){
+ const f=(t,L)=>L&&L.length?`${esc(byT[t].sn)}: ${L.slice(0,4).map(w=>`${esc(w.n)} <span>(${esc(w.st)}${w.p<1?' '+Math.round(w.p*100)+'%':''}, ${w.pts.toFixed(1)})</span>`).join(', ')}`:'';
+ const a=f(g.a,g.ia),h=f(g.h,g.ih);if(!a&&!h)return '';
+ const d=g.sp-(g.sp0??g.sp);
+ return `<div class="inj">${[a,h].filter(Boolean).join('<br>')}${Math.abs(d)>=.5?`<br><span>Full strength: ${g.sp0===0?'Pick':(g.sp0>0?esc(byT[g.h].sn):esc(byT[g.a].sn))+' −'+half(Math.abs(g.sp0)).toFixed(1)}</span>`:''}</div>`;
 }
 function rk(n){return `<span class="rk ${n<=8?'t':n>=23?'b':''}">${n}</span>`}
 function renderGrades(){
@@ -218,6 +228,7 @@ function profile(t){
  if(P){tiles.push(['Vs model line',`${P.vs_model[0]}-${P.vs_model[1]}`,'beat / fell short'],['Schedule',P.sos[0]==null?'–':P.sos[0].toFixed(1),`avg opp grade so far · ${P.sos[1]==null?'–':P.sos[1].toFixed(1)} left`])}
  let h=head+`<div class="tp-tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>`;
  if(!P)return `<div class="tp-in">${h}<p class="mut">Profile data is loading or unavailable.</p></div>`;
+ if(P.inj&&P.inj.length){h+=`<h5>Injury report</h5><div class="tw"><table><thead><tr><th>Player</th><th>Status</th><th>Injury</th><th>Back</th><th class="r">2K</th><th class="r">Worth</th></tr></thead><tbody>${P.inj.map(i=>`<tr><td>${esc(i.n)}</td><td class="${/out/i.test(i.st)?'L':''}">${esc(i.st)}</td><td>${esc(i.what||'')}</td><td>${i.ret?new Date(i.ret+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''}</td><td class="r">${i.ovr??''}</td><td class="r">${i.reg?i.pts.toFixed(1)+' pts':'<span class="mut">not a regular</span>'}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">From ESPN's injury report. Worth = points the player is worth to the spread when he sits (2K rating and usual minutes). Players who haven't been in the rotation lately are already reflected in the grade.</p>`}
  const R=P.rot,best=R.players.find(p=>p.id===R.best);
  if(best)h+=`<div class="tp-best">${hs(best,1)}<div><span class="tag">Best player</span><b class="nm">${esc(best.n)}</b><span class="mut">${esc(best.pos)}${best.j?' · #'+esc(best.j):''} · ${best.gp} games</span><div>${best.ppg} pts · ${best.rpg} reb · ${best.apg} ast · ${best.fg}% FG · ${best.tp}% 3P · ${fmt(best.pm)} +/-</div></div></div>`;
  const pr=p=>`<tr><td class="pl">${hs(p)}<span>${esc(p.n)}${p.id===R.best?' <span class="star" title="Best player">★</span>':''}${!p.last&&p.mpg>=10?`<br><span class="out">Out last game${p.dnp?': '+esc(p.dnp.toLowerCase()):''}</span>`:''}</span></td><td>${esc(p.pos)}</td><td class="r">${p.gp}</td><td class="r">${p.gs}</td><td class="r">${p.mpg}</td><td class="r">${p.ppg}</td><td class="r">${p.rpg}</td><td class="r">${p.apg}</td><td class="r">${p.fg}</td><td class="r">${p.tp}</td><td class="r">${fmt(p.pm)}</td></tr>`;
@@ -229,7 +240,7 @@ function profile(t){
  const res=[...P.res].reverse();
  const rr=(x,i)=>{const vs=x.ml==null?'':(x.mg>x.ml?'<span class="W">Beat</span>':x.mg<x.ml?'<span class="L">Short</span>':'Push');
   return `<tr class="${i>=10?'old':''}" ${i>=10?'hidden':''}><td>${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}${x.note?` <span class="mut">${esc(x.note.replace('NBA Cup - ','Cup '))}</span>`:''}</td><td class="${x.r}">${x.r} ${x.s}</td><td class="r">${x.ml==null?'':fmt(-x.ml)}</td><td>${vs}</td></tr>`};
- const nx=P.next.map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="r">${x.sp===0?'Pick':fmt(-half(x.sp)).replace('+0.0','Pick')}</td><td class="r">${half(x.tot).toFixed(1)}</td><td class="r">${pct(x.p)}</td></tr>`).join('');
+ const nx=P.next.map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="r">${half(x.sp)===0?'Pick':fmt(-half(x.sp))}</td><td class="r">${half(x.tot).toFixed(1)}</td><td class="r">${pct(x.p)}</td></tr>`).join('');
  h+=`<div class="tp-cols"><div><h5>Results</h5><div class="tw"><table id="res-${t}"><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th class="r">Model line</th><th>Vs line</th></tr></thead><tbody>${res.map(rr).join('')}</tbody></table></div>${res.length>10?`<p><button type="button" data-all="res-${t}">Show every game</button></p>`:''}</div>
  <div><h5>Next games</h5><div class="tw"><table><thead><tr><th>Date</th><th>Opponent</th><th class="r">Line</th><th class="r">Total</th><th class="r">Win</th></tr></thead><tbody>${nx||'<tr><td colspan="5" class="mut">None scheduled</td></tr>'}</tbody></table></div>
  <p class="note">Model line = the model's spread for ${esc(T.sn)} going into that game (ratings frozen that morning), e.g. −4.5 = favored by 4.5. Beat = won by more (or lost by less) than the line.</p></div></div>`;
@@ -247,7 +258,8 @@ function renderHow(){
  `<li><b>Wk chg.</b> Grade change from Monday noon to Monday noon (${M.wk_from} to ${M.wk_to}), fixed all week like the CBB column; the arrow is the rank move.</li>`,
  `<li><b>Backtest</b> (walk-forward: ratings frozen the morning of each game, as the page uses them; settings tuned on 2023-24 and 2024-25). ${rows}.</li>`,
  mk?`<li><b>Against the sportsbooks.</b> On ${mk.n} ${mk.season} games (DraftKings closing lines from ESPN's game files), the books missed the margin by ${mk.dk_mae} pts vs ${mk.model_mae} for the model, and where the model disagreed by 3+ points the model's side covered only ${pct(mk.gap3_model_side)} (${mk.gap3_n} games): those gaps are mostly injuries and rest the model can't see. So these numbers are for information, not bets, the same reason NBA game lines were dropped in November.</li>`:'',
- `<li><b>Not in it:</b> injuries, rest days, back-to-backs, trades after the fact (a traded player's team only changes as its results change).</li>`].join('');
+ `<li><b>Injuries (Dec 14 2026).</b> Grades are full strength: each past game is corrected for the regulars (12+ minutes in the team's last 10 games) who didn't play, each worth ${M.inj?M.inj.k2:0.012} × (usual minutes ÷ 36) × (NBA 2K overall − ${M.inj?M.inj.r2:75})² points, using his 2K rating at the time (daily 2K ratings from 2kratings.com; box-score value for anyone without one). Upcoming lines then take off the players on ESPN's injury report: Out = 100% (until ESPN's return date; with no date, 3 days, then 50% to day 10), out for the season 100%, Doubtful 80%, Questionable or Day-To-Day 50% for the next game. Backtest: knowing exactly who sat cut the 2025-26 miss from 11.39 to 11.13 points and the gap to DraftKings from 0.84 to 0.41 points; where the model still disagreed by 3+ points, its side covered 45.5% (up from 38.7%), still not a bet. 2K values beat box-score values this season (11.24 vs 11.32 with last game's absences, 370 games, tuned on those same games). Injury reports and 2K ratings are saved daily (nba-data/injuries, nba-data/2k) so this can be retested on real pre-game reports.</li>`,
+ `<li><b>Not in it:</b> rest days, back-to-backs, minutes limits.</li>`].join('');
 }
 boot().catch(e=>{$('asof').textContent='Could not load the grades: '+e.message});
 </script>

@@ -53,6 +53,9 @@ def solve(g, teams, asof, prior=None, p=P):
     w = 0.5 ** (age / p['HALF'])
     hi = d.home.map(ti).values; ai = d.away.map(ti).values
     hppp = 100 * d.hp.values / d.poss.values; appp = 100 * d.ap.values / d.poss.values
+    if 'ah' in d.columns:   # missing-player points (tools/nba_absences.py): fit ratings on full-strength results
+        dh = (d.ah.fillna(0).values - d.aa.fillna(0).values) / 2 * 100 / d.poss.values
+        hppp = hppp + dh; appp = appp - dh
     lg = np.average(np.r_[hppp, appp], weights=np.r_[w, w])
     lgp = np.average(d.poss.values, weights=w)
     n = len(d)

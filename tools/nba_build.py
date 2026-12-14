@@ -10,8 +10,10 @@ import sys, json, math, datetime as dt
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 import numpy as np, pandas as pd
 import nba_model as M
+import nba_inj as NI
 
 TB, TB0, SCH, PB, OUT = sys.argv[1:6]
+INJ = sys.argv[6] if len(sys.argv) > 6 else None   # nba-data/injuries/latest.json (tools/nba_injuries.py)
 ET = 'America/New_York'
 SIG = M.SIG
 Phi = lambda x: 0.5 * (1 + math.erf(x / math.sqrt(2)))
@@ -22,6 +24,9 @@ DIVOF = {t: d for d, ts in DIV.items() for t in ts}
 CONF = {t: ('East' if d in ('Atlantic', 'Central', 'Southeast') else 'West') for t, d in DIVOF.items()}
 
 g = M.load_games(TB); g0 = M.load_games(TB0)
+# Injuries (Dec 14 2026): ratings are fit on full-strength results (missing regulars valued with NBA 2K ratings)
+IJ = NI.Injuries(PB, INJ)
+g = IJ.past(g)
 TEAMS = sorted(DIVOF); TI = {t: i for i, t in enumerate(TEAMS)}
 T0 = sorted(set(g0.home) | set(g0.away))
 prev = M.solve(g0[g0.stype == 2], T0, g0.dt.max() + pd.Timedelta(days=1), None, {**M.P, 'HALF': 1e9})
@@ -86,8 +91,21 @@ for t in sorted(TEAMS, key=lambda t: -GR[TI[t]]):
                           pd=round((r['pf'] - r['pa']) / max(1, r['w'] + r['l']), 1),
                           wk=round(float(g1[i] - g0w[i]), 1), wkr=rk0[t] - rk1[t]))
 
-def line(h, a, neutral, r=rat):
+# expected missing players for every game left (ESPN injury report, or who sat out last game if the report isn't there)
+ADJ = {}
+_nth = {}
+_today = now.strftime('%Y-%m-%d')
+for x in s[~s.status_type_completed].sort_values('dt').itertuples():
+    days = (x.dt.normalize() - now.normalize()).days
+    out = []
+    for t in (x.home_abbreviation, x.away_abbreviation):
+        k = _nth.get(t, 0); _nth[t] = k + 1
+        out.append(IJ.upcoming(t, days, k, _today) if days <= 14 else (0.0, []))
+    ADJ[str(x.id)] = out
+
+def line(h, a, neutral, r=rat, gid=None):
     m, tot, poss = M.predict(r, TI, h, a, neutral)
+    if gid in ADJ: m -= ADJ[gid][0][0] - ADJ[gid][1][0]
     return round(m, 1), round(tot, 1), Phi(m / SIG)
 
 # upcoming games (next 10 days) with model lines
@@ -97,9 +115,12 @@ for x in up.itertuples():
     h, a = x.home_abbreviation, x.away_abbreviation
     if h not in TI or a not in TI: continue
     neu = bool(x.neutral_site)
-    m, tot, ph = line(h, a, neu)
+    m, tot, ph = line(h, a, neu, gid=str(x.id))
+    full_m = line(h, a, neu)[0]
+    adj = ADJ.get(str(x.id), ((0, []), (0, [])))
     games.append(dict(id=str(x.id), t=x.dt.isoformat(), h=h, a=a, neu=neu, note=x.notes_headline or '', venue=x.venue_full_name or '',
-                      sp=m, tot=tot, ph=round(ph, 3), live=x.status_type_state == 'in', st=x.status_type_short_detail or ''))
+                      sp=m, sp0=full_m, tot=tot, ph=round(ph, 3), live=x.status_type_state == 'in', st=x.status_type_short_detail or '',
+                      ih=adj[0][1], ia=adj[1][1]))
 
 # backtest summary from tools/nba_backtest.py, if present
 try: BT = json.load(open(f'{OUT}/backtest.json'))
@@ -108,7 +129,8 @@ except Exception: BT = None
 meta = dict(asof=now.strftime('%Y-%m-%d'), updated=now.strftime('%a %b %-d, %-I:%M %p ET'), games=int((g.stype == 2).sum()),
             hca=round(float(rat['h'] * rat['lgp'] / 100), 2), lg=round(float(rat['lg']), 1), lgp=round(float(rat['lgp']), 1), sig=SIG,
             wk_from=m0.strftime('%Y-%m-%d'), wk_to=m1.strftime('%Y-%m-%d'), season=f"{now.year if now.month >= 10 else now.year - 1}-{str((now.year + 1 if now.month >= 10 else now.year) % 100).zfill(2)}",
-            params=M.P, bt=BT)
+            params=M.P, bt=BT, inj=dict(src='ESPN injury report' if IJ.report is not None else 'sat out last game', updated=(IJ.report or {}).get('updated', ''),
+                                        k2=NI.K.K2, r2=NI.K.R2))
 json.dump(dict(m=meta, g=teams_out, up=games), open(f'{OUT}/grades.json', 'w'), separators=(',', ':'))
 
 # ---------------- team profiles ----------------
@@ -139,12 +161,18 @@ LOWER = {'opp', 'tov', 'ofg', 'oefg', 'otp', 'oreb', 'opip'}   # lower is better
 SRK = {c: ST[c].rank(ascending=c in LOWER, method='min').astype(int) for c in ST.columns}
 
 # model's pre-game line for every finished game (ratings frozen the morning of the game)
+# pre-game lines use what was knowable then: regulars who also sat out the team's previous game (no injury report history yet)
+PREV = {}
+_gd = dict(zip(g.gid, g.dt.dt.strftime('%Y-%m-%d')))
+for r in IJ.ab.itertuples():
+    d_ = _gd.get(r.gid)
+    if d_: PREV[(r.gid, r.team)] = sum(IJ.val(a, em, gsv, r.team, d_)[0] for a, em, gsv in r.ids_prev)
 pre = {}
 for d, day in fin.groupby(fin.dt.dt.date):
     r = M.solve(g, TEAMS, pd.Timestamp(d).tz_localize(ET), PRIOR)
     for x in day.itertuples():
         if x.home_abbreviation in TI and x.away_abbreviation in TI:
-            pre[str(x.id)] = M.predict(r, TI, x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site))[0]
+            pre[str(x.id)] = M.predict(r, TI, x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site))[0] - (PREV.get((int(x.id), x.home_abbreviation), 0) - PREV.get((int(x.id), x.away_abbreviation), 0))
 
 # players
 pb = pd.read_parquet(PB); pb = pb[pb.season_type == 2].copy()
@@ -174,7 +202,7 @@ def rotation(t):
         n = len(x)
         rows.append(dict(id=str(aid), n=x.athlete_display_name.iloc[-1], pos=x.athlete_position_abbreviation.iloc[-1] or '', j=str(x.athlete_jersey.iloc[-1] or ''),
                          hs=x.athlete_headshot_href.iloc[-1] or '', gp=n, gs=int(x.starter.fillna(False).astype(bool).sum()),
-                         l5s=int(x[x.game_id.isin(list(tg.sort_values('dt').game_id.drop_duplicates().iloc[-5:]))].starter.fillna(False).astype(bool).sum()),
+                         l5s=int(x.sort_values('dt').tail(5).starter.fillna(False).astype(bool).sum()),   # starts in his own last 5 games (injured starters stay starters)
                          mpg=round(x.minutes.mean(), 1), ppg=round(x.points.mean(), 1), rpg=round(x.rebounds.mean(), 1), apg=round(x.assists.mean(), 1),
                          spg=round(x.steals.mean(), 1), bpg=round(x.blocks.mean(), 1),
                          fg=round(100 * x.field_goals_made.sum() / max(1, x.field_goals_attempted.sum()), 1),
@@ -209,7 +237,7 @@ for t in TEAMS:
     for x in s[(~s.status_type_completed) & ((s.home_abbreviation == t) | (s.away_abbreviation == t))].sort_values('dt').head(8).itertuples():
         home = x.home_abbreviation == t; op = x.away_abbreviation if home else x.home_abbreviation
         if op not in TI: continue
-        m, tot, ph = line(x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site))
+        m, tot, ph = line(x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site), gid=str(x.id))
         nxt.append(dict(t=x.dt.isoformat(), o=op, h=bool(home), neu=bool(x.neutral_site), sp=round(m if home else -m, 1), tot=tot,
                         p=round(ph if home else 1 - ph, 3), note=x.notes_headline or ''))
     # schedule strength: average grade of opponents played / left
@@ -219,7 +247,17 @@ for t in TEAMS:
     sos_rest = np.mean([GR[TI[(x.away_abbreviation if x.home_abbreviation == t else x.home_abbreviation)]] for x in left.itertuples()]) if len(left) else None
     stats = {c: [round(float(ST.loc[t, c]), 1), int(SRK[c][t])] for c in ST.columns} if t in ST.index else {}
     ats = [r for r in res if r['ml'] is not None]
-    prof[t] = dict(stats=stats, res=res, next=nxt, rot=rotation(t),
+    injl = []
+    if IJ.report is not None:
+        regv = {str(a): (em, gsv) for a, em, gsv, nm, pl in IJ.now.get(t, [])}
+        for r in IJ.report['rows']:
+            if r.get('team') != t: continue
+            em, gsv = regv.get(str(r.get('id')), (0, 0))
+            v, o = IJ.val(r.get('id'), em, gsv, t, _today) if em else (0, IJ.rat(_today).get(r.get('name', ''), t))
+            injl.append(dict(n=r.get('name', ''), st=r.get('status', ''), ret=r.get('ret', ''), what=r.get('what', ''), note=r.get('note', ''),
+                             pts=round(v, 1), ovr=o, reg=bool(em)))
+        injl.sort(key=lambda z: -z['pts'])
+    prof[t] = dict(stats=stats, res=res, next=nxt, rot=rotation(t), inj=injl,
                    sos=[None if sos_p is None else round(float(sos_p), 1), None if sos_rest is None else round(float(sos_rest), 1)],
                    vs_model=[sum(1 for r in ats if r['mg'] + 0 > r['ml']), sum(1 for r in ats if r['mg'] < r['ml'])])
 json.dump(dict(updated=meta['updated'], prof=prof), open(f'{OUT}/profiles.json', 'w'), separators=(',', ':'))

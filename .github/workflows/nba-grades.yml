@@ -6,10 +6,14 @@ on:
   schedule:
     - cron: '15 9 * 10,11,12,1,2,3,4 *'    # 4:15 AM ET (EST), after the night's games are in
     - cron: '45 16 * 10,11,12,1,2,3,4 *'   # 11:45 AM ET, catches late box-score fixes
+    # Dec 14 2026: injury-aware lines, so also refresh through the afternoon and evening as injury news comes out
+    - cron: '0 19 * 10,11,12,1,2,3,4 *'    # 2 PM ET
+    - cron: '0 22 * 10,11,12,1,2,3,4 *'    # 5 PM ET
+    - cron: '30 23 * 10,11,12,1,2,3,4 *'   # 6:30 PM ET
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', '.github/workflows/nba-grades.yml']
+    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', 'tools/nba_inj.py', 'tools/nba_absences.py', 'tools/nba_2k.py', 'tools/nba_injuries.py', '.github/workflows/nba-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -31,12 +35,18 @@ jobs:
           curl -sfL -o /tmp/tb0.parquet "$B/team_box/parquet/team_box_$((S-1)).parquet"
           curl -sfL -o /tmp/sch.parquet "$B/schedules/parquet/nba_schedule_${S}.parquet"
           curl -sfL -o /tmp/pb.parquet  "$B/player_box/parquet/player_box_${S}.parquet"
-          python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data
-          python3 tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000
+          # NBA 2K ratings (daily scrape of 2kratings.com in chadscriver/nba2k-statle); keep going if it's missing
+          R=https://raw.githubusercontent.com/chadscriver/nba2k-statle/main/data
+          (curl -sfL -o /tmp/2k.csv "$R/nba2k27.csv" || curl -sfL -o /tmp/2k.csv "$R/nba2k26.csv") && python3 tools/nba_2k.py update /tmp/2k.csv $(TZ=America/New_York date +%F) || echo "2K ratings not updated"
+          # ESPN injury report (free); without it the lines fall back to who sat out last game
+          INJ=""
+          if curl -sfL -A "Mozilla/5.0" -o /tmp/inj.json "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries" && python3 tools/nba_injuries.py /tmp/inj.json nba-data/injuries; then INJ=nba-data/injuries/latest.json; else echo "No injury report"; fi
+          python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data $INJ
+          python3 tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000 /tmp/pb.parquet $INJ
       - name: Commit
         run: |
           git config user.name "nba-grades-bot"; git config user.email "actions@users.noreply.github.com"
-          git add nba-data/grades.json nba-data/profiles.json nba-data/sim.json
+          git add nba-data/grades.json nba-data/profiles.json nba-data/sim.json nba-data/2k/history.csv nba-data/injuries
           git diff --cached --quiet && exit 0
           git commit -qm "NBA grades + playoff sim $(TZ=America/New_York date +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

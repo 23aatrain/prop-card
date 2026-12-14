@@ -18,9 +18,12 @@ import sys, os, json, math, random, collections
 sys.path.insert(0, os.path.dirname(__file__))
 import numpy as np, pandas as pd
 import nba_model as M
+import nba_inj as NI
 
 TB, TB0, SCH, OUT = sys.argv[1:5]
 N = int(sys.argv[5]) if len(sys.argv) > 5 else 20000
+PB = sys.argv[6] if len(sys.argv) > 6 else None      # player box scores (injuries)
+INJ = sys.argv[7] if len(sys.argv) > 7 else None     # nba-data/injuries/latest.json
 GSD, TAU = 13.5, 3.5
 ET = 'America/New_York'
 rng = np.random.default_rng(2027)
@@ -35,6 +38,8 @@ CONFI = (DIVI >= 3).astype(int)   # 0 East, 1 West
 CONFN = ['East', 'West']
 
 g, g0 = M.load_games(TB), M.load_games(TB0)
+IJ = NI.Injuries(PB, INJ) if PB else None
+if IJ: g = IJ.past(g)   # full-strength ratings (Dec 14 2026)
 T0 = sorted(set(g0.home) | set(g0.away))
 PRIOR = M.season_prior(M.solve(g0[g0.stype == 2], T0, g0.dt.max() + pd.Timedelta(days=1), None, {**M.P, 'HALF': 1e9}), T0, TEAMS)
 now = pd.Timestamp.now(tz=ET)
@@ -66,6 +71,17 @@ LH = left.home_abbreviation.map(TI).values; LA = left.away_abbreviation.map(TI).
 LNEU = left.neutral_site.fillna(False).astype(bool).values
 G = len(left)
 base = GR[LH] - GR[LA] + np.where(LNEU, 0, HCA)
+# injuries: players on ESPN's report (or who sat out last game) count against the games they're expected to miss
+INJ_GAMES = 0
+if IJ:
+    nth = {}; today = now.strftime('%Y-%m-%d')
+    for k, x in enumerate(left.itertuples()):
+        days = (x.dt.normalize() - now.normalize()).days
+        adj = []
+        for t in (x.home_abbreviation, x.away_abbreviation):
+            n = nth.get(t, 0); nth[t] = n + 1
+            adj.append(IJ.upcoming(t, days, n, today)[0] if days <= 14 else 0.0)
+        base[k] -= adj[0] - adj[1]; INJ_GAMES += (adj[0] + adj[1]) > 0
 
 # ---- regular season, vectorized over runs ----
 noise = rng.normal(0, TAU, (N, T))
@@ -212,7 +228,7 @@ for _ in range(NB):
     champ_n[log[-1][3]] += 1
 mode, mode_n = counts.most_common(1)[0]
 
-def ln(h, a, neutral=False):
+def ln(h, a, neutral=False):   # playoff lines: full strength
     m, tot, _ = M.predict(rat, TI, TEAMS[h], TEAMS[a], neutral)
     return round(m, 1), round(tot, 1)
 
@@ -261,7 +277,11 @@ for k, x in enumerate(left.itertuples()):
                     sw=round(sum(z['top6'] + z['top10'] for z in sides), 3), sides=sides))
 big.sort(key=lambda z: -z['sw'])
 
-out = dict(updated=now.strftime('%a %b %-d, %-I:%M %p ET'), n=N, nb=NB, mode_n=mode_n, left=G, hca=round(HCA, 2), gsd=GSD, tau=TAU,
+# this week's games use the injury-adjusted margin
+for z in big:
+    k = next(i for i, x in enumerate(left.itertuples()) if x.dt.isoformat() == z['t'] and x.home_abbreviation == z['h'])
+    z['sp'] = round(float(base[k]), 1)
+out = dict(inj_games=int(INJ_GAMES), updated=now.strftime('%a %b %-d, %-I:%M %p ET'), n=N, nb=NB, mode_n=mode_n, left=G, hca=round(HCA, 2), gsd=GSD, tau=TAU,
            teams=sorted([tteam(t) for t in range(T)], key=lambda z: (-z['ch'], -z['fn'], -z['po'])),
            pseeds={CONFN[c]: [TEAMS[t] for t in pseeds[c]] for c in (0, 1)}, bracket=bracket,
            champ_proj={TEAMS[t]: round(v / NB, 4) for t, v in champ_n.most_common(8)}, big=big[:12])

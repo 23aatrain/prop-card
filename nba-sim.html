@@ -135,7 +135,8 @@ function how(){
  `Each run also moves every team's grade up or down by a random amount (spread ${S.tau} points) for the rest of the season. In 2023-24 to 2025-26, mid-December grades missed teams' rest-of-season level by about 4 points (trades, injuries, tanking), so a fixed grade would make the odds too sure of themselves.`,
  `Standings tiebreakers: division leader, head-to-head, division record (same division), conference record, then a coin flip; the NBA's later steps (record vs playoff teams, point differential) aren't modeled. The NBA Cup final doesn't count in the standings.`,
  `Play-in: 7 hosts 8 (winner is the 7 seed); 9 hosts 10; the 7/8 loser hosts the 9/10 winner for the 8 seed. Playoffs: best of seven, 2-2-1-1-1, home court to the better seed; Finals home court to the better record.`,
- `Not in it: injuries, rest, trades and who is resting late in the season. Grades are from the NBA Team Grades page; see its How it works for the backtest.`].map(x=>`<li>${x}</li>`).join('');
+ `Injuries: grades are full strength, and games in the next two weeks take off the players on ESPN's injury report (valued with their NBA 2K ratings; ${S.inj_games||0} games adjusted this run). Playoff games use full-strength grades.`,
+ `Not in it: rest, minutes limits and who sits late in the season. Grades are from the NBA Team Grades page; see How it works on Potential bets for the backtest.`].map(x=>`<li>${x}</li>`).join('');
 }
 boot().catch(e=>{$('lede').textContent='Could not load the simulation: '+e.message});
 </script>

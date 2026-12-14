@@ -400,9 +400,9 @@
     "Brandon Hardy"
    ],
    "model_total": 156.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 147.5,
+   "final": 161.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-13|Lipscomb|Eastern Kentucky",
@@ -419,9 +419,9 @@
     "Shadrak Lasu"
    ],
    "model_total": 154.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 159.5,
+   "final": 208.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-13|North Dakota State|Illinois State",
@@ -438,9 +438,9 @@
     "Demarion Burch"
    ],
    "model_total": 155.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 147.5,
+   "final": 167.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-14|Queens University|Sacred Heart",
@@ -531,12 +531,123 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-16|Sacred Heart|Georgetown",
+   "date": "2026-12-16",
+   "start": "2026-12-16T18:30:00-05:00",
+   "away": "Sacred Heart",
+   "home": "Georgetown",
+   "miss_val": 0.33,
+   "away_out": [
+    "Jaylen Robinson",
+    "Jojo Wallace"
+   ],
+   "home_out": [],
+   "model_total": 169.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-16|Charleston Southern|North Florida",
+   "date": "2026-12-16",
+   "start": "2026-12-16T19:00:00-05:00",
+   "away": "Charleston Southern",
+   "home": "North Florida",
+   "miss_val": 0.337,
+   "away_out": [
+    "Lase Olalere",
+    "Nicholas Errica",
+    "Jefferson McLamb"
+   ],
+   "home_out": [],
+   "model_total": 160.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-16|Jacksonville|Florida State",
+   "date": "2026-12-16",
+   "start": "2026-12-16T19:00:00-05:00",
+   "away": "Jacksonville",
+   "home": "Florida State",
+   "miss_val": 0.373,
+   "away_out": [
+    "Evan Sterck"
+   ],
+   "home_out": [
+    "Anthony Robinson II",
+    "Shon Abaev"
+   ],
+   "model_total": 160.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-16|Lipscomb|Western Kentucky",
+   "date": "2026-12-16",
+   "start": "2026-12-16T19:30:00-05:00",
+   "away": "Lipscomb",
+   "home": "Western Kentucky",
+   "miss_val": 0.358,
+   "away_out": [
+    "Devyn Martin",
+    "Hugo Tidare"
+   ],
+   "home_out": [],
+   "model_total": 161.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-16|UL Monroe|Louisiana",
+   "date": "2026-12-16",
+   "start": "2026-12-16T20:00:00-05:00",
+   "away": "UL Monroe",
+   "home": "Louisiana",
+   "miss_val": 0.541,
+   "away_out": [
+    "Quaran McPherson",
+    "Khalil London",
+    "Lance Carr"
+   ],
+   "home_out": [
+    "Mekhi Cooper",
+    "Isaiah Wilks"
+   ],
+   "model_total": 139.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-16|San Francisco|Texas State",
+   "date": "2026-12-16",
+   "start": "2026-12-16T20:30:00-05:00",
+   "away": "San Francisco",
+   "home": "Texas State",
+   "miss_val": 0.433,
+   "away_out": [
+    "Ben Oosterbaan",
+    "Gustav Knudsen"
+   ],
+   "home_out": [
+    "Kaden Gumbs"
+   ],
+   "model_total": 136.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 10,
+  "w": 13,
   "l": 11,
   "p": 0,
-  "open": 8
+  "open": 11
  }
 }

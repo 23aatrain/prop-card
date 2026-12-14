@@ -824,6 +824,30 @@
    "source": "https://www.btpm.org/local/2026-12-11/ub-preps-for-frisco-football-classic-bowl-game-against-north-texas",
    "first_seen": "2026-12-11T15:21:00Z",
    "note": "starting center ruled out with a knee injury (BTPM, Dec 11); earliest report found, injury date not given"
+  },
+  {
+   "team": "Louisiana Tech",
+   "player": "Eli Finley",
+   "reason": "draft opt-out",
+   "source": "https://bleacherreport.com/articles/25544595-notable-college-football-players-sitting-out-2026-bowl-games",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "declared for 2027 NFL Draft Thu Dec 10 (ESPN Thamel via RotoWire, no time found); Bleacher Report Dec 14: sitting out the First Responder Bowl to prepare for the draft"
+  },
+  {
+   "team": "Louisiana Tech",
+   "player": "Jalen Mickens",
+   "reason": "draft opt-out",
+   "source": "https://bleacherreport.com/articles/25544595-notable-college-football-players-sitting-out-2026-bowl-games",
+   "first_seen": "2026-12-14T12:00:00Z",
+   "note": "top WR; earliest report found is Bleacher Report Dec 14 (no time, no underlying source): sitting out the First Responder Bowl to prepare for the draft; no earlier declaration report found"
+  },
+  {
+   "team": "Western Michigan",
+   "player": "Joshua Franklin",
+   "reason": "transfer portal",
+   "source": "https://bleacherreport.com/articles/25544595-notable-college-football-players-sitting-out-2026-bowl-games",
+   "first_seen": "2026-12-09T12:00:00Z",
+   "note": "two-time All-MAC nickelback; listed as portal entrant on Covers tracker by Dec 9 11:32 PM ET (exact first report not found, Dec 9 used); Bleacher Report Dec 14: will not play in the Famous Idaho Potato Bowl"
   }
  ]
 }

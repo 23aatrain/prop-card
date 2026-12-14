@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 9,
-"l": 5,
+"w": 11,
+"l": 6,
 "p": 0,
-"units": 3.5
+"units": 4.4
 },
 "vs_close": {
-"w": 8,
-"l": 5,
+"w": 10,
+"l": 6,
 "p": 1,
-"units": 2.5
+"units": 3.4
 },
-"open": 5,
-"clv_n": 14,
-"clv_avg": 1.07,
-"clv_beat": 10,
+"open": 2,
+"clv_n": 17,
+"clv_avg": 1.5,
+"clv_beat": 13,
 "overs": {
-"w": 8,
-"l": 5,
+"w": 10,
+"l": 6,
 "p": 0,
-"units": 2.5
+"units": 3.4
 },
 "unders": {
 "w": 1,
@@ -355,11 +355,11 @@
 "model": "v2",
 "cons_at_log": 153.5,
 "logged": "2026-12-12T22:46:01.813259+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 161,
+"close": 158.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 5.0
 },
 {
 "key": "2026-12-13|Lipscomb|Eastern Kentucky",
@@ -377,11 +377,11 @@
 "model": "v2",
 "cons_at_log": 156.5,
 "logged": "2026-12-13T04:32:19.744125+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 208,
+"close": 159.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-13|Pepperdine|Sacramento State",
@@ -399,11 +399,11 @@
 "model": "v2",
 "cons_at_log": 153.5,
 "logged": "2026-12-12T22:46:01.813259+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 139,
+"close": 155,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 2.5
 },
 {
 "key": "2026-12-14|Denver|Utah Tech",
@@ -450,5 +450,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-13T22:50:31.904526+00:00"
+"updated": "2026-12-14T10:34:39.274080+00:00"
 }

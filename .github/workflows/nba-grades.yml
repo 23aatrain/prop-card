@@ -31,8 +31,8 @@ jobs:
           curl -sfL -o /tmp/tb0.parquet "$B/team_box/parquet/team_box_$((S-1)).parquet"
           curl -sfL -o /tmp/sch.parquet "$B/schedules/parquet/nba_schedule_${S}.parquet"
           curl -sfL -o /tmp/pb.parquet  "$B/player_box/parquet/player_box_${S}.parquet"
-          python3 -I tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data
-          python3 -I tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000
+          python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data
+          python3 tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000
       - name: Commit
         run: |
           git config user.name "nba-grades-bot"; git config user.email "actions@users.noreply.github.com"

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NHL Team Grades</title>
+<!-- NHL Team Grades (Aidan, Dec 14 2026: "look into what we did for NBA and do the same for NHL").
+     Built like NBA Team Grades: matchup board, upcoming games with model lines, every team graded 1-100 with Wk chg, tap a team for its profile.
+     Data: nhl-data/grades.json + profiles.json, rebuilt by .github/workflows/nhl-grades.yml (tools/nhl_build.py). -->
+<script>
+// POTENTIAL BETS PAGE: nhl-bets.html loads this same file with data-view="bets" and shows only the upcoming model lines and How it works.
+if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(['#slate','#method'].includes(location.hash))location.replace('nhl-bets.html'+location.hash)}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--sub:#aab2c8;--edge:#3a3d6b;--field:#0c0d1c}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f1f2f8;--card:#fff;--ink:#12132a;--mut:#565d74;--line:#d9dcea;--or:#c2410c;--good:#15803d;--bad:#c0262f;--hi:#9a3412;--sub:#565d74;--edge:#c9cde0;--field:#f6f7fb}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--or) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.band{padding:clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-right,0px)) clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1072px;margin:0 auto}
+h1,h2,.num{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:4px 0 8px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:18px 0 6px}
+p{margin:.3em 0 .9em;max-width:72ch}.mut{color:var(--mut);font-size:14px}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:18px;border-radius:14px;padding:18px;background:linear-gradient(180deg,#222440,#1a1b33);box-shadow:inset 0 0 0 1px var(--edge),0 10px 30px #0006;color:#f4f6fb}
+.side{display:flex;flex-direction:column;gap:8px}.side label,.mid .lab{font-size:13px;color:#aab2c8}
+select,input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:0 10px;width:100%}
+.board select{background:#0c0d1c;color:#fff;border-color:#3a3d6b}
+.big{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:clamp(40px,7vw,68px);color:var(--or);line-height:1;text-shadow:0 0 18px color-mix(in srgb,var(--or) 40%,transparent)}
+.grd{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:26px;color:#ffd2b0;display:flex;align-items:center}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-width:190px;padding:0 6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.chk input{width:22px;min-height:22px}
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px;flex:none}.grd .lg{width:40px;height:40px;margin-right:10px;background:#fff;border-radius:50%;padding:4px}
+.edge{font-size:15px;color:#fff;min-height:1.5em}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.kpis b{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card);z-index:1}
+#gt th[data-k]{cursor:pointer}#gt th[data-k]:hover{color:var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gr{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:19px}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--or);vertical-align:middle;margin-right:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{max-width:280px;background:var(--card)}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:clamp(420px,76vh,1100px)}.scroll.tp-on{max-height:none}
+.rk{font-size:12.5px;color:var(--mut);margin-left:4px}.rk.t{color:var(--good)}.rk.b{color:var(--bad)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+button{font:600 14px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--or)}
+:is(a,button,select,input,tr):focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* upcoming games */
+.day{margin:14px 0 4px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.gc .tm{display:flex;align-items:center;font-weight:600}.gc .tm small{color:var(--mut);font-weight:400;margin-left:6px}
+.gc .ln{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:20px;text-align:right}
+.gc .meta{grid-column:1/-1;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
+.gc .inj{grid-column:1/-1;font-size:12.5px;color:var(--bad);line-height:1.35}.gc .inj span{color:var(--mut)}
+.gc .mkt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--sub)}.gc .mkt i{font-style:normal;color:var(--mut)}
+.gc .bet{grid-column:1/-1;display:flex;gap:10px;align-items:center;border:1px solid var(--good);border-radius:8px;padding:5px 9px;font-size:14px;font-weight:600}
+.gc .bet b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;color:var(--good)}.gc .bet.gB{border-color:var(--or)}.gc .bet.gB b{color:var(--or)}.gc .bet small{font-weight:400;color:var(--mut)}
+.rec{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 12px}.rec b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px}
+.W{color:var(--good);font-weight:700}.L{color:var(--bad);font-weight:700}
+.wp{height:6px;border-radius:3px;background:var(--line);overflow:hidden;grid-column:1/-1}.wp i{display:block;height:100%;background:var(--or)}
+/* team profiles */
+tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
+td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card));white-space:normal}
+.tp-in{position:sticky;left:0;padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px;max-width:min(1072px,calc(100vw - 30px))}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tp-head .lg{width:48px;height:48px;margin:0;background:#fff;border-radius:50%;padding:4px}
+.tp-head h4{margin:0;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:28px;font-weight:400;line-height:1}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tp-tiles div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.tp-tiles b{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:23px;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
+.tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.tp table{font-size:14px}.tp td,.tp th{padding:6px 8px;white-space:nowrap}.tp th{position:static}
+.tp .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
+.tp-best{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.tp-best img,.hs0{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.tp-best b.nm{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:25px;font-weight:400;line-height:1.1}
+.tp-best .tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tp-rot td.pl{display:flex;align-items:center;gap:8px;min-width:180px}.tp-rot td.pl img,.tp-rot td.pl .hs0{width:34px;height:34px}
+.tp-rot tr.sub th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:10px}.tp-rot .star{color:var(--good);font-weight:700}.out{color:var(--bad);font-size:12px}
+.tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.note{font-size:13.5px;color:var(--mut)}
+ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
+html[data-view=grades] :is(#slate,#method){display:none}
+html[data-view=bets] :is(#grades,.board,#kpis){display:none}
+.gc .gls{grid-column:1/-1;font-size:12.5px;color:var(--sub);line-height:1.35}.gc .gls span{color:var(--mut)}
+.gc .ln small{font-family:Barlow,system-ui,sans-serif;font-size:12px}
+html[data-view=bets] #slate{padding-top:8px}
+@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13.5px}th,td{padding:7px 6px}.hide-s{display:none}#gt .bar{display:none}}
+</style>
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script src="site-nav.js"></script>
+<header class="band" style="padding-bottom:6px"><div class="wrap">
+<div class="eyebrow" id="eb">NHL · model grades</div>
+<h1 id="ptitle">NHL Team Grades</h1>
+<p class="mut" id="asof">Loading…</p>
+<div class="board" role="group" aria-label="Matchup">
+ <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
+ <div class="mid"><span class="lab" id="favlab">Model win chance</span><span class="big" id="line">–</span><span class="lab" id="totl"></span><span class="edge" id="wpl"></span></div>
+ <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
+</div>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band" id="slate"><div class="wrap">
+<h2>Upcoming games: model lines</h2>
+<p class="mut" id="slatenote">The model's win chance, fair moneyline, expected score and total for each game, with that night's starting goalies (ESPN's probable starter when listed, otherwise the team's usual starter) and the skaters on ESPN's injury report taken out.</p>
+<p class="mut" id="injsrc"></p>
+<div id="ub"></div>
+<p><button id="more" type="button">Show the next 10 days</button></p>
+<h2 style="margin-top:26px">Graded bets</h2>
+<p class="mut" id="grnote"></p>
+<div class="rec" id="rec"></div>
+<div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Grade</th><th class="r">Logged at</th><th class="r">Close</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="bl"></tbody></table></div>
+</div></section>
+
+<section class="band" id="grades" style="padding-top:0"><div class="wrap">
+<h2>Every NHL team, graded 1–100</h2>
+<p class="mut">Model lines for upcoming games are on <a href="nhl-bets.html" style="color:var(--or)">Potential bets</a>. Grade = 50 + 10 × goals a game better than an average NHL team, with an average goalie in net: a 10-point grade gap is about one goal a game. Off and Def are goals scored and allowed per game, adjusted for opponents, home ice and goaltending (rank in the league). Tap a team for its profile.</p>
+<div class="tools"><input id="q" type="search" placeholder="Find a team" aria-label="Find a team"><select id="cf" aria-label="Conference"><option value="">Both conferences</option><option>East</option><option>West</option></select></div>
+<div class="scroll" id="gscroll"><table id="gt"><thead><tr><th data-k="r" class="r">#</th><th data-k="n">Team</th><th data-k="c" class="hide-s">Conf</th><th data-k="w">Rec</th><th data-k="pts" class="r">Pts</th><th data-k="o" class="r">Off</th><th data-k="d" class="r">Def</th><th data-k="g">Grade</th><th data-k="wk" class="r" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>How it works</h2>
+<ul id="how"></ul>
+<p class="mut">Data: NHL game results and box scores through the open fastRhockey dataset (free); lines, probable goalies and injuries from ESPN's free feeds. Rebuilt every morning and through the afternoon and evening.</p>
+</div></section>
+
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d);
+const pct=x=>Math.round(x*100)+'%';
+const SDEF={r:1,n:1,c:1,w:-1,pts:-1,o:-1,d:1,g:-1,wk:-1};
+let D,TP=null,byT={},sortK='r',sortD=1,showDays=3;
+const logo=t=>byT[t]?.lg?`<img class="lg" src="${esc(byT[t].lg)}" alt="" loading="lazy">`:'';
+const odd=o=>o==null?'–':(o>0?'+':'')+Math.round(o);
+const amer=p=>{p=Math.min(Math.max(p,1e-4),1-1e-4);return p>=.5?-100*p/(1-p):100*(1-p)/p};
+const rec3=t=>`${t.w}-${t.l}-${t.otl}`;
+// Poisson goals in regulation, ties to OT (same as tools/nhl_model.py probs)
+function probs(lh,la,line){const P=l=>{const a=[Math.exp(-l)];for(let k=1;k<16;k++)a.push(a[k-1]*l/k);return a};const ph=P(lh),pa=P(la);
+ let hw=0,aw=0,tie=0;const M=[];for(let i=0;i<16;i++){M.push([]);for(let j=0;j<16;j++){const v=ph[i]*pa[j];M[i].push(v);if(i>j)hw+=v;else if(i<j)aw+=v;else tie+=v}}
+ const OT=D.m.ot,k=tie<OT?OT/tie:1,s=(1-tie*k)/(hw+aw);hw*=s;aw*=s;tie*=k;let o=lh/(lh+la);o=.5+(o-.5)*.6;
+ let over=0;if(line!=null)for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=M[i][j]*(i===j?k:s),t=i===j?i+j+1:i+j;if(t>line)over+=v}
+ return {ph:hw+tie*o,tie,over}}
+async function boot(){
+ const [g,p]=await Promise.all([fetch('nhl-data/grades.json?'+Date.now()).then(r=>r.json()),fetch('nhl-data/profiles.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]);
+ D=g;TP=p;D.g.forEach(t=>byT[t.t]=t);
+ const M=D.m,BETS=document.documentElement.dataset.view==='bets';
+ $('eb').textContent=`NHL · ${M.season} · ${BETS?'potential bets':'model grades'}`;
+ if(BETS){$('ptitle').textContent='NHL Potential Bets';document.title='NHL Potential Bets'}
+ $('asof').textContent=`Updated ${M.updated} · ${M.games} games this season · home ice ${M.hca.toFixed(2)} goals · league ${M.lg.toFixed(2)} goals a team per game`;
+ const top=D.g[0],bt=(M.bt?.seasons||[]).filter(s=>s.blind),n=bt.reduce((a,s)=>a+s.n,0);
+ $('kpis').innerHTML=[['No. 1',`${esc(top.sn)} ${top.g.toFixed(1)}`],['Home ice',M.hca.toFixed(2)+' goals'],['Picks winners (blind)',n?pct(bt.reduce((a,s)=>a+s.pick*s.n,0)/n):'–'],['Avg miss on total',n?(bt.reduce((a,s)=>a+s.tmae*s.n,0)/n).toFixed(2)+' goals':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ const opts=[...D.g].sort((a,b)=>a.n.localeCompare(b.n)).map(t=>`<option value="${t.t}">${esc(t.n)}</option>`).join('');
+ $('aw').innerHTML=opts;$('hm').innerHTML=opts;
+ const nx=D.up[0];$('aw').value=nx?nx.a:D.g[1].t;$('hm').value=nx?nx.h:D.g[0].t;
+ ['aw','hm'].forEach(i=>$(i).addEventListener('change',board));board();
+ $('injsrc').textContent=M.inj.src==='ESPN injury report'?`Injuries: ESPN injury report, ${M.inj.updated}. Number after each skater = goals a game he's worth (points per 60 and usual minutes).`:'Injuries: ESPN’s report wasn’t available, so regulars who missed their team’s last game count as out for its next game.';
+ fetch('nhl-data/bets.json?'+Date.now()).then(r=>r.json()).then(renderBets).catch(()=>renderBets([]));
+ renderSlate();$('more').onclick=()=>{showDays=showDays===3?10:3;$('more').textContent=showDays===3?'Show the next 10 days':'Show fewer days';renderSlate()};
+ $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to} (Monday noon to Monday noon)`;
+ document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
+ $('q').oninput=renderGrades;$('cf').onchange=renderGrades;renderGrades();
+ renderHow();
+ const h=decodeURIComponent(location.hash.slice(1));if(byT[h]){openTeam(h,true)}
+}
+function board(){
+ const a=byT[$('aw').value],h=byT[$('hm').value],M=D.m;
+ $('ag').innerHTML=`${logo(a.t)}${a.g.toFixed(1)}`;$('hg').innerHTML=`${logo(h.t)}${h.g.toFixed(1)}`;
+ if(a.t===h.t){$('line').textContent='–';$('totl').textContent='';$('wpl').textContent='Pick two different teams';return}
+ // full strength, average goalies (the upcoming-game cards use that night's goalies and injuries)
+ const lh=Math.max(.8,h.o+a.d-M.lg+M.hca/2),la=Math.max(.8,a.o+h.d-M.lg-M.hca/2),p=probs(lh,la,6.5);
+ const fav=p.ph>=.5?h:a,pf=Math.max(p.ph,1-p.ph);
+ $('line').textContent=`${fav.sn} ${pct(pf)}`;
+ $('totl').textContent=`Fair moneyline ${esc(h.sn)} ${odd(amer(p.ph))} · ${esc(a.sn)} ${odd(amer(1-p.ph))}`;
+ $('wpl').textContent=`Expected score ${a.sn} ${la.toFixed(1)} – ${h.sn} ${lh.toFixed(1)} · total ${(lh+la+p.tie).toFixed(1)}`;
+}
+function renderSlate(){
+ const lim=Date.now()+showDays*864e5,by={};
+ D.up.filter(g=>new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
+ const ks=Object.keys(by);
+ $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
+}
+function gl(x){if(!x)return '<span class="mut">no goalie info</span>';return `${esc(x.n)} <span>(${esc(x.src)}${x.v!=null?', '+fmt(x.v,2)+' saved/game':''})</span>`}
+function card(g){
+ const h=byT[g.h],a=byT[g.a],tm=new Date(g.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ return `<div class="gc"><span class="tm">${logo(g.a)}${esc(a.sn)}<small>${rec3(a)}</small></span><span class="ln">${pct(1-g.ph)} <small class="mut">${odd(g.fair_a)}</small></span>
+ <span class="tm">@ ${logo(g.h)}${esc(h.sn)}<small>${rec3(h)}</small></span><span class="ln">${pct(g.ph)} <small class="mut">${odd(g.fair_h)}</small></span>
+ <div class="wp" title="${esc(h.sn)} win chance"><i style="width:${(g.ph*100).toFixed(0)}%"></i></div>
+ <div class="gls">Goalies: ${gl(g.ga)} · ${gl(g.gh)}</div>
+ ${injTxt(g)}${mkTxt(g)}
+ <div class="meta"><span>${g.live?'<b style="color:var(--bad)">LIVE</b> ':''}${tm}</span><span>Exp. ${g.xa.toFixed(1)}–${g.xh.toFixed(1)} · total ${g.tot.toFixed(1)} · ${pct(g.over)} over ${g.tl}</span></div></div>`;
+}
+function mkTxt(g){
+ if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
+ const M=g.mk,hs=byT[g.h].sn,as=byT[g.a].sn;
+ let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${esc(as)} ${odd(M.ml_a)} / ${esc(hs)} ${odd(M.ml_h)} · O/U ${M.tot==null?'–':M.tot}${M.ml_h_open!=null&&M.ml_h_open!==M.ml_h?` <i>(opened ${odd(M.ml_a_open)} / ${odd(M.ml_h_open)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(hs):esc(as)} +${Math.abs(M.edge*100).toFixed(1)} pts${M.tedge!=null?` · ${M.tedge>0?'over':'under'} +${Math.abs(M.tedge*100).toFixed(1)} pts`:''}</span></div>`;
+ if(g.bets&&g.bets.length)h+=g.bets.map(b=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · 1 unit<br><small>Edge ${(b.edge*100).toFixed(1)} pts of win chance${b.worst!=null?' · playable to '+odd(b.worst):''}${b.when==='open'?' · bet early':''}</small></span></div>`).join('');
+ return h;
+}
+function betLine(b,g){return b.k==='ml'?`${esc((b.side==='home'?byT[g.h]:byT[g.a]).sn)} ML`:`${b.side==='over'?'Over':'Under'} ${b.line}`}
+function injTxt(g){
+ const f=(t,L)=>L&&L.length?`${esc(byT[t].sn)}: ${L.slice(0,4).map(w=>`${esc(w.n)} <span>(${esc(w.st)}${w.p<1?' '+Math.round(w.p*100)+'%':''}, ${w.g.toFixed(2)})</span>`).join(', ')}`:'';
+ const a=f(g.a,g.ia),h=f(g.h,g.ih);if(!a&&!h)return '';
+ const d=g.ph-(g.ph0??g.ph);
+ return `<div class="inj">${[a,h].filter(Boolean).join('<br>')}${Math.abs(d)>=.02?`<br><span>Full strength, average goalies: ${esc(byT[g.h].sn)} ${pct(g.ph0)}</span>`:''}</div>`;
+}
+function renderBets(B){
+ const R=D.m.rules||[],G=D.m.grading;
+ const desc=r=>`${r.kind==='ml'?'moneylines':r.kind==='tot_over'?'overs':'unders'} where the model's chance beats the book's no-vig chance by ${Math.round(r.th*100)}+ points (${r.when==='open'?'opening':'closing'} lines: ${r.roi_tune>0?'+':''}${r.roi_tune}% on the tuning seasons, ${r.roi_blind>0?'+':''}${r.roi_blind}% on the blind ones)`;
+ $('grnote').innerHTML=!G?`<b>No bets graded yet.</b> The check against DraftKings' past NHL lines runs on GitHub with the first update; until a bet type beats the sportsbooks there, nothing gets a grade (only profitable bets).`
+  :R.length?`Graded from the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season): <b>A</b> = ${R.map(desc).join('; ')}. 1 unit each. Logged at the line when a game first earns a grade; "playable to" is the worst price that keeps the grade. Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`
+  :`<b>No bet type beat the sportsbooks</b> in the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season), so no game gets a grade: the model lines above are information only. Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`;
+ const done=B.filter(b=>b.res),u=done.reduce((a,b)=>a+b.pl,0),risk=done.reduce((a,b)=>a+b.u,0);
+ const rec=()=>`${done.filter(b=>b.res==='W').length}-${done.filter(b=>b.res==='L').length}${done.some(b=>b.res==='P')?'-'+done.filter(b=>b.res==='P').length:''}`;
+ $('rec').innerHTML=[['Record',rec()],['Units',(u>=0?'+':'')+u.toFixed(2)],['ROI',risk?(100*u/risk).toFixed(1)+'%':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ const nm=t=>esc(byT[t]?.sn||t);
+ $('bl').innerHTML=[...B].reverse().map(b=>{const bet=b.k==='ml'?`${nm(b.side==='home'?b.h:b.a)} ML`:`${b.side==='over'?'Over':'Under'} ${b.line}`;
+  return `<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>${bet}</b> ${odd(b.odds)}</td><td class="r">${b.g}</td><td class="r">${b.k==='ml'?odd(b.odds):b.line}</td><td class="r">${b.k==='ml'?odd(b.close):b.close}</td><td>${b.res?`<span class="${b.res}">${b.res}</span> ${esc(b.score||'')}`:'<span class="mut">Pending</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No graded bets yet. They appear here once a game earns a grade.</td></tr>';
+}
+function rk(n){return `<span class="rk ${n<=8?'t':n>=25?'b':''}">${n}</span>`}
+function renderGrades(){
+ const q=$('q').value.trim().toLowerCase(),cf=$('cf').value;
+ let rows=D.g.filter(t=>(!cf||t.c===cf)&&(!q||(t.n+' '+t.t).toLowerCase().includes(q)));
+ const key={r:t=>t.r,n:t=>t.n,c:t=>t.c+(100+t.r),w:t=>t.pts/(t.gp||1),pts:t=>t.pts,o:t=>t.o,d:t=>t.d,g:t=>t.g,wk:t=>t.wk}[sortK];
+ rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*sortD||a.r-b.r});
+ const min=Math.min(...D.g.map(t=>t.g)),max=Math.max(...D.g.map(t=>t.g));
+ $('gb').innerHTML=rows.map(t=>`<tr class="tr-team" tabindex="0" data-t="${t.t}" aria-expanded="false"><td class="r">${t.r}</td><td>${logo(t.t)}${esc(t.n)}</td><td class="hide-s">${t.c}</td><td>${rec3(t)}</td><td class="r">${t.pts}</td>
+ <td class="r">${t.o.toFixed(2)}${rk(t.orank)}</td><td class="r">${t.d.toFixed(2)}${rk(t.drank)}</td>
+ <td><span class="bar" style="width:${(8+60*(t.g-min)/(max-min||1)).toFixed(0)}px"></span><span class="gr">${t.g.toFixed(1)}</span></td>
+ <td class="r ${t.wk>=.5?'up':t.wk<=-.5?'down':''}">${fmt(t.wk)}${t.wkr?` <span class="rk">${t.wkr>0?'▲'+t.wkr:'▼'+(-t.wkr)}</span>`:''}</td></tr>`).join('');
+ $('gb').querySelectorAll('tr.tr-team').forEach(tr=>{tr.onclick=()=>openTeam(tr.dataset.t);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTeam(tr.dataset.t)}}});
+}
+function openTeam(t,scroll){
+ const tr=$('gb').querySelector(`tr[data-t="${t}"]`);if(!tr)return;
+ const was=tr.classList.contains('open');
+ $('gb').querySelectorAll('tr.tp-row').forEach(r=>r.remove());$('gb').querySelectorAll('tr.open').forEach(r=>{r.classList.remove('open');r.setAttribute('aria-expanded','false')});
+ $('gscroll').classList.remove('tp-on');
+ if(was){history.replaceState(null,'',location.pathname);return}
+ $('gscroll').classList.add('tp-on');
+ tr.classList.add('open');tr.setAttribute('aria-expanded','true');
+ const row=document.createElement('tr');row.className='tp-row';row.innerHTML=`<td class="tp" colspan="9">${profile(t)}</td>`;tr.after(row);
+ row.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const tb=row.querySelector('#'+b.dataset.all);tb.classList.toggle('all');b.textContent=tb.classList.contains('all')?'Show last 10':'Show every game';tb.querySelectorAll('tr.old').forEach(r=>r.hidden=!tb.classList.contains('all'))});
+ history.replaceState(null,'','#'+t);
+ if(scroll)tr.scrollIntoView({block:'start'});
+}
+const SL={gf:'Goals',ga:'Goals allowed',sf:'Shots',sa:'Shots allowed',shp:'Shooting %',svp:'Save %',ssh:'Shot share %',ppg:'Power-play goals',oppg:'Power-play goals allowed',fo:'Faceoff %',hits:'Hits',blk:'Blocked shots',tk:'Takeaways',gv:'Giveaways',pim:'Penalty minutes'};
+const OFF=['gf','sf','shp','ssh','ppg','fo','tk','gv'],DEF=['ga','sa','svp','oppg','blk','hits','pim'];
+function hs(p){return p.hs?`<img src="${esc(p.hs)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hs0'}))">`:'<span class="hs0"></span>'}
+function profile(t){
+ const T=byT[t],P=TP?.prof?.[t];
+ const head=`<div class="tp-head">${T.lg?`<img class="lg" src="${esc(T.lg)}" alt="">`:''}<h4>${esc(T.n)}</h4><span class="mut">${T.c} · ${T.dv} · No. ${T.r} of 32 · ${rec3(T)} · ${T.pts} pts</span></div>`;
+ const tiles=[['Grade',T.g.toFixed(1),`No. ${T.r}`],['Record',rec3(T),`${T.pts} pts · Home ${T.hr} · Away ${T.ar}`],['Last 10',T.l10,`Streak ${T.st||'–'} · ${T.rw} regulation wins`],
+  ['Offense',T.o.toFixed(2),`goals a game · ${ord(T.orank)}`],['Defense',T.d.toFixed(2),`allowed a game · ${ord(T.drank)}`],['Goal diff',fmt(T.gd,2),'per game'],['Wk chg',fmt(T.wk),`grade, ${D.m.wk_from.slice(5)} to ${D.m.wk_to.slice(5)}`]];
+ if(T.g1)tiles.push(['No. 1 goalie',esc(T.g1.n),`${fmt(T.g1.v,2)} goals saved/game · ${pct(T.g1.sh)} of starts`]);
+ if(P){tiles.push(['Vs model',fmt(P.vs_model),'wins above the model’s odds'],['Schedule',P.sos[0]==null?'–':P.sos[0].toFixed(1),`avg opp grade so far · ${P.sos[1]==null?'–':P.sos[1].toFixed(1)} left`])}
+ let h=head+`<div class="tp-tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>`;
+ if(!P)return `<div class="tp-in">${h}<p class="mut">Profile data is loading or unavailable.</p></div>`;
+ if(P.inj&&P.inj.length){h+=`<h5>Injury report</h5><div class="tw"><table><thead><tr><th>Player</th><th>Status</th><th>Injury</th><th>Back</th><th class="r">Worth</th></tr></thead><tbody>${P.inj.map(i=>`<tr><td>${esc(i.n)}</td><td class="${/out|reserve/i.test(i.st)?'L':''}">${esc(i.st)}</td><td>${esc(i.what||'')}</td><td>${i.ret?new Date(i.ret+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):''}</td><td class="r">${i.g!=null?i.g.toFixed(2)+' goals':'<span class="mut">not a regular</span>'}</td></tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">From ESPN's injury report. Worth = goals a game the player is worth when he sits (points per 60 and usual minutes). Players who haven't played lately are already reflected in the grade.</p>`}
+ const R=P.rot,best=R.players.find(p=>p.id===R.best);
+ if(best)h+=`<div class="tp-best">${hs(best)}<div><span class="tag">Best skater</span><b class="nm">${esc(best.n)}</b><span class="mut">${esc(best.pos)}${best.j?' · #'+esc(best.j):''} · ${best.gp} games · ${best.toi} min a game</span><div>${best.g} G · ${best.a} A · ${best.p} pts · ${fmt(best.pm,0)} +/- · ${best.sog} shots</div></div></div>`;
+ const pr=p=>`<tr><td class="pl">${hs(p)}<span>${esc(p.n)}${p.id===R.best?' <span class="star" title="Best skater">★</span>':''}${!p.last&&p.toi>=12?'<br><span class="out">Out last game</span>':''}</span></td><td>${esc(p.pos)}</td><td class="r">${p.gp}</td><td class="r">${p.g}</td><td class="r">${p.a}</td><td class="r">${p.p}</td><td class="r">${fmt(p.pm,0)}</td><td class="r">${p.sog}</td><td class="r">${p.toi}</td><td class="r">${p.v==null?'':p.v.toFixed(2)}</td></tr>`;
+ const th='<tr><th>Player</th><th>Pos</th><th class="r">GP</th><th class="r">G</th><th class="r">A</th><th class="r">Pts</th><th class="r">+/-</th><th class="r">Shots</th><th class="r">TOI</th><th class="r">Worth</th></tr>';
+ const F=R.players.filter(p=>p.pos!=='D'),Dm=R.players.filter(p=>p.pos==='D');
+ h+=`<h5>Skaters</h5><div class="tw tp-rot"><table><thead>${th}</thead><tbody><tr class="sub"><th colspan="10">Forwards</th></tr>${F.map(pr).join('')}<tr class="sub"><th colspan="10">Defense</th></tr>${Dm.map(pr).join('')}</tbody></table></div>`;
+ h+=`<h5>Goalies</h5><div class="tw tp-rot"><table><thead><tr><th>Goalie</th><th class="r">GP</th><th class="r">Starts</th><th class="r">Save %</th><th class="r">Saved above avg</th><th class="r">Model value</th></tr></thead><tbody>${R.goalies.map(q=>`<tr><td class="pl">${hs(q)}<span>${esc(q.n)}</span></td><td class="r">${q.gp}</td><td class="r">${q.gs}</td><td class="r">${q.sv.toFixed(3).replace(/^0/,'')}</td><td class="r">${fmt(q.gsax)}</td><td class="r">${fmt(q.v,2)}/game</td></tr>`).join('')}</tbody></table></div>
+ <p class="note" style="margin:0">Saved above avg = goals saved compared with a league-average goalie facing the same shots this season. Model value = what the model uses for him in a game (goals a game, weighted to recent games and pulled toward average until he has a big sample).</p>`;
+ const st=k=>{const v=P.stats[k];if(!v)return'';const d=['shp','svp','ssh','fo'].includes(k)?1:2;return `<tr><td>${SL[k]}</td><td class="r">${v[0].toFixed(d)}</td><td class="r">${rk(v[1])}</td></tr>`};
+ h+=`<div class="tp-cols"><div><h5>Offense</h5><div class="tw"><table><tbody>${OFF.map(st).join('')}</tbody></table></div></div><div><h5>Defense</h5><div class="tw"><table><tbody>${DEF.map(st).join('')}</tbody></table></div></div></div>`;
+ h+=`<p class="note" style="margin:0">Per-game season stats from NHL box scores; rank out of 32 (green = top 8, red = bottom 8; on defense 1st = allows the least).</p>`;
+ const res=[...P.res].reverse();
+ const rr=(x,i)=>`<tr class="${i>=10?'old':''}" ${i>=10?'hidden':''}><td>${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="${x.r==='W'?'W':'L'}">${x.r} ${x.s}${esc(x.x)}</td><td class="r">${x.p==null?'':pct(x.p)}</td><td class="r">${x.xg?x.xg[0].toFixed(1)+'–'+x.xg[1].toFixed(1):''}</td></tr>`;
+ const nx=P.next.map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="r">${pct(x.p)}</td><td class="r">${odd(amer(x.p))}</td><td class="r">${x.xg[0].toFixed(1)}–${x.xg[1].toFixed(1)}</td></tr>`).join('');
+ h+=`<div class="tp-cols"><div><h5>Results</h5><div class="tw"><table id="res-${t}"><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th class="r">Model win</th><th class="r">Exp. score</th></tr></thead><tbody>${res.map(rr).join('')}</tbody></table></div>${res.length>10?`<p><button type="button" data-all="res-${t}">Show every game</button></p>`:''}</div>
+ <div><h5>Next games</h5><div class="tw"><table><thead><tr><th>Date</th><th>Opponent</th><th class="r">Win</th><th class="r">Fair ML</th><th class="r">Exp. score</th></tr></thead><tbody>${nx||'<tr><td colspan="5" class="mut">None scheduled</td></tr>'}</tbody></table></div>
+ <p class="note">Model win = the model's chance for ${esc(T.sn)} going into that game (ratings frozen that morning, with the goalies who started). Exp. score = ${esc(T.sn)} first.</p></div></div>`;
+ return `<div class="tp-in">${h}</div>`;
+}
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function renderHow(){
+ const M=D.m,P=M.params,S=M.bt?.seasons||[];
+ const rows=S.map(s=>`${s.season}${s.blind?' (blind)':''}: picks the winner ${pct(s.pick)}, log loss ${s.ll.toFixed(3)} (a coin flip is 0.693), misses the final total by ${s.tmae.toFixed(2)} goals`).join('; ');
+ $('how').innerHTML=[
+ `<li><b>Ratings.</b> Each team's offense and defense in goals a game, adjusted for opponents and home ice, solved fresh from every game so far, recent games counting more (a game ${Math.round(P.HALF)} days old counts half). Results are a ${Math.round((1-P.ALPHA)*100)}/${Math.round(P.ALPHA*100)} blend of real goals and shot-based goals (shots × league shooting %), because shots carry over from game to game better than goals. Shootout goals don't count.</li>`,
+ `<li><b>Goalies.</b> Taken out of the team ratings and rated on their own: saves above a league-average goalie (${(M.lsv*100).toFixed(1)}% this season) per shot, weighted to recent games and pulled toward average until a goalie has a big sample. Each game uses ESPN's probable starter when listed; otherwise the team's mix of recent starters (the No. 1 usually sits the second night of a back-to-back).</li>`,
+ `<li><b>Preseason start.</b> Each team starts from ${Math.round(P.REG*100)}% of last season's final rating, worth about ${P.LAM} games; real games take over quickly.</li>`,
+ `<li><b>Home ice.</b> Fitted from this season's results: ${M.hca.toFixed(2)} goals (home teams won 52–56% the last three seasons, and the edge has been shrinking).</li>`,
+ `<li><b>Back-to-backs.</b> The second night of a back-to-back costs ${M.b2b} goals (backtest: better in all four seasons, with the real starting goalies already counted).</li>`,
+ `<li><b>Injuries.</b> Grades are full strength: each past game adds back the regulars (${'14'}+ minutes, in the team's last 10 games) who didn't play, each worth (usual minutes ÷ 60) × (points per 60 above replacement) ÷ 2.7 goals. Upcoming lines take off the skaters on ESPN's injury report: Out, injured reserve or suspended = 100%, Day-To-Day 50% for the next game. Backtest (knowing who sat): log loss 0.6643 → 0.6636 on the tuning seasons, 0.6714 either way on the blind ones.</li>`,
+ `<li><b>Win chance and totals.</b> Each side's goals in regulation are Poisson around its expected goals; ties (about ${Math.round(M.ot*100)}% of games) go to overtime/shootout, nearer a coin flip. Totals count the extra overtime/shootout goal.</li>`,
+ `<li><b>Grade.</b> 50 + 10 × goals a game better than an average team with an average goalie on neutral ice.</li>`,
+ `<li><b>Wk chg.</b> Grade change from Monday noon to Monday noon (${M.wk_from} to ${M.wk_to}); the arrow is the rank move.</li>`,
+ `<li><b>Backtest</b> (walk-forward: ratings frozen the morning of each game, real starting goalies; settings tuned on 2023-24 and 2024-25). ${rows}. Win chances are well calibrated (if anything a little cautious).</li>`,
+ `<li><b>Not in it:</b> EA NHL video-game ratings (the NBA model uses 2K; no free EA NHL ratings file yet), travel, line changes.</li>`].join('');
+}
+boot().catch(e=>{$('asof').textContent='Could not load the grades: '+e.message});
+</script>
+</body></html>

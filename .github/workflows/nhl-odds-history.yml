@@ -1,0 +1,35 @@
+name: NHL odds history (one-off, for grading potential bets)
+# Aidan, Dec 14 2026: NHL done like NBA, which graded potential bets against past sportsbook lines.
+# Pulls DraftKings opening/closing moneylines and totals from ESPN's free feeds for every finished regular-season game of
+# 2023-24 to this season, then works out which bet types (if any) beat the books (tools/nhl_grade_rules.py).
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nhl-odds-history.yml']
+permissions:
+  contents: write
+jobs:
+  odds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow
+      - name: Pull lines and grade
+        run: |
+          mkdir -p nhl-data/lines
+          B=https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl/schedules/parquet
+          for S in 2024 2025 2026 2027; do
+            curl -sfL -o /tmp/s$S.parquet "$B/nhl_schedule_$S.parquet"
+            python3 tools/nhl_espn.py hist /tmp/s$S.parquet nhl-data/lines/hist_$S.csv || echo "season $S failed"
+          done
+          rm -f nhl-data/rules.json
+          python3 tools/nhl_grade_rules.py nhl-data || echo "grading failed"
+      - name: Commit
+        run: |
+          git config user.name "nhl-grades-bot"; git config user.email "actions@users.noreply.github.com"
+          git add nhl-data
+          git diff --cached --quiet && exit 0
+          git commit -qm "NHL odds history + bet grading"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

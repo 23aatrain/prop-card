@@ -33,6 +33,10 @@
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },
       { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' },
       { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' } ] },
+    { id: 'nhl', label: 'NHL', icon: '\ud83c\udfd2', pages: [
+      { href: 'nhl-grades.html', label: 'Team grades', desc: 'Model grades, goalies, upcoming games and team profiles' },
+      { href: 'nhl-sim.html', label: 'Playoff sim', desc: 'Division seeds, wild cards and Cup odds from the model' },
+      { href: 'nhl-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc.html#edge', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },

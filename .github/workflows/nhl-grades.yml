@@ -1,0 +1,53 @@
+name: NHL team grades + playoff sim (daily)
+# Aidan, Dec 14 2026: "look into what we did for NBA and do the same for NHL".
+# Builds nhl-data/grades.json + profiles.json (tools/nhl_build.py) for nhl-grades.html / nhl-bets.html and nhl-data/sim.json
+# (tools/nhl_sim.py) for nhl-sim.html, from the free fastRhockey NHL dataset plus ESPN's free lines, probable goalies and injuries.
+on:
+  schedule:
+    - cron: '20 9 * 10,11,12,1,2,3,4 *'    # 4:20 AM ET, after the night's games are in
+    - cron: '50 16 * 10,11,12,1,2,3,4 *'   # 11:50 AM ET
+    - cron: '5 20 * 10,11,12,1,2,3,4 *'    # 3:05 PM ET (morning skate news, probable goalies)
+    - cron: '5 22 * 10,11,12,1,2,3,4 *'    # 5:05 PM ET
+    - cron: '35 23 * 10,11,12,1,2,3,4 *'   # 6:35 PM ET, confirmed starters before 7 PM puck drops
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/nhl_model.py', 'tools/nhl_build.py', 'tools/nhl_sim.py', 'tools/nhl_inj.py', 'tools/nhl_espn.py', 'tools/nhl_grade_rules.py', '.github/workflows/nhl-grades.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nhl-grades
+  cancel-in-progress: false
+jobs:
+  grades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow
+      - name: Download data and build
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -ge 9 ]; then S=$((Y+1)); else S=$Y; fi
+          B=https://raw.githubusercontent.com/sportsdataverse/fastRhockey-nhl-data/main/nhl
+          mkdir -p /tmp/nhl
+          for Z in $S $((S-1)); do
+            curl -sfL -o /tmp/nhl/nhl_schedule_$Z.parquet "$B/schedules/parquet/nhl_schedule_$Z.parquet"
+            for T in linescore team_box goalie_box skater_box scoring; do curl -sfL -o /tmp/nhl/${T}_$Z.parquet "$B/$T/parquet/${T}_$Z.parquet"; done
+          done
+          # ESPN injury report (free); without it the lines fall back to who missed last game
+          INJ=""
+          if python3 tools/nhl_espn.py injuries nhl-data/injuries; then INJ=nhl-data/injuries/latest.json; else echo "No injury report"; fi
+          # current lines (DraftKings first) and probable goalies
+          python3 tools/nhl_espn.py now /tmp/nhl/nhl_schedule_$S.parquet nhl-data || echo "No current lines"
+          # which bet types earn a grade, once the past lines are in (nhl-odds-history.yml)
+          if ls nhl-data/lines/hist_*.csv >/dev/null 2>&1 && [ ! -f nhl-data/rules.json ]; then python3 tools/nhl_grade_rules.py nhl-data || echo "Grading check failed"; fi
+          python3 tools/nhl_build.py /tmp/nhl $S nhl-data $INJ
+          python3 tools/nhl_sim.py nhl-data 20000
+      - name: Commit
+        run: |
+          git config user.name "nhl-grades-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A nhl-data
+          git diff --cached --quiet && exit 0
+          git commit -qm "NHL grades + playoff sim $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

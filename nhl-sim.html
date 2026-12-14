@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NHL Playoff Simulator</title>
+<!-- NHL Playoff Simulator (Aidan, Dec 14 2026: "look into what we did for NBA and do the same for NHL"), built like the NBA one:
+     data from nhl-data/sim.json (tools/nhl_sim.py), rebuilt with NHL Team Grades by .github/workflows/nhl-grades.yml. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--bg:#0c0d1c;--panel:#1a1b33;--ink:#f4f6fb;--mute:#9aa3b8;--line:#2c2e52;--acc:#ff8a3d;--gold:#ffc24b;--win:rgba(255,138,61,.13);color-scheme:dark}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f1f2f8;--panel:#fff;--ink:#12132a;--mute:#565d74;--line:#d9dcea;--acc:#c2410c;--gold:#8a5a00;--win:#fdeee4;color-scheme:light}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--acc) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg);padding:20px max(14px,env(safe-area-inset-right,0px)) 48px max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1072px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+h1{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;letter-spacing:.02em;margin:4px 0 8px}
+h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:24px;text-transform:uppercase;letter-spacing:.03em;color:var(--acc);margin:0}
+.eyebrow{font-family:"Barlow Condensed",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.lede,.note{color:var(--mute);max-width:78ch;margin:6px 0 0}.note{font-size:13.5px}
+section{display:flex;flex-direction:column;gap:10px}
+.back{font:600 14px Barlow,sans-serif;color:var(--acc);text-decoration:none}.back:hover{text-decoration:underline}
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:-6px;flex:none}
+/* title odds */
+.odds{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.od{display:grid;grid-template-columns:22px minmax(0,1fr) 54px;gap:8px;align-items:center;font-variant-numeric:tabular-nums}
+.od .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden;grid-column:2/3}.od .tr i{display:block;height:100%;background:var(--acc)}
+.od .nm{grid-column:2/3;font-weight:600;font-size:14.5px;margin-bottom:-4px}.od b{grid-row:1/3;grid-column:3;text-align:right;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:22px}
+.od .lg{grid-row:1/3}
+/* bracket */
+.bk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.cf{display:grid;grid-template-columns:repeat(3,minmax(220px,1fr));gap:14px;min-width:700px}
+.cf+.cf{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line)}
+.col{display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.ch{font:700 20px "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--acc);margin-bottom:8px}
+.gl{font:600 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.gm{display:flex;flex-direction:column;gap:3px}
+.tm{display:grid;grid-template-columns:20px 22px minmax(0,1fr) auto;align-items:center;gap:7px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;font-variant-numeric:tabular-nums;font-size:14.5px}
+.tm.w{background:var(--win);border-color:var(--acc);font-weight:600}
+.sd{font:700 14px "Barlow Condensed",sans-serif;color:var(--gold);text-align:center}
+.pc{color:var(--mute);font-size:12.5px}
+.ln{font-size:12px;color:var(--mute);padding:1px 2px 0;font-variant-numeric:tabular-nums}
+.fin{max-width:380px;margin-top:18px;padding-top:14px;border-top:3px solid var(--gold)}
+.champ{margin-top:8px;font-size:13px;color:var(--mute)}.champ b{font:400 28px "Bebas Neue",Impact,sans-serif;color:var(--ink);letter-spacing:.02em}
+/* tables */
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{font:600 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 9px;border-top:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+tr.cut td{border-top:2px solid var(--acc)}
+.bar{display:inline-block;width:40px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--acc) calc(var(--v)*1%),var(--line) 0)}
+.sdist{display:inline-flex;gap:1px;vertical-align:middle}.sdist i{width:7px;height:16px;border-radius:1px;background:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.sw{font-size:13px;color:var(--mute)}
+:is(a,button):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}td,th{padding:6px 6px}.hide-s{display:none}}
+</style>
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+<a class="back" href="nhl-grades.html">← NHL Team Grades</a>
+<header>
+<div class="eyebrow" id="eb">NHL playoffs</div>
+<h1>NHL Playoff Simulator</h1>
+<p class="lede" id="lede">Loading…</p>
+</header>
+<section><h2>Stanley Cup odds</h2><div class="odds" id="odds"></div></section>
+<section><h2>Projected bracket</h2><div class="bk" id="bk"></div>
+<p class="note">Seeds: top three in each division plus two wild cards per conference, from each team's average points in the simulation. The division winner with more points plays the second wild card. Highlighted = the model's favorite in each series (the higher seed's chance to win it is shown). Home ice goes to the team with more points.</p></section>
+<section><h2>Full simulation</h2>
+<div class="tabs" role="group" aria-label="Conference"><button type="button" data-c="East" aria-pressed="true">East</button><button type="button" data-c="West" aria-pressed="false">West</button></div>
+<div class="tw"><table><thead><tr><th class="n">Proj pts</th><th>Team</th><th class="n">Grade</th><th class="n">Now</th><th class="n hide-s">Range</th><th class="n">Div</th><th class="n">Wild card</th><th class="n">Playoffs</th><th class="n">2nd rd</th><th class="n">Conf F</th><th class="n">Final</th><th class="n">Cup</th></tr></thead><tbody id="ft"></tbody></table></div>
+<p class="note" id="ftn"></p></section>
+<section><h2>Biggest games this week</h2><div class="tw"><table><thead><tr><th>Day</th><th>Game</th><th class="n">Home wins</th><th>What's at stake</th></tr></thead><tbody id="big"></tbody></table></div>
+<p class="note">How much winning instead of losing moves each team's playoff chances, in percentage points. Ranked by the total swing.</p></section>
+<section><h2>How it works</h2><ul class="note" id="how" style="padding-left:1.2em"></ul></section>
+</div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const pc=x=>x<=0?'–':x<.005?'<1%':x>.995&&x<1?'>99%':Math.round(x*100)+'%';
+let S,T={},conf='East';
+const lg=t=>T[t]?.lg?`<img class="lg" src="${esc(T[t].lg)}" alt="" loading="lazy">`:'';
+const nm=t=>esc(T[t]?.sn||t);
+async function boot(){
+ S=await fetch('nhl-data/sim.json?'+Date.now()).then(r=>r.json());
+ S.teams.forEach(t=>T[t.t]=t);
+ const y=(()=>{const d=new Date();const y=d.getMonth()>=8?d.getFullYear():d.getFullYear()-1;return `${y}-${String((y+1)%100).padStart(2,'0')}`})();
+ document.querySelector('h1').textContent=`${y} NHL Playoff Simulator`;document.title=`${y} NHL Playoff Simulator`;
+ $('eb').textContent=`NHL playoffs · updated ${S.updated}`;
+ $('lede').textContent=`The ${S.left} regular-season games left and the playoffs, played out ${S.n.toLocaleString()} times from the NHL Team Grades model. Rebuilt every time the grades refresh.`;
+ const top=S.teams.filter(t=>t.ch>=.005).slice(0,12),mx=top[0]?.ch||1;
+ $('odds').innerHTML=top.map(t=>`<div class="od">${lg(t.t)}<span class="nm">${esc(t.n)}</span><b>${pc(t.ch)}</b><span class="tr"><i style="width:${(100*t.ch/mx).toFixed(0)}%"></i></span></div>`).join('');
+ bracket();table();big();how();
+ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{conf=b.dataset.c;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));table()});
+}
+function tm(t,tag,w,pct){return `<div class="tm ${w?'w':''}"><span class="sd">${tag??''}</span>${lg(t)||'<span></span>'}<span>${nm(t)}</span><span class="pc">${pct??''}</span></div>`}
+function mu(b,tag,label){return `<div class="gm"><span class="gl">${label}</span>${tm(b.hi,tag[b.hi],b.w===b.hi,pc(b.p))}${tm(b.lo,tag[b.lo],b.w===b.lo,pc(1-b.p))}</div>`}
+function bracket(){
+ let h='';
+ [['East',0,['A','M']],['West',1,['C','P']]].forEach(([c,ci])=>{
+  const P=S.pseeds[c],tag={};
+  P.br.forEach(br=>{const d=T[br[0]].dv[0];tag[br[0]]=d+'1';tag[br[2]]=d+'2';tag[br[3]]=d+'3'});P.wc.forEach((t,i)=>tag[t]='WC'+(i+1));
+  const B=S.bracket.filter(b=>b.c===ci),r1=B.filter(b=>b.rd==='r1'),r2=B.filter(b=>b.rd==='r2'),cf=B.filter(b=>b.rd==='cf');
+  h+=`<div class="cf"><div class="col"><div class="ch">${c}</div>${r1.map(b=>mu(b,tag,'First round')).join('')}</div><div class="col">${r2.map(b=>mu(b,tag,'Second round')).join('')}</div><div class="col">${mu(cf[0],tag,'Conference final')}</div></div>`;
+ });
+ const f=S.bracket.find(b=>b.rd==='f');
+ h+=`<div class="fin">${mu(f,{},'Stanley Cup Final')}<div class="champ">Projected champion<br><b>${lg(f.w)} ${esc(T[f.w]?.n)}</b></div></div>`;
+ $('bk').innerHTML=h;
+}
+function table(){
+ const rows=S.teams.filter(t=>t.c===conf).sort((a,b)=>b.pp-a.pp);
+ $('ft').innerHTML=rows.map((t,i)=>`<tr class="${i===8?'cut':''}"><td class="n">${Math.round(t.pp)}</td><td>${lg(t.t)} ${esc(t.n)}</td><td class="n">${t.g.toFixed(1)}</td><td class="n">${t.w}-${t.l}-${t.otl} · ${t.pts}</td><td class="n hide-s">${t.p10}–${t.p90}</td>${[t.div,t.wc,t.po,t.r2,t.cf,t.f,t.ch].map(v=>`<td class="n">${pc(v)}</td>`).join('')}</tr>`).join('');
+ $('ftn').textContent=`${S.n.toLocaleString()} runs. Proj pts = average final points; Range = 10th to 90th percentile. Div = wins the division. Wild card = gets in as a wild card. The line under the 8th team is a rough cut (the real cut is top 3 per division plus 2 wild cards).`;
+}
+function big(){
+ $('big').innerHTML=S.big.map(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+  const st=g.sides.map(s=>`${lg(s.t)}${nm(s.t)}: playoffs ±${Math.round(s.po*100)}`).join('<br>');
+  return `<tr><td>${d}</td><td>${lg(g.a)}${nm(g.a)} @ ${lg(g.h)}${nm(g.h)}</td><td class="n">${pc(g.ph)}</td><td class="sw">${st}</td></tr>`}).join('')||'<tr><td colspan="4" class="note">No close-to-the-line games this week.</td></tr>';
+}
+function how(){
+ $('how').innerHTML=[
+ `Every regular-season game left is played out from the model's expected goals for each side (grades + ${S.hca.toFixed(2)} goals home ice, back-to-backs, and for the next two weeks injuries and each team's expected starting goalie). Regulation goals are drawn for each team; a tie after 60 minutes goes to overtime or a shootout (about ${Math.round(S.ot*100)}% of games, as in recent seasons): the winner gets 2 points and the loser 1.`,
+ `Each run also moves every team's strength up or down by a random amount (spread ${S.tau} goals a game) for the rest of the season. In 2023-24 to 2025-26, mid-December ratings missed teams' rest-of-season level by 0.25 to 0.32 goals a game (trades, injuries, goalies), so a fixed rating would make the odds too sure of themselves.`,
+ `Standings: points, then regulation wins, regulation + overtime wins, total wins, goal differential, then a coin flip (head-to-head isn't modeled).`,
+ `Playoffs: top three in each division plus two wild cards per conference. The division winner with more points plays the second wild card; 2 plays 3 in each division. Best of seven, 2-2-1-1-1, home ice to the team with more points; playoff overtime is played to a finish.`,
+ `Grades come from the NHL Team Grades page; see How it works on Potential bets for the backtest.`].map(x=>`<li>${x}</li>`).join('');
+}
+boot().catch(e=>{$('lede').textContent='Could not load the simulation: '+e.message});
+</script>
+</body></html>

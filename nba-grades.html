@@ -57,6 +57,11 @@ button:hover{border-color:var(--or)}
 .gc .ln{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:20px;text-align:right}
 .gc .meta{grid-column:1/-1;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
 .gc .inj{grid-column:1/-1;font-size:12.5px;color:var(--bad);line-height:1.35}.gc .inj span{color:var(--mut)}
+.gc .mkt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--sub)}.gc .mkt i{font-style:normal;color:var(--mut)}
+.gc .bet{grid-column:1/-1;display:flex;gap:10px;align-items:center;border:1px solid var(--good);border-radius:8px;padding:5px 9px;font-size:14px;font-weight:600}
+.gc .bet b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;color:var(--good)}.gc .bet.gB{border-color:var(--or)}.gc .bet.gB b{color:var(--or)}.gc .bet small{font-weight:400;color:var(--mut)}
+.rec{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 12px}.rec b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px}
+.W{color:var(--good);font-weight:700}.L{color:var(--bad);font-weight:700}
 .wp{height:6px;border-radius:3px;background:var(--line);overflow:hidden;grid-column:1/-1}.wp i{display:block;height:100%;background:var(--or)}
 /* team profiles */
 tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
@@ -110,6 +115,10 @@ html[data-view=bets] #slate{padding-top:8px}
 <p class="mut" id="injsrc"></p>
 <div id="ub"></div>
 <p><button id="more" type="button">Show the next 10 days</button></p>
+<h2 style="margin-top:26px">Graded bets</h2>
+<p class="mut" id="grnote"></p>
+<div class="rec" id="rec"></div>
+<div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Grade</th><th class="r">Logged at</th><th class="r">Close</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="bl"></tbody></table></div>
 </div></section>
 
 <section class="band" id="grades" style="padding-top:0"><div class="wrap">
@@ -152,6 +161,7 @@ async function boot(){
  const nx=D.up[0];$('aw').value=nx?nx.a:D.g[1].t;$('hm').value=nx?nx.h:D.g[0].t;
  ['aw','hm','neu'].forEach(i=>$(i).addEventListener('change',board));board();
  if(M.inj)$('injsrc').textContent=M.inj.src==='ESPN injury report'?`Injuries: ESPN injury report, ${M.inj.updated}. Number after each player = points he's worth to the spread (from his 2K rating and usual minutes).`:'Injuries: ESPN\u2019s report wasn\u2019t available, so regulars who sat out their team\u2019s last game count as out for its next game.';
+ fetch('nba-data/bets.json?'+Date.now()).then(r=>r.json()).then(renderBets).catch(()=>renderBets([]));
  renderSlate();$('more').onclick=()=>{showDays=showDays===3?10:3;$('more').textContent=showDays===3?'Show the next 10 days':'Show fewer days';renderSlate()};
  $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to} (Monday noon to Monday noon)`;
  document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
@@ -181,14 +191,37 @@ function card(g){
  return `<div class="gc"><span class="tm">${logo(g.a)}${esc(a.sn)}<small>${a.w}-${a.l}</small></span><span class="ln">${g.sp<0?'−'+half(-g.sp).toFixed(1):''}</span>
  <span class="tm">${g.neu?'':'@ '}${logo(g.h)}${esc(h.sn)}<small>${h.w}-${h.l}</small></span><span class="ln">${g.sp>0?'−'+half(g.sp).toFixed(1):g.sp===0?'Pick':''}</span>
  <div class="wp" title="${esc(h.sn)} win chance"><i style="width:${(g.ph*100).toFixed(0)}%"></i></div>
- ${injTxt(g)}
+ ${injTxt(g)}${mkTxt(g)}
  <div class="meta"><span>${g.live?'<b style="color:var(--bad)">LIVE</b> ':''}${tm}${g.note?' · '+esc(g.note):''}${g.neu?' · neutral':''}</span><span>O/U ${half(g.tot).toFixed(1)} · ${esc(h.sn)} ${pct(g.ph)}</span></div></div>`;
+}
+const odd=o=>o==null?'':(o>0?'+':'')+Math.round(o);
+const sgn=v=>v===0?'PK':(v>0?'+':'−')+Math.abs(v).toFixed(1);
+function betLine(b,g){const T=b.side==='home'?byT[g.h]:b.side==='away'?byT[g.a]:null;
+ return b.k==='spread'?`${esc(T.sn)} ${sgn(b.line)}`:`${b.side==='over'?'Over':'Under'} ${b.line.toFixed(1)}`}
+function mkTxt(g){
+ if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
+ const M=g.mk,fav=M.sp<0?byT[g.h].sn:byT[g.a].sn;
+ let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${M.sp===0?'PK':esc(fav)+' −'+Math.abs(M.sp).toFixed(1)} · O/U ${M.tot==null?'–':M.tot.toFixed(1)}${M.sp_open!=null&&M.sp_open!==M.sp?` <i>(opened ${M.sp_open<0?esc(byT[g.h].sn):esc(byT[g.a].sn)} −${Math.abs(M.sp_open).toFixed(1)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(byT[g.h].sn):esc(byT[g.a].sn)} by ${Math.abs(M.edge).toFixed(1)}${M.tedge!=null?` · total ${M.tedge>0?'over':'under'} by ${Math.abs(M.tedge).toFixed(1)}`:''}</span></div>`;
+ if(g.bets&&g.bets.length)h+=g.bets.map(b=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · ${b.g==='A'?'1 unit':'½ unit'}<br><small>Edge ${b.edge.toFixed(1)} pts · playable to ${b.k==='spread'?sgn(b.worst):(b.side==='over'?'Over ':'Under ')+b.worst.toFixed(1)}</small></span></div>`).join('');
+ return h;
 }
 function injTxt(g){
  const f=(t,L)=>L&&L.length?`${esc(byT[t].sn)}: ${L.slice(0,4).map(w=>`${esc(w.n)} <span>(${esc(w.st)}${w.p<1?' '+Math.round(w.p*100)+'%':''}, ${w.pts.toFixed(1)})</span>`).join(', ')}`:'';
  const a=f(g.a,g.ia),h=f(g.h,g.ih);if(!a&&!h)return '';
  const d=g.sp-(g.sp0??g.sp);
  return `<div class="inj">${[a,h].filter(Boolean).join('<br>')}${Math.abs(d)>=.5?`<br><span>Full strength: ${g.sp0===0?'Pick':(g.sp0>0?esc(byT[g.h].sn):esc(byT[g.a].sn))+' −'+half(Math.abs(g.sp0)).toFixed(1)}</span>`:''}</div>`;
+}
+function renderBets(B){
+ const R=D.m.rules||{spread_a:6,total_a:9,under_b:4};
+ $('grnote').innerHTML=`Graded from the backtest against DraftKings' <b>opening</b> lines (2023-24 to this season): <b>A</b> = spread ${R.spread_a}+ pts off the line (62% won, 308 games) or total ${R.total_a}+ off (63%, 232); <b>B</b> = model ${R.under_b}+ pts under the total (56%, 479). A = 1 unit, B = ½. Against closing lines none of these won, so the edge is in betting early: each bet is logged at the line when it first earns a grade, and "playable to" is the worst line that still keeps the grade. Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`;
+ const done=B.filter(b=>b.res),u=done.reduce((a,b)=>a+b.pl,0),risk=done.reduce((a,b)=>a+b.u,0);
+ const rec=g=>{const x=done.filter(b=>!g||b.g===g);return `${x.filter(b=>b.res==='W').length}-${x.filter(b=>b.res==='L').length}${x.some(b=>b.res==='P')?'-'+x.filter(b=>b.res==='P').length:''}`};
+ const clv=B.filter(b=>b.close!=null&&b.line!=null).map(b=>b.k==='spread'?b.line-b.close:(b.side==='over'?b.close-b.line:b.line-b.close));
+ $('rec').innerHTML=[['Record',rec()],['A',rec('A')],['B',rec('B')],['Units',(u>=0?'+':'')+u.toFixed(2)],['ROI',risk?(100*u/risk).toFixed(1)+'%':'–'],['Avg CLV',clv.length?(clv.reduce((a,b)=>a+b,0)/clv.length).toFixed(2)+' pts':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ const nm=t=>esc(byT[t]?.sn||t);
+ $('bl').innerHTML=[...B].reverse().map(b=>{const bet=b.k==='spread'?`${nm(b.side==='home'?b.h:b.a)} ${sgn(b.line)}`:`${b.side==='over'?'Over':'Under'} ${b.line.toFixed(1)}`;
+  const cl=b.close==null?'':b.k==='spread'?sgn(b.close):b.close.toFixed(1);
+  return `<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>${bet}</b> ${odd(b.odds)}</td><td class="r">${b.g}</td><td class="r">${b.k==='spread'?sgn(b.line):b.line.toFixed(1)}</td><td class="r">${cl}</td><td>${b.res?`<span class="${b.res}">${b.res}</span> ${esc(b.score||'')}`:'<span class="mut">Pending</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No graded bets yet. They appear here once a game earns a grade.</td></tr>';
 }
 function rk(n){return `<span class="rk ${n<=8?'t':n>=23?'b':''}">${n}</span>`}
 function renderGrades(){
@@ -253,7 +286,9 @@ function renderHow(){
  $('how').innerHTML=[
  `<li><b>Ratings.</b> Tempo-free, like the CBB model: each team's offense and defense in points per 100 possessions, adjusted for opponents and home court, plus a pace rating. Solved fresh from every regular-season game so far (NBA Cup games included), with recent games counting more (a game ${Math.round(P.HALF)} days old counts half).</li>`,
  `<li><b>Preseason start.</b> Each team starts from ${Math.round(P.REG*100)}% of last season's final rating, worth about ${P.LAM} games; real games take over quickly.</li>`,
- `<li><b>Home court.</b> Fitted from this season's results: ${M.hca.toFixed(1)} points. Neutral-site games (Cup final, international games) get none.</li>`,
+ `<li><b>Home court.</b> Fitted from this season's results: ${M.hca.toFixed(1)} points (starting point lowered to 1.6 on Dec 14 2026: home teams won by only 1.2–1.7 a game the last three seasons). One number for every team: each team's own home edge didn't carry over from one season to the next (season-to-season correlation about 0.05), altitude included. Neutral-site games get none.</li>`,
+ `<li><b>Back-to-backs.</b> A team on the second night of a back-to-back gives up ${M.b2b??2.5} points, in the ratings fit and in upcoming lines. In the backtest a home team on a back-to-back against a rested visitor ran 3.3 points under the model and a visitor on one 1.9 over; adding it cut the average miss in all four seasons.</li>`,
+ `<li><b>Grades.</b> Against DraftKings' opening lines, 2023-24 to this season (3,958 games): model 6+ off the spread won 62.3% (+19% at -110), 9+ off the total 62.9%, 4+ under the total 56.4%; smaller edges and overs under 9 points were near 50%. Lines moved toward the model before tip (2.7 points on 6+ spread edges, 2.3–2.5 on 4+ total edges), and against closing lines the same rules lost: bet early or skip. Totals: the model misses the final total by 14.8 points vs 14.7 for the opener and 14.3 for the close, with no lean to overs or unders overall.</li>`,
  `<li><b>Grade.</b> 50 + points better than an average team on a neutral floor at league-average pace. A spread = grade gap + home court (adjusted for the two teams' pace); a total = both teams' projected points per 100 × projected possessions. Win chance comes from the spread, with results spread about ${M.sig} points around it.</li>`,
  `<li><b>Wk chg.</b> Grade change from Monday noon to Monday noon (${M.wk_from} to ${M.wk_to}), fixed all week like the CBB column; the arrow is the rank move.</li>`,
  `<li><b>Backtest</b> (walk-forward: ratings frozen the morning of each game, as the page uses them; settings tuned on 2023-24 and 2024-25). ${rows}.</li>`,

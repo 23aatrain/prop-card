@@ -13,7 +13,7 @@ import numpy as np, pandas as pd
 # Tuned settings (tools/nba_backtest.py). HALF = recency half-life in days, LAM = prior strength in game-equivalents,
 # REG = share of last season's rating carried into the new season, LAMP / REGP the same for pace.
 SIG = 14.0   # spread of results around the model margin (backtest sd 14.1-14.6): win chance = Phi(margin / SIG)
-P = dict(HALF=60.0, LAM=8.0, REG=0.8, LAMP=8.0, REGP=0.7, HPRI=2.4, LAMH=200.0)
+P = dict(HALF=60.0, LAM=8.0, REG=0.8, LAMP=8.0, REGP=0.7, HPRI=1.6, LAMH=200.0)   # HPRI lowered Dec 14 2026: home teams won by 1.2-1.7 a game the last 3 seasons
 
 
 def load_games(team_box_path):
@@ -104,3 +104,18 @@ def predict(rat, ti, h, a, neutral=False):
 def grades(rat):
     """Grade = 50 + net points per game vs an average team, neutral floor, league-average pace."""
     return 50 + (rat['O'] + rat['D']) * rat['lgp'] / 100
+
+
+B2B = 2.5   # points a team loses on the second night of a back-to-back (backtest 2023-24 to this season: home on a b2b vs rested
+            # visitor ran 3.3 pts under the model, visitor on a b2b 1.9 over; 2.5 cut the average miss in all four seasons)
+
+
+def b2b_flags(sched):
+    """sched: frame with gid, dt (any tz), home, away. Returns {(gid, team): 1} for teams playing on consecutive days."""
+    out, last = {}, {}
+    for x in sched.sort_values('dt').itertuples():
+        d = x.dt.tz_convert('America/New_York').date() if x.dt.tzinfo else x.dt.date()
+        for t in (x.home, x.away):
+            if t in last and (d - last[t]).days == 1: out[(x.gid, t)] = 1
+            last[t] = d
+    return out

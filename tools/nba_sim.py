@@ -40,6 +40,11 @@ CONFN = ['East', 'West']
 g, g0 = M.load_games(TB), M.load_games(TB0)
 IJ = NI.Injuries(PB, INJ) if PB else None
 if IJ: g = IJ.past(g)   # full-strength ratings (Dec 14 2026)
+_sb = pd.read_parquet(SCH)
+B2BF = M.b2b_flags(pd.DataFrame({'gid': _sb.id.astype(int), 'dt': pd.to_datetime(_sb.date, utc=True), 'home': _sb.home_abbreviation, 'away': _sb.away_abbreviation}))
+if 'ah' not in g: g['ah'] = 0.0; g['aa'] = 0.0
+g['ah'] = g.ah + M.B2B * np.array([B2BF.get((i, t), 0) for i, t in zip(g.gid, g.home)])
+g['aa'] = g.aa + M.B2B * np.array([B2BF.get((i, t), 0) for i, t in zip(g.gid, g.away)])
 T0 = sorted(set(g0.home) | set(g0.away))
 PRIOR = M.season_prior(M.solve(g0[g0.stype == 2], T0, g0.dt.max() + pd.Timedelta(days=1), None, {**M.P, 'HALF': 1e9}), T0, TEAMS)
 now = pd.Timestamp.now(tz=ET)
@@ -82,6 +87,8 @@ if IJ:
             n = nth.get(t, 0); nth[t] = n + 1
             adj.append(IJ.upcoming(t, days, n, today)[0] if days <= 14 else 0.0)
         base[k] -= adj[0] - adj[1]; INJ_GAMES += (adj[0] + adj[1]) > 0
+for k, x in enumerate(left.itertuples()):   # back-to-backs for every game left
+    base[k] -= M.B2B * (B2BF.get((int(x.id), x.home_abbreviation), 0) - B2BF.get((int(x.id), x.away_abbreviation), 0))
 
 # ---- regular season, vectorized over runs ----
 noise = rng.normal(0, TAU, (N, T))

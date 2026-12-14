@@ -6,7 +6,7 @@ Files come from the open hoopR dataset (https://github.com/sportsdataverse/hoopR
 Writes OUTDIR/grades.json (grades, upcoming games with model lines) and OUTDIR/profiles.json (season stats and ranks,
 results with the model's pre-game line, upcoming games, rotation and best player). Run by .github/workflows/nba-grades.yml.
 """
-import sys, json, math, datetime as dt
+import sys, os, json, math, datetime as dt
 sys.path.insert(0, __import__('os').path.dirname(__file__))
 import numpy as np, pandas as pd
 import nba_model as M
@@ -27,6 +27,13 @@ g = M.load_games(TB); g0 = M.load_games(TB0)
 # Injuries (Dec 14 2026): ratings are fit on full-strength results (missing regulars valued with NBA 2K ratings)
 IJ = NI.Injuries(PB, INJ)
 g = IJ.past(g)
+# back-to-backs (Dec 14 2026): the second night of a back-to-back counts as M.B2B points missing, in the fit and in upcoming lines
+_sb = pd.read_parquet(SCH)
+B2BF = M.b2b_flags(pd.DataFrame({'gid': _sb.id.astype(int), 'dt': pd.to_datetime(_sb.date, utc=True), 'home': _sb.home_abbreviation, 'away': _sb.away_abbreviation}))
+g['ah'] = g.ah + M.B2B * np.array([B2BF.get((i, t), 0) for i, t in zip(g.gid, g.home)])
+g['aa'] = g.aa + M.B2B * np.array([B2BF.get((i, t), 0) for i, t in zip(g.gid, g.away)])
+ODDS_PATH = os.path.join(OUT, 'odds_now.json')
+ODDS = {r['gid']: r for r in json.load(open(ODDS_PATH))['rows']} if os.path.exists(ODDS_PATH) else {}
 TEAMS = sorted(DIVOF); TI = {t: i for i, t in enumerate(TEAMS)}
 T0 = sorted(set(g0.home) | set(g0.away))
 prev = M.solve(g0[g0.stype == 2], T0, g0.dt.max() + pd.Timedelta(days=1), None, {**M.P, 'HALF': 1e9})
@@ -100,13 +107,43 @@ for x in s[~s.status_type_completed].sort_values('dt').itertuples():
     out = []
     for t in (x.home_abbreviation, x.away_abbreviation):
         k = _nth.get(t, 0); _nth[t] = k + 1
-        out.append(IJ.upcoming(t, days, k, _today) if days <= 14 else (0.0, []))
+        v, who = IJ.upcoming(t, days, k, _today) if days <= 14 else (0.0, [])
+        if B2BF.get((int(x.id), t)): v += M.B2B; who = who + [dict(n='Back-to-back', st='2nd night', p=1.0, pts=M.B2B, ovr=None)]
+        out.append((v, who))
     ADJ[str(x.id)] = out
 
 def line(h, a, neutral, r=rat, gid=None):
     m, tot, poss = M.predict(r, TI, h, a, neutral)
     if gid in ADJ: m -= ADJ[gid][0][0] - ADJ[gid][1][0]
     return round(m, 1), round(tot, 1), Phi(m / SIG)
+
+# ---- grades for potential bets (Dec 14 2026), from the backtest against DraftKings' opening lines 2023-24 to this season ----
+# Spread A: model 6+ pts off the line (62.3%, 308 games). Total A: 9+ pts off (62.9%, 232). Under B: model 4+ under (56.4%, 479).
+# Smaller edges and overs under 9 didn't beat -110. Against closing lines none of it won: the edge is in betting early.
+GR_RULES = dict(spread_a=6.0, total_a=9.0, under_b=4.0)
+UNITS = {'A': 1.0, 'B': 0.5}
+half_up = lambda v: math.ceil(v * 2 - 1e-9) / 2
+half_dn = lambda v: math.floor(v * 2 + 1e-9) / 2
+
+def grade_game(gid, m, tot):
+    o = ODDS.get(gid)
+    if not o or o.get('sp_now') is None: return dict(mk=None, bets=[])
+    sp, tl = o['sp_now'], o.get('tot_now')
+    mk = dict(book=o.get('book', ''), sp=sp, tot=tl, oh=o.get('sp_odds_h'), oa=o.get('sp_odds_a'), ov=o.get('over_odds'), un=o.get('under_odds'),
+              sp_open=o.get('sp_open'), tot_open=o.get('tot_open'))
+    bets = []
+    e = m + sp                     # model home margin minus the market's
+    if abs(e) >= GR_RULES['spread_a']:
+        if e > 0: bets.append(dict(k='spread', side='home', line=sp, odds=mk['oh'], g='A', edge=round(e, 1), worst=half_up(GR_RULES['spread_a'] - m)))
+        else: bets.append(dict(k='spread', side='away', line=-sp, odds=mk['oa'], g='A', edge=round(-e, 1), worst=half_up(m + GR_RULES['spread_a'])))
+    if tl is not None:
+        te = tot - tl
+        if te >= GR_RULES['total_a']: bets.append(dict(k='total', side='over', line=tl, odds=mk['ov'], g='A', edge=round(te, 1), worst=half_dn(tot - GR_RULES['total_a'])))
+        elif te <= -GR_RULES['total_a']: bets.append(dict(k='total', side='under', line=tl, odds=mk['un'], g='A', edge=round(-te, 1), worst=half_up(tot + GR_RULES['total_a'])))
+        elif te <= -GR_RULES['under_b']: bets.append(dict(k='total', side='under', line=tl, odds=mk['un'], g='B', edge=round(-te, 1), worst=half_up(tot + GR_RULES['under_b'])))
+        mk['tedge'] = round(te, 1)
+    mk['edge'] = round(e, 1)
+    return dict(mk=mk, bets=bets)
 
 # upcoming games (next 10 days) with model lines
 up = s[(~s.status_type_completed) & (s.dt >= now - pd.Timedelta(hours=4)) & (s.dt < now + pd.Timedelta(days=10))].sort_values('dt')
@@ -120,7 +157,34 @@ for x in up.itertuples():
     adj = ADJ.get(str(x.id), ((0, []), (0, [])))
     games.append(dict(id=str(x.id), t=x.dt.isoformat(), h=h, a=a, neu=neu, note=x.notes_headline or '', venue=x.venue_full_name or '',
                       sp=m, sp0=full_m, tot=tot, ph=round(ph, 3), live=x.status_type_state == 'in', st=x.status_type_short_detail or '',
-                      ih=adj[0][1], ia=adj[1][1]))
+                      ih=adj[0][1], ia=adj[1][1], **grade_game(str(x.id), m, tot)))
+
+# ---- graded bet log (nba-data/bets.json): a bet is logged at the line when it first earns a grade; the last line seen before
+# tip is kept as the close (CLV); results graded from final scores. Units only.
+BL_PATH = os.path.join(OUT, 'bets.json')
+BL = json.load(open(BL_PATH)) if os.path.exists(BL_PATH) else []
+have = {(b['gid'], b['k']) for b in BL}
+for gm in games:
+    if gm['live']: continue
+    for b in gm.get('bets', []):
+        if (gm['id'], b['k']) not in have:
+            BL.append(dict(gid=gm['id'], k=b['k'], t=gm['t'], h=gm['h'], a=gm['a'], side=b['side'], line=b['line'], odds=b['odds'], g=b['g'],
+                           u=UNITS[b['g']], edge=b['edge'], model=gm['sp'] if b['k'] == 'spread' else gm['tot'], logged=now.isoformat(), close=b['line']))
+for b in BL:   # closing line = last line seen before tip
+    gm = next((x for x in games if x['id'] == b['gid']), None)
+    if gm and gm.get('mk') and not gm['live']:
+        b['close'] = (gm['mk']['sp'] if b['side'] == 'home' else -gm['mk']['sp']) if b['k'] == 'spread' else gm['mk']['tot']
+    if 'res' in b: continue
+    f = fin[fin.id.astype(str) == b['gid']]
+    if not len(f): continue
+    hs_, as_ = float(f.hs.iloc[0]), float(f.aws.iloc[0])
+    if b['k'] == 'spread': v = (hs_ - as_ if b['side'] == 'home' else as_ - hs_) + b['line']
+    else: v = (hs_ + as_ - b['line']) * (1 if b['side'] == 'over' else -1)
+    o = b['odds'] or -110
+    b['res'] = 'W' if v > 0 else 'L' if v < 0 else 'P'
+    b['score'] = f'{int(as_)}-{int(hs_)}'
+    b['pl'] = round(b['u'] * (100 / -o if o < 0 else o / 100), 2) if v > 0 else (-b['u'] if v < 0 else 0.0)
+json.dump(BL, open(BL_PATH, 'w'), indent=0, separators=(',', ':'))
 
 # backtest summary from tools/nba_backtest.py, if present
 try: BT = json.load(open(f'{OUT}/backtest.json'))
@@ -129,7 +193,7 @@ except Exception: BT = None
 meta = dict(asof=now.strftime('%Y-%m-%d'), updated=now.strftime('%a %b %-d, %-I:%M %p ET'), games=int((g.stype == 2).sum()),
             hca=round(float(rat['h'] * rat['lgp'] / 100), 2), lg=round(float(rat['lg']), 1), lgp=round(float(rat['lgp']), 1), sig=SIG,
             wk_from=m0.strftime('%Y-%m-%d'), wk_to=m1.strftime('%Y-%m-%d'), season=f"{now.year if now.month >= 10 else now.year - 1}-{str((now.year + 1 if now.month >= 10 else now.year) % 100).zfill(2)}",
-            params=M.P, bt=BT, inj=dict(src='ESPN injury report' if IJ.report is not None else 'sat out last game', updated=(IJ.report or {}).get('updated', ''),
+            params=M.P, bt=BT, b2b=M.B2B, rules=GR_RULES, odds_updated=json.load(open(ODDS_PATH)).get('updated', '') if os.path.exists(ODDS_PATH) else '', inj=dict(src='ESPN injury report' if IJ.report is not None else 'sat out last game', updated=(IJ.report or {}).get('updated', ''),
                                         k2=NI.K.K2, r2=NI.K.R2))
 json.dump(dict(m=meta, g=teams_out, up=games), open(f'{OUT}/grades.json', 'w'), separators=(',', ':'))
 
@@ -172,7 +236,8 @@ for d, day in fin.groupby(fin.dt.dt.date):
     r = M.solve(g, TEAMS, pd.Timestamp(d).tz_localize(ET), PRIOR)
     for x in day.itertuples():
         if x.home_abbreviation in TI and x.away_abbreviation in TI:
-            pre[str(x.id)] = M.predict(r, TI, x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site))[0] - (PREV.get((int(x.id), x.home_abbreviation), 0) - PREV.get((int(x.id), x.away_abbreviation), 0))
+            pre[str(x.id)] = M.predict(r, TI, x.home_abbreviation, x.away_abbreviation, bool(x.neutral_site))[0] - (PREV.get((int(x.id), x.home_abbreviation), 0) - PREV.get((int(x.id), x.away_abbreviation), 0)) \
+                - M.B2B * (B2BF.get((int(x.id), x.home_abbreviation), 0) - B2BF.get((int(x.id), x.away_abbreviation), 0))
 
 # players
 pb = pd.read_parquet(PB); pb = pb[pb.season_type == 2].copy()

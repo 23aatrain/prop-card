@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', 'tools/nba_inj.py', 'tools/nba_absences.py', 'tools/nba_2k.py', 'tools/nba_injuries.py', '.github/workflows/nba-grades.yml']
+    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', 'tools/nba_inj.py', 'tools/nba_absences.py', 'tools/nba_2k.py', 'tools/nba_injuries.py', 'tools/nba_odds.py', '.github/workflows/nba-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -41,12 +41,14 @@ jobs:
           # ESPN injury report (free); without it the lines fall back to who sat out last game
           INJ=""
           if curl -sfL -A "Mozilla/5.0" -o /tmp/inj.json "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/injuries" && python3 tools/nba_injuries.py /tmp/inj.json nba-data/injuries; then INJ=nba-data/injuries/latest.json; else echo "No injury report"; fi
+          # current sportsbook lines (ESPN odds feed, DraftKings) for grading potential bets
+          python3 tools/nba_odds.py now /tmp/sch.parquet nba-data/odds_now.json || echo "No current lines"
           python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data $INJ
           python3 tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000 /tmp/pb.parquet $INJ
       - name: Commit
         run: |
           git config user.name "nba-grades-bot"; git config user.email "actions@users.noreply.github.com"
-          git add nba-data/grades.json nba-data/profiles.json nba-data/sim.json nba-data/2k/history.csv nba-data/injuries
+          git add nba-data/grades.json nba-data/profiles.json nba-data/sim.json nba-data/2k/history.csv nba-data/injuries nba-data/odds_now.json nba-data/bets.json
           git diff --cached --quiet && exit 0
           git commit -qm "NBA grades + playoff sim $(TZ=America/New_York date +%F)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

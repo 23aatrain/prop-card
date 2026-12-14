@@ -1,0 +1,55 @@
+{
+ "seasons": [
+  {
+   "season": "2023-24",
+   "n": 1232,
+   "mae": 11.07,
+   "sd": 14.19,
+   "tmae": 14.82,
+   "tbias": -0.27,
+   "pick": 0.646,
+   "blind": false
+  },
+  {
+   "season": "2024-25",
+   "n": 1231,
+   "mae": 11.0,
+   "sd": 14.09,
+   "tmae": 14.65,
+   "tbias": 0.65,
+   "pick": 0.665,
+   "blind": false
+  },
+  {
+   "season": "2025-26",
+   "n": 1231,
+   "mae": 11.39,
+   "sd": 14.57,
+   "tmae": 15.05,
+   "tbias": -1.06,
+   "pick": 0.705,
+   "blind": true
+  },
+  {
+   "season": "2026-27",
+   "n": 370,
+   "mae": 11.34,
+   "sd": 14.5,
+   "tmae": 14.96,
+   "tbias": -1.46,
+   "pick": 0.651,
+   "blind": true
+  }
+ ],
+ "market": {
+  "season": "2025-26",
+  "n": 240,
+  "model_mae": 11.71,
+  "dk_mae": 10.87,
+  "model_tmae": 14.54,
+  "dk_tmae": 14.3,
+  "gap3_n": 93,
+  "gap3_model_side": 0.387,
+  "note": "Random sample of 240 games from mid-November on, DraftKings closing numbers from ESPN game files"
+ }
+}

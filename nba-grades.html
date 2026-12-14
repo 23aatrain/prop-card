@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NBA Team Grades</title>
+<!-- NBA Team Grades (Aidan, Dec 14 2026: "do what we did for CBB in GitHub for NBA with the team grades and info and playoff sim").
+     Built like CBB Team Grades: matchup board, upcoming games with model lines, every team graded 1-100 with Wk chg, tap a team for its profile.
+     Data: nba-data/grades.json + profiles.json, rebuilt by .github/workflows/nba-grades.yml (tools/nba_build.py). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--sub:#aab2c8;--edge:#3a3d6b;--field:#0c0d1c}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f1f2f8;--card:#fff;--ink:#12132a;--mut:#565d74;--line:#d9dcea;--or:#c2410c;--good:#15803d;--bad:#c0262f;--hi:#9a3412;--sub:#565d74;--edge:#c9cde0;--field:#f6f7fb}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--or) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.band{padding:clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-right,0px)) clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1072px;margin:0 auto}
+h1,h2,.num{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:4px 0 8px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:18px 0 6px}
+p{margin:.3em 0 .9em;max-width:72ch}.mut{color:var(--mut);font-size:14px}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:18px;border-radius:14px;padding:18px;background:linear-gradient(180deg,#222440,#1a1b33);box-shadow:inset 0 0 0 1px var(--edge),0 10px 30px #0006;color:#f4f6fb}
+.side{display:flex;flex-direction:column;gap:8px}.side label,.mid .lab{font-size:13px;color:#aab2c8}
+select,input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:0 10px;width:100%}
+.board select{background:#0c0d1c;color:#fff;border-color:#3a3d6b}
+.big{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:clamp(40px,7vw,68px);color:var(--or);line-height:1;text-shadow:0 0 18px color-mix(in srgb,var(--or) 40%,transparent)}
+.grd{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:26px;color:#ffd2b0;display:flex;align-items:center}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-width:190px;padding:0 6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.chk input{width:22px;min-height:22px}
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px;flex:none}.grd .lg{width:40px;height:40px;margin-right:10px;background:#fff;border-radius:50%;padding:4px}
+.edge{font-size:15px;color:#fff;min-height:1.5em}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.kpis b{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card);z-index:1}
+#gt th[data-k]{cursor:pointer}#gt th[data-k]:hover{color:var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gr{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:19px}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--or);vertical-align:middle;margin-right:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{max-width:280px;background:var(--card)}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:clamp(420px,76vh,1100px)}.scroll.tp-on{max-height:none}
+.rk{font-size:12.5px;color:var(--mut);margin-left:4px}.rk.t{color:var(--good)}.rk.b{color:var(--bad)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+button{font:600 14px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--or)}
+:is(a,button,select,input,tr):focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* upcoming games */
+.day{margin:14px 0 4px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.gc .tm{display:flex;align-items:center;font-weight:600}.gc .tm small{color:var(--mut);font-weight:400;margin-left:6px}
+.gc .ln{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:20px;text-align:right}
+.gc .meta{grid-column:1/-1;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
+.wp{height:6px;border-radius:3px;background:var(--line);overflow:hidden;grid-column:1/-1}.wp i{display:block;height:100%;background:var(--or)}
+/* team profiles */
+tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
+td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card));white-space:normal}
+.tp-in{position:sticky;left:0;padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px;max-width:min(1072px,calc(100vw - 30px))}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tp-head .lg{width:48px;height:48px;margin:0;background:#fff;border-radius:50%;padding:4px}
+.tp-head h4{margin:0;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:28px;font-weight:400;line-height:1}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tp-tiles div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.tp-tiles b{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:23px;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
+.tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.tp table{font-size:14px}.tp td,.tp th{padding:6px 8px;white-space:nowrap}.tp th{position:static}
+.tp .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
+.tp-best{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.tp-best img,.hs0{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.tp-best b.nm{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:25px;font-weight:400;line-height:1.1}
+.tp-best .tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tp-rot td.pl{display:flex;align-items:center;gap:8px;min-width:180px}.tp-rot td.pl img,.tp-rot td.pl .hs0{width:34px;height:34px}
+.tp-rot tr.sub th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:10px}.tp-rot .star{color:var(--good);font-weight:700}.out{color:var(--bad);font-size:12px}
+.tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.note{font-size:13.5px;color:var(--mut)}
+ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
+@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13.5px}th,td{padding:7px 6px}.hide-s{display:none}#gt .bar{display:none}}
+</style>
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script src="site-nav.js"></script>
+<header class="band" style="padding-bottom:6px"><div class="wrap">
+<div class="eyebrow" id="eb">NBA · model grades</div>
+<h1>NBA Team Grades</h1>
+<p class="mut" id="asof">Loading…</p>
+<div class="board" role="group" aria-label="Matchup">
+ <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
+ <div class="mid"><span class="lab" id="favlab">Model line</span><span class="big" id="line">–</span><span class="lab" id="totl"></span>
+  <label class="chk"><input type="checkbox" id="neu"> Neutral site</label><span class="edge" id="wpl"></span></div>
+ <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
+</div>
+<div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band" id="slate"><div class="wrap">
+<h2>Upcoming games: model lines</h2>
+<p class="mut">The model's spread, total and win chance for each game. For information only: it doesn't know about injuries or rest, and the sportsbooks' lines beat it (see How it works), so it isn't a bet signal.</p>
+<div id="ub"></div>
+<p><button id="more" type="button">Show the next 10 days</button></p>
+</div></section>
+
+<section class="band" id="grades" style="padding-top:0"><div class="wrap">
+<h2>Every NBA team, graded 1–100</h2>
+<p class="mut">Grade = 50 + points better than an average NBA team on a neutral floor. The gap between two grades is the model's spread before home court. Off and Def are points scored and allowed per 100 possessions, adjusted for opponents and home court (rank in the league). Tap a team for its profile.</p>
+<div class="tools"><input id="q" type="search" placeholder="Find a team" aria-label="Find a team"><select id="cf" aria-label="Conference"><option value="">Both conferences</option><option>East</option><option>West</option></select></div>
+<div class="scroll" id="gscroll"><table id="gt"><thead><tr><th data-k="r" class="r">#</th><th data-k="n">Team</th><th data-k="c" class="hide-s">Conf</th><th data-k="w">Rec</th><th data-k="o" class="r">Off</th><th data-k="d" class="r">Def</th><th data-k="g">Grade</th><th data-k="wk" class="r" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
+</div></section>
+
+<section class="band" id="method"><div class="wrap">
+<h2>How it works</h2>
+<ul id="how"></ul>
+<p class="mut">Data: ESPN game results and box scores through the open hoopR dataset (free). Rebuilt every morning and after each night's games.</p>
+</div></section>
+
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d);
+const PHI=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const pct=x=>Math.round(x*100)+'%';
+const half=x=>Math.round(x*2)/2;
+const SDEF={r:1,n:1,c:1,w:-1,o:1,d:1,g:-1,wk:-1};
+let D,TP=null,byT={},sortK='r',sortD=1,showDays=3;
+const logo=t=>byT[t]?.lg?`<img class="lg" src="${esc(byT[t].lg)}" alt="" loading="lazy">`:'';
+function lineTxt(m,h,a){const v=half(Math.abs(m));if(v===0)return 'Pick';return (m>0?h:a)+' −'+v.toFixed(1)}
+async function boot(){
+ const [g,p]=await Promise.all([fetch('nba-data/grades.json?'+Date.now()).then(r=>r.json()),fetch('nba-data/profiles.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]);
+ D=g;TP=p;D.g.forEach(t=>byT[t.t]=t);
+ const M=D.m;
+ $('eb').textContent=`NBA · ${M.season} · model grades`;
+ $('asof').textContent=`Updated ${M.updated} · ${M.games} games this season · home court ${M.hca.toFixed(1)} pts · league ${M.lg.toFixed(1)} pts per 100, ${M.lgp.toFixed(1)} possessions a game`;
+ const top=D.g[0];
+ const bt=(M.bt?.seasons||[]).filter(s=>s.blind);
+ $('kpis').innerHTML=[['No. 1',`${esc(top.sn)} ${top.g.toFixed(1)}`],['Home court',M.hca.toFixed(1)+' pts'],['Avg miss (blind seasons)',bt.length?(bt.reduce((a,s)=>a+s.mae,0)/bt.length).toFixed(1)+' pts':'–'],['Picks winners',bt.length?pct(bt.reduce((a,s)=>a+s.pick*s.n,0)/bt.reduce((a,s)=>a+s.n,0)):'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ // matchup board
+ const opts=[...D.g].sort((a,b)=>a.n.localeCompare(b.n)).map(t=>`<option value="${t.t}">${esc(t.n)}</option>`).join('');
+ $('aw').innerHTML=opts;$('hm').innerHTML=opts;
+ const nx=D.up[0];$('aw').value=nx?nx.a:D.g[1].t;$('hm').value=nx?nx.h:D.g[0].t;
+ ['aw','hm','neu'].forEach(i=>$(i).addEventListener('change',board));board();
+ renderSlate();$('more').onclick=()=>{showDays=showDays===3?10:3;$('more').textContent=showDays===3?'Show the next 10 days':'Show fewer days';renderSlate()};
+ $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to} (Monday noon to Monday noon)`;
+ document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
+ $('q').oninput=renderGrades;$('cf').onchange=renderGrades;renderGrades();
+ renderHow();
+ const h=decodeURIComponent(location.hash.slice(1));if(byT[h]){openTeam(h,true)}
+}
+function board(){
+ const a=byT[$('aw').value],h=byT[$('hm').value],neu=$('neu').checked,M=D.m;
+ $('ag').innerHTML=`${logo(a.t)}${a.g.toFixed(1)}`;$('hg').innerHTML=`${logo(h.t)}${h.g.toFixed(1)}`;
+ if(a.t===h.t){$('line').textContent='–';$('totl').textContent='';$('wpl').textContent='Pick two different teams';return}
+ // same formula as the build: tempo-free ratings, projected possessions
+ const poss=M.lgp+(h.p-M.lgp)+(a.p-M.lgp),hh=neu?0:M.hca*100/M.lgp;
+ const ph=(h.o+a.d-M.lg+hh/2)*poss/100,pa=(a.o+h.d-M.lg-hh/2)*poss/100,m=ph-pa;
+ $('line').textContent=lineTxt(m,h.sn,a.sn);$('favlab').textContent='Model line';
+ $('totl').textContent=`Total ${half(ph+pa).toFixed(1)} · ${Math.round(pa)}–${Math.round(ph)}`;
+ const p=PHI(m/M.sig);$('wpl').textContent=`${h.sn} win ${pct(p)} · ${a.sn} ${pct(1-p)}`;
+}
+function renderSlate(){
+ const now=Date.now(),lim=now+showDays*864e5;const by={};
+ D.up.filter(g=>new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
+ const ks=Object.keys(by);
+ $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
+}
+function card(g){
+ const h=byT[g.h],a=byT[g.a],tm=new Date(g.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ return `<div class="gc"><span class="tm">${logo(g.a)}${esc(a.sn)}<small>${a.w}-${a.l}</small></span><span class="ln">${g.sp<0?'−'+half(-g.sp).toFixed(1):''}</span>
+ <span class="tm">${g.neu?'':'@ '}${logo(g.h)}${esc(h.sn)}<small>${h.w}-${h.l}</small></span><span class="ln">${g.sp>0?'−'+half(g.sp).toFixed(1):g.sp===0?'Pick':''}</span>
+ <div class="wp" title="${esc(h.sn)} win chance"><i style="width:${(g.ph*100).toFixed(0)}%"></i></div>
+ <div class="meta"><span>${g.live?'<b style="color:var(--bad)">LIVE</b> ':''}${tm}${g.note?' · '+esc(g.note):''}${g.neu?' · neutral':''}</span><span>O/U ${half(g.tot).toFixed(1)} · ${esc(h.sn)} ${pct(g.ph)}</span></div></div>`;
+}
+function rk(n){return `<span class="rk ${n<=8?'t':n>=23?'b':''}">${n}</span>`}
+function renderGrades(){
+ const q=$('q').value.trim().toLowerCase(),cf=$('cf').value;
+ let rows=D.g.filter(t=>(!cf||t.c===cf)&&(!q||(t.n+' '+t.t).toLowerCase().includes(q)));
+ const key={r:t=>t.r,n:t=>t.n,c:t=>t.c+(100+t.r),w:t=>t.w/(t.w+t.l||1),o:t=>t.orank,d:t=>t.drank,g:t=>t.g,wk:t=>t.wk}[sortK];
+ rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*sortD||a.r-b.r});
+ const min=Math.min(...D.g.map(t=>t.g)),max=Math.max(...D.g.map(t=>t.g));
+ $('gb').innerHTML=rows.map(t=>`<tr class="tr-team" tabindex="0" data-t="${t.t}" aria-expanded="false"><td class="r">${t.r}</td><td>${logo(t.t)}${esc(t.n)}</td><td class="hide-s">${t.c}</td><td>${t.w}-${t.l}</td>
+ <td class="r">${t.o.toFixed(1)}${rk(t.orank)}</td><td class="r">${t.d.toFixed(1)}${rk(t.drank)}</td>
+ <td><span class="bar" style="width:${(8+60*(t.g-min)/(max-min||1)).toFixed(0)}px"></span><span class="gr">${t.g.toFixed(1)}</span></td>
+ <td class="r ${t.wk>=.5?'up':t.wk<=-.5?'down':''}">${fmt(t.wk)}${t.wkr?` <span class="rk">${t.wkr>0?'▲'+t.wkr:'▼'+(-t.wkr)}</span>`:''}</td></tr>`).join('');
+ $('gb').querySelectorAll('tr.tr-team').forEach(tr=>{tr.onclick=()=>openTeam(tr.dataset.t);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTeam(tr.dataset.t)}}});
+}
+function openTeam(t,scroll){
+ const tr=$('gb').querySelector(`tr[data-t="${t}"]`);if(!tr)return;
+ const was=tr.classList.contains('open');
+ $('gb').querySelectorAll('tr.tp-row').forEach(r=>r.remove());$('gb').querySelectorAll('tr.open').forEach(r=>{r.classList.remove('open');r.setAttribute('aria-expanded','false')});
+ $('gscroll').classList.remove('tp-on');
+ if(was){history.replaceState(null,'',location.pathname);return}
+ $('gscroll').classList.add('tp-on');
+ tr.classList.add('open');tr.setAttribute('aria-expanded','true');
+ const row=document.createElement('tr');row.className='tp-row';row.innerHTML=`<td class="tp" colspan="8">${profile(t)}</td>`;tr.after(row);
+ row.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const tb=row.querySelector('#'+b.dataset.all);tb.classList.toggle('all');b.textContent=tb.classList.contains('all')?'Show last 10':'Show every game';tb.querySelectorAll('tr.old').forEach(r=>r.hidden=!tb.classList.contains('all'))});
+ history.replaceState(null,'','#'+t);
+ if(scroll)tr.scrollIntoView({block:'start'});
+}
+const SL={ppg:'Points',opp:'Points allowed',fg:'FG%',efg:'Effective FG%',tp:'3-point %',tpa:'3-pointers tried',ft:'FT%',fta:'Free throws tried',reb:'Rebounds',orb:'Off. rebound %',ast:'Assists',tov:'Turnovers',stl:'Steals',blk:'Blocks',pip:'Points in the paint',fbp:'Fast-break points',ofg:'Opp. FG%',oefg:'Opp. effective FG%',otp:'Opp. 3-point %',oreb:'Opp. rebounds',otov:'Opp. turnovers',opip:'Opp. paint points'};
+const OFF=['ppg','efg','fg','tp','tpa','ft','fta','orb','ast','tov','pip','fbp'],DEF=['opp','oefg','ofg','otp','oreb','otov','opip','stl','blk','reb'];
+function hs(p,big){return p.hs?`<img src="${esc(p.hs)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hs0'}))">`:'<span class="hs0"></span>'}
+function profile(t){
+ const T=byT[t],P=TP?.prof?.[t];
+ const head=`<div class="tp-head">${T.lg?`<img class="lg" src="${esc(T.lg)}" alt="">`:''}<h4>${esc(T.n)}</h4><span class="mut">${T.c} · ${T.dv} · No. ${T.r} of 30 · ${T.w}-${T.l}</span></div>`;
+ const tiles=[['Grade',`${T.g.toFixed(1)}`,`No. ${T.r}`],['Record',`${T.w}-${T.l}`,`Home ${T.hr} · Away ${T.ar}`],['Last 10',T.l10,`Streak ${T.st||'–'} · Conf ${T.cr}`],
+  ['Offense',T.o.toFixed(1),`per 100 · ${ord(T.orank)}`],['Defense',T.d.toFixed(1),`allowed per 100 · ${ord(T.drank)}`],['Pace',T.p.toFixed(1),`possessions · ${ord(T.prank)}`],
+  ['Point diff',fmt(T.pd),'per game'],['Wk chg',fmt(T.wk),`grade, ${D.m.wk_from.slice(5)} to ${D.m.wk_to.slice(5)}`]];
+ if(P){tiles.push(['Vs model line',`${P.vs_model[0]}-${P.vs_model[1]}`,'beat / fell short'],['Schedule',P.sos[0]==null?'–':P.sos[0].toFixed(1),`avg opp grade so far · ${P.sos[1]==null?'–':P.sos[1].toFixed(1)} left`])}
+ let h=head+`<div class="tp-tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>`;
+ if(!P)return `<div class="tp-in">${h}<p class="mut">Profile data is loading or unavailable.</p></div>`;
+ const R=P.rot,best=R.players.find(p=>p.id===R.best);
+ if(best)h+=`<div class="tp-best">${hs(best,1)}<div><span class="tag">Best player</span><b class="nm">${esc(best.n)}</b><span class="mut">${esc(best.pos)}${best.j?' · #'+esc(best.j):''} · ${best.gp} games</span><div>${best.ppg} pts · ${best.rpg} reb · ${best.apg} ast · ${best.fg}% FG · ${best.tp}% 3P · ${fmt(best.pm)} +/-</div></div></div>`;
+ const pr=p=>`<tr><td class="pl">${hs(p)}<span>${esc(p.n)}${p.id===R.best?' <span class="star" title="Best player">★</span>':''}${!p.last&&p.mpg>=10?`<br><span class="out">Out last game${p.dnp?': '+esc(p.dnp.toLowerCase()):''}</span>`:''}</span></td><td>${esc(p.pos)}</td><td class="r">${p.gp}</td><td class="r">${p.gs}</td><td class="r">${p.mpg}</td><td class="r">${p.ppg}</td><td class="r">${p.rpg}</td><td class="r">${p.apg}</td><td class="r">${p.fg}</td><td class="r">${p.tp}</td><td class="r">${fmt(p.pm)}</td></tr>`;
+ const th='<tr><th>Player</th><th>Pos</th><th class="r">GP</th><th class="r">GS</th><th class="r">Min</th><th class="r">Pts</th><th class="r">Reb</th><th class="r">Ast</th><th class="r">FG%</th><th class="r">3P%</th><th class="r">+/-</th></tr>';
+ h+=`<h5>Rotation</h5><div class="tw tp-rot"><table><thead>${th}</thead><tbody><tr class="sub"><th colspan="11">Starting five (most starts in the last 5 games)</th></tr>${R.players.filter(p=>p.st).map(pr).join('')}<tr class="sub"><th colspan="11">Bench</th></tr>${R.players.filter(p=>!p.st).map(pr).join('')}</tbody></table></div>`;
+ const st=k=>{const v=P.stats[k];if(!v)return'';return `<tr><td>${SL[k]}</td><td class="r">${v[0].toFixed(1)}</td><td class="r">${rk(v[1])}</td></tr>`};
+ h+=`<div class="tp-cols"><div><h5>Offense</h5><div class="tw"><table><tbody>${OFF.map(st).join('')}</tbody></table></div></div><div><h5>Defense</h5><div class="tw"><table><tbody>${DEF.map(st).join('')}</tbody></table></div></div></div>`;
+ h+=`<p class="note" style="margin:0">Per-game season stats from ESPN box scores; rank out of 30 (green = top 8, red = bottom 8; on defense 1st = allows the least or forces the most).</p>`;
+ const res=[...P.res].reverse();
+ const rr=(x,i)=>{const vs=x.ml==null?'':(x.mg>x.ml?'<span class="W">Beat</span>':x.mg<x.ml?'<span class="L">Short</span>':'Push');
+  return `<tr class="${i>=10?'old':''}" ${i>=10?'hidden':''}><td>${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}${x.note?` <span class="mut">${esc(x.note.replace('NBA Cup - ','Cup '))}</span>`:''}</td><td class="${x.r}">${x.r} ${x.s}</td><td class="r">${x.ml==null?'':fmt(-x.ml)}</td><td>${vs}</td></tr>`};
+ const nx=P.next.map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="r">${x.sp===0?'Pick':fmt(-half(x.sp)).replace('+0.0','Pick')}</td><td class="r">${half(x.tot).toFixed(1)}</td><td class="r">${pct(x.p)}</td></tr>`).join('');
+ h+=`<div class="tp-cols"><div><h5>Results</h5><div class="tw"><table id="res-${t}"><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th class="r">Model line</th><th>Vs line</th></tr></thead><tbody>${res.map(rr).join('')}</tbody></table></div>${res.length>10?`<p><button type="button" data-all="res-${t}">Show every game</button></p>`:''}</div>
+ <div><h5>Next games</h5><div class="tw"><table><thead><tr><th>Date</th><th>Opponent</th><th class="r">Line</th><th class="r">Total</th><th class="r">Win</th></tr></thead><tbody>${nx||'<tr><td colspan="5" class="mut">None scheduled</td></tr>'}</tbody></table></div>
+ <p class="note">Model line = the model's spread for ${esc(T.sn)} going into that game (ratings frozen that morning), e.g. −4.5 = favored by 4.5. Beat = won by more (or lost by less) than the line.</p></div></div>`;
+ return `<div class="tp-in">${h}</div>`;
+}
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function renderHow(){
+ const M=D.m,P=M.params,bt=M.bt||{},S=bt.seasons||[],mk=bt.market;
+ const rows=S.map(s=>`${s.season}${s.blind?' (blind)':''}: misses the final margin by ${s.mae} pts on average, picks the winner ${pct(s.pick)}, misses the total by ${s.tmae}`).join('; ');
+ $('how').innerHTML=[
+ `<li><b>Ratings.</b> Tempo-free, like the CBB model: each team's offense and defense in points per 100 possessions, adjusted for opponents and home court, plus a pace rating. Solved fresh from every regular-season game so far (NBA Cup games included), with recent games counting more (a game ${Math.round(P.HALF)} days old counts half).</li>`,
+ `<li><b>Preseason start.</b> Each team starts from ${Math.round(P.REG*100)}% of last season's final rating, worth about ${P.LAM} games; real games take over quickly.</li>`,
+ `<li><b>Home court.</b> Fitted from this season's results: ${M.hca.toFixed(1)} points. Neutral-site games (Cup final, international games) get none.</li>`,
+ `<li><b>Grade.</b> 50 + points better than an average team on a neutral floor at league-average pace. A spread = grade gap + home court (adjusted for the two teams' pace); a total = both teams' projected points per 100 × projected possessions. Win chance comes from the spread, with results spread about ${M.sig} points around it.</li>`,
+ `<li><b>Wk chg.</b> Grade change from Monday noon to Monday noon (${M.wk_from} to ${M.wk_to}), fixed all week like the CBB column; the arrow is the rank move.</li>`,
+ `<li><b>Backtest</b> (walk-forward: ratings frozen the morning of each game, as the page uses them; settings tuned on 2023-24 and 2024-25). ${rows}.</li>`,
+ mk?`<li><b>Against the sportsbooks.</b> On ${mk.n} ${mk.season} games (DraftKings closing lines from ESPN's game files), the books missed the margin by ${mk.dk_mae} pts vs ${mk.model_mae} for the model, and where the model disagreed by 3+ points the model's side covered only ${pct(mk.gap3_model_side)} (${mk.gap3_n} games): those gaps are mostly injuries and rest the model can't see. So these numbers are for information, not bets, the same reason NBA game lines were dropped in November.</li>`:'',
+ `<li><b>Not in it:</b> injuries, rest days, back-to-backs, trades after the fact (a traded player's team only changes as its results change).</li>`].join('');
+}
+boot().catch(e=>{$('asof').textContent='Could not load the grades: '+e.message});
+</script>
+</body></html>

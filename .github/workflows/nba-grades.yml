@@ -1,0 +1,42 @@
+name: NBA team grades + playoff sim (daily)
+# Aidan, Dec 14 2026: "do what we did for CBB in GitHub for NBA with the team grades and info and playoff sim".
+# Builds nba-data/grades.json + profiles.json (tools/nba_build.py) for nba-grades.html and nba-data/sim.json (tools/nba_sim.py)
+# for nba-sim.html, from the free hoopR NBA dataset (ESPN results, box scores and schedule).
+on:
+  schedule:
+    - cron: '15 9 * 10,11,12,1,2,3,4 *'    # 4:15 AM ET (EST), after the night's games are in
+    - cron: '45 16 * 10,11,12,1,2,3,4 *'   # 11:45 AM ET, catches late box-score fixes
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', '.github/workflows/nba-grades.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nba-grades
+  cancel-in-progress: false
+jobs:
+  grades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow
+      - name: Download data and build
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -ge 10 ]; then S=$((Y+1)); else S=$Y; fi
+          B=https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba
+          curl -sfL -o /tmp/tb.parquet  "$B/team_box/parquet/team_box_${S}.parquet"
+          curl -sfL -o /tmp/tb0.parquet "$B/team_box/parquet/team_box_$((S-1)).parquet"
+          curl -sfL -o /tmp/sch.parquet "$B/schedules/parquet/nba_schedule_${S}.parquet"
+          curl -sfL -o /tmp/pb.parquet  "$B/player_box/parquet/player_box_${S}.parquet"
+          python3 -I tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data
+          python3 -I tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000
+      - name: Commit
+        run: |
+          git config user.name "nba-grades-bot"; git config user.email "actions@users.noreply.github.com"
+          git add nba-data/grades.json nba-data/profiles.json nba-data/sim.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "NBA grades + playoff sim $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

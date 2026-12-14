@@ -4,6 +4,11 @@
 <!-- NBA Team Grades (Aidan, Dec 14 2026: "do what we did for CBB in GitHub for NBA with the team grades and info and playoff sim").
      Built like CBB Team Grades: matchup board, upcoming games with model lines, every team graded 1-100 with Wk chg, tap a team for its profile.
      Data: nba-data/grades.json + profiles.json, rebuilt by .github/workflows/nba-grades.yml (tools/nba_build.py). -->
+<script>
+// POTENTIAL BETS PAGE (Aidan, Dec 14 2026: "separate team grades and potential bets", like CBB): nba-bets.html loads this same file
+// with data-view="bets" and shows only the upcoming model lines and How it works; this page (data-view unset) shows the grades.
+if(!document.documentElement.dataset.view){document.documentElement.dataset.view='grades';if(['#slate','#method'].includes(location.hash))location.replace('nba-bets.html'+location.hash)}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 :root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--sub:#aab2c8;--edge:#3a3d6b;--field:#0c0d1c}
@@ -75,6 +80,9 @@ td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card)
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .note{font-size:13.5px;color:var(--mut)}
 ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
+html[data-view=grades] :is(#slate,#method){display:none}
+html[data-view=bets] :is(#grades,.board,#kpis){display:none}
+html[data-view=bets] #slate{padding-top:8px}
 @media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13.5px}th,td{padding:7px 6px}.hide-s{display:none}#gt .bar{display:none}}
 </style>
@@ -84,7 +92,7 @@ ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
 </head><body><script src="site-nav.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow" id="eb">NBA · model grades</div>
-<h1>NBA Team Grades</h1>
+<h1 id="ptitle">NBA Team Grades</h1>
 <p class="mut" id="asof">Loading…</p>
 <div class="board" role="group" aria-label="Matchup">
  <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
@@ -104,7 +112,7 @@ ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
 
 <section class="band" id="grades" style="padding-top:0"><div class="wrap">
 <h2>Every NBA team, graded 1–100</h2>
-<p class="mut">Grade = 50 + points better than an average NBA team on a neutral floor. The gap between two grades is the model's spread before home court. Off and Def are points scored and allowed per 100 possessions, adjusted for opponents and home court (rank in the league). Tap a team for its profile.</p>
+<p class="mut">Model lines for upcoming games are on <a href="nba-bets.html" style="color:var(--or)">Potential bets</a>. Grade = 50 + points better than an average NBA team on a neutral floor. The gap between two grades is the model's spread before home court. Off and Def are points scored and allowed per 100 possessions, adjusted for opponents and home court (rank in the league). Tap a team for its profile.</p>
 <div class="tools"><input id="q" type="search" placeholder="Find a team" aria-label="Find a team"><select id="cf" aria-label="Conference"><option value="">Both conferences</option><option>East</option><option>West</option></select></div>
 <div class="scroll" id="gscroll"><table id="gt"><thead><tr><th data-k="r" class="r">#</th><th data-k="n">Team</th><th data-k="c" class="hide-s">Conf</th><th data-k="w">Rec</th><th data-k="o" class="r">Off</th><th data-k="d" class="r">Def</th><th data-k="g">Grade</th><th data-k="wk" class="r" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
 </div></section>
@@ -129,8 +137,9 @@ function lineTxt(m,h,a){const v=half(Math.abs(m));if(v===0)return 'Pick';return 
 async function boot(){
  const [g,p]=await Promise.all([fetch('nba-data/grades.json?'+Date.now()).then(r=>r.json()),fetch('nba-data/profiles.json?'+Date.now()).then(r=>r.json()).catch(()=>null)]);
  D=g;TP=p;D.g.forEach(t=>byT[t.t]=t);
- const M=D.m;
- $('eb').textContent=`NBA · ${M.season} · model grades`;
+ const M=D.m,BETS=document.documentElement.dataset.view==='bets';
+ $('eb').textContent=`NBA · ${M.season} · ${BETS?'potential bets':'model grades'}`;
+ if(BETS){$('ptitle').textContent='NBA Potential Bets';document.title='NBA Potential Bets'}
  $('asof').textContent=`Updated ${M.updated} · ${M.games} games this season · home court ${M.hca.toFixed(1)} pts · league ${M.lg.toFixed(1)} pts per 100, ${M.lgp.toFixed(1)} possessions a game`;
  const top=D.g[0];
  const bt=(M.bt?.seasons||[]).filter(s=>s.blind);

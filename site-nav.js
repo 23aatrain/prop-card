@@ -31,7 +31,8 @@
       { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
     { id: 'nba', label: 'NBA', icon: '\u26f9\ufe0f', pages: [
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },
-      { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' } ] },
+      { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' },
+      { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc.html#edge', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBA Potential Bets</title>
+<style>body{margin:0;background:#0c0d1c;color:#f4f6fb;font:16px/1.5 Inter,system-ui,sans-serif}p{padding:24px}a{color:#ff8a3d}</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><p id="ld">Loading potential bets…</p>
+<script>
+// NBA Potential bets (Dec 14 2026): upcoming games with model lines and How it works, moved off NBA Team Grades like CBB.
+// This page loads nba-grades.html (which the morning run updates) and shows only its bets section, so there is one copy of the data and code.
+(async()=>{try{
+  const t=await (await fetch('nba-grades.html?t='+Math.floor(Date.now()/6e4),{cache:'no-store'})).text();
+  const h=t.replace('<html lang="en">','<html lang="en" data-view="bets">').replace(/<title>[^<]*<\/title>/,'<title>NBA Potential Bets</title>');
+  document.open();document.write(h);document.close();
+}catch(e){document.getElementById('ld').innerHTML='Couldn’t load the bets. <a href="nba-bets.html">Try again</a>.'}})();
+</script>
+</body></html>

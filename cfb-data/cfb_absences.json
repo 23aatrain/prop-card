@@ -912,6 +912,54 @@
    "source": "https://www.covers.com/ncaaf/kennesaw-state-vs-tulsa-picks-odds-dec-15-2026",
    "first_seen": "2026-12-14T13:51:00Z",
    "note": "CB; earliest dated report found is WagerTalk Dec 14, the portal news may be older; Covers Dec 14 says Tulsa plays without its top two cornerbacks; not confirmed by the coach"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jordan Napier",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/aztecs-hawaii-bowl-sdsu-transfers-170000037.html",
+   "first_seen": "2026-12-07T12:00:00Z",
+   "note": "WR; portal plan first reported Dec 7 (On3 via RotoWire, no time); SB Nation/Yahoo Dec 12 names him among portal players who will not play in the Hawaii Bowl (team policy per Sean Lewis)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jelani McLaughlin",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/aztecs-hawaii-bowl-sdsu-transfers-170000037.html",
+   "first_seen": "2026-12-08T12:00:00Z",
+   "note": "S; declared for the portal Dec 8 (no time); SB Nation/Yahoo Dec 12 names him among portal players who will not play in the Hawaii Bowl (team policy per Sean Lewis)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Jordin Thomas",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/aztecs-hawaii-bowl-sdsu-transfers-170000037.html",
+   "first_seen": "2026-12-08T12:00:00Z",
+   "note": "RB; declared for the portal Dec 8 (no time); SB Nation/Yahoo Dec 12 names him among portal players who will not play in the Hawaii Bowl (team policy per Sean Lewis)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Ashdon Wnetrzak",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/aztecs-hawaii-bowl-sdsu-transfers-170000037.html",
+   "first_seen": "2026-12-08T12:00:00Z",
+   "note": "OL; portal plan reported by Dec 8 (no time); SB Nation/Yahoo Dec 12 names him among portal players who will not play in the Hawaii Bowl (team policy per Sean Lewis)"
+  },
+  {
+   "team": "San Diego State",
+   "player": "Mike Lindsay",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/aztecs-hawaii-bowl-sdsu-transfers-170000037.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "Starting CB; portal plan first reported Dec 10 (On3 via Field Level Media, posted 18:24 UTC; On3 time not found); SB Nation/Yahoo Dec 12 names him among portal players who will not play in the Hawaii Bowl (team policy per Sean Lewis)"
+  },
+  {
+   "team": "Alabama",
+   "player": "Austin Mack",
+   "reason": "transfer portal",
+   "source": "https://bamahammer.com/gasparilla-bowl-game-week-for-alabama-is-a-short-one-but-it-s-a-big-one-01m9tbe4zefe",
+   "first_seen": "2026-12-07T12:00:00Z",
+   "note": "Backup QB; portal plan first reported Dec 7 (ESPN Thamel, no time found); Bama Hammer Dec 14: effectively no longer on the team, will not be the bowl backup"
   }
  ]
 }

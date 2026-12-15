@@ -1,9 +1,9 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
 15,2026-12-20,JAX @ HOU,-0.1,3.5,JAX,3.5,3.6,B,C.J. Stroud,Trevor Lawrence
 15,2026-12-20,DEN @ LV,-9.8,-6.5,DEN,-6.5,3.3,B,Fernando Mendoza,Bo Nix
+15,2026-12-20,DET @ MIN,2.2,4.5,DET,4.5,2.3,C,Kirk Cousins,Jared Goff
 15,2026-12-20,IND @ TEN,-0.5,1.5,IND,1.5,2.0,C,Cam Ward,Anthony Richardson
 15,2026-12-17,SF @ LAC,-12.1,-10.5,SF,-10.5,1.6,C,Justin Herbert,Brock Purdy
-15,2026-12-20,DET @ MIN,2.2,3.5,DET,3.5,1.3,D,Kirk Cousins,Jared Goff
 15,2026-12-20,CLE @ NYG,1.7,3.0,CLE,3.0,1.3,D,J.J. McCarthy,Shedeur Sanders
 15,2026-12-19,SEA @ PHI,-12.4,-11.5,SEA,-11.5,0.9,D,Joe Milton III,Sam Darnold
 15,2026-12-20,CIN @ CAR,-2.7,-3.5,CAR,3.5,0.8,D,Bryce Young,Joe Burrow

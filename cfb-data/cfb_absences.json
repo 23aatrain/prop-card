@@ -1089,6 +1089,41 @@
    "source": "https://www.covers.com/ncaaf/south-alabama-vs-fresno-state-picks-odds-dec-16-2026",
    "first_seen": "2026-12-04T17:06:15Z",
    "note": "Covers Dec 14: Fresno State is without three interior linemen and Tierney; portal plan first reported Dec 4 (Max Olson)"
+  },
+  {
+   "team": "Arizona State",
+   "player": "MyKeil Gardner",
+   "reason": "injury",
+   "source": "https://247sports.com/college/arizona-state/article/asu-football-independence-bowl-practices-ashton-stamps-montana-warren-cj-fite-jalen-thompson-owen-long-294192745/",
+   "first_seen": "2026-06-23T01:28:00Z",
+   "out_since": "2026-06-22",
+   "note": "247Sports Dec 9 practice report lists him out of the Independence Bowl; Achilles, out all season (reported Jun 22)"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Khamari Anderson",
+   "reason": "injury",
+   "source": "https://247sports.com/college/arizona-state/article/asu-football-independence-bowl-practices-ashton-stamps-montana-warren-cj-fite-jalen-thompson-owen-long-294192745/",
+   "first_seen": "2026-09-20T12:00:00Z",
+   "out_since": "2026-09-19",
+   "note": "247Sports Dec 9 practice report lists him out of the Independence Bowl; leg, hurt at Kansas Sep 19"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Lyrik Rawls",
+   "reason": "injury",
+   "source": "https://247sports.com/college/arizona-state/article/asu-football-independence-bowl-practices-ashton-stamps-montana-warren-cj-fite-jalen-thompson-owen-long-294192745/",
+   "first_seen": "2026-10-07T12:00:00Z",
+   "out_since": "2026-10-03",
+   "note": "247Sports Dec 9 practice report lists him out of the Independence Bowl; hurt vs Baylor Oct 3, ruled out for the season Nov 4"
+  },
+  {
+   "team": "Arizona State",
+   "player": "Jaren Hamilton",
+   "reason": "injury",
+   "source": "https://247sports.com/college/arizona-state/article/asu-football-independence-bowl-practices-ashton-stamps-montana-warren-cj-fite-jalen-thompson-owen-long-294192745/",
+   "first_seen": "2026-11-25T12:00:00Z",
+   "note": "247Sports Dec 9 practice report lists him out of the Independence Bowl; knee; first listed unavailable Nov 25"
   }
  ]
 }

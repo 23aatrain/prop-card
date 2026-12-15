@@ -245,10 +245,37 @@ def drop_outliers(g):
     for bk in {o['bk'] for o in g['offers']}:
         a = [o['c'] for o in g['offers'] if o['bk'] == bk and o['mk'] == 'ml' and o['sd'] == 'a']; b = [o['c'] for o in g['offers'] if o['bk'] == bk and o['mk'] == 'ml' and o['sd'] == 'b']
         if a and b: fair[bk] = min(a) / (min(a) + min(b))
-    if len(fair) < 3: return []
-    v = sorted(fair.values()); med = v[len(v) // 2]; bad = [bk for bk, x in fair.items() if abs(x - med) > ML_DISAGREE]
-    g['offers'] = [o for o in g['offers'] if o['bk'] not in bad]
-    return bad
+    bad = []
+    if len(fair) >= 3:
+        v = sorted(fair.values()); med = v[len(v) // 2]; bad = [bk for bk, x in fair.items() if abs(x - med) > ML_DISAGREE]
+        g['offers'] = [o for o in g['offers'] if o['bk'] not in bad]
+    return bad + drop_bad_quotes(g)
+
+
+def drop_bad_quotes(g):
+    """Wrong-market quotes the feeds let through (a first-quarter total or a 60-minute NHL line listed as the full game's, a dead
+    Kalshi strike). 1) A book whose own two sides cost under 98.5% of the payout isn't quoting a two-way market: drop that market.
+    2) A quote that is "too good" against two or more other books is the wrong one: drop it (a sportsbook's whole market, one exchange strike)."""
+    out = []
+    for bk in {o['bk'] for o in g['offers']} & set(BOOKS.values()):
+        for mk in ('ml', 'sp', 'tot'):
+            own = [o for o in g['offers'] if o['bk'] == bk and o['mk'] == mk]
+            if any(a['sd'] == 'a' and b['sd'] == 'b' and safe(mk, a, b) and a['c'] + b['c'] < .985 for a in own for b in own):
+                g['offers'] = [o for o in g['offers'] if not (o['bk'] == bk and o['mk'] == mk)]; out.append(f'{bk} {mk}')
+    for mk in ('ml', 'sp', 'tot'):
+        for _ in range(40):
+            of = [o for o in g['offers'] if o['mk'] == mk]; hits = {}
+            for a in of:
+                for b in of:
+                    if a['sd'] == 'a' and b['sd'] == 'b' and a['bk'] != b['bk'] and safe(mk, a, b) and margin(a, b) > TOO_GOOD:
+                        hits.setdefault(id(a), (a, set()))[1].add(b['bk']); hits.setdefault(id(b), (b, set()))[1].add(a['bk'])
+            if not hits: break
+            rank = sorted(hits.values(), key=lambda h: -len(h[1])); w, n = rank[0][0], len(rank[0][1])
+            if n < 2: break                                     # one book against one book: can't tell which is wrong, so it shows as "check"
+            if w['bk'] in FEE: g['offers'] = [o for o in g['offers'] if o is not w]
+            else: g['offers'] = [o for o in g['offers'] if not (o['bk'] == w['bk'] and o['mk'] == mk)]
+            out.append(f'{w["bk"]} {mk}' + ('' if w['ln'] is None else f' {w["ln"]:g}'))
+    return out
 
 
 def safe(mk, a, b):
@@ -453,6 +480,11 @@ def test():
     assert side_of(m, 'Miami (OH)', None) == 'a' and side_of(m, 'Miami (FL)', None) == 'b'
     assert score(T('Texas', 'Longhorns', 'TEX', 1), 'Texas A&M', 'TXAM') < score(T('Texas A&M', 'Aggies', 'TXAM', 1), 'Texas A&M', 'TXAM')
     assert is_ma(T('Boston College', 'Eagles', 'BC', 1)) and not is_ma(T('Duke', 'Blue Devils', 'DUKE', 1))
+    # bad quotes: BetMGM's first-quarter total and 60-minute moneyline go; the good pair underneath survives
+    q = [offer_us(b, 'tot', sd, ln, od) for b, ln, od in (('FanDuel', 220.5, -110), ('Caesars', 220.5, -108), ('BetMGM', 55.5, -120)) for sd in 'ab'] + [offer_ex('Novig', 'tot', 'b', 221.5, .46)]
+    q += [offer_us('BetMGM', 'ml', 'a', None, 190), offer_us('BetMGM', 'ml', 'b', None, 135), offer_us('FanDuel', 'ml', 'a', None, 125), offer_us('FanDuel', 'ml', 'b', None, -145)]
+    z = dict(g, offers=q); d = drop_bad_quotes(z); assert d == ['BetMGM ml', 'BetMGM tot 55.5'], d
+    assert best_pairs(z)['tot', 'm']['a']['bk'] == 'Caesars' and 0 < best_pairs(z)['tot', 'm']['m'] < 3 and best_pairs(z).get(('ml', 'm')) is None
     n = now_utc(); L = update_log([], [r], n); L = update_log(L, [r], n + timedelta(minutes=3)); assert len(L) == 1 and L[0]['n'] == 2
     L = update_log(L, [], n + timedelta(minutes=6)); assert not L[0]['open']; L = update_log(L, [r], n + timedelta(minutes=9)); assert len(L) == 1 and L[0]['open']
     L = update_log(L, [], n + timedelta(minutes=12)); L = update_log(L, [r], n + timedelta(minutes=60)); assert len(L) == 2

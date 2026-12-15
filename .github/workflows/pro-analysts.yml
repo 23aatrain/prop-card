@@ -1,0 +1,30 @@
+name: NBA / NHL analyst check (Line Shop)
+# Aidan, Dec 14 2026: "test and see if there are any profitable analysts to add to line shop" (NBA and NHL).
+# Walk-forward test of Action Network's NBA and NHL analyst picks since 2023-24 (tools/pro_analyst_records.py); writes
+# pro-analysts.json, which the Line Shop reads: analysts show there only if the test passed. Reruns weekly to keep records current.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 10 * 10,11,12,1,2,3,4,5,6 1'   # Mondays 5:40 AM ET
+  push:
+    branches: [main]
+    paths: ['tools/pro_analyst_records.py', '.github/workflows/pro-analysts.yml']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test NBA and NHL analysts
+        run: |
+          python3 tools/pro_analyst_records.py nba || echo "NBA check failed"
+          python3 tools/pro_analyst_records.py nhl || echo "NHL check failed"
+      - name: Commit
+        run: |
+          git config user.name "analyst-check-bot"; git config user.email "actions@users.noreply.github.com"
+          git add pro-analysts.json tools/nba_records.json tools/nhl_records.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -qm "NBA / NHL analyst check $(date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -617,6 +617,13 @@ async function loadPicks(league, force){
   else if (window.expertOk && /^(nfl|ufc)$/.test(league)) for (const gid of Object.keys(byGame)) byGame[gid] = byGame[gid].filter(p => nflProp(p) || nflMl(p) || expertOk(p.src, p.name, p.user));
   // college basketball (Aidan, Nov 29 2026): analysts up on their own CBB record (experts.js expertCbbOk, 50+ CBB picks).
   if (league === 'ncaab' && window.expertCbbOk) for (const gid of Object.keys(byGame)) byGame[gid] = byGame[gid].filter(p => expertCbbOk(p.src, p.name, p.user));
+  // NBA and NHL (Aidan, Dec 14 2026: "see if there are any profitable analysts to add"): pro-analysts.json, built by the walk-forward
+  // Action Network check (tools/pro_analyst_records.py). Picks show only if the league passed, only from analysts up on 50+ graded picks
+  // in that league, and only for bet types that were profitable on their own. SportsLine has no NBA/NHL records yet, so its picks stay off.
+  if (/^(nba|nhl)$/.test(league)){
+    let PA = null; try{ PA = (await getJSON('pro-analysts.json?t=' + Math.floor(Date.now()/60000)))[league]; }catch(e){}
+    for (const gid of Object.keys(byGame)) byGame[gid] = !PA || !PA.passed ? [] : byGame[gid].filter(p => p.src === 'Action Network' && !p.period && PA.users[String(p.user || '').toLowerCase()] && (PA.types || []).includes(p.market));
+  }
   cache.picks[league] = byGame;
   return byGame;
 }
@@ -1023,7 +1030,7 @@ async function render(){
 
 
 // ---------- your team-grade models (CFB Team Grades -> cfb_model.json, NFL Team Grades -> nfl_model.json) ----------
-const MODELS = {}, MODEL_FILE = { ncaaf: 'cfb_model.json', nfl: 'nfl_model.json', ncaab: 'cbb-grades.html' }, MODEL_LB = { ncaaf: 'CFB', nfl: 'NFL', ncaab: 'CBB' };
+const MODELS = {}, MODEL_FILE = { ncaaf: 'cfb_model.json', nfl: 'nfl_model.json', ncaab: 'cbb-grades.html', nba: 'nba-data/grades.json', nhl: 'nhl-data/grades.json' }, MODEL_LB = { ncaaf: 'CFB', nfl: 'NFL', ncaab: 'CBB', nba: 'NBA', nhl: 'NHL' };
 let MATCHUPS = null; const MU_ALL = {}, MU_FILE = { ncaaf: 'cfb_matchups.json', nfl: 'nfl_matchups.json' };
 async function loadModel(){
   await Promise.all(Object.entries(MU_FILE).map(async ([lg, f]) => { if (MU_ALL[lg]) return; try{ MU_ALL[lg] = await getJSON(f + '?t=' + Date.now()); }catch(e){ MU_ALL[lg] = {games: []}; } }));
@@ -1031,7 +1038,7 @@ async function loadModel(){
   await loadLogos(); await Promise.all([loadUfcPhotos(), loadUfcModel(), loadOptouts()]);
   await Promise.all(Object.entries(MODEL_FILE).map(async ([lg, f]) => {
     if (MODELS[lg]) return;
-    try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
+    try{ MODELS[lg] = lg === 'ncaab' ? await loadCbbModel() : PRO[lg] ? await loadProModel(lg) : await getJSON(f + '?t=' + Date.now()); }catch(e){ MODELS[lg] = {games: [], error: e.message}; }
   }));
   return MODELS;
 }
@@ -1071,6 +1078,7 @@ const nflAbbr = t => { if (!t) return null; for (const nm of [t.full_name, t.dis
 const tlogo = (t, league, cls = 'tlg') => {
   if (league === 'nfl'){ const a = nflAbbr(t); return a ? `<img class="${cls} nfl" src="logos/nfl/${a}.png" alt="" loading="lazy">` : ''; }
   if (league === 'ncaab'){ const f = cbbLogo(t); return f ? `<img class="${cls}" src="cbb-data/logos/${f}" alt="" loading="lazy">` : ''; }
+  if (PRO[league]){ const x = proTeam(league, t); return x && x.lg ? `<img class="${cls}" src="${esc(x.lg)}" alt="" loading="lazy">` : ''; }
   if (league === 'ufc'){ const f = ufcPhoto(t); return f ? `<img class="${cls} ufcph" src="${f}" alt="" loading="lazy">` : ''; }
   if (league !== 'ncaaf') return ''; const f = logoFile(t); return f ? `<img class="${cls}" src="logos/${f}" alt="" loading="lazy">` : ''; };
 // ---------- Dec 4 2026 (Aidan): UFC model in the Line Shop, read from the Octagon Edge Sheet (ufc-edge.html, the weekly UFC report) ----------
@@ -1178,6 +1186,7 @@ function ufcBetModel(g, bet, best){
 }
 function findModel(g, league){
   if (league === 'ncaab') return findCbbModel(g);
+  if (PRO[league]) return findProModel(g, league);
   const M = MODELS[league || 'ncaaf']; if (!M || !M.games) return null;
   const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
   const adj = m => league === 'nfl' ? m : optAdjust(m);
@@ -1264,6 +1273,7 @@ const fmtSideAb = (g, homeLine) => { const home = g.teams.find(t=>t.id===g.home_
   if (homeLine === 0) return 'PK'; return homeLine < 0 ? `${home.abbr} ${homeLine}` : `${away.abbr} -${homeLine}`; };
 function modelGame(g, m, league){
   if (league === 'ncaab') return cbbModelGame(g, m);
+  if (m.pro) return proModelGame(g, m, league);
   const c = consensus(g), rows = [], leans = [];
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
   const agree = (same, gap) => gap < 0.5 || same == null ? '' : same ? '<span class="mt-ok">SportsLine agrees</span>' : '<span class="anti">SportsLine disagrees</span>';
@@ -1463,6 +1473,7 @@ function ttConsensus(g){
 }
 // Model read for one bet at the bettor's own number
 function modelBet(g, m, bet, league){
+  if (m.pro) return proModelBet(g, m, bet, league);
   const LB = MODEL_LB[league] || 'CFB';
   if (bet.market === 'teamtotal'){
     const tp = teamProj(g, m, league); if (!tp) return '';
@@ -1489,10 +1500,111 @@ function modelBet(g, m, bet, league){
   return '';
 }
 const modelFoot = lg => { const M = MODELS[lg]; if (!M || !M.updated) return '';
+  if (PRO[lg]) return proFoot(lg);
   return lg === 'nfl' ? `<p class="hint">NFL model numbers are from your NFL Team Grades page (${esc(M.label||'')}, ${M.updated} run; it reruns when injury news comes out). Information only: neither the spread model nor the over/under model has beaten closing lines in its backtest.</p>`
     : lg === 'ncaab' ? `<p class="hint">CBB model numbers are from your CBB Team Grades page (${esc(M.updated)} morning run; the model line is the 50/50 blend of your model and Torvik). Spreads: the backtested edge is against the opener (4+ rule); totals are information only (46–50% against closing totals).</p>`
     : `<p class="hint">CFB model numbers are from your CFB Team Grades page (Week ${M.week}, ${M.updated} run). Information only: the model hasn't proven an edge.</p>`; };
 
+
+// ---------- Dec 14 2026 (Aidan): NBA and NHL in the Line Shop, from his NBA / NHL Team Grades pages (nba-data, nhl-data grades.json) ----------
+// NBA: model spread and total (injuries in), graded with the NBA Potential bets rules (spread A 6+, total A 9+, under B 4+, against
+// opening lines). NHL: model win chance (that night's goalies and injuries in) against each book's moneyline, and the over chance at the total;
+// graded only for bet types that beat DraftKings' past lines (NHL Potential bets). Grades shown are the pages' own.
+const PRO = { nba: 1, nhl: 1 };
+async function loadProModel(lg){
+  const D = await getJSON(`${lg}-data/grades.json?t=` + Date.now()), byT = {};
+  D.g.forEach(t => byT[t.t] = t);
+  return { pro: lg, updated: D.m.updated, hca: D.m.hca, games: D.up, byT, m: D.m };
+}
+const proMemo = new Map();
+function proTeam(lg, t){
+  const M = MODELS[lg]; if (!t || !M || !M.byT) return null;
+  const k = lg + '|' + t.id; if (proMemo.has(k)) return proMemo.get(k);
+  const cands = [t.full_name, t.display_name, t.location && t.short_name ? t.location + ' ' + t.short_name : ''].filter(Boolean).map(norm);
+  const T = Object.values(M.byT);
+  const x = T.find(x => cands.includes(norm(x.n))) || T.find(x => cands.some(c => c.endsWith(' ' + norm(x.sn)))) || T.find(x => x.t === String(t.abbr || '').toUpperCase()) || null;
+  proMemo.set(k, x); return x;
+}
+function findProModel(g, lg){
+  const M = MODELS[lg]; if (!M || !M.games) return null;
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  const H = proTeam(lg, home), A = proTeam(lg, away); if (!H || !A) return null;
+  const t0 = Date.parse(g.start_time);
+  const x = M.games.find(u => u.h === H.t && u.a === A.t && Math.abs(Date.parse(u.t) - t0) < 18 * 3600000); if (!x) return null;
+  const m = { pro: lg, x, H, A, ph: x.ph, model_total: x.tot, bets: x.bets || [] };
+  if (lg === 'nba'){ m.model_home = -x.sp; m.tue_home = x.mk ? x.mk.sp : null; m.tue_total = x.mk ? x.mk.tot : null; }
+  return m;
+}
+const proImp = o => o == null ? null : o < 0 ? -o / (-o + 100) : 100 / (o + 100);
+function proBest(g, side){ let b = null; for (const r of anMain(g)){ const x = side === 'home' ? r.mH : r.mA; if (x && (!b || x.odds > b.odds)) b = { book: r.book, odds: x.odds }; } return b; }
+function proBetTxt(g, m, b){
+  const tm = b.side === 'home' ? m.H : b.side === 'away' ? m.A : null;
+  return b.k === 'ml' ? `${tm.sn} ML` : b.k === 'spread' ? `${tm.sn} ${fmtLine('spread', b.line)}` : `${b.side === 'over' ? 'Over' : 'Under'} ${b.line}`;
+}
+// NHL over chance at a total: Poisson goals in regulation, ties to OT with one more goal (same as tools/nhl_model.py)
+function nhlOver(lh, la, line){
+  const P = l => { const a = [Math.exp(-l)]; for (let k = 1; k < 16; k++) a.push(a[k-1] * l / k); return a; }, ph = P(lh), pa = P(la);
+  let hw = 0, aw = 0, tie = 0; for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++){ const v = ph[i]*pa[j]; if (i > j) hw += v; else if (i < j) aw += v; else tie += v; }
+  const OT = (MODELS.nhl && MODELS.nhl.m.ot) || 0.24, k = tie < OT ? OT / tie : 1, s = (1 - tie*k) / (hw + aw);
+  let o = 0, u = 0; for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++){ const v = ph[i]*pa[j]*(i === j ? k : s), t = i === j ? i+j+1 : i+j; if (t > line) o += v; else if (t < line) u += v; }
+  return { over: o, under: u };
+}
+function proModelGame(g, m, lg){
+  const c = consensus(g), x = m.x, home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const lean = (lbl, txt, gap, grade, extra, unit) => `<div class="mt-lean"><span class="mt-k">${lbl}</span>${grChip(grade)}<span class="mt-pick${grade ? ' flag' : ''}">${txt}</span><span class="mt-gap${grade ? ' big' : ''}">${unit || 'gap'} ${gap}</span>${extra.filter(Boolean).map(e=>`<span class="mt-note">${e}</span>`).join('')}</div>`;
+  const gradeOf = (k, side) => { const b = m.bets.find(b => b.k === k && (side == null || b.side === side)); return b ? b.g : ''; };
+  const rows = [], leans = [];
+  if (lg === 'nba'){
+    rows.push(`<tr><th>Spread</th><td class="mt-m">${esc(fmtSideAb(g, +m.model_home.toFixed(1)))}</td><td>${esc(fmtSideAb(g, m.tue_home))}</td><td class="mt-now">${c.home == null ? '—' : esc(fmtSideAb(g, c.home))}</td></tr>`);
+    if (c.home != null){ const diff = c.home - m.model_home, side = diff > 0 ? home : away, gap = Math.abs(diff);
+      leans.push(lean('Spread', `${esc(side.display_name)} ${esc(fmtLine('spread', diff > 0 ? c.home : -c.home))}`, gap.toFixed(1), gap >= 6 ? 'A' : '', [gap >= 6 ? '' : 'A grade needs 6+']) ); }
+    rows.push(`<tr><th>Total</th><td class="mt-m">${m.model_total}</td><td>${m.tue_total ?? '—'}</td><td class="mt-now">${c.total ?? '—'}</td></tr>`);
+    if (c.total != null){ const d = m.model_total - c.total, gr = Math.abs(d) >= 9 ? 'A' : d <= -4 ? 'B' : '';
+      leans.push(lean('Total', `${d > 0 ? 'Over' : 'Under'} ${c.total}`, Math.abs(d).toFixed(1), gr, [gr ? '' : 'A needs 9+, B = under by 4+'])); }
+  } else {
+    for (const [side, t, p, fair] of [['away', away, 1 - m.ph, x.fair_a], ['home', home, m.ph, x.fair_h]]){
+      const b = proBest(g, side), e = b ? p - proImp(b.odds) : null;
+      rows.push(`<tr><th>${esc(t.abbr)} ML</th><td class="mt-m">${Math.round(p*100)}% · ${fmtA(fair)}</td><td class="mt-now">${b ? fmtA(b.odds) + ' <span class="hint">' + esc(b.book) + '</span>' : '—'}</td></tr>`);
+      if (b && e > 0) leans.push(lean('Moneyline', `${esc(t.display_name)} ${fmtA(b.odds)} (${esc(b.book)})`, (e*100).toFixed(1) + ' pts', gradeOf('ml', side), ['edge = model win chance minus the price’s implied chance'], 'edge'));
+    }
+    if (c.total != null){ const q = nhlOver(x.xh, x.xa, c.total);
+      rows.push(`<tr><th>Total</th><td class="mt-m">${m.model_total} · over ${Math.round(q.over*100)}%</td><td class="mt-now">${c.total}</td></tr>`);
+      const ov = q.over >= q.under; leans.push(lean('Total', `${ov ? 'Over' : 'Under'} ${c.total}`, Math.round(100 * (ov ? q.over : q.under)) + '%', gradeOf('total', ov ? 'over' : 'under'), [], 'model')); }
+  }
+  let html = `<table class="mt"><thead><tr><th></th><th>Model</th>${lg === 'nba' ? '<th>At run</th>' : ''}<th>${lg === 'nba' ? 'Now' : 'Best price now'}</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+  html += leans.length ? `<div class="mt-leans">${leans.join('')}</div>` : '';
+  html += `<p class="hint mt-foot">Model win chance: ${esc(m.H.sn)} ${Math.round(m.ph*100)}%, ${esc(m.A.sn)} ${Math.round((1-m.ph)*100)}%${lg === 'nhl' ? ` · expected score ${esc(m.A.sn)} ${x.xa.toFixed(1)}, ${esc(m.H.sn)} ${x.xh.toFixed(1)}` : ''}. Records: ${esc(m.A.sn)} ${m.A.w}-${m.A.l}${m.A.otl != null ? '-' + m.A.otl : ''}, ${esc(m.H.sn)} ${m.H.w}-${m.H.l}${m.H.otl != null ? '-' + m.H.otl : ''}; grades ${m.A.g.toFixed(1)} and ${m.H.g.toFixed(1)}.</p>`;
+  if (lg === 'nhl'){ const gl = z => z ? `${esc(z.n)} (${esc(z.src)})` : '?'; html += `<p class="hint mt-foot">Goalies in the model: ${gl(x.ga)} at ${gl(x.gh)}.</p>`; }
+  const inj = (t, L) => (L || []).filter(w => w.n !== 'Back-to-back').slice(0, 5).map(w => `${esc(w.n)} (${esc(w.st)})`).join(', ');
+  const ia = inj(m.A, x.ia), ih = inj(m.H, x.ih), b2b = [[m.A, x.ia], [m.H, x.ih]].filter(([, L]) => (L || []).some(w => w.n === 'Back-to-back')).map(([t]) => esc(t.sn));
+  if (ia || ih || b2b.length) html += `<p class="hint mt-foot">In the model: ${[ia && esc(m.A.sn) + ' without ' + ia, ih && esc(m.H.sn) + ' without ' + ih, b2b.length && 'back-to-back for ' + b2b.join(' and ')].filter(Boolean).join('; ')}.</p>`;
+  return html;
+}
+function proModelBet(g, m, bet, lg){
+  const LB = MODEL_LB[lg], x = m.x;
+  if (bet.market === 'moneyline'){
+    const p = bet.side === g.home_team_id ? m.ph : 1 - m.ph, e = bet.odds == null ? null : p - proImp(bet.odds);
+    return `<div class="model">Your ${LB} model gives this team ${Math.round(p*100)}% (fair ${fmtA(centsToAmerican(p))})${e == null ? '' : `: ${e >= 0 ? `<span class="${e >= .03 ? 'flag' : ''}">${(e*100).toFixed(1)} points of value at ${fmtA(bet.odds)}</span>` : `<span class="anti">${(-e*100).toFixed(1)} points against you at ${fmtA(bet.odds)}</span>`}`}${lg === 'nba' ? '' : (m.bets.some(b => b.k === 'ml') ? '' : (MODELS.nhl.m.rules || []).some(r => r.kind === 'ml') ? ' · not graded (below the NHL moneyline grade bar)' : ' · not graded (no NHL moneyline rule has beaten the books)')}.</div>`;
+  }
+  if (bet.market === 'spread' && lg === 'nba'){
+    const fair = bet.side === g.home_team_id ? m.model_home : -m.model_home, edge = bet.line - fair;
+    return `<div class="model">${grChip(edge >= 6 ? 'A' : '')}Your NBA model makes this team ${esc(fmtLine('spread', +fair.toFixed(1)))}: ${edge >= 0 ? `<span class="${edge >= 6 ? 'flag' : ''}">${edge.toFixed(1)} points of value at ${esc(fmtLine('spread', bet.line))}</span>` : `<span class="anti">${(-edge).toFixed(1)} points against you; the model is on the other side</span>`}</div>`;
+  }
+  if (bet.market === 'total'){
+    if (lg === 'nba'){ const edge = bet.side === 'over' ? m.model_total - bet.line : bet.line - m.model_total, gr = edge >= 9 ? 'A' : bet.side === 'under' && edge >= 4 ? 'B' : '';
+      return `<div class="model">${grChip(gr)}Your NBA model projects ${m.model_total} total points: ${edge >= 0 ? `<span class="${gr ? 'flag' : ''}">${edge.toFixed(1)} points of value on the ${bet.side}</span>` : `<span class="anti">${(-edge).toFixed(1)} points against you; the model is on the other side</span>`}</div>`; }
+    const q = nhlOver(x.xh, x.xa, bet.line), p = bet.side === 'over' ? q.over : q.under, e = bet.odds == null ? null : p - proImp(bet.odds);
+    return `<div class="model">Your NHL model: ${bet.side} ${bet.line} hits ${Math.round(p*100)}%${q.over + q.under < .99 ? ' (pushes ' + Math.round((1 - q.over - q.under)*100) + '%)' : ''}${e == null ? '' : ` · ${e >= 0 ? `${(e*100).toFixed(1)} points of value` : `<span class="anti">${(-e*100).toFixed(1)} points against you</span>`} at ${fmtA(bet.odds)}`}.</div>`;
+  }
+  if (bet.market === 'spread' && lg === 'nhl') return `<div class="model">Your NHL model: ${esc(m.H.sn)} ${Math.round(m.ph*100)}% to win, expected score ${esc(m.A.sn)} ${x.xa.toFixed(1)}, ${esc(m.H.sn)} ${x.xh.toFixed(1)} (puck lines: favorite wins by 2+ about ${Math.round(100 * Math.max(x.pl_h, x.pl_a))}%).</div>`;
+  return '';
+}
+function proFoot(lg){
+  const M = MODELS[lg], R = M.m.rules;
+  if (lg === 'nba') return `<p class="hint">NBA model numbers are from your NBA Team Grades page (${esc(M.updated)} run; injuries from ESPN valued with NBA 2K ratings). Grades are the NBA Potential bets rules: spread A 6+ points off, total A 9+, under B 4+. Their edge was against opening lines, not closing ones, so bet early.</p>`;
+  const rl = Array.isArray(R) && R.length ? 'Grades are the NHL Potential bets rules (bet types that beat DraftKings’ past lines).' : 'No NHL bet type has beaten the sportsbooks in the backtest yet, so nothing gets a grade: the numbers are information only.';
+  return `<p class="hint">NHL model numbers are from your NHL Team Grades page (${esc(M.updated)} run; that night’s goalies, injuries and back-to-backs in). ${rl}</p>`;
+}
 // ---------- game board (every line for one game) ----------
 function anMain(g, per){
   // per book: first non-live entry for each side of each market
@@ -1767,7 +1879,8 @@ async function renderGames(){
         const sgr = capGrade(betGrade(lg, 'spread', sg, c.home), m), tgr = betGrade(lg, 'total', tg);
         if (sgr && sgr !== 'D') tags.push(`<span class="tag${sgr === 'A' || sgr === 'B' ? ' good' : ''}">Spread ${grChip(sgr)}gap ${sg.toFixed(1)}</span>`);
         if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`);
-        if (lg === 'ncaaf'){ const ot = optTag(g, m); if (ot) tags.push(ot); } }
+        if (lg === 'ncaaf'){ const ot = optTag(g, m); if (ot) tags.push(ot); }
+        if (m.pro) for (const b of (m.bets || [])) tags.push(`<span class="tag good" title="Graded on your ${MODEL_LB[lg]} Potential bets page">${esc(proBetTxt(g, m, b))} ${grChip(b.g)}</span>`); }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)
       const legsHere = p => /^Parlay/i.test(p.text) ? p.text.replace(/^Parlay:\s*/i, '').split(' + ').filter(l => { const nm = l.replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, ''); return placedIs(a, nm, lg) || placedIs(h, nm, lg); }) : null;
       const teamOfP = p => { const lgs = legsHere(p); const nm = p.side || (lgs && lgs.length ? lgs[0].replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, '') : '');

@@ -31,6 +31,7 @@ SKIP = {('nhl', 'BetMGM')}   # moneylines and spreads only. Dec 15 2026 (Aidan c
 HOLD = timedelta(hours=6)    # any book caught with a moneyline on the wrong team sits out that league's moneylines and spreads this long
 FEE = {'Novig': 0.03, 'Kalshi': 0.07}   # taker fee = k x P x (1-P) per $1 contract. Novig: pre-game game lines, from Dec 1 2026
 DAYS = 4                 # today + 3
+ALERTS_ON = False        # Dec 15 2026: Aidan paused the Arb Finder's Discord posts "for now". True turns them back on
 ALERT_AT = 1.0           # %
 TOO_GOOD = 6.0           # % : almost always a wrong/old price or a mismatched game, so it's shown as "check" and never alerted or logged
 RECHECK_WAIT = 40        # seconds
@@ -480,7 +481,7 @@ def run(path):
     log = update_log(old, confirmed, now)
     log = [e for e in log if parse_t(e['first']) > now - timedelta(days=60)][-4000:]
 
-    hook = 'dry' if os.environ.get('DRY_RUN') else (os.environ.get('DISCORD_WEBHOOK_ARB') or os.environ.get('DISCORD_WEBHOOK') or '').strip()
+    hook = '' if not ALERTS_ON else 'dry' if os.environ.get('DRY_RUN') else (os.environ.get('DISCORD_WEBHOOK_ARB') or os.environ.get('DISCORD_WEBHOOK') or '').strip()
     sent = {k: v for k, v in (st.get('sent') or {}).items() if parse_t(v['st']) > now}; posted = 0
     for r in sorted(confirmed, key=lambda r: -r['m']):
         if r['sc'] != 'm' or r['m'] < ALERT_AT or parse_t(r['st']) < now + MIN_LEAD: continue

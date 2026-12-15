@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-15T10:17:33.354196+00:00",
+"updated": "2026-12-15T18:04:18.248667+00:00",
 "bias": -0.68,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -815,36 +815,6 @@
 },
 {
 "date": "2026-12-15",
-"start": "2026-12-16T01:30Z",
-"home": "New Mexico State",
-"away": "Pacific",
-"neutral": false,
-"total": 133.2,
-"poss": 65.0,
-"gp_home": 10,
-"gp_away": 12,
-"season_day": 44,
-"ok": true,
-"v2": {
-"p_poss": 65.0393,
-"raw_total": 133.9156,
-"pace_gap": 2.0853,
-"dn": 44.0,
-"neu": 0.0,
-"gp_min": 10.0,
-"tp_sum": 0.6851,
-"otp_sum": 0.6133,
-"tpr_sum": 0.8208,
-"ftr_sum": 0.6297,
-"luck3_h": 0.0085,
-"luck3_a": 0.0116,
-"res3": -19.6667,
-"res5": -16.625,
-"rest_min": 3.0
-}
-},
-{
-"date": "2026-12-15",
 "start": "2026-12-16T01:45Z",
 "home": "Omaha",
 "away": "Sam Houston",
@@ -960,6 +930,36 @@
 "luck3_a": -0.0317,
 "res3": -35.0,
 "res5": -35.0,
+"rest_min": 3.0
+}
+},
+{
+"date": "2026-12-15",
+"start": "2026-12-16T02:00Z",
+"home": "New Mexico State",
+"away": "Pacific",
+"neutral": false,
+"total": 133.2,
+"poss": 65.0,
+"gp_home": 10,
+"gp_away": 12,
+"season_day": 44,
+"ok": true,
+"v2": {
+"p_poss": 65.0393,
+"raw_total": 133.9156,
+"pace_gap": 2.0853,
+"dn": 44.0,
+"neu": 0.0,
+"gp_min": 10.0,
+"tp_sum": 0.6851,
+"otp_sum": 0.6133,
+"tpr_sum": 0.8208,
+"ftr_sum": 0.6297,
+"luck3_h": 0.0085,
+"luck3_a": 0.0116,
+"res3": -19.6667,
+"res5": -16.625,
 "rest_min": 3.0
 }
 },

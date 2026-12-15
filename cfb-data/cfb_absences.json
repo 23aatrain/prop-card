@@ -603,14 +603,6 @@
    "note": "declared for 2027 NFL Draft Dec 10 (X post); PFR 10:42 am byline, timezone not stated, ET assumed; will not play in Duke's Mayo Bowl"
   },
   {
-   "team": "Clemson",
-   "player": "Christopher Vizzina",
-   "reason": "transfer portal",
-   "source": "https://www.yardbarker.com/college_football/articles/dabo_swinney_clemson_dealt_major_qb_blow_before_pop_tarts_bowl/s1_17615_44693140",
-   "first_seen": "2026-12-10T16:50:54Z",
-   "note": "Portal plan first reported Dec 10 (CBS Sports/TigerNet); Athlon says walk-on Trent Pearman starts the bowl. Out since Nov 14 concussion, missed last 2 regular-season games."
-  },
-  {
    "team": "Arizona State",
    "player": "Cutter Boley",
    "reason": "transfer portal",
@@ -1206,6 +1198,103 @@
    "source": "https://sports.yahoo.com/nfl/articles/star-mizzou-left-tackle-reportedly-182330567.html",
    "first_seen": "2026-12-15T18:23:00Z",
    "note": "LT, captain; Matt Zenitz (CBS/247Sports) Dec 15: expected to declare for the 2027 NFL Draft and will not play in the Texas Bowl; Jack Lange likely starts"
+  },
+  {
+   "team": "Clemson",
+   "player": "Will Heldt",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/nfl/articles/clemson-pass-rusher-declares-nfl-224850656.html",
+   "first_seen": "2026-12-14T22:48:00Z",
+   "note": "DE; declared for the 2027 NFL Draft Dec 14; Swinney confirmed Dec 15 he will not play in the Pop-Tarts Bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Ronan O'Connell",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/veteran-clemson-offensive-lineman-plans-171910587.html",
+   "first_seen": "2026-12-14T17:19:00Z",
+   "note": "RG, started the last two games; portal plan reported Dec 14; Swinney confirmed Dec 15 he is opting out of the bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Peyton Streko",
+   "reason": "transfer portal",
+   "source": "https://www.tigernet.com/clemson-football/news/clemson-rb-plans-to-enter-transfer-portal-50342",
+   "first_seen": "2026-12-11T23:07:12Z",
+   "note": "Walk-on RB; missed all of 2026 injured; Swinney confirmed Dec 15 he will not play in the bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Brayden Jacobs",
+   "reason": "injury",
+   "source": "https://www.theclemsoninsider.com/2026/12/15/swinney-updates-opt-outs-injuries-for-bowl-game/",
+   "first_seen": "2026-12-15T19:21:53Z",
+   "note": "Starting LT; Swinney Dec 15: having surgery, out for the bowl; no earlier report or injury date found"
+  },
+  {
+   "team": "Clemson",
+   "player": "Jarvis Green",
+   "reason": "injury",
+   "source": "https://www.theclemsoninsider.com/2026/12/15/swinney-updates-opt-outs-injuries-for-bowl-game/",
+   "first_seen": "2026-12-15T19:21:53Z",
+   "note": "Starting RB; Swinney Dec 15: surgery, out for the bowl; no earlier report or injury date found"
+  },
+  {
+   "team": "Clemson",
+   "player": "Tristan Smith",
+   "reason": "injury",
+   "source": "https://www.theclemsoninsider.com/2026/12/15/swinney-updates-opt-outs-injuries-for-bowl-game/",
+   "first_seen": "2026-11-28T12:00:00Z",
+   "out_since": "2026-11-28",
+   "note": "WR; hurt in the regular-season finale against South Carolina; Swinney confirmed Dec 15 he is out for the bowl"
+  },
+  {
+   "team": "Clemson",
+   "player": "Myles Oliver",
+   "reason": "injury",
+   "source": "https://www.theclemsoninsider.com/2026/12/15/swinney-updates-opt-outs-injuries-for-bowl-game/",
+   "first_seen": "2026-12-15T19:21:53Z",
+   "note": "Backup DB; Swinney Dec 15: out for the bowl; injury date not reported"
+  },
+  {
+   "team": "Virginia Tech",
+   "player": "Ayden Greene",
+   "reason": "transfer portal",
+   "source": "https://techsideline.com/article/2026/12/08/hokies-wide-receiver-ayden-greene-will-enter-transfer-portal",
+   "first_seen": "2026-12-08T19:22:15Z",
+   "note": "WR; portal plan first reported Dec 8; confirmed out of the Military Bowl Dec 15 (https://fightinggobbler.com/virginia-tech-will-be-shorthanded-in-the-military-bowl-against-army-after-5-opt-outs)"
+  },
+  {
+   "team": "Virginia Tech",
+   "player": "Tyler Mason",
+   "reason": "transfer portal",
+   "source": "https://www.si.com/college/virginiatech/football/virginia-tech-rb-tyler-mason-plans-to-enter-transfer-portal-01m9k30apw8j",
+   "first_seen": "2026-12-11T20:00:01Z",
+   "note": "RB; portal plan reported Dec 11; confirmed out of the Military Bowl Dec 15"
+  },
+  {
+   "team": "Virginia Tech",
+   "player": "Kemari Copeland",
+   "reason": "opt-out (reason not given)",
+   "source": "https://fightinggobbler.com/virginia-tech-will-be-shorthanded-in-the-military-bowl-against-army-after-5-opt-outs",
+   "first_seen": "2026-12-15T18:45:00Z",
+   "note": "DT; Virginia Tech announced Dec 15 he will not practice or play in the Military Bowl"
+  },
+  {
+   "team": "Virginia Tech",
+   "player": "Javion Hilson",
+   "reason": "opt-out (reason not given)",
+   "source": "https://fightinggobbler.com/virginia-tech-will-be-shorthanded-in-the-military-bowl-against-army-after-5-opt-outs",
+   "first_seen": "2026-12-15T18:45:00Z",
+   "note": "DE; Virginia Tech announced Dec 15 he will not practice or play in the Military Bowl"
+  },
+  {
+   "team": "Virginia Tech",
+   "player": "Logan Howland",
+   "reason": "opt-out (reason not given)",
+   "source": "https://fightinggobbler.com/virginia-tech-will-be-shorthanded-in-the-military-bowl-against-army-after-5-opt-outs",
+   "first_seen": "2026-12-15T18:45:00Z",
+   "note": "OL; Virginia Tech announced Dec 15 he will not practice or play in the Military Bowl"
   }
  ]
 }

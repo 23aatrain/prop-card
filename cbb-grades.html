@@ -737,6 +737,30 @@ document.getElementById('anb').innerHTML=D.b.an.an.filter(a=>window.GH?a.ok:(a.w
  lab();let q=0;new MutationObserver(()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;lab()})}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style>
+.pt-tiles{margin:10px 0 12px;max-width:900px}.pt-tiles .pos,.pt-tiles .neg{font-weight:400}
+table.tally{font-size:14px;width:auto;min-width:min(620px,100%)}.tally td,.tally th{padding:6px 12px 6px 8px;position:static;cursor:default}.tally td.r,.tally th.r{text-align:right}
+.tally tr:first-child td{font-weight:600}.pt-h{margin:14px 0 4px;font-size:14px;font-weight:600;color:var(--mut)}
+#edges .pt-scroll{display:inline-block;max-width:100%;margin-bottom:14px}
+@media(max-width:600px){table.tally{width:100%}.tally td,.tally th{padding:6px 5px;font-size:13px}.tally th{white-space:normal;vertical-align:bottom}html[data-view=bets] #edges .pt-scroll{display:block;border:1px solid var(--line);border-radius:10px;background:var(--card)}}
+</style>
+<script>
+// RUNNING TALLIES for the paper trackers (Aidan, Dec 15 2026: "can you put running tallies for the paper bets"). Worked out here from the
+// tracker files' own graded picks, so they update by themselves. Units at -110 (win +1, loss -1.1); CLV in points. Paper only, not bets.
+window.paperTally=(()=>{const sg=(v,d)=>(v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(d),cl=v=>v>0?'pos':v<0?'neg':'';
+const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
+const add=(t,x,c)=>{if(x==='Win')t.w++;else if(x==='Loss')t.l++;else if(x==='Push')t.p++;if(x&&c!=null){t.cn++;t.c+=c;if(c>0)t.cb++}return t};
+const nw=()=>({w:0,l:0,p:0,cn:0,c:0,cb:0}),rec=t=>`${t.w}-${t.l}${t.p?'-'+t.p:''}`,un=t=>t.w-1.1*t.l,wp=t=>t.w+t.l?(100*t.w/(t.w+t.l)).toFixed(1)+'%':'\u2013';
+const sum=(B,k)=>B.reduce((t,b)=>add(t,b[k],b.clv_pts),nw());
+return (B,splits)=>{const G=B.filter(b=>b.result);if(!G.length)return '';const T=sum(G,'result'),open=B.length-G.length,tile=(v,l,c)=>`<div><b class="${c||''}">${v}</b><span>${l}</span></div>`;
+let o='<div class="tp-tiles pt-tiles">'+tile(rec(T),splits?'At the opener':'Vs the close')+tile(wp(T),'Win rate')+tile(sg(un(T),1)+'u','Units at \u2212110',cl(un(T)));
+if(T.cn)o+=tile(sg(T.c/T.cn,2),'Avg CLV, points',cl(T.c))+tile(`${T.cb}/${T.cn}`,'Beat the close');
+if(splits){const C=sum(G,'result_close'),O=sum(G.filter(b=>b.side==='Over'),'result'),U=sum(G.filter(b=>b.side==='Under'),'result');o+=tile(rec(C),`Vs the close (${sg(un(C),1)}u)`)+tile(rec(O),`Overs (${sg(un(O),1)}u)`)+tile(rec(U),`Unders (${sg(un(U),1)}u)`)}
+o+=tile(String(open),'Open')+'</div>';
+const run=nw(),rows=[...new Set(G.map(b=>b.date))].sort().map(d=>{const D=G.filter(b=>b.date===d),t=sum(D,'result');D.forEach(b=>add(run,b.result,b.clv_pts));
+return `<tr><td>${dd(d)}</td><td class="r">${rec(t)}</td><td class="r"><b>${rec(run)}</b></td><td class="r">${wp(run)}</td><td class="r ${cl(un(run))}">${sg(un(run),1)}u</td>${T.cn?`<td class="r">${run.cn?sg(run.c/run.cn,2):'\u2013'}</td>`:''}</tr>`}).reverse();
+return o+`<p class="pt-h">Running tally, newest day first (52.4% wins breaks even)</p><div class="scroll s2 pt-scroll"><table class="tally"><thead><tr><th>Day</th><th class="r">That day</th><th class="r">Running</th><th class="r">Win rate</th><th class="r">Units</th>${T.cn?'<th class="r">Avg CLV</th>':''}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}})();
+</script>
 <script>
 // PAPER OVERS (Aidan, Dec 4 2026: "Track it, no bets"): games where regulars who sat out their last game add up to 30%+ of the two teams'
 // production. Written and graded by the daily run (cbb-data/paper_overs.json). Not bets.
@@ -745,7 +769,7 @@ const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
 const B=(P.bets||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,30);
 const outs=b=>[[b.away,b.away_out],[b.home,b.home_out]].filter(x=>x[1]&&x[1].length).map(x=>e(x[0])+': '+x[1].map(e).join(', ')).join('; ');
-el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked overs (paper only, not bets)</h3><p class="mut">${e(P.rule||'Over the closing total when regulars who sat out their last game add up to 30%+ of the two teams’ production. Paper only, not a bet.')} Record so far: <b>${R.w}-${R.l}${R.p?'-'+R.p:''}</b>${R.open?`, ${R.open} open`:''}. Becomes a real bet only after 100+ graded games beat the close.</p>`+
+el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked overs (paper only, not bets)</h3><p class="mut">${e(P.rule||'Over the closing total when regulars who sat out their last game add up to 30%+ of the two teams’ production. Paper only, not a bet.')} Becomes a real bet only after 100+ graded games beat the close: ${R.w+R.l+R.p} graded so far.</p>`+paperTally(P.bets||[],false)+
 (B.length?`<div class="scroll s2"><table class="stack po"><thead><tr><th>Date</th><th>Game</th><th>Sat out last game</th><th class="r">Close</th><th class="r">Final</th><th>Result</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} @ ${e(b.home)}</td><td class="mut">${outs(b)}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${b.result?`<b class="${b.result==='Win'?'pos':b.result==='Loss'?'neg':''}">${e(b.result)}</b>`:'<span class="mut">open</span>'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet.</p>')}catch(_){}})();
 </script>
 
@@ -759,7 +783,7 @@ const r=x=>x?`${x.w}-${x.l}${x.p?'-'+x.p:''}`:'0-0';
 const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
 const B=(P.bets||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
 const res=x=>x?`<b class="${x==='Win'?'pos':x==='Loss'?'neg':''}">${e(x)}</b>`:'<span class="mut">open</span>';
-el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked totals: model v2 over/unders (paper only, not bets)</h3><p class="mut">${e(P.rule)} At the opener: <b>${r(R.at_open)}</b> · vs the close: <b>${r(R.vs_close)}</b> · Overs ${r(R.overs)}, Unders ${r(R.unders)}${R.open?` · ${R.open} open`:''}${R.clv_n?` · avg CLV ${R.clv_avg>0?'+':''}${R.clv_avg} pts, beat the close ${R.clv_beat}/${R.clv_n}`:''}.</p>`+
-(B.length?`<div class="scroll s2"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th class="r">Model v2</th><th class="r">Edge</th><th class="r">Close</th><th class="r">Final</th><th>At opener</th><th>Vs close</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} ${b.neutral?'vs':'@'} ${e(b.home)}</td><td><b>${e(b.side)} ${e(b.line)}</b></td><td class="r">${b.model_total}</td><td class="r">${b.edge}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${res(b.result)}</td><td>${res(b.result_close)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet: picks appear as openers post.</p>')}catch(_){}})();
+el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked totals: model v2 over/unders (paper only, not bets)</h3><p class="mut">${e(P.rule)}</p>`+paperTally(P.bets||[],true)+
+(B.length?`<div class="scroll s2"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th class="r">Model v2</th><th class="r">Edge</th><th class="r">Close</th><th class="r">Final</th><th>At opener</th><th>Vs close</th><th class="r">CLV</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} ${b.neutral?'vs':'@'} ${e(b.home)}</td><td><b>${e(b.side)} ${e(b.line)}</b></td><td class="r">${b.model_total}</td><td class="r">${b.edge}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${res(b.result)}</td><td>${res(b.result_close)}</td><td class="r">${b.clv_pts==null?'–':(b.clv_pts>0?'+':'')+b.clv_pts}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet: picks appear as openers post.</p>')}catch(_){}})();
 </script>
 </body></html>

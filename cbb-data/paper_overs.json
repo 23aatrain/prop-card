@@ -642,12 +642,30 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-16|Stetson|Wright State",
+   "date": "2026-12-16",
+   "start": "2026-12-16T19:00:00-05:00",
+   "away": "Stetson",
+   "home": "Wright State",
+   "miss_val": 0.364,
+   "away_out": [
+    "Collin Kuhl"
+   ],
+   "home_out": [
+    "Dominic Pangonis"
+   ],
+   "model_total": 152.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 13,
   "l": 11,
   "p": 0,
-  "open": 11
+  "open": 12
  }
 }

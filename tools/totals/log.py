@@ -20,7 +20,7 @@ for a in (st.get('total_alerts') or []) + [x for x in st.get('alerts') or [] if 
     if b is None:
         bets[k] = dict(key=k, date=a['date'], start=a.get('start'), away=a['away'], home=a['home'], neutral=a.get('neutral'), side=a['side'], line=a['side_line'], odds=a.get('best_odds') or -110,
                        book=a.get('best_book'), open_total=a.get('open_total'), model_total=a.get('model_total'), edge=a.get('edge'), units=a.get('units', 1), analysts=a.get('with_') or [],
-                       against=a.get('against') or [], at=a.get('at'), an_id=a.get('an_id'), final=None, result='', close=None, clv_pts=None, units_won=None)
+                       against=a.get('against') or [], at=a.get('at'), an_id=a.get('an_id'), model=a.get('model') or 'v1', final=None, result='', close=None, clv_pts=None, units_won=None)
     elif a.get('units', 1) > b['units'] and not b['result']:
         b['units'] = a['units']; b['analysts'] = a.get('with_') or b['analysts']       # upgrade: keeps the first alert's line and price
 A = json.load(gzip.open(os.path.join(dd, 'an_games.json.gz'), 'rt'))
@@ -39,11 +39,18 @@ for b in bets.values():
     b['units_won'] = round(b['units'] if d > 0 else -risk(b['units'], b['odds']) if d < 0 else 0, 2)
     if close is not None: b['close'] = close; b['clv_pts'] = round((close - b['line']) * sgn, 1)
 B = sorted(bets.values(), key=lambda b: (b['date'], b.get('start') or '', b['key']))
-G = [b for b in B if b['result']]; C = [b for b in G if b['clv_pts'] is not None]
-rec = dict(w=sum(b['result'] == 'Win' for b in G), l=sum(b['result'] == 'Loss' for b in G), p=sum(b['result'] == 'Push' for b in G), units=round(sum(b['units_won'] or 0 for b in G), 2),
-           clv_n=len(C), clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None, clv_beat=sum(b['clv_pts'] > 0 for b in C), open=len(B) - len(G))
-new = {'record': rec, 'bets': B, 'removed': sorted(removed)}
-if new != {k: log.get(k) for k in ('record', 'bets', 'removed')}:
+
+
+def record(S):
+    G = [b for b in S if b['result']]; C = [b for b in G if b['clv_pts'] is not None]
+    return dict(w=sum(b['result'] == 'Win' for b in G), l=sum(b['result'] == 'Loss' for b in G), p=sum(b['result'] == 'Push' for b in G), units=round(sum(b['units_won'] or 0 for b in G), 2),
+                clv_n=len(C), clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None, clv_beat=sum(b['clv_pts'] > 0 for b in C), open=len(S) - len(G))
+
+
+# "record" = the older totals model's alerts (Dec 1-4 2026); "record_v2" = totals model v2's alerts (Dec 15 2026 on)
+rec = record([b for b in B if b.get('model') != 'v2']); rec2 = record([b for b in B if b.get('model') == 'v2'])
+new = {'record': rec, 'record_v2': rec2, 'bets': B, 'removed': sorted(removed)}
+if new != {k: log.get(k) for k in ('record', 'record_v2', 'bets', 'removed')}:
     from datetime import datetime, timezone
     new['updated'] = datetime.now(timezone.utc).isoformat(); json.dump(new, open(lp, 'w'), indent=0)
-print('totals log', len(B), 'bets', rec)
+print('totals log', len(B), 'bets', rec, 'v2', rec2)

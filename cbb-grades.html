@@ -612,7 +612,8 @@ if(window.GH){(async()=>{
  try{const L=await (await fetch('cbb-data/totals_log.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();
   const R=L.record||{},n=(R.w||0)+(R.l||0)+(R.p||0),el=document.getElementById('totrec');if(!el||!n)return;
   const pm=v=>v==null?'–':(v>0?'+':'')+(+v).toFixed(Number.isInteger(+v)?0:1);
-  el.textContent=` Over/unders the model has flagged so far (every Discord alert, at the alert's number and price, whether or not you bet it): ${R.w||0}-${R.l||0}${R.p?'-'+R.p:''}, ${pm(R.units)} units`+(R.clv_n?`, closing line value ${pm(R.clv_avg)} points a bet (beat the close ${R.clv_beat} of ${R.clv_n})`:'')+`${R.open?`, ${R.open} not graded yet`:''}.`;
+  const say=(R,t)=>{const n=(R.w||0)+(R.l||0)+(R.p||0);return n||R.open?` ${t}: ${R.w||0}-${R.l||0}${R.p?'-'+R.p:''}, ${pm(R.units)} units`+(R.clv_n?`, closing line value ${pm(R.clv_avg)} points a bet (beat the close ${R.clv_beat} of ${R.clv_n})`:'')+`${R.open?`, ${R.open} not graded yet`:''}.`:''};
+  el.textContent=say(L.record_v2||{},'Model v2 Discord alerts so far (at the alert\u2019s number and price, whether or not you bet them)')+say(R,'The older model\u2019s alerts, Dec 1 to 4');
  }catch(e){}})()}
 // GitHub copy only (Aidan, Nov 30 2026: current line, total and a grade for every upcoming game): Action Network consensus
 // (book 15) spread and total for the full D1 slate, refreshed every 5 minutes while the page is open.

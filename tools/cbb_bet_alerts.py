@@ -10,11 +10,10 @@ also kept in state.json "alerts" so the morning run can log and grade it. Bets a
 units at the best price. Units only on GitHub, no dollar amounts (Aidan, Nov 30 2026).
 Run by .github/workflows/cbb-alerts.yml.
 
-Totals (Aidan, Dec 1 2026: "add it to github. Treat it as same as spread with one unit, and add unit if experts agree"): the totals model
-(tools/totals/model.py, cbb-data/model_totals.json, rebuilt by cbb-totals.yml) is compared with the opening total (book 30). A total bet =
-model 4+ points off the opener, December on, both teams 8+ games, and one of his books still within half a point of the opener (backtest
-2024-25 and 2025-26: 54.2% at the opener, 53.2% half a point worse, 52.1% a point worse, about 50% against the close). 1 unit; 2 when a
-profitable CBB analyst has the same over/under and none has the other side. See totals_alerts().
+Totals (Aidan, Dec 15 2026: "Can I get discord alerts for Total edges: model v2 over/unders"): the picks are totals model v2's (the same
+formula and 3-point rule as tools/totals/paper.py and the "Total edges" table on cbb-bets.html): 3+ points off the opening total (book 30),
+December on, both teams 8+ games. 1 unit, and only while a book still has the opener's number or better at a price better than -115 (blind
+test 2024-25 and 2025-26: 57.7% at the opener, 52.7% at the close). The older totals model's alerts stopped on Dec 4 2026. See totals_alerts().
 
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
        python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
@@ -500,9 +499,8 @@ def main(sp, op):
     print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
 
 
-TOTAL_BETS = False
-TOTALS_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_totals.json'
-TOT_EDGE, TOT_REACH = 4.0, 0.5
+RAW = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/'
+V2_EDGE = 3.0
 
 
 def total_of(g, book, side):
@@ -511,28 +509,25 @@ def total_of(g, book, side):
     return None if o is None else (float(o['value']), o.get('odds'))
 
 
-# totals Aidan had taken out by hand (stale numbers): never upgraded. Read from the repo's cbb-data/totals_log.json "removed".
-REMOVED_TOT = [set()]
+def v2_pred(C, m, opn):
+    """Totals model v2: predicted final total minus the opening total (same as v2_pred in tools/totals/paper.py)."""
+    x = dict(m.get('v2') or {}); x['diff'] = (x['raw_total'] if x.get('raw_total') is not None else m['total']) - opn; x['open'] = opn
+    return C['intercept'] + sum(c * ((x[f] if x.get(f) is not None else md) - mu) / sd
+                                for f, c, mu, sd, md in zip(C['features'], C['coef'], C['mu'], C['sd'], C['median']))
 
 
 def totals_alerts(state, now, hook, today, board, tot_picks):
-    """Over/under bets from the totals model (Aidan, Dec 1 2026: "Treat it as same as spread with one unit, and add unit if experts agree").
-    Bet = model total 4+ off the OPENING total (book 30), December on, both teams 8+ games (model_totals.json "ok"), and one of his
-    books still within half a point of the opener: the edge is only against the opener (54.2% there, 52.1% a point worse, ~50% at
-    the close), so a total that has already moved gets no alert. 1 unit; 2 when a profitable CBB analyst agrees and none is against."""
-    # TOTALS ARE INFORMATION ONLY (Aidan, Dec 4 2026, "Info only"): neither this totals model nor Torvik's projected totals beat closing
-    # totals (about 49-50% at every edge size, 2025-26 and 2026-27), so no total alerts or upgrades are sent. Set TOTAL_BETS = True to restore.
-    if not TOTAL_BETS: return
-    try: REMOVED_TOT[0] = set(json.load(open(os.path.join(ROOT, 'cbb-data', 'totals_log.json'))).get('removed') or [])
-    except Exception:
-        try: REMOVED_TOT[0] = set(get('https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/totals_log.json?t=' + str(int(time.time()) // 60)).get('removed') or [])
-        except Exception as e: print('totals log unavailable', e)
-    try: MT = get(TOTALS_URL + '?t=' + str(int(time.time()) // 60))
-    except Exception:
-        try: MT = json.load(open(os.path.join(ROOT, 'cbb-data', 'model_totals.json')))
-        except Exception as e: print('model totals unavailable', e); return
-    rows = [m for m in MT.get('games') or [] if m.get('ok') and m.get('start') and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now and str(m.get('date', ''))[5:7] != '11']
-    if not rows: print('totals: no eligible upcoming games'); return
+    """Over/under bets from totals model v2 (Aidan, Dec 15 2026). One alert per game, to win 1 unit, the first time a v2 pick (3+ off the
+    opening total) has one of his books or Novig at the opener's number or better at a price better than -115. A pick the tracker
+    (cbb-data/paper_totals.json) already logged keeps its logged side, opener and number. Analysts are shown for information only: a second
+    unit for them hasn't been tested with v2, so there are no upgrades."""
+    v = '?t=' + str(int(time.time()) // 60)
+    MT = get(RAW + 'cbb-data/model_totals.json' + v)
+    try: C = json.load(open(os.path.join(ROOT, 'tools', 'totals', 'v2_coef.json')))
+    except Exception: C = get(RAW + 'tools/totals/v2_coef.json' + v)
+    try: LOG = {b['key']: b for b in get(RAW + 'cbb-data/paper_totals.json' + v).get('bets') or [] if not b.get('result')}
+    except Exception as e: print('paper totals unavailable', e); LOG = {}
+    rows = [m for m in MT.get('games') or [] if m.get('start') and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now and str(m.get('date', ''))[5:7] != '11']
     if board is None:
         board = {}
         for d in (0, 1, 2):
@@ -541,7 +536,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             except Exception as e: print('AN lines failed', e)
     if tot_picks is None:
         fetch_picks(now); tot_picks = fetch_picks.tot
-    found = moved = sent = 0; NLT = [None]
+    opened = found = moved = sent = 0; NLT = None
     for m in rows:
         g = None
         for x in board.values():
@@ -549,76 +544,59 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             if h and a and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home']))): g = x; break
         if not g or g.get('status') not in (None, 'scheduled'): continue
         if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
-        opn = total_of(g, 30, 'over')
-        if not opn: continue
-        # an upgrade stays on the side of the first alert (totals he had removed as stale never upgrade); it goes out only while the total
-        # is still a bet by the rules below (Aidan, Dec 2 2026)
-        key = f"{m['date']}|{m['away']}|{m['home']}|total"
-        prev = state['sent'].get(key); prev_u = prev.get('units', 0) if isinstance(prev, dict) else 0
-        orig = None
-        if prev_u == 1 and f"{m['date']}|{m['away']}|{m['home']}" not in REMOVED_TOT[0]:
-            orig = next((a for a in reversed(state.get('total_alerts') or []) if a.get('date') == m['date'] and a.get('away') == m['away'] and a.get('home') == m['home']), None)
-        live = abs(m['total'] - opn[0]) >= TOT_EDGE
-        if not live: continue
-        if orig:
-            side = str(orig.get('side', '')).lower(); sg = 1 if side == 'over' else -1
-            if side not in ('over', 'under') or (m['total'] - opn[0]) * sg <= 0: continue
+        gk = f"{m['date']}|{m['away']}|{m['home']}"; key = gk + '|total'
+        o30 = total_of(g, 30, 'over'); lg = LOG.get(gk)
+        if o30: opened += 1
+        if lg: side, opn, mt, edge = lg['side'].lower(), float(lg['line']), float(lg['model_total']), float(lg['edge'])
         else:
-            side = 'over' if m['total'] > opn[0] else 'under'; sg = 1 if side == 'over' else -1
-        if live: found += 1
-        offs = [dict(book=nm, line=v[0], odds=v[1]) for b, nm in BOOKS.items() for v in [total_of(g, b, side)] if v and v[1] is not None and -200 <= v[1] <= 200]
-        ma = is_ma(m.get('home'), m.get('away')) or ma_game(g)
-        if ma:   # Massachusetts team: Novig's total only
-            try:
-                if NLT[0] is None: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NLT[0] = j if isinstance(j, list) else (j.get('events') or [])
-                offs = [o for o in novig_offers(NLT[0], g, side) if -135 <= o['odds'] <= 135]   # near-even prices only: far-off alternate totals are thin
-            except Exception as e: print('novig totals failed', e); offs = []
-        n_all = 1 if ma else len(offs)
+            if not o30 or not m.get('ok') or not m.get('v2'): continue
+            opn = o30[0]; pr = v2_pred(C, m, opn)
+            if abs(pr) < V2_EDGE: continue
+            side, mt, edge = ('over' if pr > 0 else 'under'), opn + pr, abs(pr)
+        found += 1
+        if key in state['sent']: continue
+        sg = 1 if side == 'over' else -1
+        ma = is_ma(m.get('home'), m.get('away')) or ma_game(g)   # Massachusetts team: Novig's total only
+        offs = [] if ma else [dict(book=nm, line=t[0], odds=t[1]) for b, nm in BOOKS.items() for t in [total_of(g, b, side)] if t and t[1] is not None and -200 <= t[1] <= 200]
+        offs = [o for i, o in enumerate(offs) if o['book'] not in {z['book'] for z in offs[:i]}]
+        n_all = len(offs)
         offs = [o for o in offs if o['book'] != 'Fanatics']   # Fanatics' totals lag in Action Network's feed (Aidan, Dec 1 2026: "Fanatics was lagging")
-        all_offs = sorted(offs, key=lambda o: (o['line'] * sg, -o['odds']))
-        offs = [o for o in all_offs if (o['line'] - opn[0]) * sg <= TOT_REACH + 1e-9]
+        rank = lambda o: (o['line'] * sg, -o['odds'])
+        try:
+            if NLT is None: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NLT = j if isinstance(j, list) else (j.get('events') or [])
+            nv = [o for o in novig_offers(NLT, g, side) if -135 <= o['odds'] <= 135]   # near-even prices only: far-off alternate totals are thin
+            if offs and not ma:   # Novig lists many alternate totals: take its price at the best book's number, or its nearest one
+                top = min(offs, key=rank)['line']
+                nv = sorted((o for o in nv if abs(o['line'] - top) <= 1.5), key=lambda o: (abs(o['line'] - top), -o['odds']))[:1]
+            offs += nv
+        except Exception as e: print('novig totals failed', e)
+        offs = sorted(offs, key=rank)
+        # ONLY PROFITABLE BETS: the opener's number or better at a price better than -115
+        reach = [o for o in offs if (o['line'] - opn) * sg <= 1e-9 and implied(o['odds']) < implied(-115) - 1e-12]
         # one book still at the old number while the rest (and the consensus) have moved is usually a stale feed, not a bettable line
-        # (Aidan, Dec 1 2026: the lines shown differed from the sportsbook): no alert unless two books or the consensus are in reach
         cons = total_of(g, 15, side)
-        stale = len(offs) == 1 and n_all >= 3 and not (cons and (cons[0] - opn[0]) * sg <= TOT_REACH + 1e-9)
-        # a total is only a bet (first unit or second) while the model is 4+ off the opener and a book is within half a point of it:
-        # the totals backtest is about break-even a point past the opener (Aidan, Dec 2 2026: second unit fine at a worse number
-        # "as long as the model still views it as profitable")
-        if not live or not offs or stale: moved += 1; continue
-        on = [(n, t) for gid, n, t in tot_picks if gid == g['id']]
+        stale = not ma and len(reach) == 1 and n_all >= 3 and not (cons and (cons[0] - opn) * sg <= 0.5 + 1e-9)
+        if not reach or stale: moved += 1; continue
+        best = reach[0]
+        on = [(n, t) for gid, n, t in tot_picks or [] if gid == g['id']]
         with_ = sorted({n for n, t in on if t == side}); against = sorted({n for n, t in on if t != side})
-        best = offs[0]; limit = opn[0] + sg * TOT_REACH
-        # ONLY PROFITABLE BETS (Dec 2 2026): the best total must pass the same test (7+ at it, or at the opener's number or better with a
-        # price better than -115); a total half a point past the opener went 53.2%, under the -115 break-even, so it is no longer a bet
-        best = next((o for o in offs if second_unit((m['total'] - o['line']) * sg, o['line'], o['odds'], opn[0], -sg)[0]), None)
-        if best is None: moved += 1; continue
-        limit = opn[0]
-        units, su_txt = (2 if with_ and not against else 1), ''
-        TP = getattr(fetch_picks, 'tpx', {}) or {}
-        took_txt = lambda n: (lambda xl, xo: '' if xl is None else f" (took {xl:g}{f' {int(xo):+d}' if xo is not None else ''})")(*TP.get((g['id'], n), (None, None)))
-        if prev_u >= units: continue
         tip = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
-        head = 'UPGRADE: now to win 2 units' if prev_u else f"to win {units} unit{'s' if units > 1 else ''}"
-        text = (f"**CBB total ({head}): {side.capitalize()} {best['line']:g}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
-                f"Model total {m['total']:.1f} vs the opener {opn[0]:g}: edge {abs(m['total'] - opn[0]):.1f} pts.\n"
-                + "Best now: " + ' · '.join(f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs[:4]) + f" (on the {side}).\n"
-                # an upgrade asks for the ADDED unit only (Aidan, Dec 2 2026: "Both fixes"): he already has the first unit on
-                + (f"Add 1 unit: risk {risk(units - prev_u, best['odds']):.2f}u to win {units - prev_u}u at {best['book']}'s {int(best['odds']):+d} (your first unit stays as it is).\n" if prev_u
-                   else f"Risk {risk(units, best['odds']):.2f}u to win {units}u at {best['book']}'s {int(best['odds']):+d}.\n")
-                + f"Only bet it at {limit:g} or {'lower' if side == 'over' else 'higher'} at a price better than -115"
-                + (f" (or {m['total'] - 7 * sg:g} or {'lower' if side == 'over' else 'higher'} at any price)" if abs(m['total'] - opn[0]) >= 7 else '')
-                + ": that is where the model's totals have been profitable."
-                + (' Massachusetts team: Novig only.' if ma else '') + "\n"
-                + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_ else 'No profitable analyst on it yet; to win 2 units if one joins while it is still a bet.')
-                + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
+        text = (f"**CBB total (to win 1 unit): {side.capitalize()} {best['line']:g}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
+                f"Totals model v2 {mt:.1f} vs the opener {opn:g}: edge {edge:.1f} pts.\n"
+                + 'Best now: ' + ' · '.join(f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs[:5]) + ('' if not cons else f" · market {cons[0]:g}") + '.\n'
+                f"Risk {risk(1, best['odds']):.2f}u to win 1u at {best['book']}'s {int(best['odds']):+d}.\n"
+                f"Only bet it at {opn:g} or {'lower' if side == 'over' else 'higher'} at a price better than -115: past the opener the edge is mostly gone."
+                + (' Massachusetts team: Novig only.' if ma else '')
+                + (f"\nProfitable analysts with it: {', '.join(with_)}." if with_ else '') + (f"\nAgainst: {', '.join(against)}." if against else '') + f"\n{PAGE}")
         if post(hook, text):
-            state['sent'][key] = {'units': units, 'day': today}
-            state.setdefault('total_alerts', []).append(dict(market='total', an_id=g['id'], start=g.get('start_time'), day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
-                                        kind='open', side=side.capitalize(), side_line=best['line'], open_total=opn[0], model_total=m['total'], edge=round(abs(m['total'] - opn[0]), 1),
-                                        units=units, upgrade=bool(prev_u), best_book=best['book'], best_line=best['line'], best_odds=best['odds'],
+            state['sent'][key] = {'units': 1, 'day': today}
+            state.setdefault('total_alerts', []).append(dict(market='total', model='v2', an_id=g['id'], start=g.get('start_time'), day=today, at=now.isoformat(), date=m['date'], away=m['away'], home=m['home'],
+                                        neutral=bool(m.get('neutral')), kind='open', side=side.capitalize(), side_line=best['line'], open_total=opn, model_total=round(mt, 1), edge=round(edge, 1),
+                                        units=1, upgrade=False, best_book=best['book'], best_line=best['line'], best_odds=best['odds'],
                                         venues=[f"{o['book']} {o['line']:g} ({int(o['odds']):+d})" for o in offs], with_=with_, against=against))
             sent += 1
-    print(f'totals: {len(rows)} eligible games; {found} edges vs the opener; {moved} not bettable within {TOT_REACH} of the opener; {len(tot_picks)} analyst over/unders; {sent} alerts sent')
+    state['totals_v2'] = dict(games=len(rows), with_opener=opened, picks=found, not_bettable=moved)   # last check, to see that it runs
+    print(f'totals v2: {len(rows)} upcoming games; {opened} with an opener; {found} picks; {moved} not at a bettable number; {sent} alerts sent')
 
 
 CARD_FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv'

@@ -91,6 +91,7 @@ html[data-view=bets] :is(#grades,.board,#kpis){display:none}
 html[data-view=bets] #slate{padding-top:8px}
 @media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13.5px}th,td{padding:7px 6px}.hide-s{display:none}#gt .bar{display:none}}
+.blx{font-size:12.5px;line-height:1.35;margin-top:2px}.blbest{color:var(--good);font-weight:700}.blno{color:var(--bad)}.blrest{color:var(--mut)}
 </style>
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
 <script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
@@ -134,6 +135,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <p class="mut">Data: ESPN game results and box scores through the open hoopR dataset (free). Rebuilt every morning and after each night's games.</p>
 </div></section>
 
+<script src="best-lines.js"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
@@ -185,6 +187,7 @@ function renderSlate(){
  D.up.filter(g=>new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
  const ks=Object.keys(by);
  $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
+ if(window.fillBestLines)fillBestLines('nba',D,byT);
 }
 function card(g){
  const h=byT[g.h],a=byT[g.a],tm=new Date(g.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
@@ -202,7 +205,7 @@ function mkTxt(g){
  if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
  const M=g.mk,fav=M.sp<0?byT[g.h].sn:byT[g.a].sn;
  let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${M.sp===0?'PK':esc(fav)+' −'+Math.abs(M.sp).toFixed(1)} · O/U ${M.tot==null?'–':M.tot.toFixed(1)}${M.sp_open!=null&&M.sp_open!==M.sp?` <i>(opened ${M.sp_open<0?esc(byT[g.h].sn):esc(byT[g.a].sn)} −${Math.abs(M.sp_open).toFixed(1)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(byT[g.h].sn):esc(byT[g.a].sn)} by ${Math.abs(M.edge).toFixed(1)}${M.tedge!=null?` · total ${M.tedge>0?'over':'under'} by ${Math.abs(M.tedge).toFixed(1)}`:''}</span></div>`;
- if(g.bets&&g.bets.length)h+=g.bets.map(b=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · ${b.g==='A'?'1 unit':'½ unit'}<br><small>Edge ${b.edge.toFixed(1)} pts · playable to ${b.k==='spread'?sgn(b.worst):(b.side==='over'?'Over ':'Under ')+b.worst.toFixed(1)}</small></span></div>`).join('');
+ if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · ${b.g==='A'?'1 unit':'½ unit'}<br><small>Edge ${b.edge.toFixed(1)} pts · playable to ${b.k==='spread'?sgn(b.worst):(b.side==='over'?'Over ':'Under ')+b.worst.toFixed(1)}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>`).join('');
  return h;
 }
 function injTxt(g){

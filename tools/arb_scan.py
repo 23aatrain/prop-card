@@ -255,13 +255,26 @@ def drop_outliers(g):
 def drop_bad_quotes(g):
     """Wrong-market quotes the feeds let through (a first-quarter total or a 60-minute NHL line listed as the full game's, a dead
     Kalshi strike). 1) A book whose own two sides cost under 98.5% of the payout isn't quoting a two-way market: drop that market.
-    2) A quote that is "too good" against two or more other books is the wrong one: drop it (a sportsbook's whole market, one exchange strike)."""
+    2) A quote that is "too good" against two or more other books is the wrong one: drop it (a sportsbook's whole market, one exchange strike).
+    Between the two, 3) a main line nowhere near the others' goes."""
     out = []
     for bk in {o['bk'] for o in g['offers']} & set(BOOKS.values()):
         for mk in ('ml', 'sp', 'tot'):
             own = [o for o in g['offers'] if o['bk'] == bk and o['mk'] == mk]
             if any(a['sd'] == 'a' and b['sd'] == 'b' and safe(mk, a, b) and a['c'] + b['c'] < .985 for a in own for b in own):
                 g['offers'] = [o for o in g['offers'] if not (o['bk'] == bk and o['mk'] == mk)]; out.append(f'{bk} {mk}')
+    # 3) A main spread or total far from everyone else's (a quarter line, or the favorite on the wrong side): drop that book's market.
+    for mk in ('sp', 'tot'):
+        if mk == 'sp' and g['lg'] == 'nhl': continue             # puck lines are always 1.5, either way round
+        main = {}
+        for bk in {o['bk'] for o in g['offers'] if o['mk'] == mk}:
+            o = min((o for o in g['offers'] if o['mk'] == mk and o['bk'] == bk), key=lambda o: abs(o['c'] - .515))
+            main[bk] = o['ln'] if mk == 'tot' or o['sd'] == 'a' else -o['ln']
+        if len(main) < 2: continue
+        v = sorted(main.values()); med = v[len(v) // 2] if len(v) > 2 else sum(v) / 2; lim = max(1.01, .1 * med) if mk == 'tot' else 6
+        if len(v) == 2: lim /= 2
+        off = [bk for bk, x in main.items() if abs(x - med) > lim]
+        g['offers'] = [o for o in g['offers'] if not (o['mk'] == mk and o['bk'] in off)]; out += [f'{bk} {mk} {main[bk]:g}' for bk in sorted(off)]
     for mk in ('ml', 'sp', 'tot'):
         for _ in range(40):
             of = [o for o in g['offers'] if o['mk'] == mk]; hits = {}

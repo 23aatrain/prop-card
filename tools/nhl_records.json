@@ -1,0 +1,657 @@
+{
+"through": "2026-12-15",
+"league": "nhl",
+"min_picks": 50,
+"picks": 10438,
+"days_missed": 0,
+"rule": "Walk-forward: analysts up in units on 50+ graded NHL picks before the day of the pick. Shown on the Line Shop only if those picks were profitable (300+ picks), and only for bet types profitable on their own (100+).",
+"passed": false,
+"types": [],
+"backtest": {
+"2023-24|all": {
+"n_ok": 1403,
+"roi_ok": -0.74,
+"n_all": 2743,
+"roi_all": 1.08
+},
+"2023-24|moneyline": {
+"n_ok": 830,
+"roi_ok": -0.3,
+"n_all": 1617,
+"roi_all": 1.94
+},
+"2023-24|spread": {
+"n_ok": 119,
+"roi_ok": 11.07,
+"n_all": 267,
+"roi_all": 10.19
+},
+"2023-24|teamtotal": {
+"n_ok": 23,
+"roi_ok": -35.77,
+"n_all": 32,
+"roi_all": -30.02
+},
+"2023-24|total": {
+"n_ok": 431,
+"roi_ok": -2.98,
+"n_all": 827,
+"roi_all": -2.34
+},
+"2024-25|all": {
+"n_ok": 1774,
+"roi_ok": -0.54,
+"n_all": 3411,
+"roi_all": -0.3
+},
+"2024-25|moneyline": {
+"n_ok": 1015,
+"roi_ok": 4.65,
+"n_all": 2043,
+"roi_all": 3.27
+},
+"2024-25|spread": {
+"n_ok": 213,
+"roi_ok": 6.4,
+"n_all": 450,
+"roi_all": 0.38
+},
+"2024-25|total": {
+"n_ok": 546,
+"roi_ok": -12.89,
+"n_all": 918,
+"roi_all": -8.59
+},
+"2025-26|all": {
+"n_ok": 2073,
+"roi_ok": 1.14,
+"n_all": 3133,
+"roi_all": 1.9
+},
+"2025-26|moneyline": {
+"n_ok": 1339,
+"roi_ok": 0.18,
+"n_all": 2007,
+"roi_all": 1.17
+},
+"2025-26|spread": {
+"n_ok": 183,
+"roi_ok": -3.85,
+"n_all": 281,
+"roi_all": 3.66
+},
+"2025-26|teamtotal": {
+"n_ok": 25,
+"roi_ok": 29.73,
+"n_all": 43,
+"roi_all": 15.7
+},
+"2025-26|total": {
+"n_ok": 526,
+"roi_ok": 3.96,
+"n_all": 802,
+"roi_all": 2.36
+},
+"2026-27|all": {
+"n_ok": 637,
+"roi_ok": -6.74,
+"n_all": 1151,
+"roi_all": -2.45
+},
+"2026-27|moneyline": {
+"n_ok": 363,
+"roi_ok": -7.96,
+"n_all": 650,
+"roi_all": -6.35
+},
+"2026-27|spread": {
+"n_ok": 58,
+"roi_ok": -14.76,
+"n_all": 130,
+"roi_all": 7.31
+},
+"2026-27|teamtotal": {
+"n_ok": 9,
+"roi_ok": -60.85,
+"n_all": 13,
+"roi_all": -57.8
+},
+"2026-27|total": {
+"n_ok": 207,
+"roi_ok": 0.01,
+"n_all": 358,
+"roi_all": 3.11
+},
+"all|all": {
+"n_ok": 5887,
+"roi_ok": -0.67,
+"n_all": 10438,
+"roi_all": 0.48
+},
+"all|moneyline": {
+"n_ok": 3547,
+"roi_ok": 0.52,
+"n_all": 6317,
+"roi_all": 1.27
+},
+"all|spread": {
+"n_ok": 573,
+"roi_ok": 1.95,
+"n_all": 1128,
+"roi_all": 4.32
+},
+"all|teamtotal": {
+"n_ok": 57,
+"roi_ok": -11.0,
+"n_all": 88,
+"roi_all": -11.78
+},
+"all|total": {
+"n_ok": 1710,
+"roi_ok": -3.65,
+"n_all": 2905,
+"roi_all": -2.35
+}
+},
+"an": {
+"Nick Martin": [
+918,
+948,
+28,
+-4.26
+],
+"Colby Marchio": [
+12,
+17,
+0,
+-4.27
+],
+"Collin Whitchurch": [
+125,
+121,
+4,
+15.12
+],
+"Doug Ziefel": [
+164,
+143,
+9,
+8.85
+],
+"Chase Holden": [
+21,
+22,
+0,
+3.94
+],
+"Mjaybrod": [
+11,
+12,
+1,
+-1.62
+],
+"Scott Rickenbach": [
+471,
+437,
+14,
+-9.09
+],
+"Steak Friend": [
+19,
+24,
+0,
+-4.47
+],
+"STL ELITE": [
+37,
+34,
+0,
+5.83
+],
+"Stuck 🚨": [
+4,
+6,
+0,
+-1.74
+],
+"The Degenerates": [
+432,
+404,
+19,
+16.94
+],
+"The Degenerate": [
+230,
+208,
+2,
+18.24
+],
+"Topper": [
+347,
+334,
+10,
+-3.07
+],
+"Kevin Thomas": [
+6,
+12,
+0,
+-6.54
+],
+"Brian Bitler": [
+257,
+281,
+1,
+-3.16
+],
+"Cam Is Money": [
+35,
+36,
+1,
+-2.0
+],
+"Greg DiNardo": [
+36,
+50,
+0,
+-15.13
+],
+"Jonathan Jorcin": [
+3,
+2,
+0,
+0.73
+],
+"Anders": [
+4,
+6,
+0,
+-1.59
+],
+"Greg Liodice": [
+170,
+170,
+1,
+-9.96
+],
+"Action Analytics": [
+0,
+2,
+0,
+-2.0
+],
+"Anthony Dabbundo": [
+7,
+1,
+0,
+5.23
+],
+"Sean Zerillo": [
+25,
+27,
+0,
+-6.45
+],
+"Kyle Murray": [
+11,
+17,
+1,
+-5.86
+],
+"Sir Lockselot": [
+30,
+55,
+0,
+-20.75
+],
+"VegasIsMyBitch": [
+33,
+26,
+3,
+1.6
+],
+"Bryan Fonseca": [
+4,
+2,
+0,
+2.72
+],
+"Picks Office": [
+333,
+328,
+11,
+4.76
+],
+"💰🦡 Jake": [
+0,
+2,
+1,
+-2.0
+],
+"Nick Giffen": [
+4,
+0,
+0,
+3.16
+],
+"Ryan Minion": [
+154,
+132,
+2,
+31.47
+],
+"nbaWatts": [
+11,
+8,
+0,
+1.74
+],
+"Kody Malstrom": [
+11,
+13,
+0,
+-2.79
+],
+"OldSchool0909": [
+1,
+3,
+0,
+-2.33
+],
+"New Owner": [
+28,
+34,
+1,
+-3.23
+],
+"Sandy Plashkes": [
+163,
+147,
+2,
+18.56
+],
+"Austin Pendergrass": [
+167,
+111,
+0,
+8.91
+],
+"JB Bets": [
+7,
+11,
+0,
+-5.43
+],
+"Lines at Lunch": [
+236,
+214,
+6,
+4.62
+],
+"Gamblers Dream": [
+5,
+11,
+0,
+-6.36
+],
+"Matt DiLeo": [
+2,
+2,
+0,
+-0.54
+],
+"Babs .": [
+41,
+29,
+1,
+7.24
+],
+"Wags Wins": [
+320,
+318,
+10,
+23.76
+],
+"Matt Moore": [
+1,
+3,
+1,
+-2.05
+],
+"Andrew A": [
+3,
+8,
+0,
+-5.82
+],
+"MoneyLineWixted": [
+18,
+7,
+0,
+8.79
+],
+"Invisible Insider": [
+2,
+5,
+0,
+-3.61
+],
+"JC Cornell": [
+8,
+7,
+0,
+-0.11
+],
+"RoyalsProps": [
+1,
+0,
+0,
+0.69
+],
+"DeadPresPicks": [
+20,
+10,
+1,
+5.24
+],
+"Player Prop Savant": [
+6,
+5,
+0,
+0.39
+],
+"Bet Labs": [
+11,
+9,
+0,
+-0.85
+],
+"Duck": [
+2,
+1,
+0,
+1.81
+],
+"Will Brinson": [
+1,
+1,
+0,
+-0.26
+],
+"Mike McNamara": [
+4,
+7,
+0,
+-2.67
+],
+"Lock & Cash": [
+4,
+7,
+1,
+-3.71
+],
+"Brandon Kravitz": [
+4,
+4,
+0,
+1.91
+],
+"Allan Lem": [
+9,
+8,
+0,
+-0.16
+],
+"John Feltman": [
+8,
+1,
+0,
+7.07
+],
+"Tyler Shoemaker": [
+30,
+35,
+0,
+-8.61
+],
+"tonysartori99": [
+42,
+47,
+0,
+-6.54
+],
+"Alex Hinton": [
+5,
+3,
+1,
+1.44
+],
+"RankScore by Bet Labs": [
+3,
+10,
+0,
+-6.71
+],
+"Nick Griffith": [
+123,
+119,
+0,
+0.42
+],
+"Roger Goodell": [
+1,
+0,
+0,
+0.83
+],
+"Dana Forden": [
+3,
+4,
+0,
+-2.06
+],
+"Kendra Middleton": [
+1,
+0,
+0,
+0.74
+],
+"Stefano Fusaro": [
+4,
+7,
+0,
+-3.41
+],
+"Frank Ammirante": [
+15,
+7,
+0,
+7.56
+],
+"Adam Kaufman": [
+2,
+2,
+0,
+-0.44
+],
+"Charlie DiSturco": [
+2,
+1,
+0,
+1.87
+]
+},
+"an_users": {
+"nicholaskmartin": "Nick Martin",
+"colbymbets": "Colby Marchio",
+"cowhitchurch": "Collin Whitchurch",
+"dziefel7": "Doug Ziefel",
+"garageguychase": "Chase Holden",
+"mjaybrxd": "Mjaybrod",
+"scott_rickenbach": "Scott Rickenbach",
+"steakfriend123": "Steak Friend",
+"stl_elite_sc": "STL ELITE",
+"stuckey2": "Stuck 🚨",
+"the_degenerates": "The Degenerates",
+"thedegenweekly": "The Degenerate",
+"topshelfaction": "Topper",
+"bettingyoda": "Kevin Thomas",
+"brianbitlerwins": "Brian Bitler",
+"camismoney18": "Cam Is Money",
+"gogo_dino": "Greg DiNardo",
+"jonathanreno": "Jonathan Jorcin",
+"anderspicks": "Anders",
+"greg_liodice": "Greg Liodice",
+"aacollegefootballanalytics_": "Action Analytics",
+"anthonydabbundo": "Anthony Dabbundo",
+"zerillo": "Sean Zerillo",
+"kylemurray03": "Kyle Murray",
+"sirlockselot_": "Sir Lockselot",
+"vegasismybitch": "VegasIsMyBitch",
+"bryanfonseca": "Bryan Fonseca",
+"picksoffice": "Picks Office",
+"moneybadger24_": "💰🦡 Jake",
+"nick_giffen": "Nick Giffen",
+"vegasminion": "Ryan Minion",
+"nbawatts": "nbaWatts",
+"kmalstrom": "Kody Malstrom",
+"helpandrecover": "OldSchool0909",
+"newgen": "New Owner",
+"sandyplashkes": "Sandy Plashkes",
+"abonaroll": "Austin Pendergrass",
+"jbbets1": "JB Bets",
+"linesatlunch": "Lines at Lunch",
+"gamblersdream": "Gamblers Dream",
+"mattychucks": "Matt DiLeo",
+"theotherbabs": "Babs .",
+"wagsischasing": "Wags Wins",
+"hpbasketball": "Matt Moore",
+"630sports": "Andrew A",
+"moneylinewixted": "MoneyLineWixted",
+"invisibleinsider": "Invisible Insider",
+"jcbetsnfl": "JC Cornell",
+"royalsprops": "RoyalsProps",
+"deadprespicks": "DeadPresPicks",
+"playerpropsavant": "Player Prop Savant",
+"bet_labs": "Bet Labs",
+"joshua_nunn": "Duck",
+"brinson": "Will Brinson",
+"mikemcnamara33": "Mike McNamara",
+"lcsports": "Lock & Cash",
+"bkpicks": "Brandon Kravitz",
+"allanlemdfs": "Allan Lem",
+"johnfeltmanli_": "John Feltman",
+"tshoeindex": "Tyler Shoemaker",
+"tonysartori99_": "tonysartori99",
+"alhinton_23": "Alex Hinton",
+"rankscore": "RankScore by Bet Labs",
+"nickgriffith": "Nick Griffith",
+"goodelleaks": "Roger Goodell",
+"moneyball16": "Dana Forden",
+"kendramiddleton_": "Kendra Middleton",
+"betfefa": "Stefano Fusaro",
+"fammirantetfj": "Frank Ammirante",
+"adamkaufman": "Adam Kaufman",
+"charliedisturco": "Charlie DiSturco"
+}
+}

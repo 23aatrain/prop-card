@@ -26,7 +26,9 @@ BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '
 MINE = {'FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'Novig', 'Kalshi'}     # alerts only fire when both sides are at one of these
 LEAGUES = {'nfl': ('NFL', 'KXNFL'), 'ncaaf': ('NCAAF', 'KXNCAAF'), 'nba': ('NBA', 'KXNBA'), 'nhl': ('NHL', 'KXNHL'), 'ncaab': ('NCAAB', 'KXNCAAMB')}
 LABEL = {'nfl': 'NFL', 'ncaaf': 'CFB', 'nba': 'NBA', 'nhl': 'NHL', 'ncaab': 'CBB'}
-SKIP = {('nhl', 'BetMGM')}   # Dec 15 2026: the feed's BetMGM NHL prices are 60-minute lines (a tie loses), which made false arbs
+SKIP = {('nhl', 'BetMGM')}   # moneylines and spreads only. Dec 15 2026 (Aidan caught it on FLA @ BOS): the feed keeps swapping BetMGM's
+#   two NHL prices between the teams, on and off, so a close game can look like an arb when it isn't
+HOLD = timedelta(hours=6)    # any book caught with a moneyline on the wrong team sits out that league's moneylines and spreads this long
 FEE = {'Novig': 0.03, 'Kalshi': 0.07}   # taker fee = k x P x (1-P) per $1 contract. Novig: pre-game game lines, from Dec 1 2026
 DAYS = 4                 # today + 3
 ALERT_AT = 1.0           # %
@@ -112,9 +114,9 @@ def offer_ex(bk, mk, sd, ln, p):
 def an_offers(g):
     out = []
     for bid, name in BOOKS.items():
-        if (g.get('lg'), name) in SKIP: continue
         ev = ((g.get('markets') or {}).get(bid) or {}).get('event') or {}
         for mk, key in (('ml', 'moneyline'), ('sp', 'spread'), ('tot', 'total')):
+            if mk != 'tot' and (g.get('lg'), name) in SKIP: continue
             for x in ev.get(key) or []:
                 if x.get('is_live') or x.get('odds') is None or abs(x['odds']) < 100: continue
                 if mk == 'tot': sd = {'over': 'a', 'under': 'b'}.get(x.get('side'))
@@ -137,7 +139,7 @@ def load_an(lg, now):
             except Exception: continue
             if st <= now + MIN_LEAD or g.get('status') in ('complete', 'inprogress', 'cancelled', 'postponed'): continue
             if lg in ('ncaab', 'ncaaf') and (is_ma(ta) or is_ma(tb)): continue
-            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'raw': g.get('markets') or {}, 'offers': an_offers(dict(g, lg=lg))}
+            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'offers': an_offers(dict(g, lg=lg))}
     return games, errs
 
 
@@ -252,6 +254,28 @@ def drop_outliers(g):
         v = sorted(fair.values()); med = v[len(v) // 2]; bad = [bk for bk, x in fair.items() if abs(x - med) > ML_DISAGREE]
         g['offers'] = [o for o in g['offers'] if o['bk'] not in bad]
     return bad + drop_bad_quotes(g)
+
+
+def hold_swapped(games, held, now):
+    """Finds books whose moneyline has the two teams' prices the wrong way round (favorite shown as the underdog, by a clear gap,
+    against the middle of at least two other sources). Returns {'lg|book': held until} and the games that showed it."""
+    held = {k: v for k, v in held.items() if parse_t(v) > now}; seen = []
+    for g in games.values():
+        fair = {}
+        for bk in {o['bk'] for o in g['offers'] if o['mk'] == 'ml'}:
+            a, b = ([o['c'] for o in g['offers'] if o['bk'] == bk and o['mk'] == 'ml' and o['sd'] == sd] for sd in 'ab')
+            if a and b: fair[bk] = min(a) / (min(a) + min(b))
+        for bk, x in fair.items():
+            o = sorted(v for k, v in fair.items() if k != bk)
+            if bk in FEE or len(o) < 2: continue
+            med = (o[(len(o) - 1) // 2] + o[len(o) // 2]) / 2
+            if abs(med - .5) > .035 and (x - .5) * (med - .5) < 0 and abs(x - med) > .07:
+                held[f'{g["lg"]}|{bk}'] = iso(now + HOLD); seen.append(f'{LABEL[g["lg"]]} {bk}: {tname(g["ta"])} @ {tname(g["tb"])}')
+    return held, seen
+
+
+def apply_hold(g, held):
+    g['offers'] = [o for o in g['offers'] if o['mk'] == 'tot' or f'{g["lg"]}|{o["bk"]}' not in held]
 
 
 def drop_bad_quotes(g):
@@ -374,7 +398,7 @@ def alert_text(r):
 
 
 # ---------- one scan ----------
-def recheck(games, hot, ids, now):
+def recheck(games, hot, ids, now, held):
     """Fresh prices, from every source, for only the games with something positive."""
     out, lgs = {}, {games[g]['lg'] for g in hot}; errs = []
     for lg in lgs:
@@ -390,7 +414,9 @@ def recheck(games, hot, ids, now):
                 except Exception: pass
             s = match_kalshi(g, acc)
             if s: g['offers'] += kalshi_offers(g, acc[s])
-            drop_outliers(g); out[gid] = g
+            out[gid] = g
+    held.update(hold_swapped(out, held, now)[0])
+    for g in out.values(): apply_hold(g, held); drop_outliers(g)
     return out, errs
 
 
@@ -436,33 +462,21 @@ def run(path):
             try: o = novig_offers(games[gid], f.result()); games[gid]['offers'] += o; n['novig'] += bool(o)
             except Exception: bad += 1
         if bad: errs.append(f'Novig: {bad} games could not be read')
-    diag, ck_ = {}, {}
-    for g in games.values():
-        ml = {}
-        for bid, nm in BOOKS.items():
-            xs = ((((g.get('raw') or {}).get(bid)) or {}).get('event') or {}).get('moneyline') or []
-            v = {x.get('team_id'): x['odds'] for x in xs if x.get('odds') and not x.get('is_live')}
-            if len(v) == 2 and set(v) == {g['ta']['id'], g['tb']['id']}:
-                a, b = (offer_us(nm, 'ml', 'a', None, v[g[t]['id']])['c'] for t in ('ta', 'tb')); ml[nm] = a / (a + b)
-        if len(ml) < 3: continue
-        for nm, x in ml.items():
-            o = sorted(v for k, v in ml.items() if k != nm); med = o[len(o) // 2]
-            if abs(med - .5) < .04: continue
-            c = ck_.setdefault(f'{g["lg"]} {nm}', [0, 0]); c[1] += 1; c[0] += (x - .5) * (med - .5) < 0 and abs(x - med) > .04
-        if g['lg'] == 'nhl' and len(diag) < 4: diag[f'{tname(g["ta"])} {g["ta"]["id"]} @ {tname(g["tb"])} {g["tb"]["id"]}'] = {b: ((g['raw'].get(b) or {}).get('event') or {}).get('moneyline') for b in ('75', '69')}
+    held, swapped = hold_swapped(games, st.get('hold') or {}, now)
+    for g in games.values(): apply_hold(g, held)
     dropped = [f'{games[i]["lg"]} {tname(games[i]["ta"])} @ {tname(games[i]["tb"])}: {", ".join(b)}' for i in games for b in [drop_outliers(games[i])] if b]
     rows = pairs_for(games, now); hot = {r['k'].split('|')[0] for r in rows if r['m'] > 0}
     confirmed, check = [], []
     if hot:
         time.sleep(0 if os.environ.get('DRY_RUN') else RECHECK_WAIT)
-        t2 = now_utc(); fresh, e = recheck(games, hot, ids, t2); errs += e
+        t2 = now_utc(); fresh, e = recheck(games, hot, ids, t2, held); errs += e
         first = {r['k'] for r in rows if r['m'] > 0}
         again = pairs_for(fresh, t2); rows = [r for r in rows if r['k'].split('|')[0] not in hot] + again
         for r in again:
             if r['m'] > 0 and r['k'] in first: (check if r['m'] > TOO_GOOD else confirmed).append(r)
     now = now_utc()
     if not st.get('start') and n['books'] and (n['novig'] or n['kalshi']): st['start'] = iso(now)
-    old = [e for e in st.get('log') or [] if not {(e['lg'], e['a']['bk']), (e['lg'], e['b']['bk'])} & SKIP]
+    old = [e for e in st.get('log') or [] if e['mk'] == 'tot' or not {(e['lg'], e['a']['bk']), (e['lg'], e['b']['bk'])} & SKIP]
     log = update_log(old, confirmed, now)
     log = [e for e in log if parse_t(e['first']) > now - timedelta(days=60)][-4000:]
 
@@ -476,12 +490,12 @@ def run(path):
     ck = {r['k'] for r in confirmed}; cc = {r['k'] for r in check}
     near = sorted((r for r in rows if r['k'] not in ck and r['k'] not in cc and r['m'] <= TOO_GOOD), key=lambda r: -r['m'])
     near = [r for r in near if r['sc'] == 'm'][:25] + [r for r in near if r['sc'] == 'x'][:25]
-    out = {'updated': iso(now), 'diag': diag, 'flips': ck_, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
+    out = {'updated': iso(now), 'hold': held, 'swapped': swapped, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
            'pairs': sum(r['sc'] == 'm' for r in rows), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
            'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent}
     json.dump(out, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
     print(f'{iso(now)}: {len(games)} games (books {n["books"]}, Novig {n["novig"]}, Kalshi {n["kalshi"]}), {len(rows)} pairs, {len(hot)} rechecked, '
-          f'{len(confirmed)} arbs, {len(check)} too good, {posted} alerts, {len(errs)} errors; best {near[0]["m"] if near else None}')
+          f'{len(confirmed)} arbs, {len(check)} too good, {posted} alerts, {len(errs)} errors, swapped {swapped}; best {near[0]["m"] if near else None}')
     for e in errs[:6] + dropped[:6]: print('  ', e)
 
 
@@ -511,6 +525,10 @@ def test():
     assert score(T('Texas', 'Longhorns', 'TEX', 1), 'Texas A&M', 'TXAM') < score(T('Texas A&M', 'Aggies', 'TXAM', 1), 'Texas A&M', 'TXAM')
     assert is_ma(T('Boston College', 'Eagles', 'BC', 1)) and not is_ma(T('Duke', 'Blue Devils', 'DUKE', 1))
     raw = {'away_team_id': 1, 'home_team_id': 2, 'markets': {b: {'event': {'moneyline': [{'team_id': 1, 'odds': -102}]}} for b in ('75', '69')}}
+    g2 = lambda **ml: {'id': 'nhl:1', 'lg': 'nhl', 'ta': g['ta'], 'tb': g['tb'], 'offers': [offer_us(b, 'ml', sd, None, v) for b, w in ml.items() for sd, v in zip('ab', w)] + [offer_us('Caesars', 'tot', 'a', 6.5, -110)]}
+    h, sw = hold_swapped({1: g2(FanDuel=(-135, 115), Caesars=(118, -138), Fanatics=(-140, 118))}, {}, now_utc()); assert list(h) == ['nhl|Caesars'] and len(sw) == 1
+    z = g2(FanDuel=(-105, -115), Caesars=(-102, -118)); apply_hold(z, h); assert {(o['bk'], o['mk']) for o in z['offers']} == {('FanDuel', 'ml'), ('Caesars', 'tot')}
+    assert not hold_swapped({1: g2(FanDuel=(-110, -110), Caesars=(-105, -115), Fanatics=(-112, -108))}, {}, now_utc())[0]
     assert [o['bk'] for o in an_offers(dict(raw, lg='nhl'))] == ['FanDuel'] and len(an_offers(dict(raw, lg='nba'))) == 2
     # bad quotes: BetMGM's first-quarter total and 60-minute moneyline go; the good pair underneath survives
     q = [offer_us(b, 'tot', sd, ln, od) for b, ln, od in (('FanDuel', 220.5, -110), ('Caesars', 220.5, -108), ('BetMGM', 55.5, -120)) for sd in 'ab'] + [offer_ex('Novig', 'tot', 'b', 221.5, .46)]

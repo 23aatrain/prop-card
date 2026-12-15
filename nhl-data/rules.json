@@ -1,0 +1,13 @@
+{
+ "rules": [
+  {
+   "kind": "ml",
+   "when": "open",
+   "th": 0.02,
+   "roi_tune": 10.5,
+   "roi_blind": 1.1,
+   "n": 3138
+  }
+ ],
+ "games": 4466
+}

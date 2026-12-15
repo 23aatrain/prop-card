@@ -1,0 +1,138 @@
+{
+ "through": "2026-12-14",
+ "source": "SportsLine expert profiles (every graded NBA / NHL pick listed, Oct 2025 on; 1 unit at the posted price), read in Aidan's signed-in browser",
+ "rule": "Walk-forward: experts up in units on 50+ graded picks before the day of the pick; a bet type shows on the Line Shop only if those picks made 3%+ on 100+ picks.",
+ "nba": {
+  "picks": 2494,
+  "experts": 17,
+  "passed": false,
+  "types": [],
+  "walkforward": {
+   "all": [
+    562,
+    -4.4
+   ],
+   "spread": [
+    37,
+    -8.4
+   ],
+   "moneyline": [
+    2,
+    87.8
+   ],
+   "total": [
+    4,
+    45.3
+   ],
+   "prop": [
+    519,
+    -4.9
+   ]
+  },
+  "everyone": {
+   "all": [
+    2494,
+    -3.2
+   ],
+   "spread": [
+    314,
+    -5.8
+   ],
+   "moneyline": [
+    151,
+    -11.0
+   ],
+   "total": [
+    45,
+    10.5
+   ],
+   "prop": [
+    1984,
+    -2.5
+   ]
+  },
+  "up_now": {
+   "Larry Hartstein": [
+    272,
+    7.0
+   ],
+   "David Bearman": [
+    62,
+    5.0
+   ],
+   "Adam Thompson": [
+    123,
+    1.6
+   ]
+  }
+ },
+ "nhl": {
+  "picks": 841,
+  "experts": 7,
+  "passed": false,
+  "types": [],
+  "walkforward": {
+   "all": [
+    100,
+    11.9
+   ],
+   "moneyline": [
+    40,
+    20.6
+   ],
+   "spread": [
+    16,
+    -2.7
+   ],
+   "total": [
+    30,
+    -5.9
+   ],
+   "prop": [
+    14,
+    41.6
+   ]
+  },
+  "everyone": {
+   "all": [
+    841,
+    1.9
+   ],
+   "moneyline": [
+    364,
+    0.1
+   ],
+   "spread": [
+    228,
+    -7.8
+   ],
+   "total": [
+    163,
+    5.5
+   ],
+   "prop": [
+    86,
+    28.3
+   ]
+  },
+  "up_now": {
+   "Angelo Magliocca": [
+    66,
+    16.2
+   ],
+   "Todd Fuhrman": [
+    91,
+    14.4
+   ],
+   "Allie O'Neill": [
+    81,
+    3.2
+   ],
+   "Jeff Hochman": [
+    59,
+    0.1
+   ]
+  },
+  "note": "Promising (+11.9% walk-forward) but only 100 qualifying picks, none of the bet types reaches 100: not enough to call profitable yet."
+ }
+}

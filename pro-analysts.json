@@ -83,6 +83,15 @@
     "n_all": 1599,
     "roi_all": 4.68
    }
+  },
+  "sl": {
+   "passed": false,
+   "types": [],
+   "users": {},
+   "walkforward_all": [
+    562,
+    -4.4
+   ]
   }
  },
  "nhl": {
@@ -145,6 +154,15 @@
     "n_all": 1151,
     "roi_all": -2.45
    }
+  },
+  "sl": {
+   "passed": false,
+   "types": [],
+   "users": {},
+   "walkforward_all": [
+    100,
+    11.9
+   ]
   }
  }
 }

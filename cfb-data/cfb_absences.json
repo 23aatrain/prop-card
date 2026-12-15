@@ -888,6 +888,30 @@
    "source": "https://thegamehaus.com/college-football/2026-lockheed-martin-armed-forces-bowl-preview/2026/12/12/",
    "first_seen": "2026-11-21T01:00:00Z",
    "note": "old news: last played Nov 14 vs San Jose State and missed the UTEP and New Mexico games (no dated injury report found; first_seen = first game missed); Game Haus Dec 12 says he will miss the bowl, SBD tracker lists him uncertain (knee)"
+  },
+  {
+   "team": "USC",
+   "player": "Elijah Paige",
+   "reason": "draft opt-out",
+   "source": "https://www.on3.com/teams/usc-trojans/news/usc-football-ol-elijah-paige-declares-for-2027-nfl-draft/",
+   "first_seen": "2026-12-14T22:29:00Z",
+   "note": "LT; ESPN (Thamel) reported he declared Dec 14; On3 says per a source he will not play in the Las Vegas Bowl"
+  },
+  {
+   "team": "Tulsa",
+   "player": "Tyson Williams",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/kennesaw-state-vs-tulsa-picks-odds-dec-15-2026",
+   "first_seen": "2026-12-08T12:00:00Z",
+   "note": "CB; announced Tue Dec 8 he is entering the portal (Predictem); Covers Dec 14 says Tulsa plays without its top two cornerbacks; not confirmed by the coach"
+  },
+  {
+   "team": "Tulsa",
+   "player": "Devin Robinson",
+   "reason": "transfer portal",
+   "source": "https://www.covers.com/ncaaf/kennesaw-state-vs-tulsa-picks-odds-dec-15-2026",
+   "first_seen": "2026-12-14T13:51:00Z",
+   "note": "CB; earliest dated report found is WagerTalk Dec 14, the portal news may be older; Covers Dec 14 says Tulsa plays without its top two cornerbacks; not confirmed by the coach"
   }
  ]
 }

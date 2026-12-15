@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 11,
+"w": 13,
 "l": 6,
 "p": 0,
-"units": 4.4
+"units": 6.4
 },
 "vs_close": {
-"w": 10,
+"w": 12,
 "l": 6,
 "p": 1,
-"units": 3.4
+"units": 5.4
 },
-"open": 2,
-"clv_n": 17,
-"clv_avg": 1.5,
-"clv_beat": 13,
+"open": 0,
+"clv_n": 19,
+"clv_avg": 1.76,
+"clv_beat": 15,
 "overs": {
-"w": 10,
+"w": 12,
 "l": 6,
 "p": 0,
-"units": 3.4
+"units": 5.4
 },
 "unders": {
 "w": 1,
@@ -421,11 +421,11 @@
 "model": "v2",
 "cons_at_log": 145.5,
 "logged": "2026-12-13T22:50:31.904526+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 167,
+"close": 148.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-14|Northern Colorado|Stanford",
@@ -443,12 +443,12 @@
 "model": "v2",
 "cons_at_log": 139.5,
 "logged": "2026-12-13T22:50:31.904526+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 172,
+"close": 144.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 5.0
 }
 ],
-"updated": "2026-12-14T10:34:39.274080+00:00"
+"updated": "2026-12-15T10:17:34.298050+00:00"
 }

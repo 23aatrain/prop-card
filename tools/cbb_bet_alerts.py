@@ -345,6 +345,8 @@ def main(sp, op):
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
     try: finals_alerts(state, now, hook)
     except Exception as e: print('finals check failed', repr(e))
+    try: injury_alerts(state, now, hook)
+    except Exception as e: print('injury check failed', repr(e))
     if not ML:
         try: totals_alerts(state, now, hook, today, None, None)
         except Exception as e: print('totals check failed', repr(e))
@@ -681,6 +683,83 @@ def finals_alerts(state, now, hook):
                 + (f" ({how})" if typ == 'total' else f" ({b.get('side')} {how})") + f". {CARD_PAGE}")
         if post(hook, text): done[key] = now.strftime('%Y-%m-%d'); sent += 1
     print(f'finals: {len(bets)} open card bets; {sent} final alerts sent')
+
+
+# PREGAME INJURY CHECK (Aidan, Dec 14 2026: said yes to an injury check about an hour before tip for games on his CBB card). Information
+# only: it never moves the model's line. Covers' injury page is the source (ESPN's college feed comes back empty); regulars come from
+# cbb-data/rotations.json (3+ games, 20+ minutes a game).
+COVERS_INJ = 'https://www.covers.com/sport/basketball/ncaab/injuries'
+INJ_BEFORE, INJ_EVERY = 75, 14   # minutes before tip to start checking; minutes between looks at the page
+
+
+def person(s):
+    s = re.sub(r'\b(jr|sr|ii|iii|iv)\b', '', unicodedata.normalize('NFKD', str(s or '').lower().replace('-', ' ').replace('.', '')))
+    return re.sub(r'[^a-z]', '', s)
+
+
+def parse_covers(page):
+    """{normalized 'school nickname': [(normalized player, status, reason)]} from the page's team and player links, whatever the layout."""
+    out, team, cur = {}, None, None
+    page = re.sub(r'<(script|style)\b.*?</\1>', ' ', page, flags=re.S | re.I)
+    for m in re.finditer(r'/ncaab/teams/main/([a-z0-9-]+)|/ncaab/players/\d+/([a-z0-9-]+)|\b(Out|Doubtful|Questionable|Probable|Day-to-Day|Game Time Decision)\s*-\s*([A-Za-z /]{2,40})', page, re.I):
+        if m.group(1): team = norm(re.sub(r'\ba (m|t)\b', r'a and \1', m.group(1).replace('-', ' '))); out.setdefault(team, []); cur = None
+        elif m.group(2): cur = person(m.group(2))
+        elif team and cur: out[team].append((cur, m.group(3).title(), m.group(4).strip())); cur = None
+    return out
+
+
+def injury_alerts(state, now, hook):
+    req = urllib.request.Request(CARD_FEED + '&t=' + str(int(time.time())), headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
+    with urllib.request.urlopen(req, timeout=40) as r: rows = list(csv.reader(io.StringIO(r.read().decode('utf-8'))))
+    if not rows: return
+    hd, today = [c.strip() for c in rows[0]], now.astimezone(ET).strftime('%Y%m%d')
+    bets = [dict(zip(hd, [c.strip() for c in r])) for r in rows[1:]]
+    bets = [b for b in bets if b.get('bet') and not b.get('result') and (b.get('alerts') or '').lower() != 'off' and b.get('date') == today
+            and (b.get('type') or '').lower() in ('spread', 'total', 'moneyline')]
+    if not bets: return
+    st = state.setdefault('injuries', {})
+    for k in [k for k in st if k[:8] < (now - timedelta(days=3)).strftime('%Y%m%d')]: del st[k]
+    due = {}
+    for g in get(AN_BOARD.format(today)).get('games') or []:
+        T = {t['id']: t for t in g.get('teams') or []}; h, a = T.get(g.get('home_team_id')), T.get(g.get('away_team_id'))
+        if not h or not a or g.get('status') != 'scheduled': continue
+        left = (datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')) - now).total_seconds() / 60
+        if not 0 < left <= INJ_BEFORE: continue
+        on = [b for b in bets if (team_is(h, b.get('home')) and team_is(a, b.get('away'))) or (team_is(h, b.get('away')) and team_is(a, b.get('home')))]
+        key = f"{today}|{g['id']}"
+        if on and now.timestamp() - st.get(key, {}).get('at', 0) >= INJ_EVERY * 60: due[key] = (g, h, a, on, left)
+    if not due: return
+    inj, rot = {}, json.load(open(os.path.join(ROOT, 'cbb-data', 'rotations.json'), encoding='utf-8'))
+    rot = rot.get('teams', rot)
+    try:
+        req = urllib.request.Request(COVERS_INJ, headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
+        with urllib.request.urlopen(req, timeout=40) as r: inj = parse_covers(r.read().decode('utf-8', 'replace'))
+    except Exception as e: print('injury page failed', repr(e))
+    sent = 0
+    for key, (g, h, a, on, left) in due.items():
+        s = st.setdefault(key, {'told': []}); s['at'] = int(now.timestamp()); lines, fresh, unchecked = [], [], []
+        for t in (a, h):
+            ours = next((n for n in rot if team_is(t, n)), None); listed = inj.get(norm(t.get('full_name')))
+            if listed is None or not ours: unchecked.append(t.get('location')); continue
+            R = rot[ours]
+            for p in (R.get('start') or []) + (R.get('bench') or []):
+                if p.get('gp', 0) < 3 or p.get('mpg', 0) < 20: continue
+                hit = next((x for x in listed if x[0] == person(p['n'])), None)
+                if not hit or hit[1] == 'Probable': continue
+                lines.append(f"{p['n']} ({t.get('location')}): **{hit[1]}**, {hit[2].lower()}; {p['ppg']:.1f} pts in {p['mpg']:.0f} min a game"
+                             + (' (missed the last game too)' if p.get('lastg') is False else ''))
+                tag = f"{p['n']}|{hit[1]}"
+                if hit[1] in ('Out', 'Doubtful') and tag not in s['told']: fresh.append(tag)
+        mine = '; '.join(f"{b['bet']} ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)})" for b in on)
+        head = f"{a.get('location')} @ {h.get('location')}, tips in {left:.0f} min"
+        if fresh:
+            text = (f"**🚑 INJURY CHECK: {head}**\nYour bet: **{mine}**\n" + '\n'.join(lines)
+                    + f"\nNot in the model's line. Source: <{COVERS_INJ}>")
+            if post(hook, text): s['told'] += fresh; sent += 1
+        # say so once when the check could not be done, so silence always means nobody was listed
+        if unchecked and not s.get('warned') and left <= 45:
+            if post(hook, f"**Injury check not done: {head}**\nYour bet: {mine}\nCouldn't read the injury report for {' and '.join(unchecked)}. Check by hand: <{COVERS_INJ}>"): s['warned'] = 1
+    print(f'injuries: {len(due)} card games checked; {len(inj)} teams on the page; {sent} alerts sent')
 
 
 CLUTCH_MIN, CLUTCH_PTS = 5.0, 5.0

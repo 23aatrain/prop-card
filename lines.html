@@ -53,6 +53,7 @@ img.nfl{border-radius:22%}
 .bet .best{font-size:14.5px;margin-top:4px}
 .bet .best b{color:var(--good)}
 button.addcfb{padding:3px 10px;font-size:13px}
+.pbets{margin-bottom:10px}.pb{padding:6px 0;border-top:1px solid var(--line)}.pb-o{font-variant-numeric:tabular-nums;font-size:14px}.pb-best{color:var(--good);font-weight:700}
 .bet.collapsed .more{display:none} .bet.collapsed .top{border-bottom:0;padding-bottom:0;margin-bottom:0}
 .bet .bbtns{display:flex;gap:4px;align-items:flex-start}
 .mine{font-size:14px;color:var(--accent);font-weight:600;margin-top:2px} .tag.mine{background:color-mix(in srgb,var(--accent) 22%,var(--chip));color:var(--fg)}
@@ -1853,13 +1854,54 @@ $('#glist').addEventListener('click', e => {
   addBet({ league: $('#league').value, raw: b.textContent, gameId: +b.dataset.g, market, side, line: parseFloat(b.dataset.line), ou: null, kind: null, note: '', period: b.dataset.period });
   store.set('lineshop.bets', bets); b.textContent = 'Added ✓'; b.classList.add('done'); render();
 }, true);
+
+// Dec 14 2026 (Aidan): "for potential bets can you find the best line" - the graded NBA / NHL potential bets (from his Potential bets
+// pages) with every book's price for that exact bet (Action Network books, Novig, Kalshi), best first, and whether it still meets the
+// grade ("playable to" from the page). Shown at the top of the NBA / NHL games list; Add puts the bet on Your bets.
+async function proPotential(lg, gs){
+  const M = MODELS[lg]; if (!M || !M.games) return '';
+  const rows = [];
+  for (const u of M.games){
+    if (!u.bets || !u.bets.length || u.live || Date.parse(u.t) <= Date.now()) continue;
+    const g = gs.find(x => { const h = proTeam(lg, x.teams.find(t=>t.id===x.home_team_id)), a = proTeam(lg, x.teams.find(t=>t.id===x.away_team_id));
+      return h && a && h.t === u.h && a.t === u.a && Math.abs(Date.parse(x.start_time) - Date.parse(u.t)) < 18*3600000; });
+    if (!g) continue;
+    for (const b of u.bets){
+      const teamId = b.side === 'home' ? g.home_team_id : b.side === 'away' ? g.away_team_id : null;
+      const bet = b.k === 'ml' ? { market: 'moneyline', side: teamId, line: null } : b.k === 'spread' ? { market: 'spread', side: teamId, line: b.line } : { market: 'total', side: b.side, line: b.line };
+      let offers = anOffers(g, bet);
+      try{ const ev = findNovigEvent(await loadNovigList(lg), g); if (ev) offers = offers.concat(novigOffers(await loadNovigEvent(ev.eventId), g, bet)); }catch(e){}
+      try{ await loadKalshi(); const kg = findKalshi(lg, g); if (kg) offers = offers.concat(kalshiOffers(kg, g, bet)); }catch(e){}
+      // still meets the grade? NBA: the line ("playable to" is a line); NHL moneyline: the price ("playable to" is odds)
+      const ok = o => b.worst == null ? true : bet.market === 'moneyline' ? o.odds >= b.worst - 1e-9
+        : bet.market === 'spread' ? o.line >= b.worst - 1e-9 : bet.side === 'over' ? o.line <= b.worst + 1e-9 : o.line >= b.worst - 1e-9;
+      const lineVal = o => bet.market === 'moneyline' || o.line == null ? 0 : bet.market === 'spread' ? o.line : bet.side === 'over' ? -o.line : o.line;
+      offers.forEach(o => { o.ok = ok(o); o.dec = toDec(o.odds); });
+      offers.sort((x, y) => (y.ok - x.ok) || (lineVal(y) - lineVal(x)) || (y.dec - x.dec));
+      const seen = new Set(), top = offers.filter(o => { const k = o.book + '|' + o.line; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
+      const lab = betLabel(g, bet), best = top[0];
+      const ln = o => bet.market === 'moneyline' ? '' : (bet.market === 'spread' ? fmtLine('spread', o.line) : o.line) + ' ';
+      const when = new Date(g.start_time).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'});
+      rows.push(`<div class="pb"><div class="pb-h">${grChip(b.g)}<b>${esc(lab)}</b> <span class="hint">${esc(gameLabel(g).split(' · ')[0])} · ${esc(when)} ET · 1 unit${b.worst != null ? ' · playable to ' + (bet.market === 'moneyline' ? fmtA(b.worst) : (bet.market === 'spread' ? fmtLine('spread', b.worst) : b.worst)) : ''}</span></div>` +
+        (top.length ? `<div class="pb-o">${top.map((o, i) => `<span class="${i === 0 && o.ok ? 'pb-best' : o.ok ? '' : 'anti'}">${esc(o.book)} ${esc(ln(o))}${fmtA(o.odds)}</span>`).join(' · ')}</div>` +
+          (best && best.ok ? `<div class="hint">Best: <b>${esc(best.book)} ${esc(ln(best))}${fmtA(best.odds)}</b> <button class="pchip" data-padd="1" data-g="${g.id}" data-period="" data-market="${bet.market}" data-side="${bet.market === 'total' ? bet.side : bet.side}" data-line="${bet.line == null ? '' : best.line}">Add to my bets</button></div>`
+            : `<div class="anti">No book has this at a playable price right now.</div>`)
+          : `<div class="hint">No prices posted yet.</div>`) + `</div>`);
+    }
+  }
+  const pg = lg === 'nba' ? 'nba-bets.html' : 'nhl-bets.html';
+  return `<div class="card pbets"><h3 style="margin:0 0 4px">Your ${MODEL_LB[lg]} potential bets: best lines now</h3>` +
+    (rows.length ? rows.join('') : `<p class="hint">No graded ${MODEL_LB[lg]} bets right now.</p>`) +
+    `<p class="hint">Graded on your <a href="${pg}">${MODEL_LB[lg]} Potential bets</a> page. Every book's price for that exact bet, best first; red = past the grade's playable number.</p></div>`;
+}
 async function renderGames(){
   const lg = $('#league').value, el = $('#glist');
   try{
     const gs = await loadAN(lg); await loadModel(); await loadPlaced(lg); let pmap = {}; try{ pmap = await loadPicks(lg); }catch(e){}
     const ET = {timeZone:'America/New_York'}; let lastDay = '';
     const ln = v => v == null || isNaN(v) ? '' : v === 0 ? 'PK' : (v > 0 ? '+' : '') + v;
-    el.innerHTML = gs.length ? [...gs].sort((x,y) => new Date(x.start_time) - new Date(y.start_time)).map(g => { const a = g.teams.find(t=>t.id===g.away_team_id), h = g.teams.find(t=>t.id===g.home_team_id);
+    const potential = PRO[lg] ? await proPotential(lg, gs) : '';
+    el.innerHTML = potential + (gs.length ? [...gs].sort((x,y) => new Date(x.start_time) - new Date(y.start_time)).map(g => { const a = g.teams.find(t=>t.id===g.away_team_id), h = g.teams.find(t=>t.id===g.home_team_id);
       const st = new Date(g.start_time), day = st.toLocaleDateString('en-US',{...ET,weekday:'long',month:'short',day:'numeric'});
       const time = st.toLocaleTimeString('en-US',{...ET,hour:'numeric',minute:'2-digit'});
       const head = day !== lastDay ? `<div class="gday">${esc(day)}</div>` : ''; lastDay = day;
@@ -1896,7 +1938,7 @@ async function renderGames(){
       const np = begun ? 0 : (pmap[g.id] || []).length; if (np) tags.push(`<span class="tag">${np} analyst pick${np>1?'s':''}</span>`);
       const side = (t, line, home) => `<div class="gteam">${tlogo(t, lg) || '<span class="nologo"></span>'}<span class="nm">${home ? `<span class="at">${g.ufc?'vs':'@'}</span>` : ''}${esc(t ? t.display_name : '?')}</span>${mineOf(home)}<span class="ln${line != null && line < 0 ? ' fav' : ''}">${ln(line)}</span></div>`;
       const sq = esc(g.teams.flatMap(t => [...teamNames(t), norm(t.abbr)]).filter(Boolean).join('|'));
-      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, uml ? (uml.a && uml.a.odds) : c.home == null ? null : -c.home, false)}${side(h, uml ? (uml.h && uml.h.odds) : c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>';
+      return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, uml ? (uml.a && uml.a.odds) : c.home == null ? null : -c.home, false)}${side(h, uml ? (uml.h && uml.h.odds) : c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>');
   }catch(e){ el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   filterGames();
 }

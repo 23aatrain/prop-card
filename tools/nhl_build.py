@@ -179,7 +179,7 @@ for x in up.itertuples():
                 e = (pr['over'] - mk['qo']) if side == 'over' else (pr['under'] - (1 - mk['qo']))
                 if e >= r['th']:
                     bets.append(dict(k='total', side=side, line=tl, odds=o.get(side) or -110, g='A', edge=round(e, 3), worst=None, when=r['when']))
-    games.append(dict(id=str(gid), t=x.dt.isoformat(), h=h, a=a, venue=x.venue or '', live=x.game_state in ('LIVE', 'CRIT'),
+    games.append(dict(id=str(gid), t=x.dt.isoformat(), h=h, a=a, venue=x.venue or '', live=x.game_state in ('LIVE', 'CRIT') or x.dt <= now,   # the open data's game state lags: past puck drop = started
                       xh=round(lh, 2), xa=round(la, 2), ph=round(pr['ph'], 3), tot=round(lh + la + pr['tie'], 2), tie=round(pr['tie'], 3),
                       over=round(pr['over'], 3), tl=tl if tl is not None else 6.5, pl_h=round(pr['h_m15'], 3), pl_a=round(pr['a_m15'], 3),
                       ph0=round(pr0['ph'], 3), fair_h=round(M.to_american(pr['ph'])), fair_a=round(M.to_american(1 - pr['ph'])),

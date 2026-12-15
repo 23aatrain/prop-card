@@ -1,0 +1,52 @@
+name: Arb Finder feed and alerts
+# Aidan, Dec 15 2026: scans his books, Novig and Kalshi every ~3 minutes for the Arb Finder page (arb.html), keeps the two-week paper
+# log and posts 1%+ arbs to Discord (DISCORD_WEBHOOK_ARB if set, else DISCORD_WEBHOOK). Read-only: no accounts, no bets placed.
+# GitHub starts scheduled runs late, so each run stays alive ~5h40m and loops itself (same pattern as novig-maker.yml).
+on:
+  schedule:
+    - cron: '41 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/arb-finder.yml']
+permissions:
+  contents: write
+concurrency:
+  group: arb-finder
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan every ~3 minutes for ~5h40m, publishing arb.json to the arb-data branch each time
+        env:
+          DISCORD_WEBHOOK_ARB: ${{ secrets.DISCORD_WEBHOOK_ARB }}
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          # the paper log lives in arb.json: never start from an empty one unless the branch really doesn't exist yet
+          heads=$(git ls-remote --heads origin arb-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin arb-data && git show FETCH_HEAD:arb.json > /tmp/arb.json || { echo "could not load the paper log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/arb.json'))" || { echo "paper log did not parse"; exit 1; }
+          else echo '{}' > /tmp/arb.json; fi
+          python3 tools/arb_scan.py --test > /dev/null || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            t0=$(date +%s)
+            # pick up any change to the scanner pushed while this run is going
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/arb_scan.py
+            cp /tmp/arb.json /tmp/next.json
+            if timeout 420 python3 tools/arb_scan.py /tmp/next.json; then
+              mv /tmp/next.json /tmp/arb.json
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b arb-data && cp /tmp/arb.json . && git add arb.json
+              git -c user.name="arb-finder-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Arb Finder $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" arb-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else echo "scan failed at $(date -u +%T); trying again next loop"; fi
+            left=$(( 180 - ($(date +%s) - t0) )); [ $left -gt 20 ] || left=20; sleep $left
+          done

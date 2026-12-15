@@ -44,6 +44,7 @@
       { href: 'golf-live.html', label: 'Live tracker', desc: 'Live hole scoring and follow a group' } ] },
     { id: 'tools', label: 'Tools', icon: '\ud83d\udee0\ufe0f', pages: [
       { href: 'lines.html', label: 'Line shop', desc: 'Best price across your books, Novig and Kalshi' },
+      { href: 'arb.html', label: 'Arb finder', desc: 'Two-book pairs that profit either way, after fees' },
       { href: 'maker.html', label: 'Maker lab', desc: 'Is posting your own price on Novig profitable?' },
       { href: 'blog-editor.html', label: 'Blog editor', desc: 'Edit the AI drafts and publish to the blog' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-sport="lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arb Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Arb Finder (Dec 15 2026): reads arb.json (arb-data branch, written by tools/arb_scan.py every ~3 min). Units and percent only. */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0 0 8px;letter-spacing:.02em}
+p.sub{margin:0;color:var(--muted);font-size:14.5px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label.l{display:block;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+select,input,textarea,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+select,input{width:100%}
+textarea{width:100%;min-height:80px;resize:vertical;font-size:13px}
+button{cursor:pointer;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button.sm{padding:3px 10px;font-size:13px}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.calc{font-size:14px;margin-top:8px;min-height:21px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .mut{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-weight:400;line-height:1}
+.stat>span{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord{border-top:1px solid var(--line);padding:10px 0}
+.ord:first-child{border-top:0}
+.ord .g{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord .pk{font-family:var(--display);font-size:26px;line-height:1.05}
+.ord .ln{font-size:14px}
+.chip{display:inline-block;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.w{background:color-mix(in srgb,var(--good) 25%,var(--chip));color:var(--fg)} .chip.l{background:color-mix(in srgb,var(--bad) 25%,var(--chip));color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+#status{font-size:13.5px;color:var(--muted);margin:0}
+.arb{border-top:1px solid var(--line);padding:12px 0}.arb:first-child{border-top:0;padding-top:0}
+.arb .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arb .g{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.arb .m{font-family:var(--display);font-size:34px;line-height:1;white-space:nowrap}
+.leg{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px}
+.leg b{font-size:16px}.leg .bk{font-size:14px;color:var(--muted)}.leg .u{font-family:var(--display);font-size:24px;line-height:1;text-align:right}
+.seg{display:inline-flex;gap:6px}.empty{margin:0;color:var(--muted)}
+td.w{white-space:normal;min-width:170px}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Tools · Line Shop</div>
+    <h1>Arb Finder</h1>
+    <p class="sub no-fold">Both sides of a game at two different books, when the prices leave a profit either way. Margins are after Novig and Kalshi fees.</p>
+  </header>
+  <p id="status" role="status">Loading…</p>
+  <div class="row" style="justify-content:space-between">
+    <div class="seg" role="group" aria-label="Books"><button class="sm on" data-sc="m" aria-pressed="true">Your books</button><button class="sm" data-sc="x" aria-pressed="false">With other books</button></div>
+    <div class="row"><label class="l" for="tot" style="margin:0">Total stake (units)</label><input id="tot" inputmode="decimal" value="1" style="width:84px"></div>
+  </div>
+  <p class="hint no-fold" id="scNote" style="margin:-8px 0 0"></p>
+
+  <section class="card"><h2>Right now</h2><div id="arbs"></div></section>
+  <section class="card"><h2>Paper test</h2>
+    <p class="hint no-fold" id="day" style="margin:0 0 8px"></p>
+    <div class="row seg" role="group" aria-label="Minimum margin" style="margin-bottom:10px"><button class="sm on" data-min="0" aria-pressed="true">Any profit</button><button class="sm" data-min="1" aria-pressed="false">1% or more</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="tw"><table id="log"></table></div>
+    <p class="hint">Paper profit assumes you staked 1 unit in total on each opportunity at the prices seen on the second check, with both sides filled in full. Real results would be lower: books limit stakes, prices move while you bet, and the public feeds don't show how much is available at a price. "Lasted" is the time between the first and last scan that saw it, and scans are about 3 minutes apart.</p>
+  </section>
+  <section class="card"><h2>Closest to an arb</h2><div class="tw"><table id="near"></table></div></section>
+  <section class="card" id="checkBox" hidden><h2>Too good to trust</h2><p class="hint no-fold" style="margin:0 0 8px">Over 6%, which is nearly always an old price or a mistake the book will void. Not alerted or counted.</p><div id="check"></div></section>
+  <footer class="hint">
+    <p>Covers full-game moneylines, spreads and totals for NFL, college football, college basketball, NBA and NHL games in the next 4 days that haven't started. Your books are FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi; other books are DraftKings, bet365, BetRivers and Hard Rock. Games with a Massachusetts college team are left out, since those can only be bet at Novig.</p>
+    <p>Sportsbook prices come from Action Network's public feed, which can trail the book's own app. Anything positive is read again about 40 seconds later and only shown if it's still there. 1% or more at your books also goes to Discord. Two different lines are paired only when they can't both lose.</p>
+    <p>Novig fee: 0.03 × price × (1 − price) per contract. Kalshi: 0.07 × price × (1 − price), before its rounding. Rules can differ between books on ties, shortened games and postponements, so read both before betting.</p>
+    <p>Read-only: this page and its bot place nothing. Sizes are in units only.</p>
+  </footer>
+</div>
+<script>
+'use strict';
+const URL_ = 'https://raw.githubusercontent.com/23aatrain/prop-card/arb-data/arb.json';
+const LG = {nfl:'NFL', ncaaf:'CFB', nba:'NBA', nhl:'NHL', ncaab:'CBB'};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D = null, err = '', sc = 'm', min = 0;
+const pct = m => (m >= 0 ? '+' : '−') + Math.abs(m).toFixed(2) + '%';
+const am = v => (v > 0 ? '+' : '') + v;
+const when = s => new Date(s).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const ago = s => { const m = Math.max(0, Math.round((Date.now() - Date.parse(s)) / 60000)); return m < 1 ? 'under a minute ago' : m < 60 ? m + ' min ago' : m < 2880 ? Math.round(m / 60) + ' hr ago' : Math.round(m / 1440) + ' days ago'; };
+const price = l => l.p != null ? `${+(l.p * 100).toFixed(1)}¢ <span class="mut">(${am(l.am)} after fees)</span>` : am(l.am);
+const total = () => { const v = parseFloat($('#tot').value); return v > 0 ? v : 1; };
+const u = x => x.toFixed(x < 10 ? 2 : 1) + 'u';
+const leg = l => `<div class="leg"><b>${esc(l.bet)}</b><span class="u">${u(l.sh * total())}</span><span class="bk">${esc(l.bk)} · ${price(l)}</span></div>`;
+const card = r => `<div class="arb"><div class="top"><div><div class="g">${LG[r.lg]} · ${when(r.st)} ET</div><div>${esc(r.game)}</div></div>
+  <div style="text-align:right"><div class="m good">${pct(r.m)}</div><div class="hint" style="margin:0">+${(r.m / 100 * total()).toFixed(3)}u</div></div></div>
+  ${leg(r.a)}${leg(r.b)}<p class="hint no-fold">Price checked ${ago(r.at)}.${r.mid > 0 ? ` Lines are ${r.mid} apart, so a result in between wins both.` : ''}</p></div>`;
+const mins = e => Math.round((Date.parse(e.last) - Date.parse(e.first)) / 60000);
+const lasted = e => (e.n < 2 ? 'under 3 min' : mins(e) >= 90 ? (mins(e) / 60).toFixed(1) + ' hr' : mins(e) + ' min') + (e.open ? '+' : '');
+const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
+const two = r => `${esc(r.a.bet)} <span class="mut">${esc(r.a.bk)} ${am(r.a.am)}</span><br>${esc(r.b.bet)} <span class="mut">${esc(r.b.bk)} ${am(r.b.am)}</span>`;
+function render(){
+  if (!D){ $('#status').textContent = err || 'Loading…'; return; }
+  const age = (Date.now() - Date.parse(D.updated)) / 60000, old = age > 20;
+  $('#status').innerHTML = (old ? `<span class="warn">Prices are old: last scan ${ago(D.updated)}. Don't bet from this until it catches up.</span>` : `Last scan ${ago(D.updated)}`)
+    + ` · ${D.games} games · prices on ${D.read.books} at sportsbooks, ${D.read.novig} at Novig, ${D.read.kalshi} at Kalshi`
+    + (D.errors.length ? ` · <span class="warn">${D.errors.length} feed problem${D.errors.length > 1 ? 's' : ''}: ${esc(D.errors[0])}</span>` : '') + (err ? ` · <span class="warn">${esc(err)}</span>` : '')
+    + (D.alerts ? '' : ' · <span class="warn">Discord alerts are off: no webhook is set</span>');
+  $('#scNote').textContent = sc === 'm' ? 'FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi. Only these send Discord alerts.' : 'Pairs that need DraftKings, bet365, BetRivers or Hard Rock on at least one side. These never send alerts.';
+  const now = Date.now(), A = old ? [] : D.arbs.filter(r => r.sc === sc && Date.parse(r.st) > now), N = D.near.filter(r => r.sc === sc && Date.parse(r.st) > now);
+  $('#arbs').innerHTML = A.length ? A.map(card).join('') : `<p class="empty">${old ? 'Waiting for a fresh scan.' : 'No arbs after fees right now.' + (N.length ? ` The closest is ${pct(N[0].m)}.` : '')}</p>`;
+  const C = D.check.filter(r => r.sc === sc); $('#checkBox').hidden = !C.length || old; $('#check').innerHTML = C.map(card).join('');
+  $('#near').innerHTML = '<tr><th>Bets</th><th>Margin</th></tr>' + (N.slice(0, 12).map(r => `<tr><td class="w"><span class="mut">${LG[r.lg]} · ${esc(r.game)} · ${when(r.st)}</span><br>${two(r)}</td><td>${pct(r.m)}</td></tr>`).join('') || '<tr><td colspan="2" class="mut">Nothing to compare yet.</td></tr>');
+  const L = D.log.filter(e => e.sc === sc && e.m >= min);
+  const day = D.start ? Math.floor((now - Date.parse(D.start)) / 864e5) + 1 : 0;
+  $('#day').textContent = !D.start ? 'Starts with the first full scan.' : day > D.days ? `The ${D.days}-day test is done; it's still logging.` : `Day ${day} of ${D.days}. Started ${when(D.start)} ET.`;
+  const days = D.start ? Math.max(1, (now - Date.parse(D.start)) / 864e5) : 1, med = median(L.map(mins));
+  const st = [['Opportunities', L.length], ['Per day', (L.length / days).toFixed(1)], ['Median lasted', med == null ? '–' : med < 1 ? '<3 min' : Math.round(med) + ' min'], ['Paper profit', L.length ? '+' + L.reduce((s, e) => s + e.m / 100, 0).toFixed(2) + 'u' : '0u']];
+  $('#stats').innerHTML = st.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('#log').innerHTML = L.length ? '<tr><th>Bets</th><th>Margin</th><th>Best</th><th>Lasted</th></tr>' + L.slice(-40).reverse().map(e => `<tr><td class="w"><span class="mut">${LG[e.lg]} · ${esc(e.game)} · found ${when(e.first)}</span><br>${two(e)}</td><td class="good">${pct(e.m)}</td><td>${pct(e.pk)}</td><td>${lasted(e)}</td></tr>`).join('') : '<tr><td class="mut" style="white-space:normal">Nothing logged here yet.</td></tr>';
+}
+async function load(){
+  try{ const r = await fetch(URL_ + '?t=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw new Error(r.status); D = await r.json(); err = ''; }
+  catch(e){ err = "Couldn't load the latest scan. Trying again in a minute."; }
+  render();
+}
+const pick = (attr, f) => document.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { document.querySelectorAll(`[${attr}]`).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); f(b.getAttribute(attr)); render(); });
+pick('data-sc', v => sc = v); pick('data-min', v => min = +v);
+try{ const v = localStorage.getItem('arb.total'); if (v) $('#tot').value = v; }catch(e){}
+$('#tot').oninput = () => { try{ localStorage.setItem('arb.total', $('#tot').value); }catch(e){} render(); };
+load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+</script>
+</body>
+</html>

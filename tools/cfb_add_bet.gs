@@ -39,7 +39,7 @@ function doPost(e) {
       if (rows.some(r => r[ix('matchup')] === d.matchup && r[ix('bet')] === d.bet && r[ix('book')] === d.book && r[ix('odds')] === String(d.odds)))
         return out({ ok: true, duplicate: true });
     }
-    const v = { week: week, date: d.date, kickoff: d.kickoff, matchup: d.matchup, away: d.away, home: d.home, bet: d.bet,
+    const v = { week: week, date: d.date, kickoff: d.kickoff ? "'" + d.kickoff : '', matchup: d.matchup, away: d.away, home: d.home, bet: d.bet,
                 type: d.type, side: d.side, line: d.line === '' ? '' : "'" + d.line, odds: "'" + d.odds, book: d.book, result: '', note: d.note, why: safeTxt(d.why) };
     const hw = withWhy(sh, head, d.why);
     sh.appendRow(hw.map(h => (h in v ? v[h] : '')));

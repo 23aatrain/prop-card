@@ -4,7 +4,7 @@
 "min_picks": 50,
 "picks": 10438,
 "days_missed": 0,
-"rule": "Walk-forward: analysts up in units on 50+ graded NHL picks before the day of the pick. Shown on the Line Shop only if those picks were profitable (300+ picks), and only for bet types profitable on their own (100+).",
+"rule": "Walk-forward: analysts up in units on 50+ graded NHL picks before the day of the pick. Shown on the Line Shop only for bet types where those picks made 3%+ (100+ picks).",
 "passed": false,
 "types": [],
 "backtest": {

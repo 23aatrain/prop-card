@@ -49,6 +49,9 @@ td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{background:var(--card);color:var(--ink);border-color:var(--line);max-width:320px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+/* AP poll rank next to a ranked team's name (Dec 14 2026) */
+.ap{display:inline-block;margin-left:7px;padding:1px 6px;border:1px solid var(--or);border-radius:6px;color:var(--or);font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;vertical-align:1px}
+@media (max-width:600px){#gb .ap{display:block;width:max-content;margin:2px 0 0 29px}}
 /* team profiles (Dec 4 2026): tap a team in the grades table */
 tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
 tr.tr-team:focus-visible{outline:2px solid var(--or);outline-offset:-2px}
@@ -232,7 +235,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <p class="mut">Grade = 50 + points better than an average D1 team on a neutral floor: a blend of my stats model and the outside rating (TeamRankings' predictive rating, with 25% Torvik from December on) weighted by month (outside rating alone in November and December; my model 20% in January, 40% in February, 50% in March), like the CFB grades blend outside ratings. Gap between two grades is the spread; add home court for true road games.</p>
 <div class="tools"><input id="q" type="search" placeholder="Search team" aria-label="Search team"><select id="cf" aria-label="Conference"></select></div>
 <div class="scroll"><table><thead><tr><th class="r" data-k="r">#</th><th data-k="t">Team</th><th class="hide-s" data-k="c">Conf</th><th data-k="w">Rec</th><th class="r" data-k="o" title="Offense rank (adjusted points per 100 possessions)">Off</th><th class="r" data-k="d" title="Defense rank (adjusted points allowed per 100 possessions)">Def</th><th class="r" data-k="g">Grade</th><th class="r" data-k="wk" title="Grade change from one AP poll Monday to the next" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
-<p class="mut">Off/Def = adjusted points scored/allowed per 100 possessions (lower Def is better). Tempo = possessions per 40 minutes. Tap a column to sort. <b>Tap a team for its profile</b>: season stats and ranks, records, schedule strength, results, upcoming games with the model’s line, and its bracket outlook.</p>
+<p class="mut">Off/Def = adjusted points scored/allowed per 100 possessions (lower Def is better). Tempo = possessions per 40 minutes. <b>AP #</b> = the team’s spot in the latest AP Top 25, updated Mondays. Tap a column to sort. <b>Tap a team for its profile</b>: season stats and ranks, records, schedule strength, results, upcoming games with the model’s line, and its bracket outlook.</p>
 </div></section>
 
 <section class="band" id="backtest" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
@@ -620,10 +623,16 @@ let sk='r',sd=1;
 let WK={};const gmax=Math.max(...G.map(x=>x.g));
 const wkc=v=>v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${v>0?'+':''}${v.toFixed(1)}</span>`;
 fetch('cbb-data/grades_wk.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d){WK=j.d;const f=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});if(j.since&&j.to)document.getElementById('wkh').title=`Grade change between the AP poll Mondays ${f(j.since)} and ${f(j.to)} (noon ET); updates each Monday`;grades()}}).catch(()=>{});
+// AP POLL (Aidan, Dec 14 2026: "If a team made the AP poll mention it"): rank badge next to the name and in the team profile.
+// cbb-data/ap.json = {team:[rank, last week's rank or null]}, refreshed every Monday by cbb-ap-poll.yml (tools/cbb_ap_poll.py).
+let AP={};
+const apMove=a=>a[1]==null?'new this week':a[1]===a[0]?'same as last week':`${a[1]>a[0]?'up':'down'} from #${a[1]}`;
+const apTag=t=>{const a=AP[t];return a?`<span class="ap" title="AP Top 25: #${a[0]}, ${apMove(a)}">AP #${a[0]}</span>`:''};
+fetch('cbb-data/ap.json?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.d){AP=j.d;grades()}}).catch(()=>{});
 function grades(){const s=q.value.toLowerCase(),c=cf.value;
  const val=(x,k)=>k==='w'?(x.w-x.l)+x.w/1e3:k==='wk'?(WK[x.t]??-1e9):x[k];
  const r=G.filter(x=>(!c||x.c===c)&&(!s||x.t.toLowerCase().includes(s))).sort((a,b)=>{const A=val(a,sk),B=val(b,sk);return (A>B?1:A<B?-1:0)*sd});
- document.getElementById('gb').innerHTML=r.map(x=>`<tr class="tr-team" data-key="${esc(x.t)}" tabindex="0" aria-expanded="false"><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b></td><td class="hide-s">${esc(x.c)}</td><td>${x.w}-${x.l}</td><td class="r"><b class="rk ${rkc(rkO[x.t])}">${ordn(rkO[x.t])}</b> <span class="mut" style="font-size:12px">${x.o.toFixed(1)}</span></td><td class="r"><b class="rk ${rkc(rkD[x.t])}">${ordn(rkD[x.t])}</b> <span class="mut" style="font-size:12px">${x.d.toFixed(1)}</span></td><td class="r gr"><span class="bar" style="width:${Math.max(4,Math.round(60*x.g/gmax))}px"></span><b>${x.g.toFixed(1)}</b></td><td class="r num">${wkc(WK[x.t])}</td></tr>`).join('');tpReopen()}
+ document.getElementById('gb').innerHTML=r.map(x=>`<tr class="tr-team" data-key="${esc(x.t)}" tabindex="0" aria-expanded="false"><td class="r">${x.r}</td><td>${lg(x.t)}<b>${esc(x.t)}</b>${apTag(x.t)}</td><td class="hide-s">${esc(x.c)}</td><td>${x.w}-${x.l}</td><td class="r"><b class="rk ${rkc(rkO[x.t])}">${ordn(rkO[x.t])}</b> <span class="mut" style="font-size:12px">${x.o.toFixed(1)}</span></td><td class="r"><b class="rk ${rkc(rkD[x.t])}">${ordn(rkD[x.t])}</b> <span class="mut" style="font-size:12px">${x.d.toFixed(1)}</span></td><td class="r gr"><span class="bar" style="width:${Math.max(4,Math.round(60*x.g/gmax))}px"></span><b>${x.g.toFixed(1)}</b></td><td class="r num">${wkc(WK[x.t])}</td></tr>`).join('');tpReopen()}
 document.querySelectorAll('th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=th.dataset.k;sd=sk===k?-sd:(k==='t'||k==='c'||k==='r'||k==='d'?1:-1);sk=k;grades()}));
 // ---------- TEAM PROFILES (Aidan, Dec 4 2026: "add team profiles for CBB similar to what we have for NFL") ----------
 // Tap a team row: its profile opens underneath, like the NFL team panel. Season stats, records and schedule come from
@@ -671,7 +680,7 @@ function tpRot(t){const R=TPR&&TPR.teams&&TPR.teams[t];if(!R)return TPR?'<p clas
  return h}
 function tpPanel(t){const g=byT[t];if(!g)return '';
  const P=TP&&TP.teams&&TP.teams[t];
- let h=`<div class="tp-head">${lg(t)}<h4>${esc(t)}</h4><span>Grade <b>${g.g.toFixed(1)}</b> (#${g.r}) · ${esc(g.c)} · ${g.w}-${g.l}${P&&P.streak?` · ${esc(P.streak)}`:''}</span><span class="mut">My model ${g.mi.toFixed(1)} · Torvik ${g.tv==null?'–':g.tv.toFixed(1)}</span></div>`;
+ let h=`<div class="tp-head">${lg(t)}<h4>${esc(t)}</h4><span>Grade <b>${g.g.toFixed(1)}</b> (#${g.r}) · ${esc(g.c)} · ${g.w}-${g.l}${P&&P.streak?` · ${esc(P.streak)}`:''}</span>${AP[t]?`<span>AP poll <b>#${AP[t][0]}</b> (${apMove(AP[t])})</span>`:''}<span class="mut">My model ${g.mi.toFixed(1)} · Torvik ${g.tv==null?'–':g.tv.toFixed(1)}</span></div>`;
  h+=`<div class="tp-tiles"><div><b class="rk ${rkc(rkO[t])}" style="font-size:22px">${ordn(rkO[t])}</b><span>Offense (adj ${g.o.toFixed(1)})</span></div><div><b class="rk ${rkc(rkD[t])}" style="font-size:22px">${ordn(rkD[t])}</b><span>Defense (adj ${g.d.toFixed(1)})</span></div>${P&&P.tempo?`<div><b>${P.tempo[0].toFixed(1)}</b><span>Tempo, ${ordn(P.tempo[1])} fastest</span></div>`:''}${P&&P.sos!=null?`<div><b>${ordn(P.sos_rank)}</b><span>Schedule so far (avg opp ${P.sos.toFixed(1)})</span></div>`:''}${P&&P.rsos!=null?`<div><b>${ordn(P.rsos_rank)}</b><span>Schedule left (avg opp ${P.rsos.toFixed(1)})</span></div>`:''}${P&&P.place?`<div><b>${ordn(P.place[0])}</b><span>in the ${esc(g.c)} (${rec(P.conf)})</span></div>`:''}</div>`;
  if(!P)return h+(TP_LOADING?'<p class="mut">Loading stats and schedule…</p>':'<p class="mut">Stats and schedule aren’t available right now.</p>');
  h+=`<h5>Rotation & best player</h5>${tpRot(t)}`;

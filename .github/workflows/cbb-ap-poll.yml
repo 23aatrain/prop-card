@@ -1,0 +1,31 @@
+name: CBB AP poll (weekly)
+# Aidan, Dec 14 2026: "If a team made the AP poll mention it". Writes cbb-data/ap.json (AP ranks shown next to teams on
+# cbb-grades.html) from ESPN. The AP poll comes out Mondays around noon-1 PM ET; the later runs are fallbacks.
+on:
+  schedule:
+    - cron: '20 17,18,19,21 * 11,12,1,2,3,4 1'   # Mondays 12:20, 1:20, 2:20, 4:20 PM ET (EST)
+    - cron: '50 12 * 11,12,1,2,3,4 2,3'          # Tue/Wed 7:50 AM ET, in case Monday's poll was late
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/cbb_ap_poll.py', '.github/workflows/cbb-ap-poll.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cbb-ap-poll
+  cancel-in-progress: false
+jobs:
+  ap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/cbb_ap_poll.py cbb-data/logos.json cbb-data/ap.json
+      - name: Commit
+        run: |
+          git config user.name "cbb-ap-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cbb-data/ap.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CBB AP poll $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

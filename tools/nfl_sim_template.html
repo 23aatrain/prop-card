@@ -53,6 +53,23 @@ td .lg{margin-right:6px}
 @media (max-width:620px){.grid4{grid-template-columns:1fr}}
 .sf{font-size:.72em;font-weight:400;opacity:.7;letter-spacing:0;text-transform:none}
 
+/* Uniform columns (Dec 15 2026): fixed widths per table kind; numbers sit in fixed slots so bars and digits line up */
+table.fx{table-layout:fixed}
+.fx td,.fx th{overflow:hidden;text-overflow:ellipsis}
+.fx.run{min-width:760px}.fx.full{min-width:980px}.fx.gmt{min-width:1060px}.fx.qb{min-width:1000px}.fx.dv{min-width:320px}
+.fx.full td,.fx.full th,.fx.qb td,.fx.qb th{padding-left:8px;padding-right:8px}
+.fx .bar{margin-right:0}
+.fx .bar+.v{display:inline-block;width:62px;text-align:right}
+.fx .mx{display:grid;grid-template-columns:58px 20px 58px;align-items:center;gap:4px}
+.fx .mx .t{display:flex;align-items:center;gap:5px}.fx .mx .at{margin:0;text-align:center}
+.fx .sw{display:flex;justify-content:space-between;gap:6px}
+.dash{color:var(--mute)}
+.fx.qb td{white-space:normal;line-height:1.3}.fx.qb td:first-child,.fx.qb td.n{white-space:nowrap}
+.fx .sub{display:block;font-size:12px;color:var(--mute)}
+@media (max-width:620px){.fx.dv td,.fx.dv th{padding-left:6px;padding-right:6px}.fx.dv th{letter-spacing:.02em}}
+.sub2{font-size:14px;margin:4px 0 0}
+.lag{font-size:14px;margin:10px 0 0;padding:8px 12px;border-left:3px solid var(--gold);background:var(--panel);border-radius:4px;max-width:80ch}
+
 /* SITE LOOK (Dec 7 2026 site audit): same "night court" colors, type and page width as every other prop-card page,
    so clicking between tabs no longer flips from navy to green. Dark by default, light when the device is in light mode. */
 :root:root:root{--bg:#0c0d1c;--panel:#1a1b33;--ink:#f4f6fb;--mute:#9aa3b8;--line:#2c2e52;--turf:#ff8a3d;--gold:#ffc24b;--win:rgba(255,138,61,.13);color-scheme:dark}
@@ -76,6 +93,7 @@ h1{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;
 <div class="eyebrow">NFL playoffs · from Week {{WEEK}} on · updated {{UPDATED}}</div>
 <h1>{{SEASON}} NFL Playoff Simulator</h1>
 <p class="lede">The bracket below is the most common result in the simulation: each conference's seeds are the exact 1–7 seeding that came up most often when the {{LEFT}} regular-season games left were played out {{N}} times, and the highlighted winners are the most common full playoff result from those seeds in {{NB}} runs. The tables give the odds when every game is left to chance. Rebuilt every time the NFL Team Grades refresh.</p>
+{{LAG}}
 </header>
 <section>
 <h2>Projected bracket</h2>
@@ -96,13 +114,13 @@ h1{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;
 <h2>Division races</h2>
 <div class="grid4">{{DIVS}}</div>
 </section>
-<section><h2>Week {{WEEK}} picks</h2><div class="tw"><table><thead><tr><th>Day</th><th>Game</th><th>Pick</th><th class="n">Chance</th><th class="n">Spread</th><th class="n">Total</th></tr></thead><tbody>{{PICKS}}</tbody></table></div></section>
-<section><h2>Biggest games left</h2><div class="tw"><table><thead><tr><th class="n">Wk</th><th>Game</th><th class="n">Home wins</th><th class="n">Spread</th><th class="n">Total</th><th>Playoff odds swing</th></tr></thead><tbody>{{BIG}}</tbody></table></div>
-<p class="note">How much a team's chance to make the playoffs moves between a home win and an away win, in percentage points. Games are ranked by the total swing across the league.</p></section>
+<section><h2>Week {{WEEK}} picks</h2>{{PICKS}}</section>
+<section><h2>Biggest games left</h2>{{BIG}}
+<p class="note">Swing: how much a team's chance to make the playoffs moves between a home win and an away win, in percentage points, for the two teams it moves most (a dash means under 3 points). Games are ranked by the total swing across the league.</p></section>
 <section>
 <h2>QBs coming back</h2>
 {{RETURNS}}
-<p class="note">Teams whose regular QB (4 or more of their last 8 starts) isn't starting this week. Each week shows his chance to be back by then, from his status now and the games he has missed in a row, using what happened to 2014–2025 players in the same spot. The sim counts that chance of his value in each later game, including the playoffs: Grade if back is the change to the team's grade with him in place of this week's starter (nfelo's QB values). Other injured players are still carried forward as they are this week: projecting their returns didn't help in the backtest.</p>
+<p class="note">Teams whose regular QB (4 or more of their last 8 starts) isn't starting this week. Each week shows his chance to be back by then, from his newest status and the games he has missed in a row, using what happened to 2014–2025 players in the same spot. Where the news gives an earliest return, or he is on injured reserve (at least 4 games), his chance starts that week and is zero before it. The sim counts that chance of his value in each later game, including the playoffs: Grade is the change to the team's grade with him in place of this week's starter (nfelo's QB values). Other injured players are still carried forward as they are this week: projecting their returns didn't help in the backtest. The earliest-return dates from the news weren't part of that backtest.</p>
 </section>
 <section>
 <h2>How it works</h2>

@@ -236,7 +236,7 @@ def rec(t):
         else: l += 1
     return f'{w}-{l}' + (f'-{ti}' if ti else '')
 REC = {t: rec(t) for t in TEAMS}
-def bar(v, txt): return f'<span class="bar" style="--v:{min(100, v * 100):.1f}"></span>{txt}'
+def bar(v, txt): return f'<span class="bar" style="--v:{min(100, v * 100):.1f}"></span><span class="v">{txt}</span>'
 
 def gm(label, h, a, sh, sa, neutral=False, bye=False, wk=None, win=None):
     if bye: return f'<div class="gm bye"><div class="gl">Bye</div><div class="tm w"><span class="sd">1</span>{lg(TEAMS[h])}<span class="nm">{NAME[TEAMS[h]]}</span><span class="pc">bye</span></div></div>'
@@ -270,69 +270,89 @@ sb = gm(f'Super Bowl {roman(SEASON - 1965)} · neutral site', wa, wn, sa, sn_, n
 bracket = (f'<div class="bkwrap">{ba}{bn}<div class="sbx">{sb}<div class="champ">Projected champion<br><b>{NAME[TEAMS[champ]]}</b> · wins it all '
            f'{100 * BR["ch"][champ] / NB:.1f}%<br><span class="sf">this exact playoff result: {100 * MPF:.2f}% of runs</span></div></div></div>')
 
+# Column layouts (Dec 15 2026, Aidan: uniform columns). Fixed widths, so tables of the same kind line up with each other.
+def tbl(kind, widths, head, body):
+    cg = ''.join(f'<col style="width:{w}%">' for w in widths)
+    return f'<div class="tw"><table class="fx {kind}"><colgroup>{cg}</colgroup><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+th = lambda *xs: ''.join(f'<th class="n">{x[1:]}</th>' if x.startswith('>') else f'<th>{x}</th>' for x in xs)
+pc1 = lambda x: pc(x, True)
 rows = []
 for cf in ('AFC', 'NFC'):
     for i, t in enumerate(CHALK[cf]):
         d = 'bye' if i == 0 else f'{100 * BR["div"][t] / NB:.1f}%'
-        rows.append(f'<tr><td>{cf}</td><td class="n">{i + 1}</td><td>{nm(TEAMS[t])}</td><td class="n">{GR[TEAMS[t]]:.1f}</td>'
+        rows.append(f'<tr><td>{nm(TEAMS[t])}</td><td class="n">{cf}</td><td class="n">{i + 1}</td><td class="n">{GR[TEAMS[t]]:.1f}</td>'
                     + ''.join(f'<td class="n">{bar(v, txt)}</td>' for v, txt in ((BR['div'][t] / NB if i else 1, d),
                       (BR['conf'][t] / NB, f'{100 * BR["conf"][t] / NB:.1f}%'), (BR['sb'][t] / NB, f'{100 * BR["sb"][t] / NB:.1f}%'),
                       (BR['ch'][t] / NB, f'{100 * BR["ch"][t] / NB:.1f}%'))) + '</tr>')
-run_tbl = ('<div class="tw"><table><thead><tr><th>Conf.</th><th class="n">Seed</th><th>Team</th><th class="n">Grade</th><th class="n">Divisional</th>'
-           '<th class="n">Conf. title game</th><th class="n">Super Bowl</th><th class="n">Champion</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>')
+run_tbl = tbl('run', (18, 7, 7, 8, 15, 15, 15, 15), th('Team', '>Conf.', '>Seed', '>Grade', '>Divisional', '>Conf. game', '>Super Bowl', '>Champion'), ''.join(rows))
 
 def full(cf):
     ts = sorted([i for i in range(T) if CONF[i] == cf], key=lambda i: (-M['po'][i], -M['ch'][i], -PW[i]))
     r = ''.join(f'<tr><td>{nm(TEAMS[i])}</td><td class="n">{REC[TEAMS[i]]}</td><td class="n">{PW[i]:.1f}</td><td class="n">{GR[TEAMS[i]]:.1f}</td>'
-                f'<td class="n">{pc(M["div"][i])}</td><td class="n">{bar(M["po"][i], pc(M["po"][i], True))}</td><td class="n">{pc(M["one"][i])}</td>'
+                f'<td class="n">{pc1(M["div"][i])}</td><td class="n">{bar(M["po"][i], pc(M["po"][i], True))}</td><td class="n">{pc1(M["one"][i])}</td>'
                 f'<td class="n">{pc(M["rdiv"][i], True)}</td><td class="n">{pc(M["conf"][i], True)}</td><td class="n">{pc(M["sb"][i], True)}</td>'
                 f'<td class="n b">{pc(M["ch"][i], True)}</td></tr>' for i in ts)
-    return (f'<section><h2>Full simulation: {cf}</h2><div class="tw"><table><thead><tr><th>Team</th><th class="n">Record</th><th class="n">Proj. W</th>'
-            '<th class="n">Grade</th><th class="n">Win div.</th><th class="n">Make playoffs</th><th class="n">No. 1 seed</th><th class="n">Divisional</th>'
-            '<th class="n">Conf. game</th><th class="n">Super Bowl</th><th class="n">Champion</th></tr></thead><tbody>' + r + '</tbody></table></div>')
+    return (f'<section><h2>Full simulation: {cf}</h2>' + tbl('full', (14, 8, 7.5, 7.5, 8, 15, 8.5, 8.5, 7.5, 7.5, 8), th('Team', '>Record', '>Proj. W', '>Grade', '>Win div.',
+            '>Playoffs', '>No. 1 seed', '>Divisional', '>Conf. gm', '>Super B.', '>Champ'), r))
 
 divs = ''
 for d, ts in DIV.items():
     ii = sorted([TI[t] for t in ts], key=lambda i: (-M['div'][i], -PW[i]))
-    divs += (f'<div class="tw"><table><thead><tr><th>{d}</th><th class="n">Now</th><th class="n">Proj. W</th><th class="n">Win div.</th></tr></thead><tbody>'
-             + ''.join(f'<tr><td>{nm(TEAMS[i])}</td><td class="n">{REC[TEAMS[i]]}</td><td class="n">{PW[i]:.1f}</td><td class="n b">{pc(M["div"][i])}</td></tr>' for i in ii)
-             + '</tbody></table></div>')
+    divs += tbl('dv', (40, 20, 20, 20), th(d, '>Record', '>Proj. W', '>Win div.'),
+                ''.join(f'<tr><td>{nm(TEAMS[i])}</td><td class="n">{REC[TEAMS[i]]}</td><td class="n">{PW[i]:.1f}</td><td class="n b">{pc1(M["div"][i])}</td></tr>' for i in ii))
 
-mx = lambda x: f'<span class="mx">{lg(x["a"])}{x["a"]} <span class="at">{"vs" if x["neutral"] else "at"}</span> {lg(x["h"])}{x["h"]}</span>'
+mx = lambda x: f'<span class="mx"><span class="t">{lg(x["a"])}{x["a"]}</span><span class="at">{"vs" if x["neutral"] else "at"}</span><span class="t">{lg(x["h"])}{x["h"]}</span></span>'
 fmtd = lambda d: datetime.date.fromisoformat(d).strftime('%a %b ') + str(datetime.date.fromisoformat(d).day)
-wk = [x for x in LG if x['week'] == CW]
-picks = ''.join(f'<tr><td>{fmtd(x["date"])}</td><td>{mx(x)}</td><td><b>{NAME[x["h"] if x["p"] >= .5 else x["a"]]}</b></td>'
-                f'<td class="n">{max(x["p"], 1 - x["p"]) * 100:.0f}%</td><td class="n">{spread(x["h"], x["a"], x["m"])}</td><td class="n">{tot(x["tot"])}</td></tr>' for x in wk)
-# biggest games: how much each team's playoff chance moves between a home win and an away win
+# swing: how much each team's playoff chance moves between a home win and an away win (blank when one side wins too rarely to measure)
 PO = ST['po'].astype(float); big = []
 for j, x in enumerate(LG):
-    hw = R[:, j]; nh = hw.sum()
+    hw = R[:, j]; nh = hw.sum(); x['sw'] = []
     if nh < 300 or N - nh < 300: continue
     sw = np.abs(PO[hw].mean(0) - PO[~hw].mean(0)) * 100
-    top = np.argsort(-sw)[:2]; big.append((sw.sum(), x, top, sw))
+    x['sw'] = [(TEAMS[t], sw[t]) for t in np.argsort(-sw)[:2]]; big.append((sw.sum(), x))
 big.sort(key=lambda b: -b[0])
-bigr = ''.join(f'<tr><td class="n">{x["week"]}</td><td>{mx(x)}</td><td class="n">{x["p"] * 100:.0f}%</td><td class="n">{spread(x["h"], x["a"], x["m"])}</td>'
-               f'<td class="n">{tot(x["tot"])}</td><td>{"; ".join(f"{NAME[TEAMS[t]]} {sw[t]:.0f} pts" for t in top)}</td></tr>' for _, x, top, sw in big[:12])
+# both game tables use the same columns
+GW = (10, 17, 12, 8, 11, 8, 17, 17)
+def game_row(first, x):
+    w = [f'<span class="sw"><span>{NAME[t]}</span><span class="v">{v:.0f} pts</span></span>' if v >= 2.5 else '<span class="dash">&ndash;</span>' for t, v in x['sw']]   # under 2.5 points is mostly simulation noise
+    w += ['<span class="dash">&ndash;</span>'] * (2 - len(w))
+    return (f'<tr><td>{first}</td><td>{mx(x)}</td><td><b>{NAME[x["h"] if x["p"] >= .5 else x["a"]]}</b></td><td class="n">{max(x["p"], 1 - x["p"]) * 100:.0f}%</td>'
+            f'<td class="n">{spread(x["h"], x["a"], x["m"])}</td><td class="n">{tot(x["tot"])}</td><td>{w[0]}</td><td>{w[1]}</td></tr>')
+gh = lambda a: th(a, 'Game', 'Pick', '>Chance', '>Spread', '>Total', 'Biggest swing', '2nd swing')
+picks = tbl('gmt', GW, gh('Day'), ''.join(game_row(fmtd(x['date']), x) for x in LG if x['week'] == CW))
+bigr = tbl('gmt', GW, gh('Week'), ''.join(game_row(f'Week {x["week"]}', x) for _, x in big[:12]))
 
 # QBs coming back: each later week's chance the regular QB is back, and what it's worth to the team's grade
 def ret_table():
     if RETP.empty: return '<p class="note">Every team is starting its regular QB this week, so nothing changes in later weeks.</p>'
     wks = [w for w in range(CW + 1, 23) if f'wk{w}' in RETP.columns]
-    lab = lambda w: {19: 'Wild card', 20: 'Div.', 21: 'Conf.', 22: 'Super Bowl'}.get(w, f'Wk {w}')
-    head = ''.join(f'<th class="n">{lab(w)}</th>' for w in wks)
-    body = ''.join(f'<tr><td>{nm(r.team)}</td><td>{e(str(r.qb))}</td><td>{e(str(r.status))}{f" · {int(r.games_missed)} missed" if r.games_missed else ""}</td>'
-                   f'<td>{e(str(r.starter_now))}</td><td class="n b">{r.value_if_back:+.1f}</td>'
-                   + ''.join(f'<td class="n">{bar(getattr(r, f"wk{w}"), f"{getattr(r, f"wk{w}") * 100:.0f}%")}</td>' for w in wks) + '</tr>'
-                   for r in RETP.itertuples())
-    return ('<div class="tw"><table><thead><tr><th>Team</th><th>Regular QB</th><th>Status</th><th>Starting now</th><th class="n">Grade if back</th>'
-            + head + '</tr></thead><tbody>' + body + '</tbody></table></div>')
+    lab = lambda w: {19: 'WC', 20: 'Div.', 21: 'Conf.', 22: 'SB'}.get(w, f'Wk {w}')
+    sv = lambda r, c: '' if pd.isna(getattr(r, c, '')) else str(getattr(r, c, ''))
+    gone = [r for r in RETP.itertuples() if sv(r, 'status') in ('Released', 'Out for season')]
+    back = [r for r in RETP.itertuples() if sv(r, 'status') not in ('Released', 'Out for season')]
+    def stat(r):
+        top = sv(r, 'status') + (f' · {sv(r, "injury")}' if sv(r, 'injury') else '')
+        sub = f'{int(r.games_missed)} missed' + (f' · earliest {lab(int(float(sv(r, "earliest"))))}' if sv(r, 'earliest') else '')
+        return f'{e(top)}<span class="sub">{e(sub)}</span>'
+    pct = lambda v: '<span class="dash">&ndash;</span>' if v == 0 else f'{v * 100:.0f}%'
+    body = ''.join(f'<tr><td>{nm(r.team)}</td><td>{e(str(r.qb))}</td><td>{stat(r)}</td><td>{e(str(r.starter_now))}</td><td class="n b">{r.value_if_back:+.1f}</td>'
+                   + ''.join(f'<td class="n">{pct(getattr(r, f"wk{w}"))}</td>' for w in wks) + '</tr>' for r in back)
+    pw = round(36 / max(len(wks), 1), 2)
+    out = tbl('qb', (12, 14, 18, 13, 7) + (pw,) * len(wks), th('Team', 'Regular QB', 'Status', 'Starting now', '>Grade', *['>' + lab(w) for w in wks]), body) if back else ''
+    if gone:
+        out += ('<p class="sub2"><b>Not coming back:</b> ' + '; '.join(f'{e(str(r.qb))} ({NAME[r.team]}, {"released" if r.status == "Released" else "out for the season"}, {e(str(r.starter_now))} starting)' for r in gone) + '.</p>')
+    return out
+
+# nfelo posts its new ratings a day or so after the last game of a week; until then the grades are the ones from before that week's games
+GWK = int(BETS.week.max()) if len(BETS) else CW
+LAG = (f'<p class="lag">Records and results are final through Week {CW - 1}. Team grades are still the ones from before Week {GWK} games; the Week {CW} picks below use them plus home edge. They update on their own once nfelo posts its new ratings.</p>' if GWK < CW else '')
 
 from zoneinfo import ZoneInfo
 now = datetime.datetime.now(ZoneInfo('America/New_York'))
 upd = now.strftime('%b. ') + str(now.day)
 page = open(__file__.replace('nfl_sim.py', 'nfl_sim_template.html')).read()
 for k, v in {'{{WEEK}}': str(CW), '{{UPDATED}}': upd, '{{LEFT}}': str(len(LG)), '{{BRACKET}}': bracket, '{{RUNTABLE}}': run_tbl, '{{NB}}': f'{NB:,}',
-             '{{AFC}}': full('AFC'), '{{NFC}}': full('NFC'), '{{N}}': f'{N:,}', '{{DIVS}}': divs, '{{PICKS}}': picks, '{{BIG}}': bigr, '{{SEASON}}': str(SEASON), '{{RETURNS}}': ret_table()}.items():
+             '{{AFC}}': full('AFC'), '{{NFC}}': full('NFC'), '{{N}}': f'{N:,}', '{{DIVS}}': divs, '{{PICKS}}': picks, '{{BIG}}': bigr, '{{SEASON}}': str(SEASON), '{{RETURNS}}': ret_table(), '{{LAG}}': LAG}.items():
     page = page.replace(k, v)
 open(OUT, 'w').write(page)
 print(f'nfl-sim: week {CW}, {len(LG)} games left, {N} sims; champion favorite {NAME[TEAMS[int(M["ch"].argmax())]]} {M["ch"].max() * 100:.1f}%')

@@ -1,366 +1,133 @@
 {
- "updated": "2026-12-14T18:42-05:00",
- "updated_et": "Mon Dec 14, 6:42 PM ET",
- "note": "Team grades as of Mon Dec 14 2026, 5:11 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Brian Thomas Jr. receptions; Trevor Lawrence passing yards.",
+ "updated": "2026-12-15T17:18-05:00",
+ "updated_et": "Tue Dec 15, 5:18 PM ET",
+ "note": "Team grades as of Tue Dec 15 2026, 4:21 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
-   "id": 291036,
-   "game": "PIT @ JAX",
-   "away": "PIT",
-   "home": "JAX",
-   "start": "2026-12-15T01:15:00.000Z",
-   "kick_et": "Mon Dec 14, 8:15 PM ET",
-   "props": [
-    {
-     "player": "Rico Dowdle",
-     "team": "PIT",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 29.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 30.4,
-     "best": {
-      "book": "FanDuel",
-      "line": 29.5,
-      "odds": -113,
-      "edge": 0.098,
-      "p": 0.628,
-      "stake": 56.5
-     },
-     "price_ok": true,
-     "injury": "Questionable",
-     "status": "bet",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 30.5,
-       "odds": -125,
-       "edge": 0.083,
-       "p": 0.638,
-       "stake": 62.5
-      },
-      "kalshi": null,
-      "book": {
-       "book": "FanDuel",
-       "line": 29.5,
-       "odds": -113,
-       "edge": 0.098,
-       "p": 0.628,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       28.5,
-       0.606
-      ],
-      [
-       29.0,
-       0.616
-      ],
-      [
-       29.5,
-       0.6284
-      ],
-      [
-       30.0,
-       0.6334
-      ],
-      [
-       30.5,
-       0.6384
-      ]
-     ]
-    },
-    {
-     "player": "Jakobi Meyers",
-     "team": "JAX",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 53.5,
-     "experts": [
-      "Alex Hinton (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 57.0,
-     "best": {
-      "book": "Novig",
-      "line": 55.5,
-      "odds": 102,
-      "edge": -0.064,
-      "p": 0.431,
-      "stake": 49.02
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 55.5,
-       "odds": 102,
-       "edge": -0.064,
-       "p": 0.431,
-       "stake": 49.02
-      },
-      "kalshi": null,
-      "book": {
-       "book": "FanDuel",
-       "line": 55.5,
-       "odds": -113,
-       "edge": -0.099,
-       "p": 0.431,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       51.0,
-       0.4738
-      ],
-      [
-       51.5,
-       0.4663
-      ],
-      [
-       52.0,
-       0.4613
-      ],
-      [
-       52.5,
-       0.4564
-      ],
-      [
-       53.0,
-       0.4564
-      ],
-      [
-       53.5,
-       0.4514
-      ],
-      [
-       54.0,
-       0.4464
-      ],
-      [
-       54.5,
-       0.4389
-      ],
-      [
-       55.0,
-       0.4339
-      ],
-      [
-       55.5,
-       0.4314
-      ],
-      [
-       56.0,
-       0.4264
-      ]
-     ]
-    },
-    {
-     "player": "Brenton Strange",
-     "team": "JAX",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 33.5,
-     "experts": [
-      "Charlie DiSturco (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 36.7,
-     "best": {
-      "book": "BetMGM",
-      "line": 32.5,
-      "odds": -115,
-      "edge": -0.074,
-      "p": 0.461,
-      "stake": 57.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Charlie DiSturco: Novig | Strange returns to JAX and without Parker Washington should see a big uptick in target rate, especially in the short game / bad weather. Zone coverage is a plus here against PIT. Number is a tad too low w/ no Parker and a banged up Tuten"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 33.5,
-       "odds": -111,
-       "edge": -0.08,
-       "p": 0.446,
-       "stake": 55.5
-      },
-      "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 32.5,
-       "odds": -115,
-       "edge": -0.074,
-       "p": 0.461,
-       "stake": 57.5
-      }
-     },
-     "p_lines": [
-      [
-       32.0,
-       0.4688
-      ],
-      [
-       32.5,
-       0.4613
-      ],
-      [
-       33.0,
-       0.4564
-      ],
-      [
-       33.5,
-       0.4464
-      ],
-      [
-       34.0,
-       0.4389
-      ],
-      [
-       34.5,
-       0.4339
-      ],
-      [
-       35.0,
-       0.4264
-      ]
-     ]
-    },
-    {
-     "player": "Travis Hunter",
-     "team": "JAX",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 14.5,
-     "experts": [
-      "Charlie DiSturco (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 10.1,
-     "best": {
-      "book": "Novig",
-      "line": 14.5,
-      "odds": 102,
-      "edge": -0.206,
-      "p": 0.289,
-      "stake": 49.02
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Charlie DiSturco: Highest snap count of the season last week (19) and Parker Washington is out again for this one. We should see a similar workload for Hunter, who was targeted 3 times but catch less. Would expect him to connect w TLaw on 1-2 this game over the middle - where Steelers are weakest"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 14.5,
-       "odds": 102,
-       "edge": -0.206,
-       "p": 0.289,
-       "stake": 49.02
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 14.5,
-       "odds": -103,
-       "edge": -0.218,
-       "p": 0.289,
-       "stake": 51.5
-      },
-      "book": {
-       "book": "FanDuel",
-       "line": 14.5,
-       "odds": -113,
-       "edge": -0.241,
-       "p": 0.289,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       14.0,
-       0.2968
-      ],
-      [
-       14.5,
-       0.2893
-      ],
-      [
-       15.0,
-       0.2793
-      ]
-     ]
-    }
-   ],
+   "id": 291037,
+   "game": "SF @ LAC",
+   "away": "SF",
+   "home": "LAC",
+   "start": "2026-12-18T01:15:00.000Z",
+   "kick_et": "Thu Dec 17, 8:15 PM ET",
+   "props": [],
    "other_props": [],
-   "lines": [
-    {
-     "src": "SportsLine",
-     "expert": "R.J. White",
-     "user": "",
-     "market": "teamtotal",
-     "side": "PIT under",
-     "value": 16.5,
-     "play": "Pittsburgh Under 16.5",
-     "odds": -112,
-     "units": "1",
-     "record": "4-2 in Last 6 NFL Team Props Picks",
-     "note": "The Steelers have won both of Mason Rudolph's first two starts, but this is the first on the road and he'll have to battle a Jaguars defense that is typically strong against the run. That puts more of the load on Rudolph's shoulders in a tough primetime environment, and we're likely to see some turnovers against the Jaguars' opportunistic defense. Pittsburgh scored 27 in Rudolph's first start but the defense contributed two TDs and a safety on its own, so the Steelers offense has been held to on",
-     "grade": {
-      "p": 0.5,
-      "be": 0.528,
-      "edge": -0.028,
-      "odds": -112.0,
-      "status": "negative",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
-      "model": null
-     }
-    }
-   ],
-   "model_home": 5.8,
-   "split": [
-    {
-     "player": "Brian Thomas Jr.",
-     "stat": "receptions",
-     "over": [
-      "Sandy Plashkes (Action Network)"
-     ],
-     "under": [
-      "R.J. White (SportsLine)"
-     ]
-    },
-    {
-     "player": "Trevor Lawrence",
-     "stat": "passing yards",
-     "over": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "under": [
-      "Larry Hartstein (SportsLine)"
-     ]
-    }
-   ],
+   "lines": [],
+   "model_home": -12.1,
    "teaser": {
-    "spread_home": 5.5,
-    "total": 37.5,
+    "spread_home": -10.5,
+    "total": 50.5,
     "legs": [
      {
-      "team": "PIT",
+      "team": "SF",
+      "line": -10.5,
+      "teased": -4.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-10.5 to -4.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "LAC",
+      "line": 10.5,
+      "teased": 16.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+10.5 to +16.5 crosses neither key number: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 50.5 (over 49: in higher-scoring games 6 points is worth a little less)."
+   }
+  },
+  {
+   "id": 291038,
+   "game": "SEA @ PHI",
+   "away": "SEA",
+   "home": "PHI",
+   "start": "2026-12-19T22:00:00.000Z",
+   "kick_et": "Sat Dec 19, 5:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": -12.4,
+   "teaser": {
+    "spread_home": -11.5,
+    "total": 39.5,
+    "legs": [
+     {
+      "team": "SEA",
+      "line": -11.5,
+      "teased": -5.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-11.5 to -5.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "PHI",
+      "line": 11.5,
+      "teased": 17.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+11.5 to +17.5 crosses neither key number: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 39.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291039,
+   "game": "CHI @ BUF",
+   "away": "CHI",
+   "home": "BUF",
+   "start": "2026-12-20T01:20:00.000Z",
+   "kick_et": "Sat Dec 19, 8:20 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 2.3,
+   "teaser": {
+    "spread_home": 2.5,
+    "total": 56.5,
+    "legs": [
+     {
+      "team": "CHI",
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 34-8 (81.0%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
+     },
+     {
+      "team": "BUF",
+      "line": -2.5,
+      "teased": 3.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": true,
+    "note": "Teaser leg: CHI +8.5. Total 56.5 (over 49: in higher-scoring games 6 points is worth a little less)."
+   }
+  },
+  {
+   "id": 291043,
+   "game": "ATL @ WAS",
+   "away": "ATL",
+   "home": "WAS",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 5.4,
+   "teaser": {
+    "spread_home": 5.5,
+    "total": 41.5,
+    "legs": [
+     {
+      "team": "ATL",
       "line": 5.5,
       "teased": 11.5,
       "kind": null,
@@ -368,7 +135,7 @@
       "note": "+5.5 to +11.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
-      "team": "JAX",
+      "team": "WAS",
       "line": -5.5,
       "teased": 0.5,
       "kind": null,
@@ -377,14 +144,518 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 37.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291040,
+   "game": "BAL @ PIT",
+   "away": "BAL",
+   "home": "PIT",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 1.9,
+   "teaser": {
+    "spread_home": 2.5,
+    "total": 38.5,
+    "legs": [
+     {
+      "team": "BAL",
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 34-8 (81.0%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
+     },
+     {
+      "team": "PIT",
+      "line": -2.5,
+      "teased": 3.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": true,
+    "note": "Teaser leg: BAL +8.5. Total 38.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291042,
+   "game": "CIN @ CAR",
+   "away": "CIN",
+   "home": "CAR",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": -2.7,
+   "teaser": {
+    "spread_home": -3.5,
+    "total": 55.5,
+    "legs": [
+     {
+      "team": "CIN",
+      "line": -3.5,
+      "teased": 2.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+     },
+     {
+      "team": "CAR",
+      "line": 3.5,
+      "teased": 9.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 55.5 (over 49: in higher-scoring games 6 points is worth a little less)."
+   }
+  },
+  {
+   "id": 291041,
+   "game": "CLE @ NYG",
+   "away": "CLE",
+   "home": "NYG",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 1.7,
+   "teaser": {
+    "spread_home": 3.0,
+    "total": 41.5,
+    "legs": [
+     {
+      "team": "CLE",
+      "line": 3.0,
+      "teased": 9.0,
+      "kind": null,
+      "profitable": false,
+      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "NYG",
+      "line": -3.0,
+      "teased": 3.0,
+      "kind": null,
+      "profitable": false,
+      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291047,
+   "game": "IND @ TEN",
+   "away": "IND",
+   "home": "TEN",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": -0.5,
+   "teaser": {
+    "spread_home": 1.5,
+    "total": 48.5,
+    "legs": [
+     {
+      "team": "IND",
+      "line": 1.5,
+      "teased": 7.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +1.5 to +7.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 34-8 (81.0%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
+     },
+     {
+      "team": "TEN",
+      "line": -1.5,
+      "teased": 4.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-1.5 to +4.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": true,
+    "note": "Teaser leg: IND +7.5. Total 48.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291046,
+   "game": "JAX @ HOU",
+   "away": "JAX",
+   "home": "HOU",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "JAX",
+     "value": 3.5,
+     "play": "JAX +3.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.553,
+      "be": 0.524,
+      "edge": 0.029,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.6 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -0.1
+     },
+     "model_pick": true,
+     "tier": "B"
+    },
+    {
+     "src": "SportsLine",
+     "expert": "R.J. White",
+     "user": "",
+     "market": "teamtotal",
+     "side": "HOU over",
+     "value": 22.5,
+     "play": "Houston Over 22.5",
+     "odds": -128,
+     "units": "1",
+     "record": "5-2 in Last 7 NFL Team Props Picks",
+     "note": "The Texans offense looked like one of the better attacks in the league prior to the last two weeks, when it struggled in the Pittsburgh rain and then kicked three field goals in the red zone last week at Washington. I'm confident it'll be back to racking up points at home against a Jaguars defense that gave up 34 points in the first meeting in London and then hasn't faced many strong offenses since. The Titans and Giants both reached 23 against Jacksonville before the Bears scored 27 a few weeks",
+     "grade": {
+      "p": 0.5,
+      "be": 0.561,
+      "edge": -0.061,
+      "odds": -128.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
+   "model_home": -0.1,
+   "teaser": {
+    "spread_home": 3.5,
+    "total": 42.5,
+    "legs": [
+     {
+      "team": "JAX",
+      "line": 3.5,
+      "teased": 9.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "HOU",
+      "line": -3.5,
+      "teased": 2.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291045,
+   "game": "MIA @ GB",
+   "away": "MIA",
+   "home": "GB",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 14.1,
+   "teaser": {
+    "spread_home": 13.5,
+    "total": 42.5,
+    "legs": [
+     {
+      "team": "MIA",
+      "line": 13.5,
+      "teased": 19.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+13.5 to +19.5 crosses neither key number: not a classic teaser leg."
+     },
+     {
+      "team": "GB",
+      "line": -13.5,
+      "teased": -7.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-13.5 to -7.5 crosses neither key number: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291044,
+   "game": "NO @ TB",
+   "away": "NO",
+   "home": "TB",
+   "start": "2026-12-20T18:00:00.000Z",
+   "kick_et": "Sun Dec 20, 1:00 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 6.8,
+   "teaser": {
+    "spread_home": 6.5,
+    "total": 42.5,
+    "legs": [
+     {
+      "team": "NO",
+      "line": 6.5,
+      "teased": 12.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+6.5 to +12.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "TB",
+      "line": -6.5,
+      "teased": -0.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-6.5 to -0.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291048,
+   "game": "NYJ @ ARI",
+   "away": "NYJ",
+   "home": "ARI",
+   "start": "2026-12-20T21:05:00.000Z",
+   "kick_et": "Sun Dec 20, 4:05 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": -3.4,
+   "teaser": {
+    "spread_home": -3.5,
+    "total": 43.5,
+    "legs": [
+     {
+      "team": "NYJ",
+      "line": -3.5,
+      "teased": 2.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+     },
+     {
+      "team": "ARI",
+      "line": 3.5,
+      "teased": 9.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 43.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291049,
+   "game": "DAL @ LA",
+   "away": "DAL",
+   "home": "LA",
+   "start": "2026-12-20T21:25:00.000Z",
+   "kick_et": "Sun Dec 20, 4:25 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 3.2,
+   "teaser": {
+    "spread_home": 3.5,
+    "total": 51.5,
+    "legs": [
+     {
+      "team": "DAL",
+      "line": 3.5,
+      "teased": 9.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "LA",
+      "line": -3.5,
+      "teased": 2.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 51.5 (over 49: in higher-scoring games 6 points is worth a little less)."
+   }
+  },
+  {
+   "id": 291050,
+   "game": "DEN @ LV",
+   "away": "DEN",
+   "home": "LV",
+   "start": "2026-12-20T21:25:00.000Z",
+   "kick_et": "Sun Dec 20, 4:25 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "DEN",
+     "value": -6.5,
+     "play": "DEN -6.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.553,
+      "be": 0.524,
+      "edge": 0.029,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.3 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -9.8
+     },
+     "model_pick": true,
+     "tier": "B"
+    }
+   ],
+   "model_home": -9.8,
+   "teaser": {
+    "spread_home": -6.5,
+    "total": 45.5,
+    "legs": [
+     {
+      "team": "DEN",
+      "line": -6.5,
+      "teased": -0.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-6.5 to -0.5 crosses the 3, not both: not a classic teaser leg."
+     },
+     {
+      "team": "LV",
+      "line": 6.5,
+      "teased": 12.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+6.5 to +12.5 crosses the 7, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 45.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291051,
+   "game": "DET @ MIN",
+   "away": "DET",
+   "home": "MIN",
+   "start": "2026-12-21T01:20:00.000Z",
+   "kick_et": "Sun Dec 20, 8:20 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 2.2,
+   "teaser": {
+    "spread_home": 4.5,
+    "total": 45.5,
+    "legs": [
+     {
+      "team": "DET",
+      "line": 4.5,
+      "teased": 10.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
+     },
+     {
+      "team": "MIN",
+      "line": -4.5,
+      "teased": 1.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 45.5 (49 or under, where teasers do best)."
+   }
+  },
+  {
+   "id": 291052,
+   "game": "NE @ KC",
+   "away": "NE",
+   "home": "KC",
+   "start": "2026-12-22T01:15:00.000Z",
+   "kick_et": "Mon Dec 21, 8:15 PM ET",
+   "props": [],
+   "other_props": [],
+   "lines": [],
+   "model_home": 9.7,
+   "teaser": {
+    "spread_home": 10.5,
+    "total": 38.5,
+    "legs": [
+     {
+      "team": "NE",
+      "line": 10.5,
+      "teased": 16.5,
+      "kind": null,
+      "profitable": false,
+      "note": "+10.5 to +16.5 crosses neither key number: not a classic teaser leg."
+     },
+     {
+      "team": "KC",
+      "line": -10.5,
+      "teased": -4.5,
+      "kind": null,
+      "profitable": false,
+      "note": "-10.5 to -4.5 crosses the 7, not both: not a classic teaser leg."
+     }
+    ],
+    "teaserable": false,
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 38.5 (49 or under, where teasers do best)."
    }
   }
  ],
  "season": 2026,
- "week": 14,
+ "week": 15,
  "venues_note": "Novig and Kalshi prices are their asks when the board was built (Kalshi includes its fee; Novig charges none before kickoff). A place shows \"no price\" when it has nothing at -150 or better at the expert's line (within 5% of it).",
- "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-08). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
+ "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-15). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "teaser_records": {
   "dog": {
    "season": "34-8 (81.0%)",
@@ -399,7 +670,7 @@
  "tiers": {
   "A": 0.535,
   "B": 0.5529999999999999,
-  "C": 0.5429999999999999,
+  "C": 0.542,
   "D": 0.496
  },
  "grades_note": "Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. Other props: TD and milestone models calibrated on 2025-2026, at the expert's price; not backtested against prices. Player props are only shown at prices of -150 or better."

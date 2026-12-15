@@ -17,7 +17,7 @@
 "clv_n": 0,
 "clv_avg": null,
 "clv_beat": 0,
-"open": 0
+"open": 2
 },
 "bets": [
 {
@@ -269,11 +269,63 @@
 "close": 132.5,
 "clv_pts": -0.0,
 "units_won": 1
+},
+{
+"key": "2026-12-16|Dartmouth|Temple",
+"date": "2026-12-16",
+"start": "2026-12-16T23:30:00.000Z",
+"away": "Dartmouth",
+"home": "Temple",
+"neutral": false,
+"side": "Over",
+"line": 150.5,
+"odds": -106,
+"book": "Novig",
+"open_total": 151.5,
+"model_total": 155.5,
+"edge": 4.0,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-15T20:54:08.480710+00:00",
+"an_id": 302329,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-16|Georgia State|James Madison",
+"date": "2026-12-16",
+"start": "2026-12-17T00:00:00.000Z",
+"away": "Georgia State",
+"home": "James Madison",
+"neutral": false,
+"side": "Over",
+"line": 147.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 147.5,
+"model_total": 150.5,
+"edge": 3.0,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-15T20:54:08.480710+00:00",
+"an_id": 298294,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-15T20:51:45.515579+00:00"
+"updated": "2026-12-15T22:58:03.847456+00:00"
 }

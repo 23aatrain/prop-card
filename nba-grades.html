@@ -96,6 +96,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
 <script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
 <script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="prob-chart.js"></script>
 </head><body><script src="site-nav.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow" id="eb">NBA · model grades</div>
@@ -205,8 +206,23 @@ function mkTxt(g){
  if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
  const M=g.mk,fav=M.sp<0?byT[g.h].sn:byT[g.a].sn;
  let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${M.sp===0?'PK':esc(fav)+' −'+Math.abs(M.sp).toFixed(1)} · O/U ${M.tot==null?'–':M.tot.toFixed(1)}${M.sp_open!=null&&M.sp_open!==M.sp?` <i>(opened ${M.sp_open<0?esc(byT[g.h].sn):esc(byT[g.a].sn)} −${Math.abs(M.sp_open).toFixed(1)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(byT[g.h].sn):esc(byT[g.a].sn)} by ${Math.abs(M.edge).toFixed(1)}${M.tedge!=null?` · total ${M.tedge>0?'over':'under'} by ${Math.abs(M.tedge).toFixed(1)}`:''}</span></div>`;
- if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · ${b.g==='A'?'1 unit':'½ unit'}<br><small>Edge ${b.edge.toFixed(1)} pts · playable to ${b.k==='spread'?sgn(b.worst):(b.side==='over'?'Over ':'Under ')+b.worst.toFixed(1)}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>`).join('');
+ if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · ${b.g==='A'?'1 unit':'½ unit'}<br><small>Edge ${b.edge.toFixed(1)} pts · playable to ${b.k==='spread'?sgn(b.worst):(b.side==='over'?'Over ':'Under ')+b.worst.toFixed(1)}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>${chanceChart(b,g)}`).join('');
  return h;
+}
+// Chance chart under each bet (Aidan, Dec 14 2026, Sharpr-style; prob-chart.js): every result's chance under the model.
+// Spreads: the bet team's margin, normal around the model's margin with sd = the model's backtested miss (D.m.sig).
+// Totals: normal around the model's total with sd from the backtest's total misses (mean abs miss x 1.2533).
+function chanceChart(b,g){
+ if(!window.ProbChart)return '';
+ const PC=ProbChart,M=D.m,odds=b.odds??-110,nt=b.odds==null?'No price yet: break-even at -110':'';
+ if(b.k==='spread'){
+  const T=(b.side==='home'?byT[g.h]:byT[g.a]).sn,mu=b.side==='home'?g.sp:-g.sp,sd=M.sig||14,cut=-b.line;
+  return PC.draw({bins:PC.normal({mu,sd,cut,over:true,width:3}),line:cut,lineTxt:`${T} ${sgn(b.line)}`,proj:mu,projTxt:`${T} by ${mu.toFixed(1)}`,
+   odds,what:`${T} ${sgn(b.line)}`,note:nt,xlab:`${T} margin (points)`,lab:(lo,hi)=>`${T} by ${Math.ceil(lo)} to ${Math.floor(hi)}`,tick:x=>{const c=Math.round((x.lo+x.hi)/2);return (c>0?'+':'')+c}});
+ }
+ const bt=((M.bt||{}).seasons||[]).filter(x=>x.tmae).slice(-2),sd=bt.length?bt.reduce((a,x)=>a+x.tmae,0)/bt.length*1.2533:18.7,ov=b.side==='over';
+ return PC.draw({bins:PC.normal({mu:g.tot,sd,cut:b.line,over:ov,width:4}),line:b.line,proj:g.tot,odds,what:`${ov?'Over':'Under'} ${b.line.toFixed(1)}`,note:nt,
+  xlab:'Total points',lab:(lo,hi)=>`${Math.ceil(lo)} to ${Math.floor(hi)} points`,tick:x=>Math.round((x.lo+x.hi)/2)});
 }
 function injTxt(g){
  const f=(t,L)=>L&&L.length?`${esc(byT[t].sn)}: ${L.slice(0,4).map(w=>`${esc(w.n)} <span>(${esc(w.st)}${w.p<1?' '+Math.round(w.p*100)+'%':''}, ${w.pts.toFixed(1)})</span>`).join(', ')}`:'';

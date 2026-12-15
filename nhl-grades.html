@@ -97,6 +97,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
 <script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
 <script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="prob-chart.js"></script>
 </head><body><script src="site-nav.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow" id="eb">NHL · model grades</div>
@@ -207,8 +208,41 @@ function mkTxt(g){
  if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
  const M=g.mk,hs=byT[g.h].sn,as=byT[g.a].sn;
  let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${esc(as)} ${odd(M.ml_a)} / ${esc(hs)} ${odd(M.ml_h)} · O/U ${M.tot==null?'–':M.tot}${M.ml_h_open!=null&&M.ml_h_open!==M.ml_h?` <i>(opened ${odd(M.ml_a_open)} / ${odd(M.ml_h_open)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(hs):esc(as)} +${Math.abs(M.edge*100).toFixed(1)} pts${M.tedge!=null?` · ${M.tedge>0?'over':'under'} +${Math.abs(M.tedge*100).toFixed(1)} pts`:''}</span></div>`;
- if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · 1 unit<br><small>Edge ${(b.edge*100).toFixed(1)} pts of win chance${b.worst!=null?' · playable to '+odd(b.worst):''}${b.when==='open'?' · bet early':''}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>`).join('');
+ if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · 1 unit<br><small>Edge ${(b.edge*100).toFixed(1)} pts of win chance${b.worst!=null?' · playable to '+odd(b.worst):''}${b.when==='open'?' · bet early':''}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>${chanceChart(b,g)}`).join('');
  return h;
+}
+// Chance chart under each bet (Aidan, Dec 14 2026, Sharpr-style; prob-chart.js). Same math as tools/nhl_model.py probs():
+// independent Poisson goals in regulation at the model's expected goals, ties scaled up to the real overtime share and
+// decided by one goal (overtime/shootout split mostly 50/50). Moneyline: the bet team's final goal margin. Total: final goals.
+function nhlFinal(lh,la){
+ const P=l=>{const o=[Math.exp(-l)];for(let k=1;k<16;k++)o.push(o[k-1]*l/k);return o},ph=P(lh),pa=P(la);
+ let tie=0,hw=0,aw=0;for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=ph[i]*pa[j];if(i===j)tie+=v;else if(i>j)hw+=v;else aw+=v}
+ const OT=D.m.ot||.24,k=tie<OT?OT/Math.max(tie,1e-9):1,s=(1-tie*k)/Math.max(1e-9,hw+aw),otp=.5+(lh/(lh+la)-.5)*.6;
+ const diff={},tot={};const add=(o,key,v)=>{o[key]=(o[key]||0)+v};
+ for(let i=0;i<16;i++)for(let j=0;j<16;j++){const v=ph[i]*pa[j];
+  if(i===j){add(diff,1,v*k*otp);add(diff,-1,v*k*(1-otp));add(tot,i+j+1,v*k)}else{add(diff,i-j,v*s);add(tot,i+j,v*s)}}
+ return {diff,tot};
+}
+function chanceChart(b,g){
+ if(!window.ProbChart||g.xh==null)return '';
+ const PC=ProbChart,F=nhlFinal(g.xh,g.xa);
+ if(b.k==='ml'){
+  const T=(b.side==='home'?byT[g.h]:byT[g.a]).sn,sg=b.side==='home'?1:-1,bins=[];
+  for(let d=-4;d<=4;d++){if(!d)continue;let p=0;for(const [k,v] of Object.entries(F.diff)){const x=sg*+k;if(d===-4?x<=-4:d===4?x>=4:x===d)p+=v}
+   bins.push({lo:d-.5,hi:d+.5,p,s:d>0?'w':'l',d})}
+  const win=b.side==='home'?g.ph:1-g.ph,mu=sg*(g.xh-g.xa);
+  return PC.draw({bins,hit:win,proj:mu,projTxt:`${T} by ${mu>=0?'':'−'}${Math.abs(mu).toFixed(2)} goals`,odds:b.odds,what:`${T} ML`,
+   note:'Overtime and shootout wins count as by 1',xlab:`${T} final margin (goals)`,lab:(lo,hi)=>{const d=Math.round((lo+hi)/2);return d<=-4?`Lose by 4+`:d>=4?`Win by 4+`:d>0?`Win by ${d}`:`Lose by ${-d}`},
+   tick:x=>x.d===-4?'−4+':x.d===4?'+4+':(x.d>0?'+':'−')+Math.abs(x.d)});
+ }
+ if(b.k==='total'&&b.line!=null){
+  const ov=b.side==='over',cut=b.line,whole=Math.abs(cut-Math.round(cut))<1e-9,bins=[];
+  for(let t=0;t<=11;t++){let p=0;for(const [k,v] of Object.entries(F.tot)){const x=+k;if(t===11?x>=11:x===t)p+=v}
+   bins.push({lo:t-.5,hi:t+.5,p,s:whole&&t===cut?'p':(t>cut)===ov?'w':'l',t})}
+  return PC.draw({bins,hit:ov?g.over:null,line:cut,proj:g.xh+g.xa+(g.tie||0),odds:b.odds,what:`${ov?'Over':'Under'} ${cut}`,xlab:'Final goals (OT/SO counts one)',
+   lab:lo=>{const t=Math.round(lo+.5);return t>=11?'11+ goals':t+' goals'},tick:x=>x.t>=11?'11+':x.t});
+ }
+ return '';
 }
 function betLine(b,g){return b.k==='ml'?`${esc((b.side==='home'?byT[g.h]:byT[g.a]).sn)} ML`:`${b.side==='over'?'Over':'Under'} ${b.line}`}
 function injTxt(g){

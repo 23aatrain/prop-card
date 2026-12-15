@@ -195,6 +195,11 @@ def price_venues(B, AN, bands, nvf, kf=None):
                     po = p_over(bands, sb, proj, k / 2)
                     if po is not None: pl.append([k / 2, round(1 - po if under else po, 4)])
                 p['p_lines'] = pl
+                # Dec 14 2026 (Aidan: "graph our bet probability like this", a Sharpr-style chart of every result's chance):
+                # 41 points of the model's outcome spread (proj x the same miss band p_over uses, every 2.5%), so nfl.html can
+                # draw the chance of each result with the winning side shaded at whatever line is shown.
+                qd = q_dist(bands, sb, proj)
+                if qd: p['q'] = qd
             old = p.get('best'); nb = top(ok)
             if (old or {}).get('odds') != (nb or {}).get('odds') or (old or {}).get('book') != (nb or {}).get('book'): moved += 1
             p['best'] = nb; p['price_ok'] = bool(nb)
@@ -316,6 +321,16 @@ def p_over(bands, s, proj, line):
     b = next((b for b in B if b[0] <= proj <= b[1]), B[0] if proj < B[0][0] else B[-1])
     q = b[2]; i = bisect.bisect_right(q, line / proj)
     return 1 - i / len(q)
+
+
+def q_dist(bands, s, proj, n=41):
+    """The model's outcome at n evenly spaced quantiles (0%, 2.5%, ... 100%): proj x the miss band's ratios, as in p_over."""
+    B = bands.get(s)
+    if not B or proj is None or proj <= 0.05: return None
+    b = next((b for b in B if b[0] <= proj <= b[1]), B[0] if proj < B[0][0] else B[-1])
+    q = b[2]
+    if not q: return None
+    return [round(proj * q[round(k * (len(q) - 1) / (n - 1))], 2) for k in range(n)]
 
 
 def pois_ge(lam, k):   # P(X >= k)

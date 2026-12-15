@@ -224,7 +224,7 @@ body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;back
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
 <script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
-<body><script src="site-nav.js"></script>
+<body><script src="site-nav.js"></script><script src="prob-chart.js"></script>
 <div class="wrap">
   <header>
     <span class="eyebrow"><span class="dot" id="dot"></span>NFL player props · live</span>
@@ -1439,13 +1439,26 @@ start();
     if (lv.only) return px(lv, lbl) + '<span>Sportsbook: <span class="tm">no price at -150 or better</span></span>';
     return lv.nv ? px(lv.nv, lbl) + px(lv, 'Sportsbook') : px(lv, lbl);
   }
+  // Chance chart (Aidan, Dec 14 2026: "graph our bet probability like this", Sharpr-style; prob-chart.js): the chance of each
+  // result under the model, from the 41-point outcome spread the scheduled run saves on each prop (p.q, tools/nfl_grade_all.py
+  // q_dist: projection x the same miss band that prices the prop). Green bars win the bet at the line shown.
+  function propChart(p, b) {
+    if (!window.ProbChart || !p.q || p.q.length < 5) return '';
+    const line = +(b.line != null ? b.line : p.expert_line), over = p.side === 'Over', cnt = !/yards/.test(p.stat), q = p.q;
+    const w = cnt ? 1 : ProbChart.nice(Math.max(5, q[q.length - 2] - q[1])), unit = cnt ? '' : ' yds';
+    const bins = ProbChart.quant({ q, cut: line, over, width: w, floor: cnt ? -0.5 : null });
+    return `<div class="row" style="display:block">` + ProbChart.draw({ bins, hit: b.p != null ? +b.p : null, line, proj: p.model_proj, odds: b.odds,
+      what: `${p.side} ${line}`, xlab: p.stat.replace(/\b[a-z]/g, c => c.toUpperCase()),
+      lab: (lo, hi) => cnt ? `${Math.round((lo + hi) / 2)}` : `${Math.max(0, Math.ceil(lo))} to ${Math.floor(hi)}${unit}`,
+      tick: x => cnt ? Math.round((x.lo + x.hi) / 2) : Math.round((x.lo + x.hi) / 2) }) + `</div>`;
+  }
   function prop(p, g, gi, pi) {
     const b = nowB(p), gone = (p.status === 'bet' || p.status === 'profitable') && effP(p) <= 0;
     const cls = gone ? 'negative' : p.status.replace(/ /g, ''), [cc, lbl] = gone ? ['bad', p.live && p.live.none ? 'No price at -150 or better now' : 'Edge gone at current prices'] : ST[p.status] || ['', p.status];
     const edge = b.edge != null ? `<span class="edge ${b.edge > 0 ? 'pos' : 'neg'}">${pts(b.edge)}</span>` : '';
     return `<details class="prop ${cls}"><summary><div class="row" style="justify-content:space-between;margin:0"><span>${headshotHtml(p.player, p.team)}<span class="pl">${esc(p.player)}</span><span class="tm">${esc(p.team)}</span> ${esc(p.side)} ${esc(b.line != null ? b.line : p.expert_line)} ${esc(p.stat)}${b.line != null && +b.line !== +p.expert_line ? ` <span class="tm">(experts ${esc(p.expert_line)})</span>` : ''}</span><span>${edge} <span class="chip ${cc}">${esc(lbl)}</span></span></div>` +
       `<div class="row venues">${p.live ? liveRowY(p) : venueRow(p)}${p.injury ? `<span style="color:var(--warn)">${esc(p.injury)}</span>` : ''}${addBtn(g, p, gi, pi)}</div>${exRow((p.experts || []).map(splitEx))}</summary>` +
-      `<div class="row">${p.model_proj != null ? `<span>Model ${esc(p.model_proj)}</span>` : ''}${p.tkl_note ? `<span class="tm">(${esc(p.tkl_note)})</span>` : ''}${b.p != null ? `<span>Win chance ${(b.p * 100).toFixed(1)}%</span>` : ''}${p.proj_note ? `<span class="tm">${esc(p.proj_note)}</span>` : ''}</div>` +
+      `<div class="row">${p.model_proj != null ? `<span>Model ${esc(p.model_proj)}</span>` : ''}${p.tkl_note ? `<span class="tm">(${esc(p.tkl_note)})</span>` : ''}${b.p != null ? `<span>Win chance ${(b.p * 100).toFixed(1)}%</span>` : ''}${p.proj_note ? `<span class="tm">${esc(p.proj_note)}</span>` : ''}</div>` + propChart(p, b) +
       `<ul>${(p.experts || []).map(splitEx).map(([n, s]) => { const w = (p.why || []).find(x => String(x).split(':')[0].trim() === n);
         return `<li><b>${esc(n)}</b> <span class="tm">(${esc(s || 'expert')})</span>${w ? `<div class="why"><b>${esc(n.split(' ')[0])}'s analysis:</b> ${esc(String(w).slice(String(w).indexOf(':') + 1).trim())}</div>` : ' <span class="tm">· no write-up</span>'}</li>`; }).join('')}</ul></details>`;
   }

@@ -880,6 +880,14 @@
    "source": "https://sports.yahoo.com/college-football/articles/ole-miss-football-las-vegas-201048695.html",
    "first_seen": "2026-12-14T20:03:00Z",
    "note": "OL; Golding said Dec 14 he announced plans to transfer and will not play in the Las Vegas Bowl; no earlier report of his transfer plan found"
+  },
+  {
+   "team": "Air Force",
+   "player": "Blake Fletcher",
+   "reason": "injury",
+   "source": "https://thegamehaus.com/college-football/2026-lockheed-martin-armed-forces-bowl-preview/2026/12/12/",
+   "first_seen": "2026-11-21T01:00:00Z",
+   "note": "old news: last played Nov 14 vs San Jose State and missed the UTEP and New Mexico games (no dated injury report found; first_seen = first game missed); Game Haus Dec 12 says he will miss the bowl, SBD tracker lists him uncertain (knee)"
   }
  ]
 }

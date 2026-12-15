@@ -1181,6 +1181,23 @@
    "source": "https://superwestsports.com/2026-pac-12-bowls-previews-fresno-state-osu-and-sdsu/",
    "first_seen": "2026-12-10T12:00:00Z",
    "note": "RT; portal plan listed by Dec 10 (Blue Chip Analytics tracker, no time); SuperWest Sports Dec 15: out for the San Juan Bowl"
+  },
+  {
+   "team": "Jacksonville State",
+   "player": "Caden Creel",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/jacksonville-state-football-qb-caden-182004524.html",
+   "first_seen": "2026-12-10T23:34:00Z",
+   "note": "starting QB; portal plan first reported Dec 10 (ESPN's Pete Thamel); coach confirmed Dec 15 (18:20 UTC) he chose not to play in the New Orleans Bowl; Jack Moran starts"
+  },
+  {
+   "team": "Washington",
+   "player": "Quaid Carr",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/uw-football-washington-huskies-2nd-160030409.html",
+   "first_seen": "2026-09-06T12:00:00Z",
+   "out_since": "2026-09-06",
+   "note": "RB; wrist surgery after the Week 1 win over Washington State; coach said Dec 14 he is not cleared for the Independence Bowl"
   }
  ]
 }

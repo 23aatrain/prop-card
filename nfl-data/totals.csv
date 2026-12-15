@@ -1,2 +1,17 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-14,2026-12-14,PIT @ JAX,40.8,37.5,Over,3.3,B,17.5,23.3,"66F, wind 16 mph",1.5
+15,2026-12-19,CHI @ BUF,48.3,56.5,Under,8.2,A,22.9,25.4,"27F, wind 4 mph",1.3
+15,2026-12-20,ATL @ WAS,46.8,41.5,Over,5.3,A,20.7,26.1,"44F, wind 8 mph",1.8
+15,2026-12-20,BAL @ PIT,42.7,38.5,Over,4.2,B,20.4,22.3,"42F, wind 9 mph",1.1
+15,2026-12-20,NYJ @ ARI,47.1,43.5,Over,3.6,B,25.2,21.9,indoors,2.4
+15,2026-12-20,NO @ TB,45.8,42.5,Over,3.3,B,19.5,26.3,"54F, wind 9 mph",1.6
+15,2026-12-20,IND @ TEN,50.4,47.5,Over,2.9,C,25.4,24.9,"51F, wind 5 mph",1.3
+15,2026-12-20,CLE @ NYG,42.0,39.5,Over,2.5,C,20.2,21.8,"42F, wind 6 mph",1.8
+15,2026-12-20,CIN @ CAR,53.0,55.5,Under,2.5,C,27.8,25.2,"51F, wind 7 mph",1.8
+15,2026-12-21,NE @ KC,36.2,38.5,Under,2.3,C,13.3,22.8,"57F, wind 20 mph",2.0
+15,2026-12-20,DET @ MIN,47.5,45.5,Over,2.0,C,22.8,24.7,indoors,1.2
+15,2026-12-20,JAX @ HOU,46.6,45.5,Over,1.1,D,23.4,23.2,indoors,1.3
+15,2026-12-20,DAL @ LA,52.5,51.5,Over,1.0,D,24.6,27.9,indoors,1.6
+15,2026-12-20,DEN @ LV,46.5,45.5,Over,1.0,D,28.2,18.3,indoors,1.1
+15,2026-12-19,SEA @ PHI,40.1,39.5,Over,0.6,D,26.2,13.9,"42F, wind 1 mph",1.3
+15,2026-12-20,MIA @ GB,43.7,43.5,Over,0.2,D,14.8,28.9,"41F, wind 18 mph",1.3
+15,2026-12-17,SF @ LAC,49.4,49.5,Under,0.1,D,30.7,18.7,indoors,1.8

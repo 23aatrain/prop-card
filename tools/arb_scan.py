@@ -26,6 +26,7 @@ BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '
 MINE = {'FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'Novig', 'Kalshi'}     # alerts only fire when both sides are at one of these
 LEAGUES = {'nfl': ('NFL', 'KXNFL'), 'ncaaf': ('NCAAF', 'KXNCAAF'), 'nba': ('NBA', 'KXNBA'), 'nhl': ('NHL', 'KXNHL'), 'ncaab': ('NCAAB', 'KXNCAAMB')}
 LABEL = {'nfl': 'NFL', 'ncaaf': 'CFB', 'nba': 'NBA', 'nhl': 'NHL', 'ncaab': 'CBB'}
+SKIP = {('nhl', 'BetMGM')}   # Dec 15 2026: the feed's BetMGM NHL prices are 60-minute lines (a tie loses), which made false arbs
 FEE = {'Novig': 0.03, 'Kalshi': 0.07}   # taker fee = k x P x (1-P) per $1 contract. Novig: pre-game game lines, from Dec 1 2026
 DAYS = 4                 # today + 3
 ALERT_AT = 1.0           # %
@@ -111,6 +112,7 @@ def offer_ex(bk, mk, sd, ln, p):
 def an_offers(g):
     out = []
     for bid, name in BOOKS.items():
+        if (g.get('lg'), name) in SKIP: continue
         ev = ((g.get('markets') or {}).get(bid) or {}).get('event') or {}
         for mk, key in (('ml', 'moneyline'), ('sp', 'spread'), ('tot', 'total')):
             for x in ev.get(key) or []:
@@ -135,7 +137,7 @@ def load_an(lg, now):
             except Exception: continue
             if st <= now + MIN_LEAD or g.get('status') in ('complete', 'inprogress', 'cancelled', 'postponed'): continue
             if lg in ('ncaab', 'ncaaf') and (is_ma(ta) or is_ma(tb)): continue
-            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'offers': an_offers(g)}
+            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'offers': an_offers(dict(g, lg=lg))}
     return games, errs
 
 
@@ -446,7 +448,8 @@ def run(path):
             if r['m'] > 0 and r['k'] in first: (check if r['m'] > TOO_GOOD else confirmed).append(r)
     now = now_utc()
     if not st.get('start') and n['books'] and (n['novig'] or n['kalshi']): st['start'] = iso(now)
-    log = update_log(st.get('log') or [], confirmed, now)
+    old = [e for e in st.get('log') or [] if not {(e['lg'], e['a']['bk']), (e['lg'], e['b']['bk'])} & SKIP]
+    log = update_log(old, confirmed, now)
     log = [e for e in log if parse_t(e['first']) > now - timedelta(days=60)][-4000:]
 
     hook = 'dry' if os.environ.get('DRY_RUN') else (os.environ.get('DISCORD_WEBHOOK_ARB') or os.environ.get('DISCORD_WEBHOOK') or '').strip()
@@ -493,6 +496,8 @@ def test():
     assert side_of(m, 'Miami (OH)', None) == 'a' and side_of(m, 'Miami (FL)', None) == 'b'
     assert score(T('Texas', 'Longhorns', 'TEX', 1), 'Texas A&M', 'TXAM') < score(T('Texas A&M', 'Aggies', 'TXAM', 1), 'Texas A&M', 'TXAM')
     assert is_ma(T('Boston College', 'Eagles', 'BC', 1)) and not is_ma(T('Duke', 'Blue Devils', 'DUKE', 1))
+    raw = {'away_team_id': 1, 'home_team_id': 2, 'markets': {b: {'event': {'moneyline': [{'team_id': 1, 'odds': -102}]}} for b in ('75', '69')}}
+    assert [o['bk'] for o in an_offers(dict(raw, lg='nhl'))] == ['FanDuel'] and len(an_offers(dict(raw, lg='nba'))) == 2
     # bad quotes: BetMGM's first-quarter total and 60-minute moneyline go; the good pair underneath survives
     q = [offer_us(b, 'tot', sd, ln, od) for b, ln, od in (('FanDuel', 220.5, -110), ('Caesars', 220.5, -108), ('BetMGM', 55.5, -120)) for sd in 'ab'] + [offer_ex('Novig', 'tot', 'b', 221.5, .46)]
     q += [offer_us('BetMGM', 'ml', 'a', None, 190), offer_us('BetMGM', 'ml', 'b', None, 135), offer_us('FanDuel', 'ml', 'a', None, 125), offer_us('FanDuel', 'ml', 'b', None, -145)]

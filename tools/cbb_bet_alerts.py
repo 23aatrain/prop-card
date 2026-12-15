@@ -3,10 +3,11 @@
 
 Every 5 minutes: the morning run's model line for every upcoming game (cbb-data/model_lines.json, the 50/50 blend of his model and
 T-Rank) is compared with Action Network's opener (book 30) and consensus (book 15) as soon as they post. A model edge = 4+ points off the
-opener or 5+ off the consensus, spread under 20 (the CBB Team Grades rule). 1 unit on every model edge; 2 units when a profitable CBB
-analyst (experts.json "cbb": Action Network, plus SportsLine from his private sheet if SL_URL/SL_KEY are set) has a spread pick on the
-same side and none is on the other. One message per new bet, one more if it moves up to 2 units, only before tip-off. Each alert is
-also kept in state.json "alerts" so the morning run can log and grade it. Bets are sized to WIN 1 or 2 units; the alert shows the risk in
+opener or 5+ off the consensus, spread under 20 (the CBB Team Grades rule). ONE UNIT ON EVERY BET (Aidan, Dec 15 2026: "Can we
+remove adding an extra unit if an analyst agrees, but still take note of it"): profitable CBB analysts (experts.json "cbb": Action Network,
+plus SportsLine from his private sheet if SL_URL/SL_KEY are set) on the bet's side or against it are named in the alert and kept up to date in
+the state, but never change the stake. One message per bet, no upgrades, only before tip-off. Each alert is
+also kept in state.json "alerts" so the morning run can log and grade it. Bets are sized to WIN 1 unit; the alert shows the risk in
 units at the best price. Units only on GitHub, no dollar amounts (Aidan, Nov 30 2026).
 Run by .github/workflows/cbb-alerts.yml.
 
@@ -319,8 +320,7 @@ def main(sp, op):
     """Every 5 minutes (Aidan, Nov 30 2026: "bet without the experts for one unit and add another if they agree"):
     compare the morning run's model line for every upcoming game (cbb-data/model_lines.json) with Action Network's opener (book 30) and
     consensus (book 15) as soon as they post. Model edge = 4+ off the opener or 5+ off the consensus, spread under 20.
-    1 unit on every model edge; 2 units when a profitable CBB analyst is on the same side and none on the other.
-    One Discord message per new bet, one more if it later moves up to 2 units. Units only, no dollars."""
+    1 unit on every bet; analysts are only noted (Dec 15 2026). One Discord message per new bet. Units only, no dollars."""
     hook = 'dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()
     try: state = json.load(open(sp))
     except Exception: state = {}
@@ -374,18 +374,16 @@ def main(sp, op):
         kind = ln_ = None
         if opn and abs(opn[0]) < 20 and abs(model - opn[0]) >= 4: kind, ln_ = 'open', opn[0]
         elif cur and abs(cur[0]) < 20 and abs(model - cur[0]) >= 5: kind, ln_ = 'current', cur[0]
-        # UPGRADES AFTER THE LINE MOVES (Aidan, Dec 2 2026: "It's fine to bet it at a worse number than mine or their original line as long
-        # as the model still views it as profitable"): a game already alerted at 1 unit keeps being checked after the line moves. When a
-        # profitable analyst joins (none against), the second unit goes out at today's best number if that number would still be a bet on
-        # its own: 4+ points from the model at or better than the opener, or 5+ at any number, spread under 20. Same side as the first alert.
+        # ANALYSTS ARE A NOTE, NOT A SECOND UNIT (Aidan, Dec 15 2026): no upgrades. A game already alerted only gets its analyst note
+        # refreshed (who is with the bet, who is against), so the morning log can compare bets with and without analyst agreement.
         faded = None
-        if not kind:
-            k0 = f"{m['date']}|{m['away']}|{m['home']}"; p0 = state['sent'].get(k0)
-            if not (isinstance(p0, dict) and p0.get('units') == 1): continue
-            faded = next((a for a in reversed(state['alerts']) if a.get('market') != 'total' and a.get('date') == m['date']
-                          and a.get('away') == m['away'] and a.get('home') == m['home']), None)
-            ln_ = cur[0] if cur else (opn[0] if opn else None)
-            if not faded or ln_ is None: continue
+        k0 = f"{m['date']}|{m['away']}|{m['home']}"
+        if state['sent'].get(k0):
+            a0 = next((a for a in reversed(state['alerts']) if a.get('date') == m['date'] and a.get('away') == m['away'] and a.get('home') == m['home']), None)
+            on0 = [(n, t) for gid, n, t in picks if gid == g['id']]
+            if a0 and on0: a0['with_'] = sorted({n for n, t in on0 if team_is(t, a0['side'])}); a0['against'] = sorted({n for n, t in on0 if not team_is(t, a0['side'])})
+            continue
+        if not kind: continue
         # NO NOVEMBER BETS (Aidan, Dec 1 2026): 4+ edges vs the opener lost in November in both seasons tested, so games in November
         # (ET date) get no alerts; model lines now use month weights (Torvik heavier in Nov-Dec and March, his model in Jan-Feb).
         if str(m.get('date', ''))[5:7] == '11': continue
@@ -429,9 +427,7 @@ def main(sp, op):
         on = [(n, t) for gid, n, t in picks if gid == g['id']]
         with_ = sorted({n for n, t in on if team_is(t, side)}); against = sorted({n for n, t in on if not team_is(t, side)})
         L = lambda v: 'PK' if v == 0 else f"{v:+g}"
-        # 2 units when a profitable analyst is on the bet's side and none on the other (Nov 30 2026), and the bet passes the second-unit
-        # test at today's best number (Dec 2 2026, second_unit above). The analyst's own number doesn't have to be available; it is shown.
-        units, su_txt = (2 if with_ and not against else 1), ''
+        units, su_txt = 1, ''
         FP = getattr(fetch_picks, 'px', {}) or {}
         took_txt = lambda n: (lambda xl, xo: '' if xl is None else f" (took {L(xl)}{f' {int(xo):+d}' if xo is not None else ''})")(*FP.get((g['id'], n), (None, None)))
         key = f"{m['date']}|{m['away']}|{m['home']}"
@@ -481,7 +477,7 @@ def main(sp, op):
                 + (("Best now: " + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in venues) + f" (on {side}).\n"
                     + stake_txt + rule_txt) if venues else 'No price at your books yet.\n')
                 + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_
-                   else 'No profitable analyst on it yet; to win 2 units if one joins while it is still a bet.')
+                   else 'No profitable analyst on it yet.')
                 + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
         if post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}

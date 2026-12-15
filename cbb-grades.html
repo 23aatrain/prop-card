@@ -224,7 +224,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <section class="band" id="slate"><div class="wrap">
 <h2>Upcoming games: model lines</h2>
 <p class="mut">Home team's line by the model (− = home favored). Compare to your books; the backtest says bet only when you're 4+ points off, and the earlier the line the better.</p>
-<p class="mut" id="ugrade-note"><b>Spread grade</b> = how far the model is from the current consensus line, using the closing-line backtest (six seasons): <b>A</b> 7+ points (58.2% ATS, 199-143), <b>B</b> 5–7 (52.8%), <b>C</b> 3–5 (52.2%, below the 52.4% break-even), <b>D</b> under 3. Spreads of 20+ get no grade (edges there were about break-even). <b>Total grade</b> = how far the totals model is from the current total: <b>A</b> 7+ points (a bet at any price), <b>B</b> 4–7 (a bet only at the opening total or better, at a price better than -115), <b>C</b> 2–4, <b>D</b> under 2; no grade (*) before December or when a team has played under 8 games. Against closing totals the model had no edge at any size, so a B whose total has already moved past the opener is not a bet. The Model total column is the totals model's number. Over/under bets come from that totals model (possessions × efficiency from box scores) and are sent to Discord: 4+ points off the opening total, December on, both teams 8+ games, only within half a point of the opener (554-468, 54.2%, over 2024-25 and 2025-26; about 50% against the close). 1 unit, 2 when a profitable analyst agrees. <b>Totals are information only since Dec 4 2026</b> (no edge against closing totals), so the grades below are for reference and nothing is listed or alerted as a total bet. <b>Before that, total bets showed up:</b> a total that is a bet today is listed under Future total edges at the top with its best price and an Add to card button; every game's total and total grade is in this table (an A, or a B still at the opener's number, is the bet), and the totals you add are tracked on the CBB bet card and Bet history pages.<span id="totrec"></span></p>
+<p class="mut" id="ugrade-note"><b>Spread grade</b> = how far the model is from the current consensus line, using the closing-line backtest (six seasons): <b>A</b> 7+ points (58.2% ATS, 199-143), <b>B</b> 5–7 (52.8%), <b>C</b> 3–5 (52.2%, below the 52.4% break-even), <b>D</b> under 3. Spreads of 20+ get no grade (edges there were about break-even). <b>Total grade</b> = how far the totals model is from the current total: <b>A</b> 7+ points, <b>B</b> 4–7, <b>C</b> 2–4, <b>D</b> under 2; no grade (*) before December or when a team has played under 8 games. Against closing totals that model had no edge at any size. The Model total column is the totals model's number. These grades and this Model total come from the older totals model and are <b>for reference only</b>: it was information only from Dec 4 2026 and makes no bets. Over/under bets now come from <b>totals model v2</b> (Dec 15 2026) and are listed under Total edges at the top of the page, with the best price and an Add to card button.<span id="totrec"></span></p>
 <div class="tools"><input id="uq" type="search" placeholder="Filter by team" aria-label="Filter upcoming games"><select id="ud" aria-label="Day"></select></div>
 <div class="scroll"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Away</th><th>Home</th><th class="r">Model line</th><th class="r">Current line</th><th>Spread grade</th><th class="r">Model total</th><th class="r">Current total</th><th>Total grade</th></tr></thead><tbody id="ub"></tbody></table></div>
 
@@ -494,6 +494,10 @@ uq.addEventListener('input',slate);ud.addEventListener('input',slate);slate();
 // with the best number now and Add to card. A total bet = totals model 4+ off the OPENING total, December on, both teams 8+ games,
 // and only at a number within half a point of the opener (the edge is gone a point past it). To win 1 unit; 2 when a profitable CBB
 // analyst has the same over/under and none has the other side. Units only, no dollar amounts.
+// MODEL V2 BETS (Aidan, Dec 15 2026: "Can we start betting Tracked totals: model v2 over/unders? ... with the best line available similar to
+// future edges"): the picks now come from totals model v2 (same formula and 3-point rule as tools/totals/paper.py: model_totals.json's v2
+// inputs + tools/totals/v2_coef.json against the live opener; a pick the tracker already logged keeps its logged opener and number).
+// 1 unit, only at the opener's number or better at a price better than -115. The old totals model (4+ points) no longer makes bets.
 if(window.GH){
  const TOT={picks:[],form:{},t:''};
  const nn2=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -506,23 +510,39 @@ if(window.GH){
   const e=PX.novig.find(e=>Math.abs(new Date(e.scheduledStart).getTime()-t0)<3*3600e3&&e.awayTeam&&e.homeTeam&&new Set([teamFor(g,e.awayTeam.displayName,e.awayTeam.symbol),teamFor(g,e.homeTeam.displayName,e.homeTeam.symbol)].filter(Boolean)).size===2);
   if(!e)return [];const nv=PX.nvEv[e.eventId];if(nv===undefined){PX.nvEv[e.eventId]=null;loadNovigEv(e.eventId).then(()=>setTimeout(()=>window.__totEdges&&window.__totEdges(),200));return []}if(!nv)return [];
   const out=[];for(const o of nv.outcomes){if(o.type!=='TOTAL'||o.ask==null||!(o.ask>0&&o.ask<1))continue;const m=/^\s*(over|under)\s+(\d+(?:\.\d+)?)/i.exec(o.desc||'');if(m&&m[1].toLowerCase()===side){const od=centsAm(o.ask);if(od>=-135&&od<=135)out.push({book:'Novig',line:+m[2],odds:od})}}return out};   // near-even prices only: Novig's far-off alternate totals are thin
- const list=()=>{const now=new Date(),out=[];
+ // v2 pick for a game: {side,op,mt,edge} or null
+ const V2={coef:null,log:[]};
+ const v2Pick=(x,op)=>{const et=etParts(x.st).date,day=et.slice(0,4)+'-'+et.slice(4,6)+'-'+et.slice(6);
+  const b=V2.log.find(b=>b.date===day&&((nn2(b.home)===nn2(x.h)&&nn2(b.away)===nn2(x.a))||(nn2(b.home)===nn2(x.a)&&nn2(b.away)===nn2(x.h))));
+  if(b)return {side:b.side,op:+b.line,mt:+b.model_total,edge:+b.edge};
+  const C=V2.coef;if(!C||!x.tk||!x.v2||op==null||day.slice(5,7)==='11')return null;
+  const q=Object.assign({},x.v2,{diff:(x.v2.raw_total!=null?x.v2.raw_total:x.tot)-op,open:op});
+  const pr=C.intercept+C.features.reduce((s,f,i)=>s+C.coef[i]*((q[f]!=null?q[f]:C.median[i])-C.mu[i])/C.sd[i],0);
+  return Math.abs(pr)<3?null:{side:pr>0?'Over':'Under',op,mt:op+pr,edge:Math.abs(pr)}};
+ const loadV2=async()=>{const v=Math.floor(Date.now()/3e5);try{V2.coef=await (await fetch('tools/totals/v2_coef.json?t='+v)).json()}catch(e){}
+  try{V2.log=((await (await fetch('cbb-data/paper_totals.json?t='+v,{cache:'no-store'})).json()).bets||[]).filter(b=>!b.result)}catch(e){}if(window.__totEdges)window.__totEdges()};
+ loadV2();setInterval(loadV2,10*60*1000);
+ let MOVED=[];
+ const list=()=>{const now=new Date(),out=[];MOVED=[];
   for(const x of U){if(x.tot==null||x.tk==null||!x._g)continue;if(x.st&&new Date(x.st)<=now)continue;
    const card=(window.CARD||[]).filter(c=>isTot(c)&&((nn2(c.home)===nn2(x.h)&&nn2(c.away)===nn2(x.a))||(nn2(c.home)===nn2(x.a)&&nn2(c.away)===nn2(x.h))));
    const g=x._g,o30=((((g.markets||{})['30']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),op=o30?+o30.value:null;
-   const edge=op==null?null:x.tot-op,isEdge=x.tk&&edge!=null&&Math.abs(edge)>=4,ma=isMA(x.h,x.a);
+   const pk=v2Pick(x,op),isEdge=!!pk,opn=pk?pk.op:op,mt=pk?pk.mt:null,edge=pk?pk.edge:null,ma=isMA(x.h,x.a);
    if(!isEdge&&!card.length)continue;
-   const side=isEdge?(edge>0?'Over':'Under'):(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
-   let offs=(ma?novigTot(g,side.toLowerCase()):offers(g,side.toLowerCase())).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=op==null?[]:offs.filter(o=>o.book!=='Fanatics'&&(o.line-op)*sg<=0.5+1e-9);/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */
+   const side=isEdge?pk.side:(/under/i.test(card[0].side||card[0].bet)?'Under':'Over'),sg=side==='Over'?1:-1;
+   // best number first, then best price; Novig (an exchange, with many alternate totals) adds its price at the best book's number, or its nearest one
+   const bk=ma?[]:offers(g,side.toLowerCase()).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),top=bk.find(o=>o.book!=='Fanatics'),nv=novigTot(g,side.toLowerCase());
+   const nb=ma||!top?nv:nv.filter(o=>Math.abs(o.line-top.line)<=1.5).sort((a,b)=>Math.abs(a.line-top.line)-Math.abs(b.line-top.line)||b.odds-a.odds).slice(0,1);
+   let offs=bk.concat(nb).sort((a,b)=>(a.line-b.line)*sg||b.odds-a.odds),reach=!isEdge||opn==null?[]:offs.filter(o=>o.book!=='Fanatics');/* Fanatics' totals lag in the Action Network feed (Aidan, Dec 1 2026), so it never makes a total a bet */
    const on=TOT.picks.filter(p=>p.gid===g.id),w=[...new Set(on.filter(p=>p.side===side.toLowerCase()).map(p=>p.name))],ag=[...new Set(on.filter(p=>p.side!==side.toLowerCase()).map(p=>p.name))];
-   // ONLY PROFITABLE BETS (Dec 2 2026): at the opener's number or better with a price better than -115, or 7+ points at any price
-   const okT=o=>{const e=(x.tot-o.line)*sg;return e>=7-1e-9||(e>=4-1e-9&&(o.line-op)*sg<=1e-9&&impl(o.odds)<impl(-115)-1e-12)};
+   // ONLY PROFITABLE BETS (Dec 2 2026): at the opener's number or better with a price better than -115
+   const okT=o=>(o.line-opn)*sg<=1e-9&&impl(o.odds)<impl(-115)-1e-12;
    reach=reach.filter(okT);
-   if(!reach.length&&!card.length)continue;   // no bettable price (moved past the opener, or not posted yet): not listed (Aidan, Dec 1 2026); bets on the card stay
+   if(!reach.length&&!card.length){if(offs.length)MOVED.push({x,side,op:opn,mt,best:offs.find(o=>o.book!=='Fanatics')||offs[0]});continue}   // no bettable price (moved past the opener, or not posted yet): not listed (Aidan, Dec 1 2026); bets on the card stay
    const c15=((((g.markets||{})['15']||{}).event||{}).total||[]).find(o=>!o.is_live&&o.side==='over'&&o.value!=null),cons=c15?+c15.value:null;
    // one book still showing the old number while the rest have moved is usually a stale feed (Aidan, Dec 1 2026: lines differed from the sportsbook)
-   const solo=reach.length===1&&offs.length>=3&&!(cons!=null&&op!=null&&(cons-op)*sg<=0.5+1e-9);
-   out.push({x,k:tk(x),op,edge,isEdge,side,sg,offs,reach,cons,solo:solo&&!ma,ma,w,ag,units:w.length&&!ag.length?2:1,nobet:false,card,limit:op})}
+   const solo=reach.length===1&&offs.length>=3&&!(cons!=null&&opn!=null&&(cons-opn)*sg<=0.5+1e-9);
+   out.push({x,k:tk(x),op:opn,mt,edge,isEdge,side,sg,offs,reach,cons,solo:solo&&!ma,ma,w,ag,units:1,nobet:false,card,limit:opn})}
   return out.sort((a,b)=>String(a.x.st||'').localeCompare(String(b.x.st||'')))};
  const addCellT=e=>{const f=TOT.form[e.k],done=[...new Set(e.card.map(cardTxt).concat(e.card.length?[]:addedList(e.k)))];
   const onCard=done.length?`<span class="mut" style="font-size:13px">On card: ${done.map(esc).join('; ')}</span>`:'';
@@ -536,16 +556,17 @@ if(window.GH){
    <div style="display:flex;gap:6px"><input data-f="line" inputmode="decimal" aria-label="Total" value="${esc(f.line)}" style="${st};width:80px"><input data-f="odds" inputmode="numeric" aria-label="Odds" value="${esc(f.odds)}" style="${st};width:80px"></div>
    <div style="display:flex;gap:6px"><button type="button" class="tsave" data-k="${esc(e.k)}" style="min-height:36px;font-size:13px">Save</button><button type="button" class="tcancel" data-k="${esc(e.k)}" style="min-height:36px;font-size:13px">Cancel</button></div>
    ${f.msg?`<span class="mut" style="font-size:12px">${esc(f.msg)}</span>`:''}</div>`};
- const render=()=>{const el=document.getElementById('totedges');if(!el)return;if(window.TOTALS_INFO_ONLY!==false){window.__TE=[];el.innerHTML='<h3 style="margin:22px 0 4px">Totals: information only</h3><p class="mut">Since Dec 4 2026 over/unders are not bets. Neither the totals model nor Torvik\'s projected totals beat closing totals in the backtest (about 49–50% at every edge size), so totals are no longer listed or alerted as bets. The Model total column below stays for reference.</p>';return}const L=list();window.__TE=L;
-  const head=`<h3 style="margin:22px 0 4px">Future total edges (over/unders)</h3><p class="mut">Totals model 4+ points off the opening total, December on, both teams 8+ games. To win <b>1 unit</b>; <b>2 units</b> when a profitable CBB analyst has the same over/under and none has the other side. Only profitable totals are listed (Dec 2 2026): the opener's number or better at a price better than -115, or 7+ points from the model at any price. These bets won 54.2% at the opener, 53.2% half a point worse (under the 53.5% break-even at -115) and 52.1% a point worse (2024-25 and 2025-26), and about 50% against the close.${TOT.t?' Analyst over/unders checked at '+esc(TOT.t)+' ET.':''}</p>`;
-  if(!L.length){el.innerHTML=head+'<p class="mut">No total edges with a bettable price right now. Totals that have moved more than half a point past the opener are not listed.</p>';return}
-  el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model total</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
+ const render=()=>{const el=document.getElementById('totedges');if(!el)return;const L=list();window.__TE=L;
+  const head=`<h3 style="margin:22px 0 4px">Total edges: model v2 over/unders</h3><p class="mut">Totals model v2 predicts the final total 3+ points off the opening total, December on, both teams 8+ games. To win <b>1 unit</b>, and only at the <b>opener's number or better at a price better than -115</b>: in the blind test (2024-25 and 2025-26) these picks went 550-404 (57.7%) at the opener but only 501-449 (52.7%, about break-even) at the closing number, so once the total has moved the bet is gone. Analysts are shown for information; there is no second unit for them, because that has not been tested with v2. The live record is under Tracked totals below. This replaced the older totals model, which was information only from Dec 4 to Dec 15 2026.${TOT.t?' Analyst over/unders checked at '+esc(TOT.t)+' ET.':''}</p>`;
+  const tail=MOVED.length?`<p class="mut" style="margin-top:8px">No longer a bet (moved past the opener, or the price is too short): ${MOVED.map(m=>`${esc(m.x.a)} ${m.x.n?'vs':'@'} ${esc(m.x.h)} ${m.side} ${m.op} (best now ${esc(m.best.book)} ${m.best.line} ${fmtO(m.best.odds)})`).join('; ')}.</p>`:'';
+  if(!L.length){el.innerHTML=head+'<p class="mut">No v2 totals at a bettable number right now. Most openers post the night before or the morning of the game, and this list rechecks them every 5 minutes while the page is open.</p>'+tail;return}
+  el.innerHTML=head+`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th class="r">Opener</th><th class="r">Model v2</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody>`+L.map(e=>{const x=e.x;
    const lim=e.limit==null?'':`${e.limit} or ${e.side==='Over'?'lower':'higher'}`;
    const all=(e.ma?(e.reach.length?e.reach.slice(0,2):e.offs.slice(0,2)):e.offs).map(o=>{const inr=e.reach.includes(o);return `<span style="${inr?'font-weight:700':'color:var(--mut)'}">${esc(o.book)} ${o.line} (${fmtO(o.odds)})${o.book==='Fanatics'?' (feed lags)':''}</span>`}).join(' · ')+(e.cons!=null?` <span class="mut">· market ${e.cons}</span>`:'');
    const best=!e.offs.length?'<span class="mut">no price yet</span>'
-    :!e.reach.length?`<span style="color:var(--or);font-weight:600">No bet at today's numbers</span><br><span style="font-size:12px">${all}</span><br><span class="mut" style="font-size:12px">needs the opener's number or better at a price better than -115 (or 7+ points)</span>`
+    :!e.reach.length?`<span style="color:var(--or);font-weight:600">No bet at today's numbers</span><br><span style="font-size:12px">${all}</span><br><span class="mut" style="font-size:12px">needs the opener's number or better at a price better than -115</span>`
     :`<span style="font-size:13px">${all}</span>`+(e.ma?'<br><span class="mut" style="font-size:12px">Massachusetts team: Novig only</span>':'')+(e.solo?`<br><span style="color:var(--or);font-weight:600;font-size:12px">Only ${esc(e.reach[0].book)} still shows ${e.reach[0].line}; the rest have moved. Check the app before betting.</span>`:'');
-   return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)} ${x.n?'vs':'@'} ${lg(x.h)}${esc(x.h)}</td><td><b>${e.side} ${e.reach.length?e.reach[0].line:(e.op??'')}</b>`+(e.isEdge?`<br><span class="mut" style="font-size:12px">only at ${esc(lim)}</span>`:'<br><span class="mut" style="font-size:12px">on the card; no edge now</span>')+`</td><td>${best}</td><td class="r">${e.units}${e.nobet?'<br><span class="mut" style="font-size:12px;white-space:normal">analyst agrees; no 2nd unit: not a bet at today\u2019s number</span>':''}</td><td class="r">${e.edge==null?'–':Math.abs(e.edge).toFixed(1)}</td><td class="r">${e.op??'–'}</td><td class="r">${(+x.tot).toFixed(1)}</td><td>${e.w.length?esc(e.w.join(', ')):'<span class="mut">none yet</span>'}${e.ag.length?`<br><span class="mut" style="font-size:12px">Against: ${esc(e.ag.join(', '))}</span>`:''}</td><td>${addCellT(e)}</td></tr>`}).join('')+'</tbody></table></div>'};
+   return `<tr><td>${esc(x.tm)}</td><td>${lg(x.a)}${esc(x.a)} ${x.n?'vs':'@'} ${lg(x.h)}${esc(x.h)}</td><td><b>${e.side} ${e.reach.length?e.reach[0].line:(e.op??'')}</b>`+(e.isEdge?`<br><span class="mut" style="font-size:12px">only at ${esc(lim)}</span>`:'<br><span class="mut" style="font-size:12px">on the card; no edge now</span>')+`</td><td>${best}</td><td class="r">${e.units}${e.nobet?'<br><span class="mut" style="font-size:12px;white-space:normal">analyst agrees; no 2nd unit: not a bet at today\u2019s number</span>':''}</td><td class="r">${e.edge==null?'–':Math.abs(e.edge).toFixed(1)}</td><td class="r">${e.op??'–'}</td><td class="r">${e.mt==null?'–':e.mt.toFixed(1)}</td><td>${e.w.length?esc(e.w.join(', ')):'<span class="mut">none yet</span>'}${e.ag.length?`<br><span class="mut" style="font-size:12px">Against: ${esc(e.ag.join(', '))}</span>`:''}</td><td>${addCellT(e)}</td></tr>`}).join('')+'</tbody></table></div>'+tail};
  window.__totEdges=render;
  const etd2=o=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(Date.now()+o*864e5));const g=k=>p.find(q=>q.type===k).value;return g('year')+g('month')+g('day')};
  const okx=(src,name,user)=>window.expertCbbOk?window.expertCbbOk(src,name,user):true;
@@ -569,7 +590,7 @@ if(window.GH){
   const f=TOT.form[k]||{},book=(f.book==='Other'?(f.custom||'').trim():f.book),line=parseFloat(f.line),odds=parseFloat(String(f.odds).replace('−','-'));
   if(!book||isNaN(line)||line<80||isNaN(odds)||Math.abs(odds)<100){f.msg='Enter a book, the total (e.g. 145.5) and American odds (e.g. -110).';render();return}
   const x=e.x,u=Math.max(1,Math.min(2,+f.units||e.units)),risk=u*(odds<0?-odds/100:100/odds),t=x.st?etParts(x.st):{date:'',kickoff:''};
-  const why=`Totals model ${(+x.tot).toFixed(1)} vs the opening total ${e.op??'–'}: edge ${e.edge==null?'–':Math.abs(e.edge).toFixed(1)} pts on the ${e.side.toLowerCase()}. Only worth it at ${e.limit??'–'} or ${e.side==='Over'?'lower':'higher'}. To win ${u} unit${u>1?'s':''}${f.more?' (an extra unit on this game)':''}. `+(e.w.length&&!e.ag.length?`Profitable analysts with it: ${e.w.join(', ')}.`:'No profitable analyst on it yet.')+(e.ag.length?` Against: ${e.ag.join(', ')}.`:'');
+  const why=`Totals model v2 ${e.mt==null?'–':e.mt.toFixed(1)} vs the opening total ${e.op??'–'}: edge ${e.edge==null?'–':Math.abs(e.edge).toFixed(1)} pts on the ${e.side.toLowerCase()}. Only worth it at ${e.limit??'–'} or ${e.side==='Over'?'lower':'higher'}. To win ${u} unit${u>1?'s':''}${f.more?' (an extra unit on this game)':''}. `+(e.w.length&&!e.ag.length?`Profitable analysts with it: ${e.w.join(', ')}.`:'No profitable analyst on it yet.')+(e.ag.length?` Against: ${e.ag.join(', ')}.`:'');
   b.disabled=true;b.textContent='Adding…';
   try{const v=await (await fetch(lsGet('lineshop.cfbUrl'))).json();if(!v||!v.cbb){b.disabled=false;b.textContent='Update Apps Script first';return}}catch(err){b.disabled=false;b.textContent='Retry';b.title='Couldn’t reach your Apps Script';return}
   try{const r=await fetch(lsGet('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:lsGet('lineshop.cfbKey'),date:t.date,kickoff:t.kickoff,matchup:`${x.a} ${x.n?'vs':'at'} ${x.h}`,away:x.a,home:x.h,
@@ -584,7 +605,7 @@ if(window.GH){(async()=>{
  const nz=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
  try{const MT=await (await fetch('cbb-data/model_totals.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();
   const M=new Map((MT.games||[]).map(g=>[nz(g.away)+'|'+nz(g.home),g]));
-  for(const x of U){const g=M.get(nz(x.a)+'|'+nz(x.h))||M.get(nz(x.h)+'|'+nz(x.a));if(g){x.tot=g.total;x.tk=!!g.ok}}
+  for(const x of U){const g=M.get(nz(x.a)+'|'+nz(x.h))||M.get(nz(x.h)+'|'+nz(x.a));if(g){x.tot=g.total;x.tk=!!g.ok;x.v2=g.v2}}
   slate()}catch(e){}
  // Aidan, Dec 4 2026: the Total bets table is gone (totals show up in Upcoming games: model lines, by their total grade); the
  // model's running over/under record from the same log is a sentence in that section's "How this works" pop-out instead.
@@ -783,7 +804,7 @@ const r=x=>x?`${x.w}-${x.l}${x.p?'-'+x.p:''}`:'0-0';
 const dd=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):d};
 const B=(P.bets||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,40);
 const res=x=>x?`<b class="${x==='Win'?'pos':x==='Loss'?'neg':''}">${e(x)}</b>`:'<span class="mut">open</span>';
-el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked totals: model v2 over/unders (paper only, not bets)</h3><p class="mut">${e(P.rule)}</p>`+paperTally(P.bets||[],true)+
+el.innerHTML=`<h3 style="margin:22px 0 4px">Tracked totals: every model v2 over/under, at the opener</h3><p class="mut">${e(String(P.rule||'').replace(/ ?Paper only, not a bet\.$/,''))} This list tracks every pick at the opening number, whether or not you could still get it or bet it; your own total bets are on the CBB bet card and Bet history.</p>`+paperTally(P.bets||[],true)+
 (B.length?`<div class="scroll s2"><table class="stack"><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th class="r">Model v2</th><th class="r">Edge</th><th class="r">Close</th><th class="r">Final</th><th>At opener</th><th>Vs close</th><th class="r">CLV</th></tr></thead><tbody>${B.map(b=>`<tr><td>${e(dd(b.date))}</td><td>${e(b.away)} ${b.neutral?'vs':'@'} ${e(b.home)}</td><td><b>${e(b.side)} ${e(b.line)}</b></td><td class="r">${b.model_total}</td><td class="r">${b.edge}</td><td class="r">${b.close??'–'}</td><td class="r">${b.final??'–'}</td><td>${res(b.result)}</td><td>${res(b.result_close)}</td><td class="r">${b.clv_pts==null?'–':(b.clv_pts>0?'+':'')+b.clv_pts}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">None yet: picks appear as openers post.</p>')}catch(_){}})();
 </script>
 </body></html>

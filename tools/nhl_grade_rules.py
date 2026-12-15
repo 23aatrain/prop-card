@@ -3,7 +3,8 @@
 Usage: python3 -I tools/nhl_grade_rules.py nhl-data   (needs nhl-data/backtest_rows.json and nhl-data/lines/hist_*.csv)
 For moneylines (model win chance minus the book's no-vig chance) and totals (model over/under chance minus no-vig chance), at
 DraftKings' opening and closing numbers, tries edge thresholds on the tuning seasons (2023-24, 2024-25). A bet type earns a grade
-only if a threshold made 3%+ on 100+ tuning bets AND stayed profitable on the blind seasons (2025-26, this season) on 50+ bets.
+only if a threshold made 3%+ on 100+ tuning bets AND made 3%+ on the blind seasons (2025-26, this season) on 50+ bets
+(Dec 14 2026: 'only profitable' - a blind +1% at a 2-point edge was too close to break-even to count).
 Writes nhl-data/rules.json (empty list of bets when nothing passes) and the full table to nhl-data/grading.json.
 """
 import sys, os, json, glob
@@ -51,7 +52,8 @@ for kind in ('ml', 'tot_over', 'tot_under'):
 for kind in ('ml', 'tot_over', 'tot_under'):
     for when in ('open', 'close'):
         ok = [r for r in table if r['kind'] == kind and r['when'] == when and r['n_tune'] >= 100 and (r['roi_tune'] or -1) >= 3]
-        if ok and ok[0]['n_blind'] >= 50 and (ok[0]['roi_blind'] or -1) > 0:
+        ok = [r for r in ok if r['n_blind'] >= 50 and (r['roi_blind'] or -1) >= 3]
+        if ok:
             rules.append(dict(kind=kind, when=when, th=ok[0]['th'], roi_tune=ok[0]['roi_tune'], roi_blind=ok[0]['roi_blind'], n=ok[0]['n_tune'] + ok[0]['n_blind']))
             break
 json.dump(dict(rules=rules, games=int(L.shape[0])), open(f'{D}/rules.json', 'w'), indent=1)

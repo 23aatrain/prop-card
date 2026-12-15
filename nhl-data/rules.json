@@ -3,10 +3,10 @@
   {
    "kind": "ml",
    "when": "open",
-   "th": 0.02,
-   "roi_tune": 10.5,
-   "roi_blind": 1.1,
-   "n": 3138
+   "th": 0.04,
+   "roi_tune": 13.5,
+   "roi_blind": 3.5,
+   "n": 2030
   }
  ],
  "games": 4466

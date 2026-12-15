@@ -6,9 +6,8 @@ first period; no live picks, no props) from the public scoreboard picks API, 202
 1 unit risked at the posted price.
 
 Walk-forward (same bar as his CFB / CBB lists): a pick counts as "from a profitable analyst" only if, before that day, the
-analyst was up in units on at least MIN graded picks in that league. The league's analysts go on the Line Shop only if those
-picks made money (ROI > 0 on 300+ picks); a bet type (spread / total / moneyline / team total) is shown only if it was
-profitable on its own (100+ picks). Writes tools/{league}_records.json and updates pro-analysts.json (read by lines.html).
+analyst was up in units on at least MIN graded picks in that league. A bet type (spread / total / moneyline / team total) shows
+analysts on the Line Shop only if those picks made 3%+ on it (100+ picks). Writes tools/{league}_records.json and updates pro-analysts.json (read by lines.html).
 
 usage: python3 -I tools/pro_analyst_records.py nba|nhl
 Read-only public data. Run by .github/workflows/pro-analysts.yml (Action Network can't be reached from everywhere).
@@ -18,7 +17,7 @@ from datetime import datetime, timezone, timedelta, date
 
 LG = sys.argv[1]
 URL = 'https://api.actionnetwork.com/web/v2/scoreboard/picks/' + LG + '?date={d}'
-MIN, MIN_ALL, MIN_TYPE = 50, 300, 100
+MIN, MIN_ALL, MIN_TYPE, ROI_MIN = 50, 300, 100, 3.0
 MARKET = [(re.compile(r'^spread_'), 'spread'), (re.compile(r'^(over|under)$'), 'total'), (re.compile(r'^ml_'), 'moneyline'),
           (re.compile(r'^(home|away)_(over|under)$'), 'teamtotal')]
 PERIODS = ('game', 'competition', 'firsthalf', 'firstquarter', 'firstperiod')
@@ -94,12 +93,14 @@ def main():
     roi = lambda v: round(100 * v[1] / v[0], 2) if v[0] else None
     table = {k: {'n_ok': v['ok'][0], 'roi_ok': roi(v['ok']), 'n_all': v['every'][0], 'roi_all': roi(v['every'])} for k, v in sorted(bt.items())}
     A = table.get('all|all', {})
-    passed = bool(A.get('n_ok', 0) >= MIN_ALL and (A.get('roi_ok') or -1) > 0)
-    types = [m for _, m in MARKET if table.get(f'all|{m}', {}).get('n_ok', 0) >= MIN_TYPE and (table[f'all|{m}']['roi_ok'] or -1) > 0] if passed else []
+    # Dec 14 2026: a bet type counts only if its profitable-to-date analysts made 3%+ (NBA analysts overall were +0.85% on 7,665
+    # picks, spreads +0.25%: too close to break-even to call profitable; same bar as NHL bet grades)
+    types = [m for _, m in MARKET if table.get(f'all|{m}', {}).get('n_ok', 0) >= MIN_TYPE and (table[f'all|{m}']['roi_ok'] or -1) >= ROI_MIN]
+    passed = bool(types)
     keep = {u: 1 for u, r in rec.items() if r[0] + r[1] >= MIN and r[3] > 0}
     out = {'through': today.isoformat(), 'league': LG, 'min_picks': MIN, 'picks': len(picks), 'days_missed': miss,
            'rule': f'Walk-forward: analysts up in units on {MIN}+ graded {LG.upper()} picks before the day of the pick. Shown on the Line Shop '
-                   f'only if those picks were profitable ({MIN_ALL}+ picks), and only for bet types profitable on their own ({MIN_TYPE}+).',
+                   f'only for bet types where those picks made {ROI_MIN:.0f}%+ ({MIN_TYPE}+ picks).',
            'passed': passed, 'types': types, 'backtest': table,
            'an': {names[u]: [r[0], r[1], r[2], round(r[3], 2)] for u, r in rec.items()}, 'an_users': {u: names[u] for u in rec}}
     json.dump(out, open(f'tools/{LG}_records.json', 'w'), ensure_ascii=False, indent=0)

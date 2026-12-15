@@ -3,7 +3,6 @@
   "through": "2026-12-15",
   "passed": true,
   "types": [
-   "spread",
    "moneyline",
    "teamtotal"
   ],

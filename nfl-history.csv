@@ -34,3 +34,12 @@ date,week,player,team,side,line,stat,game,odds,book,actual,result,units
 2026-12-07,13,Emanuel Wilson,SEA,Over,20.5,Rushing Yards,DAL @ SEA,-111,Novig,87,Win,0.5
 2026-12-07,13,Tory Horton,SEA,Over,6.5,Receiving Yards,DAL @ SEA,-111,FanDuel,0,Loss,-0.56
 2026-12-03,13,Parlay: LA +7.5 + Toledo -1.5 + Georgia -2,,Parlay,0,Parlay (6-pt teaser),KC @ LA + Toledo @ Buffalo + Texas @ Georgia,160,SportsbookRI,,Loss,-1
+2026-12-10,14,Eli Raridon,NE,Over,19.5,Receiving Yards,MIN @ NE,109,Novig,0,Loss,-0.46
+2026-12-10,14,T.J. Hockenson,MIN,Under,4.5,Receptions,MIN @ NE,-137,NoVig,5,Loss,-0.69
+2026-12-10,14,Tai Felton,MIN,Over,1.5,Receptions,MIN @ NE,225,NoVig,0,Loss,-0.22
+2026-12-13,14,Parlay: CIN +8.5 + TB +8.5,,Parlay,0,Parlay,KC @ CIN + TB @ BAL,-120,,,Win,1
+2026-12-13,14,Tony Pollard,TEN,Under,65.5,Rushing Yards,TEN @ DET,-107,Novig,62,Win,0.5
+2026-12-13,14,IND +3,IND,IND,3,Spread,IND @ PHI,-118,BetMGM,,Win,1
+2026-12-13,14,Jaylen Waddle,DEN,Under,39.5,Receiving Yards,DEN @ NYJ,-126,Novig,57,Loss,-0.63
+2026-12-13,14,Isaiah Likely,NYG,Under,45.5,Receiving Yards,NYG @ SEA,-113,FanDuel,66,Loss,-0.56
+2026-12-14,14,Rico Dowdle,PIT,Under,30.5,Rushing Yards,PIT @ JAX,-115,BetMGM,8,Win,0.5

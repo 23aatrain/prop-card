@@ -210,7 +210,7 @@ function draw(Y, src){
     {k:'risk',h:'Risk',n:1,f:r=>r.risk.toFixed(2)+'u'}, {k:'towin',h:'To win',n:1,f:r=>r.towin.toFixed(2)+'u'},
     {k:'result',h:'Result',f:r=>r.result==='Win'?'<span class="up">Win</span>':r.result==='Loss'?'<span class="down">Loss</span>':esc(r.result)},
     {k:'pl',h:'P/L',n:1,f:r=>`<span class="${r.pl>0?'up':r.pl<0?'down':''}">${sgn(r.pl.toFixed(2))}u</span>`},
-    {k:'clvp',h:'CLV',n:1,f:r=>r.clvp==null?'':`<span class="${r.clvp>0?'up':r.clvp<0?'down':''}">${sgn(r.clvp.toFixed(1))}%</span><div class="clvp">close ${esc(r.close_line)}${r.clvpts!=null?' · '+sgn(r.clvpts.toFixed(1))+' pts':''}</div>`}
+    {k:'clvp',h:'CLV',n:1,f:r=>r.clvp==null?'':`<span class="${r.clvp>0?'up':r.clvp<0?'down':''}">${sgn(r.clvp.toFixed(1))}%</span><div class="clvp">close ${esc(r.close_line || r.close_odds)}${r.clvpts!=null?' · '+sgn(r.clvpts.toFixed(1))+' pts':''}</div>`}
   ];
   const wk = new Map(); g.forEach(r => { const k = monday(r.dt).getTime(); if (!wk.has(k)) wk.set(k, []); wk.get(k).push(r); });
   const keys = [...wk.keys()].sort((a,b)=>b-a), box = $('#yWeeks');

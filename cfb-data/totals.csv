@@ -1,6 +1,11 @@
 matchup,grade,side,market,model,gap,sportsline,weather
-UConn at Florida Atlantic,D,Over 65.5,65.5,69.1,3.6,65,"Wind 13-14 mph (gusts 15), 75F, dry (Open-Meteo forecast Dec 13)"
-Indiana at BYU,D,Over 43.5,43.5,46.2,2.7,46,
-Kennesaw State at Tulsa,D,Over 53.5,53.5,54.8,1.3,52,
-South Alabama at Fresno State,D,Over 55.5,55.5,56.7,1.2,52,
-Cincinnati at Alabama,D,Over 54.5,54.5,54.8,0.3,53,
+Western Michigan at Texas State,C,Over 55.5,55.5,62.1,6.6,56,
+Iowa at Tennessee,C,Over 36.5,36.5,42.2,5.7,44,
+UConn at Florida Atlantic,D,Over 65.5,65.5,69.1,3.6,65,"Wind 11-14 mph (gusts 16), 75F, slight shower chance (Open-Meteo forecast Dec 15)"
+Texas Tech at Miami,D,Under 64.5,64.5,61.2,3.3,58,"Wind 11-13 mph (gusts 26), 74F, dry (Open-Meteo forecast Dec 15)"
+Boise State at Texas,D,Over 51.5,51.5,54.6,3.1,53,
+Indiana at BYU,D,Over 44.5,44.5,46.5,2.0,46,
+South Alabama at Fresno State,D,Over 55.5,55.5,56.7,1.2,53,"25-43% chance of a light shower, wind 7-8 mph, 78F (Open-Meteo forecast Dec 15)"
+Kennesaw State at Tulsa,D,Over 53.5,53.5,54.7,1.2,52,
+App State at Middle Tennessee,D,Under 52.5,52.5,52.1,0.4,53,
+Cincinnati at Alabama,D,Over 54.5,54.5,54.8,0.3,52,

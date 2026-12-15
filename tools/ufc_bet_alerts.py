@@ -272,7 +272,16 @@ def round_why(ra, rb, a_win, nw, nl):
 NOTES = {}
 
 
-def round_alerts(S, per, hook, t):
+def rounds_key(R, f, fights):
+    """The ufc-rounds.json entry (fighter A's name) for this fight. Full name first; a last name alone counts only when no other fight
+    on the card has it (Dec 15 2026: Yair and Daniel Rodriguez are both on the Jan 16 card)."""
+    key = next((n for n in R if norm(n) in {norm(c['name']) for c in f['cs']}), None)
+    if key: return key
+    taken = {last(c['name']) for x in fights if x['id'] != f['id'] and x['event'] == f['event'] for c in x['cs']}
+    return next((n for n in R if last(n) in {last(c['name']) for c in f['cs']} and last(n) not in taken), None)
+
+
+def round_alerts(S, per, fights, hook, t):
     """One Discord message per finished round of each fight he bet on (straight bets and parlay legs)."""
     R = (load_rounds() or {}).get('fights') or {}
     global NOTES
@@ -285,9 +294,9 @@ def round_alerts(S, per, hook, t):
         if f['state'] == 'pre': continue
         fin = S['final'].get(k)
         if fin and (t - datetime.fromisoformat(fin)).total_seconds() > 20 * 60: continue   # long over: don't replay old rounds
-        key = next((n for n in R if any(norm(n) == norm(c['name']) or last(n) == last(c['name']) for c in f['cs'])), None)
+        key = rounds_key(R, f, fights)
         if not key: continue
-        a = next(c['name'] for c in f['cs'] if norm(c['name']) == norm(key) or last(c['name']) == last(key))
+        a = next((c['name'] for c in f['cs'] if norm(c['name']) == norm(key)), None) or next(c['name'] for c in f['cs'] if last(c['name']) == last(key))
         b = next(c['name'] for c in f['cs'] if c['name'] != a)
         rounds = R[key]; done = S['rounds'].setdefault(k, [])
         DED = ((NOTES.get(key) or {}).get('ded') or {})
@@ -391,7 +400,7 @@ def main(sin, sout, hook):
 
     try: foul_alerts(S, fights, hook, t)
     except Exception as e: print('foul alerts failed', e)
-    try: round_alerts(S, per, hook, t)
+    try: round_alerts(S, per, fights, hook, t)
     except Exception as e: print('round alerts failed', e)
     S['debug'] = {'bets': [[l['fight'] for l in b['legs']] for b in bets], 'fights': [f"{short_fight(f)}: {f['state']}" for f in fights],
                   'matched': [f"{x[0]['cs'][0]['name']}: {[b['bet'] for b, _ in x[1]]}" for x in per.values()], 'on_deck': sorted(on_deck)}

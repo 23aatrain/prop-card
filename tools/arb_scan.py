@@ -137,7 +137,7 @@ def load_an(lg, now):
             except Exception: continue
             if st <= now + MIN_LEAD or g.get('status') in ('complete', 'inprogress', 'cancelled', 'postponed'): continue
             if lg in ('ncaab', 'ncaaf') and (is_ma(ta) or is_ma(tb)): continue
-            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'offers': an_offers(dict(g, lg=lg))}
+            games[f'{lg}:{g["id"]}'] = {'id': f'{lg}:{g["id"]}', 'lg': lg, 'st': st, 'ta': ta, 'tb': tb, 'raw': g.get('markets') or {}, 'offers': an_offers(dict(g, lg=lg))}
     return games, errs
 
 
@@ -436,6 +436,20 @@ def run(path):
             try: o = novig_offers(games[gid], f.result()); games[gid]['offers'] += o; n['novig'] += bool(o)
             except Exception: bad += 1
         if bad: errs.append(f'Novig: {bad} games could not be read')
+    diag, ck_ = {}, {}
+    for g in games.values():
+        ml = {}
+        for bid, nm in BOOKS.items():
+            xs = ((((g.get('raw') or {}).get(bid)) or {}).get('event') or {}).get('moneyline') or []
+            v = {x.get('team_id'): x['odds'] for x in xs if x.get('odds') and not x.get('is_live')}
+            if len(v) == 2 and set(v) == {g['ta']['id'], g['tb']['id']}:
+                a, b = (offer_us(nm, 'ml', 'a', None, v[g[t]['id']])['c'] for t in ('ta', 'tb')); ml[nm] = a / (a + b)
+        if len(ml) < 3: continue
+        for nm, x in ml.items():
+            o = sorted(v for k, v in ml.items() if k != nm); med = o[len(o) // 2]
+            if abs(med - .5) < .04: continue
+            c = ck_.setdefault(f'{g["lg"]} {nm}', [0, 0]); c[1] += 1; c[0] += (x - .5) * (med - .5) < 0 and abs(x - med) > .04
+        if g['lg'] == 'nhl' and len(diag) < 4: diag[f'{tname(g["ta"])} {g["ta"]["id"]} @ {tname(g["tb"])} {g["tb"]["id"]}'] = {b: ((g['raw'].get(b) or {}).get('event') or {}).get('moneyline') for b in ('75', '69')}
     dropped = [f'{games[i]["lg"]} {tname(games[i]["ta"])} @ {tname(games[i]["tb"])}: {", ".join(b)}' for i in games for b in [drop_outliers(games[i])] if b]
     rows = pairs_for(games, now); hot = {r['k'].split('|')[0] for r in rows if r['m'] > 0}
     confirmed, check = [], []
@@ -462,7 +476,7 @@ def run(path):
     ck = {r['k'] for r in confirmed}; cc = {r['k'] for r in check}
     near = sorted((r for r in rows if r['k'] not in ck and r['k'] not in cc and r['m'] <= TOO_GOOD), key=lambda r: -r['m'])
     near = [r for r in near if r['sc'] == 'm'][:25] + [r for r in near if r['sc'] == 'x'][:25]
-    out = {'updated': iso(now), 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
+    out = {'updated': iso(now), 'diag': diag, 'flips': ck_, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
            'pairs': sum(r['sc'] == 'm' for r in rows), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
            'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent}
     json.dump(out, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)

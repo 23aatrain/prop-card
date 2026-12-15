@@ -240,6 +240,24 @@ function etDate(offsetDays){
 }
 async function getJSON(u){ const r = await fetch(u); if(!r.ok) throw new Error(r.status + ' ' + u); return r.json(); }
 
+// Dec 15 2026: Action Network sometimes flips the sign on one side of a book's spread (Caesars had Texas Tech +7 AND Miami +7, every state feed).
+// Two sides of one spread can't carry the same sign at a full point or more, so the side that disagrees with the other books' favorite is flipped back;
+// with no clear favorite at the other books that book's spread is left out. Shorter same-sign lines (both -0.5: three-way period lines) are real and stay.
+function fixSpreadSigns(g){
+  const sides = ev => ['away','home'].map(sd => ((ev && ev.spread) || []).find(x => !x.is_live && x.team_id === g[sd + '_team_id']));
+  const bad = ([a, h]) => a && h && a.value === h.value && Math.abs(a.value) >= 1;
+  for (const p of ['event','firsthalf','firstquarter']){
+    const all = Object.values(g.markets || {}).map(m => m && m[p]).filter(ev => ev && ev.spread).map(ev => ({ ev, s: sides(ev) }));
+    const good = all.filter(x => x.s[0] && x.s[1] && x.s[0].value === -x.s[1].value).map(x => Math.sign(x.s[1].value));
+    const lean = good.reduce((t, v) => t + v, 0);   // < 0: the other books favor the home team
+    for (const x of all){
+      if (!bad(x.s)) continue;
+      const [a, h] = x.s, n = Math.abs(h.value);
+      if (good.length && Math.abs(lean) === good.length){ h.value = lean < 0 ? -n : n; a.value = -h.value; }
+      else x.ev.spread = x.ev.spread.filter(o => o !== a && o !== h);
+    }
+  }
+}
 async function loadAN(league, force){
   if (cache.an[league] && !force) return cache.an[league];
   const dates = [0,1,2,3].map(etDate);
@@ -251,6 +269,7 @@ async function loadAN(league, force){
     for (const g of (r.value.games || (r.value.competitions || []).map(fightToGame))){
       if (g.status === 'complete' || g.real_status === 'complete') continue;
       if (new Date(g.start_time).getTime() < Date.now() - 5*3600000) continue;
+      fixSpreadSigns(g);
       games.set(g.id, g);
     }
   }

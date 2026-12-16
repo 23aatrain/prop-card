@@ -455,9 +455,9 @@
     "Jojo Wallace"
    ],
    "model_total": 176.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 164.5,
+   "final": 174.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-14|Charleston|Belmont",
@@ -474,9 +474,9 @@
     "Jack Smiley"
    ],
    "model_total": 154.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 152.5,
+   "final": 155.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-15|Florida A&M|Saint Louis",
@@ -491,9 +491,9 @@
    ],
    "home_out": [],
    "model_total": 158.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 158.5,
+   "final": 144.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-15|UC San Diego|St. Thomas",
@@ -509,9 +509,9 @@
    ],
    "home_out": [],
    "model_total": 161.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 154.5,
+   "final": 144.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-15|Austin Peay|Seattle U",
@@ -528,9 +528,9 @@
     "Will Heimbrodt"
    ],
    "model_total": 144.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 147.5,
+   "final": 142.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-16|Sacred Heart|Georgetown",
@@ -660,12 +660,31 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-18|South Dakota State|Eastern Kentucky",
+   "date": "2026-12-18",
+   "start": "2026-12-18T19:00:00-05:00",
+   "away": "South Dakota State",
+   "home": "Eastern Kentucky",
+   "miss_val": 0.396,
+   "away_out": [
+    "Kalen Garry",
+    "Alec Squires"
+   ],
+   "home_out": [
+    "Shadrak Lasu"
+   ],
+   "model_total": 155.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 13,
-  "l": 11,
+  "w": 15,
+  "l": 14,
   "p": 0,
-  "open": 12
+  "open": 8
  }
 }

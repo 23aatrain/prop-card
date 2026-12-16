@@ -328,16 +328,22 @@ def safe(mk, a, b):
 def margin(a, b): return (1 / (a['c'] + b['c']) - 1) * 100
 
 
+def book_pair(x, y): return '~'.join(sorted((x, y)))
+def scope(a, b): return 'm' if a['bk'] in MINE and b['bk'] in MINE else 'x'   # 'm' = both sides at his own books
+def market_of(k): return k.rsplit('|', 1)[0]                                  # 'nba:1|tot|FanDuel~Novig' -> 'nba:1|tot'
+
+
 def best_pairs(g):
-    """{(market, scope): pair}. scope 'm' = both sides at his own books; 'x' = best pair that uses one of the other books."""
+    """{(market, 'BookA~BookB'): best pair at those two books}. Every two-book combination is kept (Dec 16 2026), so the page can work
+    out the best pair for whichever sportsbooks the visitor picks."""
     out = {}
     for mk in ('ml', 'sp', 'tot'):
         A = [o for o in g['offers'] if o['mk'] == mk and o['sd'] == 'a']; B = [o for o in g['offers'] if o['mk'] == mk and o['sd'] == 'b']
         for a in A:
             for b in B:
                 if a['bk'] == b['bk'] or not safe(mk, a, b): continue
-                sc = 'm' if a['bk'] in MINE and b['bk'] in MINE else 'x'; mg = margin(a, b)
-                if (mk, sc) not in out or mg > out[mk, sc]['m']: out[mk, sc] = {'m': mg, 'a': a, 'b': b}
+                bp = book_pair(a['bk'], b['bk']); mg = margin(a, b)
+                if (mk, bp) not in out or mg > out[mk, bp]['m']: out[mk, bp] = {'m': mg, 'a': a, 'b': b}
     return out
 
 
@@ -355,7 +361,7 @@ def bet_text(g, o):
 def american(c): return round(-100 * c / (1 - c)) if c >= .5 else round(100 * (1 - c) / c)
 
 
-def row(g, mk, sc, p, at):
+def row(g, mk, bp, p, at):
     tot = p['a']['c'] + p['b']['c']
     def leg(o):
         d = {'bk': o['bk'], 'bet': bet_text(g, o), 'c': round(o['c'], 5), 'sh': round(o['c'] / tot, 4)}
@@ -363,12 +369,12 @@ def row(g, mk, sc, p, at):
         else: d['p'] = o['p']; d['am'] = american(o['c'])
         return d
     gap = 0 if mk == 'ml' else (p['b']['ln'] - p['a']['ln'] if mk == 'tot' else p['a']['ln'] + p['b']['ln'])
-    return {'k': f'{g["id"]}|{mk}|{sc}', 'lg': g['lg'], 'game': f'{long_name(g, g["ta"])} @ {long_name(g, g["tb"])}', 'st': iso(g['st']), 'mk': mk,
-            'sc': sc, 'm': round(p['m'], 2), 'a': leg(p['a']), 'b': leg(p['b']), 'mid': round(gap, 1), 'at': iso(at)}
+    return {'k': f'{g["id"]}|{mk}|{bp}', 'lg': g['lg'], 'game': f'{long_name(g, g["ta"])} @ {long_name(g, g["tb"])}', 'st': iso(g['st']), 'mk': mk,
+            'sc': scope(p['a'], p['b']), 'm': round(p['m'], 2), 'a': leg(p['a']), 'b': leg(p['b']), 'mid': round(gap, 1), 'at': iso(at)}
 
 
 def pairs_for(games, at):
-    return [row(g, mk, sc, p, at) for g in games.values() for (mk, sc), p in best_pairs(g).items()]
+    return [row(g, mk, bp, p, at) for g in games.values() for (mk, bp), p in best_pairs(g).items()]
 
 
 # ---------- Discord ----------
@@ -421,8 +427,33 @@ def recheck(games, hot, ids, now, held):
     return out, errs
 
 
+def slim(l): return {k: l[k] for k in ('bk', 'bet', 'am')}
+
+
+def to_pairs(log):
+    """Log lines from before Dec 16 2026 were one per market for his books ('|m') or with other books ('|x'): re-key them by their two books."""
+    for e in log:
+        if e['k'].endswith(('|m', '|x')): e['k'] = f'{market_of(e["k"])}|{book_pair(e["a"]["bk"], e["b"]["bk"])}'; e['a'], e['b'] = slim(e['a']), slim(e['b'])
+    return log
+
+
+def split_trusted(rows):
+    """(arbs, too good). When a pair is too good, one of its two prices is wrong, so nothing else using either book on that market counts."""
+    check = [r for r in rows if r['m'] > TOO_GOOD]; bad = {(market_of(r['k']), r[s]['bk']) for r in check for s in 'ab'}
+    return [r for r in rows if r['m'] <= TOO_GOOD and not {(market_of(r['k']), r[s]['bk']) for s in 'ab'} & bad], check
+
+
+def closest(rows, skip, per=12):
+    """The best few for each pair of books, so the page's top 12 is right for any choice of books. Only what the page shows."""
+    out, n = [], {}
+    for r in sorted((r for r in rows if r['k'] not in skip and r['m'] <= TOO_GOOD), key=lambda r: -r['m']):
+        bp = r['k'].rsplit('|', 1)[1]; n[bp] = n.get(bp, 0) + 1
+        if n[bp] <= per: out.append({**{k: r[k] for k in ('k', 'lg', 'game', 'st', 'sc', 'm')}, 'a': slim(r['a']), 'b': slim(r['b'])})
+    return out
+
+
 def update_log(log, confirmed, now):
-    """One line per opportunity (a market on a game). Same market again inside 20 minutes = the same opportunity."""
+    """One line per market and pair of books; the page merges the pairs of one market into one opportunity. Same again inside 20 minutes = the same line."""
     live = {}
     for e in log:
         if e.get('open'): live[e['k']] = e
@@ -432,7 +463,7 @@ def update_log(log, confirmed, now):
         old = next((x for x in reversed(log) if x['k'] == r['k'] and now - parse_t(x['last']) <= GAP), None)
         if old: old.update(open=True, last=iso(now), n=old['n'] + 1, pk=max(old['pk'], r['m']), now=r['m']); continue
         log.append({'k': r['k'], 'lg': r['lg'], 'game': r['game'], 'st': r['st'], 'mk': r['mk'], 'sc': r['sc'], 'first': iso(now), 'last': iso(now),
-                    'n': 1, 'm': r['m'], 'pk': r['m'], 'now': r['m'], 'a': r['a'], 'b': r['b'], 'mid': r['mid'], 'open': True})
+                    'n': 1, 'm': r['m'], 'pk': r['m'], 'now': r['m'], 'a': slim(r['a']), 'b': slim(r['b']), 'mid': r['mid'], 'open': True})
     for e in live.values(): e['open'] = False; e.pop('now', None)
     return log
 
@@ -467,32 +498,31 @@ def run(path):
     for g in games.values(): apply_hold(g, held)
     dropped = [f'{games[i]["lg"]} {tname(games[i]["ta"])} @ {tname(games[i]["tb"])}: {", ".join(b)}' for i in games for b in [drop_outliers(games[i])] if b]
     rows = pairs_for(games, now); hot = {r['k'].split('|')[0] for r in rows if r['m'] > 0}
-    confirmed, check = [], []
+    confirmed, check, skip = [], [], set()
     if hot:
         time.sleep(0 if os.environ.get('DRY_RUN') else RECHECK_WAIT)
         t2 = now_utc(); fresh, e = recheck(games, hot, ids, t2, held); errs += e
         first = {r['k'] for r in rows if r['m'] > 0}
         again = pairs_for(fresh, t2); rows = [r for r in rows if r['k'].split('|')[0] not in hot] + again
-        for r in again:
-            if r['m'] > 0 and r['k'] in first: (check if r['m'] > TOO_GOOD else confirmed).append(r)
+        seen2 = [r for r in again if r['m'] > 0 and r['k'] in first]
+        confirmed, check = split_trusted(seen2); skip = {r['k'] for r in seen2}
     now = now_utc()
     if not st.get('start') and n['books'] and (n['novig'] or n['kalshi']): st['start'] = iso(now)
     old = [e for e in st.get('log') or [] if e['mk'] == 'tot' or not {(e['lg'], e['a']['bk']), (e['lg'], e['b']['bk'])} & SKIP]
-    log = update_log(old, confirmed, now)
-    log = [e for e in log if parse_t(e['first']) > now - timedelta(days=60)][-4000:]
+    pairs_since = st.get('pairsSince') or iso(now)
+    log = update_log(to_pairs(old), confirmed, now)
+    log = [e for e in log if parse_t(e['first']) > now - timedelta(days=60)][-15000:]
 
     hook = '' if not ALERTS_ON else 'dry' if os.environ.get('DRY_RUN') else (os.environ.get('DISCORD_WEBHOOK_ARB') or os.environ.get('DISCORD_WEBHOOK') or '').strip()
     sent = {k: v for k, v in (st.get('sent') or {}).items() if parse_t(v['st']) > now}; posted = 0
     for r in sorted(confirmed, key=lambda r: -r['m']):
         if r['sc'] != 'm' or r['m'] < ALERT_AT or parse_t(r['st']) < now + MIN_LEAD: continue
-        s = sent.get(r['k'])
+        mkt = market_of(r['k']); s = sent.get(mkt)      # one alert per market: the best pair comes first
         if s and r['m'] < s['m'] + 1 and now - parse_t(s['at']) < timedelta(hours=3): continue   # again only if it's a point better, or 3 hours on
-        if hook and post(hook, alert_text(r)): sent[r['k']] = {'m': r['m'], 'at': iso(now), 'st': r['st']}; posted += 1
-    ck = {r['k'] for r in confirmed}; cc = {r['k'] for r in check}
-    near = sorted((r for r in rows if r['k'] not in ck and r['k'] not in cc and r['m'] <= TOO_GOOD), key=lambda r: -r['m'])
-    near = [r for r in near if r['sc'] == 'm'][:25] + [r for r in near if r['sc'] == 'x'][:25]
+        if hook and post(hook, alert_text(r)): sent[mkt] = {'m': r['m'], 'at': iso(now), 'st': r['st']}; posted += 1
+    near = closest(rows, skip)
     out = {'updated': iso(now), 'hold': held, 'swapped': swapped, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
-           'pairs': sum(r['sc'] == 'm' for r in rows), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
+           'books': [*BOOKS.values(), *FEE], 'pairsSince': pairs_since, 'pairs': len({market_of(r['k']) for r in rows if r['sc'] == 'm'}), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
            'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent}
     json.dump(out, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
     print(f'{iso(now)}: {len(games)} games (books {n["books"]}, Novig {n["novig"]}, Kalshi {n["kalshi"]}), {len(rows)} pairs, {len(hot)} rechecked, '
@@ -506,7 +536,7 @@ def test():
     assert side_of(g, 'Los Angeles C', 'LAC') == 'b' and side_of(g, 'Los Angeles L', 'LAL') == 'a' and side_of(g, 'Los Angeles', None) is None
     a, b = offer_us('FanDuel', 'tot', 'a', 220.5, -110), offer_ex('Novig', 'tot', 'b', 220.5, .46)
     assert abs(a['c'] - 110 / 210) < 1e-9 and abs(b['c'] - (.46 + .03 * .46 * .54)) < 1e-9
-    g['offers'] = [a, b]; p = best_pairs(g)['tot', 'm']; r = row(g, 'tot', 'm', p, now_utc())
+    g['offers'] = [a, b]; p = best_pairs(g)['tot', 'FanDuel~Novig']; r = row(g, 'tot', 'FanDuel~Novig', p, now_utc()); assert r['sc'] == 'm' and market_of(r['k']) == 'nba:1|tot'
     # stake the shares, and both results must return the same amount: 1u x (1 + margin)
     for o, l in ((a, r['a']), (b, r['b'])): assert abs(l['sh'] / o['c'] - (1 + p['m'] / 100)) < 2e-4
     O = lambda mk, sd, ln: offer_us('FanDuel', mk, sd, ln, -110)
@@ -535,7 +565,12 @@ def test():
     q = [offer_us(b, 'tot', sd, ln, od) for b, ln, od in (('FanDuel', 220.5, -110), ('Caesars', 220.5, -108), ('BetMGM', 55.5, -120)) for sd in 'ab'] + [offer_ex('Novig', 'tot', 'b', 221.5, .46)]
     q += [offer_us('BetMGM', 'ml', 'a', None, 190), offer_us('BetMGM', 'ml', 'b', None, 135), offer_us('FanDuel', 'ml', 'a', None, 125), offer_us('FanDuel', 'ml', 'b', None, -145)]
     z = dict(g, offers=q); d = drop_bad_quotes(z); assert d == ['BetMGM ml', 'BetMGM tot 55.5'], d
-    assert best_pairs(z)['tot', 'm']['a']['bk'] == 'Caesars' and 0 < best_pairs(z)['tot', 'm']['m'] < 3 and best_pairs(z).get(('ml', 'm')) is None
+    bp = best_pairs(z); top = max((v for k, v in bp.items() if k[0] == 'tot'), key=lambda v: v['m'])
+    assert top['a']['bk'] == 'Caesars' and 0 < top['m'] < 3 and not [k for k in bp if k[0] == 'ml'] and len(bp) == 3
+    R = lambda k, m: {'k': k, 'm': m, 'a': {'bk': k.split('|')[2].split('~')[0]}, 'b': {'bk': k.split('|')[2].split('~')[1]}}
+    ok, ck = split_trusted([R('g|ml|Caesars~Novig', 9), R('g|ml|FanDuel~Novig', 2), R('g|ml|BetMGM~FanDuel', 1), R('g|tot|FanDuel~Novig', 2)])
+    assert [x['k'] for x in ok] == ['g|ml|BetMGM~FanDuel', 'g|tot|FanDuel~Novig'] and len(ck) == 1
+    assert to_pairs([{'k': 'nba:1|tot|m', 'a': r['a'], 'b': r['b']}])[0]['k'] == r['k']
     n = now_utc(); L = update_log([], [r], n); L = update_log(L, [r], n + timedelta(minutes=3)); assert len(L) == 1 and L[0]['n'] == 2
     L = update_log(L, [], n + timedelta(minutes=6)); assert not L[0]['open']; L = update_log(L, [r], n + timedelta(minutes=9)); assert len(L) == 1 and L[0]['open']
     L = update_log(L, [], n + timedelta(minutes=12)); L = update_log(L, [r], n + timedelta(minutes=60)); assert len(L) == 2

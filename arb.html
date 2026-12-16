@@ -72,6 +72,11 @@ th{font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.08em
 .leg b{font-size:16px}.leg .bk{font-size:14px;color:var(--muted)}.leg .u{font-family:var(--display);font-size:24px;line-height:1;text-align:right}
 .seg{display:inline-flex;gap:6px}.empty{margin:0;color:var(--muted)}
 td.w{white-space:normal;min-width:170px}
+.books{display:flex;flex-wrap:wrap;gap:8px}
+.books button{border-radius:999px;padding:6px 14px;min-height:38px;font-size:15px}
+.books button[aria-pressed="false"]{color:var(--muted)}
+.books button[aria-pressed="true"]::before{content:"✓ "}
+.bkhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}.bkhead h2{margin:0}
 </style>
 <!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
@@ -84,12 +89,13 @@ td.w{white-space:normal;min-width:170px}
     <h1>Arb Finder</h1>
     <p class="sub no-fold">Both sides of a game at two different books, when the prices leave a profit either way. Margins are after Novig and Kalshi fees.</p>
   </header>
+  <section class="card" aria-labelledby="bkT">
+    <div class="bkhead"><h2 id="bkT">My sportsbooks</h2><div class="seg"><button class="sm" id="bkAll" type="button">Select all</button><button class="sm" id="bkNone" type="button">Clear</button></div></div>
+    <div class="books" id="books" role="group" aria-label="Sportsbooks to use"></div>
+    <p class="hint no-fold" id="scNote"></p>
+  </section>
   <p id="status" role="status">Loading…</p>
-  <div class="row" style="justify-content:space-between">
-    <div class="seg" role="group" aria-label="Books"><button class="sm on" data-sc="m" aria-pressed="true">Your books</button><button class="sm" data-sc="x" aria-pressed="false">With other books</button></div>
-    <div class="row"><label class="l" for="tot" style="margin:0">Total stake (units)</label><input id="tot" inputmode="decimal" value="1" style="width:84px"></div>
-  </div>
-  <p class="hint no-fold" id="scNote" style="margin:-8px 0 0"></p>
+  <div class="row"><label class="l" for="tot" style="margin:0">Total stake (units)</label><input id="tot" inputmode="decimal" value="1" style="width:84px"></div>
 
   <section class="card"><h2>Right now</h2><div id="arbs"></div></section>
   <section class="card"><h2>Paper test</h2>
@@ -100,10 +106,10 @@ td.w{white-space:normal;min-width:170px}
     <p class="hint">Paper profit assumes you staked 1 unit in total on each opportunity at the prices seen on the second check, with both sides filled in full. Real results would be lower: books limit stakes, prices move while you bet, and the public feeds don't show how much is available at a price. "Lasted" is the time between the first and last scan that saw it, and scans are about 3 minutes apart.</p>
   </section>
   <section class="card"><h2>Closest to an arb</h2><div class="tw"><table id="near"></table></div></section>
-  <section class="card" id="checkBox" hidden><h2>Too good to trust</h2><p class="hint no-fold" style="margin:0 0 8px">Over 6%, which is nearly always an old price or a mistake the book will void. Not alerted or counted.</p><div id="check"></div></section>
+  <section class="card" id="checkBox" hidden><h2>Too good to trust</h2><p class="hint no-fold" style="margin:0 0 8px">Over 6%, which is nearly always an old price or a mistake the book will void. Not alerted or counted, and neither is anything else using those two books on that bet.</p><div id="check"></div></section>
   <footer class="hint">
-    <p>Covers full-game moneylines, spreads and totals for NFL, college football, college basketball, NBA and NHL games in the next 4 days that haven't started. Your books are FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi; other books are DraftKings, bet365, BetRivers and Hard Rock. Games with a Massachusetts college team are left out, since those can only be bet at Novig. BetMGM's NHL moneylines and puck lines are left out because the feed sometimes swaps its two teams' prices. Any other book caught with swapped teams sits out that league's moneylines and spreads for 6 hours.</p>
-    <p>Sportsbook prices come from Action Network's public feed, which can trail the book's own app. Anything positive is read again about 40 seconds later and only shown if it's still there. When Discord alerts are on, 1% or more at your books is posted there. Two different lines are paired only when they can't both lose.</p>
+    <p>Covers full-game moneylines, spreads and totals for NFL, college football, college basketball, NBA and NHL games in the next 4 days that haven't started. Everything on this page, the paper test included, uses only the books picked at the top. Games with a Massachusetts college team are left out, since those can only be bet at Novig. BetMGM's NHL moneylines and puck lines are left out because the feed sometimes swaps its two teams' prices. Any other book caught with swapped teams sits out that league's moneylines and spreads for 6 hours.</p>
+    <p>Sportsbook prices come from Action Network's public feed, which can trail the book's own app. Anything positive is read again about 40 seconds later and only shown if it's still there. When Discord alerts are on, 1% or more at FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi is posted there. Two different lines are paired only when they can't both lose.</p>
     <p>Novig fee: 0.03 × price × (1 − price) per contract. Kalshi: 0.07 × price × (1 − price), before its rounding. Rules can differ between books on ties, shortened games and postponements, so read both before betting.</p>
     <p>Read-only: this page and its bot place nothing. Sizes are in units only.</p>
   </footer>
@@ -114,7 +120,35 @@ const URL_ = 'https://raw.githubusercontent.com/23aatrain/prop-card/arb-data/arb
 const LG = {nfl:'NFL', ncaaf:'CFB', nba:'NBA', nhl:'NHL', ncaab:'CBB'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D = null, err = '', sc = 'm', min = 0;
+let D = null, err = '', min = 0;
+// ---------- sportsbook picker (Dec 16 2026). Kept in this browser. On the public site it's the same list as the Line Shop's "My books". ----------
+const ALL = ['FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'DraftKings', 'bet365', 'BetRivers', 'Hard Rock', 'Novig', 'Kalshi'], HOME = ['FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'Novig', 'Kalshi'];
+const PUB = !!window.publicBooks, PID = {FanDuel:69, BetMGM:75, Caesars:49, Fanatics:2988, DraftKings:68, bet365:79, BetRivers:71, 'Hard Rock':2724, Novig:'novig', Kalshi:'kalshi'};
+const BKEY = PUB ? 'public.books' : 'arb.books';
+const savedBooks = () => { try{ const v = JSON.parse(localStorage.getItem(BKEY) || 'null'); return Array.isArray(v) ? v : null; }catch(e){ return null; } };
+const S = new Set((() => { const v = savedBooks(); if (!PUB) return v ? ALL.filter(b => v.includes(b)) : HOME;
+  if (v && v.length) return ALL.filter(b => v.includes(PID[b])); const d = Object.values(window.publicBooks()); return ALL.filter(b => d.includes(b) || b === 'Novig' || b === 'Kalshi'); })());
+function saveBooks(){
+  const on = ALL.filter(b => S.has(b)); let v = on;
+  if (PUB){ const ids = Object.values(PID), old = savedBooks() || Object.keys(window.publicBooks()).map(Number); v = [...on.map(b => PID[b]), ...old.filter(x => !ids.includes(x))]; }   // keep picks this page doesn't cover
+  try{ localStorage.setItem(BKEY, JSON.stringify(v)); }catch(e){}
+}
+const inS = r => S.has(r.a.bk) && S.has(r.b.bk), mkt = r => r.k.slice(0, r.k.lastIndexOf('|'));
+// the feed has the best pair at every two books; keep the best one per bet among the picked books
+const best = rows => { const o = new Map(); for (const r of rows) if (inS(r)){ const k = mkt(r), x = o.get(k); if (!x || r.m > x.m) o.set(k, r); } return [...o.values()].sort((a, b) => b.m - a.m); };
+// paper log: lines for the same bet that overlap (or come back within 20 minutes) are one opportunity, at the best price when first seen
+function opps(){
+  const by = new Map(), out = [];
+  for (const e of D.log) if (inS(e)){ const k = mkt(e); if (!by.has(k)) by.set(k, []); by.get(k).push(e); }
+  for (const L of by.values()){
+    L.sort((a, b) => Date.parse(a.first) - Date.parse(b.first) || b.m - a.m); let g = null;
+    for (const e of L){
+      if (g && Date.parse(e.first) - Date.parse(g.last) <= 12e5){ if (Date.parse(e.last) > Date.parse(g.last)) g.last = e.last; g.n = Math.max(g.n, e.n, g.last !== g.first ? 2 : 1); g.pk = Math.max(g.pk, e.pk); g.open = g.open || e.open; }
+      else out.push(g = {...e});
+    }
+  }
+  return out.sort((a, b) => Date.parse(a.first) - Date.parse(b.first));
+}
 const pct = m => (m >= 0 ? '+' : '−') + Math.abs(m).toFixed(2) + '%';
 const am = v => (v > 0 ? '+' : '') + v;
 const when = s => new Date(s).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
@@ -130,6 +164,10 @@ const mins = e => Math.round((Date.parse(e.last) - Date.parse(e.first)) / 60000)
 const lasted = e => (e.n < 2 ? 'under 3 min' : mins(e) >= 90 ? (mins(e) / 60).toFixed(1) + ' hr' : mins(e) + ' min') + (e.open ? '+' : '');
 const median = a => { if (!a.length) return null; const s = [...a].sort((x, y) => x - y), h = s.length >> 1; return s.length % 2 ? s[h] : (s[h - 1] + s[h]) / 2; };
 const two = r => `${esc(r.a.bet)} <span class="mut">${esc(r.a.bk)} ${am(r.a.am)}</span><br>${esc(r.b.bet)} <span class="mut">${esc(r.b.bk)} ${am(r.b.am)}</span>`;
+function drawBooks(){
+  $('#books').innerHTML = ALL.map(b => `<button type="button" data-bk="${b}" class="${S.has(b) ? 'on' : ''}" aria-pressed="${S.has(b)}">${b}</button>`).join('');
+  $('#scNote').textContent = S.size < 2 ? 'Pick at least two. An arb needs a different book on each side.' : `Showing bets where both sides are at these ${S.size} books. Saved in this browser${PUB ? ', and shared with My books in the Line Shop' : ''}.`;
+}
 function render(){
   if (!D){ $('#status').textContent = err || 'Loading…'; return; }
   const age = (Date.now() - Date.parse(D.updated)) / 60000, old = age > 20;
@@ -137,14 +175,16 @@ function render(){
     + ` · ${D.games} games · prices on ${D.read.books} at sportsbooks, ${D.read.novig} at Novig, ${D.read.kalshi} at Kalshi`
     + (D.errors.length ? ` · <span class="warn">${D.errors.length} feed problem${D.errors.length > 1 ? 's' : ''}: ${esc(D.errors[0])}</span>` : '') + (err ? ` · <span class="warn">${esc(err)}</span>` : '')
     + (D.alerts ? '' : ' · Discord alerts paused');
-  $('#scNote').textContent = sc === 'm' ? 'FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi. ' + (D.alerts ? ' Only these send Discord alerts.' : '') : 'Pairs that need DraftKings, bet365, BetRivers or Hard Rock on at least one side.';
-  const now = Date.now(), A = old ? [] : D.arbs.filter(r => r.sc === sc && Date.parse(r.st) > now), N = D.near.filter(r => r.sc === sc && Date.parse(r.st) > now);
-  $('#arbs').innerHTML = A.length ? A.map(card).join('') : `<p class="empty">${old ? 'Waiting for a fresh scan.' : 'No arbs after fees right now.' + (N.length ? ` The closest is ${pct(N[0].m)}.` : '')}</p>`;
-  const C = D.check.filter(r => r.sc === sc); $('#checkBox').hidden = !C.length || old; $('#check').innerHTML = C.map(card).join('');
+  const now = Date.now(), few = S.size < 2, up = r => Date.parse(r.st) > now, A = old ? [] : best(D.arbs.filter(up)), used = new Set([...A, ...D.check.filter(inS)].map(mkt)), N = best(D.near.filter(up)).filter(r => !used.has(mkt(r)));
+  $('#arbs').innerHTML = A.length ? A.map(card).join('') : `<p class="empty">${old ? 'Waiting for a fresh scan.' : few ? 'Pick at least two books above.' : 'No arbs after fees at these books right now.' + (N.length ? ` The closest is ${pct(N[0].m)}.` : '')}</p>`;
+  const C = best(D.check.filter(up)); $('#checkBox').hidden = !C.length || old; $('#check').innerHTML = C.map(card).join('');
   $('#near').innerHTML = '<tr><th>Bets</th><th>Margin</th></tr>' + (N.slice(0, 12).map(r => `<tr><td class="w"><span class="mut">${LG[r.lg]} · ${esc(r.game)} · ${when(r.st)}</span><br>${two(r)}</td><td>${pct(r.m)}</td></tr>`).join('') || '<tr><td colspan="2" class="mut">Nothing to compare yet.</td></tr>');
-  const L = D.log.filter(e => e.sc === sc && e.m >= min);
+  const L = opps().filter(e => e.m >= min);
   const day = D.start ? Math.floor((now - Date.parse(D.start)) / 864e5) + 1 : 0;
   $('#day').textContent = !D.start ? 'Starts with the first full scan.' : day > D.days ? `The ${D.days}-day test is done; it's still logging.` : `Day ${day} of ${D.days}. Started ${when(D.start)} ET.`;
+  // before pairsSince only the best pair per bet was logged (one for HOME, one with other books), so other picks are undercounted there
+  const exact = S.size === ALL.length || (S.size === HOME.length && HOME.every(b => S.has(b)));
+  if (D.pairsSince && !exact && !few) $('#day').textContent += ` Results before ${when(D.pairsSince)} ET may be missing some for the books you picked, because only the best pair on each bet was saved then.`;
   const days = D.start ? Math.max(1, (now - Date.parse(D.start)) / 864e5) : 1, med = median(L.map(mins));
   const st = [['Opportunities', L.length], ['Per day', (L.length / days).toFixed(1)], ['Median lasted', med == null ? '–' : med < 1 ? '<3 min' : Math.round(med) + ' min'], ['Paper profit', L.length ? '+' + L.reduce((s, e) => s + e.m / 100, 0).toFixed(2) + 'u' : '0u']];
   $('#stats').innerHTML = st.map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
@@ -156,10 +196,15 @@ async function load(){
   render();
 }
 const pick = (attr, f) => document.querySelectorAll(`[${attr}]`).forEach(b => b.onclick = () => { document.querySelectorAll(`[${attr}]`).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); f(b.getAttribute(attr)); render(); });
-pick('data-sc', v => sc = v); pick('data-min', v => min = +v);
+pick('data-min', v => min = +v);
+const setBooks = () => { const f = document.activeElement?.dataset?.bk; saveBooks(); drawBooks(); if (f) $(`[data-bk="${f}"]`).focus(); render(); };
+$('#books').onclick = e => { const b = e.target.closest('[data-bk]'); if (!b) return; const k = b.dataset.bk; S.has(k) ? S.delete(k) : S.add(k); setBooks(); };
+$('#bkAll').onclick = () => { ALL.forEach(b => S.add(b)); setBooks(); };
+$('#bkNone').onclick = () => { S.clear(); setBooks(); };
+drawBooks();
 try{ const v = localStorage.getItem('arb.total'); if (v) $('#tot').value = v; }catch(e){}
 $('#tot').oninput = () => { try{ localStorage.setItem('arb.total', $('#tot').value); }catch(e){} render(); };
-load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 60000);
+load(); setInterval(() => { if (document.visibilityState === 'visible') D && Date.now() - Date.parse(D.updated) < 17e4 ? render() : load(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
 </script>
 </body>

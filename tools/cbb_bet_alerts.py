@@ -708,9 +708,16 @@ def out_share(R, listed):
         if p.get('gp', 0) < 3 or p.get('mpg', 0) < 20: continue
         hit = next((x for x in listed if x[0] == person(p['n'])), None)
         if not hit or hit[1] == 'Probable': continue
-        sh = val(p) / tot; who.append(dict(n=p['n'], st=hit[1], why=hit[2].lower(), sh=round(sh, 3)))
+        sh = val(p) / tot; who.append(dict(n=p['n'], st=hit[1], why=hit[2].lower(), sh=round(sh, 3), g40=round(40 * (p.get('gsc') or 0) / p['mpg'], 1)))
         if hit[1] in ('Out', 'Doubtful'): share += sh
     return share, who
+
+
+def bench_g40(R):
+    """The bench's Game Score per 40 minutes (players averaging 5-20 minutes). Information only (Aidan, Dec 16 2026): adjusting the 20% rule
+    for the bench didn't help in the backtest (top 1,000 gaps 53.6% vs 56.6% without it; weak, middle and strong benches 55.8/54.2/56.0%)."""
+    B = [p for p in (R.get('start') or []) + (R.get('bench') or []) if 5 <= p.get('mpg', 0) < 20]; mn = sum(p['mpg'] * p.get('gp', 0) for p in B)
+    return round(40 * sum((p.get('gsc') or 0) * p.get('gp', 0) for p in B) / mn, 1) if mn else None
 
 
 def injury_watch(state, now, ML):
@@ -752,7 +759,7 @@ def injury_watch(state, now, ML):
         if not wh and not wa: continue
         v = spread(g, 15, 'away' if flip else 'home'); cur = v[0] if v else None; model = -float(m['model_margin'])
         start = datetime.fromisoformat(m['start']).astimezone(timezone.utc).isoformat()
-        x = dict(date=today, start=start, away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), away_out=wa, home_out=wh, away_share=round(sa, 3), home_share=round(sh, 3),
+        x = dict(date=today, start=start, away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), away_out=wa, home_out=wh, away_share=round(sa, 3), home_share=round(sh, 3), away_bench=bench_g40(rot[m['away']]), home_bench=bench_g40(rot[m['home']]),
                  model=round(model, 1), adj=round(model - INJ_PTS * (sa - sh), 1), cur=cur, play=None)
         gap = sa - sh   # positive: the home team is the healthier one
         if abs(gap) >= INJ_GAP and cur is not None:

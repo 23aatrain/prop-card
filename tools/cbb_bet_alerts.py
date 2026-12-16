@@ -717,12 +717,19 @@ def injury_watch(state, now, ML):
     """Every game still to tip today, not only the card's. Writes state['injury_watch']: 'games' (a regular listed) for Potential bets,
     and 'paper' (a 20%+ Game Score gap: the healthier team, at the consensus spread when the gap was first seen), graded when final."""
     W = state.setdefault('injury_watch', {}); paper = W.setdefault('paper', [])
+    # RULE 2 (Aidan, Dec 16 2026: "paper track the new injury rules"): every game where the injuries move the line, to compare the adjusted
+    # line with the plain model line. Home-team lines; refreshed until tip, then 'm' = the home team's final margin.
+    log = W.setdefault('adj_log', [])
     today = now.astimezone(ET).strftime('%Y-%m-%d')
     Tm = lambda g: (lambda T: (T.get(g.get('home_team_id')), T.get(g.get('away_team_id'))))({t['id']: t for t in g.get('teams') or []})
-    for day in sorted({b['date'] for b in paper if not b.get('result')} - {today}) + [today]:   # grade
+    for day in sorted({b['date'] for b in paper if not b.get('result')} | {b['date'] for b in log if b.get('m') is None} | {today}):   # grade
         mine = [b for b in paper if b['date'] == day and not b.get('result')]
-        if not mine or day < (now.astimezone(ET) - timedelta(days=5)).strftime('%Y-%m-%d'): continue
+        adj = [b for b in log if b['date'] == day and b.get('m') is None]
+        if not (mine or adj) or day < (now.astimezone(ET) - timedelta(days=5)).strftime('%Y-%m-%d'): continue
         G = {g['id']: g for g in get(AN_BOARD.format(day.replace('-', ''))).get('games') or []}
+        for b in adj:
+            g = G.get(b['gid']) or {}; bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
+            if g.get('status') == 'complete' and hp is not None and ap is not None: b['m'] = (ap - hp) if b['flip'] else (hp - ap)
         for b in mine:
             g = G.get(b['gid']) or {}; bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
             if g.get('status') != 'complete' or hp is None or ap is None: continue
@@ -735,6 +742,9 @@ def injury_watch(state, now, ML):
     board = [g for g in get(AN_LINES.format(today.replace('-', ''))).get('games') or [] if g.get('status') == 'scheduled' and all(Tm(g))]
     for b in paper:   # the last spread seen before tip is the close
         g = next((g for g in board if g['id'] == b['gid']), None); v = spread(g, 15, 'home' if b['an_home'] else 'away') if g and not b.get('result') else None
+        if v: b['close'] = v[0]
+    for b in log:
+        g = next((g for g in board if g['id'] == b['gid']), None) if b.get('m') is None else None; v = spread(g, 15, 'away' if b['flip'] else 'home') if g else None
         if v: b['close'] = v[0]
     if now.timestamp() - W.get('at', 0) < INJ_EVERY * 60: W['games'] = [x for x in W.get('games') or [] if x.get('start', '') > now.isoformat()]; return
     inj = covers_page()
@@ -754,6 +764,9 @@ def injury_watch(state, now, ML):
         start = datetime.fromisoformat(m['start']).astimezone(timezone.utc).isoformat()
         x = dict(date=today, start=start, away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), away_out=wa, home_out=wh, away_share=round(sa, 3), home_share=round(sh, 3),
                  model=round(model, 1), adj=round(model - INJ_PTS * (sa - sh), 1), cur=cur, play=None)
+        old = next((b for b in log if b['gid'] == g['id']), None)
+        if old: old.update(model=x['model'], adj=x['adj'])
+        elif sa or sh: log.append(dict(gid=g['id'], date=today, flip=flip, away=m['away'], home=m['home'], model=x['model'], adj=x['adj'], close=cur))
         gap = sa - sh   # positive: the home team is the healthier one
         if abs(gap) >= INJ_GAP and cur is not None:
             x['play'] = m['home'] if gap > 0 else m['away']

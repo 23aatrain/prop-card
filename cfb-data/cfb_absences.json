@@ -1485,6 +1485,32 @@
    "source": "https://www.on3.com/sites/badger-blitz/news/sebastian-cheeks-to-opt-out-of-citrus-bowl-wisconsin-badgers-football/",
    "first_seen": "2026-12-16T16:49:00Z",
    "note": "Starting OLB (7 sacks); Fickell said Dec 16 he won't play in the Citrus Bowl; first_seen = earliest timed report found (Badgers Wire via Yahoo)"
+  },
+  {
+   "team": "Alabama",
+   "player": "EJ Crowell",
+   "reason": "injury",
+   "source": "https://www.si.com/college/alabama/alabama-without-multiple-starters-gasparilla-bowl",
+   "first_seen": "2026-10-18T02:01:00Z",
+   "out_since": "2026-10-17",
+   "note": "Hurt against Tennessee Oct 17, missed two games, then limited (four snaps against Auburn); DeBoer said Dec 16 he is not available for the bowl"
+  },
+  {
+   "team": "Alabama",
+   "player": "William Sanders",
+   "reason": "out (coach, reason not given)",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-show-offensive-line-181757849.html",
+   "first_seen": "2026-12-16T15:12:00Z",
+   "note": "LG; played against Auburn after late-October ankle surgery; first reported missing from bowl practice (Bama Hammer), DeBoer said Dec 16 Nick Brooks starts for him"
+  },
+  {
+   "team": "Fresno State",
+   "player": "Jahlil McClain",
+   "reason": "transfer portal",
+   "source": "https://dknetwork.draftkings.com/2026/12/16/fresno-state-bulldogs-vs-south-alabama-jaguars-college-football-prediction-pick-for-san-juan-bowl-on-wednesday-12-16-26/",
+   "first_seen": "2026-11-27T12:00:00Z",
+   "out_since": "2026-11-27",
+   "note": "Old news: ruled out of the Nov 28 finale (undisclosed injury), portal plan reported Dec 8; previews Dec 16 say he misses the bowl"
   }
  ]
 }

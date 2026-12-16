@@ -13,7 +13,7 @@
 "p": 1,
 "units": 5.4
 },
-"open": 3,
+"open": 4,
 "clv_n": 19,
 "clv_avg": 1.76,
 "clv_beat": 15,
@@ -514,7 +514,29 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-16|San Francisco|Texas State",
+"date": "2026-12-16",
+"start": "2026-12-17T01:30Z",
+"away": "San Francisco",
+"home": "Texas State",
+"neutral": false,
+"an_id": 301319,
+"side": "Over",
+"line": 137.5,
+"model_total": 140.5,
+"base_total": 141.2,
+"edge": 3.0,
+"model": "v2",
+"cons_at_log": 137.5,
+"logged": "2026-12-16T09:17:01.394442+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-15T20:51:45.645270+00:00"
+"updated": "2026-12-16T09:17:01.394442+00:00"
 }

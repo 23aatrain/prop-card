@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T09:17:00.415733+00:00",
+"updated": "2026-12-16T17:20:07.637343+00:00",
 "bias": -0.72,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -31,36 +31,6 @@
 "res3": 30.9167,
 "res5": 15.425,
 "rest_min": 4.0
-}
-},
-{
-"date": "2026-12-16",
-"start": "2026-12-16T23:00Z",
-"home": "West Florida",
-"away": "Alabama State",
-"neutral": false,
-"total": 143.2,
-"poss": 67.8,
-"gp_home": 12,
-"gp_away": 11,
-"season_day": 45,
-"ok": true,
-"v2": {
-"p_poss": 67.8174,
-"raw_total": 143.8801,
-"pace_gap": 0.8911,
-"dn": 45.0,
-"neu": 0.0,
-"gp_min": 11.0,
-"tp_sum": 0.666,
-"otp_sum": 0.7141,
-"tpr_sum": 0.8405,
-"ftr_sum": 0.6503,
-"luck3_h": -0.0177,
-"luck3_a": -0.0305,
-"res3": 0.0,
-"res5": 0.5,
-"rest_min": 3.0
 }
 },
 {
@@ -331,6 +301,36 @@
 "res3": -4.5,
 "res5": -10.75,
 "rest_min": 4.0
+}
+},
+{
+"date": "2026-12-16",
+"start": "2026-12-17T00:00Z",
+"home": "West Florida",
+"away": "Alabama State",
+"neutral": false,
+"total": 143.2,
+"poss": 67.8,
+"gp_home": 12,
+"gp_away": 11,
+"season_day": 45,
+"ok": true,
+"v2": {
+"p_poss": 67.8174,
+"raw_total": 143.8801,
+"pace_gap": 0.8911,
+"dn": 45.0,
+"neu": 0.0,
+"gp_min": 11.0,
+"tp_sum": 0.666,
+"otp_sum": 0.7141,
+"tpr_sum": 0.8405,
+"ftr_sum": 0.6503,
+"luck3_h": -0.0177,
+"luck3_a": -0.0305,
+"res3": 0.0,
+"res5": 0.5,
+"rest_min": 3.0
 }
 },
 {

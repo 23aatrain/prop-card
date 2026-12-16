@@ -27,7 +27,7 @@
       { href: 'cbb.html', label: 'Bet card', desc: 'Live CBB bets' },
       { href: 'cbb-grades.html', label: 'Team grades', desc: 'Upcoming games, all D1 grades and team profiles' },
       { href: 'cbb-bracket.html', label: 'Bracketology', desc: "The model's projected NCAA tournament field, updated every morning" },
-      { href: 'cbb-bets.html', label: 'Potential bets', desc: 'Future edges, totals and tracked overs' },
+      { href: 'cbb-bets.html', label: 'Potential bets', desc: 'Future edges, totals and injury plays' },
       { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
     { id: 'nba', label: 'NBA', icon: '\u26f9\ufe0f', pages: [
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },

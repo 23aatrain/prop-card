@@ -183,9 +183,14 @@ function board(){
  $('totl').textContent=`Total ${half(ph+pa).toFixed(1)} · ${Math.round(pa)}–${Math.round(ph)}`;
  const p=PHI(m/M.sig);$('wpl').textContent=`${h.sn} win ${pct(p)} · ${a.sn} ${pct(1-p)}`;
 }
+// Dec 15 2026 (Aidan): a game leaves Potential bets once it has started (scheduled start passed, or live in the last update).
+// Checked every 20 seconds so an open page drops it too. Its logged bets stay in the record below.
+const notStarted=g=>!g.live&&new Date(g.t).getTime()>Date.now();
+let SLATE_N=-1;setInterval(()=>{if(D&&SLATE_N>=0&&D.up.filter(notStarted).length!==SLATE_N)renderSlate()},20000);
 function renderSlate(){
+ SLATE_N=D.up.filter(notStarted).length;
  const now=Date.now(),lim=now+showDays*864e5;const by={};
- D.up.filter(g=>new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
+ D.up.filter(g=>notStarted(g)&&new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
  const ks=Object.keys(by);
  $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
  if(window.fillBestLines)fillBestLines('nba',D,byT);

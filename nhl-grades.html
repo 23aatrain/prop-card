@@ -187,9 +187,14 @@ function board(){
  $('totl').textContent=`Fair moneyline ${esc(h.sn)} ${odd(amer(p.ph))} · ${esc(a.sn)} ${odd(amer(1-p.ph))}`;
  $('wpl').textContent=`Expected score ${a.sn} ${la.toFixed(1)} – ${h.sn} ${lh.toFixed(1)} · total ${(lh+la+p.tie).toFixed(1)}`;
 }
+// Dec 15 2026 (Aidan): a game leaves Potential bets once it has started (scheduled start passed, or live in the last update).
+// Checked every 20 seconds so an open page drops it too. Its logged bets stay in the record below.
+const notStarted=g=>!g.live&&new Date(g.t).getTime()>Date.now();
+let SLATE_N=-1;setInterval(()=>{if(D&&SLATE_N>=0&&D.up.filter(notStarted).length!==SLATE_N)renderSlate()},20000);
 function renderSlate(){
+ SLATE_N=D.up.filter(notStarted).length;
  const lim=Date.now()+showDays*864e5,by={};
- D.up.filter(g=>new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
+ D.up.filter(g=>notStarted(g)&&new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
  const ks=Object.keys(by);
  $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
  if(window.fillBestLines)fillBestLines('nhl',D,byT);

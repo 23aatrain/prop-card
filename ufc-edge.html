@@ -1133,8 +1133,9 @@ function scoreCards(comp) {
   // Fighter photos for this card (ufc-fighters.json, set when the avatars load); the strike map shades the cutout of the fighter who took the strikes
   // (Landed: the opponent; Absorbed: the fighter himself), colored by the corner that threw them.
   // Zones on the cutouts (measured): head down to ~13% of height, body to ~44% (waistband), legs below.
-  let PHC = {}, hmId = 0;
-  const phOf = n => { const k = Object.keys(PHC).find(k => k === n) || Object.keys(PHC).find(k => last(k) === last(n)); return k ? PHC[k] : null; };
+  // Fighters whose card photo is waist-up are listed under "strikemap" with a full-body cutout instead (null = use the drawn figure).
+  let PHC = {}, PHS = {}, hmId = 0;
+  const phOf = n => { const s = Object.keys(PHS).find(k => k === n); if (s) return PHS[s]; const k = Object.keys(PHC).find(k => k === n) || Object.keys(PHC).find(k => last(k) === last(n)); return k ? PHC[k] : null; };
   function heatMap(f, A, B, tgt, pos, mode0) {
     const wrap = document.createElement('div'); wrap.className = 'heat';
     const P = ['Head', 'Body', 'Leg'], nm = n => n.split(' ').slice(1).join(' ') || n;
@@ -1264,7 +1265,7 @@ function scoreCards(comp) {
     // Fighter avatars, added once per fight: the fighter's photo when ufc-fighters.json has one for this card,
     // otherwise the illustrated avatar (corner-colored silhouette, initials); flag badge and record either way
     window._ufcPH = window._ufcPH || fetch('ufc-fighters.json', { cache: 'no-cache' }).then(r => r.json()).catch(() => ({}));
-    const PH = (await window._ufcPH)[L.date] || {}; PHC = PH;
+    const PHJ = await window._ufcPH, PH = PHJ[L.date] || {}; PHC = PH; PHS = PHJ.strikemap || {};
     const photo = n => { const k = Object.keys(PH).find(k => k === n) || Object.keys(PH).find(k => last(k) === last(n)); return k ? PH[k] : null; };
     L.fights.forEach(f => {
       const c = find(f), art = document.getElementById('f-' + f.a.toLowerCase().replace(/[^a-z]+/g, '-')), hd = art && art.querySelector('header');

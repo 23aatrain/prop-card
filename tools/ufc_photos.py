@@ -1,5 +1,6 @@
 """Fighter photo library for the UFC Edge Sheet (ufc-edge.html), so a photo added once is reused on every later card.
 ufc-fighters.json holds {"<YYYYMMDD card date>": {"<fighter>": "<path>"}, ..., "library": {"<fighter>": "<path>"}}.
+"strikemap" {"<fighter>": "<full-body path>" or null} overrides the strike map only, for fighters whose card photo is waist-up.
 The page reads only the current card's date key; this script keeps the two in sync:
   1. every photo listed under any card date is remembered in "library" (newest card wins);
   2. every fighter on the current card (window.LIVECARD in ufc-edge.html) who has a library photo gets it under that card's date.

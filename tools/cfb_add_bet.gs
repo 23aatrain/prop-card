@@ -360,6 +360,22 @@ function kalshiGame(a, g, ctx) {
   }
   return best;
 }
+// Dec 16 2026: Action Network sometimes flips the sign on one side of a book's spread (Caesars had Texas Tech +7 AND Miami +7), which set off
+// false alerts. Same fix as the Line Shop page: flip the side that disagrees with the other books' favorite back; no clear favorite, skip that book's spread.
+function fixSpreadSignsA(g) {
+  const all = Object.values(g.markets || {}).map(m => m && m.event).filter(ev => ev && ev.spread)
+    .map(ev => ({ ev, s: [g.away_team_id, g.home_team_id].map(id => ev.spread.find(x => !x.is_live && x.team_id === id)) }));
+  const good = all.filter(x => x.s[0] && x.s[1] && x.s[0].value === -x.s[1].value).map(x => Math.sign(x.s[1].value));
+  const lean = good.reduce((t, v) => t + v, 0);   // < 0: the other books favor the home team
+  all.forEach(x => {
+    const a = x.s[0], h = x.s[1];
+    if (!a || !h || a.value !== h.value || Math.abs(a.value) < 1) return;
+    const n = Math.abs(h.value);
+    if (good.length && Math.abs(lean) === good.length) { h.value = lean < 0 ? -n : n; a.value = -h.value; }
+    else x.ev.spread = x.ev.spread.filter(o => o !== a && o !== h);
+  });
+  return g;
+}
 function alertOffers(a, g, ctx) {
   const out = [], team = a.market === 'total' ? null : g.teams.find(t => String(t.id) === a.side);
   if (a.market !== 'total' && !team) return out;   // Nov 30 2026: never let one bad alert crash the whole check
@@ -423,7 +439,7 @@ function checkAlerts() {
     if (!(k in boards)) {
       try {
         const r = UrlFetchApp.fetch('https://api.actionnetwork.com/web/v2/scoreboard/' + a.league + '?bookIds=69,75,49,2988&date=' + day, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
-        const j = JSON.parse(r.getContentText()); boards[k] = Object.fromEntries((j.games || []).map(g => [String(g.id), g]));
+        const j = JSON.parse(r.getContentText()); boards[k] = Object.fromEntries((j.games || []).map(g => [String(g.id), fixSpreadSignsA(g)]));
       } catch (e) { boards[k] = null; PropertiesService.getScriptProperties().setProperty('ALERT_LAST_ERROR', new Date() + ': ' + e); }
     }
     const g = boards[k] && boards[k][String(a.game_id)]; if (!g) continue;

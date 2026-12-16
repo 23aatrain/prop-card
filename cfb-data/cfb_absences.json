@@ -1378,6 +1378,41 @@
    "source": "https://thegamehaus.com/college-football/2026-68-ventures-bowl-preview/2026/12/15/",
    "first_seen": "2026-12-10T12:00:00Z",
    "note": "RB; portal plan reported Dec 10 (247Sports via RotoWire, no time); The Game Haus Dec 15: not expected to play in the 68 Ventures Bowl; no team statement found"
+  },
+  {
+   "team": "North Texas",
+   "player": "Justin Stevenson",
+   "reason": "opt-out (reason not given)",
+   "source": "https://www.rotowire.com/cfootball/headlines/justin-stevenson-injury-opts-out-of-bowl-game-243039",
+   "first_seen": "2026-12-15T12:00:00Z",
+   "note": "Report dated Dec 15 with no time; first reported by the North Texas Daily"
+  },
+  {
+   "team": "Cincinnati",
+   "player": "Giyahni Kontosis",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-10-24T12:00:00Z",
+   "out_since": "2026-10-24",
+   "note": "Lower leg, out for the season; listed out for the bowl Dec 15"
+  },
+  {
+   "team": "Alabama",
+   "player": "Cayden Jones",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-09-21T12:00:00Z",
+   "out_since": "2026-09-21",
+   "note": "Out for the season (announced Sept 21); listed out for the bowl Dec 15"
+  },
+  {
+   "team": "Alabama",
+   "player": "Jeremiah Beaman",
+   "reason": "injury",
+   "source": "https://bamahammer.com/alabama-vs-cincinnati-how-to-watch-odds-injuries-more-for-gasparilla-bowl",
+   "first_seen": "2026-08-26T12:00:00Z",
+   "out_since": "2026-08-26",
+   "note": "Torn ACL in preseason practice; listed out for the bowl Dec 15"
   }
  ]
 }

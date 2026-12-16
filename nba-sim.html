@@ -49,6 +49,10 @@ tr.cut td{border-top:2px solid var(--acc)}
 .bar{display:inline-block;width:40px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--acc) calc(var(--v)*1%),var(--line) 0)}
 .sdist{display:inline-flex;gap:1px;vertical-align:middle}.sdist i{width:7px;height:16px;border-radius:1px;background:var(--acc)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.mx{display:grid;grid-template-columns:132px 20px auto;align-items:center}.mx .at{color:var(--mute)}
+.tl{display:flex;align-items:center;gap:5px}.tl .lg{margin:0}
+.stk{display:grid;grid-template-columns:132px 76px auto;align-items:center;padding:1px 0}
+.spx{display:flex;justify-content:space-between;gap:12px}
 .sw{font-size:13px;color:var(--mute)}
 :is(a,button):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){table{font-size:13px}td,th{padding:6px 6px}.hide-s{display:none}}
@@ -72,7 +76,7 @@ tr.cut td{border-top:2px solid var(--acc)}
 <div class="tabs" role="group" aria-label="Conference"><button type="button" data-c="East" aria-pressed="true">East</button><button type="button" data-c="West" aria-pressed="false">West</button></div>
 <div class="tw"><table><thead><tr><th class="n">Avg seed</th><th>Team</th><th class="n">Grade</th><th class="n">Now</th><th class="n">Proj</th><th class="hide-s">Seed 1–10</th><th class="n">Div</th><th class="n">Top 6</th><th class="n">Play-in</th><th class="n">Playoffs</th><th class="n">2nd rd</th><th class="n">Conf F</th><th class="n">Finals</th><th class="n">Title</th></tr></thead><tbody id="ft"></tbody></table></div>
 <p class="note" id="ftn"></p></section>
-<section><h2>Biggest games this week</h2><div class="tw"><table><thead><tr><th>Day</th><th>Game</th><th class="n">Home wins</th><th class="n">Spread</th><th class="n">Total</th><th>What's at stake</th></tr></thead><tbody id="big"></tbody></table></div>
+<section><h2>Biggest games this week</h2><div class="tw"><table><thead><tr><th>Day</th><th>Game</th><th class="n">Home wins</th><th>Spread</th><th class="n">Total</th><th>What's at stake</th></tr></thead><tbody id="big"></tbody></table></div>
 <p class="note">How much winning instead of losing moves each team's chance of a top-6 seed (no play-in) and of a top-10 spot (at least the play-in), in percentage points. Ranked by the total swing.</p></section>
 <section><h2>How it works</h2><ul class="note" id="how" style="padding-left:1.2em"></ul></section>
 </div>
@@ -125,9 +129,9 @@ function table(){
 }
 function big(){
  $('big').innerHTML=S.big.map(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-  const st=g.sides.map(s=>`${lg(s.t)}${esc(T[s.t]?.n)}: top 6 ±${Math.round(s.top6*100)}, top 10 ±${Math.round(s.top10*100)}`).join('<br>');
+  const st=g.sides.map(s=>`<span class="stk"><span class="tl">${lg(s.t)}${esc(T[s.t]?.n)}</span><span>top 6 ±${Math.round(s.top6*100)}</span><span>top 10 ±${Math.round(s.top10*100)}</span></span>`).join('');
   const v=half(Math.abs(g.sp));
-  return `<tr><td>${d}</td><td>${lg(g.a)}${esc(T[g.a]?.n)} @ ${lg(g.h)}${esc(T[g.h]?.n)}</td><td class="n">${pc(g.ph)}</td><td class="n">${v===0?'Pick':(T[g.sp>0?g.h:g.a]?.n||'')+' −'+v.toFixed(1)}</td><td class="n">${half(g.tot).toFixed(1)}</td><td class="sw">${st}</td></tr>`}).join('')||'<tr><td colspan="6" class="note">No games this week.</td></tr>';
+  return `<tr><td>${d}</td><td><span class="mx"><span class="tl">${lg(g.a)}${esc(T[g.a]?.n)}</span><span class="at">@</span><span class="tl">${lg(g.h)}${esc(T[g.h]?.n)}</span></span></td><td class="n">${pc(g.ph)}</td><td>${v===0?'Pick':`<span class="spx"><span>${esc(T[g.sp>0?g.h:g.a]?.n||'')}</span><span>−${v.toFixed(1)}</span></span>`}</td><td class="n">${half(g.tot).toFixed(1)}</td><td class="sw">${st}</td></tr>`}).join('')||'<tr><td colspan="6" class="note">No games this week.</td></tr>';
 }
 function how(){
  $('how').innerHTML=[

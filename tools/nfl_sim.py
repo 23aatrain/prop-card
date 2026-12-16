@@ -220,6 +220,9 @@ def spread(h, a, m):
     if abs(m) < .25: return 'Pick'
     fav = h if m > 0 else a; v = half(abs(m)); v = v if v else .5
     return f'{fav} &minus;{v:g}'
+def spread_cell(h, a, m):   # table cell: team lines up on the left, number on the right
+    s = spread(h, a, m)
+    return s if s == 'Pick' else '<span class="spx"><span>{}</span><span>{}</span></span>'.format(*s.split(' '))
 def tot(x): return f'{half(x):g}'
 def pc(x, sm=False):
     x *= 100
@@ -280,11 +283,11 @@ rows = []
 for cf in ('AFC', 'NFC'):
     for i, t in enumerate(CHALK[cf]):
         d = 'bye' if i == 0 else f'{100 * BR["div"][t] / NB:.1f}%'
-        rows.append(f'<tr><td>{nm(TEAMS[t])}</td><td class="n">{cf}</td><td class="n">{i + 1}</td><td class="n">{GR[TEAMS[t]]:.1f}</td>'
+        rows.append(f'<tr><td>{nm(TEAMS[t])}</td><td>{cf}</td><td class="n">{i + 1}</td><td class="n">{GR[TEAMS[t]]:.1f}</td>'
                     + ''.join(f'<td class="n">{bar(v, txt)}</td>' for v, txt in ((BR['div'][t] / NB if i else 1, d),
                       (BR['conf'][t] / NB, f'{100 * BR["conf"][t] / NB:.1f}%'), (BR['sb'][t] / NB, f'{100 * BR["sb"][t] / NB:.1f}%'),
                       (BR['ch'][t] / NB, f'{100 * BR["ch"][t] / NB:.1f}%'))) + '</tr>')
-run_tbl = tbl('run', (18, 7, 7, 8, 15, 15, 15, 15), th('Team', '>Conf.', '>Seed', '>Grade', '>Divisional', '>Conf. game', '>Super Bowl', '>Champion'), ''.join(rows))
+run_tbl = tbl('run', (18, 7, 7, 8, 15, 15, 15, 15), th('Team', 'Conf.', '>Seed', '>Grade', '>Divisional', '>Conf. game', '>Super Bowl', '>Champion'), ''.join(rows))
 
 def full(cf):
     ts = sorted([i for i in range(T) if CONF[i] == cf], key=lambda i: (-M['po'][i], -M['ch'][i], -PW[i]))
@@ -317,8 +320,8 @@ def game_row(first, x):
     w = [f'<span class="sw"><span>{NAME[t]}</span><span class="v">{v:.0f} pts</span></span>' if v >= 2.5 else '<span class="dash">&ndash;</span>' for t, v in x['sw']]   # under 2.5 points is mostly simulation noise
     w += ['<span class="dash">&ndash;</span>'] * (2 - len(w))
     return (f'<tr><td>{first}</td><td>{mx(x)}</td><td><b>{NAME[x["h"] if x["p"] >= .5 else x["a"]]}</b></td><td class="n">{max(x["p"], 1 - x["p"]) * 100:.0f}%</td>'
-            f'<td class="n">{spread(x["h"], x["a"], x["m"])}</td><td class="n">{tot(x["tot"])}</td><td>{w[0]}</td><td>{w[1]}</td></tr>')
-gh = lambda a: th(a, 'Game', 'Pick', '>Chance', '>Spread', '>Total', 'Biggest swing', '2nd swing')
+            f'<td>{spread_cell(x["h"], x["a"], x["m"])}</td><td class="n">{tot(x["tot"])}</td><td>{w[0]}</td><td>{w[1]}</td></tr>')
+gh = lambda a: th(a, 'Game', 'Pick', '>Chance', 'Spread', '>Total', 'Biggest swing', '2nd swing')
 picks = tbl('gmt', GW, gh('Day'), ''.join(game_row(fmtd(x['date']), x) for x in LG if x['week'] == CW))
 bigr = tbl('gmt', GW, gh('Week'), ''.join(game_row(f'Week {x["week"]}', x) for _, x in big[:12]))
 

@@ -61,6 +61,11 @@ table.stack td::before{content:attr(data-l);font-family:var(--cond);font-size:11
 table.stack td.t{grid-column:1/-1;font-size:17px} table.stack td.t::before{display:none}
 table.stack td.w{grid-column:1/-1}
 table.stack td.n>div{justify-content:flex-start!important}
+/* Bet history (Dec 15 2026, Aidan: every week the same): fixed column widths, and cards or table decided by screen width, not by what's in the week. */
+table.hist:not(.stack){table-layout:fixed}
+table.hist:not(.stack) td{white-space:normal;overflow-wrap:break-word}
+table.hist:not(.stack) td.n{white-space:nowrap} table.hist:not(.stack) td.wr{white-space:normal}
+table.stack colgroup{display:none}
 td.n,th.n{text-align:right}
 .up{color:var(--good)} .down{color:var(--bad)}
 .gr{display:inline-block;min-width:26px;text-align:center;font-family:var(--cond);font-weight:700;border-radius:6px;padding:0 6px;background:var(--chip)}
@@ -131,7 +136,9 @@ const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
 const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
 
 // ---------- sortable table ----------
-function table(el, cols, rows, sortKey, desc){
+function table(el, cols, rows, sortKey, desc, hist){   // hist = {w: column widths in %, min: narrowest table before it turns into cards}
+  if (hist){ el.classList.add('hist'); el._min = hist.min; }
+  const cg = hist ? `<colgroup>${cols.map(c=>`<col style="width:${hist.w[c.k]}%">`).join('')}</colgroup>` : '';
   let key = sortKey, d = desc;
   const box = el.parentElement;
   let bar = box.previousElementSibling && box.previousElementSibling.classList.contains('sortbar') ? box.previousElementSibling : null;
@@ -143,7 +150,7 @@ function table(el, cols, rows, sortKey, desc){
   const draw = () => {
     const sorted = [...rows].sort((a,b) => { const x = a[key], y = b[key]; const nx = num(x), ny = num(y);
       const c = (nx != null && ny != null) ? nx - ny : String(x).localeCompare(String(y)); return d ? -c : c; });
-    el.innerHTML = `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
+    el.innerHTML = cg + `<thead><tr>${cols.map(c=>`<th data-k="${c.k}" class="${c.n?'n':''} ${c.k===key?'sorted':''}">${esc(c.h)}${c.k===key?(d?' ▾':' ▴'):''}</th>`).join('')}</tr></thead>
       <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?'n':''}${c.t?' t':''}${c.w?' w':''}" data-l="${esc(c.h)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
     el.querySelectorAll('th[data-k]').forEach(th => th.onclick = () => { const k = th.dataset.k; if (k === key) d = !d; else { key = k; d = cols.find(c=>c.k===k).n ? true : false; } draw(); });
     sel.value = key; rev.textContent = d ? '▾ High first' : '▴ Low first';
@@ -156,7 +163,7 @@ function table(el, cols, rows, sortKey, desc){
 function fit(el){
   if (!el.offsetParent) return;
   el.classList.remove('stack');
-  const stack = el.scrollWidth > el.parentElement.clientWidth + 1;
+  const stack = el._min ? el.parentElement.clientWidth < el._min : el.scrollWidth > el.parentElement.clientWidth + 1;
   el.classList.toggle('stack', stack);
   el.parentElement.previousElementSibling.classList.toggle('on', stack);
 }
@@ -368,7 +375,7 @@ function drawMine(){
     const rc = record(gr,'result'), u = rows.reduce((s,r)=>s+(num(r.pl)||0),0)/50;
     det.querySelector('summary').innerHTML = `<span class="wkn">Week ${w}</span><span class="wks">${rc.w}-${rc.l}${rc.p?'-'+rc.p:''} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${sgn(u.toFixed(2))}u</span>`;
     const tb = det.querySelector('table');
-    table(tb, cols, rows, 'when', true);
+    table(tb, cols, rows, 'when', true, { w: { when: 14.5, bet: 44.5, type: 11, stake: 7, to_win: 7, result: 7.5, pl: 8.5 }, min: 880 });
     det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
   });
 }

@@ -49,6 +49,9 @@ tr.cut td{border-top:2px solid var(--acc)}
 .bar{display:inline-block;width:40px;height:6px;margin-right:6px;vertical-align:middle;border-radius:3px;background:linear-gradient(90deg,var(--acc) calc(var(--v)*1%),var(--line) 0)}
 .sdist{display:inline-flex;gap:1px;vertical-align:middle}.sdist i{width:7px;height:16px;border-radius:1px;background:var(--acc)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}.tabs button{font:600 14px Barlow,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{border-color:var(--acc);color:var(--acc)}
+.mx{display:grid;grid-template-columns:132px 20px auto;align-items:center}.mx .at{color:var(--mute)}
+.tl{display:flex;align-items:center;gap:5px}.tl .lg{margin:0}
+.stk{display:grid;grid-template-columns:132px auto;align-items:center;padding:1px 0}
 .sw{font-size:13px;color:var(--mute)}
 :is(a,button):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(max-width:600px){table{font-size:13px}td,th{padding:6px 6px}.hide-s{display:none}}
@@ -116,8 +119,8 @@ function table(){
 }
 function big(){
  $('big').innerHTML=S.big.map(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
-  const st=g.sides.map(s=>`${lg(s.t)}${nm(s.t)}: playoffs ±${Math.round(s.po*100)}`).join('<br>');
-  return `<tr><td>${d}</td><td>${lg(g.a)}${nm(g.a)} @ ${lg(g.h)}${nm(g.h)}</td><td class="n">${pc(g.ph)}</td><td class="sw">${st}</td></tr>`}).join('')||'<tr><td colspan="4" class="note">No close-to-the-line games this week.</td></tr>';
+  const st=g.sides.map(s=>`<span class="stk"><span class="tl">${lg(s.t)}${nm(s.t)}</span><span>playoffs ±${Math.round(s.po*100)}</span></span>`).join('');
+  return `<tr><td>${d}</td><td><span class="mx"><span class="tl">${lg(g.a)}${nm(g.a)}</span><span class="at">@</span><span class="tl">${lg(g.h)}${nm(g.h)}</span></span></td><td class="n">${pc(g.ph)}</td><td class="sw">${st}</td></tr>`}).join('')||'<tr><td colspan="4" class="note">No close-to-the-line games this week.</td></tr>';
 }
 function how(){
  $('how').innerHTML=[

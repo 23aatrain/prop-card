@@ -118,7 +118,7 @@ details.sec:not([open])>summary h3::before{transform:rotate(-90deg)} details.sec
 .px:hover{background:var(--chip)} .px:focus-visible{outline:2px solid var(--accent)}
 .px.bestpx{color:var(--good);font-weight:700}
 .px.betterln{box-shadow:inset 0 0 0 1px var(--good)}
-td.c{text-align:center}
+td.c,th.c{text-align:center}
 .legend{font-size:13px;color:var(--muted);margin:0}
 .mu{width:100%;border-collapse:collapse;margin:6px 0;font-size:13.5px}
 .mu th,.mu td{padding:4px 6px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
@@ -133,7 +133,7 @@ td.c{text-align:center}
 .model .mt thead th{border-top:0;font-family:var(--cond);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .model .mt th:first-child{text-align:left;font-weight:700;color:var(--fg)} .model .mt thead th:first-child{color:var(--muted)}
 .model .mt td{color:var(--muted)} .model .mt td.mt-m{color:var(--accent);font-weight:700} .model .mt td.mt-now{color:var(--fg);font-weight:700}
-.model .mt-tt{margin-top:10px} .model .mt-tt td:last-child{text-align:left}
+.model .mt-tt{margin-top:10px} .model .mt-tt th:last-child,.model .mt-tt td:last-child{text-align:left}
 .mt-leans{display:grid;gap:6px}
 .mt-lean{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
 .mt-lean .mt-k{font-family:var(--cond);font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);min-width:48px}

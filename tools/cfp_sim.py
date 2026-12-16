@@ -185,10 +185,10 @@ for a, b in ((wq[0], wq[1]), (wq[2], wq[3])):
 a, b = ws; p = P(a, b, None, 3); ch = fav(a, b, None, 3)
 cols[3].append(f'<div class="gm fin"><div class="gl">Title game{(" · " + E(BG["title"])) if BG.get("title") else ""}</div>{chip(inv[a], a, f"{p*100:.0f}%", ch == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", ch == b)}{lnrow(a, b)}<div class="champ">Projected champion<br><b>{E(ch)}</b> · wins it all {run[ch][3]}%</div></div>')
 bracket = '<div class="bk">' + ''.join(f'<div class="col">{"".join(c)}</div>' for c in cols) + '</div>'
-runrows = ''.join(f'<tr><td class="n">{i}</td><td>{E(t)}</td><td class="n">{gr(t)}</td>' + ''.join(f'<td class="n"><span class="bar" style="--v:{v}"></span>{"bye" if (k == 0 and i <= 4) else f"{v:.1f}%"}</td>' for k, v in enumerate(run[t])) + '</tr>' for i, t in S.items())
+runrows = ''.join(f'<tr><td class="n">{i}</td><td>{E(t)}</td><td class="n">{gr(t)}</td>' + ''.join(f'<td class="n"><span class="bar" style="--v:{v}"></span><span class="v">{"bye" if (k == 0 and i <= 4) else f"{v:.1f}%"}</span></td>' for k, v in enumerate(run[t])) + '</tr>' for i, t in S.items())
 pc = lambda t, k: 100 * cnt[t][k] / N
 teams = sorted([t for t in cnt if pc(t, 'make playoff') >= 1], key=lambda t: (-pc(t, 'make playoff'), -pc(t, 'champion')))
-fullrows = ''.join(f'<tr><td>{E(t)}</td><td class="n">{RK[t] if RK[t] <= 25 else ""}</td><td class="n">{gr(t)}</td><td class="n">{pc(t,"conf champ"):.0f}%</td><td class="n"><span class="bar" style="--v:{pc(t,"make playoff"):.1f}"></span>{pc(t,"make playoff"):.1f}%</td><td class="n">{pc(t,"bye"):.0f}%</td><td class="n">{pc(t,"semifinal"):.1f}%</td><td class="n">{pc(t,"title game"):.1f}%</td><td class="n b">{pc(t,"champion"):.1f}%</td></tr>' for t in teams)
+fullrows = ''.join(f'<tr><td>{E(t)}</td><td class="n">{RK[t] if RK[t] <= 25 else ""}</td><td class="n">{gr(t)}</td><td class="n">{pc(t,"conf champ"):.0f}%</td><td class="n"><span class="bar" style="--v:{pc(t,"make playoff"):.1f}"></span><span class="v">{pc(t,"make playoff"):.1f}%</span></td><td class="n">{pc(t,"bye"):.0f}%</td><td class="n">{pc(t,"semifinal"):.1f}%</td><td class="n">{pc(t,"title game"):.1f}%</td><td class="n b">{pc(t,"champion"):.1f}%</td></tr>' for t in teams)
 cc = []
 for c, (a, b) in part.items():
     p = ph(a, b, True); cc.append((c, a, b, champ.get(c, a if p >= .5 else b), round(100 * max(p, 1 - p))))

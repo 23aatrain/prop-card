@@ -36,7 +36,7 @@ jobs:
             git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" cbb-alerts-data || echo "state save failed"
             cd "$GITHUB_WORKSPACE"
           }
-          curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
+          curl -sfL --retry 5 --retry-all-errors "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
           end=$((SECONDS + 345*60))
           while [ $SECONDS -lt $end ]; do
             # pick up today's edges, the analyst lists and any script change pushed while this run is going

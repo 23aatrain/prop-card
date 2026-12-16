@@ -344,8 +344,10 @@ def main(sp, op):
     ML = [m for m in ML if m.get('start') and datetime.fromisoformat(m['start']) > now]
     try: finals_alerts(state, now, hook)
     except Exception as e: print('finals check failed', repr(e))
-    try: injury_alerts(state, now, hook)
+    try: injury_alerts(state, now, hook, ML)
     except Exception as e: print('injury check failed', repr(e))
+    try: injury_watch(state, now, ML)
+    except Exception as e: print('injury watch failed', repr(e))
     if not ML:
         try: totals_alerts(state, now, hook, today, None, None)
         except Exception as e: print('totals check failed', repr(e))
@@ -682,7 +684,88 @@ def parse_covers(page):
     return out
 
 
-def injury_alerts(state, now, hook):
+def covers_page():
+    req = urllib.request.Request(COVERS_INJ, headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
+    with urllib.request.urlopen(req, timeout=40) as r: return parse_covers(r.read().decode('utf-8', 'replace'))
+
+
+# INJURY-ADJUSTED SPREAD (Aidan, Dec 16 2026: "factor in the effect of particular players missing ... by using their GmSc"; then yes to
+# showing it on injury alerts, tracking it on paper, and checking every game before tip for Potential bets). PAPER ONLY: it never moves the
+# model's line, a bet or a stake. A regular's share = his average Game Score x the part of the team's games he has played in, over the
+# same sum for the whole rotation. Out and Doubtful count; Questionable is shown but not counted.
+# Backtest Dec 16 2026 (25,890 games, 2021-22 on, players who actually sat): 9.1 points per 100% of a team's Game Score (walk-forward miss
+# 9.13 -> 9.07 in games with a regular out). Backing the healthier team at a 20%+ gap went 1055-851 (55.4%) against the close, but that
+# assumes knowing who would sit; using only who missed the last game it was 835-750 (52.7%), about break-even. No effect found on totals.
+INJ_PTS, INJ_GAP = 9.1, 0.20
+
+
+def out_share(R, listed):
+    """(share of the team's Game Score that is Out/Doubtful, [regulars listed Out, Doubtful or Questionable])."""
+    P = (R.get('start') or []) + (R.get('bench') or []); G = max([R.get('gp') or 0] + [p.get('gp', 0) for p in P]) or 1
+    val = lambda p: max(p.get('gsc') or 0, 0) * p.get('gp', 0) / G
+    tot = sum(val(p) for p in P) or 1; share, who = 0.0, []
+    for p in P:
+        if p.get('gp', 0) < 3 or p.get('mpg', 0) < 20: continue
+        hit = next((x for x in listed if x[0] == person(p['n'])), None)
+        if not hit or hit[1] == 'Probable': continue
+        sh = val(p) / tot; who.append(dict(n=p['n'], st=hit[1], why=hit[2].lower(), sh=round(sh, 3)))
+        if hit[1] in ('Out', 'Doubtful'): share += sh
+    return share, who
+
+
+def injury_watch(state, now, ML):
+    """Every game still to tip today, not only the card's. Writes state['injury_watch']: 'games' (a regular listed) for Potential bets,
+    and 'paper' (a 20%+ Game Score gap: the healthier team, at the consensus spread when the gap was first seen), graded when final."""
+    W = state.setdefault('injury_watch', {}); paper = W.setdefault('paper', [])
+    today = now.astimezone(ET).strftime('%Y-%m-%d')
+    Tm = lambda g: (lambda T: (T.get(g.get('home_team_id')), T.get(g.get('away_team_id'))))({t['id']: t for t in g.get('teams') or []})
+    for day in sorted({b['date'] for b in paper if not b.get('result')} - {today}) + [today]:   # grade
+        mine = [b for b in paper if b['date'] == day and not b.get('result')]
+        if not mine or day < (now.astimezone(ET) - timedelta(days=5)).strftime('%Y-%m-%d'): continue
+        G = {g['id']: g for g in get(AN_BOARD.format(day.replace('-', ''))).get('games') or []}
+        for b in mine:
+            g = G.get(b['gid']) or {}; bx = g.get('boxscore') or {}; hp, ap = bx.get('total_home_points'), bx.get('total_away_points')
+            if g.get('status') != 'complete' or hp is None or ap is None: continue
+            m = (hp - ap) if b['an_home'] else (ap - hp); grade = lambda l: 'Win' if m + l > 0 else 'Loss' if m + l < 0 else 'Push'
+            b['margin'] = m; b['result'] = grade(b['line'])
+            if b.get('close') is not None: b['result_close'] = grade(b['close']); b['clv'] = round(b['line'] - b['close'], 1)
+    left = [m for m in ML if m['date'] == today]
+    if not left:
+        W['games'] = []; return
+    board = [g for g in get(AN_LINES.format(today.replace('-', ''))).get('games') or [] if g.get('status') == 'scheduled' and all(Tm(g))]
+    for b in paper:   # the last spread seen before tip is the close
+        g = next((g for g in board if g['id'] == b['gid']), None); v = spread(g, 15, 'home' if b['an_home'] else 'away') if g and not b.get('result') else None
+        if v: b['close'] = v[0]
+    if now.timestamp() - W.get('at', 0) < INJ_EVERY * 60: W['games'] = [x for x in W.get('games') or [] if x.get('start', '') > now.isoformat()]; return
+    inj = covers_page()
+    if not inj: raise ValueError('no teams read from the injury page')
+    rot = json.load(open(os.path.join(ROOT, 'cbb-data', 'rotations.json'), encoding='utf-8'))['teams']
+    rows, unread, n = [], [], 0
+    for m in left:
+        g = next((g for g in board if (team_is(Tm(g)[0], m['home']) and team_is(Tm(g)[1], m['away'])) or (team_is(Tm(g)[0], m['away']) and team_is(Tm(g)[1], m['home']))), None)
+        if not g: continue
+        n += 1; h, a = Tm(g); flip = not team_is(h, m['home'])
+        if flip: h, a = a, h
+        lh, la = inj.get(norm(h.get('full_name'))), inj.get(norm(a.get('full_name')))
+        if lh is None or la is None or m['home'] not in rot or m['away'] not in rot: unread.append(f"{m['away']} @ {m['home']}"); continue
+        (sh, wh), (sa, wa) = out_share(rot[m['home']], lh), out_share(rot[m['away']], la)
+        if not wh and not wa: continue
+        v = spread(g, 15, 'away' if flip else 'home'); cur = v[0] if v else None; model = -float(m['model_margin'])
+        start = datetime.fromisoformat(m['start']).astimezone(timezone.utc).isoformat()
+        x = dict(date=today, start=start, away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), away_out=wa, home_out=wh, away_share=round(sa, 3), home_share=round(sh, 3),
+                 model=round(model, 1), adj=round(model - INJ_PTS * (sa - sh), 1), cur=cur, play=None)
+        gap = sa - sh   # positive: the home team is the healthier one
+        if abs(gap) >= INJ_GAP and cur is not None:
+            x['play'] = m['home'] if gap > 0 else m['away']
+            if not any(b['gid'] == g['id'] for b in paper):
+                paper.append(dict(gid=g['id'], date=today, start=start, away=m['away'], home=m['home'], neutral=x['neutral'], side=x['play'], an_home=(gap > 0) != flip,
+                                  line=cur if gap > 0 else -cur, close=cur if gap > 0 else -cur, gap=round(abs(gap), 3), away_out=wa, home_out=wh, seen=now.isoformat()))
+        rows.append(x)
+    W.update(games=sorted(rows, key=lambda x: x['start']), at=int(now.timestamp()), checked=n, unread=unread)
+    print(f'injury watch: {n} games checked; {len(rows)} with a regular listed; {len(unread)} unread; {len(paper)} paper plays')
+
+
+def injury_alerts(state, now, hook, ML=()):
     req = urllib.request.Request(CARD_FEED + '&t=' + str(int(time.time())), headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
     with urllib.request.urlopen(req, timeout=40) as r: rows = list(csv.reader(io.StringIO(r.read().decode('utf-8'))))
     if not rows: return
@@ -705,17 +788,15 @@ def injury_alerts(state, now, hook):
     if not due: return
     inj, rot = {}, json.load(open(os.path.join(ROOT, 'cbb-data', 'rotations.json'), encoding='utf-8'))
     rot = rot.get('teams', rot)
-    try:
-        req = urllib.request.Request(COVERS_INJ, headers={'User-Agent': 'Mozilla/5.0 (cbb-alerts)'})
-        with urllib.request.urlopen(req, timeout=40) as r: inj = parse_covers(r.read().decode('utf-8', 'replace'))
+    try: inj = covers_page()
     except Exception as e: print('injury page failed', repr(e))
     sent = 0
     for key, (g, h, a, on, left) in due.items():
-        s = st.setdefault(key, {'told': []}); s['at'] = int(now.timestamp()); lines, fresh, unchecked = [], [], []
+        s = st.setdefault(key, {'told': []}); s['at'] = int(now.timestamp()); lines, fresh, unchecked = [], [], []; shares = {}
         for t in (a, h):
             ours = next((n for n in rot if team_is(t, n)), None); listed = inj.get(norm(t.get('full_name')))
             if listed is None or not ours: unchecked.append(t.get('location')); continue
-            R = rot[ours]
+            R = rot[ours]; shares[ours] = out_share(R, listed)[0]
             for p in (R.get('start') or []) + (R.get('bench') or []):
                 if p.get('gp', 0) < 3 or p.get('mpg', 0) < 20: continue
                 hit = next((x for x in listed if x[0] == person(p['n'])), None)
@@ -726,9 +807,16 @@ def injury_alerts(state, now, hook):
                 if hit[1] in ('Out', 'Doubtful') and tag not in s['told']: fresh.append(tag)
         mine = '; '.join(f"{b['bet']} ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)})" for b in on)
         head = f"{a.get('location')} @ {h.get('location')}, tips in {left:.0f} min"
+        # paper only: the model's spread moved by each team's missing Game Score share
+        ml = next((m for m in ML if m['home'] in shares and m['away'] in shares and m['home'] != m['away']), None); adj_txt = ''
+        if ml:
+            mh = -float(ml['model_margin']); ad = mh - INJ_PTS * (shares[ml['away']] - shares[ml['home']])
+            L = lambda v: 'PK' if abs(v) < .05 else f'{v:+.1f}'
+            adj_txt = (f"\nInjury-adjusted spread (paper only): {ml['home']} {L(mh)} -> {L(ad)}. Game Score out: "
+                       f"{ml['away']} {shares[ml['away']]:.0%}, {ml['home']} {shares[ml['home']]:.0%}. No adjustment for totals.")
         if fresh:
             text = (f"**🚑 INJURY CHECK: {head}**\nYour bet: **{mine}**\n" + '\n'.join(lines)
-                    + f"\nNot in the model's line. Source: <{COVERS_INJ}>")
+                    + adj_txt + f"\nNot in the model's line. Source: <{COVERS_INJ}>")
             if post(hook, text): s['told'] += fresh; sent += 1
         # say so once when the check could not be done, so silence always means nobody was listed
         if unchecked and not s.get('warned') and left <= 45:

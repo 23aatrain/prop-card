@@ -157,12 +157,10 @@ PIT,Asante Samuel Jr.,CB,75,current,noneN,0.23,0.03,0.55,-0.2
 PIT,Jamel Dean,CB,88,current,noneL,1.0,0.93,0.79,0.1
 PIT,Michael Pittman,WR,81,current,noneL,0.47,0.93,0.23,0.11
 PIT,Daylen Everette,CB,74,current,noneL,1.0,0.93,0.56,0.12
-SEA,Abraham Lucas,OL,84,current,noneN,0.81,0.03,0.65,-0.38
-SEA,Jarran Reed,DL,78,current,noneN,0.45,0.03,0.33,-0.14
 SEA,Anthony Bradford,OL,72,current,roster_out,0.92,0.0,0.42,-0.12
 SEA,Josh Jones,OL,73,current,noneL,1.0,0.93,0.55,0.11
-SEA,Zach Charbonnet,RB,83,current,noneL,0.65,0.93,0.34,0.15
-SEA,Quenton Nelson,OL,95,current,noneL,0.95,0.93,0.25,0.57
+SEA,Zach Charbonnet,RB,83,current,listedL,0.65,0.97,0.34,0.17
+SEA,Quenton Nelson,OL,95,current,listedL,0.95,0.97,0.25,0.61
 SF,Colton McKivitz,OL,86,current,roster_out,0.82,0.0,0.66,-0.44
 SF,Malik Mustapha,S,78,current,roster_out,0.58,0.0,0.55,-0.24
 SF,Deebo Samuel Sr.,WR,80,current,listedL,0.58,0.97,0.36,0.1

@@ -34,6 +34,13 @@ select,input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius
 .grd{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-size:26px;color:#ffd7b8}
 .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-width:190px;padding:0 6px}
 .mid .lab{font-size:13px;color:#b7c6dc}
+.site{border:0;margin:4px 0;padding:0;width:100%;max-width:330px}.site legend{font-size:13px;color:#b7c6dc;margin:0 auto 5px;padding:0}
+.site div{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:12px;background:#0c0d1c;border:1px solid #3a3d6b}
+.site label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:50px;padding:6px 8px;border-radius:9px;cursor:pointer;color:#c9d0e2;font-size:14px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.site label small{font-size:12px;font-weight:500;color:#aab2c8;margin-top:2px}
+.site input{position:absolute;opacity:0;inset:0;width:100%;height:100%;min-height:0;margin:0;cursor:pointer}
+.site label:has(:checked){background:#ff8a3d;color:#14110d}.site label:has(:checked) small{color:#2b1a0c}
+.site label:has(:focus-visible){outline:3px solid #fff;outline-offset:1px}
 .chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.chk input{width:22px;min-height:22px}
 .lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px;flex:none}.grd .lg{width:40px;height:40px;margin-right:10px;background:#fff;border-radius:50%;padding:4px}
 .edge{font-size:15px;color:#fff;min-height:1.5em}
@@ -205,7 +212,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <div class="board" aria-label="Matchup scoreboard">
  <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
  <div class="mid"><div class="lab" id="favlab">Model line</div><div class="big" id="line">–</div><div class="lab" id="totl"></div>
-   <label class="chk"><input type="checkbox" id="neu"> Neutral site</label>
+   <fieldset class="site"><legend>Where is the game?</legend><div><label><input type="radio" name="gsite" id="athome"><span id="athomet">Home game</span><small id="athomes"></small></label><label><input type="radio" name="gsite" id="neu"><span>Neutral site</span><small>no home edge</small></label></div></fieldset>
    <label class="lab" for="book">Your book's line on the home team</label><input id="book" inputmode="decimal" placeholder="e.g. -6.5" style="max-width:160px;text-align:center">
    <div class="edge" id="edge"></div></div>
  <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
@@ -415,18 +422,21 @@ const opts=names.map(n=>`<option>${esc(n)}</option>`).join('');
 const hm=document.getElementById('hm'),aw=document.getElementById('aw'),neu=document.getElementById('neu'),book=document.getElementById('book');
 hm.innerHTML=opts;aw.innerHTML=opts;hm.value='Houston';aw.value='Illinois';neu.checked=true;
 function calc(){const h=byT[hm.value],a=byT[aw.value];if(!h||!a)return;
+ document.getElementById('athomet').textContent='At '+h.t;document.getElementById('athomes').textContent=`home edge +${H.toFixed(1)}`;
+ document.querySelector('label[for=aw]').textContent=neu.checked?'Team 1':'Away';document.querySelector('label[for=hm]').textContent=neu.checked?'Team 2':'Home';
+ document.querySelector('label[for=book]').textContent=`Your book's line on ${h.t}`;
  const adv=neu.checked?0:H, m=h.g-a.g+adv, line=-Math.round(m*2)/2;
  const poss=h.p+a.p-avgP, tot=poss*((h.o+a.d-avgO)+(a.o+h.d-avgO))/100;
  document.getElementById('hg').innerHTML=lg(h.t)+'Grade '+h.g;document.getElementById('ag').innerHTML=lg(a.t)+'Grade '+a.g;
  const fav=line<0?h.t:line>0?a.t:'Pick';
  document.getElementById('line').textContent=line===0?'PK':'−'+Math.abs(line);
  document.getElementById('favlab').textContent=line===0?'Model line':fav+' by';
- document.getElementById('totl').textContent='Model total '+(Math.round(tot*2)/2).toFixed(1)+' · home line '+ln(line);
+ document.getElementById('totl').textContent='Model total '+(Math.round(tot*2)/2).toFixed(1)+' · '+h.t+' line '+ln(line);
  const b=parseFloat(String(book.value).replace('−','-'));const e=document.getElementById('edge');
  if(isNaN(b)){e.textContent='';return}
  const diff=b-line, side=diff>0?h.t:a.t, amt=Math.abs(diff);
  e.innerHTML=amt<0.5?'No edge':`Edge: <b style="color:${amt>=4?'#ffb07a':'#fff'}">${amt.toFixed(1)} pts on ${esc(side)}</b>${amt>=4?' — meets the 4+ rule':' — under 4, pass'}`}
-[hm,aw,neu,book].forEach(el=>el.addEventListener('input',calc));calc();
+[hm,aw,neu,document.getElementById('athome'),book].forEach(el=>el.addEventListener('input',calc));calc();
 // ONLY PROFITABLE BETS (Aidan, Dec 2 2026: "Only tell me to bet what you think is profitable"): every unit, first or second, must pass the
 // test at today's best number: 7+ points from the model at any price (7+ went 199-143, 58.2%, against the close over six seasons), or 4+ at
 // the opener's number or better with a price better than -115 (the opener backtest). 5-7 points at a moved number (52.8% against the close)

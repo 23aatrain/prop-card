@@ -195,7 +195,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 // Missing regulars (v12, Dec 4 2026): names come from cbb-data/model_lines.json, which the morning run pushes, so Future edges can name them.
 (async()=>{try{const L=await (await fetch('cbb-data/model_lines.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();window.__ML=Object.fromEntries((L||[]).map(m=>[m.away+'|'+m.home,m]))}catch(_){}})();
 </script>
-<script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
+<script src="team-pop.js"></script><script src="site-nav.js"></script><script>window.GH=1</script><script src="experts.js"></script>
 <header class="band top"><div class="wrap">
 <div class="eyebrow" id="peyebrow">College basketball · Team grades</div>
 <h1 id="ptitle">CBB Team Grades</h1>

@@ -1511,6 +1511,24 @@
    "first_seen": "2026-11-27T12:00:00Z",
    "out_since": "2026-11-27",
    "note": "Old news: ruled out of the Nov 28 finale (undisclosed injury), portal plan reported Dec 8; previews Dec 16 say he misses the bowl"
+  },
+  {
+   "team": "Cincinnati",
+   "player": "Gi'Bran Payne",
+   "reason": "injury",
+   "source": "https://www.heartlandcollegesports.com/2026/12/16/cincinnati-vs-alabama-prediction-odds-gasparilla-bowl-2026/",
+   "first_seen": "2026-11-18T12:00:00Z",
+   "out_since": "2026-11-21",
+   "note": "Missed the last two regular-season games; a Dec 16 preview says he won't play in the bowl. out_since = first game missed."
+  },
+  {
+   "team": "Oregon",
+   "player": "D'Antre Robinson",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/one-injury-impacting-oregon-ducks-161344763.html",
+   "first_seen": "2026-11-29T00:30:00Z",
+   "out_since": "2026-11-28",
+   "note": "Hurt against Washington, surgery reported Dec 12; expected to be sidelined for the Alamo Bowl (Dec 13), not confirmed by the team."
   }
  ]
 }

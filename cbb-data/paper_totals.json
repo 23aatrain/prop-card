@@ -13,7 +13,7 @@
 "p": 1,
 "units": 5.4
 },
-"open": 4,
+"open": 5,
 "clv_n": 19,
 "clv_avg": 1.76,
 "clv_beat": 15,
@@ -536,7 +536,29 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-17|Manhattan|Wagner",
+"date": "2026-12-17",
+"start": "2026-12-18T00:00Z",
+"away": "Manhattan",
+"home": "Wagner",
+"neutral": false,
+"an_id": 301818,
+"side": "Over",
+"line": 136.5,
+"model_total": 140.7,
+"base_total": 137.8,
+"edge": 4.2,
+"model": "v2",
+"cons_at_log": 136.5,
+"logged": "2026-12-16T22:22:17.301331+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-16T09:17:01.394442+00:00"
+"updated": "2026-12-16T22:22:17.301331+00:00"
 }

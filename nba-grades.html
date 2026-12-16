@@ -112,12 +112,13 @@ html[data-view=bets] #slate{padding-top:8px}
 </div></header>
 
 <section class="band" id="slate"><div class="wrap">
-<h2>Upcoming games: model lines</h2>
+<h2>Upcoming graded bets</h2>
+<p class="mut">Only games with a graded bet that haven't started yet.</p>
 <p class="mut">The model's spread, total and win chance for each game, adjusted for who's on ESPN's injury report (each missing regular valued with his NBA 2K rating). For information only: the sportsbooks' lines still beat it (see How it works), so it isn't a bet signal.</p>
 <p class="mut" id="injsrc"></p>
 <div id="ub"></div>
 <p><button id="more" type="button">Show the next 10 days</button></p>
-<h2 style="margin-top:26px">Graded bets</h2>
+<h2 style="margin-top:26px">Graded bet record</h2>
 <p class="mut" id="grnote"></p>
 <div class="rec" id="rec"></div>
 <div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Grade</th><th class="r">Logged at</th><th class="r">Close</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="bl"></tbody></table></div>
@@ -185,14 +186,15 @@ function board(){
 }
 // Dec 15 2026 (Aidan): a game leaves Potential bets once it has started (scheduled start passed, or live in the last update).
 // Checked every 20 seconds so an open page drops it too. Its logged bets stay in the record below.
-const notStarted=g=>!g.live&&new Date(g.t).getTime()>Date.now();
-let SLATE_N=-1;setInterval(()=>{if(D&&SLATE_N>=0&&D.up.filter(notStarted).length!==SLATE_N)renderSlate()},20000);
+// Only games with a graded bet (A or B) are listed (Aidan, same day).
+const openBet=g=>!g.live&&new Date(g.t).getTime()>Date.now()&&(g.bets||[]).some(b=>b.g);
+let SLATE_N=-1;setInterval(()=>{if(D&&SLATE_N>=0&&D.up.filter(openBet).length!==SLATE_N)renderSlate()},20000);
 function renderSlate(){
- SLATE_N=D.up.filter(notStarted).length;
+ SLATE_N=D.up.filter(openBet).length;
  const now=Date.now(),lim=now+showDays*864e5;const by={};
- D.up.filter(g=>notStarted(g)&&new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
+ D.up.filter(g=>openBet(g)&&new Date(g.t)<lim).forEach(g=>{const d=new Date(g.t).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'});(by[d]=by[d]||[]).push(g)});
  const ks=Object.keys(by);
- $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):'<p class="mut">No games in the next few days.</p>';
+ $('ub').innerHTML=ks.length?ks.map(d=>`<div class="day">${d}</div><div class="games">${by[d].map(card).join('')}</div>`).join(''):`<p class="mut">No graded bets in the next ${showDays} days. Games show up here once they earn a grade.</p>`;
  if(window.fillBestLines)fillBestLines('nba',D,byT);
 }
 function card(g){

@@ -1413,6 +1413,46 @@
    "first_seen": "2026-08-26T12:00:00Z",
    "out_since": "2026-08-26",
    "note": "Torn ACL in preseason practice; listed out for the bowl Dec 15"
+  },
+  {
+   "team": "Louisiana",
+   "player": "Brent Gordon Jr.",
+   "reason": "transfer portal",
+   "source": "https://www.vegasodds.com/ncaaf/picks/new-orleans-bowl/",
+   "first_seen": "2026-12-08T23:45:00Z",
+   "note": "CB; portal plan first reported Dec 8 (The Advocate); VegasOdds Dec 15 lists him among those out for the New Orleans Bowl; no team statement found"
+  },
+  {
+   "team": "Louisiana",
+   "player": "Caden Jensen",
+   "reason": "transfer portal",
+   "source": "https://www.vegasodds.com/ncaaf/picks/new-orleans-bowl/",
+   "first_seen": "2026-12-08T23:45:00Z",
+   "note": "TE; The Advocate's Dec 8 report mentioned a junior tight end leaving, named Dec 9; VegasOdds Dec 15 lists him among those out for the New Orleans Bowl; no team statement found"
+  },
+  {
+   "team": "Louisiana",
+   "player": "Ashton Wright",
+   "reason": "transfer portal",
+   "source": "https://www.vegasodds.com/ncaaf/picks/new-orleans-bowl/",
+   "first_seen": "2026-12-08T23:45:00Z",
+   "note": "DL; portal plan first reported Dec 8 (The Advocate); VegasOdds Dec 15 lists him among those out for the New Orleans Bowl; no team statement found"
+  },
+  {
+   "team": "James Madison",
+   "player": "Michael Scott",
+   "reason": "transfer portal",
+   "source": "https://www.rotowire.com/cfootball/headlines/michael-scott-news-no-longer-with-program-242846",
+   "first_seen": "2026-12-10T18:54:25Z",
+   "note": "WR/KR; no longer with the program (Daily News-Record via RotoWire, Dec 10); time is On3's Dec 10 report"
+  },
+  {
+   "team": "SMU",
+   "player": "Kendrick Raphael",
+   "reason": "transfer portal",
+   "source": "https://lufkindailynews.com/news_reuters/state/old-el-paso-sun-bowl-opt-outs-whos-in-whos-out-for-smu-vs-ucla/article_c4ea8d6e-592c-5198-a450-47d48c2bfd18.html",
+   "first_seen": "2026-12-11T18:18:25Z",
+   "note": "Leading rusher; portal plan first reported Dec 11 (On3/ESPN); El Paso Times Dec 15: widely expected to miss the Sun Bowl; SMU has not confirmed"
   }
  ]
 }

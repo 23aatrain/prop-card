@@ -14,11 +14,15 @@ road game by its first-half minus second-half points (normal games run +6.7, fli
                                                  before the next pass (0 = nothing on soon, stop)
   python3 tools/nba_halves.py --test             offline checks
 
+Backtest on real lines, 2024-25 to Dec 15 2026 (tools/nba_halves_hist.py): books move 1H lines 5.6 pts for the basket, results 4.6 +/-0.9;
+pregame 2H lines 5.3, results 6.6 +/-1.0. The feed's plain 'secondhalf' number is a pregame line: it never reacts to the first half.
+
 Lines: Action Network's public feed (same one Line Shop reads). Scores by quarter: ESPN's scoreboard.
 Paper tests, fixed before any result came in (Dec 16 2026), 1 unit each at the logged odds (-110 when the feed has none):
-  h1   first half, model EDGE+ points from the last pregame line         h2  second half, same, at the first line seen at halftime
+  h1   first half, model EDGE+ points from the last pregame line         h2  second half, same, at the last PREGAME second-half line
   b1   first half, basket side in every game (normal Over, flipped Under)   b2  second half, the other way round
-  spot second-half Under in an expected-normal game with a halftime margin of 3 or less, or a first half 10+ points under half the total
+  f2   second-half Over, pregame line, in an expected-flipped game: 53.9% +/-2.3 over five seasons (989-845), break-even at -115
+  spot at the halftime line (live number only): second-half Under in an expected-normal game with a halftime margin of 3 or less, or a first half 10+ points under half the total
 """
 import sys, json, os, math, statistics as st, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
@@ -143,8 +147,10 @@ def bets(g):
         b['b2'] = dict(s=s, l=L['l'], od=odds(L, s))
         e = g['m2'] - L['l']
         if abs(e) >= EDGE: s = 'over' if e > 0 else 'under'; b['h2'] = dict(s=s, l=L['l'], od=odds(L, s), e=round(e, 1))
-        if g['p'] > .5 and g.get('h1') is not None and (g['margin'] <= 3 or g['h1'] < t / 2 - 10):
-            b['spot'] = dict(s='under', l=L['l'], od=L.get('u'))
+        if g['p'] < .5: b['f2'] = dict(s='over', l=L['l'], od=L.get('o'))
+    L = g.get('lh')
+    if L and t and g.get('p', 0) > .5 and g.get('h1') is not None and (g['margin'] <= 3 or g['h1'] < t / 2 - 10):
+        b['spot'] = dict(s='under', l=L['l'], od=L.get('u'))
     for k, x in b.items():
         pts = g.get('h1') if k in ('b1', 'h1') else g.get('h2')
         if pts is not None: x['r'], x['pl'] = pl(x['s'], x['l'], pts, x['od'])
@@ -153,7 +159,7 @@ def bets(g):
 
 def summary(S):
     G = list(S['games'].values()); rec = {}
-    for k in ('h1', 'h2', 'b1', 'b2', 'spot'):
+    for k in ('h1', 'h2', 'b1', 'b2', 'f2', 'spot'):
         x = [g['b'][k] for g in G if (g.get('b') or {}).get(k, {}).get('r')]
         c = lambda r: sum(y['r'] == r for y in x)
         rec[k] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
@@ -196,18 +202,20 @@ def step(S, games, brd, now):
             full, h1 = total_at(mk, 'event'), total_at(mk, 'firsthalf')
             if full: x['tot'] = full['l']
             if h1: x.setdefault('open1', h1['l']); x['l1'] = h1
+            h2 = total_at(mk, 'secondhalf')
+            if h2: x['l2'] = h2
         else:
             for k in ('h1', 'margin', 'h2'):
                 if g.get(k) is not None: x[k] = g[k]
             if g['done']: x['fin'] = 1; x.pop('per', None)
             else: x['per'] = g['per']
-            if g['half']:                                         # halftime: second-half line, else the live total minus the first half
-                L = total_at(mk, 'secondhalf') or total_at(mk, 'secondhalf', live=True)
+            if g['half']:                                         # halftime: live second-half line, else the live total minus the first half
+                L = total_at(mk, 'secondhalf', live=True)
                 if L: L['src'] = '2H line'
                 elif x.get('h1'):
                     L = total_at(mk, 'event', live=True)
                     if L: L = dict(L, l=L['l'] - x['h1'], lo=L['lo'] - x['h1'], hi=L['hi'] - x['h1'], src='live total')
-                if L and 70 <= L['l'] <= 160: x.setdefault('l2', L); x['l2c'] = L['l']
+                if L and 70 <= L['l'] <= 160: x.setdefault('lh', L); x['lhc'] = L['l']
         if x.get('tot') and x.get('p') is not None:
             x['m1'], x['m2'] = round(project(x['tot'], 'h1', x['p']), 1), round(project(x['tot'], 'h2', x['p']), 1)
     for gid, x in list(S['games'].items()):
@@ -230,21 +238,22 @@ def test():
     assert not rb(ev(h='EAST')) and rb(ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8))))[0].get('h1') is None
     assert pl('over', 110.5, 111, -105) == ('W', .952) and pl('under', 111, 111, None)[0] == 'P' and pl('under', 100, 111, 120)[1] == -1
     mk = lambda v, per, live=False: {per: dict(total=[dict(side='over', value=v, odds=-112, is_live=live), dict(side='under', value=v, odds=-108, is_live=live)])}
-    M = {'69': {**mk(230.5, 'event'), **mk(116.5, 'firsthalf')}, '68': {**mk(231.5, 'event'), **mk(117.5, 'firsthalf')}, '75': mk(231.5, 'event')}
-    assert total_at(M, 'event')['l'] == 231.5 and total_at(M, 'firsthalf')['n'] == 2 and total_at(M, 'secondhalf') is None
+    M = {'69': {**mk(230.5, 'event'), **mk(116.5, 'firsthalf')}, '68': {**mk(231.5, 'event'), **mk(117.5, 'firsthalf')}, '75': {**mk(231.5, 'event'), **mk(112.5, 'secondhalf')}}
+    assert total_at(M, 'event')['l'] == 231.5 and total_at(M, 'firsthalf')['n'] == 2 and total_at(M, 'secondhalf', True) is None
     up, dn = ([dict(a=t, t=f'2026-11-{i + 10}', g=x) for i in range(12) for t in ('CHA', 'SAC')] for x in (15, -10))
     assert habit('CHA', []) < .25 and habit('CHA', up) > .85 and habit('SAC', dn) < .15 and habit('SAC', dn, '2026-11-01') > .75
     tip = datetime(2026, 12, 18, 0, 30, tzinfo=timezone.utc); S = {}
     run = lambda mins, m, e: step(S, rb(e), lambda d: {('CHA', 'BOS'): (tip, m)}, tip + timedelta(minutes=mins))
-    assert run(-60, M, ev()) == 300; x = S['games']['1']; assert x['m1'] == round(project(231.5, 'h1', habit('CHA', [])), 1) and x['b']['h1']['s'] == 'under'
-    assert run(30, {}, ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8)))) == 45 and 'l2' not in x and x['l1']['l'] == 116.5
+    assert run(-60, M, ev()) == 300; x = S['games']['1']; assert x['m1'] == round(project(231.5, 'h1', habit('CHA', [])), 1) and x['b']['h1']['s'] == 'under' and x['l2']['l'] == 112.5 and x['b']['f2']['s'] == x['b']['h2']['s'] == 'over'
+    assert run(30, {}, ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8)))) == 45 and 'lh' not in x and x['l1']['l'] == 116.5
     H = ev('in', 2, 'STATUS_HALFTIME', ((20, 20), (22, 22)))
-    assert run(65, {'69': mk(112.5, 'secondhalf')}, H) == 45 and x['l2']['l'] == 112.5 and x['b']['h2']['s'] == 'over' and 'spot' not in x['b']
-    run(66, {'69': mk(113.5, 'secondhalf')}, H); assert x['l2']['l'] == 112.5 and x['l2c'] == 113.5
+    assert run(65, {'69': mk(112.5, 'secondhalf')}, H) == 45 and 'lh' not in x      # the pregame number is not a halftime line
+    run(65, {'69': mk(113.5, 'secondhalf', True)}, H); assert x['lh']['l'] == 113.5 and x['l2']['l'] == 112.5 and 'spot' not in x['b']
+    run(66, {'69': mk(114.5, 'secondhalf', True)}, H); assert x['lh']['l'] == 113.5 and x['lhc'] == 114.5
     F = ev('post', 4, 'STATUS_FINAL', ((20, 20, 20, 20), (22, 22, 22, 22)))
     assert run(150, {}, F) == 0 and x['fin'] and x['b']['h1']['r'] == 'W' and x['b']['h2']['r'] == 'L' and S['rec']['h1']['w'] == 1
     n = json.dumps(S['games']); run(153, {}, F); assert json.dumps(S['games']) == n and len(S['done']) == 1        # running again changes nothing
-    S2 = {}; step(S2, rb(H), lambda d: {('CHA', 'BOS'): (tip, {'69': mk(200.5, 'event', True)})}, tip + timedelta(minutes=65)); assert S2['games']['1']['l2']['l'] == 116.5      # live-total fallback
+    S2 = {}; step(S2, rb(H), lambda d: {('CHA', 'BOS'): (tip, {'69': mk(200.5, 'event', True)})}, tip + timedelta(minutes=65)); assert S2['games']['1']['lh']['l'] == 116.5      # live-total fallback
     S3 = {}; step(S3, rb(ev()), lambda d: 1 / 0, tip - timedelta(minutes=60)); assert 'err_lines' in S3
     S4 = {}; step(S4, rb(ev(ns=True)), lambda d: {}, tip - timedelta(minutes=60)); assert not S4['games']              # neutral court: no bench edge, skipped
     print('nba_halves: all checks passed')

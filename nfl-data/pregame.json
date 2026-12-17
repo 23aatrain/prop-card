@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-17T17:19-05:00",
- "updated_et": "Thu Dec 17, 5:19 PM ET",
- "note": "Team grades as of Thu Dec 17 2026, 12:56 PM ET, automatic: new injury report, new roster file, line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-17T18:41-05:00",
+ "updated_et": "Thu Dec 17, 6:41 PM ET",
+ "note": "Team grades as of Thu Dec 17 2026, 5:56 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Kaelon Black rush attempts.",
  "games": [
   {
    "id": 291037,
@@ -11,6 +11,131 @@
    "start": "2026-12-18T01:15:00.000Z",
    "kick_et": "Thu Dec 17, 8:15 PM ET",
    "props": [
+    {
+     "player": "George Kittle",
+     "team": "SF",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 55.5,
+     "experts": [
+      "Alex Hinton (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 63.4,
+     "best": {
+      "book": "FanDuel",
+      "line": 55.5,
+      "odds": -113,
+      "edge": -0.077,
+      "p": 0.454,
+      "stake": 56.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": {
+       "book": "FanDuel",
+       "line": 55.5,
+       "odds": -113,
+       "edge": -0.077,
+       "p": 0.454,
+       "stake": 56.5
+      }
+     },
+     "p_lines": [
+      [
+       53.0,
+       0.4888
+      ],
+      [
+       53.5,
+       0.4788
+      ],
+      [
+       54.0,
+       0.4713
+      ],
+      [
+       54.5,
+       0.4638
+      ],
+      [
+       55.0,
+       0.4589
+      ],
+      [
+       55.5,
+       0.4539
+      ],
+      [
+       56.0,
+       0.4464
+      ],
+      [
+       56.5,
+       0.4414
+      ],
+      [
+       57.0,
+       0.4364
+      ],
+      [
+       57.5,
+       0.4314
+      ],
+      [
+       58.0,
+       0.4239
+      ]
+     ],
+     "q": [
+      -3.91,
+      5.05,
+      9.33,
+      14.02,
+      16.86,
+      20.35,
+      23.24,
+      26.12,
+      27.95,
+      30.07,
+      32.33,
+      34.31,
+      36.42,
+      38.59,
+      40.03,
+      41.76,
+      43.8,
+      45.84,
+      47.96,
+      50.78,
+      52.34,
+      53.84,
+      55.81,
+      57.8,
+      61.35,
+      63.85,
+      66.86,
+      70.31,
+      73.42,
+      76.43,
+      79.49,
+      82.76,
+      86.81,
+      89.55,
+      93.12,
+      97.5,
+      103.85,
+      111.29,
+      123.23,
+      141.32,
+      233.26
+     ]
+    },
     {
      "player": "Ladd McConkey",
      "team": "LAC",
@@ -23,41 +148,34 @@
      "n_experts": 1,
      "model_proj": 53.6,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 59.5,
-      "odds": -122,
-      "edge": -0.195,
+      "odds": -137,
+      "edge": -0.224,
       "p": 0.354,
-      "stake": 61.0
+      "stake": 68.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 59.5,
-       "odds": -122,
-       "edge": -0.195,
-       "p": 0.354,
-       "stake": 61.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 59.5,
-       "odds": -131,
-       "edge": -0.213,
+       "odds": -137,
+       "edge": -0.224,
        "p": 0.354,
-       "stake": 65.5
+       "stake": 68.5
       },
       "book": {
-       "book": "theScore Bet",
+       "book": "FanDuel",
        "line": 64.5,
-       "odds": -105,
-       "edge": -0.208,
+       "odds": -113,
+       "edge": -0.226,
        "p": 0.304,
-       "stake": 52.5
+       "stake": 56.5
       }
      },
      "p_lines": [
@@ -159,6 +277,154 @@
      ]
     },
     {
+     "player": "Marlowe Wax",
+     "team": "LAC",
+     "stat": "tackles + assists",
+     "side": "Over",
+     "expert_line": 4.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 3.7,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [
+      "Sean Koerner🔮: With Daiyan Henley out, Wax has typically been playing around 60% of the snaps, but that dropped to just 40% last week with the Chargers in a rare blowout win. Troy Dye, who is more of their passing down LB, saw a huge increase in playing time, especially later in the game.\n\nDenzel Perryman was also placed on IR after last week, while Caleb Murphy has been lining up on the DL more o"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       4.5,
+       0.3042
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.99,
+      1.03,
+      1.05,
+      1.08,
+      1.11,
+      1.14,
+      1.95,
+      2.01,
+      2.06,
+      2.11,
+      2.17,
+      2.21,
+      2.26,
+      2.31,
+      2.96,
+      3.03,
+      3.12,
+      3.2,
+      3.29,
+      3.37,
+      3.43,
+      3.93,
+      4.05,
+      4.16,
+      4.29,
+      4.41,
+      4.52,
+      4.63,
+      5.04,
+      5.24,
+      5.44,
+      5.64,
+      5.96,
+      6.25,
+      6.65,
+      7.0,
+      7.84,
+      9.0,
+      18.98
+     ]
+    },
+    {
+     "player": "Keaton Mitchell",
+     "team": "LAC",
+     "stat": "rushing yards",
+     "side": "Under",
+     "expert_line": 6.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 12.0,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [
+      "Sean Koerner🔮: The Chargers ranked dead last in PROE at -7.3% under Mike McDaniel from Weeks 1-13. But in interim OC Shane Day’s first game calling plays last week, they posted a +10.1% PROE, essentially on par with Cincinnati’s league-leading season rate of +10.5%.\n\nThat led to just 18 designed runs in a game the Chargers blew out the Raiders 41-18. I’m not expecting them to be quite that pass he"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       6.5,
+       0.4613
+      ]
+     ],
+     "q": [
+      -10.04,
+      -2.01,
+      -0.85,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.84,
+      1.59,
+      2.18,
+      2.9,
+      3.38,
+      4.17,
+      4.64,
+      5.37,
+      6.13,
+      6.89,
+      7.69,
+      8.54,
+      9.44,
+      10.53,
+      11.52,
+      13.13,
+      14.47,
+      15.55,
+      17.24,
+      18.37,
+      20.21,
+      21.38,
+      23.62,
+      24.98,
+      27.52,
+      30.9,
+      35.09,
+      39.74,
+      47.38,
+      59.99,
+      156.04
+     ]
+    },
+    {
      "player": "Keenan Allen",
      "team": "SF",
      "stat": "receiving yards",
@@ -169,43 +435,15 @@
      ],
      "n_experts": 1,
      "model_proj": 44.9,
-     "best": {
-      "book": "FanDuel",
-      "line": 29.5,
-      "odds": -114,
-      "edge": 0.058,
-      "p": 0.591,
-      "stake": 57.0
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "",
-     "status": "no edge",
+     "status": "no price",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 29.5,
-       "odds": -117,
-       "edge": 0.052,
-       "p": 0.591,
-       "stake": 58.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 29.5,
-       "odds": -126,
-       "edge": 0.034,
-       "p": 0.591,
-       "stake": 63.0
-      },
-      "book": {
-       "book": "FanDuel",
-       "line": 29.5,
-       "odds": -114,
-       "edge": 0.058,
-       "p": 0.591,
-       "stake": 57.0
-      }
+      "novig": null,
+      "kalshi": null,
+      "book": null
      },
      "p_lines": [
       [
@@ -279,33 +517,68 @@
       105.69,
       125.04,
       208.26
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+     ]
     }
    ],
-   "other_props": [],
+   "other_props": [
+    {
+     "src": "SportsLine",
+     "expert": "Sia Nejad",
+     "play": "Subscribers Only",
+     "odds": -112,
+     "note": "Are there opportunities to fade 49er receivers on Thursday night?...",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "SportsLine",
+     "expert": "Sia Nejad",
+     "play": "Subscribers Only",
+     "odds": -114,
+     "note": "Will Justin Herbert lean on his arm at home versus the 49ers?...",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    }
+   ],
    "lines": [],
-   "model_home": -11.5,
+   "model_home": -11.1,
+   "split": [
+    {
+     "player": "Kaelon Black",
+     "stat": "rush attempts",
+     "over": [
+      "Action Island (Action Network)"
+     ],
+     "under": [
+      "Topper (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
-    "spread_home": -10.5,
+    "spread_home": -10.0,
     "total": 50.5,
     "legs": [
      {
       "team": "SF",
-      "line": -10.5,
-      "teased": -4.5,
+      "line": -10.0,
+      "teased": -4.0,
       "kind": null,
       "profitable": false,
-      "note": "-10.5 to -4.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "-10 to -4 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "LAC",
-      "line": 10.5,
-      "teased": 16.5,
+      "line": 10.0,
+      "teased": 16.0,
       "kind": null,
       "profitable": false,
-      "note": "+10.5 to +16.5 crosses neither key number: not a classic teaser leg."
+      "note": "+10 to +16 crosses neither key number: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -321,130 +594,6 @@
    "kick_et": "Sat Dec 19, 5:00 PM ET",
    "props": [
     {
-     "player": "Saquon Barkley",
-     "team": "PHI",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 46.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 42.0,
-     "best": {
-      "book": "Fanatics",
-      "line": 45.5,
-      "odds": 100,
-      "edge": 0.116,
-      "p": 0.616,
-      "stake": 50.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "bet",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 46.5,
-       "odds": -120,
-       "edge": 0.085,
-       "p": 0.631,
-       "stake": 60.0
-      },
-      "kalshi": null,
-      "book": {
-       "book": "Fanatics",
-       "line": 45.5,
-       "odds": 100,
-       "edge": 0.116,
-       "p": 0.616,
-       "stake": 50.0
-      }
-     },
-     "p_lines": [
-      [
-       44.5,
-       0.606
-      ],
-      [
-       45.0,
-       0.6135
-      ],
-      [
-       45.5,
-       0.616
-      ],
-      [
-       46.0,
-       0.6259
-      ],
-      [
-       46.5,
-       0.6309
-      ],
-      [
-       47.0,
-       0.6384
-      ],
-      [
-       47.5,
-       0.6459
-      ],
-      [
-       48.0,
-       0.6509
-      ],
-      [
-       48.5,
-       0.6608
-      ]
-     ],
-     "q": [
-      -4.63,
-      2.02,
-      4.86,
-      8.2,
-      10.56,
-      12.25,
-      13.73,
-      15.06,
-      17.32,
-      19.2,
-      20.82,
-      22.4,
-      23.39,
-      24.9,
-      26.31,
-      29.04,
-      30.56,
-      31.76,
-      32.75,
-      34.28,
-      36.2,
-      38.47,
-      40.6,
-      42.51,
-      44.01,
-      45.99,
-      47.78,
-      49.5,
-      51.94,
-      54.35,
-      56.21,
-      59.7,
-      62.39,
-      66.28,
-      70.31,
-      75.6,
-      81.15,
-      86.91,
-      96.74,
-      108.49,
-      174.42
-     ]
-    },
-    {
      "player": "Jaxon Smith-Njigba",
      "team": "SEA",
      "stat": "receiving yards",
@@ -456,26 +605,19 @@
      "n_experts": 1,
      "model_proj": 134.0,
      "best": {
-      "book": "Novig",
-      "line": 102.5,
-      "odds": -100,
-      "edge": 0.046,
-      "p": 0.546,
-      "stake": 50.0
+      "book": "Kalshi",
+      "line": 99.5,
+      "odds": -121,
+      "edge": 0.011,
+      "p": 0.559,
+      "stake": 60.5
      },
      "price_ok": true,
      "injury": "",
      "status": "no edge",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 102.5,
-       "odds": -100,
-       "edge": 0.046,
-       "p": 0.546,
-       "stake": 50.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 99.5,
@@ -484,14 +626,7 @@
        "p": 0.559,
        "stake": 60.5
       },
-      "book": {
-       "book": "theScore Bet",
-       "line": 104.5,
-       "odds": -105,
-       "edge": 0.024,
-       "p": 0.536,
-       "stake": 52.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -624,6 +759,109 @@
      ],
      "no_bt": true,
      "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
+     "player": "Saquon Barkley",
+     "team": "PHI",
+     "stat": "rushing yards",
+     "side": "Under",
+     "expert_line": 46.5,
+     "experts": [
+      "Frank Ammirante (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 42.0,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       44.5,
+       0.606
+      ],
+      [
+       45.0,
+       0.6135
+      ],
+      [
+       45.5,
+       0.616
+      ],
+      [
+       46.0,
+       0.6259
+      ],
+      [
+       46.5,
+       0.6309
+      ],
+      [
+       47.0,
+       0.6384
+      ],
+      [
+       47.5,
+       0.6459
+      ],
+      [
+       48.0,
+       0.6509
+      ],
+      [
+       48.5,
+       0.6608
+      ]
+     ],
+     "q": [
+      -4.63,
+      2.02,
+      4.86,
+      8.2,
+      10.56,
+      12.25,
+      13.73,
+      15.06,
+      17.32,
+      19.2,
+      20.82,
+      22.4,
+      23.39,
+      24.9,
+      26.31,
+      29.04,
+      30.56,
+      31.76,
+      32.75,
+      34.28,
+      36.2,
+      38.47,
+      40.6,
+      42.51,
+      44.01,
+      45.99,
+      47.78,
+      49.5,
+      51.94,
+      54.35,
+      56.21,
+      59.7,
+      62.39,
+      66.28,
+      70.31,
+      75.6,
+      81.15,
+      86.91,
+      96.74,
+      108.49,
+      174.42
+     ]
     }
    ],
    "other_props": [],
@@ -697,26 +935,19 @@
      "n_experts": 1,
      "model_proj": 66.6,
      "best": {
-      "book": "Novig",
-      "line": 64.5,
-      "odds": -100,
-      "edge": -0.101,
-      "p": 0.399,
-      "stake": 50.0
+      "book": "Kalshi",
+      "line": 69.5,
+      "odds": 105,
+      "edge": -0.134,
+      "p": 0.354,
+      "stake": 47.62
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 64.5,
-       "odds": -100,
-       "edge": -0.101,
-       "p": 0.399,
-       "stake": 50.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 69.5,
@@ -725,14 +956,7 @@
        "p": 0.354,
        "stake": 47.62
       },
-      "book": {
-       "book": "Fanatics",
-       "line": 65.5,
-       "odds": -110,
-       "edge": -0.13,
-       "p": 0.394,
-       "stake": 55.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -844,26 +1068,19 @@
      "n_experts": 1,
      "model_proj": 56.4,
      "best": {
-      "book": "Novig",
-      "line": 61.5,
-      "odds": -104,
-      "edge": -0.146,
-      "p": 0.364,
-      "stake": 52.0
+      "book": "Kalshi",
+      "line": 59.5,
+      "odds": -121,
+      "edge": -0.166,
+      "p": 0.382,
+      "stake": 60.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 61.5,
-       "odds": -104,
-       "edge": -0.146,
-       "p": 0.364,
-       "stake": 52.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 59.5,
@@ -872,14 +1089,7 @@
        "p": 0.382,
        "stake": 60.5
       },
-      "book": {
-       "book": "BetMGM",
-       "line": 59.5,
-       "odds": -115,
-       "edge": -0.153,
-       "p": 0.382,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1040,14 +1250,7 @@
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 59.5,
-       "odds": -115,
-       "edge": -0.118,
-       "p": 0.416,
-       "stake": 57.5
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 59.5,
@@ -1056,14 +1259,7 @@
        "p": 0.416,
        "stake": 56.0
       },
-      "book": {
-       "book": "Caesars",
-       "line": 59.5,
-       "odds": -115,
-       "edge": -0.118,
-       "p": 0.416,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1204,26 +1400,19 @@
      "n_experts": 1,
      "model_proj": 58.6,
      "best": {
-      "book": "Fanatics",
-      "line": 60.5,
-      "odds": 100,
-      "edge": 0.091,
-      "p": 0.591,
-      "stake": 50.0
+      "book": "Kalshi",
+      "line": 59.5,
+      "odds": -103,
+      "edge": 0.071,
+      "p": 0.579,
+      "stake": 51.5
      },
      "price_ok": true,
      "injury": "",
      "status": "bet",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 62.5,
-       "odds": -115,
-       "edge": 0.079,
-       "p": 0.613,
-       "stake": 57.5
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 59.5,
@@ -1232,14 +1421,7 @@
        "p": 0.579,
        "stake": 51.5
       },
-      "book": {
-       "book": "Fanatics",
-       "line": 60.5,
-       "odds": 100,
-       "edge": 0.091,
-       "p": 0.591,
-       "stake": 50.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1388,26 +1570,19 @@
      "n_experts": 1,
      "model_proj": 80.5,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 69.5,
-      "odds": -120,
-      "edge": -0.082,
+      "odds": -121,
+      "edge": -0.084,
       "p": 0.464,
-      "stake": 60.0
+      "stake": 60.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 69.5,
-       "odds": -120,
-       "edge": -0.082,
-       "p": 0.464,
-       "stake": 60.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 69.5,
@@ -1416,14 +1591,7 @@
        "p": 0.464,
        "stake": 60.5
       },
-      "book": {
-       "book": "Caesars",
-       "line": 71.5,
-       "odds": -113,
-       "edge": -0.087,
-       "p": 0.444,
-       "stake": 56.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1616,26 +1784,19 @@
      "n_experts": 1,
      "model_proj": 26.5,
      "best": {
-      "book": "Novig",
-      "line": 31.5,
-      "odds": 106,
-      "edge": -0.181,
-      "p": 0.304,
-      "stake": 47.17
+      "book": "Kalshi",
+      "line": 29.5,
+      "odds": -116,
+      "edge": -0.205,
+      "p": 0.332,
+      "stake": 58.0
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 31.5,
-       "odds": 106,
-       "edge": -0.181,
-       "p": 0.304,
-       "stake": 47.17
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 29.5,
@@ -1644,14 +1805,7 @@
        "p": 0.332,
        "stake": 58.0
       },
-      "book": {
-       "book": "BetMGM",
-       "line": 29.5,
-       "odds": -115,
-       "edge": -0.203,
-       "p": 0.332,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1748,13 +1902,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 241850,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Anthony Richardson",
-      "team": "IND"
+      "line": 0.5
      }
     }
    ],
@@ -1822,31 +1970,17 @@
      ],
      "n_experts": 1,
      "model_proj": 14.6,
-     "best": {
-      "book": "FanDuel",
-      "line": 16.5,
-      "odds": -108,
-      "edge": 0.162,
-      "p": 0.681,
-      "stake": 54.0
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "Questionable",
-     "status": "bet",
+     "status": "no price",
      "why": [
-      "Derek Carty: THE BLITZ is forecasting 14.30 rush attempts for Bhayshul Tuten compared to 18.14 rush attempts implied by sportsbooks, so I believe there is some value here. If you take the under, you\u2019d be projected to win 71% of the time, resulting in a 40% ROI.  Based on a $100 wager, the expected value here would be $41.15. This play is good down to at least -162.\n\nLove THE BLITZ? Get all of Cart"
+      "Derek Carty: THE BLITZ is forecasting 14.30 rush attempts for Bhayshul Tuten compared to 18.14 rush attempts implied by sportsbooks, so I believe there is some value here. If you take the under, you’d be projected to win 71% of the time, resulting in a 40% ROI.  Based on a $100 wager, the expected value here would be $41.15. This play is good down to at least -162.\n\nLove THE BLITZ? Get all of Cart"
      ],
      "venues": {
       "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "FanDuel",
-       "line": 16.5,
-       "odds": -108,
-       "edge": 0.162,
-       "p": 0.681,
-       "stake": 54.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1917,36 +2051,15 @@
      ],
      "n_experts": 1,
      "model_proj": 73.8,
-     "best": {
-      "book": "BetMGM",
-      "line": 64.5,
-      "odds": -115,
-      "edge": -0.081,
-      "p": 0.454,
-      "stake": 57.5
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "",
-     "status": "negative",
+     "status": "no price",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 66.5,
-       "odds": -113,
-       "edge": -0.097,
-       "p": 0.434,
-       "stake": 56.5
-      },
+      "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 64.5,
-       "odds": -115,
-       "edge": -0.081,
-       "p": 0.454,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2050,6 +2163,30 @@
    "other_props": [],
    "lines": [
     {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "JAX",
+     "value": 3.5,
+     "play": "JAX +3.5",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.553,
+      "be": 0.524,
+      "edge": 0.029,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.4 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": 0.1
+     },
+     "model_pick": true,
+     "tier": "B"
+    },
+    {
      "src": "SportsLine",
      "expert": "R.J. White",
      "user": "",
@@ -2069,28 +2206,28 @@
    ],
    "model_home": 0.1,
    "teaser": {
-    "spread_home": 3.0,
-    "total": 42.5,
+    "spread_home": 3.5,
+    "total": 41.5,
     "legs": [
      {
       "team": "JAX",
-      "line": 3.0,
-      "teased": 9.0,
+      "line": 3.5,
+      "teased": 9.5,
       "kind": null,
       "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "HOU",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -3.5,
+      "teased": 2.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -2112,36 +2249,15 @@
      ],
      "n_experts": 1,
      "model_proj": 26.6,
-     "best": {
-      "book": "BetMGM",
-      "line": 28.5,
-      "odds": -111,
-      "edge": -0.192,
-      "p": 0.334,
-      "stake": 55.5
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "Injured Reserve",
-     "status": "negative",
+     "status": "no price",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 29.5,
-       "odds": -106,
-       "edge": -0.203,
-       "p": 0.312,
-       "stake": 53.0
-      },
+      "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 28.5,
-       "odds": -111,
-       "edge": -0.192,
-       "p": 0.334,
-       "stake": 55.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2289,13 +2405,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 304965,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Emeka Egbuka",
-      "team": "TB"
+      "line": 0.5
      }
     }
    ],
@@ -2346,42 +2456,28 @@
      "n_experts": 1,
      "model_proj": 70.0,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 69.5,
-      "odds": 115,
-      "edge": -0.076,
+      "odds": 105,
+      "edge": -0.099,
       "p": 0.389,
-      "stake": 43.48
+      "stake": 47.62
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 69.5,
-       "odds": 115,
-       "edge": -0.076,
-       "p": 0.389,
-       "stake": 43.48
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 69.5,
-       "odds": 109,
-       "edge": -0.089,
+       "odds": 105,
+       "edge": -0.099,
        "p": 0.389,
-       "stake": 45.87
+       "stake": 47.62
       },
-      "book": {
-       "book": "BetMGM",
-       "line": 63.5,
-       "odds": -115,
-       "edge": -0.103,
-       "p": 0.431,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2530,26 +2626,19 @@
      "n_experts": 1,
      "model_proj": 94.1,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 99.5,
-      "odds": -106,
-      "edge": -0.158,
+      "odds": -112,
+      "edge": -0.172,
       "p": 0.357,
-      "stake": 53.0
+      "stake": 56.0
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 99.5,
-       "odds": -106,
-       "edge": -0.158,
-       "p": 0.357,
-       "stake": 53.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 99.5,
@@ -2558,14 +2647,7 @@
        "p": 0.357,
        "stake": 56.0
       },
-      "book": {
-       "book": "Caesars",
-       "line": 99.5,
-       "odds": -113,
-       "edge": -0.174,
-       "p": 0.357,
-       "stake": 56.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2710,13 +2792,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 195054,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "George Pickens",
-      "team": "DAL"
+      "line": 0.5
      }
     }
    ],
@@ -2775,13 +2851,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 304952,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Ashton Jeanty",
-      "team": "LV"
+      "line": 0.5
      }
     }
    ],
@@ -2891,42 +2961,28 @@
      "n_experts": 1,
      "model_proj": 24.9,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 19.5,
-      "odds": -113,
-      "edge": -0.089,
+      "odds": -116,
+      "edge": -0.096,
       "p": 0.441,
-      "stake": 56.5
+      "stake": 58.0
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 19.5,
-       "odds": -113,
-       "edge": -0.089,
-       "p": 0.441,
-       "stake": 56.5
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 19.5,
-       "odds": -121,
-       "edge": -0.106,
+       "odds": -116,
+       "edge": -0.096,
        "p": 0.441,
-       "stake": 60.5
+       "stake": 58.0
       },
-      "book": {
-       "book": "Caesars",
-       "line": 19.5,
-       "odds": -114,
-       "edge": -0.091,
-       "p": 0.441,
-       "stake": 57.0
-      }
+      "book": null
      },
      "p_lines": [
       [

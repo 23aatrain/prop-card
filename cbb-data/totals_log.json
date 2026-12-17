@@ -17,7 +17,7 @@
 "clv_n": 0,
 "clv_avg": null,
 "clv_beat": 0,
-"open": 3
+"open": 4
 },
 "bets": [
 {
@@ -347,11 +347,37 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-17|Manhattan|Wagner",
+"date": "2026-12-17",
+"start": "2026-12-18T00:00:00.000Z",
+"away": "Manhattan",
+"home": "Wagner",
+"neutral": false,
+"side": "Over",
+"line": 136.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 136.5,
+"model_total": 140.7,
+"edge": 4.2,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-17T00:00:58.650315+00:00",
+"an_id": 301818,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-16T17:20:08.465599+00:00"
+"updated": "2026-12-17T03:25:04.043002+00:00"
 }

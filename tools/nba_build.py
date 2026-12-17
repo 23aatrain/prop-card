@@ -122,9 +122,10 @@ def line(h, a, neutral, r=rat, gid=None):
 # (58.0%; the first version said 62.3%); Total A, 9+ off, 158-102 (60.8%, but 46-45 since 2025-26); Under B, 4+ under, 282-219 (56.3%).
 # Smaller edges and overs under 9 didn't beat -110. Against closing lines none of it won: the edge is in betting early.
 GR_RULES = dict(spread_a=6.0, total_a=9.0, under_b=4.0)
+# How far past the opener a bet is still worth it. Win rate at the opener -> at this much worse: Spread A 58.0% -> 56.8%, Total A 60.8% ->
+# 59.5%, Under B (4 to 9 under) 55.1% -> 54.0% (a full point worse it's 52.8%, about break-even).
+SLIP = dict(spread_a=1.0, total_a=1.0, under_b=0.5)
 UNITS = {'A': 1.0, 'B': 0.5}
-half_up = lambda v: math.ceil(v * 2 - 1e-9) / 2
-half_dn = lambda v: math.floor(v * 2 + 1e-9) / 2
 
 def grade_game(gid, m, tot):
     o = ODDS.get(gid)
@@ -133,16 +134,18 @@ def grade_game(gid, m, tot):
     mk = dict(book=o.get('book', ''), sp=sp, tot=tl, oh=o.get('sp_odds_h'), oa=o.get('sp_odds_a'), ov=o.get('over_odds'), un=o.get('under_odds'),
               sp_open=o.get('sp_open'), tot_open=o.get('tot_open'))
     bets = []
-    e = m + sp                     # model home margin minus the market's
-    if abs(e) >= GR_RULES['spread_a']:
-        if e > 0: bets.append(dict(k='spread', side='home', line=sp, odds=mk['oh'], g='A', edge=round(e, 1), worst=half_up(GR_RULES['spread_a'] - m)))
-        else: bets.append(dict(k='spread', side='away', line=-sp, odds=mk['oa'], g='A', edge=round(-e, 1), worst=half_up(m + GR_RULES['spread_a'])))
-    if tl is not None:
-        te = tot - tl
-        if te >= GR_RULES['total_a']: bets.append(dict(k='total', side='over', line=tl, odds=mk['ov'], g='A', edge=round(te, 1), worst=half_dn(tot - GR_RULES['total_a'])))
-        elif te <= -GR_RULES['total_a']: bets.append(dict(k='total', side='under', line=tl, odds=mk['un'], g='A', edge=round(-te, 1), worst=half_up(tot + GR_RULES['total_a'])))
-        elif te <= -GR_RULES['under_b']: bets.append(dict(k='total', side='under', line=tl, odds=mk['un'], g='B', edge=round(-te, 1), worst=half_up(tot + GR_RULES['under_b'])))
-        mk['tedge'] = round(te, 1)
+    e = m + sp                     # model home margin minus the market's, now (shown on the page)
+    if tl is not None: mk['tedge'] = round(tot - tl, 1)
+    # Dec 16 2026 (Aidan): graded off the OPENER, where the record comes from, and only while the line is within SLIP of it.
+    so, to = o.get('sp_open'), o.get('tot_open')
+    if so is not None:
+        eo = m + so; s = 1 if eo > 0 else -1                           # s: +1 home side, -1 road side
+        if abs(eo) >= GR_RULES['spread_a'] and s * (sp - so) >= -SLIP['spread_a']:
+            bets.append(dict(k='spread', side='home' if s > 0 else 'away', line=s * sp, odds=mk['oh' if s > 0 else 'oa'], g='A', edge=round(abs(eo), 1), open=s * so, worst=s * so - SLIP['spread_a']))
+    if to is not None and tl is not None:
+        eo = tot - to; s = 1 if eo > 0 else -1; r = 'total_a' if abs(eo) >= GR_RULES['total_a'] else 'under_b' if eo <= -GR_RULES['under_b'] else None
+        if r and s * (tl - to) <= SLIP[r]:
+            bets.append(dict(k='total', side='over' if s > 0 else 'under', line=tl, odds=mk['ov' if s > 0 else 'un'], g='A' if r == 'total_a' else 'B', edge=round(abs(eo), 1), open=to, worst=to + s * SLIP[r]))
     mk['edge'] = round(e, 1)
     return dict(mk=mk, bets=bets)
 
@@ -172,7 +175,7 @@ for gm in games:
     for b in gm.get('bets', []):
         if (gm['id'], b['k']) not in have:
             BL.append(dict(gid=gm['id'], k=b['k'], t=gm['t'], h=gm['h'], a=gm['a'], side=b['side'], line=b['line'], odds=b['odds'], g=b['g'],
-                           u=UNITS[b['g']], edge=b['edge'], model=gm['sp'] if b['k'] == 'spread' else gm['tot'], logged=now.isoformat(), close=b['line']))
+                           u=UNITS[b['g']], edge=b['edge'], open=b['open'], model=gm['sp'] if b['k'] == 'spread' else gm['tot'], logged=now.isoformat(), close=b['line']))
 for b in BL:   # closing line = last line seen before tip
     gm = next((x for x in games if x['id'] == b['gid']), None)
     if gm and gm.get('mk') and not gm['live'] and pd.Timestamp(gm['t']) > now:

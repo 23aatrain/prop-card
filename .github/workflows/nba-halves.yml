@@ -1,0 +1,46 @@
+name: NBA half totals (paper tracker)
+# Aidan, Dec 16 2026: paper-only tracker for NBA first- and second-half totals on Potential bets. No alerts, no bets.
+# GitHub starts scheduled runs late, so a run that finds games on (or tipping within 75 minutes) stays alive and loops itself:
+# every 45 seconds near halftime, 3 minutes otherwise. It stops when nothing is on. Publishes to the nba-halves-data branch.
+on:
+  schedule:
+    - cron: '26 0-6,15-23 * 10,11,12,1,2,3,4,5,6 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nba-halves
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log lines, baskets and results
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e -o pipefail
+          # never start from an empty log unless the branch really doesn't exist yet
+          heads=$(git ls-remote --heads origin nba-halves-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin nba-halves-data && git show FETCH_HEAD:halves.json > /tmp/halves.json || { echo "could not load the log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/halves.json'))" || { echo "log did not parse"; exit 1; }
+          else echo '{}' > /tmp/halves.json; fi
+          python3 tools/nba_halves.py --test || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 )); fails=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            cp /tmp/halves.json /tmp/next.json
+            if timeout 300 python3 tools/nba_halves.py run /tmp/next.json | tee /tmp/log.txt && python3 -c "import json;json.load(open('/tmp/next.json'))"; then
+              fails=0; mv /tmp/next.json /tmp/halves.json; wait=$(tail -1 /tmp/log.txt)
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b nba-halves-data && cp /tmp/halves.json . && git add halves.json
+              git -c user.name="nba-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA half totals $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" nba-halves-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else fails=$((fails+1)); wait=120; [ $fails -ge 5 ] && { echo "five failed passes in a row"; exit 1; }; fi
+            case "$wait" in ''|*[!0-9]*) wait=120;; esac
+            [ "$wait" -eq 0 ] && break
+            sleep "$wait"
+          done

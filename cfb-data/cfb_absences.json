@@ -1661,6 +1661,23 @@
    "source": "https://www.hottytoddy.com/2026/12/17/ole-miss-usc-las-vegas-bowl-opt-outs/",
    "first_seen": "2026-12-12T00:31:49Z",
    "note": "HottyToddy (Dec 17): USC expected to be without him in the Las Vegas Bowl"
+  },
+  {
+   "team": "Alabama",
+   "player": "Caleb Woodson",
+   "reason": "draft opt-out",
+   "source": "https://sports.yahoo.com/college-football/articles/alabama-football-prepares-life-without-194232266.html",
+   "first_seen": "2026-12-17T19:42:00Z",
+   "note": "Starting LB; teammate Luke Metz said Dec 17 he is not in Tampa and is training for the draft; DC Kane Wommack named him among six defensive starters out (SI); first_seen = earliest timed report found"
+  },
+  {
+   "team": "Alabama",
+   "player": "Devan Thompkins",
+   "reason": "injury",
+   "source": "https://www.si.com/college/alabama/football/who-kane-wommack-is-excited-alabama-defense-2027",
+   "first_seen": "2026-11-28T23:01:00Z",
+   "out_since": "2026-11-28",
+   "note": "Starting DL; left the Auburn game early with a lower-body injury (first_seen = that report); bowl absence confirmed Dec 17: did not travel, preparing for the draft (SI)"
   }
  ]
 }

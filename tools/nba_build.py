@@ -287,6 +287,11 @@ def rotation(t):
     out = [dict(n=r['n'], why=r['dnp']) for r in rows if not r['last'] and r['mpg'] >= 15 and r['gp'] >= 3]
     return dict(players=rows, best=best['id'] if best else None, out=out, games=int(ngames))
 
+# share of the regulars' Game Score missing from the team's last game: the number the Injury watch paper test uses (tools/nba_v2.py)
+try:
+    import nba_v2; MISS = nba_v2.missing_now(PB)
+except Exception as e: print('no missing Game Score:', e); MISS = {}
+
 prof = {}
 for t in TEAMS:
     i = TI[t]
@@ -322,7 +327,7 @@ for t in TEAMS:
             injl.append(dict(n=r.get('name', ''), st=r.get('status', ''), ret=r.get('ret', ''), what=r.get('what', ''), note=r.get('note', ''),
                              pts=round(v, 1), ovr=o, reg=bool(em)))
         injl.sort(key=lambda z: -z['pts'])
-    prof[t] = dict(stats=stats, res=res, next=nxt, rot=rotation(t), inj=injl,
+    prof[t] = dict(miss=dict(s=round(float(MISS[t][0]), 3), who=MISS[t][1][:6]) if t in MISS else None, stats=stats, res=res, next=nxt, rot=rotation(t), inj=injl,
                    sos=[None if sos_p is None else round(float(sos_p), 1), None if sos_rest is None else round(float(sos_rest), 1)],
                    vs_model=[sum(1 for r in ats if r['mg'] + 0 > r['ml']), sum(1 for r in ats if r['mg'] < r['ml'])])
 json.dump(dict(updated=meta['updated'], prof=prof), open(f'{OUT}/profiles.json', 'w'), separators=(',', ':'))

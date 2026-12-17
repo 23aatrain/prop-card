@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-sport="lines">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Value Finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* Value Finder (Dec 17 2026): reads the 'val' part of arb.json (arb-data branch; tools/value_scan.py, every ~3 min). Percent only. */
+:root{
+  --bg:#0c0d1c; --bg2:#14152b; --surface:#1a1b33; --surface2:#222440; --fg:#f4f6fb; --muted:#9aa3b8; --line:#2c2e52;
+  --accent:#ff8a3d; --good:#3ddc84; --bad:#ff6b72; --warn:#ffc24b; --chip:#262848;
+  --display:"Bebas Neue","Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --cond:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f1f2f8; --bg2:#e7e9f4; --surface:#ffffff; --surface2:#f6f7fb; --fg:#12132a; --muted:#565d74; --line:#d9dcea;
+  --accent:#c2410c; --good:#15803d; --bad:#c0262f; --warn:#8a5a00; --chip:#eef0f8; color-scheme:light}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;
+  background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--accent) 18%,var(--bg2)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.wrap{max-width:1100px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-left,0px)) 56px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--cond);font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:0;letter-spacing:.02em}
+h2{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;margin:0 0 8px;letter-spacing:.02em}
+p.sub{margin:0;color:var(--muted);font-size:14.5px}
+.card{background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:16px;padding:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid .full{grid-column:1/-1}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label.l{display:block;font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+select,input,textarea,button{font:inherit;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+select,input{width:100%}
+textarea{width:100%;min-height:80px;resize:vertical;font-size:13px}
+button{cursor:pointer;font-family:var(--cond);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+button.primary{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button.sm{padding:3px 10px;font-size:13px}
+button.on{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted);margin:6px 0 0}
+.calc{font-size:14px;margin-top:8px;min-height:21px}
+.good{color:var(--good)} .bad{color:var(--bad)} .warn{color:var(--warn)} .mut{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+@media (max-width:520px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-family:var(--display);font-size:28px;font-weight:400;line-height:1}
+.stat>span{font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord{border-top:1px solid var(--line);padding:10px 0}
+.ord:first-child{border-top:0}
+.ord .g{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ord .pk{font-family:var(--display);font-size:26px;line-height:1.05}
+.ord .ln{font-size:14px}
+.chip{display:inline-block;font-family:var(--cond);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:1px 8px;border-radius:999px;background:var(--chip);color:var(--muted)}
+.chip.w{background:color-mix(in srgb,var(--good) 25%,var(--chip));color:var(--fg)} .chip.l{background:color-mix(in srgb,var(--bad) 25%,var(--chip));color:var(--fg)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-family:var(--cond);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tw{overflow-x:auto}
+#status{font-size:13.5px;color:var(--muted);margin:0}
+.arb{border-top:1px solid var(--line);padding:12px 0}.arb:first-child{border-top:0;padding-top:0}
+.arb .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.arb .g{font-family:var(--cond);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.arb .m{font-family:var(--display);font-size:34px;line-height:1;white-space:nowrap}
+.leg{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px}
+.leg b{font-size:16px}.leg .bk{font-size:14px;color:var(--muted)}.leg .u{font-family:var(--display);font-size:24px;line-height:1;text-align:right}
+.seg{display:inline-flex;gap:6px}.empty{margin:0;color:var(--muted)}
+td.w{white-space:normal;min-width:170px}
+.books{display:flex;flex-wrap:wrap;gap:8px}
+.books button{border-radius:999px;padding:6px 14px;min-height:38px;font-size:15px}
+.books button[aria-pressed="false"]{color:var(--muted)}
+.books button[aria-pressed="true"]::before{content:"✓ "}
+.bkhead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:10px}.bkhead h2{margin:0}
+</style>
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Tools · Paper test</div>
+    <h1>Value Finder</h1>
+    <p class="sub no-fold">Prices at your books that are better than the rest of the market says they should be, with the vig removed. On paper until it proves it beats the close.</p>
+  </header>
+  <p id="status" role="status">Loading…</p>
+  <section class="card"><h2>Is it working?</h2><div class="stats" id="stats"></div><p class="hint no-fold" id="verdict"></p></section>
+  <section class="card"><h2>Right now</h2><div id="now"></div></section>
+  <section class="card"><h2>Paper log</h2><div class="tw"><table id="log"></table></div></section>
+  <section class="card"><h2>By sport, market and book</h2><div class="tw"><table id="cuts"></table></div></section>
+  <footer class="hint">
+    <p>Each other source's price has its margin removed (power method). The fair chance is the lower of two views: the exchanges (Novig and Kalshi) and the middle of the sportsbooks. A price shows here when it beats that by 1.5% or more after exchange fees, with an exchange and at least two other sportsbooks quoting the same line.</p>
+    <p>Covers full-game moneylines, spreads and totals for NFL, college football, college basketball, NBA and NHL, at FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi. Edges over 8% are left out because they are nearly always old or wrong prices. Games with a Massachusetts college team are left out. One paper bet per game and market, logged the second scan in a row it's seen.</p>
+    <p>CLV is the fair chance at the last scan before the start against the price logged. Above zero means the bet was worth more at the close than it cost. "No close" means that exact line wasn't quoted widely enough near the start.</p>
+    <p>¼ Kelly is a share of bankroll and assumes the edge is real, which is what the test is checking. Sportsbook prices come from a public feed that can trail the book's own app. This page places nothing.</p>
+  </footer>
+</div>
+<script>
+'use strict';
+const URL_ = 'https://raw.githubusercontent.com/23aatrain/prop-card/arb-data/arb.json';
+const LG = {nfl:'NFL', ncaaf:'CFB', nba:'NBA', nhl:'NHL', ncaab:'CBB'}, MK = {ml:'Moneyline', sp:'Spread', tot:'Total'};
+const NEED = 100;   // paper bets with a close before the verdict means anything
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const am = v => (v > 0 ? '+' : '') + v;
+const pct = (m, d = 1) => (m >= 0 ? '+' : '−') + Math.abs(m).toFixed(d) + '%';
+const when = s => new Date(s).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit'});
+const cls = v => v > 0 ? 'good' : v < 0 ? 'bad' : '';
+const price = r => r.p != null ? `${+(r.p * 100).toFixed(1)}¢ (${am(r.am)} after fees)` : am(r.am);
+let D = null, err = '';
+function tst(x){ const n = x.length; if (!n) return null; const m = x.reduce((a, b) => a + b, 0) / n, sd = n > 1 ? Math.sqrt(x.reduce((a, v) => a + (v - m) ** 2, 0) / (n - 1)) : 0; return {n, m, t: sd > 0 ? m / (sd / Math.sqrt(n)) : null, beat: x.filter(v => v > 0).length}; }
+const card = r => `<div class="arb"><div class="top"><div><div class="g">${LG[r.lg]} · ${when(r.st)} ET</div><div>${esc(r.game)}</div></div>
+  <div style="text-align:right"><div class="m good">${pct(r.e)}</div></div></div>
+  <div class="leg"><b>${esc(r.bet)}</b><span class="u">${esc(am(r.am))}</span><span class="bk">${esc(r.bk)} · ${price(r)}</span><span class="bk">fair ${am(r.fam)}</span></div>
+  <p class="hint no-fold">Fair chance ${(r.f * 100).toFixed(1)}% from ${r.src} other sources · ¼ Kelly ${r.qk.toFixed(2)}% of bankroll</p></div>`;
+function render(){
+  if (!D){ $('#status').textContent = err || 'Loading…'; return; }
+  const V = D.val, mins = Math.round((Date.now() - Date.parse(D.updated)) / 6e4), old = mins > 20;
+  $('#status').innerHTML = (old ? `<span class="warn">Prices are old (last scan ${when(D.updated)} ET). Wait for it to catch up.</span>` : `Last scan ${mins < 1 ? 'under a minute' : mins + ' min'} ago · ${D.games} games`) + (err ? ` · <span class="warn">${esc(err)}</span>` : '');
+  const L = V?.log || [], C = L.filter(e => e.clv != null), s = tst(C.map(e => e.clv)), wait = L.filter(e => e.clv == null && !e.nc).length;
+  $('#stats').innerHTML = [['Paper bets', L.length], ['Avg CLV', s ? `<span class="${cls(s.m)}">${pct(s.m)}</span>` : '–'], ['Beat the close', s ? `${Math.round(100 * s.beat / s.n)}%` : '–'], ['With a close', C.length]].map(([k, v]) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('#verdict').textContent = !V ? 'Starts with the next full scan.' : (C.length < NEED ? `Too early to say: ${C.length} of the ${NEED} closes needed for a first read. Don't bet these yet.`
+    : s.m > 0 && s.t >= 2 ? `These prices beat the close by ${s.m.toFixed(1)}% on average, which is unlikely to be luck (t = ${s.t.toFixed(1)}).`
+    : `No clear edge so far (average ${pct(s.m)}, t = ${s.t == null ? '–' : s.t.toFixed(1)}). Not worth betting as it stands.`) + (wait ? ` ${wait} waiting for a close.` : '') + (V.start ? ` Started ${when(V.start)} ET.` : '');
+  const N = old || !V ? [] : V.now.filter(r => Date.parse(r.st) > Date.now());
+  $('#now').innerHTML = N.length ? N.map(card).join('') : `<p class="empty">${old ? 'Waiting for a fresh scan.' : 'Nothing 1.5% or better right now.'}</p>`;
+  $('#log').innerHTML = L.length ? '<tr><th>Bet</th><th>Edge</th><th>CLV</th></tr>' + L.slice(-60).reverse().map(e => `<tr><td class="w"><span class="mut">${LG[e.lg]} · ${esc(e.game)} · ${when(e.st)}</span><br>${esc(e.bet)} <span class="mut">${esc(e.bk)} ${am(e.am)}</span></td><td>${pct(e.e)}</td><td>${e.clv != null ? `<span class="${cls(e.clv)}">${pct(e.clv)}</span>` : `<span class="mut">${e.nc ? 'no close' : 'pending'}</span>`}</td></tr>`).join('') : '<tr><td class="mut">Nothing logged yet.</td></tr>';
+  const cut = f => { const m = new Map(); for (const e of C){ const k = f(e); m.has(k) ? m.get(k).push(e.clv) : m.set(k, [e.clv]); } return [...m].sort((a, b) => b[1].length - a[1].length); };
+  const rows = [e => LG[e.lg], e => MK[e.mk], e => e.bk].flatMap(cut);
+  $('#cuts').innerHTML = rows.length ? '<tr><th>Group</th><th>Bets</th><th>Avg CLV</th><th>Beat</th></tr>' + rows.map(([k, v]) => { const x = tst(v); return `<tr><td>${esc(k)}</td><td>${x.n}</td><td class="${cls(x.m)}">${pct(x.m)}</td><td>${Math.round(100 * x.beat / x.n)}%</td></tr>`; }).join('') : '<tr><td class="mut">Fills in as games start.</td></tr>';
+}
+async function load(){
+  try{ const r = await fetch(URL_ + '?t=' + Math.floor(Date.now() / 30000)); if (!r.ok) throw new Error(r.status); D = await r.json(); err = ''; }
+  catch(e){ err = "Couldn't load the latest scan. Trying again in a minute."; }
+  render();
+}
+load(); setInterval(() => { if (document.visibilityState === 'visible') load(); }, 6e4);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') load(); });
+</script>
+</body>
+</html>

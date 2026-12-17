@@ -521,9 +521,15 @@ def run(path):
         if s and r['m'] < s['m'] + 1 and now - parse_t(s['at']) < timedelta(hours=3): continue   # again only if it's a point better, or 3 hours on
         if hook and post(hook, alert_text(r)): sent[mkt] = {'m': r['m'], 'at': iso(now), 'st': r['st']}; posted += 1
     near = closest(rows, skip)
+    val = st.get('val') or {}
+    try:      # Value Finder (Dec 17 2026): top-down paper test on the same prices. A problem here never stops the arb scan.
+        import value_scan as V
+        val = V.update(val, games, V.find(games, MINE, bet_text, american, lambda g: f'{long_name(g, g["ta"])} @ {long_name(g, g["tb"])}', now), now)
+    except ImportError: pass      # a run started before value_scan.py existed
+    except Exception as x: errs.append(f'Value Finder: {x}'); print('value finder failed:', repr(x))
     out = {'updated': iso(now), 'hold': held, 'swapped': swapped, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
            'books': [*BOOKS.values(), *FEE], 'pairsSince': pairs_since, 'pairs': len({market_of(r['k']) for r in rows if r['sc'] == 'm'}), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
-           'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent}
+           'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent, 'val': val}
     json.dump(out, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
     print(f'{iso(now)}: {len(games)} games (books {n["books"]}, Novig {n["novig"]}, Kalshi {n["kalshi"]}), {len(rows)} pairs, {len(hot)} rechecked, '
           f'{len(confirmed)} arbs, {len(check)} too good, {posted} alerts, {len(errs)} errors, swapped {swapped}; best {near[0]["m"] if near else None}')

@@ -1,0 +1,21 @@
+name: Value Finder test
+on:
+  push:
+    branches: [value-finder-clv]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DRY_RUN: '1'
+        run: |
+          set +e
+          python3 tools/value_scan.py && python3 tools/arb_scan.py --test | tail -1
+          echo '{}' > /tmp/a.json
+          for i in 1 2 3; do python3 tools/arb_scan.py /tmp/a.json 2>&1 | tee -a /tmp/log.txt; sleep 60; done
+          mkdir /tmp/p && cp /tmp/a.json /tmp/log.txt /tmp/p && cd /tmp/p && git init -q -b value-test-data && git add . && git -c user.name=value-test -c user.email=actions@users.noreply.github.com commit -qm test
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" value-test-data

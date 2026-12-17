@@ -111,7 +111,7 @@ details.wk>.wkb{padding:0 10px 10px}
   <section class="card" id="p-mine">
     <div class="tiles" id="yTiles" style="margin-bottom:12px"></div>
     <div id="yWeeks"></div>
-    <p class="hint" style="margin-top:8px">From your CFB Bets 2026 sheet, Week 11 on. Tonight's and this weekend's bets are on the <a href="cfb.html">College football</a> card.</p>
+    <p class="hint" style="margin-top:8px">From your CFB Bets 2026 sheet, Week 11 on. CLV = your number against the closing line, for full-game spreads and totals from Week 13 on; the % also counts the price you paid. Tonight's and this weekend's bets are on the <a href="cfb.html">College football</a> card.</p>
   </section>
   <p class="hint" id="foot"></p>
 </div>
@@ -353,18 +353,44 @@ function drawModel(){
   $('#mOldWrap').hidden = !old.length; if (old.length) table($('#mOld'), cols(false), old, 'week', true);
   $('#mNote').textContent = GD.updated ? `Gameday lines saved through ${new Date(GD.updated).toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'2-digit'})} ET.` + (GD.games.some(e => e.close_src) ? ' Games that kicked off before the job started (early Week 13) use the books’ pre-game lines left in the final feed.' : '') : 'Gameday lines aren’t saved yet.';
 }
+// ---------- Closing line value (Dec 17 2026) ----------
+// Full-game spreads and totals, from the gameday job's closing lines (week 13 on). Points = your number against the close. "After price"
+// turns those points into a win chance (results land about 15 points either side of the close: average miss 12.0 in cfb-data/backtest.json)
+// and takes off what you paid, so a better number bought at a worse price isn't counted as value twice.
+const CLV_SD = 15;
+const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+function clvOf(r){
+  const o = /odds ([+-]\d+)/i.exec(r.notes || ''), b = String(r.bet).trim(), type = String(r.type).toLowerCase(); let m, pts = null, close = '';
+  const games = GD.games.filter(e => e.week == r.week && e.away && e.home), same = (a, c) => nn(a) === nn(c);
+  if (type === 'spread' && (m = /^(.+?) ([+-]\d+(?:\.\d+)?)(?: (?:vs\.?|at) (.+))?$/.exec(b))){
+    const e = games.filter(e => (same(e.away, m[1]) || same(e.home, m[1])) && (!m[3] || same(e.away, m[3]) || same(e.home, m[3])));
+    if (e.length !== 1 || e[0].close_home == null) return null;
+    const c = same(e[0].home, m[1]) ? e[0].close_home : -e[0].close_home; pts = +m[2] - c; close = spr(m[1], c);
+  } else if (type === 'total' && (m = /^(Over|Under) (\d+(?:\.\d+)?) \((.+?) (?:vs\.?|at) (.+)\)$/i.exec(b))){
+    const e = games.filter(e => (same(e.away, m[3]) && same(e.home, m[4])) || (same(e.home, m[3]) && same(e.away, m[4])));
+    if (e.length !== 1 || e[0].close_total == null) return null;
+    pts = (e[0].close_total - m[2]) * (/over/i.test(m[1]) ? 1 : -1); close = `${m[1]} ${e[0].close_total}`;
+  } else return null;
+  const od = o ? +o[1] : null, pay = od == null ? null : od > 0 ? 1 + od / 100 : 1 + 100 / Math.abs(od);
+  return { pts, close, pct: pay == null ? null : (cdf(pts / CLV_SD) * pay - 1) * 100 };
+}
 function drawMine(){
   if (!$('#yWeeks')) return;
+  Y.forEach(r => { const c = clvOf(r); r.clv = c ? c.pts : null; r.clvp = c ? c.pct : null; r.close = c ? c.close : ''; });
   const g = Y.filter(r=>/win|loss|push/i.test(r.result)), rec = record(g,'result');
   const pl = Y.reduce((s,r)=>s+(num(r.pl)||0),0), staked = g.reduce((s,r)=>s+(num(r.stake)||0),0);
   $('#yTiles').innerHTML = `<div class="tile"><b>${rec.w}-${rec.l}${rec.p?'-'+rec.p:''}</b><span>Record</span></div>
     <div class="tile"><b>${sgn((pl/50).toFixed(2))}u</b><span>Units</span></div>
     <div class="tile"><b>${staked?sgn((100*pl/staked).toFixed(1)):0}%</b><span>ROI on graded bets</span></div>`;
+  const cv = Y.filter(r => r.clv != null), cp = cv.filter(r => r.clvp != null), mean = (x, k) => x.reduce((a, r) => a + r[k], 0) / x.length, col = v => v > 0 ? 'up' : v < 0 ? 'down' : '';
+  if (cv.length) $('#yTiles').innerHTML += `<div class="tile"><b class="${col(mean(cv,'clv'))}">${sgn(mean(cv,'clv').toFixed(1))}</b><span>CLV points · beat close ${cv.filter(r=>r.clv>0).length}/${cv.length}</span></div>`
+    + (cp.length ? `<div class="tile"><b class="${col(mean(cp,'clvp'))}">${sgn(mean(cp,'clvp').toFixed(1))}%</b><span>CLV after price · ${cp.length} bets</span></div>` : '');
   const cols = [
     {k:'when',h:'When',n:1,f:r=>esc(r.date)}, {k:'bet',h:'Bet',t:1,f:r=>`<b>${esc(r.bet)}</b>`}, {k:'type',h:'Type'},
     {k:'stake',h:'Risk',n:1,f:r=>num(r.stake)!=null?(r.stake/50).toFixed(2)+'u':''}, {k:'to_win',h:'To win',n:1,f:r=>num(r.to_win)!=null?(r.to_win/50).toFixed(2)+'u':''},
     {k:'result',h:'Result',f:r=>/win/i.test(r.result)?'<span class="up">Win</span>':/loss/i.test(r.result)?'<span class="down">Loss</span>':esc(r.result)},
-    {k:'pl',h:'P/L',n:1,f:r=>{ const v=num(r.pl); return v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${sgn((v/50).toFixed(2))}u</span>`; }}
+    {k:'pl',h:'P/L',n:1,f:r=>{ const v=num(r.pl); return v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${sgn((v/50).toFixed(2))}u</span>`; }},
+    {k:'clv',h:'CLV',n:1,f:r=>r.clv==null?'':`<span class="${col(r.clv)}">${sgn(r.clv.toFixed(1))} pts</span><div class="hint" style="margin:0">close ${esc(r.close)}${r.clvp!=null?' · '+sgn(r.clvp.toFixed(1))+'%':''}</div>`}
   ];
   // Dec 2 2026 (Aidan): one collapsible section per week, newest week open.
   Y.forEach((r,i) => { const t = Date.parse('2026 ' + r.date); r.when = isNaN(t) ? -i : t; });
@@ -375,7 +401,7 @@ function drawMine(){
     const rc = record(gr,'result'), u = rows.reduce((s,r)=>s+(num(r.pl)||0),0)/50;
     det.querySelector('summary').innerHTML = `<span class="wkn">Week ${w}</span><span class="wks">${rc.w}-${rc.l}${rc.p?'-'+rc.p:''} · ${rows.length} bet${rows.length===1?'':'s'}</span><span class="wkp ${u>0?'up':u<0?'down':''}">${sgn(u.toFixed(2))}u</span>`;
     const tb = det.querySelector('table');
-    table(tb, cols, rows, 'when', true, { w: { when: 14.5, bet: 44.5, type: 11, stake: 7, to_win: 7, result: 7.5, pl: 8.5 }, min: 880 });
+    table(tb, cols, rows, 'when', true, { w: { when: 14, bet: 33, type: 9.5, stake: 6.5, to_win: 6.5, result: 7, pl: 7.5, clv: 16 }, min: 960 });
     det.addEventListener('toggle', () => { if (det.open) tb._fit(); });
   });
 }

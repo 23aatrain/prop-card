@@ -38,7 +38,7 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             t0=$(date +%s)
             # pick up any change to the scanner pushed while this run is going
-            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/arb_scan.py
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/arb_scan.py tools/value_scan.py
             cp /tmp/arb.json /tmp/next.json
             if timeout 420 python3 tools/arb_scan.py /tmp/next.json; then
               mv /tmp/next.json /tmp/arb.json

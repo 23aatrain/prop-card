@@ -2,7 +2,7 @@ name: WCBB data pull (one-off, for the backtest)
 on:
   push:
     branches: [wcbb-research]
-    paths: ['.github/workflows/wcbb-research.yml', 'tools/wcbb/fetch.py']
+    paths: ['.github/workflows/wcbb-research.yml', 'tools/wcbb/fetch2.py']
 permissions:
   contents: write
 jobs:
@@ -11,8 +11,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - run: python3 tools/wcbb/fetch.py 2>&1 | tee fetch.log
+      - run: python3 tools/wcbb/fetch2.py 2>&1 | tee fetch.log
       - run: |
-          mkdir -p wcbb-raw; cp out/* fetch.log wcbb-raw/
+          mkdir -p wcbb-raw; cp out/* wcbb-raw/; cp fetch.log wcbb-raw/fetch2.log
           git config user.name "wcbb-research-bot"; git config user.email "actions@users.noreply.github.com"
           git add wcbb-raw; git commit -qm "WCBB backtest data"; git push -q origin HEAD:wcbb-research

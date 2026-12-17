@@ -17,7 +17,7 @@
 "clv_n": 3,
 "clv_avg": -0.67,
 "clv_beat": 1,
-"open": 1
+"open": 3
 },
 "bets": [
 {
@@ -373,11 +373,63 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-18|Florida Atlantic|Loyola Chicago",
+"date": "2026-12-18",
+"start": "2026-12-18T19:00:00.000Z",
+"away": "Florida Atlantic",
+"home": "Loyola Chicago",
+"neutral": true,
+"side": "Under",
+"line": 150.5,
+"odds": 113,
+"book": "Novig",
+"open_total": 150.5,
+"model_total": 146.8,
+"edge": 3.7,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-17T19:11:34.146486+00:00",
+"an_id": 299853,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-18|Utah Tech|UC Riverside",
+"date": "2026-12-18",
+"start": "2026-12-19T01:00:00.000Z",
+"away": "Utah Tech",
+"home": "UC Riverside",
+"neutral": false,
+"side": "Over",
+"line": 154.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 154.5,
+"model_total": 158.1,
+"edge": 3.6,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-17T20:08:15.304130+00:00",
+"an_id": 298326,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-17T09:07:47.646908+00:00"
+"updated": "2026-12-17T22:20:38.852672+00:00"
 }

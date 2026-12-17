@@ -471,7 +471,8 @@
    "player": "David McComb",
    "reason": "injury",
    "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
-   "first_seen": "2026-12-09T17:00:00Z"
+   "first_seen": "2026-12-09T17:00:00Z",
+   "out_since": "2026-09-26"
   },
   {
    "team": "UCF",
@@ -1572,6 +1573,14 @@
    "first_seen": "2026-11-09T23:36:00Z",
    "out_since": "2026-11-07",
    "note": "Old news: RB, concussion late in the Penn State game, has not played since; coach said Dec 14 he will not play in the Independence Bowl"
+  },
+  {
+   "team": "Miami (OH)",
+   "player": "Malcolm McCain",
+   "reason": "transfer portal",
+   "source": "https://miamiredhawks.com/news/2026/12/16/football-bowl-preview-miami-vs-delaware",
+   "first_seen": "2026-12-07T00:50:55Z",
+   "note": "First-team All-MAC LB; the school's Dec 16 bowl preview lists him as not at the bowl game; first_seen = time of On3's first portal post (from the post ID)"
   }
  ]
 }

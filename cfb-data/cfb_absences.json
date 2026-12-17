@@ -1537,6 +1537,24 @@
    "source": "https://sports.yahoo.com/college-football/articles/texas-states-time-fbs-reception-195116253.html",
    "first_seen": "2026-12-12T12:00:00Z",
    "note": "Bowl absence reported Dec 15 by SportsLine: Texas State will be without him in the Famous Idaho Potato Bowl."
+  },
+  {
+   "team": "UCF",
+   "player": "Isaiah Nixon",
+   "reason": "suspension",
+   "source": "https://www.on3.com/sites/ucf-sports/news/scott-frost-talks-cactus-bowl-preparation-roster-retention-and-more/",
+   "first_seen": "2026-12-16T17:21:00Z",
+   "out_since": "2026-12-16",
+   "note": "Starting DE; Frost said Dec 16 he won't be part of the bowl game. Prosecutors declined to file charges that evening and it is unclear if the suspension was lifted (WFTV), so recheck. first_seen = earliest timed report that he was missing from practice; out_since = day the suspension was reported."
+  },
+  {
+   "team": "Fresno State",
+   "player": "Loyall Mouzon",
+   "reason": "injury",
+   "source": "https://www.bettingpros.com/articles/college-football-picks-predictions-san-juan-bowl-wednesday-december-16-2026/",
+   "first_seen": "2026-11-28T12:00:00Z",
+   "out_since": "2026-11-28",
+   "note": "Old news: CB, missed the regular-season finale; a Dec 16 preview says he is expected to miss the bowl. Dates = first game missed."
   }
  ]
 }

@@ -11,13 +11,13 @@
 },
 "record_v2": {
 "w": 0,
-"l": 0,
+"l": 3,
 "p": 0,
-"units": 0,
-"clv_n": 0,
-"clv_avg": null,
-"clv_beat": 0,
-"open": 4
+"units": -3.18,
+"clv_n": 3,
+"clv_avg": -0.67,
+"clv_beat": 1,
+"open": 1
 },
 "bets": [
 {
@@ -290,11 +290,11 @@
 "at": "2026-12-15T20:54:08.480710+00:00",
 "an_id": 302329,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 147,
+"result": "Loss",
+"close": 147.5,
+"clv_pts": -3.0,
+"units_won": -1.06
 },
 {
 "key": "2026-12-16|Georgia State|James Madison",
@@ -316,11 +316,11 @@
 "at": "2026-12-15T20:54:08.480710+00:00",
 "an_id": 298294,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 137,
+"result": "Loss",
+"close": 148.5,
+"clv_pts": 1.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-16|San Francisco|Texas State",
@@ -342,11 +342,11 @@
 "at": "2026-12-16T09:21:59.243574+00:00",
 "an_id": 301319,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 116,
+"result": "Loss",
+"close": 137.5,
+"clv_pts": 0.0,
+"units_won": -1.02
 },
 {
 "key": "2026-12-17|Manhattan|Wagner",
@@ -379,5 +379,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-17T03:25:04.043002+00:00"
+"updated": "2026-12-17T09:07:47.646908+00:00"
 }

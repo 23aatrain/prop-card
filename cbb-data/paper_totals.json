@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 13,
-"l": 6,
+"w": 14,
+"l": 9,
 "p": 0,
-"units": 6.4
+"units": 4.1
 },
 "vs_close": {
-"w": 12,
-"l": 6,
+"w": 13,
+"l": 9,
 "p": 1,
-"units": 5.4
+"units": 3.1
 },
-"open": 5,
-"clv_n": 19,
-"clv_avg": 1.76,
-"clv_beat": 15,
+"open": 1,
+"clv_n": 23,
+"clv_avg": 1.5,
+"clv_beat": 17,
 "overs": {
-"w": 12,
-"l": 6,
+"w": 13,
+"l": 9,
 "p": 0,
-"units": 5.4
+"units": 3.1
 },
 "unders": {
 "w": 1,
@@ -465,11 +465,11 @@
 "model": "v2",
 "cons_at_log": 140.5,
 "logged": "2026-12-15T20:51:45.645270+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 158,
+"close": 144.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 4.0
 },
 {
 "key": "2026-12-16|Dartmouth|Temple",
@@ -487,11 +487,11 @@
 "model": "v2",
 "cons_at_log": 150.5,
 "logged": "2026-12-15T20:51:45.645270+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 147,
+"close": 147.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": -4.0
 },
 {
 "key": "2026-12-16|Georgia State|James Madison",
@@ -509,11 +509,11 @@
 "model": "v2",
 "cons_at_log": 147.5,
 "logged": "2026-12-15T20:51:45.645270+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 137,
+"close": 148.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 1.0
 },
 {
 "key": "2026-12-16|San Francisco|Texas State",
@@ -531,11 +531,11 @@
 "model": "v2",
 "cons_at_log": 137.5,
 "logged": "2026-12-16T09:17:01.394442+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 116,
+"close": 137.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 0.0
 },
 {
 "key": "2026-12-17|Manhattan|Wagner",
@@ -560,5 +560,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-16T22:22:17.301331+00:00"
+"updated": "2026-12-17T09:07:47.787503+00:00"
 }

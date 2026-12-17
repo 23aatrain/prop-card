@@ -272,3 +272,54 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* Dec 16 2026 (Aidan): on a phone, ESPN game links (Gamecast, Fightcenter) open that game in the ESPN app.
+   - iPhone/iPad: tries the app; if the page is still showing a moment later, a small bar offers the web Gamecast.
+   - Android: the browser opens the app, or the web Gamecast when the app isn't installed.
+   - Computers: the plain espn.com link, unchanged.
+   ESPN doesn't document this address; if it ever stops working, delete this block and the web links are back. */
+(function () {
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!android && !ios) return;
+  var SPORT = { 'nfl': ['football', 'nfl'], 'college-football': ['football', 'college-football'], 'nba': ['basketball', 'nba'],
+    'mens-college-basketball': ['basketball', 'mens-college-basketball'], 'nhl': ['hockey', 'nhl'], 'mma': ['mma', 'ufc'] };
+  function appPath(href) {
+    var m = /^https?:\/\/(?:www\.)?espn\.com\/([a-z-]+)\/[a-z]+\/_\/(?:gameId|id)\/(\d+)/i.exec(href || '');
+    var s = m && SPORT[m[1].toLowerCase()];
+    // "/id/" is also used by player and team pages: only Fightcenter counts there.
+    if (!s || (/\/_\/id\//i.test(href) && !/\/fightcenter\//i.test(href))) return null;
+    return 'x-callback-url/showGame?sportName=' + s[0] + '&leagueAbbrev=' + s[1] + '&gameId=' + m[2];
+  }
+  var bar = null, timer = 0;
+  function clear() { clearTimeout(timer); if (bar) { bar.remove(); bar = null; } }
+  function offerWeb(url) {
+    clear();
+    bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#15181d;color:#fff;font:15px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4)';
+    var t = document.createElement('span'); t.textContent = "ESPN app didn't open?";
+    var a = document.createElement('a'); a.textContent = 'Open on web'; a.href = url; a.target = '_blank'; a.rel = 'noopener';
+    a.setAttribute('data-web', '1'); a.style.cssText = 'color:#8ec5ff;font-weight:600;padding:6px 4px;white-space:nowrap';
+    a.addEventListener('click', function () { setTimeout(clear, 0); });
+    bar.append(t, a); document.body.append(bar);
+    timer = setTimeout(clear, 8000);
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clear(); });   // the app opened
+  document.addEventListener('click', function (e) {
+    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest && e.target.closest('a[href*="espn.com/"]');
+    if (!a || a.hasAttribute('data-web')) return;
+    var p = appPath(a.href); if (!p) return;
+    e.preventDefault();
+    if (android) {
+      location.href = 'intent://' + p + '#Intent;scheme=sportscenter;package=com.espn.score_center;S.browser_fallback_url=' + encodeURIComponent(a.href) + ';end';
+      return;
+    }
+    var url = a.href;
+    clear();
+    timer = setTimeout(function () { if (!document.hidden) offerWeb(url); }, 1500);
+    location.href = 'sportscenter://' + p;
+  }, true);
+})();

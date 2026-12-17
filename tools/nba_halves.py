@@ -21,12 +21,13 @@ Paper tests, fixed before any result came in (Dec 16 2026), 1 unit each at the l
   spot second-half Under in an expected-normal game with a halftime margin of 3 or less, or a first half 10+ points under half the total
 """
 import sys, json, os, math, statistics as st, urllib.request, time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo('America/New_York')
 AN = 'https://api.actionnetwork.com/web/v2/scoreboard/nba?bookIds={b}&periods=event,firsthalf,secondhalf&date={d}'
-ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={}-{}&limit=500'
+ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={}&limit=40'
 BOOKS = {'69': 'FanDuel', '68': 'DraftKings', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '79': 'bet365', '71': 'BetRivers'}
 FIT = dict(h1=(-2.27, 4.71), h2=(3.92, -6.74))
 EDGE = 1.5
@@ -254,10 +255,10 @@ if __name__ == '__main__':
     path = sys.argv[2]; S = json.load(open(path)) if os.path.exists(path) else {}
     now = now_utc(); d0 = now.astimezone(ET).date(); games = []
     try:
-        # first run reads the season a month at a time; after that, the last four days through tomorrow
+        # first run reads the season so far, a day at a time; after that, the last four days through tomorrow
         a = d0 - timedelta(days=4) if S.get('done') else datetime(SEASON - 1, 10, 15).date()
-        while a <= d0 + timedelta(days=1):
-            b = min(a + timedelta(days=27), d0 + timedelta(days=1)); games += read_board(get(ESPN.format(a.strftime('%Y%m%d'), b.strftime('%Y%m%d')))); a = b + timedelta(days=1)
+        days = [a + timedelta(days=i) for i in range((d0 - a).days + 2)]
+        with ThreadPoolExecutor(6) as ex: games = list({g['id']: g for j in ex.map(lambda d: get(ESPN.format(d.strftime('%Y%m%d'))), days) for g in read_board(j)}.values())
         S.pop('err_sched', None); S.pop('err_pbp', None)
     except Exception as e:
         S['err_sched'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err_sched']); print(0); sys.exit()

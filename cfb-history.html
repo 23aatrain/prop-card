@@ -361,7 +361,8 @@ const CLV_SD = 15;
 const cdf = z => { const t = 1 / (1 + .2316419 * Math.abs(z)), d = .3989423 * Math.exp(-z * z / 2), p = d * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
 function clvOf(r){
   const o = /odds ([+-]\d+)/i.exec(r.notes || ''), b = String(r.bet).trim(), type = String(r.type).toLowerCase(); let m, pts = null, close = '';
-  const games = GD.games.filter(e => e.week == r.week && e.away && e.home), same = (a, c) => nn(a) === nn(c);
+  const wk = GD.games.filter(e => e.week == r.week && e.away && e.home), games = wk.filter(e => e.final_home != null || !wk.some(x => x !== e && x.final_home != null && x.away === e.home && x.home === e.away)),   // a neutral-site game can be listed both ways round: keep the graded one
+    same = (a, c) => nn(a) === nn(c);
   if (type === 'spread' && (m = /^(.+?) ([+-]\d+(?:\.\d+)?)(?: (?:vs\.?|at) (.+))?$/.exec(b))){
     const e = games.filter(e => (same(e.away, m[1]) || same(e.home, m[1])) && (!m[3] || same(e.away, m[3]) || same(e.home, m[3])));
     if (e.length !== 1 || e[0].close_home == null) return null;
@@ -390,7 +391,7 @@ function drawMine(){
     {k:'stake',h:'Risk',n:1,f:r=>num(r.stake)!=null?(r.stake/50).toFixed(2)+'u':''}, {k:'to_win',h:'To win',n:1,f:r=>num(r.to_win)!=null?(r.to_win/50).toFixed(2)+'u':''},
     {k:'result',h:'Result',f:r=>/win/i.test(r.result)?'<span class="up">Win</span>':/loss/i.test(r.result)?'<span class="down">Loss</span>':esc(r.result)},
     {k:'pl',h:'P/L',n:1,f:r=>{ const v=num(r.pl); return v==null?'':`<span class="${v>0?'up':v<0?'down':''}">${sgn((v/50).toFixed(2))}u</span>`; }},
-    {k:'clv',h:'CLV',n:1,f:r=>r.clv==null?'':`<span class="${col(r.clv)}">${sgn(r.clv.toFixed(1))} pts</span><div class="hint" style="margin:0">close ${esc(r.close)}${r.clvp!=null?' · '+sgn(r.clvp.toFixed(1))+'%':''}</div>`}
+    {k:'clv',h:'CLV',n:1,f:r=>r.clv==null?'':`<span class="${col(r.clv)}">${sgn(r.clv.toFixed(1))} pts</span><div class="hint" style="margin:0;white-space:normal">close ${esc(r.close.split(' ').pop())}${r.clvp!=null?' · '+sgn(r.clvp.toFixed(1))+'%':''}</div>`}
   ];
   // Dec 2 2026 (Aidan): one collapsible section per week, newest week open.
   Y.forEach((r,i) => { const t = Date.parse('2026 ' + r.date); r.when = isNaN(t) ? -i : t; });

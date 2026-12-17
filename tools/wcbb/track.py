@@ -14,6 +14,7 @@ from datetime import datetime, timedelta, timezone
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..'))
 EDGE, SLIP, MAXP = 2.0, 1.0, -120
 C = json.load(open(os.path.join(HERE, 'coef.json')))
+NAMES = json.load(open(os.path.join(HERE, 'an_names.json')))     # Action Network's team name -> ESPN team id, from 18,600 games matched on date and score
 L = 'womens-college-basketball'
 OD = f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/{L}/events/{{0}}/competitions/{{0}}/odds'
 SUM = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{L}/scoreboard?dates={{}}&groups=50&limit=400'
@@ -64,10 +65,10 @@ def step(S, D, now, lines, offers, finals):
     K = S.setdefault('picks', {}); up = {g['id']: g for g in D.get('games') or []}; n = dict(ready=0, lined=0, wait=0)
     for i, g in up.items():
         if P(g['t']) <= now or not g['ok']: continue
-        if i in K: continue
         o = lines.get(i); n['ready'] += 1
         if not o or o['open'] is None: continue
         n['lined'] += 1
+        if i in K: continue
         if not g['fresh']: n['wait'] += 1; continue
         e = predict(g['v2'], o['open'])
         if abs(e) < EDGE: continue
@@ -97,7 +98,6 @@ def step(S, D, now, lines, offers, finals):
 def load_offers(D, now, err):
     """prices at his books: Action Network (FanDuel, BetMGM, Caesars, Fanatics) and Novig, through the Arb Finder's readers"""
     import arb_scan as A
-    from cbb_bet_alerts import team_is
     A.LEAGUES['ncaaw'] = ('NCAAWB', ''); A.LABEL['ncaaw'] = 'WCBB'; A.DAYS = 4
     G, e = A.load_an('ncaaw', now); err += e
     if not G: err.append('sportsbook prices'); return {}
@@ -117,10 +117,12 @@ def load_offers(D, now, err):
         if P(g['t']) <= now: continue
         for q in G.values():
             if abs((q['st'] - P(g['t'])).total_seconds()) > 6 * 3600: continue
-            if (team_is(q['tb'], g['hn']) and team_is(q['ta'], g['an'])) or (team_is(q['ta'], g['hn']) and team_is(q['tb'], g['an'])):
+            if {NAMES.get(q['ta'].get('location')), NAMES.get(q['tb'].get('location'))} == {g['h'], g['a']}:
                 out[g['id']] = [dict(bk=o['bk'], sd='over' if o['sd'] == 'a' else 'under', l=o['ln'], od=o['am'] if 'am' in o else round(100 * (1 - o['c']) / o['c']) if o['c'] < .5 else round(-100 * o['c'] / (1 - o['c']))) for o in q['offers'] if o['mk'] == 'tot' and o['bk'] in MINE]
                 break
-    print('books:', len(G), 'games on the board,', len(out), 'matched,', sum(bool(v) for v in out.values()), 'with totals'); return out
+    print('books:', len(G), 'games on the board,', len(out), 'matched,', sum(bool(v) for v in out.values()), 'with totals')
+    if len(G) >= 10 and len(out) < .5 * min(len(G), sum(P(g['t']) > now for g in D['games'])): err.append('some sportsbook prices')
+    return out
 
 
 def run(path, model):

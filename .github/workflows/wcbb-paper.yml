@@ -10,7 +10,7 @@ on:
     types: [completed]
   push:
     branches: [main]
-    paths: ['tools/wcbb/track.py', '.github/workflows/wcbb-paper.yml']
+    paths: ['tools/wcbb/track.py', 'tools/wcbb/an_names.json', '.github/workflows/wcbb-paper.yml']
 permissions:
   contents: write
 concurrency:

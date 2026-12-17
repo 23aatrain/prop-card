@@ -1,0 +1,20 @@
+name: NBA half-total line history (one-off, for the backtest)
+# Aidan, Dec 16 2026: "test second halves", "test if the market has overadjusted". Saves to the nba-halves-hist branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nba-halves-hist.yml']
+permissions:
+  contents: write
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/pub && python3 tools/nba_halves_hist.py /tmp/pub/hist.csv /tmp/pub/sample.json
+          cd /tmp/pub && git init -q -b nba-halves-hist && git add .
+          git -c user.name="nba-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA half-total line history"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" nba-halves-hist

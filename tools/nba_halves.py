@@ -79,6 +79,7 @@ def read_board(j):
         if min(map(len, q)) >= 2 and (g['half'] or g['per'] > 2 or g['done']):
             x, y = sum(q[0][:2]), sum(q[1][:2]); g['h1'], g['margin'] = int(x + y), int(abs(x - y))
         if g['done'] and min(map(len, q)) >= 4:
+            g['fs'] = (int(sum(q[0])), int(sum(q[1])))
             g['h2'] = int(sum(q[0][2:]) + sum(q[1][2:])); g['reg2'] = int(sum(q[0][2:4]) + sum(q[1][2:4]))
         out.append(g)
     return out
@@ -300,6 +301,10 @@ if __name__ == '__main__':
     except Exception as e:
         S['err_sched'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err_sched']); print(0); sys.exit()
     wait = step(S, games, board, now, paces())
+    try:                                                          # full-game totals v2 + Injury watch, saved alongside (tools/nba_v2.py)
+        import nba_v2
+        nba_v2.track(S.setdefault('v2', {}), games, now); S.pop('err_v2', None); print('NBA v2:', S['v2']['rec'])
+    except Exception as e: S['err_v2'] = f'{type(e).__name__}: {e}'[:160]
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"NBA halves: {len(S['done'])} finished games, {len(S['games'])} tracked, records {S['rec']}", {k: v for k, v in S.items() if k.startswith('err')})
     print(wait)

@@ -28,9 +28,11 @@ jobs:
             git fetch -q --depth 1 origin nba-halves-data && git show FETCH_HEAD:halves.json > /tmp/halves.json || { echo "could not load the log"; exit 1; }
             python3 -c "import json;json.load(open('/tmp/halves.json'))" || { echo "log did not parse"; exit 1; }
           else echo '{}' > /tmp/halves.json; fi
-          python3 tools/nba_halves.py --test || { echo "self-check failed"; exit 1; }
+          python3 tools/nba_v2.py --test && python3 tools/nba_halves.py --test || { echo "self-check failed"; exit 1; }
           end=$(( $(date +%s) + 340*60 )); fails=0
           while [ "$(date +%s)" -lt "$end" ]; do
+            # the daily NBA job may have refreshed the model inputs since this run started
+            git fetch -q --depth 1 origin main && for f in nba-data/v2.json nba-data/grades.json; do git show FETCH_HEAD:$f > /tmp/in.json 2>/dev/null && [ -s /tmp/in.json ] && cp /tmp/in.json $f; done
             cp /tmp/halves.json /tmp/next.json
             if timeout 300 python3 tools/nba_halves.py run /tmp/next.json | tee /tmp/log.txt && python3 -c "import json;json.load(open('/tmp/next.json'))"; then
               fails=0; mv /tmp/next.json /tmp/halves.json; wait=$(tail -1 /tmp/log.txt)

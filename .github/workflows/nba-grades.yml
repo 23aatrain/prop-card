@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', 'tools/nba_inj.py', 'tools/nba_absences.py', 'tools/nba_2k.py', 'tools/nba_injuries.py', 'tools/nba_odds.py', '.github/workflows/nba-grades.yml']
+    paths: ['tools/nba_model.py', 'tools/nba_build.py', 'tools/nba_sim.py', 'tools/nba_inj.py', 'tools/nba_absences.py', 'tools/nba_2k.py', 'tools/nba_injuries.py', 'tools/nba_odds.py', 'tools/nba_v2.py', 'tools/nba_v2_coef.json', '.github/workflows/nba-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -44,6 +44,9 @@ jobs:
           # current sportsbook lines (ESPN odds feed, DraftKings) for grading potential bets
           python3 tools/nba_odds.py now /tmp/sch.parquet nba-data/odds_now.json || echo "No current lines"
           python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data $INJ
+          # totals v2 + Injury watch inputs (paper only, Dec 16 2026): top up closing lines, then features for the next games
+          python3 tools/nba_odds.py add /tmp/sch.parquet nba-data/lines/hist_${S}.csv || echo "Closing lines not topped up"
+          python3 tools/nba_v2.py build /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data/lines/hist_${S}.csv nba-data/v2.json || echo "No v2 inputs"
           python3 tools/nba_sim.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet nba-data 20000 /tmp/pb.parquet $INJ
       - name: Commit
         run: |

@@ -1,12 +1,13 @@
 """NBA sportsbook lines from ESPN's free odds feed (DraftKings first, else the first book listed), opening and closing numbers.
 
   python3 tools/nba_odds.py hist SCHEDULE.parquet OUT.csv     # every finished regular-season game (one-off, for the backtest)
+  python3 tools/nba_odds.py add SCHEDULE.parquet OUT.csv      # daily: only finished games not in OUT.csv yet (NBA totals v2)
   python3 tools/nba_odds.py now SCHEDULE.parquet OUT.json     # games in the next 3 days: current lines for Potential bets
 
 Spreads are from the home team's side (negative = home favored). Aidan, Dec 14 2026: "grade potential bets", "anything to check
 over/unders", "show what the current bet is".
 """
-import sys, json, csv, time, urllib.request, concurrent.futures as cf
+import sys, os, json, csv, time, urllib.request, concurrent.futures as cf
 import pandas as pd
 
 URL = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/events/{0}/competitions/{0}/odds'
@@ -62,6 +63,15 @@ if __name__ == '__main__':
         with open(out, 'w', newline='') as f:
             w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
         print(f'NBA odds history: {len(rows)} of {len(ids)} games -> {out}')
+    elif mode == 'add':
+        old = list(csv.DictReader(open(out))) if os.path.exists(out) else []
+        have = {str(r['gid']) for r in old}
+        ids = [i for i in s[(s.season_type == 2) & s.status_type_completed].id.astype(str) if i not in have]
+        new = [r for r in fetch(ids) if r['tot_close'] is not None or r['tot_now'] is not None]
+        if new:
+            with open(out, 'w', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=list(new[0])); w.writeheader(); w.writerows(old + new)
+        print(f'NBA odds history: +{len(new)} of {len(ids)} missing games -> {out}')
     else:
         now = pd.Timestamp.now(tz='UTC')
         up = s[(~s.status_type_completed) & (s.dt > now - pd.Timedelta(hours=4)) & (s.dt < now + pd.Timedelta(days=3))]

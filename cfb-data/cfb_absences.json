@@ -1629,6 +1629,38 @@
    "source": "https://sports.yahoo.com/college-football/articles/injuries-pending-staff-changes-smu-201628064.html",
    "first_seen": "2026-12-07T12:00:00Z",
    "note": "DB; announced his portal plan Dec 7 (SI, no time found); Dallas Morning News Dec 16: likely won't play in the Sun Bowl; SMU has not confirmed"
+  },
+  {
+   "team": "Penn State",
+   "player": "Anthony Donkoh",
+   "reason": "draft opt-out",
+   "source": "https://www.on3.com/teams/penn-state-nittany-lions/news/penn-state-tackle-anthony-donkoh-declares-for-the-2027-nfl-draft/",
+   "first_seen": "2026-12-16T17:17:00Z",
+   "note": "Starting RT; On3 and Nittany Sports Now (Dec 16): not expected to play in the Music City Bowl"
+  },
+  {
+   "team": "USC",
+   "player": "Kameryn Crawford",
+   "reason": "transfer portal",
+   "source": "https://www.si.com/college/usc/football/usc-trojans-kameryn-crawford-joins-lengthy-list-transfer-portal-departures",
+   "first_seen": "2026-12-12T16:40:38Z",
+   "note": "SI (Dec 12): USC plays the Las Vegas Bowl without him; HottyToddy (Dec 17) lists him among the expected absences"
+  },
+  {
+   "team": "USC",
+   "player": "Braylan Shelby",
+   "reason": "transfer portal",
+   "source": "https://www.hottytoddy.com/2026/12/17/ole-miss-usc-las-vegas-bowl-opt-outs/",
+   "first_seen": "2026-12-11T20:09:14Z",
+   "note": "HottyToddy (Dec 17) lists him among the USC linemen expected to miss the Las Vegas Bowl"
+  },
+  {
+   "team": "USC",
+   "player": "Chasen Johnson",
+   "reason": "transfer portal",
+   "source": "https://www.hottytoddy.com/2026/12/17/ole-miss-usc-las-vegas-bowl-opt-outs/",
+   "first_seen": "2026-12-12T00:31:49Z",
+   "note": "HottyToddy (Dec 17): USC expected to be without him in the Las Vegas Bowl"
   }
  ]
 }

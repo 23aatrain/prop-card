@@ -7,7 +7,8 @@ His books = arb_scan.MINE: FanDuel, BetMGM, Caesars, Fanatics, Novig and Kalshi 
 Arb Finder's readers and bad-price checks; the other books on the feed only help spot a wrong price and are dropped before anything
 is saved. BetMGM's NHL moneylines are left out (the feed sometimes swaps its two teams' prices; arb_scan.SKIP).
 Per game: best moneyline each way and who has it, q = home no-vig chance (middle of his books), the main total, the best over and
-under at it, and qo = the over's no-vig chance there. tools/nhl_build.py grades and logs bets from these.
+under at it, and qo = the over's no-vig chance there. nb / nbt = how many of his sportsbooks (not exchanges) post the moneyline / total:
+nothing is graded at 0, because days ahead Kalshi or Novig alone is too thin to call a market. tools/nhl_build.py grades and logs bets from these.
 """
 import json, os, statistics as st, sys
 from collections import Counter
@@ -33,6 +34,11 @@ def fair(of, ln=None):
     return round(st.median(v), 4) if v else None
 
 
+def books(of, ln=None):
+    """How many of his sportsbooks (not the exchanges) post both sides."""
+    return sum(1 for bk in {o['bk'] for o in of} - set(A.FEE) if low([o for o in of if o['bk'] == bk], 'a', ln) and low([o for o in of if o['bk'] == bk], 'b', ln))
+
+
 def main_total(of):
     """The total most of his books hang; each book's own main line is the one priced closest to even."""
     mains = []
@@ -51,11 +57,11 @@ def row(offers):
     of = [o for o in offers if o['bk'] in A.MINE]; out = {}
     ml = [o for o in of if o['mk'] == 'ml']; a, h, q = low(ml, 'a'), low(ml, 'b'), fair(ml)
     if a and h and q is not None:
-        out.update(ml_a=american(a['c']), ml_a_bk=a['bk'], ml_h=american(h['c']), ml_h_bk=h['bk'], q=q)
+        out.update(ml_a=american(a['c']), ml_a_bk=a['bk'], ml_h=american(h['c']), ml_h_bk=h['bk'], q=q, nb=books(ml))
     tt = [o for o in of if o['mk'] == 'tot']; ln = main_total(tt)
     if ln is not None:
         o, u = low(tt, 'a', ln), low(tt, 'b', ln)
-        out.update(tot=ln, over=american(o['c']), over_bk=o['bk'], under=american(u['c']), under_bk=u['bk'], qo=round(1 - fair(tt, ln), 4))
+        out.update(tot=ln, over=american(o['c']), over_bk=o['bk'], under=american(u['c']), under_bk=u['bk'], qo=round(1 - fair(tt, ln), 4), nbt=books(tt, ln))
     return out
 
 
@@ -111,6 +117,7 @@ def test():
     r = row(of)
     assert (r['ml_a'], r['ml_a_bk'], r['ml_h'], r['ml_h_bk']) == (155, 'Caesars', -180, 'FanDuel'), r
     assert .615 < r['q'] < .63 and r['tot'] == 6.5 and r['over_bk'] == 'BetMGM' and .48 < r['qo'] < .50, r
+    assert r['nb'] == 2 and r['nbt'] == 2 and row([X('Kalshi', 'ml', 'a', None, .45), X('Kalshi', 'ml', 'b', None, .6)])['nb'] == 0
     assert 'DraftKings' not in json.dumps(r) and row([of[0]]) == {}
     assert code({'full_name': 'Montreal Canadiens'}) == 'MTL' and code({'full_name': 'St. Louis Blues'}) == 'STL' and code({'full_name': 'x', 'abbr': 'TB'}) == 'TBL'
     print('ok', r)

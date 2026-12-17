@@ -175,6 +175,7 @@ for x in up.itertuples():
             qo = o['qo']
             mk['qo'] = round(qo, 3); mk['tedge'] = round(pr['over'] - qo, 3)
         for r in RULES:   # only bet types that beat the sportsbooks in the backtest earn a grade
+            if not o.get('nb' if r['kind'] == 'ml' else 'nbt'): continue   # only an exchange has it so far: wait for a sportsbook
             if r['kind'] == 'ml':
                 for side, e, odds in (('home', pr['ph'] - q, o['ml_h']), ('away', (1 - pr['ph']) - (1 - q), o['ml_a'])):
                     if e >= r['th']:

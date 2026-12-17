@@ -1555,6 +1555,23 @@
    "first_seen": "2026-11-28T12:00:00Z",
    "out_since": "2026-11-28",
    "note": "Old news: CB, missed the regular-season finale; a Dec 16 preview says he is expected to miss the bowl. Dates = first game missed."
+  },
+  {
+   "team": "Alabama",
+   "player": "Yhonzae Pierre",
+   "reason": "draft opt-out",
+   "source": "https://heavy.com/sports/college-football/alabama-crimson-tide/alabama-playing-constant-violence-expected-to-enter-2027-draft/",
+   "first_seen": "2026-12-16T19:23:01Z",
+   "note": "Edge; expected to enter the 2027 draft and not expected to play Friday (CBS Sports' Matt Zenitz, via Heavy, Dec 16); first_seen = earliest timed draft report (On3); not announced by him"
+  },
+  {
+   "team": "Washington",
+   "player": "Trey Cooley",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/injury-cuts-washington-rb-trey-193025853.html",
+   "first_seen": "2026-11-09T23:36:00Z",
+   "out_since": "2026-11-07",
+   "note": "Old news: RB, concussion late in the Penn State game, has not played since; coach said Dec 14 he will not play in the Independence Bowl"
   }
  ]
 }

@@ -1613,6 +1613,22 @@
    "source": "https://sports.yahoo.com/college-football/articles/handle-kickoffs-auburn-gator-bowl-110151581.html",
    "first_seen": "2026-12-12T22:43:00Z",
    "note": "kickoff specialist; first reported Dec 12 (al.com); Auburn Undercover Dec 12: sitting out the bowl; Golesh Dec 15: McPherson handles kickoffs in the Gator Bowl"
+  },
+  {
+   "team": "SMU",
+   "player": "Joshua Bates",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/injuries-pending-staff-changes-smu-201628064.html",
+   "first_seen": "2026-12-08T18:18:00Z",
+   "note": "Starting C; portal plan first reported Dec 8 (CBS Sports' Matt Zenitz, 1:18 pm, taken as ET); Dallas Morning News Dec 16: likely won't play in the Sun Bowl; SMU has not confirmed"
+  },
+  {
+   "team": "SMU",
+   "player": "Jarvis Lee",
+   "reason": "transfer portal",
+   "source": "https://sports.yahoo.com/college-football/articles/injuries-pending-staff-changes-smu-201628064.html",
+   "first_seen": "2026-12-07T12:00:00Z",
+   "note": "DB; announced his portal plan Dec 7 (SI, no time found); Dallas Morning News Dec 16: likely won't play in the Sun Bowl; SMU has not confirmed"
   }
  ]
 }

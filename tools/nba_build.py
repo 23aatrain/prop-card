@@ -118,7 +118,8 @@ def line(h, a, neutral, r=rat, gid=None):
     return round(m, 1), round(tot, 1), Phi(m / SIG)
 
 # ---- grades for potential bets (Dec 14 2026), from the backtest against DraftKings' opening lines 2023-24 to this season ----
-# Spread A: model 6+ pts off the line (62.3%, 308 games). Total A: 9+ pts off (62.9%, 232). Under B: model 4+ under (56.4%, 479).
+# Rebuilt Dec 16 2026 with only what's known before tip (players out of the team's last game): Spread A, model 6+ off the opener, 210-152
+# (58.0%; the first version said 62.3%); Total A, 9+ off, 158-102 (60.8%, but 46-45 since 2025-26); Under B, 4+ under, 282-219 (56.3%).
 # Smaller edges and overs under 9 didn't beat -110. Against closing lines none of it won: the edge is in betting early.
 GR_RULES = dict(spread_a=6.0, total_a=9.0, under_b=4.0)
 UNITS = {'A': 1.0, 'B': 0.5}
@@ -163,16 +164,18 @@ for x in up.itertuples():
 # tip is kept as the close (CLV); results graded from final scores. Units only.
 BL_PATH = os.path.join(OUT, 'bets.json')
 BL = json.load(open(BL_PATH)) if os.path.exists(BL_PATH) else []
+# never keep or log a bet from after tip-off (Dec 16 2026: a 10:32 PM run logged two 7 PM games; the schedule file lags, so 'live' can't be trusted)
+BL = [b for b in BL if pd.Timestamp(b['logged']) < pd.Timestamp(b['t'])]
 have = {(b['gid'], b['k']) for b in BL}
 for gm in games:
-    if gm['live']: continue
+    if gm['live'] or pd.Timestamp(gm['t']) <= now: continue
     for b in gm.get('bets', []):
         if (gm['id'], b['k']) not in have:
             BL.append(dict(gid=gm['id'], k=b['k'], t=gm['t'], h=gm['h'], a=gm['a'], side=b['side'], line=b['line'], odds=b['odds'], g=b['g'],
                            u=UNITS[b['g']], edge=b['edge'], model=gm['sp'] if b['k'] == 'spread' else gm['tot'], logged=now.isoformat(), close=b['line']))
 for b in BL:   # closing line = last line seen before tip
     gm = next((x for x in games if x['id'] == b['gid']), None)
-    if gm and gm.get('mk') and not gm['live']:
+    if gm and gm.get('mk') and not gm['live'] and pd.Timestamp(gm['t']) > now:
         b['close'] = (gm['mk']['sp'] if b['side'] == 'home' else -gm['mk']['sp']) if b['k'] == 'spread' else gm['mk']['tot']
     if 'res' in b: continue
     f = fin[fin.id.astype(str) == b['gid']]

@@ -119,17 +119,20 @@ def board(days):
     return out
 
 
-def best_over(markets):
-    """Best second-half Over across the books: (line, odds, book), weighing half a point against the price (.030 win chance a point)."""
+def best_over(markets): return best_half(markets, 'over')
+
+
+def best_half(markets, side):
+    """Best second-half Over or Under across the books: (line, odds, book), weighing half a point against the price (.030 win chance a point)."""
     X = []
     for b in BOOKS:
         for m in (((markets or {}).get(b) or {}).get('secondhalf') or {}).get('total') or []:
-            if not m.get('is_live') and m.get('side') == 'over' and m.get('value') is not None and 80 <= m['value'] <= 150 and abs(m.get('odds') or 0) >= 100: X.append((float(m['value']), int(m['odds']), b))
+            if not m.get('is_live') and m.get('side') == side and m.get('value') is not None and 80 <= m['value'] <= 150 and abs(m.get('odds') or 0) >= 100: X.append((float(m['value']), int(m['odds']), b))
     if not X: return None
     mid = st.median(x[0] for x in X); X = [x for x in X if abs(x[0] - mid) <= 4]                  # a line nowhere near the others is a wrong one
     X = [x for x in X if x[2] in MINE] or X
     cost = lambda o: -o / (100 - o) if o < 0 else 100 / (100 + o)
-    l, o, b = min(X, key=lambda x: x[0] * .030 + cost(x[1]))
+    l, o, b = min(X, key=lambda x: x[0] * (.030 if side == 'over' else -.030) + cost(x[1]))
     return dict(l=l, od=o, bk=BOOKS[b], mid=mid, ok=cost(o) <= cost(MAXP) + 1e-9)
 
 
@@ -239,7 +242,7 @@ if __name__ == '__main__':
     try:                                                          # full-game totals v2 + Injury watch, saved alongside (tools/nba_v2.py)
         import nba_v2
         V = S.setdefault('v2', {}); nba_v2.track(V, games, now); S.pop('err_v2', None); print('NBA v2:', V['rec'])
-        if not wait and (V['board'] or any(now < parse_t(x['t']) for k in ('tot', 'inj') for x in V[k].values())): wait = 600     # keep shopping prices
+        if not wait and (V['board'] or any(now < parse_t(x['t']) for k in ('tot', 'inj', 'half') for x in V[k].values())): wait = 600     # keep shopping prices
     except Exception as e: S['err_v2'] = f'{type(e).__name__}: {e}'[:160]
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"NBA halves: {len(S['done'])} finished games, {len(S['games'])} tracked, records {S['rec']}", {k: v for k, v in S.items() if k.startswith('err')})

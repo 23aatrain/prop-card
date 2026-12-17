@@ -7,6 +7,10 @@ each team's last 3 and 5 games against the closing total, games played and day o
 both teams 8+ games. Walk-forward: 533-386 (58.0%) 2014-15 to 2021-22, 333-229 (59.3%) 2023-24 to Dec 15 2026, all at the opener.
 Number 1 point worse: 57.0%; 2 worse: 54.3%; at the close: 54.6%. Rest and injuries were tested and left out: no improvement.
 
+V2 ON THE SECOND HALF: the same pick (EDGE+ off the opener) on the pregame second-half line: 200-152 (56.8%, +6.1% at the posted odds)
+2024-25 to Dec 15 2026, 178-140 (56.0%) in 2020-21 and 2021-22 on halftime lines. First halves: 177-173, not tracked. The last playable
+number before tip counts, as in the backtest, at -115 or better; same signal as the full-game pick, so not a second opinion. Overtime counts.
+
 INJURY WATCH: a team's "missing share" = Game Score per game (Hollinger, per minute x usual minutes) of regulars who sat out its LAST game,
 over the same sum for all its regulars. Gap of 30%+ between the teams = the healthier team on the spread. Against the close: 340-263
 (56.4%) 2011-12 to 2021-22, 216-165 (56.7%) since 2023-24. Using who really sat that night did worse (49.9% in the older seasons), so
@@ -181,15 +185,20 @@ def res(d, od=None):
     return ['W', round(o / 100 if o > 0 else 100 / -o, 3)] if d > 0 else ['L', -1.0]
 
 
-def track(V, games, now, data=None, C=None, odds=fetch, prices=shop):
+def half_prices(days):
+    import nba_halves as H
+    return {k: v[1] for k, v in H.board(days).items()}
+
+
+def track(V, games, now, data=None, C=None, odds=fetch, prices=shop, halves=half_prices):
     """Log paper picks and grade them. V: saved state; games: ESPN scoreboard rows (nba_halves.read_board)."""
     data = data or json.load(open(os.path.join(HERE, '..', 'nba-data', 'v2.json'))); C = C or json.load(open(os.path.join(HERE, 'nba_v2_coef.json')))
-    T, W, B = V.setdefault('tot', {}), V.setdefault('inj', {}), V.setdefault('board', {})
+    T, W, B, K = V.setdefault('tot', {}), V.setdefault('inj', {}), V.setdefault('board', {}), V.setdefault('half', {})
     up = [g for g in data['games'] if now < parse_t(g['t']) < now + timedelta(hours=36)]
     started = {g['id'] for g in games if g['state'] != 'pre'}; off = {g['id'] for g in games if g['off']}
     if up and (not V.get('odds_at') or now - parse_t(V['odds_at']) >= timedelta(minutes=9)):
         O = odds([g['id'] for g in up if g['id'] not in started]); V['odds_at'] = iso(now); V['no_odds'] = sum(v is None for v in O.values())
-        cand = []
+        cand, hc = [], []
         for g in up:
             i, L, f = g['id'], O.get(g['id']), g['f']
             if not L or i in started: continue
@@ -197,6 +206,7 @@ def track(V, games, now, data=None, C=None, odds=fetch, prices=shop):
             if i in W and L['sp'] is not None: W[i]['cl'] = L['sp'] if W[i]['side'] == 'h' else -L['sp']
             if L['op'] and f['gp_min'] >= 8 and parse_t(g['t']).astimezone(ET).month not in (10, 11):
                 e = predict(f, L['op'], C); s = 1 if e > 0 else -1
+                if g['fresh'] and (i in K or abs(e) >= EDGE): hc.append((g, dict(h=g['h'], a=g['a'], t=g['t'], s='over' if s > 0 else 'under', e=round(e, 1), op=L['op'], m=round(L['op'] + e, 1))))
                 if i in T: cand.append((g, 'tot', 1 if T[i]['s'] == 'over' else -1, None))
                 elif abs(e) >= EDGE: cand.append((g, 'tot', s, dict(h=g['h'], a=g['a'], t=g['t'], s='over' if s > 0 else 'under', op=L['op'], m=round(L['op'] + e, 1), e=round(e, 1), worst=L['op'] + s * SLIP, cl=L['tot'] or L['op'])))
             if f.get('sh') is not None and f.get('sa') is not None and f['gp_min'] >= 5:
@@ -213,7 +223,18 @@ def track(V, games, now, data=None, C=None, odds=fetch, prices=shop):
                 if new is None: X[i]['now'] = q
                 elif g['fresh'] and ok: X[i] = dict(new, got=ok['l'], l=ok['l'], bk=ok['bk'], od=ok['od'], now=q, at=iso(now))
                 else: B[f'{i}:{k}'] = dict(new, k=k, now=q, why='games' if not g['fresh'] else 'price')       # qualifies, not logged yet
-    fin = {g['id']: g['fs'] for g in games if g.get('fs')}
+        if hc:
+            import nba_halves as H
+            try: M = halves(sorted({parse_t(g['t']).astimezone(ET).date() for g, _ in hc})); V.pop('half_err', None)
+            except Exception as e: M = {}; V['half_err'] = repr(e)[:120]
+            for g, new in hc:
+                x = K.setdefault(g['id'], new); q = H.best_half(M.get((g['a'], g['h'])), x['s'])
+                if q: x['now'] = q
+                if q and q['ok']: x.update(l=q['l'], od=q['od'], bk=q['bk'])
+    fin = {g['id']: g['fs'] for g in games if g.get('fs')}; h2 = {g['id']: g['h2'] for g in games if g.get('h2') is not None}
+    for i, x in list(K.items()):
+        if i in started and 'l' not in x: del K[i]                                        # tipped with no playable number: not tracked
+        elif i in h2 and 'r' not in x: x['fin'] = h2[i]; x['r'] = dict(got=res((x['fin'] - x['l']) * (1 if x['s'] == 'over' else -1), x['od']))
     for i, p in T.items():
         if i in fin and 'fin' not in p:
             x = sum(fin[i]); s = 1 if p['s'] == 'over' else -1; p['fin'] = x
@@ -221,10 +242,10 @@ def track(V, games, now, data=None, C=None, odds=fetch, prices=shop):
     for i, p in W.items():
         if i in fin and 'fin' not in p:
             h, a = fin[i]; m = h - a if p['side'] == 'h' else a - h; p['fin'] = f'{a}-{h}'; p['r'] = dict(got=res(m + p['l'], p.get('od')), cl=res(m + p.get('cl', p['l'])))
-    for X in (T, W, B):
+    for X in (T, W, B, K):
         for i in [i for i in X if i.split(':')[0] in off or (X is B and parse_t(X[i]['t']) < now)]: del X[i]
     tally = lambda X, k: (lambda r: dict(w=sum(x[0] == 'W' for x in r), l=sum(x[0] == 'L' for x in r), p=sum(x[0] == 'P' for x in r), u=round(sum(x[1] for x in r), 2)))([p['r'][k] for p in X.values() if 'r' in p])
-    V['rec'] = dict(op=tally(T, 'op'), got=tally(T, 'got'), cl=tally(T, 'cl'), inj=tally(W, 'got'), injcl=tally(W, 'cl')); V['built'], V['closes'] = data['built'], data.get('closes')
+    V['rec'] = dict(op=tally(T, 'op'), got=tally(T, 'got'), cl=tally(T, 'cl'), half=tally(K, 'got'), inj=tally(W, 'got'), injcl=tally(W, 'cl')); V['built'], V['closes'] = data['built'], data.get('closes')
 
 
 def test():
@@ -236,6 +257,7 @@ def test():
     off_ = lambda over, under: [dict(bk='FanDuel', mk='tot', sd='a', ln=over, c=.524), dict(bk='Novig', mk='tot', sd='a', ln=over, c=.51), dict(bk='BetMGM', mk='tot', sd='b', ln=under, c=.524),
                                 dict(bk='Caesars', mk='sp', sd='b', ln=-4.5, c=.524), dict(bk='Fanatics', mk='sp', sd='b', ln=-4.0, c=.524), dict(bk='Novig', mk='sp', sd='a', ln=4.5, c=.505)]
     S = lambda over=231.0, under=231.5: (lambda now: {('NY', 'BOS', '2026-12-18'): off_(over, under)})
+    import functools; global track; _t = track; hb = {'v': {}}; track = functools.partial(_t, halves=lambda d: hb['v'])
     V = {}; D = dict(built='x', games=[G('1'), G('2', fresh=False), G('3', p=230), G('4', gp=3), G('5', p=224, sh=.5, sa=.1)]); track(V, [pre(i) for i in '12345'], now, D, C, O, S())
     assert set(V['tot']) == {'1', '5'} and V['tot']['1']['s'] == 'over' and V['tot']['1']['bk'] == 'Novig' and V['tot']['1']['got'] == 231 and V['tot']['5']['worst'] == 229 and V['tot']['5']['bk'] == 'BetMGM'
     assert set(V['inj']) == {'1', '3', '5'} and V['inj']['1']['l'] == -4.0 and V['inj']['1']['bk'] == 'Fanatics' and V['inj']['5']['side'] == 'a' and V['inj']['5']['l'] == 4.5 and V['inj']['5']['od'] == -102
@@ -246,6 +268,12 @@ def test():
     track(V, [dict(id='1', state='post', off=False, fs=(118, 113)), dict(id='3', state='pre', off=True)], now + timedelta(hours=12), D, C, O, S())
     r = V['tot']['1']['r']; assert r['op'][0] == 'W' and r['got'][0] == 'P' and r['cl'][0] == 'L' and V['inj']['1']['r']['got'][0] == 'W' and '3' not in V['inj'] and not V['board']
     V2 = {}; D2 = dict(built='x', games=[dict(G('9'), t='2026-11-19T00:00:00Z')]); track(V2, [], datetime(2026, 11, 18, 15, tzinfo=timezone.utc), D2, C, O, lambda now: {('NY', 'BOS', '2026-11-18'): off_(231, 231)}); assert not V2['tot'] and '9' in V2['inj']
+    ln = lambda v, o: {('NY', 'BOS'): {'69': {'secondhalf': dict(total=[dict(side=s, value=v, odds=o, is_live=False) for s in ('over', 'under')])}}}
+    V4 = {}; D4 = dict(built='x', games=[G('1'), G('2', fresh=False), G('3', p=230), G('5', p=224)]); hb['v'] = ln(113.5, -112); track(V4, [], now, D4, C, O, S(over=240)); assert set(V4['half']) == {'1', '5'} and V4['half']['1']['l'] == 113.5 and V4['half']['5']['s'] == 'under' and '1' not in V4['tot']
+    hb['v'] = ln(114.5, -130); track(V4, [], now + timedelta(minutes=10), D4, C, O, S(over=240)); assert V4['half']['1']['l'] == 113.5 and V4['half']['1']['now']['l'] == 114.5
+    track(V4, [dict(id='1', state='post', off=False, fs=(118, 113), h2=120)], now + timedelta(hours=12), D4, C, O, S()); assert V4['half']['1']['r']['got'][0] == 'W' and V4['rec']['half']['w'] == 1
+    hb['v'] = {}; V5 = {}; track(V5, [], now, D4, C, O, S()); track(V5, [dict(id='1', state='in', off=False)], now + timedelta(hours=10), D4, C, O, S()); assert '1' not in V5['half']
+    track = _t
     print('nba_v2: all checks passed')
 
 

@@ -1,0 +1,15 @@
+games 31571 54
+odds 15362 80
+games 31571
+box 31571
+done 471
+https://api.actionnetwork.com/web/v2/scoreboard/ncaaw?bookIds=15,30&division=D1&periods=event&date=20260210 62498 {"league":{"id":7,"sport":"basketball","name":"ncaaw","description":"Women's College Basketball","logo":"https://static.
+https://api.actionnetwork.com/web/v2/scoreboard/wncaab?bookIds=15,30&division=D1&periods=event&date=20260210 ERR HTTP Error 400: Bad Request
+https://api.actionnetwork.com/web/v2/scoreboard/ncaawb?bookIds=15,30&division=D1&periods=event&date=20260210 ERR HTTP Error 400: Bad Request
+https://api.actionnetwork.com/web/v2/scoreboard/womens-college-basketball?bookIds=15,30&division=D1&periods=event&date=20260210 ERR HTTP Error 400: Bad Request
+https://api.actionnetwork.com/web/v2/scoreboard/picks/ncaaw?date=20260210 106328 {"league":{"id":7,"sport":"basketball","name":"ncaaw","description":"Women's College Basketball","logo":"https://static.
+https://barttorvik.com/ncaaw/timemachine/team_results/20260210_team_results.json.gz 255053 [[1, "Connecticut", "BE", "25-0", 128.89867872843865, 2, 65.75862692114626, 1, 0.9995650791905502, 1, 30.97510275398297,
+https://barttorvik.com/timemachine/ncaaw/team_results/20260210_team_results.json.gz 5240  <!DOCTYPE html> <html> <head>     <title>Verifying Browser...</title>     <noscript>         <meta http-equiv="refresh"
+https://barttorvik.com/ncaaw/2026_team_results.json 364665 [     [         1,         "Connecticut",         "BE",         "38-1",         126.39736979089443,         4,         6
+https://www.teamrankings.com/ncw/ranking/predictive-by-other 352514 <!doctype html> <html id="html" class="no-js" lang="en">     <head> 		<script>  	window.dataLayer = window.dataLayer || 
+https://masseyratings.com/cbw/ncaa-d1/ratings 7594 <!DOCTYPE html>  <html>  <head> <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/j

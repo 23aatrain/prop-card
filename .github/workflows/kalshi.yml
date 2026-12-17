@@ -1,7 +1,9 @@
 name: Kalshi prices for Line Shop
+# Dec 17 2026: GitHub was starting the "every 10 min" schedule only every 30-60 min, so Kalshi lines were up to an hour old. Each run now keeps
+# refreshing every 2 minutes for up to 5 hours; the next scheduled start replaces it, so there's no gap.
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,18 +13,24 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 320
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch Kalshi game markets and NBA and NFL player props
-        run: python3 tools/fetch_kalshi.py /tmp/kalshi.json /tmp/kalshi-props.json /tmp/kalshi-nfl-props.json
-      - name: Publish to the kalshi-data branch (one commit, replaced each run)
+      - name: Fetch Kalshi markets and publish to the kalshi-data branch, every 2 minutes
+        env:
+          REMOTE: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
-          cd /tmp && rm -rf pub && mkdir pub && cd pub
-          git init -q -b kalshi-data
-          cp /tmp/kalshi.json .
-          if [ -f /tmp/kalshi-props.json ]; then cp /tmp/kalshi-props.json .; fi
-          if [ -f /tmp/kalshi-nfl-props.json ]; then cp /tmp/kalshi-nfl-props.json .; fi
-          git -c user.name="line-shop-bot" -c user.email="actions@users.noreply.github.com" add kalshi.json $(ls kalshi-props.json kalshi-nfl-props.json 2>/dev/null)
-          git -c user.name="line-shop-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Kalshi prices $(date -u +%FT%TZ)"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" kalshi-data
+          publish() {
+            python3 tools/fetch_kalshi.py /tmp/kalshi.json /tmp/kalshi-props.json /tmp/kalshi-nfl-props.json || return 1
+            rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub || return 1
+            git init -q -b kalshi-data
+            cp /tmp/kalshi.json . ; cp /tmp/kalshi-props.json /tmp/kalshi-nfl-props.json . 2>/dev/null || true
+            git add . && git -c user.name="line-shop-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Kalshi prices $(date -u +%FT%TZ)" && git push -q --force "$REMOTE" kalshi-data
+          }
+          end=$(( $(date +%s) + 18000 )); fails=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            t=$(date +%s)
+            if ( publish ); then fails=0; else fails=$((fails+1)); echo "failed $fails in a row"; [ "$fails" -ge 5 ] && exit 1; fi
+            w=$(( 120 - ($(date +%s) - t) )); [ "$w" -gt 0 ] && sleep "$w"
+          done
+          exit 0

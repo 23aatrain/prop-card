@@ -258,8 +258,39 @@ function fixSpreadSigns(g){
     }
   }
 }
-async function loadAN(league, force){
-  if (cache.an[league] && !force) return cache.an[league];
+// Dec 17 2026 (Aidan: "some spreads seem not live"): lines used to be read once per league and kept until a manual refresh. Now every read expires
+// (sportsbooks and Novig 45 sec, Kalshi 1 min), requests for the same thing are shared, and a failed read keeps the last lines but says how old they are.
+const PRICE_TTL = 45000, readAt = { an:{}, novigEv:{}, novigList:{}, kalshi:0, kprops:0 }, inflight = {};
+const fresh = (t, ttl = PRICE_TTL) => !!t && Date.now() - t < ttl;
+const once = (k, fn) => inflight[k] || (inflight[k] = fn().finally(() => { delete inflight[k]; }));
+// A book's "main" line from Action Network is sometimes an alternate (Dec 17: BetMGM 76ers -12.5 at +180 with everyone else at -7.5), or sits well off every
+// other book (an old number, or a real early mover). alt = priced like an alternate line; off = far from the middle of the other books (needs 3+ others).
+// Neither can be the common line or the green/best price; they still show, tagged. NHL puck lines are priced like that normally, so they're skipped.
+const OFF_CUT = { nfl:{spread:1.5,total:3}, ncaaf:{spread:1.5,total:3}, nba:{spread:1.5,total:4}, ncaab:{spread:1.5,total:4}, nhl:{total:1} };
+const median = a => { const s = [...a].sort((x,y)=>x-y), n = s.length; return n % 2 ? s[(n-1)/2] : (s[n/2-1] + s[n/2]) / 2; };
+const impl = o => 1 / toDec(o);
+function flagLines(g, league){
+  const cut = OFF_CUT[league]; if (!cut) return;
+  for (const per of ['event','firsthalf','firstquarter']) for (const mk of ['spread','total','moneyline']){
+    const all = Object.entries(g.markets || {}).filter(([bid]) => PER_BOOKS[bid]).flatMap(([bid, m]) => ((m && m[per] && m[per][mk]) || []).filter(x => !x.is_live && x.odds != null).map(x => ({ bid, x })));
+    const key = x => mk === 'total' ? x.side : x.team_id;
+    if (mk !== 'moneyline' && cut[mk] && !(league === 'nhl' && mk === 'spread')) for (const { bid, x } of all)
+      if (all.some(o => o.bid === bid && (o.x.odds <= -165 || o.x.odds >= 145))) x.alt = true;
+    for (const { bid, x } of all){
+      if (x.alt) continue;
+      const others = all.filter(o => o.bid !== bid && !o.x.alt && key(o.x) === key(x)); if (others.length < 3) continue;
+      if (mk === 'moneyline'){ const m = median(others.map(o => impl(o.x.odds))); if (per === 'event' && Math.abs(impl(x.odds) - m) >= 0.08) x.off = 'price'; continue; }
+      if (cut[mk] == null) continue;
+      const m = median(others.map(o => o.x.value)), lim = mk === 'spread' && Math.abs(m) >= 20 ? 2.5 : cut[mk];
+      if (Math.abs(x.value - m) >= lim) x.off = fmtLine(mk, m);
+    }
+  }
+}
+const flagTag = o => o.alt ? '<span class="tag warn" title="Priced like an alternate line, not this book\u2019s main number">alt line</span>'
+  : o.off ? `<span class="tag warn" title="${o.off === 'price' ? 'Far from the other books\u2019 price' : 'Other books are around ' + o.off}: could be an old number. Check the app.">check</span>` : '';
+const loadAN = (league, force) => cache.an[league] && !force && fresh(readAt.an[league]) ? Promise.resolve(cache.an[league]) : once('an' + league, () => readAN(league));
+async function readAN(league){
+  const old = cache.an[league];
   const dates = [0,1,2,3].map(etDate);
   const games = new Map();
   const res = await Promise.allSettled(dates.map(d => getJSON(`https://api.actionnetwork.com/web/v2/scoreboard/${league}?bookIds=${league === 'ufc' ? UFC_BOOK_IDS : Object.keys(PER_BOOKS).join(',')}&date=${d}${league === 'ufc' ? '' : '&periods=event,firsthalf,firstquarter'}`)));
@@ -269,11 +300,13 @@ async function loadAN(league, force){
     for (const g of (r.value.games || (r.value.competitions || []).map(fightToGame))){
       if (g.status === 'complete' || g.real_status === 'complete') continue;
       if (new Date(g.start_time).getTime() < Date.now() - 5*3600000) continue;
-      fixSpreadSigns(g);
+      fixSpreadSigns(g); flagLines(g, league);
       games.set(g.id, g);
     }
   }
-  if (!ok) throw new Error('Action Network odds could not be read');
+  if (!ok){ if (old) return old; throw new Error('Action Network odds could not be read'); }   // readAt stays put, so the status shows the real age
+  if (ok < res.length && old) for (const g of old) if (!games.has(g.id) && Date.parse(g.start_time) > Date.now()) games.set(g.id, g);
+  if (ok === res.length || !readAt.an[league]) readAt.an[league] = Date.now();
   cache.an[league] = [...games.values()].sort((a,b)=>new Date(a.start_time)-new Date(b.start_time));
   return cache.an[league];
 }
@@ -295,13 +328,19 @@ function fightToGame(c){
   return { id: c.id, start_time: c.start_time, status: c.status, teams, away_team_id: away && away.id, home_team_id: home && home.id, markets, ufc: true, title: c.meta && c.meta.title };
 }
 async function loadNovigList(league, force){
-  if (cache.novigList[league] && !force) return cache.novigList[league];
+  if (cache.novigList[league] && !force && fresh(readAt.novigList[league], 600000)) return cache.novigList[league];
+  return once('nvl' + league, () => readNovigList(league));
+}
+async function readNovigList(league){
   const j = await getJSON(`https://api.novig.us/nbx/v1/events/league-list?league=${NOVIG_LEAGUE[league]}`);
-  cache.novigList[league] = Array.isArray(j) ? j : (j.events || []);
+  cache.novigList[league] = Array.isArray(j) ? j : (j.events || []); readAt.novigList[league] = Date.now();
   return cache.novigList[league];
 }
 async function loadNovigEvent(id, force){
-  if (cache.novigEv[id] && !force) return cache.novigEv[id];
+  if (cache.novigEv[id] && !force && fresh(readAt.novigEv[id])) return cache.novigEv[id];
+  return once('nve' + id, () => readNovigEvent(id));
+}
+async function readNovigEvent(id){
   const [m, s] = await Promise.all([
     getJSON(`https://api.novig.us/nbx/v1/event-details/${id}/markets`),
     getJSON(`https://api.novig.us/nbx/v1/event-details/${id}/markets/state`)]);
@@ -310,19 +349,20 @@ async function loadNovigEvent(id, force){
   const avail = (s.outcomes && s.outcomes.available) || [];
   if (avail.length !== flat.length) throw new Error('Novig price list did not line up');
   flat.forEach((f,i) => { f.ask = avail[i] == null ? null : parseFloat(avail[i]); });
-  cache.novigEv[id] = { outcomes: flat, competitors: m.competitors || {}, players: m.players || {} };
+  cache.novigEv[id] = { outcomes: flat, competitors: m.competitors || {}, players: m.players || {} }; readAt.novigEv[id] = Date.now();
   return cache.novigEv[id];
 }
 
 
-// ---------- Kalshi (public game markets, refreshed every 10 min by a GitHub Action into the kalshi-data branch) ----------
+// ---------- Kalshi (public game markets, refreshed about every 2 min by a GitHub Action into the kalshi-data branch) ----------
 const KALSHI_URL = 'https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json';
 cache.kalshi = null;
 async function loadKalshi(force){
-  if (cache.kalshi && !force) return cache.kalshi;
-  try{ cache.kalshi = await getJSON(KALSHI_URL + '?t=' + Math.floor(Date.now()/60000)); }
-  catch(e){ cache.kalshi = { games: [], error: e.message }; }
-  return cache.kalshi;
+  if (cache.kalshi && !force && fresh(readAt.kalshi, 60000)) return cache.kalshi;
+  return once('k', async () => {
+    try{ cache.kalshi = await getJSON(KALSHI_URL + '?t=' + Date.now()); }
+    catch(e){ if (!cache.kalshi || !(cache.kalshi.games || []).length) cache.kalshi = { games: [], error: e.message }; }
+    readAt.kalshi = Date.now(); return cache.kalshi; });
 }
 // price per contract including Kalshi's taker fee (0.07 x P x (1-P), rounded up per order, so this is a close estimate)
 const kalshiEff = p => p + 0.07*p*(1-p);
@@ -471,7 +511,7 @@ const pKey = n => pTok(n).join('');
 cache.kprops = null; cache.gprops = {};
 async function loadKalshiProps(force){
   if (cache.kprops && !force) return cache.kprops;
-  try{ cache.kprops = await getJSON(KALSHI_PROPS_URL + '?t=' + Math.floor(Date.now()/60000)); }
+  try{ cache.kprops = await getJSON(KALSHI_PROPS_URL + '?t=' + Date.now()); }
   catch(e){ cache.kprops = { props: [], error: e.message }; }
   return cache.kprops;
 }
@@ -875,7 +915,7 @@ function anOffers(g, bet){
     for (const x of (ev[bet.market === 'teamtotal' ? 'core_bet_type_6_team_score' : bet.market] || [])){
       if (x.is_live || x.odds == null) continue;
       if (bet.market === 'teamtotal' ? (x.team_id !== bet.side || x.side !== bet.ou) : bet.market === 'total' ? x.side !== bet.side : x.team_id !== bet.side) continue;
-      out.push({ book: name, line: bet.market === 'moneyline' ? null : x.value, odds: x.odds });
+      out.push({ book: name, line: bet.market === 'moneyline' ? null : x.value, odds: x.odds, alt: x.alt, off: x.off });
     }
   }
   return out;
@@ -1003,7 +1043,7 @@ async function renderBet(bet, idx, towinDefault){
   }
   if (!frozen){   // remember these prices; after kickoff the card keeps showing them
     const st = started(g);
-    bet.snap = { t: Date.now(), live: st, offers: offers.map(o => ({book:o.book, line:o.line, odds:o.odds})), nvNote, kNote,
+    bet.snap = { t: Date.now(), live: st, offers: offers.map(o => ({book:o.book, line:o.line, odds:o.odds, alt:o.alt, off:o.off})), nvNote, kNote,
       g: { id:g.id, start_time:g.start_time, away_team_id:g.away_team_id, home_team_id:g.home_team_id, teams:g.teams, ufc:g.ufc } };
   }
   await loadPlaced(bet.league); const pl = placedFor(g, bet.league);
@@ -1019,7 +1059,7 @@ async function renderBet(bet, idx, towinDefault){
   const trimNovig = (arr, n) => { const k = {Novig:0, Kalshi:0}; return arr.filter(o => !(o.book in k) || ++k[o.book] <= n); };
   const rows = trimNovig(okOffers, 3).concat(trimNovig(near, 2));
   const tieLoses = o => bet.period && bet.market === 'moneyline' && o.book === 'Kalshi';   // not like-for-like with the books' half/quarter ML
-  const best = okOffers.find(o => !tieLoses(o)) || okOffers[0];
+  const best = okOffers.find(o => !tieLoses(o) && !o.off) || okOffers[0];
   const exactNovig = isMethod(bet.market) ? null : offers.find(o => o.book==='Novig' && (bet.market==='moneyline' || o.line===bet.line));
   let bestLine;
   if (!offers.length) bestLine = '<span class="err">No prices found for this ' + (isMethod(bet.market) ? 'method at Novig or Kalshi' : 'side at your books') + ' yet.</span>';
@@ -1028,7 +1068,7 @@ async function renderBet(bet, idx, towinDefault){
   let pk = ''; if (!bet.period) try{ pk = picksForBet((await loadPicks(bet.league))[g.id], bet, g); }catch(e){}
   const mm = MODEL_FILE[bet.league] ? findModel(g, bet.league) : null;
   const mdl = g.ufc ? ufcBetModel(g, bet, best) : mm && bet.market !== 'prop' && !bet.period ? modelBet(g, mm, bet, bet.league) : '';
-  const tr = o => `<tr class="${o===best?'top1':''} ${o.ok?'':'worse'} ${o.odds < -150 ? 'over150':''}"><td>${esc(o.book)}${o.book==='Novig'?'<span class="tag">ask, no fee</span>':o.book==='Kalshi'?'<span class="tag">ask + fee</span>':''}</td><td>${o.line==null?'—':esc(fmtLine(bet.market,o.line))}</td><td class="n o">${fmtA(o.odds)}</td><td class="n">${fmtU(stakeFor(o.odds,towin))}</td>${ADDABLE[bet.league]?`<td class="n"><button class="addcfb" data-i="${idx}" data-book="${esc(o.book)}" data-line="${o.line ?? ''}" data-odds="${Math.round(o.odds)}" title="Add this bet to your ${ADDABLE[bet.league]} page">Add</button></td>`:''}</tr>`;
+  const tr = o => `<tr class="${o===best?'top1':''} ${o.ok?'':'worse'} ${o.odds < -150 ? 'over150':''}"><td>${esc(o.book)}${o.book==='Novig'?'<span class="tag">ask, no fee</span>':o.book==='Kalshi'?'<span class="tag">ask + fee</span>':''}${flagTag(o)}</td><td>${o.line==null?'—':esc(fmtLine(bet.market,o.line))}</td><td class="n o">${fmtA(o.odds)}</td><td class="n">${fmtU(stakeFor(o.odds,towin))}</td>${ADDABLE[bet.league]?`<td class="n"><button class="addcfb" data-i="${idx}" data-book="${esc(o.book)}" data-line="${o.line ?? ''}" data-odds="${Math.round(o.odds)}" title="Add this bet to your ${ADDABLE[bet.league]} page">Add</button></td>`:''}</tr>`;
   box.innerHTML = `<div class="top"><div><div class="game">${esc(LEAGUE_NAME[bet.league])} · <button class="gamebtn" data-league="${esc(bet.league)}" data-game="${g.id}">${esc(gameLabel(g))}</button></div><div class="pick">${(() => { const t = g.teams.find(x => x.id === bet.side); return t ? tlogo(t, bet.league, 'plg') : ''; })()}${esc(betLabel(g,bet))}</div><div class="row more" style="margin:4px 0 2px"><label class="hint" style="margin:0">Bet size: to win <input class="betsize" data-i="${idx}" type="number" min="0.1" step="0.1" value="${towin}" style="width:72px;padding:3px 6px" aria-label="Units to win on this bet"> u</label>${bet.towin ? `<button class="x betsize-reset" data-i="${idx}" style="font-size:13px" title="Use the default size again">reset</button>` : ''}</div><div class="best">${bestLine}</div>${placedNote}<div class="more">${bet.note?`<div class="hint">${esc(bet.note)}</div>`:''}${exactNovig?`<div class="hint">Novig at ${bet.market==='moneyline'?'ML':esc(fmtLine(bet.market,exactNovig.line))}: ${fmtA(exactNovig.odds)}</div>`:''}${bet.market==='prop'?'<div class="hint">Prop prices are from Novig and Kalshi only (Action Network\u2019s free odds don\u2019t include FanDuel, BetMGM, Caesars or Fanatics props). Check your books\u2019 apps too.</div>':''}${isMethod(bet.market)?'<div class="hint">Method prices are from Novig and Kalshi only (Action Network doesn\u2019t carry UFC method odds for FanDuel, BetMGM or Caesars). Check your books\u2019 apps too.</div>':''}${frozenNote}${nvNote?`<div class="hint">${esc(nvNote)}</div>`:''}${kNote?`<div class="hint">${esc(kNote)}</div>`:''}${mdl}${pk}</div></div><div class="bbtns"><button class="x tog" data-tog="${idx}" aria-expanded="${bet.collapsed ? 'false' : 'true'}" title="Show or hide this bet's details">${bet.collapsed ? '▸' : '▾'}</button>${del}</div></div>
   <div class="more">${ADDABLE[bet.league]?`<label class="hint betwhy-l" style="display:block;margin:6px 0 2px">Why this bet (your reason, optional, goes on your ${ADDABLE[bet.league]} page when you tap Add)<textarea class="betwhy" data-i="${idx}" rows="2" placeholder="Your own reason for the bet" style="display:block;width:100%;box-sizing:border-box;min-height:52px;font-size:14px;margin-top:3px">${esc(bet.why || '')}</textarea></label>`:''}
   ${rows.length?`<table><thead><tr><th>Book</th><th>Line</th><th class="n">Price</th><th class="n">Risk to win ${fmtU(towin)}</th>${ADDABLE[bet.league]?'<th></th>':''}</tr></thead><tbody>${rows.map(tr).join('')}</tbody></table>`:''}</div>`;
@@ -1279,8 +1319,8 @@ function consensus(g){
   const hs = [], ts = [];
   for (const bid of Object.keys(AN_BOOKS)){
     const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
-    const h = (ev.spread||[]).find(x => !x.is_live && x.team_id === g.home_team_id); if (h) hs.push(h.value);
-    const o = (ev.total||[]).find(x => !x.is_live && x.side === 'over'); if (o) ts.push(o.value);
+    const h = (ev.spread||[]).find(x => !x.is_live && !x.alt && x.team_id === g.home_team_id); if (h) hs.push(h.value);
+    const o = (ev.total||[]).find(x => !x.is_live && !x.alt && x.side === 'over'); if (o) ts.push(o.value);
   }
   return { home: mode(hs), total: mode(ts) };
 }
@@ -1693,11 +1733,14 @@ function ttBlock(g, nvRaw, kg, per){
   return `<details class="sec" open><summary><h3>${title}</h3></summary><table><thead><tr><th>Book</th><th class="c">${esc(away.display_name)} O</th><th class="c">${esc(away.display_name)} U</th><th class="c">${esc(home.display_name)} O</th><th class="c">${esc(home.display_name)} U</th></tr></thead><tbody>${ttRows.map(r=>`<tr><td>${esc(r.book)}${r.main?'<span class="tag">main</span>':''}</td>${r.v.map(c).join('')}</tr>`).join('')}</tbody></table></details>`;
 }
 async function openGame(league, gameId){
-  const g = (cache.an[league] || []).find(x => x.id == gameId); if (!g) return;
-  const dlg = $('#dlg'), body = $('#dlgBody');
-  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
-  body.innerHTML = `<div class="row" style="justify-content:space-between"><div class="game">${esc(LEAGUE_NAME[league])} · ${esc(gameLabel(g))}</div><button class="x" id="dlgClose" aria-label="Close">×</button></div><h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} @ ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2><p class="hint">Loading Novig…</p>`;
+  let g = (cache.an[league] || []).find(x => x.id == gameId); if (!g) return;
+  const dlg = $('#dlg'), body = $('#dlgBody'), tok = openGame.tok = (openGame.tok || 0) + 1;
+  let away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id);
+  body.innerHTML = `<div class="row" style="justify-content:space-between"><div class="game">${esc(LEAGUE_NAME[league])} · ${esc(gameLabel(g))}</div><button class="x" id="dlgClose" aria-label="Close">×</button></div><h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} @ ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2><p class="hint">Loading live lines…</p>`;
   if (!dlg.open) dlg.showModal();
+  // always show this game's lines as of now, not as of when the list loaded
+  try{ g = (await loadAN(league)).find(x => x.id == gameId) || g; }catch(e){}
+  away = g.teams.find(t=>t.id===g.away_team_id); home = g.teams.find(t=>t.id===g.home_team_id);
   const towin = Math.max(0.1, parseFloat($('#towin').value) || 1);
   let nb = null, nvNote = '', nvRaw = null;
   try{ const ev = findNovigEvent(await loadNovigList(league), g); if (!ev) nvNote = 'Novig doesn’t list this game.'; else { nvRaw = await loadNovigEvent(ev.eventId); nb = novigBoard(nvRaw, g); } }
@@ -1714,7 +1757,7 @@ async function openGame(league, gameId){
   // for each side: consensus line and the best price at it; a better line than consensus is outlined
   const keys = ['sA','sH','tO','tU','mA','mH'], info = {};
   for (const k of keys){
-    const vals = rows.map(r=>r[k]).filter(Boolean);
+    const vals = rows.map(r=>r[k]).filter(x => x && !x.alt && !x.off);
     const cons = k[0]==='m' ? null : mode(vals.map(v=>v.value));
     const atCons = vals.filter(v => k[0]==='m' || v.value === cons);
     const bestOdds = atCons.length ? Math.max(...atCons.map(v=>toDec(v.odds))) : null;
@@ -1726,10 +1769,10 @@ async function openGame(league, gameId){
     const market = k[0]==='s' ? 'spread' : k[0]==='t' ? 'total' : 'moneyline';
     const side = k==='tO' ? 'over' : k==='tU' ? 'under' : (k[1]==='A' ? g.away_team_id : g.home_team_id);
     const cls = ['px'];
-    if (!plain && (k[0]==='m' || x.value === info[k].cons) && toDec(x.odds) === info[k].bestOdds) cls.push('bestpx');
-    if (!plain && better(k, x.value)) cls.push('betterln');
+    if (!plain && !x.alt && !x.off && (k[0]==='m' || x.value === info[k].cons) && toDec(x.odds) === info[k].bestOdds) cls.push('bestpx');
+    if (!plain && !x.alt && !x.off && better(k, x.value)) cls.push('betterln');
     const ln = market==='moneyline' ? '' : fmtLine(market, x.value) + ' ';
-    return `<td class="c"><button class="${cls.join(' ')}" data-add="1" data-market="${market}" data-side="${side}" data-line="${x.value ?? ''}" title="Add this bet">${esc(ln)}${fmtA(x.odds)}</button></td>`;
+    return `<td class="c"><button class="${cls.join(' ')}" data-add="1" data-market="${market}" data-side="${side}" data-line="${x.value ?? ''}" title="Add this bet">${esc(ln)}${fmtA(x.odds)}</button>${plain ? '' : flagTag(x)}</td>`;
   };
   const tbl = (title, kA, kB, hA, hB) => `<details class="sec" open><summary><h3>${title}</h3></summary><table><thead><tr><th>Book</th><th class="c">${esc(hA)}</th><th class="c">${esc(hB)}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.book)}${r.novig||r.kalshi?'<span class="tag">main</span>':''}</td>${cell(kA,r[kA])}${cell(kB,r[kB])}</tr>`).join('')}</tbody></table></details>`;
   // first half / first quarter boards (same layout as the full game tables)
@@ -1744,14 +1787,14 @@ async function openGame(league, gameId){
     const live = pr.filter(r => keysP.some(k => r[k]));
     if (!live.length) continue;
     const inf = {};
-    for (const k of keysP){ const vals = live.filter(r => !(k[0]==='m' && r.kalshi)).map(r=>r[k]).filter(Boolean); /* Kalshi's half/quarter winner loses on a tie: never the green best price */ const cons = k[0]==='m' ? null : mode(vals.map(v=>v.value));
+    for (const k of keysP){ const vals = live.filter(r => !(k[0]==='m' && r.kalshi)).map(r=>r[k]).filter(x => x && !x.alt && !x.off); /* Kalshi's half/quarter winner loses on a tie: never the green best price */ const cons = k[0]==='m' ? null : mode(vals.map(v=>v.value));
       const at = vals.filter(v => k[0]==='m' || v.value === cons); inf[k] = { cons, bestOdds: at.length ? Math.max(...at.map(v=>toDec(v.odds))) : null }; }
     const pc = (k, x) => { if (!x) return '<td class="c">—</td>';
       const market = k[0]==='s' ? 'spread' : k[0]==='t' ? 'total' : 'moneyline', side = k==='tO' ? 'over' : k==='tU' ? 'under' : (k[1]==='A' ? g.away_team_id : g.home_team_id);
       const cls = ['px'], c = inf[k].cons;
-      if ((k[0]==='m' || x.value === c) && toDec(x.odds) === inf[k].bestOdds) cls.push('bestpx');
-      if (c != null && x.value != null && (k==='tO' ? x.value < c : k==='tU' ? x.value > c : x.value > c)) cls.push('betterln');
-      return `<td class="c"><button class="${cls.join(' ')}" data-add="1" data-period="${pk}" data-market="${market}" data-side="${side}" data-line="${x.value ?? ''}" title="Add this ${P.name.toLowerCase()} bet">${esc(market==='moneyline' ? '' : fmtLine(market, x.value) + ' ')}${fmtA(x.odds)}</button></td>`; };
+      if (!x.alt && !x.off && (k[0]==='m' || x.value === c) && toDec(x.odds) === inf[k].bestOdds) cls.push('bestpx');
+      if (!x.alt && !x.off && c != null && x.value != null && (k==='tO' ? x.value < c : k==='tU' ? x.value > c : x.value > c)) cls.push('betterln');
+      return `<td class="c"><button class="${cls.join(' ')}" data-add="1" data-period="${pk}" data-market="${market}" data-side="${side}" data-line="${x.value ?? ''}" title="Add this ${P.name.toLowerCase()} bet">${esc(market==='moneyline' ? '' : fmtLine(market, x.value) + ' ')}${fmtA(x.odds)}</button>${flagTag(x)}</td>`; };
     const pt = (title, kA, kB, hA, hB) => live.some(r => r[kA] || r[kB]) ? `<details class="sec" open><summary><h3>${P.name} ${title} (${P.lb})</h3></summary><table><thead><tr><th>Book</th><th class="c">${esc(hA)}</th><th class="c">${esc(hB)}</th></tr></thead><tbody>${live.map(r=>`<tr><td>${esc(r.book)}${r.novig||r.kalshi?'<span class="tag">main</span>':''}</td>${pc(kA,r[kA])}${pc(kB,r[kB])}</tr>`).join('')}</tbody></table></details>` : '';
     perHtml += `<div class="per">${pt('spread','sA','sH',away.display_name,home.display_name)}${pt('total','tO','tU','Over','Under')}${pt('moneyline','mA','mH',away.display_name,home.display_name)}${pk === 'firsthalf' ? ttBlock(g, null, kg, pk) : ''}<p class="hint">${P.nv ? 'Caesars, Novig and Kalshi carry first halves when posted; first half team totals are from the books and Kalshi (Novig doesn\u2019t offer them).' : 'Caesars and Novig don\u2019t offer first quarter lines, so this is FanDuel, DraftKings, BetMGM, Fanatics, bet365, BetRivers, Hard Rock, theScore and Kalshi.'} Kalshi\u2019s ${P.name.toLowerCase()} winner loses on a tie.</p></div>`;
   }
@@ -1816,9 +1859,12 @@ async function openGame(league, gameId){
     ladder = `<details><summary>Novig alt spreads (${nb.spreads.length} lines)</summary><table><thead><tr><th class="c">${esc(away.display_name)}</th><th class="c">${esc(home.display_name)}</th></tr></thead><tbody>${sRows}</tbody></table></details>
       <details><summary>Novig alt totals (${nb.totals.length} lines)</summary><table><thead><tr><th class="c">Over</th><th class="c">Under</th></tr></thead><tbody>${tRows}</tbody></table></details>`;
   }
+  const placedHere = (await loadPlaced(league), placedFor(g, league));
+  if (tok !== openGame.tok) return;   // another game was opened meanwhile
   body.innerHTML = `<div class="row" style="justify-content:space-between"><div class="game">${esc(LEAGUE_NAME[league])} · ${esc(gameLabel(g))}</div><button class="x" id="dlgClose" aria-label="Close">×</button></div>
     <h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} ${g.ufc ? 'vs' : '@'} ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2>
-    ${(await loadPlaced(league), placedFor(g, league)).map(p => `<p class="mine" style="margin:0 0 6px">You already bet this game: ${esc(placedTxt(p))}</p>`).join('')}${Date.now() >= Date.parse(g.start_time) ? '<p class="err" style="margin:0 0 6px">This game has started, so these are live in-game prices. Your bets keep the prices from before kickoff.</p>' : ''}<p class="legend">Green = best price at the most common line. Outlined = a better line than most books. Tap any price to add that bet to your list. Novig and Kalshi "main" is their line closest to even money (all their alt lines show on your bets). Novig prices are the ask with no fee; Kalshi prices are the ask plus its trading fee. Neither shows depth.${nvNote?' '+esc(nvNote):''}</p>
+    <div class="row" style="margin:0 0 6px"><span class="hint" id="dlgAge" style="margin:0"></span><button id="dlgRefresh" style="padding:4px 10px;font-size:13px">Refresh lines</button></div>
+    ${placedHere.map(p => `<p class="mine" style="margin:0 0 6px">You already bet this game: ${esc(placedTxt(p))}</p>`).join('')}${Date.now() >= Date.parse(g.start_time) ? '<p class="err" style="margin:0 0 6px">This game has started, so these are live in-game prices. Your bets keep the prices from before kickoff.</p>' : ''}<p class="legend">Green = best price at the most common line. Outlined = a better line than most books. "check" = well off the other books, so it may be an old number; "alt line" = not that book\u2019s main number. Tap any price to add that bet to your list. Novig and Kalshi "main" is their line closest to even money (all their alt lines show on your bets). Novig prices are the ask with no fee; Kalshi prices are the ask plus its trading fee. Neither shows depth.${nvNote?' '+esc(nvNote):''}</p>
     ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] || league === 'ncaab' ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades ${league === 'ncaab' ? 'run for today' : 'for this week'}.</p>` : ''); })()}
     ${g.ufc ? ufcModelPanel(g, rows) : ''}
     ${apk}
@@ -1832,10 +1878,12 @@ async function openGame(league, gameId){
     ${meth}
     ${ladder}
     ${alertBox(g, league)}`;
-  body.dataset.league = league; body.dataset.game = g.id;
+  body.dataset.league = league; body.dataset.game = g.id; showAges();
 }
 $('#dlg').addEventListener('click', async e => {
   if (e.target.id === 'dlgClose' || e.target === $('#dlg')){ $('#dlg').close(); return; }
+  if (e.target.id === 'dlgRefresh'){ const d = $('#dlgBody').dataset; e.target.disabled = true; e.target.textContent = 'Refreshing…';
+    readAt.an[d.league] = 0; readAt.novigEv = {}; readAt.kalshi = 0; openGame(d.league, d.game); return; }
   const xa = e.target.closest('[data-xall]'); if (xa){ const box = xa.closest('.apk'); box.querySelectorAll('details').forEach(d => d.open = xa.dataset.xall === 'open'); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   const body = $('#dlgBody'), market = b.dataset.market;
@@ -1896,13 +1944,15 @@ async function proPotential(lg, gs){
         : bet.market === 'spread' ? o.line >= b.worst - 1e-9 : bet.side === 'over' ? o.line <= b.worst + 1e-9 : o.line >= b.worst - 1e-9;
       const lineVal = o => bet.market === 'moneyline' || o.line == null ? 0 : bet.market === 'spread' ? o.line : bet.side === 'over' ? -o.line : o.line;
       offers.forEach(o => { o.ok = ok(o); o.dec = toDec(o.odds); });
-      offers.sort((x, y) => (y.ok - x.ok) || (lineVal(y) - lineVal(x)) || (y.dec - x.dec));
+      // Dec 17 2026: sorted by line first, so an alternate at a steep price (Novig/Kalshi ladders, BetMGM alts) came out "best". Worse than -150 or tagged goes last.
+      const sane = o => !o.off && !o.alt && (bet.market === 'moneyline' || o.odds >= -150) ? 1 : 0;
+      offers.sort((x, y) => (y.ok - x.ok) || (sane(y) - sane(x)) || (lineVal(y) - lineVal(x)) || (y.dec - x.dec));
       const seen = new Set(), top = offers.filter(o => { const k = o.book + '|' + o.line; if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 4);
       const lab = betLabel(g, bet), best = top[0];
       const ln = o => bet.market === 'moneyline' ? '' : (bet.market === 'spread' ? fmtLine('spread', o.line) : o.line) + ' ';
       const when = new Date(g.start_time).toLocaleString('en-US', {timeZone:'America/New_York', weekday:'short', hour:'numeric', minute:'2-digit'});
       rows.push(`<div class="pb"><div class="pb-h">${grChip(b.g)}<b>${esc(lab)}</b> <span class="hint">${esc(gameLabel(g).split(' · ')[0])} · ${esc(when)} ET · 1 unit${b.worst != null ? ' · playable to ' + (bet.market === 'moneyline' ? fmtA(b.worst) : (bet.market === 'spread' ? fmtLine('spread', b.worst) : b.worst)) : ''}</span></div>` +
-        (top.length ? `<div class="pb-o">${top.map((o, i) => `<span class="${i === 0 && o.ok ? 'pb-best' : o.ok ? '' : 'anti'}">${esc(o.book)} ${esc(ln(o))}${fmtA(o.odds)}</span>`).join(' · ')}</div>` +
+        (top.length ? `<div class="pb-o">${top.map((o, i) => `<span class="${i === 0 && o.ok ? 'pb-best' : o.ok ? '' : 'anti'}">${esc(o.book)} ${esc(ln(o))}${fmtA(o.odds)}</span>${flagTag(o)}`).join(' · ')}</div>` +
           (best && best.ok ? `<div class="hint">Best: <b>${esc(best.book)} ${esc(ln(best))}${fmtA(best.odds)}</b> <button class="pchip" data-padd="1" data-g="${g.id}" data-period="" data-market="${bet.market}" data-side="${bet.market === 'total' ? bet.side : bet.side}" data-line="${bet.line == null ? '' : best.line}">Add to my bets</button></div>`
             : `<div class="anti">No book has this at a playable price right now.</div>`)
           : `<div class="hint">No prices posted yet.</div>`) + `</div>`);
@@ -1916,10 +1966,11 @@ async function proPotential(lg, gs){
 async function renderGames(){
   const lg = $('#league').value, el = $('#glist');
   try{
-    const gs = await loadAN(lg); await loadModel(); await loadPlaced(lg); let pmap = {}; try{ pmap = await loadPicks(lg); }catch(e){}
+    const gs = await loadAN(lg); showAges(); await loadModel(); await loadPlaced(lg); let pmap = {}; try{ pmap = await loadPicks(lg); }catch(e){}
     const ET = {timeZone:'America/New_York'}; let lastDay = '';
     const ln = v => v == null || isNaN(v) ? '' : v === 0 ? 'PK' : (v > 0 ? '+' : '') + v;
     const potential = PRO[lg] ? await proPotential(lg, gs) : '';
+    if ($('#league').value !== lg) return;   // switched league while loading
     el.innerHTML = potential + (gs.length ? [...gs].sort((x,y) => new Date(x.start_time) - new Date(y.start_time)).map(g => { const a = g.teams.find(t=>t.id===g.away_team_id), h = g.teams.find(t=>t.id===g.home_team_id);
       const st = new Date(g.start_time), day = st.toLocaleDateString('en-US',{...ET,weekday:'long',month:'short',day:'numeric'});
       const time = st.toLocaleTimeString('en-US',{...ET,hour:'numeric',minute:'2-digit'});
@@ -1958,7 +2009,7 @@ async function renderGames(){
       const side = (t, line, home) => `<div class="gteam">${tlogo(t, lg) || '<span class="nologo"></span>'}<span class="nm">${home ? `<span class="at">${g.ufc?'vs':'@'}</span>` : ''}${esc(t ? t.display_name : '?')}</span>${mineOf(home)}<span class="ln${line != null && line < 0 ? ' fav' : ''}">${ln(line)}</span></div>`;
       const sq = esc(g.teams.flatMap(t => [...teamNames(t), norm(t.abbr)]).filter(Boolean).join('|'));
       return head + `<div class="gwrap" data-q="${sq}"><button class="grow" data-g="${g.id}" data-q="${sq}"><span class="gt">${begun ? '<b>Started</b>' : esc(time)}</span><span class="gteams">${side(a, uml ? (uml.a && uml.a.odds) : c.home == null ? null : -c.home, false)}${side(h, uml ? (uml.h && uml.h.odds) : c.home, true)}</span><span class="gtot">${c.total != null ? `<small>O/U</small>${c.total}` : ''}</span><span class="gtags">${tags.join('')}</span></button></div>`; }).join('') : '<p class="hint">No games in the next few days.</p>');
-  }catch(e){ el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  }catch(e){ if ($('#league').value === lg) el.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
   filterGames();
 }
 // Nov 27 2026 (Aidan): search the games list by team. Matches any word of a team name from its start ("tex" finds Texas, Texas Tech, Texans), or the abbreviation.
@@ -2169,20 +2220,32 @@ loadAlerts();
 
 // ---------- actions ----------
 function setStatus(t, warn){ const el = $('#status'); el.textContent = t; el.className = warn ? 'warn' : ''; }
+const ageTxt = ms => ms < 60000 ? Math.max(0, Math.round(ms/1000)) + ' sec ago' : Math.round(ms/60000) + ' min ago';
+const shownLeagues = () => [...new Set(bets.map(b=>b.league).concat([$('#league').value]))];
+let priceErrs = [], lastTick = 0;
+// how old the lines on screen really are, kept current while the page is open (red past 3 min)
+function showAges(){
+  const ts = shownLeagues().map(l => readAt.an[l]).filter(Boolean); if (!ts.length) return;
+  const old = Date.now() - Math.min(...ts), age = kalshiAge();
+  const kTxt = age == null ? ' Kalshi unavailable.' : ` Kalshi ${age < 1 ? 'under 1 min' : age + ' min'} old.`;
+  setStatus((priceErrs.length ? 'Some prices failed: ' + priceErrs.join('; ') + '. ' : '') + `Sportsbook lines read ${ageTxt(old)}.${kTxt} Updates every minute while open. Check the line in the app before betting.`, !!priceErrs.length || old > 180000 || age == null || age > 15);
+  const d = $('#dlgBody').dataset, el = $('#dlgAge');
+  if (el && readAt.an[d.league]){ const o = Date.now() - readAt.an[d.league]; el.textContent = `Lines read ${ageTxt(o)}` + (age == null ? '' : ` · Kalshi ${age < 1 ? 'under 1' : age} min old`); el.className = o > 180000 ? 'err' : 'hint'; }
+}
+// force = everything (Refresh button); otherwise only prices past their time limit are read again
 async function refresh(force){
-  const leagues = [...new Set(bets.map(b=>b.league).concat([$('#league').value]))];
-  setStatus('Loading prices…');
+  lastTick = Date.now();
+  if (force){ setStatus('Loading prices…'); cache.placed = {}; cache.picks = {}; cache.sl = null; readAt.novigEv = {}; readAt.novigList = {}; readAt.kalshi = 0; }
+  if (force || !fresh(readAt.kprops, 60000)){ cache.kprops = null; cache.gprops = {}; readAt.kprops = Date.now(); }
   const errs = [];
-  if (force){ cache.placed = {}; cache.novigEv = {}; cache.novigList = {}; cache.kalshi = null; cache.picks = {}; cache.sl = null; cache.kprops = null; cache.gprops = {}; }
   await loadKalshi();
-  await Promise.all(leagues.map(l => loadAN(l, force).catch(e => errs.push(LEAGUE_NAME[l] + ': ' + e.message))));
+  await Promise.all(shownLeagues().map(l => loadAN(l, force).catch(e => errs.push(LEAGUE_NAME[l] + ': ' + e.message))));
+  priceErrs = errs;
   // re-resolve saved bets against fresh games (game ids are stable on Action Network)
   await render();
-  const t = new Date().toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'});
-  const age = kalshiAge();
-  const kTxt = age == null ? ' Kalshi prices unavailable.' : age > 30 ? ` Kalshi prices are ${age} min old.` : ` Kalshi updated ${age} min ago.`;
-  setStatus(errs.length ? 'Some prices failed: ' + errs.join('; ') + kTxt : `Prices as of ${t} ET.${kTxt} Prices move: check the line in the app before betting.`, !!errs.length || age == null || age > 30);
+  if (errs.length && !shownLeagues().some(l => readAt.an[l])) setStatus('Some prices failed: ' + errs.join('; '), true); else showAges();
 }
+const refreshAll = async force => { await refresh(force); await renderGames(); };
 $('#add').addEventListener('click', async () => {
   const league = $('#league').value;
   const lines = $('#input').value.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -2201,7 +2264,7 @@ $('#add').addEventListener('click', async () => {
   await refresh(false);
   if (lookup) openGame(league, lookup);
 });
-$('#refresh').addEventListener('click', () => refresh(true));
+$('#refresh').addEventListener('click', () => refreshAll(true));
 // Nov 27 2026: each bet card folds to its pick and best price; Expand all / Collapse all on the Your bets header
 $('#bets').addEventListener('click', e => { const b = e.target.closest('.tog'); if (!b) return; const i = +b.dataset.tog, bet = bets[i]; if (!bet) return;
   bet.collapsed = !bet.collapsed; store.set('lineshop.bets', bets); const card = b.closest('.bet'); card.classList.toggle('collapsed', bet.collapsed);
@@ -2220,7 +2283,11 @@ const setPH = () => { const el = $('#input'); if (!el.dataset.ph) el.dataset.ph 
 setPH();
 $('#league').addEventListener('change', () => { store.set('lineshop.league', $('#league').value); setPH(); $('#gsearch').value = ''; renderGames(); });
 refresh(false).then(renderGames);
-setInterval(() => { if (document.visibilityState === 'visible' && bets.length && !(document.activeElement && document.activeElement.classList.contains('betwhy'))) refresh(true); }, 180000);
+// Every minute while the page is on screen, and right away when you come back to it. Waits while you're typing in a bet card.
+const typing = () => { const a = document.activeElement; return !!a && (a.classList.contains('betwhy') || a.classList.contains('betsize')); };
+const tick = () => { if (document.visibilityState !== 'visible' || typing() || Date.now() - lastTick < 50000) return; refreshAll(false).catch(() => {}); };
+setInterval(tick, 60000); setInterval(showAges, 10000);
+document.addEventListener('visibilitychange', tick); window.addEventListener('pageshow', tick);
 </script>
 </body>
 </html>

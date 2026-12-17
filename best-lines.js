@@ -50,7 +50,9 @@
         : b.side === 'over' ? o.line <= b.worst + 1e-9 : o.line >= b.worst - 1e-9;
       const lv = o => b.k === 'ml' ? 0 : b.k === 'spread' ? o.line : b.side === 'over' ? -o.line : o.line;
       of.forEach(o => { o.ok = ok(o); o.d = dec(o.odds); });
-      of.sort((x, y) => (y.ok - x.ok) || (lv(y) - lv(x)) || (y.d - x.d));
+      // a spread/total priced worse than -150 is an alternate line (Action Network sometimes sends BetMGM's), not a "best line"
+      const sane = o => b.k === 'ml' || lg === 'nhl' || (o.odds >= -150 && o.odds < 145) ? 1 : 0;
+      of.sort((x, y) => (y.ok - x.ok) || (sane(y) - sane(x)) || (lv(y) - lv(x)) || (y.d - x.d));
       const seen = new Set(), top = of.filter(o => { const k = o.book; if (seen.has(k)) return false; seen.add(k); return true; });
       const ln = o => b.k === 'ml' ? '' : (b.k === 'spread' ? (o.line > 0 ? '+' : '') + o.line : o.line) + ' ';
       if (!top.length){ s.innerHTML = '<span class="blno">Best line: no sportsbook price posted yet</span>'; continue; }

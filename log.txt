@@ -1,0 +1,23 @@
+2026-12-17T18:28:51Z: 280 games (books 87, Novig 214, Kalshi 258), 9042 pairs, 7 rechecked, 11 arbs, 0 too good, 0 alerts, 0 errors, swapped []; best 0.0
+   ncaaf Texas Tech @ Miami (FL): Caesars sp 8.5
+   ncaaf Toledo @ GA Southern: Novig sp 2.5
+   ncaaf Louisiana @ Jax State: Novig sp 8.5
+   ncaaf UTSA @ Air Force: Novig sp 20.5
+   ncaaf Stanford @ Oregon St: Novig sp -14.5
+   nba Trail Blazers @ Pacers: BetMGM sp -12.5
+2026-12-17T18:30:12Z: 280 games (books 87, Novig 214, Kalshi 258), 9016 pairs, 7 rechecked, 11 arbs, 0 too good, 0 alerts, 1 errors, swapped []; best -0.06
+   Novig: 1 games could not be read
+   ncaaf Texas Tech @ Miami (FL): Caesars sp 8.5
+   ncaaf Toledo @ GA Southern: Kalshi tot 45.5
+   ncaaf Arizona St @ Washington: Novig tot 63.5
+   ncaaf Louisiana @ Jax State: Novig sp 8.5
+   ncaaf Stanford @ Oregon St: Novig sp -14.5
+   nba Trail Blazers @ Pacers: BetMGM sp -12.5
+2026-12-17T18:31:33Z: 280 games (books 87, Novig 214, Kalshi 258), 9023 pairs, 6 rechecked, 10 arbs, 0 too good, 0 alerts, 1 errors, swapped []; best -0.06
+   Novig: 1 games could not be read
+   ncaaf Texas Tech @ Miami (FL): Caesars sp 8.5
+   ncaaf Louisiana @ Jax State: Novig sp 8.5
+   ncaaf Liberty @ New Mexico: Novig sp -20.5
+   nba Mavericks @ 76ers: BetMGM sp 1.5
+   nba Trail Blazers @ Pacers: BetMGM sp -12.5
+   nba Hawks @ Nuggets: BetMGM sp 14.5

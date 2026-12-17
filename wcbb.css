@@ -1,0 +1,86 @@
+/* Women's college basketball pages (wcbb-grades.html, wcbb-bets.html). Started from NBA Team Grades' styles, Dec 17 2026. */
+:root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--sub:#aab2c8;--edge:#3a3d6b;--field:#0c0d1c}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f1f2f8;--card:#fff;--ink:#12132a;--mut:#565d74;--line:#d9dcea;--or:#c2410c;--good:#15803d;--bad:#c0262f;--hi:#9a3412;--sub:#565d74;--edge:#c9cde0;--field:#f6f7fb}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-padding-top:20px}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--or) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.band{padding:clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-right,0px)) clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1072px;margin:0 auto}
+h1,h2,.num{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(44px,13.4vw,64px);line-height:.9;margin:4px 0 8px}
+h2{font-size:30px;line-height:1.1;margin:0 0 6px}
+h3{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:18px 0 6px}
+p{margin:.3em 0 .9em;max-width:72ch}.mut{color:var(--mut);font-size:14px}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.board{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:stretch;margin-top:18px;border-radius:14px;padding:18px;background:linear-gradient(180deg,#222440,#1a1b33);box-shadow:inset 0 0 0 1px var(--edge),0 10px 30px #0006;color:#f4f6fb}
+.side{display:flex;flex-direction:column;gap:8px}.side label,.mid .lab{font-size:13px;color:#aab2c8}
+select,input{font:16px Barlow,system-ui,sans-serif;min-height:44px;border-radius:8px;border:1px solid var(--edge);background:var(--field);color:var(--ink);padding:0 10px;width:100%}
+.board select{background:#0c0d1c;color:#fff;border-color:#3a3d6b}
+.big{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:clamp(40px,7vw,68px);color:var(--or);line-height:1;text-shadow:0 0 18px color-mix(in srgb,var(--or) 40%,transparent)}
+.grd{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:26px;color:#ffd2b0;display:flex;align-items:center}
+.mid{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;min-width:190px;padding:0 6px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}.chk input{width:22px;min-height:22px}
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:middle;margin-right:7px;flex:none}.grd .lg{width:40px;height:40px;margin-right:10px;background:#fff;border-radius:50%;padding:4px}
+.edge{font-size:15px;color:#fff;min-height:1.5em}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:14px}.kpis b{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:24px;display:block;line-height:1.1}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mut);font-weight:600;position:sticky;top:0;background:var(--card);z-index:1}
+#gt th[data-k]{cursor:pointer}#gt th[data-k]:hover{color:var(--ink)}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gr{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:19px}
+.bar{display:inline-block;height:8px;border-radius:4px;background:var(--or);vertical-align:middle;margin-right:8px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.tools input,.tools select{max-width:280px;background:var(--card)}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:clamp(420px,76vh,1100px)}.scroll.tp-on{max-height:none}
+.rk{font-size:12.5px;color:var(--mut);margin-left:4px}.rk.t{color:var(--good)}.rk.b{color:var(--bad)}
+.up{color:var(--good);font-weight:600}.down{color:var(--bad);font-weight:600}
+button{font:600 14px Barlow,system-ui,sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--or)}
+:is(a,button,select,input,tr):focus-visible{outline:2px solid var(--or);outline-offset:2px}
+/* upcoming games */
+.day{margin:14px 0 4px;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center}
+.gc .tm{display:flex;align-items:center;font-weight:600}.gc .tm small{color:var(--mut);font-weight:400;margin-left:6px}
+.gc .ln{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:20px;text-align:right}
+.gc .meta{grid-column:1/-1;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:5px;margin-top:3px}
+.gc .inj{grid-column:1/-1;font-size:12.5px;color:var(--bad);line-height:1.35}.gc .inj span{color:var(--mut)}
+.gc .mkt{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:13px;color:var(--sub)}.gc .mkt i{font-style:normal;color:var(--mut)}
+.gc .bet{grid-column:1/-1;display:flex;gap:10px;align-items:center;border:1px solid var(--good);border-radius:8px;padding:5px 9px;font-size:14px;font-weight:600}
+.gc .bet b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px;line-height:1;color:var(--good)}.gc .bet.gB{border-color:var(--or)}.gc .bet.gB b{color:var(--or)}.gc .bet small{font-weight:400;color:var(--mut)}
+.rec{display:flex;flex-wrap:wrap;gap:10px 26px;margin:6px 0 12px}.rec b{display:block;font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:24px}
+.W{color:var(--good);font-weight:700}.L{color:var(--bad);font-weight:700}
+.wp{height:6px;border-radius:3px;background:var(--line);overflow:hidden;grid-column:1/-1}.wp i{display:block;height:100%;background:var(--or)}
+/* team profiles */
+tr.tr-team{cursor:pointer}tr.tr-team:hover td{background:color-mix(in srgb,var(--or) 7%,var(--card))}tr.tr-team.open td{background:color-mix(in srgb,var(--or) 13%,var(--card))}
+td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card));white-space:normal}
+.tp-in{position:sticky;left:0;padding:14px 12px 18px;display:flex;flex-direction:column;gap:12px;max-width:min(1072px,calc(100vw - 30px))}
+.tp-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}.tp-head .lg{width:48px;height:48px;margin:0;background:#fff;border-radius:50%;padding:4px}
+.tp-head h4{margin:0;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:28px;font-weight:400;line-height:1}
+.tp-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}
+.tp-tiles div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card)}
+.tp-tiles b{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:23px;line-height:1.1}.tp-tiles span{font-size:13px;color:var(--mut)}
+.tp h5{margin:4px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.tp table{font-size:14px}.tp td,.tp th{padding:6px 8px;white-space:nowrap}.tp th{position:static}
+.tp .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tp .W{color:var(--good);font-weight:700}.tp .L{color:var(--bad);font-weight:700}
+.tp-best{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.tp-best img,.hs0{width:72px;height:72px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+.tp-best b.nm{display:block;font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:25px;font-weight:400;line-height:1.1}
+.tp-best .tag{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tp-rot td.pl{display:flex;align-items:center;gap:8px;min-width:180px}.tp-rot td.pl img,.tp-rot td.pl .hs0{width:34px;height:34px}
+.tp-rot tr.sub th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding-top:10px}.tp-rot .star{color:var(--good);font-weight:700}.out{color:var(--bad);font-size:12px}
+.tp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.note{font-size:13.5px;color:var(--mut)}
+ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
+@media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.board{grid-template-columns:minmax(0,1fr)}.mid{order:3}table{font-size:13.5px}th,td{padding:7px 6px}.hide-s{display:none}#gt .bar{display:none}}
+.blx{font-size:12.5px;line-height:1.35;margin-top:2px}.blbest{color:var(--good);font-weight:700}.blno{color:var(--bad)}.blrest{color:var(--mut)}
+.ap{font:700 12px/1 Barlow,system-ui,sans-serif;color:var(--or);border:1px solid color-mix(in srgb,var(--or) 45%,transparent);border-radius:5px;padding:2px 5px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.pk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.pk .hd{display:flex;justify-content:space-between;gap:10px;align-items:center;font-weight:600}.pk .hd span:last-child{white-space:nowrap}
+.pk .bet{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-size:28px;line-height:1.1;color:var(--or)}.pk .bet small{font:400 14px Barlow,system-ui,sans-serif;color:var(--mut)}
+.pk .row{font-size:14px;color:var(--sub)}.pk .row b{color:var(--ink)}
+.bt{width:auto;min-width:min(100%,520px)}

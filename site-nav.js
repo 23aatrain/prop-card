@@ -29,6 +29,9 @@
       { href: 'cbb-bracket.html', label: 'Bracketology', desc: "The model's projected NCAA tournament field, updated every morning" },
       { href: 'cbb-bets.html', label: 'Potential bets', desc: 'Future edges, totals and injury plays' },
       { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
+    { id: 'wcbb', label: 'Women\'s BB', icon: '\ud83c\udfc0', pages: [
+      { href: 'wcbb-grades.html', label: 'Team grades', desc: 'All D1 women\'s teams graded, with team profiles' },
+      { href: 'wcbb-bets.html', label: 'Potential bets', desc: 'Over/unders on paper: model vs opening totals' } ] },
     { id: 'nba', label: 'NBA', icon: '\u26f9\ufe0f', pages: [
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },
       { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' },

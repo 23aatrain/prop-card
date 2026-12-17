@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WCBB Team Grades</title>
+<!-- Women's college basketball Team Grades (Aidan, Dec 17 2026: "Want to build a wcbb team grades too?"). Built like NBA and CBB Team Grades.
+     Data: wcbb-data/grades.json + profiles.json, rebuilt by .github/workflows/wcbb-grades.yml (tools/wcbb/build.py). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="wcbb.css">
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script src="site-nav.js"></script>
+<header class="band" style="padding-bottom:6px"><div class="wrap">
+<div class="eyebrow" id="eb">Women's college basketball · model grades</div>
+<h1>WCBB Team Grades</h1>
+<p class="mut no-fold" id="asof">Loading…</p>
+<div class="board" role="group" aria-label="Matchup">
+ <div class="side"><label for="aw">Away</label><select id="aw"></select><div class="grd" id="ag"></div></div>
+ <div class="mid"><span class="lab" id="favlab">Model line</span><span class="big" id="line">–</span><span class="lab" id="totl"></span>
+  <label class="chk"><input type="checkbox" id="neu"> Neutral site</label><span class="edge" id="wpl"></span></div>
+ <div class="side"><label for="hm">Home</label><select id="hm"></select><div class="grd" id="hg"></div></div>
+</div>
+<div class="kpis" id="kpis"></div>
+</div></header>
+<section class="band" id="grades" style="padding-top:0"><div class="wrap">
+<h2>Every Division I team, graded</h2>
+<p class="mut">Grade = 50 + points better than an average Division I team on a neutral floor. The gap between two grades is roughly the model's spread before home court (a fast or slow game stretches or shrinks it). Off and Def are points scored and allowed per 100 possessions, adjusted for opponents and home court, with the national rank beside them. Wk chg runs Monday to Monday, when the AP poll comes out. Spreads here are for information: they haven't beaten the sportsbooks' lines. Tap a team for its profile.</p>
+<div class="tools"><input id="q" type="search" placeholder="Find a team" aria-label="Find a team"><select id="cf" aria-label="Conference"><option value="">All conferences</option></select></div>
+<div class="scroll" id="gscroll"><table id="gt"><thead><tr><th data-k="r" class="r">#</th><th data-k="n">Team</th><th data-k="c" class="hide-s">Conf</th><th data-k="w">Rec</th><th data-k="o" class="r">Off</th><th data-k="d" class="r">Def</th><th data-k="g">Grade</th><th data-k="wk" class="r" id="wkh">Wk chg</th></tr></thead><tbody id="gb"></tbody></table></div>
+</div></section>
+<section class="band" id="method" style="padding-top:0"><div class="wrap"><h2>How it works</h2><ul id="how"></ul>
+<p class="mut no-fold">Data: ESPN results and box scores through the open wehoop dataset (free).</p></div></section>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id),fmt=(x,d=1)=>(x>0?'+':'')+x.toFixed(d),pct=x=>Math.round(x*100)+'%',half=x=>Math.round(x*2)/2;
+const PHI=x=>{const t=1/(1+.2316419*Math.abs(x)),d=.3989423*Math.exp(-x*x/2),p=d*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return x>0?1-p:p};
+const SDEF={r:1,n:1,c:1,w:-1,o:1,d:1,g:-1,wk:-1};
+let D,TP=null,TPQ,byT={},sortK='r',sortD=1;
+const logo=t=>byT[t]?.lg?`<img class="lg" src="${esc(byT[t].lg)}" alt="" loading="lazy">`:'',apn=t=>D.m.ap?.d?.[t];
+function lineTxt(m,h,a){const v=half(Math.abs(m));return v===0?'Pick':(m>0?h:a)+' −'+v.toFixed(1)}
+async function boot(){
+ D=await fetch('wcbb-data/grades.json?'+Date.now()).then(r=>r.json());D.g.forEach(t=>byT[t.t]=t);
+ TPQ=fetch('wcbb-data/profiles.json?'+Date.now()).then(r=>r.json()).then(p=>TP=p).catch(()=>null);   // big file: the table shows first
+ const M=D.m,top=D.g[0],bt=M.bt.seasons,N=bt.reduce((a,s)=>a+s.n,0);
+ $('eb').textContent=`Women's college basketball · ${M.season} · model grades`;
+ const dt=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
+ $('asof').textContent=`Updated ${M.updated} · ${M.games.toLocaleString()} games through ${dt(M.through)}${M.ap.week?' · AP poll: '+M.ap.week:''}`;
+ $('kpis').innerHTML=[['No. 1',`${esc(top.n)} ${top.g.toFixed(1)}`],['Home court',M.hca.toFixed(1)+' pts'],['Avg miss, spread',(bt.reduce((a,s)=>a+s.mae*s.n,0)/N).toFixed(1)+' pts'],['Picks winners',pct(bt.reduce((a,s)=>a+s.pick*s.n,0)/N)]].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ const opts=[...D.g].sort((a,b)=>a.n.localeCompare(b.n)).map(t=>`<option value="${t.t}">${esc(t.n)}</option>`).join('');
+ $('aw').innerHTML=opts;$('hm').innerHTML=opts;const nx=M.nx||[D.g[1].t,D.g[0].t,false];$('aw').value=nx[0];$('hm').value=nx[1];$('neu').checked=nx[2];
+ ['aw','hm','neu'].forEach(i=>$(i).addEventListener('change',board));board();
+ $('cf').innerHTML+=[...new Set(D.g.map(t=>t.c))].sort((a,b)=>a.localeCompare(b)).map(c=>`<option>${esc(c)}</option>`).join('');
+ $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to}`;
+ document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
+ $('q').oninput=renderGrades;$('cf').onchange=renderGrades;renderGrades();
+ $('how').innerHTML=[`<b>Ratings.</b> The same engine as the men's model: each team's offense and defense per possession, adjusted for opponents and home court, plus a pace rating. Refit after every day of games, with a 60-day-old game counting half as much as a new one.`,
+  `<b>Preseason start.</b> Each team starts partway back toward average from last season's final rating, and real games take over quickly.`,
+  `<b>Home court.</b> ${M.hca.toFixed(1)} points for every team, the number that fit three seasons of conference games. None at neutral sites.`,
+  `<b>Accuracy.</b> Pre-game lines against final margins, Division I games only: ${bt.map(s=>`${s.season} missed by ${s.mae} points on average and picked ${pct(s.pick)} of winners`).join('; ')}.`,
+  `<b>Not included.</b> Injuries, travel and rest don't move these grades.`].map(x=>`<li>${x}</li>`).join('');
+ const h=decodeURIComponent(location.hash.slice(1));if(byT[h])openTeam(h,true);
+}
+function board(){
+ const a=byT[$('aw').value],h=byT[$('hm').value],neu=$('neu').checked,M=D.m;
+ $('ag').innerHTML=`${logo(a.t)}${a.g.toFixed(1)}`;$('hg').innerHTML=`${logo(h.t)}${h.g.toFixed(1)}`;
+ if(a.t===h.t){$('line').textContent='–';$('totl').textContent='';$('wpl').textContent='Pick two different teams';return}
+ // same formula as the build: tempo-free ratings, projected possessions
+ const poss=M.lgp+(h.p-M.lgp)+(a.p-M.lgp),hh=neu?0:M.hca*100/M.lgp;
+ const ph=(h.o+a.d-M.lg+hh/2)*poss/100,pa=(a.o+h.d-M.lg-hh/2)*poss/100,m=ph-pa;
+ $('line').textContent=lineTxt(m,h.sn,a.sn);$('favlab').textContent='Model line';
+ $('totl').textContent=`Total ${half(ph+pa+M.bias).toFixed(1)} · ${Math.round(pa+M.bias/2)}–${Math.round(ph+M.bias/2)}`;
+ const p=PHI(m/M.sig);$('wpl').textContent=`${h.sn} win ${pct(p)} · ${a.sn} ${pct(1-p)}`;
+}
+function rk(n){return `<span class="rk ${n<=50?'t':n>D.g.length-50?'b':''}">${n}</span>`}
+function renderGrades(){
+ const q=$('q').value.trim().toLowerCase(),cf=$('cf').value;
+ let rows=D.g.filter(t=>(!cf||t.c===cf)&&(!q||t.n.toLowerCase().includes(q)));
+ const key={r:t=>t.r,n:t=>t.n,c:t=>t.c+(100+t.r),w:t=>t.w/(t.w+t.l||1),o:t=>t.orank,d:t=>t.drank,g:t=>t.g,wk:t=>t.wk}[sortK];
+ rows.sort((a,b)=>{const x=key(a),y=key(b);return (x<y?-1:x>y?1:0)*sortD||a.r-b.r});
+ const min=Math.min(...D.g.map(t=>t.g)),max=Math.max(...D.g.map(t=>t.g));
+ $('gb').innerHTML=rows.map(t=>`<tr class="tr-team" tabindex="0" data-t="${t.t}" aria-expanded="false"><td class="r">${t.r}</td><td>${logo(t.t)}${esc(t.n)}${apn(t.t)?`<span class="ap" title="AP Top 25">AP ${apn(t.t)}</span>`:''}</td><td class="hide-s">${esc(t.c)}</td><td>${t.w}-${t.l}</td>
+ <td class="r">${t.o.toFixed(1)}${rk(t.orank)}</td><td class="r">${t.d.toFixed(1)}${rk(t.drank)}</td>
+ <td><span class="bar" style="width:${(8+60*(t.g-min)/(max-min||1)).toFixed(0)}px"></span><span class="gr">${t.g.toFixed(1)}</span></td>
+ <td class="r ${t.wk>=.5?'up':t.wk<=-.5?'down':''}">${fmt(t.wk)}${t.wkr?` <span class="rk">${t.wkr>0?'▲'+t.wkr:'▼'+(-t.wkr)}</span>`:''}</td></tr>`).join('');
+ $('gb').querySelectorAll('tr.tr-team').forEach(tr=>{tr.onclick=()=>openTeam(tr.dataset.t);tr.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openTeam(tr.dataset.t)}}});
+}
+async function openTeam(t,scroll){
+ const tr=$('gb').querySelector(`tr[data-t="${t}"]`);if(!tr)return;
+ const was=tr.classList.contains('open');
+ $('gb').querySelectorAll('tr.tp-row').forEach(r=>r.remove());$('gb').querySelectorAll('tr.open').forEach(r=>{r.classList.remove('open');r.setAttribute('aria-expanded','false')});
+ $('gscroll').classList.remove('tp-on');
+ if(was){history.replaceState(null,'',location.pathname);return}
+ $('gscroll').classList.add('tp-on');
+ tr.classList.add('open');tr.setAttribute('aria-expanded','true');
+ const row=document.createElement('tr');row.className='tp-row';row.innerHTML=`<td class="tp" colspan="8">${profile(t)}</td>`;tr.after(row);
+ if(!TP){TPQ.then(()=>{if(row.isConnected){row.firstElementChild.innerHTML=profile(t);wire(row)}})}wire(row);
+ history.replaceState(null,'','#'+t);
+ if(scroll)tr.scrollIntoView({block:'start'});
+}
+const wire=row=>row.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const tb=row.querySelector('#'+b.dataset.all);tb.classList.toggle('all');b.textContent=tb.classList.contains('all')?'Show last 10':'Show every game';tb.querySelectorAll('tr.old').forEach(r=>r.hidden=!tb.classList.contains('all'))});
+const SL={ppg:'Points',opp:'Points allowed',fg:'FG%',efg:'Effective FG%',tp:'3-point %',tpa:'3-pointers tried',ft:'FT%',fta:'Free throws tried',reb:'Rebounds',orb:'Off. rebound %',ast:'Assists',tov:'Turnovers',stl:'Steals',blk:'Blocks',pip:'Points in the paint',fbp:'Fast-break points',ofg:'Opp. FG%',oefg:'Opp. effective FG%',otp:'Opp. 3-point %',oreb:'Opp. rebounds',otov:'Opp. turnovers',opip:'Opp. paint points'};
+const OFF=['ppg','efg','fg','tp','tpa','ft','fta','orb','ast','tov','pip','fbp'],DEF=['opp','oefg','ofg','otp','oreb','otov','opip','stl','blk','reb'];
+function hs(p,big){return p.hs?`<img src="${esc(p.hs)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'hs0'}))">`:'<span class="hs0"></span>'}
+function profile(t){
+ const T=byT[t],P=TP?.prof?.[t];
+ const head=`<div class="tp-head">${T.lg?`<img class="lg" src="${esc(T.lg)}" alt="">`:''}<h4>${esc(T.n)}</h4><span class="mut">${esc(T.c)} · No. ${T.r} of ${D.g.length} · ${T.w}-${T.l}${apn(t)?' · AP No. '+apn(t):''}</span></div>`;
+ const tiles=[['Grade',`${T.g.toFixed(1)}`,`No. ${T.r}`],['Record',`${T.w}-${T.l}`,`Home ${T.hr} · Away ${T.ar} · Neutral ${T.nr}`],['Last 10',T.l10,`Streak ${T.st||'–'} · Conf ${T.cr}`],
+  ['Offense',T.o.toFixed(1),`per 100 · ${ord(T.orank)}`],['Defense',T.d.toFixed(1),`allowed per 100 · ${ord(T.drank)}`],['Pace',T.p.toFixed(1),`possessions · ${ord(T.prank)}`],
+  ['Point diff',fmt(T.pd),'per game'],['Wk chg',fmt(T.wk),`grade, ${D.m.wk_from.slice(5)} to ${D.m.wk_to.slice(5)}`]];
+ if(P){tiles.push(['Vs model line',`${P.vs_model[0]}-${P.vs_model[1]}`,'beat / fell short'],['Schedule',P.sos[0]==null?'–':P.sos[0].toFixed(1),`avg opp grade so far · ${P.sos[1]==null?'–':P.sos[1].toFixed(1)} left`])}
+ let h=head+`<div class="tp-tiles">${tiles.map(([a,b,c])=>`<div><span>${a}</span><b>${b}</b><span>${c}</span></div>`).join('')}</div>`;
+ if(!P)return `<div class="tp-in">${h}<p class="mut">Profile data is loading or unavailable.</p></div>`;
+ const R=P.rot,best=R.players.find(p=>p.id===R.best);
+ if(best)h+=`<div class="tp-best">${hs(best,1)}<div><span class="tag">Best player</span><b class="nm">${esc(best.n)}</b><span class="mut">${esc(best.pos)}· ${best.gp} games</span><div>${best.ppg} pts · ${best.rpg} reb · ${best.apg} ast · ${best.fg}% FG · ${best.tp}% 3P · Game Score <b>${best.gsc.toFixed(1)}</b></div></div></div>`;
+ const pr=p=>`<tr><td class="pl">${hs(p)}<span>${esc(p.n)}${p.id===R.best?' <span class="star" title="Best player">★</span>':''}${!p.last&&p.mpg>=10?`<br><span class="out">Out last game</span>`:''}</span></td><td>${esc(p.pos)}</td><td class="r">${p.gp}</td><td class="r">${p.gs}</td><td class="r">${p.mpg}</td><td class="r">${p.ppg}</td><td class="r">${p.rpg}</td><td class="r">${p.apg}</td><td class="r">${p.fg}</td><td class="r">${p.tp}</td><td class="r"><b>${p.gsc.toFixed(1)}</b></td></tr>`;
+ const th='<tr><th>Player</th><th>Pos</th><th class="r">GP</th><th class="r">GS</th><th class="r">Min</th><th class="r">Pts</th><th class="r">Reb</th><th class="r">Ast</th><th class="r">FG%</th><th class="r">3P%</th><th class="r">GmSc</th></tr>';
+ h+=`<h5>Rotation</h5><div class="tw tp-rot"><table><thead>${th}</thead><tbody><tr class="sub"><th colspan="11">Starting five (most starts in the last 5 games)</th></tr>${R.players.filter(p=>p.st).map(pr).join('')}<tr class="sub"><th colspan="11">Bench</th></tr>${R.players.filter(p=>!p.st).map(pr).join('')}</tbody></table></div>`;
+ h+=`<p class="note" style="margin:6px 0 0">GmSc = average Game Score, one number for a player's whole box score (about 10 is average for a starter, 20 is a very good night).</p>`;
+ const st=k=>{const v=P.stats[k];if(!v)return'';return `<tr><td>${SL[k]}</td><td class="r">${v[0].toFixed(1)}</td><td class="r">${rk(v[1])}</td></tr>`};
+ h+=`<div class="tp-cols"><div><h5>Offense</h5><div class="tw"><table><tbody>${OFF.map(st).join('')}</tbody></table></div></div><div><h5>Defense</h5><div class="tw"><table><tbody>${DEF.map(st).join('')}</tbody></table></div></div></div>`;
+ h+=`<p class="note" style="margin:0">Per-game season stats from ESPN box scores; rank out of ${D.g.length} (green = top 50, red = bottom 50; on defense 1st = allows the least or forces the most).</p>`;
+ const res=[...P.res].reverse();
+ const rr=(x,i)=>{const vs=x.ml==null?'':(x.mg>x.ml?'<span class="W">Beat</span>':x.mg<x.ml?'<span class="L">Short</span>':'Push');
+  return `<tr class="${i>=10?'old':''}" ${i>=10?'hidden':''}><td>${new Date(x.d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}${x.note?` <span class="mut">${esc(x.note)}</span>`:''}</td><td class="${x.r}">${x.r} ${x.s}</td><td class="r">${x.ml==null?'':fmt(-x.ml)}</td><td>${vs}</td></tr>`};
+ const nx=P.next.map(x=>`<tr><td>${new Date(x.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})}</td><td>${x.neu?'vs ':x.h?'':'@ '}${logo(x.o)}${esc(byT[x.o]?.sn||x.o)}</td><td class="r">${x.sp==null?'–':half(x.sp)===0?'Pick':fmt(-half(x.sp))}</td><td class="r">${x.tot==null?'–':half(x.tot).toFixed(1)}</td><td class="r">${x.p==null?'–':pct(x.p)}</td></tr>`).join('');
+ h+=`<div class="tp-cols"><div><h5>Results</h5><div class="tw"><table id="res-${t}"><thead><tr><th>Date</th><th>Opponent</th><th>Score</th><th class="r">Model line</th><th>Vs line</th></tr></thead><tbody>${res.map(rr).join('')}</tbody></table></div>${res.length>10?`<p><button type="button" data-all="res-${t}">Show every game</button></p>`:''}</div>
+ <div><h5>Next games</h5><div class="tw"><table><thead><tr><th>Date</th><th>Opponent</th><th class="r">Line</th><th class="r">Total</th><th class="r">Win</th></tr></thead><tbody>${nx||'<tr><td colspan="5" class="mut">None scheduled</td></tr>'}</tbody></table></div>
+ <p class="note">Model line = the model's spread for ${esc(T.sn)} going into that game (ratings frozen that morning), e.g. −4.5 = favored by 4.5. Beat = won by more (or lost by less) than the line.</p></div></div>`;
+ return `<div class="tp-in">${h}</div>`;
+}
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+boot().catch(e=>{$('asof').textContent='Couldn’t load the grades. Refresh to try again.';console.error(e)});
+</script></body></html>

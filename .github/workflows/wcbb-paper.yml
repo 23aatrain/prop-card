@@ -1,0 +1,39 @@
+name: WCBB totals paper tracker
+# Aidan, Dec 17 2026: paper-only women's over/unders on WCBB Potential bets (tools/wcbb/track.py). No alerts, no bets.
+# Publishes paper.json to the wcbb-paper-data branch.
+on:
+  schedule:
+    - cron: '13,43 * * 11,12,1,2,3,4 *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['WCBB team grades (daily)']
+    types: [completed]
+  push:
+    branches: [main]
+    paths: ['tools/wcbb/track.py', '.github/workflows/wcbb-paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: wcbb-paper
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Log openers, prices and results
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set -eo pipefail
+          # never start from an empty log unless the branch really doesn't exist yet
+          heads=$(git ls-remote --heads origin wcbb-paper-data)
+          if [ -n "$heads" ]; then git fetch -q --depth 1 origin wcbb-paper-data; git show FETCH_HEAD:paper.json > /tmp/paper.json; else echo '{}' > /tmp/paper.json; fi
+          python3 tools/wcbb/track.py --test
+          python3 tools/wcbb/track.py run /tmp/paper.json wcbb-data/model.json
+          python3 -c "import json;json.load(open('/tmp/paper.json'))"
+          rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub && git init -q -b wcbb-paper-data && cp /tmp/paper.json . && git add paper.json
+          git -c user.name="wcbb-paper-bot" -c user.email="actions@users.noreply.github.com" commit -qm "WCBB paper totals $(date -u +%FT%TZ)"
+          git push -q --force "$REPO_URL" wcbb-paper-data

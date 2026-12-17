@@ -22,6 +22,10 @@ Paper tests, fixed before any result came in (Dec 16 2026), 1 unit each at the l
   h1   first half, model EDGE+ points from the last pregame line         h2  second half, same, at the last PREGAME second-half line
   b1   first half, basket side in every game (normal Over, flipped Under)   b2  second half, the other way round
   f2   second-half Over, pregame line, in an expected-flipped game: 53.9% +/-2.3 over five seasons (989-845), break-even at -115
+  fr   f2 with neither team on a back-to-back: 476-379 since 2024-25 (55.7%, +3.7%), 236-195 in 2020-22          <- top spot
+  fs   fr at projected pace under league average + SLOW: 313-235 (57.1%), but 2020-22 showed no pace difference
+  nr   second-half Under, pregame line, expected-normal game, neither on a back-to-back: 540-487 (52.6%, -1.7%)
+       A CBB-v2-style ridge (tempo, shooting, rest; with and without injuries) did not beat these simple rules (Dec 16 2026).
   spot at the halftime line (live number only): second-half Under in an expected-normal game with a halftime margin of 3 or less, or a first half 10+ points under half the total
 """
 import sys, json, os, math, statistics as st, urllib.request, time
@@ -35,6 +39,8 @@ ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?
 BOOKS = {'69': 'FanDuel', '68': 'DraftKings', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '79': 'bet365', '71': 'BetRivers'}
 FIT = dict(h1=(-2.27, 4.71), h2=(3.92, -6.74))
 EDGE = 1.5
+SLOW = 1.0                      # possessions over league average
+KEYS = ('h1', 'h2', 'b1', 'b2', 'f2', 'fr', 'fs', 'nr', 'spot')
 GAP, SD, STAY, KEEP, SURE = (6.69, -4.84), 16.35, .85, .995, .95     # habit estimate (see above)
 ALIAS = {'PHO': 'PHX', 'BRK': 'BKN', 'CHO': 'CHA', 'NOR': 'NO', 'GSW': 'GS', 'NOP': 'NO', 'NYK': 'NY', 'SAS': 'SA', 'UTA': 'UTAH', 'UTH': 'UTAH', 'WAS': 'WSH'}
 TEAMS = set('ATL BKN BOS CHA CHI CLE DAL DEN DET GS HOU IND LAC LAL MEM MIA MIL MIN NO NY OKC ORL PHI PHX POR SA SAC TOR UTAH WSH'.split())
@@ -148,6 +154,11 @@ def bets(g):
         e = g['m2'] - L['l']
         if abs(e) >= EDGE: s = 'over' if e > 0 else 'under'; b['h2'] = dict(s=s, l=L['l'], od=odds(L, s), e=round(e, 1))
         if g['p'] < .5: b['f2'] = dict(s='over', l=L['l'], od=L.get('o'))
+        if g.get('b2b') == 0:                                     # unknown rest (None) never counts
+            if g['p'] < .5:
+                b['fr'] = dict(b['f2'])
+                if g.get('pace') is not None and g['pace'] < SLOW: b['fs'] = dict(b['f2'])
+            else: b['nr'] = dict(s='under', l=L['l'], od=L.get('u'))
     L = g.get('lh')
     if L and t and g.get('p', 0) > .5 and g.get('h1') is not None and (g['margin'] <= 3 or g['h1'] < t / 2 - 10):
         b['spot'] = dict(s='under', l=L['l'], od=L.get('u'))
@@ -159,7 +170,7 @@ def bets(g):
 
 def summary(S):
     G = list(S['games'].values()); rec = {}
-    for k in ('h1', 'h2', 'b1', 'b2', 'f2', 'spot'):
+    for k in KEYS:
         x = [g['b'][k] for g in G if (g.get('b') or {}).get(k, {}).get('r')]
         c = lambda r: sum(y['r'] == r for y in x)
         rec[k] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
@@ -177,8 +188,18 @@ def summary(S):
     S['rec'], S['priced'] = rec, priced
 
 
-def step(S, games, brd, now):
-    """One pass. games: ESPN games; brd(days) reads the sportsbook lines."""
+def paces(path=None):
+    """Team pace minus league pace, from the daily NBA grades run. {} if it can't be read."""
+    try:
+        j = json.load(open(path or os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nba-data', 'grades.json')))
+        return {x['t']: x['p'] - j['m']['lgp'] for x in j['g']}
+    except Exception as e: print('no pace:', e); return {}
+
+
+def step(S, games, brd, now, pace=None):
+    """One pass. games: ESPN games (last four days on, so yesterday's are always there); brd(days) reads the sportsbook lines."""
+    pace = pace or {}; day = lambda g: g['t'].astimezone(ET).date()
+    played = {(x, day(g)) for g in games if not g['off'] for x in (g['h'], g['a'])}          # neutral-court games count for rest
     S.setdefault('games', {}); S.setdefault('done', []); have = {d['id'] for d in S['done']}
     reg = [g for g in games if not g['neutral'] and not g['off']]
     for g in sorted(reg, key=lambda g: (g['t'], g['id'])):
@@ -199,6 +220,8 @@ def step(S, games, brd, now):
         if bt and abs(bt - g['t']) > timedelta(hours=12): mk = None
         if g['state'] == 'pre' and now < g['t']:
             x['p'] = habit(g['a'], S['done'], iso(g['t']))
+            x['b2b'] = sum((s, day(g) - timedelta(days=1)) in played for s in (g['h'], g['a']))
+            if g['h'] in pace and g['a'] in pace: x['pace'] = round(pace[g['h']] + pace[g['a']], 1)
             full, h1 = total_at(mk, 'event'), total_at(mk, 'firsthalf')
             if full: x['tot'] = full['l']
             if h1: x.setdefault('open1', h1['l']); x['l1'] = h1
@@ -256,6 +279,11 @@ def test():
     S2 = {}; step(S2, rb(H), lambda d: {('CHA', 'BOS'): (tip, {'69': mk(200.5, 'event', True)})}, tip + timedelta(minutes=65)); assert S2['games']['1']['lh']['l'] == 116.5      # live-total fallback
     S3 = {}; step(S3, rb(ev()), lambda d: 1 / 0, tip - timedelta(minutes=60)); assert 'err_lines' in S3
     S4 = {}; step(S4, rb(ev(ns=True)), lambda d: {}, tip - timedelta(minutes=60)); assert not S4['games']              # neutral court: no bench edge, skipped
+    ml = lambda d: {('CHA', 'BOS'): (tip, {'69': {**mk(230.5, 'event'), **mk(116.5, 'secondhalf')}})}; t0 = tip - timedelta(minutes=60)
+    yday = ev('post', 4, 'STATUS_FINAL', ((20,) * 4, (22,) * 4), tip='2026-12-17T00:30Z', a='BOS', h='NY', i='9', ns=True)
+    for evs, pc, want in (((ev(),), dict(CHA=0, BOS=-1), {'f2', 'fr', 'fs'}), ((ev(),), dict(CHA=2, BOS=0), {'f2', 'fr'}), ((ev(),), {}, {'f2', 'fr'}), ((ev(), yday), dict(CHA=0, BOS=-1), {'f2'})):
+        S5 = {}; step(S5, rb(*evs), ml, t0, pc); assert set(S5['games']['1']['b']) & {'f2', 'fr', 'fs', 'nr'} == want, (want, S5['games']['1'])
+    S6 = {}; step(S6, rb(ev(a='SAC')), lambda d: {('SAC', 'BOS'): ml(0)[('CHA', 'BOS')]}, t0); assert S6['games']['1']['b']['nr']['s'] == 'under'
     print('nba_halves: all checks passed')
 
 
@@ -271,7 +299,7 @@ if __name__ == '__main__':
         S.pop('err_sched', None); S.pop('err_pbp', None)
     except Exception as e:
         S['err_sched'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err_sched']); print(0); sys.exit()
-    wait = step(S, games, board, now)
+    wait = step(S, games, board, now, paces())
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"NBA halves: {len(S['done'])} finished games, {len(S['games'])} tracked, records {S['rec']}", {k: v for k, v in S.items() if k.startswith('err')})
     print(wait)

@@ -1,10 +1,11 @@
-name: NBA half totals (paper tracker)
-# Aidan, Dec 16 2026: paper-only tracker for NBA first- and second-half totals on Potential bets. No alerts, no bets.
-# GitHub starts scheduled runs late, so a run that finds games on (or tipping within 75 minutes) stays alive and loops itself:
-# every 45 seconds near halftime, 3 minutes otherwise. It stops when nothing is on. Publishes to the nba-halves-data branch.
+name: NBA paper tracker (totals v2, Injury watch, second halves)
+# Aidan, Dec 16 2026: paper-only tracker on Potential bets for the spots that backtested as profitable: the second-half top spot
+# (tools/nba_halves.py) and full-game totals v2 + Injury watch (tools/nba_v2.py), at the best price in his books. No alerts, no bets.
+# Hourly around the clock: totals picks unlock when the 4:15 AM job has the night's games, and the early number matters. A run stays
+# alive while there's something to price (every 5 minutes near tip, 10 otherwise). Publishes to the nba-halves-data branch.
 on:
   schedule:
-    - cron: '26 0-6,15-23 * 10,11,12,1,2,3,4,5,6 *'
+    - cron: '26 * * 10,11,12,1,2,3,4,5,6 *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +18,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
-      - name: Log lines, basket estimates and results
+      - name: Log prices and results
         env:
           REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |

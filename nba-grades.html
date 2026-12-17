@@ -86,7 +86,7 @@ td.tp{padding:0!important;background:color-mix(in srgb,var(--ink) 3%,var(--card)
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .note{font-size:13.5px;color:var(--mut)}
 ul{padding-left:1.2em}li{margin:.35em 0;max-width:78ch}
-html[data-view=grades] :is(#slate,#method,#halves,#v2t){display:none}
+html[data-view=grades] :is(#slate,#method,#v2t){display:none}
 html[data-view=bets] :is(#grades,.board,#kpis){display:none}
 html[data-view=bets] #slate{padding-top:8px}
 @media(max-width:800px){.tp-cols{grid-template-columns:minmax(0,1fr)}}
@@ -124,9 +124,8 @@ html[data-view=bets] #slate{padding-top:8px}
 <div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Grade</th><th class="r">Logged at</th><th class="r">Close</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="bl"></tbody></table></div>
 </div></section>
 
-<!-- Half totals paper tracker (Dec 16 2026): drawn by nba-halves.js, Potential bets view only -->
+<!-- Paper tests (Dec 16 2026): drawn by nba-v2.js, Potential bets view only -->
 <section class="band" id="v2t" style="padding-top:0"></section>
-<section class="band" id="halves" style="padding-top:0"></section>
 
 <section class="band" id="grades" style="padding-top:0"><div class="wrap">
 <h2>Every NBA team, graded 1–100</h2>
@@ -329,5 +328,4 @@ function renderHow(){
 boot().catch(e=>{$('asof').textContent='Could not load the grades: '+e.message});
 </script>
 <script src="nba-v2.js"></script>
-<script src="nba-halves.js"></script>
 </body></html>

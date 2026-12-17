@@ -1,32 +1,26 @@
-"""NBA first-half / second-half totals: PAPER tracker (Aidan, Dec 16 2026: "paper-only with no alerts"). Nothing here is a bet.
+"""NBA second-half totals: PAPER tracker, no alerts (Aidan, Dec 16 2026). Nothing here is a bet.
 
 Idea: the visitor picks which basket it attacks first, and the benches sit at opposite ends. "Normal" = the visitor attacks its own
-bench end in the first half (so the home team does too): more first-half points, fewer after halftime. "Flipped" is the reverse.
-Fit on 3,688 games (2023-24 to 2025-26) with closing totals and the real basket from NBA.com shot locations:
-  first half            = total/2 - 2.27 + 4.71 x normal     (each season: 4.5, 4.7, 4.8)
-  second half, with OT  = total/2 + 3.92 - 6.74 x normal     (each season: -6.9, -5.4, -7.9)
+bench end in the first half (so the home team does too): more first-half points, fewer after halftime. "Flipped" is the reverse:
+about 111 points then 116 (regulation), against 116 then 109. Books raise the second half by ~1.7 when a flip is coming; scoring rises ~3.7.
 
-NBA.com refuses GitHub's servers, so the live tracker ESTIMATES each visitor's habit: last season's final habit, updated after every
-road game by its first-half minus second-half points (normal games run +6.7, flipped -4.8, spread 16.4). Settings picked on 2021-22 to
-2023-24, then tested: right 88.5% of the time in 2024-25 and 88.8% in 2025-26 (91.7% / 92.3% after 12 road games).
+Only the spot that backtested as profitable is tracked (Aidan, Dec 16 2026: "only track full game and half bets for situations that we've
+found profitable"):
+  fr   second-half Over at the last pregame line when a flip is expected and neither team played the night before:
+       476-379 (55.7%, +3.7% at the posted odds) from 2024-25 to Dec 15 2026; 236-195 in 2020-21 and 2021-22 (halftime lines)
+  fs   the same bet at projected pace under league average + SLOW: 313-235 (57.1%, +6.3%), but 2020-22 showed no pace difference
+Price: the best one at his books (MINE), and only at MAXP or better, the usual price in the backtest. Overtime counts.
+Tested and dropped Dec 16 2026: first halves either way, normal-game Unders, flipped games with a back-to-back, halftime Unders,
+and a CBB-v2-style tempo/injury model for halves. Past half lines can be pulled again with tools/nba_halves_hist.py.
 
-  python3 tools/nba_halves.py run STATE.json     one pass: scores, lines, live games, grading. Last output line = seconds to wait
-                                                 before the next pass (0 = nothing on soon, stop)
+NBA.com refuses GitHub's servers, so each visitor's basket habit is ESTIMATED: last season's final habit, updated after every road game
+by its first-half minus second-half points (normal games run +6.7, flipped -4.8, spread 16.4). Right 88.5% of the time in 2024-25 and
+88.8% in 2025-26 (about 92% after 12 road games).
+
+  python3 tools/nba_halves.py run STATE.json     one pass: scores, lines, grading, then tools/nba_v2.py. Last output line = seconds to
+                                                 wait before the next pass (0 = stop, the next hourly run picks it up)
   python3 tools/nba_halves.py --test             offline checks
-
-Backtest on real lines, 2024-25 to Dec 15 2026 (tools/nba_halves_hist.py): books move 1H lines 5.6 pts for the basket, results 4.6 +/-0.9;
-pregame 2H lines 5.3, results 6.6 +/-1.0. The feed's plain 'secondhalf' number is a pregame line: it never reacts to the first half.
-
 Lines: Action Network's public feed (same one Line Shop reads). Scores by quarter: ESPN's scoreboard.
-Paper tests, fixed before any result came in (Dec 16 2026), 1 unit each at the logged odds (-110 when the feed has none):
-  h1   first half, model EDGE+ points from the last pregame line         h2  second half, same, at the last PREGAME second-half line
-  b1   first half, basket side in every game (normal Over, flipped Under)   b2  second half, the other way round
-  f2   second-half Over, pregame line, in an expected-flipped game: 53.9% +/-2.3 over five seasons (989-845), break-even at -115
-  fr   f2 with neither team on a back-to-back: 476-379 since 2024-25 (55.7%, +3.7%), 236-195 in 2020-22          <- top spot
-  fs   fr at projected pace under league average + SLOW: 313-235 (57.1%), but 2020-22 showed no pace difference
-  nr   second-half Under, pregame line, expected-normal game, neither on a back-to-back: 540-487 (52.6%, -1.7%)
-       A CBB-v2-style ridge (tempo, shooting, rest; with and without injuries) did not beat these simple rules (Dec 16 2026).
-  spot at the halftime line (live number only): second-half Under in an expected-normal game with a halftime margin of 3 or less, or a first half 10+ points under half the total
 """
 import sys, json, os, math, statistics as st, urllib.request, time
 from concurrent.futures import ThreadPoolExecutor
@@ -37,10 +31,10 @@ ET = ZoneInfo('America/New_York')
 AN = 'https://api.actionnetwork.com/web/v2/scoreboard/nba?bookIds={b}&periods=event,firsthalf,secondhalf&date={d}'
 ESPN = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={}&limit=40'
 BOOKS = {'69': 'FanDuel', '68': 'DraftKings', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '79': 'bet365', '71': 'BetRivers'}
-FIT = dict(h1=(-2.27, 4.71), h2=(3.92, -6.74))
-EDGE = 1.5
+MINE = ('69', '75', '49', '2988')          # his books with half lines in the feed; the rest only fill in when none of these has the line
+MAXP = -115
 SLOW = 1.0                      # possessions over league average
-KEYS = ('h1', 'h2', 'b1', 'b2', 'f2', 'fr', 'fs', 'nr', 'spot')
+KEYS = ('fr', 'fs')
 GAP, SD, STAY, KEEP, SURE = (6.69, -4.84), 16.35, .85, .995, .95     # habit estimate (see above)
 ALIAS = {'PHO': 'PHX', 'BRK': 'BKN', 'CHO': 'CHA', 'NOR': 'NO', 'GSW': 'GS', 'NOP': 'NO', 'NYK': 'NY', 'SAS': 'SA', 'UTA': 'UTAH', 'UTH': 'UTAH', 'WAS': 'WSH'}
 TEAMS = set('ATL BKN BOS CHA CHI CLE DAL DEN DET GS HOU IND LAC LAL MEM MIA MIL MIN NO NY OKC ORL PHI PHX POR SA SAC TOR UTAH WSH'.split())
@@ -98,11 +92,6 @@ def habit(team, done, before=None):
     return round(min(.96, max(.04, p * .92 + .04)), 3)          # teams break habit a few percent of the time
 
 
-def project(tot, k, p):
-    b0, b1 = FIT[k]
-    return tot / 2 + b0 + b1 * p
-
-
 # ---------- lines ----------
 def total_at(markets, period, live=False):
     """Median line over the books, with the median odds and book count at that line."""
@@ -130,6 +119,20 @@ def board(days):
     return out
 
 
+def best_over(markets):
+    """Best second-half Over across the books: (line, odds, book), weighing half a point against the price (.030 win chance a point)."""
+    X = []
+    for b in BOOKS:
+        for m in (((markets or {}).get(b) or {}).get('secondhalf') or {}).get('total') or []:
+            if not m.get('is_live') and m.get('side') == 'over' and m.get('value') is not None and 80 <= m['value'] <= 150 and abs(m.get('odds') or 0) >= 100: X.append((float(m['value']), int(m['odds']), b))
+    if not X: return None
+    mid = st.median(x[0] for x in X); X = [x for x in X if abs(x[0] - mid) <= 4]                  # a line nowhere near the others is a wrong one
+    X = [x for x in X if x[2] in MINE] or X
+    cost = lambda o: -o / (100 - o) if o < 0 else 100 / (100 + o)
+    l, o, b = min(X, key=lambda x: x[0] * .030 + cost(x[1]))
+    return dict(l=l, od=o, bk=BOOKS[b], mid=mid, ok=cost(o) <= cost(MAXP) + 1e-9)
+
+
 # ---------- paper bets ----------
 def pl(side, line, pts, odds):
     if pts == line: return 'P', 0.0
@@ -138,55 +141,12 @@ def pl(side, line, pts, odds):
     return 'W', round(o / 100 if o > 0 else 100 / -o, 3)
 
 
-def bets(g):
-    """The paper bets this game earns from what's logged so far."""
-    b, t = {}, g.get('tot')
-    odds = lambda x, s: x.get('o' if s == 'over' else 'u')
-    L = g.get('l1')
-    if L and t and g.get('p') is not None:
-        s = 'over' if g['p'] > .5 else 'under'
-        b['b1'] = dict(s=s, l=L['l'], od=odds(L, s))
-        e = g['m1'] - L['l']
-        if abs(e) >= EDGE: s = 'over' if e > 0 else 'under'; b['h1'] = dict(s=s, l=L['l'], od=odds(L, s), e=round(e, 1))
-    L = g.get('l2')
-    if L and t and g.get('p') is not None:
-        s = 'under' if g['p'] > .5 else 'over'
-        b['b2'] = dict(s=s, l=L['l'], od=odds(L, s))
-        e = g['m2'] - L['l']
-        if abs(e) >= EDGE: s = 'over' if e > 0 else 'under'; b['h2'] = dict(s=s, l=L['l'], od=odds(L, s), e=round(e, 1))
-        if g['p'] < .5: b['f2'] = dict(s='over', l=L['l'], od=L.get('o'))
-        if g.get('b2b') == 0:                                     # unknown rest (None) never counts
-            if g['p'] < .5:
-                b['fr'] = dict(b['f2'])
-                if g.get('pace') is not None and g['pace'] < SLOW: b['fs'] = dict(b['f2'])
-            else: b['nr'] = dict(s='under', l=L['l'], od=L.get('u'))
-    L = g.get('lh')
-    if L and t and g.get('p', 0) > .5 and g.get('h1') is not None and (g['margin'] <= 3 or g['h1'] < t / 2 - 10):
-        b['spot'] = dict(s='under', l=L['l'], od=L.get('u'))
-    for k, x in b.items():
-        pts = g.get('h1') if k in ('b1', 'h1') else g.get('h2')
-        if pts is not None: x['r'], x['pl'] = pl(x['s'], x['l'], pts, x['od'])
-    return b
-
-
 def summary(S):
-    G = list(S['games'].values()); rec = {}
+    rec = {}
     for k in KEYS:
-        x = [g['b'][k] for g in G if (g.get('b') or {}).get(k, {}).get('r')]
-        c = lambda r: sum(y['r'] == r for y in x)
+        x = [g for g in S['games'].values() if g.get('r') and (k == 'fr' or g.get('slow'))]; c = lambda r: sum(y['r'] == r for y in x)
         rec[k] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
-    # share of the basket effect already in the books' lines: their normal-minus-flipped gap over the model's
-    priced = {}
-    for k, ln in (('h1', 'l1'), ('h2', 'l2')):
-        a, b = ([g for g in G if g.get(ln) and g.get('tot') and g.get('p') is not None and (g['p'] > .5) == w] for w in (True, False))
-        priced[k] = dict(pct=None, n=len(a) + len(b))
-        if len(a) >= 15 and len(b) >= 15:
-            off = lambda x: st.mean(g[ln]['l'] - g['tot'] / 2 for g in x)
-            priced[k]['pct'] = round(100 * (off(a) - off(b)) / (FIT[k][1] * (st.mean(g['p'] for g in a) - st.mean(g['p'] for g in b))))
-    D = S['done']; av = lambda k, w: round(st.mean(d[k] for d in D if (d['p'] > .5) == w), 1) if any((d['p'] > .5) == w for d in D) else None
-    S['season'] = dict(n=len(D), h1=[av('h1', True), av('h1', False)], h2=[av('h2', True), av('h2', False)])
-    S['habits'] = {t: habit(t, D) for t in sorted(TEAMS)}
-    S['rec'], S['priced'] = rec, priced
+    S['rec'] = rec
 
 
 def paces(path=None):
@@ -213,41 +173,22 @@ def step(S, games, brd, now, pace=None):
         try: lines = brd(sorted({g['t'].astimezone(ET).date() for g in soon})); S['lines_at'] = iso(now); S.pop('err_lines', None)
         except Exception as e: S['err_lines'] = f'{type(e).__name__}: {e}'[:160]
     for g in reg:
-        if g in soon: x = S['games'].setdefault(g['id'], dict(h=g['h'], a=g['a'], t=iso(g['t'])))
-        else: x = S['games'].get(g['id'])
-        if x is None: continue
-        x['t'] = iso(g['t'])
-        bt, mk = lines.get((g['a'], g['h']), (None, None))
-        if bt and abs(bt - g['t']) > timedelta(hours=12): mk = None
-        if g['state'] == 'pre' and now < g['t']:
-            x['p'] = habit(g['a'], S['done'], iso(g['t']))
-            x['b2b'] = sum((s, day(g) - timedelta(days=1)) in played for s in (g['h'], g['a']))
-            if g['h'] in pace and g['a'] in pace: x['pace'] = round(pace[g['h']] + pace[g['a']], 1)
-            full, h1 = total_at(mk, 'event'), total_at(mk, 'firsthalf')
-            if full: x['tot'] = full['l']
-            if h1: x.setdefault('open1', h1['l']); x['l1'] = h1
-            h2 = total_at(mk, 'secondhalf')
-            if h2: x['l2'] = h2
-        else:
-            for k in ('h1', 'margin', 'h2'):
-                if g.get(k) is not None: x[k] = g[k]
-            if g['done']: x['fin'] = 1; x.pop('per', None)
-            else: x['per'] = g['per']
-            if g['half']:                                         # halftime: live second-half line, else the live total minus the first half
-                L = total_at(mk, 'secondhalf', live=True)
-                if L: L['src'] = '2H line'
-                elif x.get('h1'):
-                    L = total_at(mk, 'event', live=True)
-                    if L: L = dict(L, l=L['l'] - x['h1'], lo=L['lo'] - x['h1'], hi=L['hi'] - x['h1'], src='live total')
-                if L and 70 <= L['l'] <= 160: x.setdefault('lh', L); x['lhc'] = L['l']
-        if x.get('tot') and x.get('p') is not None:
-            x['m1'], x['m2'] = round(project(x['tot'], 'h1', x['p']), 1), round(project(x['tot'], 'h2', x['p']), 1)
-    for gid, x in list(S['games'].items()):
-        if parse_t(x['t']) < now - timedelta(days=2) and not x.get('l1') and not x.get('l2'): del S['games'][gid]; continue     # never had a line
-        x['b'] = bets(x)
+        i = g['id']; x = S['games'].get(i)
+        if g['state'] == 'pre' and now < g['t'] and g in soon:
+            p = habit(g['a'], S['done'], iso(g['t'])); b2b = sum((s, day(g) - timedelta(days=1)) in played for s in (g['h'], g['a']))
+            if p >= .5 or b2b: S['games'].pop(i, None); continue
+            x = S['games'].setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=iso(g['t']), p=p)
+            if g['h'] in pace and g['a'] in pace: x['slow'] = int(pace[g['h']] + pace[g['a']] < SLOW)
+            bt, mk = lines.get((g['a'], g['h']), (None, None))
+            q = best_over(mk) if bt and abs(bt - g['t']) < timedelta(hours=12) else None
+            if q: x['now'] = q
+            if q and q['ok']: x.update(l=q['l'], od=q['od'], bk=q['bk'])                  # the last playable pregame number is the paper bet
+        elif x and 'l' not in x: del S['games'][i]                                        # tipped with no playable number: not tracked
+        elif x and g.get('h2') is not None and 'r' not in x: x['h2'] = g['h2']; x['r'], x['pl'] = pl('over', x['l'], g['h2'], x['od'])
+    gone = {g['id'] for g in games if g['off']}
+    for i in [i for i, x in S['games'].items() if i in gone or 'p' not in x or 'b' in x]: del S['games'][i]
+    for k in ('priced', 'season', 'habits'): S.pop(k, None)
     summary(S); S['updated'] = iso(now)
-    live = [g for g in soon if not g['done'] and (g['state'] == 'in' or g['t'] <= now < g['t'] + timedelta(minutes=45))]
-    if live: return 45 if any(g['half'] or g['per'] == 2 for g in live) else 180
     nxt = min((g['t'] for g in soon if g['t'] > now and g['state'] == 'pre'), default=None)
     return 300 if nxt and nxt - now < timedelta(minutes=75) else 0
 
@@ -261,30 +202,24 @@ def test():
     assert g['h1'] == 84 and g['h2'] == 97 and g['reg2'] == 78 and g['margin'] == 4                 # overtime counts in the second half only
     assert not rb(ev(h='EAST')) and rb(ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8))))[0].get('h1') is None
     assert pl('over', 110.5, 111, -105) == ('W', .952) and pl('under', 111, 111, None)[0] == 'P' and pl('under', 100, 111, 120)[1] == -1
-    mk = lambda v, per, live=False: {per: dict(total=[dict(side='over', value=v, odds=-112, is_live=live), dict(side='under', value=v, odds=-108, is_live=live)])}
-    M = {'69': {**mk(230.5, 'event'), **mk(116.5, 'firsthalf')}, '68': {**mk(231.5, 'event'), **mk(117.5, 'firsthalf')}, '75': {**mk(231.5, 'event'), **mk(112.5, 'secondhalf')}}
-    assert total_at(M, 'event')['l'] == 231.5 and total_at(M, 'firsthalf')['n'] == 2 and total_at(M, 'secondhalf', True) is None
     up, dn = ([dict(a=t, t=f'2026-11-{i + 10}', g=x) for i in range(12) for t in ('CHA', 'SAC')] for x in (15, -10))
     assert habit('CHA', []) < .25 and habit('CHA', up) > .85 and habit('SAC', dn) < .15 and habit('SAC', dn, '2026-11-01') > .75
-    tip = datetime(2026, 12, 18, 0, 30, tzinfo=timezone.utc); S = {}
-    run = lambda mins, m, e: step(S, rb(e), lambda d: {('CHA', 'BOS'): (tip, m)}, tip + timedelta(minutes=mins))
-    assert run(-60, M, ev()) == 300; x = S['games']['1']; assert x['m1'] == round(project(231.5, 'h1', habit('CHA', [])), 1) and x['b']['h1']['s'] == 'under' and x['l2']['l'] == 112.5 and x['b']['f2']['s'] == x['b']['h2']['s'] == 'over'
-    assert run(30, {}, ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8)))) == 45 and 'lh' not in x and x['l1']['l'] == 116.5
-    H = ev('in', 2, 'STATUS_HALFTIME', ((20, 20), (22, 22)))
-    assert run(65, {'69': mk(112.5, 'secondhalf')}, H) == 45 and 'lh' not in x      # the pregame number is not a halftime line
-    run(65, {'69': mk(113.5, 'secondhalf', True)}, H); assert x['lh']['l'] == 113.5 and x['l2']['l'] == 112.5 and 'spot' not in x['b']
-    run(66, {'69': mk(114.5, 'secondhalf', True)}, H); assert x['lh']['l'] == 113.5 and x['lhc'] == 114.5
-    F = ev('post', 4, 'STATUS_FINAL', ((20, 20, 20, 20), (22, 22, 22, 22)))
-    assert run(150, {}, F) == 0 and x['fin'] and x['b']['h1']['r'] == 'W' and x['b']['h2']['r'] == 'L' and S['rec']['h1']['w'] == 1
-    n = json.dumps(S['games']); run(153, {}, F); assert json.dumps(S['games']) == n and len(S['done']) == 1        # running again changes nothing
-    S2 = {}; step(S2, rb(H), lambda d: {('CHA', 'BOS'): (tip, {'69': mk(200.5, 'event', True)})}, tip + timedelta(minutes=65)); assert S2['games']['1']['lh']['l'] == 116.5      # live-total fallback
-    S3 = {}; step(S3, rb(ev()), lambda d: 1 / 0, tip - timedelta(minutes=60)); assert 'err_lines' in S3
-    S4 = {}; step(S4, rb(ev(ns=True)), lambda d: {}, tip - timedelta(minutes=60)); assert not S4['games']              # neutral court: no bench edge, skipped
-    ml = lambda d: {('CHA', 'BOS'): (tip, {'69': {**mk(230.5, 'event'), **mk(116.5, 'secondhalf')}})}; t0 = tip - timedelta(minutes=60)
+    bk = lambda **L: {b: {'secondhalf': dict(total=[dict(side='over', value=v, odds=o, is_live=False), dict(side='under', value=v, odds=-110, is_live=False)])} for b, (v, o) in ((k[1:], x) for k, x in L.items())}
+    q = best_over(bk(_69=(112.5, -115), _75=(112.5, -108), _68=(110.5, -110), _49=(99.5, -110))); assert (q['l'], q['od'], q['bk'], q['ok']) == (112.5, -108, 'BetMGM', True)
+    assert best_over(bk(_68=(110.5, -125)))['ok'] is False and best_over({}) is None and best_over(bk(_69=(112.5, -110), _75=(111.5, -115)))['l'] == 111.5
+    tip = datetime(2026, 12, 18, 0, 30, tzinfo=timezone.utc); ml = bk(_69=(112.5, -110)); slow = dict(CHA=0, BOS=-1)
+    run = lambda S, mins, m, *e, a='CHA', pc=slow: step(S, rb(*e), lambda d: {(a, 'BOS'): (tip, m)}, tip + timedelta(minutes=mins), pc)
+    S = {'priced': 1, 'games': {'old': dict(b={})}}; assert run(S, -60, ml, ev()) == 300; x = S['games']['1']; assert set(S['games']) == {'1'} and x['l'] == 112.5 and x['slow'] == 1 and 'priced' not in S
+    run(S, -20, bk(_69=(113.5, -130)), ev()); assert x['l'] == 112.5 and x['now']['l'] == 113.5                        # too expensive: keeps the last playable number
+    run(S, 65, {}, ev('in', 2, 'STATUS_HALFTIME', ((20, 20), (22, 22)))); assert 'r' not in x
+    F = ev('post', 5, 'STATUS_FINAL', ((20, 20, 20, 20, 20), (22, 22, 22, 22, 9)))
+    assert run(S, 150, {}, F) == 0 and x['r'] == 'W' and x['h2'] == 113 and S['rec']['fr']['w'] == S['rec']['fs']['w'] == 1
+    n = json.dumps(S['games']); run(S, 153, {}, F); assert json.dumps(S['games']) == n and len(S['done']) == 1              # running again changes nothing
     yday = ev('post', 4, 'STATUS_FINAL', ((20,) * 4, (22,) * 4), tip='2026-12-17T00:30Z', a='BOS', h='NY', i='9', ns=True)
-    for evs, pc, want in (((ev(),), dict(CHA=0, BOS=-1), {'f2', 'fr', 'fs'}), ((ev(),), dict(CHA=2, BOS=0), {'f2', 'fr'}), ((ev(),), {}, {'f2', 'fr'}), ((ev(), yday), dict(CHA=0, BOS=-1), {'f2'})):
-        S5 = {}; step(S5, rb(*evs), ml, t0, pc); assert set(S5['games']['1']['b']) & {'f2', 'fr', 'fs', 'nr'} == want, (want, S5['games']['1'])
-    S6 = {}; step(S6, rb(ev(a='SAC')), lambda d: {('SAC', 'BOS'): ml(0)[('CHA', 'BOS')]}, t0); assert S6['games']['1']['b']['nr']['s'] == 'under'
+    for evs, a_ in (((ev(), yday), 'CHA'), ((ev(a='SAC'),), 'SAC'), ((ev(ns=True),), 'CHA')):                               # back-to-back, normal team, neutral court
+        S2 = {}; run(S2, -60, ml, *evs, a=a_); assert not S2['games']
+    S3 = {}; run(S3, -60, bk(_69=(112.5, -130)), ev()); assert 'l' not in S3['games']['1']; run(S3, 5, {}, ev('in', 1, 'STATUS_IN_PROGRESS')); assert not S3['games']
+    S4 = {}; step(S4, rb(ev()), lambda d: 1 / 0, tip - timedelta(minutes=60)); assert 'err_lines' in S4
     print('nba_halves: all checks passed')
 
 
@@ -303,7 +238,8 @@ if __name__ == '__main__':
     wait = step(S, games, board, now, paces())
     try:                                                          # full-game totals v2 + Injury watch, saved alongside (tools/nba_v2.py)
         import nba_v2
-        nba_v2.track(S.setdefault('v2', {}), games, now); S.pop('err_v2', None); print('NBA v2:', S['v2']['rec'])
+        V = S.setdefault('v2', {}); nba_v2.track(V, games, now); S.pop('err_v2', None); print('NBA v2:', V['rec'])
+        if not wait and (V['board'] or any(now < parse_t(x['t']) for k in ('tot', 'inj') for x in V[k].values())): wait = 600     # keep shopping prices
     except Exception as e: S['err_v2'] = f'{type(e).__name__}: {e}'[:160]
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"NBA halves: {len(S['done'])} finished games, {len(S['games'])} tracked, records {S['rec']}", {k: v for k, v in S.items() if k.startswith('err')})

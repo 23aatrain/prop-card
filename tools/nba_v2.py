@@ -15,7 +15,10 @@ the reason isn't understood.
   python3 tools/nba_v2.py build TB TB0 SCH PB HIST.csv OUT.json     daily, in nba-grades.yml: features and v2 intercept parts per game
   track(V, games, now)                                              called by tools/nba_halves.py on every pass: lines, picks, grades
   python3 tools/nba_v2.py --test
-Lines: ESPN's odds feed (DraftKings), the same source as the backtest, opener included.
+Openers: DraftKings from ESPN's odds feed, the same source as the backtest. Prices: the best one at Aidan's books (arb_scan.MINE: FanDuel,
+BetMGM, Caesars, Fanatics, Novig, Kalshi; fees in), Dec 16 2026: "It doesn't have to be draftkings because we have access to other books".
+Only profitable spots are tracked ("only track full game and half bets for situations that we've found profitable"): a v2 pick is logged
+only while one of his books is within SLIP points of the opener; if none is, it waits, and is never logged if none gets there.
 """
 import sys, os, json, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -130,13 +133,55 @@ def fetch(ids):
     with ThreadPoolExecutor(6) as ex: return dict(ex.map(one, ids))
 
 
+PP = dict(tot=.022, sp=.033)                  # win chance per point, to weigh half a point against a better price
+
+
+def american(c):
+    """Cost per 1 paid out -> American odds."""
+    return int(round(-100 * c / (1 - c))) if c >= .5 else int(round(100 * (1 - c) / c))
+
+
+def best(offers, mk, sd, want, limit=None):
+    """Best offer for one side: want +1 = higher lines are better (unders, spreads), -1 = lower (overs). limit: worst line allowed."""
+    X = [o for o in offers or [] if o['mk'] == mk and o['sd'] == sd and (limit is None or want * (o['ln'] - limit) >= 0) and .35 < o['c'] < .60]
+    if not X: return None
+    o = max(X, key=lambda o: want * o['ln'] * PP[mk] - o['c'])
+    return dict(l=o['ln'], bk=o['bk'], od=american(o['c']))
+
+
+def shop(now):
+    """{(away, home, ET date): offers at his books} for NBA games, through the Arb Finder's readers and its bad-price checks."""
+    import arb_scan as A, nba_halves as H
+    G, _ = A.load_an('nba', now); bad = []
+    try:
+        ids = A.match_novig(G, A.novig_list('nba'))
+        def one(i):
+            try: return i, A.novig_offers(G[i], A.novig_book(ids[i]))
+            except Exception as e: bad.append(e); return i, []
+        with ThreadPoolExecutor(6) as ex:
+            for i, o in ex.map(one, ids): G[i]['offers'] += o
+    except Exception as e: bad.append(e)
+    try:
+        acc = {}
+        for k in ('GAME', 'SPREAD', 'TOTAL'): A.kalshi_rows(A.kalshi_series('nba', k), k, acc)
+        for g in G.values():
+            m = A.match_kalshi(g, acc)
+            if m: g['offers'] += A.kalshi_offers(g, acc[m])
+    except Exception as e: bad.append(e)
+    out = {}; code = lambda t: H.ALIAS.get(str(t.get('abbr')).upper(), str(t.get('abbr')).upper())
+    for g in G.values():
+        A.drop_outliers(g); out[(code(g['ta']), code(g['tb']), g['st'].astimezone(ET).date().isoformat())] = [o for o in g['offers'] if o['bk'] in A.MINE]
+    if bad: print('some prices missing:', repr(bad[0])[:160])
+    return out
+
+
 def res(d, od=None):
     if d == 0: return ['P', 0.0]
     o = od or -110
     return ['W', round(o / 100 if o > 0 else 100 / -o, 3)] if d > 0 else ['L', -1.0]
 
 
-def track(V, games, now, data=None, C=None, odds=fetch):
+def track(V, games, now, data=None, C=None, odds=fetch, prices=shop):
     """Log paper picks and grade them. V: saved state; games: ESPN scoreboard rows (nba_halves.read_board)."""
     data = data or json.load(open(os.path.join(HERE, '..', 'nba-data', 'v2.json'))); C = C or json.load(open(os.path.join(HERE, 'nba_v2_coef.json')))
     T, W, B = V.setdefault('tot', {}), V.setdefault('inj', {}), V.setdefault('board', {})
@@ -144,22 +189,30 @@ def track(V, games, now, data=None, C=None, odds=fetch):
     started = {g['id'] for g in games if g['state'] != 'pre'}; off = {g['id'] for g in games if g['off']}
     if up and (not V.get('odds_at') or now - parse_t(V['odds_at']) >= timedelta(minutes=9)):
         O = odds([g['id'] for g in up if g['id'] not in started]); V['odds_at'] = iso(now); V['no_odds'] = sum(v is None for v in O.values())
+        cand = []
         for g in up:
             i, L, f = g['id'], O.get(g['id']), g['f']
             if not L or i in started: continue
-            b = B[i] = dict(h=g['h'], a=g['a'], t=g['t'], op=L['op'], tot=L['tot'], fresh=g['fresh'])
-            if L['op'] and f['gp_min'] >= 8 and parse_t(g['t']).astimezone(ET).month not in (10, 11):
-                e = predict(f, L['op'], C); b['m'], b['e'] = round(L['op'] + e, 1), round(e, 1)
-                if g['fresh'] and i not in T and abs(e) >= EDGE and L['tot']:
-                    s = 1 if e > 0 else -1
-                    T[i] = dict(h=g['h'], a=g['a'], t=g['t'], s='over' if s > 0 else 'under', op=L['op'], got=L['tot'], od=L['ov' if s > 0 else 'un'], m=b['m'], e=b['e'], worst=L['op'] + s * SLIP, at=iso(now))
-            if f.get('sh') is not None and f.get('sa') is not None:
-                b['sh'], b['sa'] = round(f['sh'], 3), round(f['sa'], 3); d = f['sa'] - f['sh']
-                if g['fresh'] and i not in W and abs(d) >= GAP and f['gp_min'] >= 5 and L['sp'] is not None:
-                    hm = d > 0
-                    W[i] = dict(h=g['h'], a=g['a'], t=g['t'], side='h' if hm else 'a', l=L['sp'] if hm else -L['sp'], od=L['sh' if hm else 'sa'], gap=round(abs(d), 3), out=g['ma' if hm else 'mh'][:5], at=iso(now))
             if i in T and L['tot']: T[i]['cl'] = L['tot']
             if i in W and L['sp'] is not None: W[i]['cl'] = L['sp'] if W[i]['side'] == 'h' else -L['sp']
+            if L['op'] and f['gp_min'] >= 8 and parse_t(g['t']).astimezone(ET).month not in (10, 11):
+                e = predict(f, L['op'], C); s = 1 if e > 0 else -1
+                if i in T: cand.append((g, 'tot', 1 if T[i]['s'] == 'over' else -1, None))
+                elif abs(e) >= EDGE: cand.append((g, 'tot', s, dict(h=g['h'], a=g['a'], t=g['t'], s='over' if s > 0 else 'under', op=L['op'], m=round(L['op'] + e, 1), e=round(e, 1), worst=L['op'] + s * SLIP, cl=L['tot'] or L['op'])))
+            if f.get('sh') is not None and f.get('sa') is not None and f['gp_min'] >= 5:
+                d = f['sa'] - f['sh']; hm = d > 0
+                if i in W: cand.append((g, 'sp', 1 if W[i]['side'] == 'h' else -1, None))
+                elif abs(d) >= GAP: cand.append((g, 'sp', 1 if hm else -1, dict(h=g['h'], a=g['a'], t=g['t'], side='h' if hm else 'a', gap=round(abs(d), 3), out=g['ma' if hm else 'mh'][:5], **({} if L['sp'] is None else dict(cl=L['sp'] if hm else -L['sp'])))))
+        B.clear()
+        if cand:
+            P = prices(now)
+            for g, k, s, new in cand:
+                i = g['id']; of = P.get((g['a'], g['h'], parse_t(g['t']).astimezone(ET).date().isoformat()))
+                if k == 'tot': X = T; w = (new or T[i])['worst']; q = best(of, 'tot', 'a' if s > 0 else 'b', -s); ok = best(of, 'tot', 'a' if s > 0 else 'b', -s, w)
+                else: X = W; q = ok = best(of, 'sp', 'b' if s > 0 else 'a', 1)
+                if new is None: X[i]['now'] = q
+                elif g['fresh'] and ok: X[i] = dict(new, got=ok['l'], l=ok['l'], bk=ok['bk'], od=ok['od'], now=q, at=iso(now))
+                else: B[f'{i}:{k}'] = dict(new, k=k, now=q, why='games' if not g['fresh'] else 'price')       # qualifies, not logged yet
     fin = {g['id']: g['fs'] for g in games if g.get('fs')}
     for i, p in T.items():
         if i in fin and 'fin' not in p:
@@ -169,7 +222,7 @@ def track(V, games, now, data=None, C=None, odds=fetch):
         if i in fin and 'fin' not in p:
             h, a = fin[i]; m = h - a if p['side'] == 'h' else a - h; p['fin'] = f'{a}-{h}'; p['r'] = dict(got=res(m + p['l'], p.get('od')), cl=res(m + p.get('cl', p['l'])))
     for X in (T, W, B):
-        for i in [i for i in X if i in off or (X is B and parse_t(X[i]['t']) < now)]: del X[i]
+        for i in [i for i in X if i.split(':')[0] in off or (X is B and parse_t(X[i]['t']) < now)]: del X[i]
     tally = lambda X, k: (lambda r: dict(w=sum(x[0] == 'W' for x in r), l=sum(x[0] == 'L' for x in r), p=sum(x[0] == 'P' for x in r), u=round(sum(x[1] for x in r), 2)))([p['r'][k] for p in X.values() if 'r' in p])
     V['rec'] = dict(op=tally(T, 'op'), got=tally(T, 'got'), cl=tally(T, 'cl'), inj=tally(W, 'got'), injcl=tally(W, 'cl')); V['built'], V['closes'] = data['built'], data.get('closes')
 
@@ -180,13 +233,19 @@ def test():
     now = datetime(2026, 12, 18, 15, tzinfo=timezone.utc); t = '2026-12-19T00:00:00Z'
     G = lambda i, fresh=True, p=234, gp=20, sh=.05, sa=.45: dict(id=i, t=t, h='BOS', a='NY', fresh=fresh, f=dict(p_tot=p, gp_min=gp, sh=sh, sa=sa), mh=[], ma=['X'])
     O = lambda ids: {i: dict(op=230.0, tot=231.5, ov=-105, un=-115, sp=-4.5, sh=-110, sa=-110) for i in ids}; pre = lambda i: dict(id=i, state='pre', off=False)
-    V = {}; D = dict(built='x', games=[G('1'), G('2', fresh=False), G('3', p=230), G('4', gp=3), G('5', p=224, sh=.5, sa=.1)]); track(V, [pre(i) for i in '12345'], now, D, C, O)
-    assert set(V['tot']) == {'1', '5'} and V['tot']['1']['s'] == 'over' and V['tot']['1']['worst'] == 231 and V['tot']['5']['s'] == 'under' and V['tot']['5']['worst'] == 229
-    assert set(V['inj']) == {'1', '3', '5'} and V['inj']['1']['side'] == 'h' and V['inj']['1']['l'] == -4.5 and V['inj']['5']['l'] == 4.5
+    off_ = lambda over, under: [dict(bk='FanDuel', mk='tot', sd='a', ln=over, c=.524), dict(bk='Novig', mk='tot', sd='a', ln=over, c=.51), dict(bk='BetMGM', mk='tot', sd='b', ln=under, c=.524),
+                                dict(bk='Caesars', mk='sp', sd='b', ln=-4.5, c=.524), dict(bk='Fanatics', mk='sp', sd='b', ln=-4.0, c=.524), dict(bk='Novig', mk='sp', sd='a', ln=4.5, c=.505)]
+    S = lambda over=231.0, under=231.5: (lambda now: {('NY', 'BOS', '2026-12-18'): off_(over, under)})
+    V = {}; D = dict(built='x', games=[G('1'), G('2', fresh=False), G('3', p=230), G('4', gp=3), G('5', p=224, sh=.5, sa=.1)]); track(V, [pre(i) for i in '12345'], now, D, C, O, S())
+    assert set(V['tot']) == {'1', '5'} and V['tot']['1']['s'] == 'over' and V['tot']['1']['bk'] == 'Novig' and V['tot']['1']['got'] == 231 and V['tot']['5']['worst'] == 229 and V['tot']['5']['bk'] == 'BetMGM'
+    assert set(V['inj']) == {'1', '3', '5'} and V['inj']['1']['l'] == -4.0 and V['inj']['1']['bk'] == 'Fanatics' and V['inj']['5']['side'] == 'a' and V['inj']['5']['l'] == 4.5 and V['inj']['5']['od'] == -102
+    assert set(V['board']) == {'2:tot', '2:sp'} and V['board']['2:tot']['why'] == 'games'
+    V3 = {}; track(V3, [pre('1')], now, dict(built='x', games=[G('1', sa=.1)]), C, O, S(over=232.5)); assert not V3['tot'] and V3['board']['1:tot']['why'] == 'price'      # every book moved too far: not tracked
+    track(V3, [pre('1')], now + timedelta(minutes=10), dict(built='x', games=[G('1', sa=.1)]), C, O, S(over=230.5)); assert V3['tot']['1']['got'] == 230.5 and not V3['board']
     n = json.dumps(V['tot']); track(V, [pre('1')], now + timedelta(minutes=3), D, C, lambda i: 1 / 0); assert json.dumps(V['tot']) == n          # lines at most every 9 minutes
-    track(V, [dict(id='1', state='post', off=False, fs=(118, 113)), dict(id='3', state='pre', off=True)], now + timedelta(hours=12), D, C, O)
-    r = V['tot']['1']['r']; assert r['op'][0] == 'W' and r['got'][0] == 'L' and V['inj']['1']['r']['got'][0] == 'W' and '3' not in V['inj'] and not V['board']
-    V2 = {}; D2 = dict(built='x', games=[dict(G('9'), t='2026-11-19T00:00:00Z')]); track(V2, [], datetime(2026, 11, 18, 15, tzinfo=timezone.utc), D2, C, O); assert not V2['tot'] and '9' in V2['inj']
+    track(V, [dict(id='1', state='post', off=False, fs=(118, 113)), dict(id='3', state='pre', off=True)], now + timedelta(hours=12), D, C, O, S())
+    r = V['tot']['1']['r']; assert r['op'][0] == 'W' and r['got'][0] == 'P' and r['cl'][0] == 'L' and V['inj']['1']['r']['got'][0] == 'W' and '3' not in V['inj'] and not V['board']
+    V2 = {}; D2 = dict(built='x', games=[dict(G('9'), t='2026-11-19T00:00:00Z')]); track(V2, [], datetime(2026, 11, 18, 15, tzinfo=timezone.utc), D2, C, O, lambda now: {('NY', 'BOS', '2026-11-18'): off_(231, 231)}); assert not V2['tot'] and '9' in V2['inj']
     print('nba_v2: all checks passed')
 
 

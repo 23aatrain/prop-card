@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nhl_model.py', 'tools/nhl_build.py', 'tools/nhl_sim.py', 'tools/nhl_inj.py', 'tools/nhl_espn.py', 'tools/nhl_grade_rules.py', '.github/workflows/nhl-grades.yml']
+    paths: ['tools/nhl_model.py', 'tools/nhl_build.py', 'tools/nhl_sim.py', 'tools/nhl_inj.py', 'tools/nhl_espn.py', 'tools/nhl_shop.py', 'tools/nhl_grade_rules.py', '.github/workflows/nhl-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -38,8 +38,10 @@ jobs:
           # ESPN injury report (free); without it the lines fall back to who missed last game
           INJ=""
           if python3 tools/nhl_espn.py injuries nhl-data/injuries; then INJ=nhl-data/injuries/latest.json; else echo "No injury report"; fi
-          # current lines (DraftKings first) and probable goalies
-          python3 tools/nhl_espn.py now /tmp/nhl/nhl_schedule_$S.parquet nhl-data || echo "No current lines"
+          # probable goalies (and DraftKings lines, kept for the backtest only)
+          python3 tools/nhl_espn.py now /tmp/nhl/nhl_schedule_$S.parquet nhl-data || echo "No probable goalies"
+          # best prices at his sportsbooks only (Dec 17 2026)
+          python3 tools/nhl_shop.py --test && python3 tools/nhl_shop.py /tmp/nhl/nhl_schedule_$S.parquet nhl-data || echo "No prices at his books"
           # which bet types earn a grade, once the past lines are in (nhl-odds-history.yml)
           if ls nhl-data/lines/hist_*.csv >/dev/null 2>&1 && [ ! -f nhl-data/rules.json ]; then python3 tools/nhl_grade_rules.py nhl-data || echo "Grading check failed"; fi
           python3 tools/nhl_build.py /tmp/nhl $S nhl-data $INJ

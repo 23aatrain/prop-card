@@ -137,7 +137,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <p class="mut">Data: NHL game results and box scores through the open fastRhockey dataset (free); lines, probable goalies and injuries from ESPN's free feeds. Rebuilt every morning and through the afternoon and evening.</p>
 </div></section>
 
-<script src="best-lines.js"></script>
+<script src="best-lines.js?v=1217"></script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const $=id=>document.getElementById(id);
@@ -212,10 +212,11 @@ function card(g){
  <div class="meta"><span>${g.live?'<b style="color:var(--bad)">LIVE</b> ':''}${tm}</span><span>Exp. ${g.xa.toFixed(1)}–${g.xh.toFixed(1)} · total ${g.tot.toFixed(1)} · ${pct(g.over)} over ${g.tl}</span></div></div>`;
 }
 function mkTxt(g){
- if(!g.mk)return g.live?'':'<div class="mkt"><span>No sportsbook line yet</span></div>';
+ if(!g.mk)return g.live?'':'<div class="mkt"><span>No line posted yet</span></div>';
  const M=g.mk,hs=byT[g.h].sn,as=byT[g.a].sn;
- let h=`<div class="mkt"><span>${esc(M.book||'Book')}: ${esc(as)} ${odd(M.ml_a)} / ${esc(hs)} ${odd(M.ml_h)} · O/U ${M.tot==null?'–':M.tot}${M.ml_h_open!=null&&M.ml_h_open!==M.ml_h?` <i>(opened ${odd(M.ml_a_open)} / ${odd(M.ml_h_open)})</i>`:''}</span><span>Model vs line: ${M.edge>0?esc(hs):esc(as)} +${Math.abs(M.edge*100).toFixed(1)} pts${M.tedge!=null?` · ${M.tedge>0?'over':'under'} +${Math.abs(M.tedge*100).toFixed(1)} pts`:''}</span></div>`;
- if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)} · 1 unit<br><small>Edge ${(b.edge*100).toFixed(1)} pts of win chance${b.worst!=null?' · playable to '+odd(b.worst):''}${b.when==='open'?' · bet early':''}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>${chanceChart(b,g)}`).join('');
+ const at=b=>b?` <i>${esc(b)}</i>`:'';
+ let h=`<div class="mkt"><span>Best price: ${esc(as)} ${odd(M.ml_a)}${at(M.ml_a_bk)} / ${esc(hs)} ${odd(M.ml_h)}${at(M.ml_h_bk)}${M.tot==null?'':` · O/U ${M.tot} ${odd(M.ov)}${at(M.ov_bk)} / ${odd(M.un)}${at(M.un_bk)}`}</span><span>Model vs line: ${M.edge>0?esc(hs):esc(as)} +${Math.abs(M.edge*100).toFixed(1)} pts${M.tedge!=null?` · ${M.tedge>0?'over':'under'} +${Math.abs(M.tedge*100).toFixed(1)} pts`:''}</span></div>`;
+ if(g.bets&&g.bets.length)h+=g.bets.map((b,i)=>`<div class="bet g${b.g}"><b>${b.g}</b><span>${betLine(b,g)} ${odd(b.odds)}${b.bk?` at ${esc(b.bk)}`:''} · 1 unit<br><small>Edge ${(b.edge*100).toFixed(1)} pts of win chance${b.worst!=null?' · playable to '+odd(b.worst):''}${b.when==='open'?' · bet early':''}</small><div class="blx" data-gid="${g.id}" data-i="${i}"></div></span></div>${chanceChart(b,g)}`).join('');
  return h;
 }
 // Chance chart under each bet (Aidan, Dec 14 2026, Sharpr-style; prob-chart.js). Same math as tools/nhl_model.py probs():
@@ -259,17 +260,18 @@ function injTxt(g){
  return `<div class="inj">${[a,h].filter(Boolean).join('<br>')}${Math.abs(d)>=.02?`<br><span>Full strength, average goalies: ${esc(byT[g.h].sn)} ${pct(g.ph0)}</span>`:''}</div>`;
 }
 function renderBets(B){
- const R=D.m.rules||[],G=D.m.grading;
+ const R=D.m.rules||[],G=D.m.grading,bn=D.m.books||[];
+ const BK=`${bn.length?`Lines and prices come only from ${esc(bn.slice(0,-1).join(', '))} and ${esc(bn[bn.length-1])} (exchange fees included; BetMGM moneylines are left out because its feed sometimes swaps the two teams). `:''}Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`;
  const desc=r=>`${r.kind==='ml'?'moneylines':r.kind==='tot_over'?'overs':'unders'} where the model's chance beats the book's no-vig chance by ${Math.round(r.th*100)}+ points (${r.when==='open'?'opening':'closing'} lines: ${r.roi_tune>0?'+':''}${r.roi_tune}% on the tuning seasons, ${r.roi_blind>0?'+':''}${r.roi_blind}% on the blind ones)`;
  $('grnote').innerHTML=!G?`<b>No bets graded yet.</b> The check against DraftKings' past NHL lines runs on GitHub with the first update; until a bet type beats the sportsbooks there, nothing gets a grade (only profitable bets).`
-  :R.length?`Graded from the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season): <b>A</b> = ${R.map(desc).join('; ')}. 1 unit each. Logged at the line when a game first earns a grade; "playable to" is the worst price that keeps the grade. Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`
-  :`<b>No bet type beat the sportsbooks</b> in the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season), so no game gets a grade: the model lines above are information only. Lines: ${esc(D.m.odds_updated||'not loaded yet')}.`;
+  :R.length?`Graded from the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season): <b>A</b> = ${R.map(desc).join('; ')}. 1 unit each. Logged at the line when a game first earns a grade; "playable to" is the worst price that keeps the grade. ${BK}`
+  :`<b>No bet type beat the sportsbooks</b> in the backtest against DraftKings' lines (${G.games.toLocaleString()} games, 2023-24 to this season), so no game gets a grade: the model lines above are information only. ${BK}`;
  const done=B.filter(b=>b.res),u=done.reduce((a,b)=>a+b.pl,0),risk=done.reduce((a,b)=>a+b.u,0);
  const rec=()=>`${done.filter(b=>b.res==='W').length}-${done.filter(b=>b.res==='L').length}${done.some(b=>b.res==='P')?'-'+done.filter(b=>b.res==='P').length:''}`;
  $('rec').innerHTML=[['Record',rec()],['Units',(u>=0?'+':'')+u.toFixed(2)],['ROI',risk?(100*u/risk).toFixed(1)+'%':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
  const nm=t=>esc(byT[t]?.sn||t);
  $('bl').innerHTML=[...B].reverse().map(b=>{const bet=b.k==='ml'?`${nm(b.side==='home'?b.h:b.a)} ML`:`${b.side==='over'?'Over':'Under'} ${b.line}`;
-  return `<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>${bet}</b> ${odd(b.odds)}</td><td class="r">${b.g}</td><td class="r">${b.k==='ml'?odd(b.odds):b.line}</td><td class="r">${b.k==='ml'?odd(b.close):b.close}</td><td>${b.res?`<span class="${b.res}">${b.res}</span> ${esc(b.score||'')}`:'<span class="mut">Pending</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No graded bets yet. They appear here once a game earns a grade.</td></tr>';
+  return `<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>${bet}</b> ${odd(b.odds)}${b.bk?` <span class="mut">${esc(b.bk)}</span>`:''}</td><td class="r">${b.g}</td><td class="r">${b.k==='ml'?odd(b.odds):b.line}</td><td class="r">${b.k==='ml'?odd(b.close):b.close}</td><td>${b.res?`<span class="${b.res}">${b.res}</span> ${esc(b.score||'')}`:'<span class="mut">Pending</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`}).join('')||'<tr><td colspan="7" class="mut">No graded bets yet. They appear here once a game earns a grade.</td></tr>';
 }
 function rk(n){return `<span class="rk ${n<=8?'t':n>=25?'b':''}">${n}</span>`}
 function renderGrades(){

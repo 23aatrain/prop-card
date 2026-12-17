@@ -5,6 +5,8 @@
 // = still meets the grade (the page's "playable to" number). Places nothing; read-only public prices.
 (function(){
   const BOOKS = {69:'FanDuel', 75:'BetMGM', 49:'Caesars', 2988:'Fanatics', 68:'DraftKings', 79:'bet365', 71:'BetRivers', 2724:'Hard Rock'};
+  // NHL on the main site: only Aidan's sportsbooks (Dec 17 2026), the four below plus Novig and Kalshi. The public edition uses the visitor's picks.
+  const MINE = window.publicBooks ? {} : {nhl: ['FanDuel', 'BetMGM', 'Caesars', 'Fanatics']};
   const norm = s => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
   const etDate = k => { const p = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit'}).formatToParts(new Date(Date.now() + k*864e5));
     const g = t => p.find(x => x.type === t).value; return g('year') + g('month') + g('day'); };
@@ -21,10 +23,47 @@
   }
   const same = (anTeam, T) => { if (!anTeam || !T) return false; const a = norm(anTeam.full_name || anTeam.display_name), n = norm(T.n), sn = norm(T.sn);
     return a === n || a.endsWith(' ' + sn) || (anTeam.abbr && anTeam.abbr.toUpperCase() === T.t); };
+  // Novig and Kalshi prices as American odds with the taker fee in
+  const GET = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(new Error(r.status)));
+  const exOdds = (p, k) => { p = parseFloat(p); if (!(p > .02 && p < .98)) return null; p += k*p*(1 - p); return p > .5 ? -100*p/(1 - p) : 100*(1 - p)/p; };
+  const isT = (T, name, sym) => { const n = norm(name), f = norm(T.n), c = norm(T.n).slice(0, -norm(T.sn).length).trim(); return !!n && (n === f || n === norm(T.sn) || n === c) || String(sym || '').toUpperCase() === T.t; };
+  const EX = {};
+  async function exchanges(lg, u, H, A){
+    const t0 = Date.parse(u.t), out = { novig: null, kalshi: null };
+    EX[lg] = EX[lg] || Promise.allSettled([GET('https://api.novig.us/nbx/v1/events/league-list?league=' + lg.toUpperCase()),
+      GET('https://raw.githubusercontent.com/23aatrain/prop-card/kalshi-data/kalshi.json?t=' + Math.floor(Date.now()/60000))]);
+    const [nv, ks] = await EX[lg];
+    if (nv.status === 'fulfilled') try{
+      const e = (Array.isArray(nv.value) ? nv.value : nv.value.events || []).find(e => Math.abs(Date.parse(e.scheduledStart) - t0) < 5400000
+        && isT(H, (e.homeTeam || {}).displayName, (e.homeTeam || {}).symbol) && isT(A, (e.awayTeam || {}).displayName, (e.awayTeam || {}).symbol));
+      if (e){ const r = 'https://api.novig.us/nbx/v1/event-details/' + e.eventId + '/markets', [m, s] = await Promise.all([GET(r), GET(r + '/state')]);
+        const flat = (m.markets || []).flatMap(k => (k.outcomes || []).map(o => ({type: k.type, d: o.description || '', c: (m.competitors || {})[o.competitorId]}))), av = ((s.outcomes || {}).available) || [];
+        if (av.length === flat.length) out.novig = flat.map((f, i) => Object.assign(f, {p: av[i]})); }
+    }catch(e){}
+    if (ks.status === 'fulfilled') out.kalshi = (ks.value.games || []).find(x => { if (x.league !== lg) return false; const t = Object.entries(x.teams || {});
+      const day = new Intl.DateTimeFormat('en-US', {timeZone: 'America/New_York', year: '2-digit', month: 'short', day: '2-digit'}).formatToParts(new Date(t0)), v = k => day.find(p => p.type === k).value;
+      return String(x.key).startsWith(v('year') + v('month').toUpperCase() + v('day')) && t.some(([c, n]) => isK(H, n, c)) && t.some(([c, n]) => isK(A, n, c)); }) || null;
+    return out;
+  }
+  // Kalshi's own short codes (TB, NJ, LA, SJ...) and city names ("New York R")
+  const KC = {NJ: 'NJD', SJ: 'SJS', TB: 'TBL', LA: 'LAK', WAS: 'WSH', MON: 'MTL', LV: 'VGK', VEG: 'VGK', CLB: 'CBJ', NAS: 'NSH', UTAH: 'UTA'};
+  const isK = (T, name, code) => { const c = String(code || '').toUpperCase(); return (KC[c] || c) === T.t; };
+  function exOffers(x, b, H, A){
+    const out = [], add = (book, line, p, k) => { const o = exOdds(p, k); if (o != null) out.push({ book, line, odds: o }); }, T = b.side === 'home' ? H : A;
+    for (const f of (x.novig || [])){
+      if (b.k === 'ml' && f.type === 'MONEY' && f.c && isT(T, f.c.name || f.c.displayName, f.c.symbol || f.c.shortName)) add('Novig', null, f.p, .03);
+      const m = b.k === 'total' && f.type === 'TOTAL' && f.d.match(/^\s*(over|under)\s+(\d+(?:\.\d+)?)/i); if (m && m[1].toLowerCase() === b.side) add('Novig', +m[2], f.p, .03);
+    }
+    if (x.kalshi && b.k === 'ml') for (const r of (x.kalshi.game || [])) if (r.code !== 'TIE') add('Kalshi', null, isK(T, r.team, r.code) ? r.ya : r.na, .07);
+    if (x.kalshi && b.k === 'total') for (const r of (x.kalshi.total || [])) add('Kalshi', r.strike, b.side === 'over' ? r.ya : r.na, .07);
+    return out;
+  }
   // offers for one bet: [{book, line, odds}]
-  function offers(g, b, homeId, awayId){
+  function offers(g, b, homeId, awayId, lg){
     const out = [];
     for (const [bid, name] of Object.entries(BOOKS)){
+      if (MINE[lg] && !MINE[lg].includes(name)) continue;
+      if (lg === 'nhl' && name === 'BetMGM' && b.k !== 'total') continue;   // the feed sometimes swaps BetMGM's two NHL prices (Dec 15 2026)
       const ev = g.markets && g.markets[bid] && g.markets[bid].event; if (!ev) continue;
       const tid = b.side === 'home' ? homeId : awayId;
       const list = b.k === 'ml' ? ev.moneyline : b.k === 'spread' ? ev.spread : ev.total;
@@ -45,7 +84,8 @@
       const g = games.find(x => { const h = x.teams.find(t => t.id === x.home_team_id), a = x.teams.find(t => t.id === x.away_team_id);
         return same(h, H) && same(a, A) && Math.abs(Date.parse(x.start_time) - t0) < 18*3600000; });
       if (!g){ s.innerHTML = '<span class="blno">Best line: game not posted at the books yet</span>'; continue; }
-      const of = offers(g, b, g.home_team_id, g.away_team_id);
+      const of = offers(g, b, g.home_team_id, g.away_team_id, lg);
+      if (MINE[lg]) of.push(...exOffers(await exchanges(lg, u, H, A), b, H, A));
       const ok = o => b.worst == null ? true : b.k === 'ml' ? o.odds >= b.worst - 1e-9 : b.k === 'spread' ? o.line >= b.worst - 1e-9
         : b.side === 'over' ? o.line <= b.worst + 1e-9 : o.line >= b.worst - 1e-9;
       const lv = o => b.k === 'ml' ? 0 : b.k === 'spread' ? o.line : b.side === 'over' ? -o.line : o.line;

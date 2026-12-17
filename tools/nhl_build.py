@@ -2,7 +2,8 @@
 
 Usage: python3 -I tools/nhl_build.py RAWDIR SEASON OUTDIR [INJURIES.json]
 RAWDIR holds the open fastRhockey files for SEASON and SEASON-1 (nhl_schedule, linescore, team_box, goalie_box, skater_box, scoring).
-OUTDIR/odds_now.json (tools/nhl_espn.py now) adds sportsbook lines and ESPN's probable goalies; OUTDIR/rules.json
+OUTDIR/odds_now.json (tools/nhl_espn.py now) adds ESPN's probable goalies; OUTDIR/shop.json (tools/nhl_shop.py) adds the best
+prices at Aidan's own sportsbooks, the only lines bets are shown, graded and logged at (Dec 17 2026); OUTDIR/rules.json
 (tools/nhl_grade_rules.py) says which edges earn a bet grade. Writes OUTDIR/grades.json, profiles.json and bets.json.
 Run by .github/workflows/nhl-grades.yml. Aidan, Dec 14 2026: "look into what we did for NBA and do the same for NHL".
 """
@@ -102,6 +103,11 @@ def gval(pid): return float(GK.get(pid, 0.0))
 
 ODDS_PATH = os.path.join(OUT, 'odds_now.json')
 ODDS = {int(r['gid']): r for r in json.load(open(ODDS_PATH))['rows']} if os.path.exists(ODDS_PATH) else {}
+# best prices at his books only (Dec 17 2026). Too old (a run that couldn't reach the books) = no line rather than a stale one.
+SHOP_PATH = os.path.join(OUT, 'shop.json')
+SHOPF = json.load(open(SHOP_PATH)) if os.path.exists(SHOP_PATH) else {}
+if SHOPF and now - pd.Timestamp(SHOPF['at']) > pd.Timedelta(hours=6): print('shop.json is old, no lines this run'); SHOPF = {}
+SHOP = {int(r['gid']): r for r in SHOPF.get('rows', [])}
 RULES_PATH = os.path.join(OUT, 'rules.json')
 RULES = json.load(open(RULES_PATH)).get('rules', []) if os.path.exists(RULES_PATH) else []
 
@@ -155,30 +161,30 @@ def proj(x, use_odds=True):
 for x in up.itertuples():
     if x.home_team_abbr not in TI or x.away_team_abbr not in TI: continue
     gid, h, a, lh, la, lh0, la0, ih, ia, gh, ga = proj(x)
-    o = ODDS.get(gid) or {}
+    o = SHOP.get(gid) or {}
     tl = o.get('tot')
     pr = M.probs(lh, la, tl if tl is not None else 6.5)
     pr0 = M.probs(lh0, la0)
     mk, bets = None, []
     if o.get('ml_h') is not None and o.get('ml_a') is not None:
-        q = nv(o['ml_h'], o['ml_a'])
-        mk = dict(book=o.get('book', ''), ml_h=o['ml_h'], ml_a=o['ml_a'], tot=tl, ov=o.get('over'), un=o.get('under'),
-                  ml_h_open=o.get('ml_h_open'), ml_a_open=o.get('ml_a_open'), tot_open=o.get('tot_open'),
+        q = o['q']   # home no-vig chance: middle of his books
+        mk = dict(ml_h=o['ml_h'], ml_h_bk=o['ml_h_bk'], ml_a=o['ml_a'], ml_a_bk=o['ml_a_bk'], tot=tl,
+                  ov=o.get('over'), ov_bk=o.get('over_bk'), un=o.get('under'), un_bk=o.get('under_bk'),
                   q=round(q, 3), edge=round(pr['ph'] - q, 3))
         if tl is not None:
-            qo = nv(o.get('over') or -110, o.get('under') or -110)
+            qo = o['qo']
             mk['qo'] = round(qo, 3); mk['tedge'] = round(pr['over'] - qo, 3)
         for r in RULES:   # only bet types that beat the sportsbooks in the backtest earn a grade
             if r['kind'] == 'ml':
                 for side, e, odds in (('home', pr['ph'] - q, o['ml_h']), ('away', (1 - pr['ph']) - (1 - q), o['ml_a'])):
                     if e >= r['th']:
                         p_ = pr['ph'] if side == 'home' else 1 - pr['ph']
-                        bets.append(dict(k='ml', side=side, line=None, odds=odds, g='A', edge=round(e, 3), worst=round(M.to_american(p_ - r['th'])), when=r['when']))
+                        bets.append(dict(k='ml', side=side, line=None, odds=odds, bk=o['ml_h_bk' if side == 'home' else 'ml_a_bk'], g='A', edge=round(e, 3), worst=round(M.to_american(p_ - r['th'])), when=r['when']))
             elif tl is not None and r['kind'] in ('tot_over', 'tot_under'):
                 side = r['kind'][4:]
                 e = (pr['over'] - mk['qo']) if side == 'over' else (pr['under'] - (1 - mk['qo']))
                 if e >= r['th']:
-                    bets.append(dict(k='total', side=side, line=tl, odds=o.get(side) or -110, g='A', edge=round(e, 3), worst=None, when=r['when']))
+                    bets.append(dict(k='total', side=side, line=tl, odds=o[side], bk=o[side + '_bk'], g='A', edge=round(e, 3), worst=None, when=r['when']))
     games.append(dict(id=str(gid), t=x.dt.isoformat(), h=h, a=a, venue=x.venue or '', live=x.game_state in ('LIVE', 'CRIT') or x.dt <= now,   # the open data's game state lags: past puck drop = started
                       xh=round(lh, 2), xa=round(la, 2), ph=round(pr['ph'], 3), tot=round(lh + la + pr['tie'], 2), tie=round(pr['tie'], 3),
                       over=round(pr['over'], 3), tl=tl if tl is not None else 6.5, pl_h=round(pr['h_m15'], 3), pl_a=round(pr['a_m15'], 3),
@@ -193,7 +199,7 @@ for gm in games:
     if gm['live']: continue
     for b in gm['bets']:
         if (gm['id'], b['k']) not in have:
-            BL.append(dict(gid=gm['id'], k=b['k'], t=gm['t'], h=gm['h'], a=gm['a'], side=b['side'], line=b['line'], odds=b['odds'], g=b['g'],
+            BL.append(dict(gid=gm['id'], k=b['k'], t=gm['t'], h=gm['h'], a=gm['a'], side=b['side'], line=b['line'], odds=b['odds'], bk=b['bk'], g=b['g'],
                            u=UNITS, edge=b['edge'], logged=now.isoformat(), close=b['odds'] if b['k'] == 'ml' else b['line'], close_odds=b['odds']))
 fin_by = {str(x.gid): x for x in fin.itertuples()}
 for b in BL:
@@ -236,7 +242,7 @@ for t in sorted(TEAMS, key=lambda t: -GRD[TI[t]]):
 meta = dict(asof=now.strftime('%Y-%m-%d'), updated=now.strftime('%a %b %-d, %-I:%M %p ET'), games=int(len(fin)),
             hca=round(rat['h'], 3), lg=round(rat['lg'], 2), sh=M.SH, lsv=round(LSV, 4), ot=M.OT_SHARE, b2b=B2B, ks=NI.KS,
             wk_from=m0.strftime('%Y-%m-%d'), wk_to=m1.strftime('%Y-%m-%d'), season=f'{SEASON - 1}-{str(SEASON % 100).zfill(2)}', params=M.P,
-            rules=RULES, odds_updated=json.load(open(ODDS_PATH)).get('updated', '') if os.path.exists(ODDS_PATH) else '',
+            rules=RULES, odds_updated=SHOPF.get('updated', ''), books=SHOPF.get('books', []),
             inj=dict(src='ESPN injury report' if IJ.report is not None else 'missed last game', updated=(IJ.report or {}).get('updated', '')))
 for k_, fn in (('bt', 'backtest.json'), ('grading', 'rules.json')):
     try: meta[k_] = json.load(open(os.path.join(OUT, fn)))

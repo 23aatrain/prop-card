@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-16T12:24:30+00:00",
+"updated": "2026-12-17T12:14:35+00:00",
 "games": [
 {
 "key": "2026-11-30|Montana|Arizona State",
@@ -7875,9 +7875,9 @@
 "model": -6.42,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 30.0,
+"open": -6.5,
+"close": -8.5
 },
 {
 "key": "2026-12-16|Ohio|Ball State",
@@ -7888,9 +7888,9 @@
 "model": 2.54,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -5.0,
+"open": 4.5,
+"close": 5.5
 },
 {
 "key": "2026-12-16|Utah Valley|Boise State",
@@ -7901,9 +7901,9 @@
 "model": -12.95,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 34.0,
+"open": -15.5,
+"close": -16.5
 },
 {
 "key": "2026-12-16|Miami (OH)|Bowling Green",
@@ -7914,9 +7914,9 @@
 "model": 1.11,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -3.0,
+"open": 2.5,
+"close": 1.5
 },
 {
 "key": "2026-12-16|Akron|Buffalo",
@@ -7927,9 +7927,9 @@
 "model": 3.36,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -12.0,
+"open": 3.5,
+"close": 4.5
 },
 {
 "key": "2026-12-16|South Carolina Upstate|Butler",
@@ -7940,9 +7940,9 @@
 "model": -23.78,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 40.0,
+"open": -24.5,
+"close": -22.5
 },
 {
 "key": "2026-12-16|South Carolina State|Chattanooga",
@@ -7953,9 +7953,9 @@
 "model": -12.94,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 11.0,
+"open": -13.5,
+"close": -13.5
 },
 {
 "key": "2026-12-16|Norfolk State|Columbia",
@@ -7966,9 +7966,9 @@
 "model": -14.83,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 12.0,
+"open": -13.5,
+"close": -11.5
 },
 {
 "key": "2026-12-16|Longwood|Elon",
@@ -7979,9 +7979,9 @@
 "model": -5.24,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 5.0,
+"open": -4.5,
+"close": -5.5
 },
 {
 "key": "2026-12-16|Jacksonville|Florida State",
@@ -7992,9 +7992,9 @@
 "model": -21.24,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 13.0,
+"open": -23.5,
+"close": -22.5
 },
 {
 "key": "2026-12-16|Sacred Heart|Georgetown",
@@ -8005,9 +8005,9 @@
 "model": -22.87,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 18.0,
+"open": -21.5,
+"close": -21.5
 },
 {
 "key": "2026-12-16|West Georgia|Georgia",
@@ -8018,9 +8018,9 @@
 "model": -29.24,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 19.0,
+"open": -31.5,
+"close": -28.5
 },
 {
 "key": "2026-12-16|Coastal Carolina|Georgia Southern",
@@ -8031,9 +8031,9 @@
 "model": -2.82,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -13.0,
+"open": -2.5,
+"close": -1.5
 },
 {
 "key": "2026-12-16|Georgia State|James Madison",
@@ -8044,9 +8044,9 @@
 "model": -9.28,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 5.0,
+"open": -9.5,
+"close": -7.5
 },
 {
 "key": "2026-12-16|UL Monroe|Louisiana",
@@ -8057,9 +8057,9 @@
 "model": -9.59,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -2.0,
+"open": -9.5,
+"close": -10.5
 },
 {
 "key": "2026-12-16|Long Island University|Louisville",
@@ -8070,9 +8070,9 @@
 "model": -29.98,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 16.0,
+"open": -33.5,
+"close": -34.5
 },
 {
 "key": "2026-12-16|Old Dominion|Marshall",
@@ -8083,9 +8083,9 @@
 "model": -2.51,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 13.0,
+"open": -1.5,
+"close": -2.5
 },
 {
 "key": "2026-12-16|Alcorn State|Miami",
@@ -8096,9 +8096,9 @@
 "model": -44.07,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 63.0,
+"open": -46.5,
+"close": -47.5
 },
 {
 "key": "2026-12-16|Texas Southern|Minnesota",
@@ -8109,9 +8109,9 @@
 "model": -28.38,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 17.0,
+"open": -29.5,
+"close": -28.5
 },
 {
 "key": "2026-12-16|Charleston Southern|North Florida",
@@ -8122,9 +8122,9 @@
 "model": -2.82,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 5.0,
+"open": -4.5,
+"close": -2.5
 },
 {
 "key": "2026-12-16|Winthrop|North Texas",
@@ -8135,9 +8135,9 @@
 "model": -15.37,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 7.0,
+"open": -14.5,
+"close": -14.5
 },
 {
 "key": "2026-12-16|Mercyhurst|Northwestern",
@@ -8148,9 +8148,9 @@
 "model": -17.35,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 8.0,
+"open": -14.5,
+"close": -14.5
 },
 {
 "key": "2026-12-16|Oral Roberts|Oklahoma State",
@@ -8161,9 +8161,9 @@
 "model": -23.3,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 15.0,
+"open": -23.5,
+"close": -24.5
 },
 {
 "key": "2026-12-16|Southern|Oregon",
@@ -8174,9 +8174,9 @@
 "model": -25.35,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 15.0,
+"open": -26.5,
+"close": -26.5
 },
 {
 "key": "2026-12-16|UT Martin|Penn State",
@@ -8187,9 +8187,9 @@
 "model": -9.41,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 18.0,
+"open": -7.5,
+"close": -9.5
 },
 {
 "key": "2026-12-16|UNC Asheville|Queens University",
@@ -8200,9 +8200,9 @@
 "model": -8.56,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 18.0,
+"open": -9.5,
+"close": -8.5
 },
 {
 "key": "2026-12-16|Saint Peter's|Rutgers",
@@ -8213,9 +8213,9 @@
 "model": -24.7,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 18.0,
+"open": -23.5,
+"close": -21.5
 },
 {
 "key": "2026-12-16|Maryland Eastern Shore|Saint Joseph's",
@@ -8226,9 +8226,9 @@
 "model": -25.6,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 36.0,
+"open": -28.5,
+"close": -27.5
 },
 {
 "key": "2026-12-16|Alabama|South Florida",
@@ -8239,9 +8239,9 @@
 "model": 4.97,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -11.0,
+"open": 7.5,
+"close": 7.5
 },
 {
 "key": "2026-12-16|Bellarmine|Southern Indiana",
@@ -8252,9 +8252,9 @@
 "model": 0.35,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 7.0,
+"open": 2.5,
+"close": 1.5
 },
 {
 "key": "2026-12-16|UAlbany|St. Bonaventure",
@@ -8265,9 +8265,9 @@
 "model": -21.43,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 17.0,
+"open": -19.5,
+"close": -17.5
 },
 {
 "key": "2026-12-16|Canisius|Syracuse",
@@ -8278,9 +8278,9 @@
 "model": -29.55,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 57.0,
+"open": -32.5,
+"close": -33.5
 },
 {
 "key": "2026-12-16|Dartmouth|Temple",
@@ -8291,9 +8291,9 @@
 "model": -11.56,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 15.0,
+"open": -9.5,
+"close": -9.5
 },
 {
 "key": "2026-12-16|Morehead State|Tennessee",
@@ -8304,9 +8304,9 @@
 "model": -30.27,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 41.0,
+"open": -30.5,
+"close": -31.5
 },
 {
 "key": "2026-12-16|Memphis|Texas",
@@ -8317,9 +8317,9 @@
 "model": -14.92,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 12.0,
+"open": -15.5,
+"close": -16.5
 },
 {
 "key": "2026-12-16|San Francisco|Texas State",
@@ -8330,9 +8330,9 @@
 "model": -11.35,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -12.0,
+"open": -8.5,
+"close": -8.5
 },
 {
 "key": "2026-12-16|Oakland|Toledo",
@@ -8343,9 +8343,9 @@
 "model": -9.53,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 1.0,
+"open": -6.5,
+"close": -5.5
 },
 {
 "key": "2026-12-16|Louisiana Tech|Troy",
@@ -8356,9 +8356,9 @@
 "model": -2.48,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -3.0,
+"open": 1.5,
+"close": 3.5
 },
 {
 "key": "2026-12-16|Florida International|UCF",
@@ -8369,9 +8369,9 @@
 "model": -17.49,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -9.0,
+"open": -17.5,
+"close": -16.5
 },
 {
 "key": "2026-12-16|Portland|Utah",
@@ -8382,9 +8382,9 @@
 "model": -8.79,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 7.0,
+"open": -10.5,
+"close": -11.5
 },
 {
 "key": "2026-12-16|Alabama State|West Florida",
@@ -8395,9 +8395,9 @@
 "model": -5.97,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -1.0,
+"open": -5.5,
+"close": -4.5
 },
 {
 "key": "2026-12-16|Northern Arizona|West Virginia",
@@ -8408,9 +8408,9 @@
 "model": -27.35,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 17.0,
+"open": -28.5,
+"close": -29.5
 },
 {
 "key": "2026-12-16|Lipscomb|Western Kentucky",
@@ -8421,9 +8421,9 @@
 "model": -13.92,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 16.0,
+"open": -14.5,
+"close": -15.5
 },
 {
 "key": "2026-12-16|Stetson|Wright State",
@@ -8434,9 +8434,9 @@
 "model": -15.93,
 "torvik": true,
 "taken": "2026-12-14T10:44:34-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 15.0,
+"open": -16.5,
+"close": -17.5
 },
 {
 "key": "2026-12-17|Grambling|Duke",
@@ -8616,6 +8616,422 @@
 "model": -5.93,
 "torvik": true,
 "taken": "2026-12-15T10:44:45-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Alabama State|Air Force",
+"date": "2026-12-18",
+"away": "Alabama State",
+"home": "Air Force",
+"neutral": false,
+"model": -7.97,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Belmont|Bradley",
+"date": "2026-12-18",
+"away": "Belmont",
+"home": "Bradley",
+"neutral": false,
+"model": 3.33,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Northern Colorado|Charleston",
+"date": "2026-12-18",
+"away": "Northern Colorado",
+"home": "Charleston",
+"neutral": false,
+"model": -10.73,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Drake|Davidson",
+"date": "2026-12-18",
+"away": "Drake",
+"home": "Davidson",
+"neutral": true,
+"model": -5.15,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Campbell|East Carolina",
+"date": "2026-12-18",
+"away": "Campbell",
+"home": "East Carolina",
+"neutral": false,
+"model": -1.44,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|South Dakota State|Eastern Kentucky",
+"date": "2026-12-18",
+"away": "South Dakota State",
+"home": "Eastern Kentucky",
+"neutral": false,
+"model": 1.14,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Grand Canyon|Florida",
+"date": "2026-12-18",
+"away": "Grand Canyon",
+"home": "Florida",
+"neutral": true,
+"model": -9.47,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Missouri|Indiana",
+"date": "2026-12-18",
+"away": "Missouri",
+"home": "Indiana",
+"neutral": false,
+"model": -8.4,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Little Rock|Kansas State",
+"date": "2026-12-18",
+"away": "Little Rock",
+"home": "Kansas State",
+"neutral": false,
+"model": -13.54,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|High Point|LSU",
+"date": "2026-12-18",
+"away": "High Point",
+"home": "LSU",
+"neutral": false,
+"model": -8.85,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Florida Atlantic|Loyola Chicago",
+"date": "2026-12-18",
+"away": "Florida Atlantic",
+"home": "Loyola Chicago",
+"neutral": true,
+"model": -0.95,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Fairleigh Dickinson|Loyola Maryland",
+"date": "2026-12-18",
+"away": "Fairleigh Dickinson",
+"home": "Loyola Maryland",
+"neutral": false,
+"model": 1.51,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Iowa State|Missouri State",
+"date": "2026-12-18",
+"away": "Iowa State",
+"home": "Missouri State",
+"neutral": true,
+"model": 28.36,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Pepperdine|Montana",
+"date": "2026-12-18",
+"away": "Pepperdine",
+"home": "Montana",
+"neutral": false,
+"model": 1.71,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Colorado State|Nevada",
+"date": "2026-12-18",
+"away": "Colorado State",
+"home": "Nevada",
+"neutral": true,
+"model": -3.72,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Binghamton|Niagara",
+"date": "2026-12-18",
+"away": "Binghamton",
+"home": "Niagara",
+"neutral": false,
+"model": -2.84,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Southern|Pacific",
+"date": "2026-12-18",
+"away": "Southern",
+"home": "Pacific",
+"neutral": false,
+"model": -14.98,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Georgia State|Pittsburgh",
+"date": "2026-12-18",
+"away": "Georgia State",
+"home": "Pittsburgh",
+"neutral": false,
+"model": -18.82,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|William & Mary|Richmond",
+"date": "2026-12-18",
+"away": "William & Mary",
+"home": "Richmond",
+"neutral": false,
+"model": -9.39,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Iona|Saint Mary's",
+"date": "2026-12-18",
+"away": "Iona",
+"home": "Saint Mary's",
+"neutral": false,
+"model": -19.91,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Le Moyne|Saint Peter's",
+"date": "2026-12-18",
+"away": "Le Moyne",
+"home": "Saint Peter's",
+"neutral": false,
+"model": -4.2,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Northern Iowa|Southern Illinois",
+"date": "2026-12-18",
+"away": "Northern Iowa",
+"home": "Southern Illinois",
+"neutral": false,
+"model": -5.95,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|San Jos\u00e9 State|Stanford",
+"date": "2026-12-18",
+"away": "San Jos\u00e9 State",
+"home": "Stanford",
+"neutral": false,
+"model": -11.41,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|New Haven|Stony Brook",
+"date": "2026-12-18",
+"away": "New Haven",
+"home": "Stony Brook",
+"neutral": false,
+"model": -14.14,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Mississippi Valley State|Tulane",
+"date": "2026-12-18",
+"away": "Mississippi Valley State",
+"home": "Tulane",
+"neutral": false,
+"model": -14.49,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|New Mexico|UC Irvine",
+"date": "2026-12-18",
+"away": "New Mexico",
+"home": "UC Irvine",
+"neutral": false,
+"model": 1.64,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Utah Tech|UC Riverside",
+"date": "2026-12-18",
+"away": "Utah Tech",
+"home": "UC Riverside",
+"neutral": false,
+"model": -5.08,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Weber State|UC Santa Barbara",
+"date": "2026-12-18",
+"away": "Weber State",
+"home": "UC Santa Barbara",
+"neutral": false,
+"model": -21.19,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Charlotte|UIC",
+"date": "2026-12-18",
+"away": "Charlotte",
+"home": "UIC",
+"neutral": false,
+"model": -2.45,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|SIU Edwardsville|Valparaiso",
+"date": "2026-12-18",
+"away": "SIU Edwardsville",
+"home": "Valparaiso",
+"neutral": false,
+"model": -11.7,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|Southern Indiana|Vanderbilt",
+"date": "2026-12-18",
+"away": "Southern Indiana",
+"home": "Vanderbilt",
+"neutral": false,
+"model": -37.33,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-18|South Carolina State|Wichita State",
+"date": "2026-12-18",
+"away": "South Carolina State",
+"home": "Wichita State",
+"neutral": false,
+"model": -25.89,
+"torvik": true,
+"taken": "2026-12-16T10:44:57-05:00",
 "margin": null,
 "open": null,
 "close": null

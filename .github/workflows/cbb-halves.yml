@@ -1,0 +1,45 @@
+name: CBB 1H Unders paper tracker
+# Aidan, Dec 17 2026: paper-only tracker on CBB Potential bets for the one half spot that backtested as profitable: the 1H Under when a
+# book's first-half total is 48%+ of its own full-game total (tools/cbb_halves.py). No alerts, no bets. Hourly in season; a run stays
+# alive while a game is within 90 minutes of tip (a pass every 10 minutes). Publishes to the cbb-halves-data branch.
+on:
+  schedule:
+    - cron: '41 * * 11,12,1,2,3,4 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cbb-halves
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log prices and results
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e -o pipefail
+          heads=$(git ls-remote --heads origin cbb-halves-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin cbb-halves-data && git show FETCH_HEAD:halves.json > /tmp/halves.json || { echo "could not load the log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/halves.json'))" || { echo "log did not parse"; exit 1; }
+          else echo '{}' > /tmp/halves.json; fi
+          python3 tools/cbb_halves.py --test || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 )); fails=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            cp /tmp/halves.json /tmp/next.json
+            if timeout 300 python3 tools/cbb_halves.py run /tmp/next.json | tee /tmp/log.txt && python3 -c "import json;json.load(open('/tmp/next.json'))"; then
+              fails=0; mv /tmp/next.json /tmp/halves.json; wait=$(tail -1 /tmp/log.txt)
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b cbb-halves-data && cp /tmp/halves.json . && git add halves.json
+              git -c user.name="cbb-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "CBB 1H unders $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" cbb-halves-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else fails=$((fails+1)); wait=120; [ $fails -ge 5 ] && { echo "five failed passes in a row"; exit 1; }; fi
+            case "$wait" in ''|*[!0-9]*) wait=120;; esac
+            [ "$wait" -eq 0 ] && break
+            sleep "$wait"
+          done

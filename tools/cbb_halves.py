@@ -1,0 +1,139 @@
+"""CBB first-half Unders: PAPER tracker, no alerts (Aidan, Dec 17 2026). Nothing here is a bet.
+
+Rule (backtest Dec 17 2026, tools/cbb_halves_hist.py data on the cbb-halves-hist branch): at one book, divide its first-half total by
+its own full-game total. At 0.48 or more the book has the first half priced too high; take the 1H Under there.
+  FanDuel, DraftKings, bet365 and BetRivers, each on its own closing lines: 1017-784 (56.5%), about +4% at the posted prices
+  (median -116), from 2024-25 to Dec 16 2026; positive each season (2025-26 only just). FanDuel alone 546-401 (57.7%).
+  Under 0.47 the Under loses; 0.475-0.48 is break-even. Tested and dropped: 1H spreads (the edge was only in the consensus line),
+  halftime 2H lines after a big first half, 1H totals by pace, 1H spreads by favorite size, and the NBA basket idea (college teams
+  always attack their own bench end in the second half, so nothing changes game to game).
+Only his books (FanDuel, BetMGM, Caesars, Fanatics) count; the last playable pregame number at the best of them is the paper bet.
+
+  python3 tools/cbb_halves.py run STATE.json     one pass. Last output line = seconds to wait (0 = stop; the next hourly run picks it up)
+  python3 tools/cbb_halves.py --test             offline checks
+"""
+import sys, json, os, time, urllib.request
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo
+
+ET = ZoneInfo('America/New_York')
+AN = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds={b}&division=D1&periods=event,firsthalf&date={d}'
+BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics'}
+SHARE, MAXP = .48, -130          # 1H total / full-game total at the same book; skip prices worse than -130
+
+now_utc = lambda: datetime.now(timezone.utc)
+parse_t = lambda s: datetime.fromisoformat(str(s).replace('Z', '+00:00')).astimezone(timezone.utc)
+iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%SZ')
+
+
+def get(url, tries=3):
+    for k in range(tries):
+        try:
+            h = {'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json'}
+            with urllib.request.urlopen(urllib.request.Request(url, headers=h), timeout=30) as r: return json.load(r)
+        except Exception:
+            if k == tries - 1: raise
+            time.sleep(3)
+
+
+def pre(mk, b, p, side):
+    for m in (((mk or {}).get(b) or {}).get(p) or {}).get('total') or []:
+        if not m.get('is_live') and m.get('side') == side and m.get('value') is not None and m.get('odds'): return float(m['value']), int(m['odds'])
+    return None
+
+
+def cost(o): return -o / (100 - o) if o < 0 else 100 / (100 + o)
+
+
+def best_under(mk):
+    """Books whose own 1H/full-game share is SHARE+; the best Under among them (higher line first, then price)."""
+    q = []
+    for b in BOOKS:
+        fg, u = pre(mk, b, 'event', 'over') or pre(mk, b, 'event', 'under'), pre(mk, b, 'firsthalf', 'under')
+        if not fg or not u or not 100 <= fg[0] <= 200 or not 40 <= u[0] <= 110: continue
+        sh = u[0] / fg[0]
+        if sh >= SHARE - 1e-9: q.append(dict(l=u[0], od=u[1], bk=BOOKS[b], fg=fg[0], sh=round(sh, 4), ok=cost(u[1]) <= cost(MAXP) + 1e-9))
+    if not q: return None
+    ok = [x for x in q if x['ok']] or q
+    return max(ok, key=lambda x: (x['l'], -cost(x['od'])))
+
+
+def pl(line, pts, odds):
+    if pts == line: return 'P', 0.0
+    if pts > line: return 'L', -1.0
+    return 'W', round(odds / 100 if odds > 0 else 100 / -odds, 3)
+
+
+def read(j):
+    out = []
+    for g in (j or {}).get('games') or []:
+        T = {t['id']: t for t in g.get('teams') or []}; b = g.get('boxscore') or {}
+        h, a = (T.get(g.get(k)) or {} for k in ('home_team_id', 'away_team_id'))
+        x = dict(id=str(g['id']), t=parse_t(g['start_time']), status=g.get('status'), h=h.get('full_name') or h.get('location'), a=a.get('full_name') or a.get('location'), mk=g.get('markets') or {})
+        if g.get('status') == 'complete' and b.get('total_home_firsthalf_points') is not None and b.get('total_away_firsthalf_points') is not None:
+            x['h1'] = int(b['total_home_firsthalf_points']) + int(b['total_away_firsthalf_points'])
+        out.append(x)
+    return out
+
+
+def summary(S):
+    x = [g for g in S['games'].values() if g.get('r')]; c = lambda r: sum(y['r'] == r for y in x)
+    S['rec'] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
+
+
+def step(S, games, now):
+    S.setdefault('games', {})
+    for g in games:
+        i = g['id']; x = S['games'].get(i)
+        if g['status'] in ('postponed', 'cancelled'): S['games'].pop(i, None); continue
+        if g['status'] in ('scheduled', 'time-tbd') and now < g['t']:
+            q = best_under(g['mk'])
+            if not q: S['games'].pop(i, None); continue                                           # fell below the cut before tip (the backtest used closing lines)
+            x = S['games'].setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=iso(g['t']), day=g['t'].astimezone(ET).date().isoformat(), now=q)
+            if q['ok']: x.update(l=q['l'], od=q['od'], bk=q['bk'], fg=q['fg'], sh=q['sh'])        # last playable pregame number
+        elif x and 'l' not in x: del S['games'][i]                                                 # tipped with no playable number
+        elif x and g.get('h1') is not None and 'r' not in x: x['h1'] = g['h1']; x['r'], x['pl'] = pl(x['l'], g['h1'], x['od'])
+    summary(S); S['updated'] = iso(now)
+    soon = [g['t'] for g in games if g['status'] in ('scheduled', 'time-tbd') and g['t'] > now]
+    nxt = min(soon, default=None)
+    return 600 if nxt and nxt - now < timedelta(minutes=90) else 0
+
+
+def test():
+    def gm(i='1', st='scheduled', tip='2026-12-18T00:00:00Z', fg=150.5, h1=72.5, od=-110, bk='69', half=None, extra=None):
+        mk = {bk: {'event': {'total': [dict(side='over', value=fg, odds=-110, is_live=False)]}, 'firsthalf': {'total': [dict(side='under', value=h1, odds=od, is_live=False), dict(side='under', value=60, odds=-110, is_live=True)]}}}
+        mk |= extra or {}
+        b = {} if half is None else dict(total_home_firsthalf_points=half[0], total_away_firsthalf_points=half[1])
+        return dict(id=i, start_time=tip, status=st, home_team_id=1, away_team_id=2, teams=[dict(id=1, full_name='Duke'), dict(id=2, full_name='UNC')], boxscore=b, markets=mk)
+    R = lambda *g: read(dict(games=list(g)))
+    assert best_under(R(gm(h1=72))[0]['mk']) is None and best_under(R(gm(h1=72.5))[0]['mk'])['sh'] == .4817           # 72/150.5 = .478
+    two = gm(h1=73, extra={'49': {'event': {'total': [dict(side='under', value=150.5, odds=-110, is_live=False)]}, 'firsthalf': {'total': [dict(side='under', value=73.5, odds=-140, is_live=False)]}}})
+    q = best_under(R(two)[0]['mk']); assert (q['bk'], q['l']) == ('FanDuel', 73)                                          # -140 is too expensive
+    assert best_under(R(gm(bk='68'))[0]['mk']) is None                                                                     # not his book
+    assert pl(72.5, 70, -115) == ('W', .87) and pl(72, 72, -110)[0] == 'P' and pl(72.5, 80, -110) == ('L', -1.0)
+    tip = datetime(2026, 12, 18, 0, 0, tzinfo=timezone.utc)
+    S = {}; assert step(S, R(gm()), tip - timedelta(minutes=60)) == 600; x = S['games']['1']; assert x['l'] == 72.5 and x['bk'] == 'FanDuel'
+    step(S, R(gm(h1=73.5, od=-150)), tip - timedelta(minutes=5)); assert x['l'] == 72.5 and x['now']['l'] == 73.5            # keeps the last playable number
+    step(S, R(gm(st='in_progress')), tip + timedelta(minutes=30)); assert 'r' not in x
+    step(S, R(gm(st='complete', half=(35, 33))), tip + timedelta(hours=2)); assert x['r'] == 'W' and S['rec']['w'] == 1
+    n = json.dumps(S); step(S, R(gm(st='complete', half=(35, 33))), tip + timedelta(hours=3)); assert json.dumps(S['games']) == json.dumps(json.loads(n)['games'])
+    S2 = {}; step(S2, R(gm(od=-150)), tip - timedelta(minutes=60)); assert 'l' not in S2['games']['1']; step(S2, R(gm(st='in_progress')), tip); assert not S2['games']
+    S3 = {}; step(S3, R(gm()), tip - timedelta(hours=5)); step(S3, R(gm(h1=70)), tip - timedelta(hours=1)); assert not S3['games']   # dropped below the cut before tip
+    print('cbb_halves: all checks passed')
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == '--test': test(); sys.exit()
+    path = sys.argv[2]; S = json.load(open(path)) if os.path.exists(path) else {}
+    now = now_utc(); d0 = now.astimezone(ET).date()
+    open_days = {x['day'] for x in (S.get('games') or {}).values() if 'r' not in x and x.get('day')}
+    days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
+    games = []
+    try:
+        for d in days: games += read(get(AN.format(b=','.join(BOOKS), d=d.replace('-', ''))))
+        S.pop('err', None)
+    except Exception as e:
+        S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()
+    wait = step(S, list({g['id']: g for g in games}.values()), now)
+    json.dump(S, open(path, 'w'), separators=(',', ':'))
+    print(f"CBB 1H unders: {len(S['games'])} tracked, record {S['rec']}"); print(wait)

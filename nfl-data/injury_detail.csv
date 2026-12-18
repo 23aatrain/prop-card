@@ -45,7 +45,7 @@ DEN,Talanoa Hufanga,S,89,current,listedL,0.91,0.97,0.66,0.17
 DET,Penei Sewell,OL,98,current,roster_out,0.75,0.0,0.8,-0.79
 DET,Aidan Hutchinson,DL,94,current,roster_out,0.71,0.0,0.5,-0.45
 DET,Chuck Clark,S,79,current,roster_out,0.73,0.0,0.69,-0.33
-DET,Jack Campbell,LB,86,current,roster_out,0.94,0.0,0.46,-0.3
+DET,Jack Campbell,LB,86,current,roster_out,0.94,0.0,0.46,-0.31
 DET,Jahmyr Gibbs,RB,98,current,listedN,0.69,0.77,0.66,-0.12
 DET,Malcolm Rodriguez,LB,74,current,roster_out,0.8,0.0,0.37,-0.12
 DET,Devin White,LB,73,current,noneL,0.67,0.93,0.24,0.12
@@ -89,18 +89,10 @@ LA,Jaylen Watson,CB,81,current,roster_out,0.91,0.0,0.35,-0.18
 LA,Poona Ford,DL,83,current,roster_out,0.38,0.0,0.17,-0.1
 LA,Trent McDuffie,CB,97,current,listedL,0.96,0.97,0.68,0.25
 LA,Myles Garrett,LB,99,current,listedL,0.6,0.97,0.3,0.3
-LAC,Daiyan Henley,LB,81,current,out,0.84,0.0,0.55,-0.29
-LAC,Derwin James,S,93,current,roster_out,0.96,0.0,0.21,-0.18
-LAC,Rashawn Slater,OL,91,current,roster_out,0.96,0.0,0.2,-0.16
-LAC,Kimani Vidal,RB,77,current,out,0.35,0.0,0.27,-0.11
-LAC,Trey Pipkins,OL,69,current,noneL,0.84,0.93,0.26,0.1
-LAC,Donte Jackson,CB,81,current,noneL,0.75,0.93,0.5,0.1
-LAC,Joe Alt,OL,88,current,noneL,1.0,0.93,0.78,0.11
-LAC,Ladd McConkey,WR,81,current,noneL,0.78,0.93,0.52,0.11
 LV,Darien Porter,CB,74,current,noneN,0.66,0.03,0.4,-0.13
 LV,Jackson Powers-Johnson,OL,78,current,roster_out,0.98,0.0,0.24,-0.1
 LV,Hezekiah Masses,CB,73,current,noneN,0.18,0.03,0.32,-0.1
-LV,Brock Bowers,TE,96,current,listedL,0.64,0.97,0.51,0.1
+LV,Brock Bowers,TE,96,current,listedL,0.64,0.97,0.51,0.11
 LV,Trey Zuhn III,OL,72,current,noneL,1.0,0.93,0.5,0.12
 MIA,Chris Johnson,CB,77,current,roster_out,0.98,0.0,0.81,-0.34
 MIA,Zach Sieler,DL,83,current,roster_out,0.77,0.0,0.42,-0.24
@@ -150,13 +142,6 @@ SEA,Anthony Bradford,OL,72,current,roster_out,0.92,0.0,0.42,-0.12
 SEA,Josh Jones,OL,73,current,noneL,1.0,0.93,0.55,0.11
 SEA,Zach Charbonnet,RB,83,current,listedL,0.65,0.97,0.34,0.17
 SEA,Quenton Nelson,OL,95,current,listedL,0.95,0.97,0.25,0.61
-SF,Deommodore Lenoir,CB,82,current,out,0.88,0.0,0.93,-0.52
-SF,Colton McKivitz,OL,86,current,roster_out,0.82,0.0,0.66,-0.44
-SF,Malik Mustapha,S,78,current,roster_out,0.58,0.0,0.55,-0.24
-SF,Dominick Puni,OL,87,current,qL,0.92,0.75,0.87,-0.12
-SF,Keenan Allen,WR,81,current,noneL,0.56,0.93,0.24,0.14
-SF,Nick Bosa,DL,92,current,noneL,0.66,0.93,0.43,0.16
-SF,DeForest Buckner,DL,89,current,noneL,0.68,0.93,0.36,0.2
 TB,Kenny Gainwell,RB,79,current,roster_out,0.38,0.0,0.27,-0.13
 TB,Antoine Winfield Jr.,S,93,current,listedN,0.84,0.77,0.38,0.23
 TEN,Peter Skoronski,OL,84,current,roster_out,0.94,0.0,0.53,-0.32

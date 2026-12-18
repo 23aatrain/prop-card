@@ -13,7 +13,7 @@
 "p": 1,
 "units": 4.1
 },
-"open": 4,
+"open": 5,
 "clv_n": 24,
 "clv_avg": 1.42,
 "clv_beat": 17,
@@ -646,7 +646,31 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-19|Western Carolina|Furman",
+"date": "2026-12-19",
+"start": "2026-12-19T21:00:00.000Z",
+"away": "Western Carolina",
+"home": "Furman",
+"neutral": false,
+"an_id": 298361,
+"side": "Over",
+"line": 149.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 149.5,
+"model_total": 152.5,
+"edge": 3.0,
+"model": "v2",
+"alert_at": "2026-12-18T22:09:08.418173+00:00",
+"logged": "2026-12-18T22:16:12.405891+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-18T18:45:15.864887+00:00"
+"updated": "2026-12-18T22:16:12.405891+00:00"
 }

@@ -35,8 +35,8 @@ jobs:
         run: |
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
           python3 tools/totals/log.py /tmp/state.json /tmp/data cbb-data/totals_log.json
-      - name: Paper totals (paper only, not bets; Aidan, Dec 10 2026)
-        run: python3 tools/totals/paper.py cbb-data/model_totals.json /tmp/data cbb-data/paper_totals.json || echo 'paper totals failed'
+      - name: Paper totals (paper only, not bets; Aidan, Dec 10 2026; only picks he could have bet, Dec 18 2026)
+        run: python3 tools/totals/paper.py cbb-data/model_totals.json /tmp/data cbb-data/paper_totals.json /tmp/state.json || echo 'paper totals failed'   # bettable picks only: the v2 Discord alerts (Dec 18 2026)
       - name: Commit
         run: |
           git config user.name "cbb-totals-bot"; git config user.email "actions@users.noreply.github.com"

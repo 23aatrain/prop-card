@@ -80,8 +80,8 @@
     '.sn{position:sticky;top:0;z-index:1000;background:rgba(10,11,24,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);font-family:"Barlow Condensed","Arial Narrow",system-ui,-apple-system,"Segoe UI",sans-serif;transition:transform .22s ease;color:#f4f6fb}',
     '.sn.sn-hide{transform:translateY(-100%)}',
     '.sn *{box-sizing:border-box}',
-    '.sn-in{max-width:1100px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}',
-    '.sn-r1{display:flex;align-items:center;gap:6px;height:48px}',
+    '.sn-in{max-width:1440px;margin:0 auto;padding:0 max(14px,env(safe-area-inset-right,0px)) 0 max(14px,env(safe-area-inset-left,0px))}',
+    '.sn-r1{display:flex;align-items:center;gap:6px;min-height:48px}',
     '.sn-brand{flex:none;display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-weight:700;font-size:19px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px 6px 4px;margin-right:4px;border-right:1px solid rgba(255,255,255,.12)}',
     '.sn-brand img{display:block;height:34px;width:auto;background:#000;border-radius:7px;padding:0;border:1px solid rgba(255,255,255,.14)}',
     '.sn-tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;flex:1;min-width:0;mask-image:linear-gradient(90deg,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent)}',
@@ -96,6 +96,8 @@
     '.sn a.sn-s:hover{border-color:#ff8a3d;color:#fff}',
     '.sn a.sn-s[aria-current="page"]{border-color:#ff8a3d;color:#ff8a3d;background:rgba(255,138,61,.12)}',
     '.sn a:focus-visible{outline:2px solid #ff8a3d;outline-offset:2px}',
+    // Desktop: every sport tab shows (wraps to a second line if needed) instead of a sideways scroll with no scrollbar, which hid Games (Dec 18 2026)
+    '@media (min-width:821px){.sn-tabs{flex-wrap:wrap;overflow:visible;mask-image:none;-webkit-mask-image:none;padding:4px 0}}',
     '@media (max-width:520px){.sn-brand img{height:30px}.sn-brand{padding-right:8px}.sn a.sn-t{padding:7px 9px;font-size:14px}}',
     '@media print{.sn{display:none}}',
     /* Folded footers */

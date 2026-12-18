@@ -1246,6 +1246,21 @@ function optEntry(m){ const G = OPTOUT && OPTOUT.games; if (!G || !m) return nul
   const k = G[m.away + '|' + m.home]; if (k) return { away: k.away, home: k.home };
   const r = G[m.home + '|' + m.away]; return r ? { away: r.home, home: r.away } : null; }
 const optNames = e => e ? [e.counted, e.not_regulars].filter(x => x && x !== 'nan').join(', ').split(', ').filter(Boolean) : [];
+// Dec 18 2026 (Aidan): every CFB game card shows where it's played and whether the model line has a home edge in it
+// (cfb_model.json site, from tools/build_cfb_model.py: schedule venue/neutral flag + cfb-data/sites.json). Named by team, so a flipped game is fine.
+const siteWhere = s => [s.venue, s.city].filter(Boolean).join(', ');
+function siteTag(m){
+  const s = m && m.site; if (!s) return '';
+  const city = (s.city || '').split(',')[0] || s.venue || '', full = `${siteWhere(s)}${s.event ? ' (' + s.event + ')' : ''}`;
+  return s.neutral ? `<span class="tag" title="${esc(full)}: neutral site, no home edge in the model line">Neutral · ${esc(city)}</span>`
+    : `<span class="tag" title="${esc(full)}: ${esc(s.edge_team)}'s own field, its home edge is in the model line">${esc(s.edge_team)} home${s.edge_pts != null ? ' +' + s.edge_pts : ''} · ${esc(city)}</span>`;
+}
+function siteNote(m){
+  const s = m && m.site; if (!s) return '';
+  const where = `${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}`;
+  return `<p class="hint mt-foot"><b>Site:</b> ${where}. ${s.neutral ? 'Neutral site: <b>no home edge</b> in the model line.'
+    : `<b>Home edge:</b> ${esc(s.edge_team)}${s.edge_pts != null ? ' +' + s.edge_pts + ' points' : ''} in the model line (its own field).`}</p>`;
+}
 function optTag(g, m){
   const x = optEntry(m); if (!x) return '';
   const home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
@@ -1322,7 +1337,7 @@ function modelGame(g, m, league){
     html += `<table class="mt mt-tt"><thead><tr><th>Team totals</th><th>${tp.how === 'model' ? 'Model' : 'Projected'}</th><th>Now</th><th>Lean</th></tr></thead><tbody>${tr(away, tp.away)}${tr(home, tp.home)}</tbody></table>` +
       (tp.how === 'model' ? '' : `<p class="hint mt-foot">Projected from the ${esc(tp.how)}.</p>`);
   }
-  html += optoutNote(g, m) + optList(g, m);
+  html += (league === 'ncaaf' ? siteNote(m) : '') + optoutNote(g, m) + optList(g, m);
   if (m.home_field != null) html += `<p class="hint mt-foot">${m.home_field ? `Home field in the model spread: ${m.home_field} points for ${esc(home.display_name)} (league home edge, travel, time zones, byes, surface and divisional games).` : 'Neutral site: no home field in the model spread.'}</p>`;
   if (m.home_qb || m.away_qb) html += `<p class="hint mt-foot">QBs in the model: ${esc(m.away_qb||'?')} (${esc(away.abbr)}) at ${esc(m.home_qb||'?')} (${esc(home.abbr)})</p>`;
   return html;
@@ -1940,7 +1955,7 @@ async function renderGames(){
         const sgr = capGrade(betGrade(lg, 'spread', sg, c.home), m), tgr = betGrade(lg, 'total', tg);
         if (sgr && sgr !== 'D') tags.push(`<span class="tag${sgr === 'A' || sgr === 'B' ? ' good' : ''}">Spread ${grChip(sgr)}gap ${sg.toFixed(1)}</span>`);
         if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`);
-        if (lg === 'ncaaf'){ const ot = optTag(g, m); if (ot) tags.push(ot); }
+        if (lg === 'ncaaf'){ const st = siteTag(m); if (st) tags.push(st); const ot = optTag(g, m); if (ot) tags.push(ot); }
         if (m.pro) for (const b of (m.bets || [])) tags.push(`<span class="tag good" title="Graded on your ${MODEL_LB[lg]} Potential bets page">${esc(proBetTxt(g, m, b))} ${grChip(b.g)}</span>`); }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)
       const legsHere = p => /^Parlay/i.test(p.text) ? p.text.replace(/^Parlay:\s*/i, '').split(' + ').filter(l => { const nm = l.replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, ''); return placedIs(a, nm, lg) || placedIs(h, nm, lg); }) : null;

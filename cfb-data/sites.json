@@ -1,0 +1,35 @@
+{
+ "note": "Game sites for the CFB model (Dec 18 2026, Aidan). tools/build_cfb_model.py adds a site to every game in cfb_model.json: venue and neutral flag from the weekly run's schedule (sched_YEAR.csv), city from venues below, and any game listed under games here wins over the schedule. neutral=false means the listed home team is on its own field and gets its home edge in the model line.",
+ "venues": {
+  "Cramton Bowl": "Montgomery, AL",
+  "Hiram Bithorn Stadium": "San Juan, PR",
+  "Flagler Credit Union Stadium": "Boca Raton, FL",
+  "FAU Stadium": "Boca Raton, FL",
+  "Raymond James Stadium": "Tampa, FL",
+  "LaVell Edwards Stadium": "Provo, UT",
+  "Neyland Stadium": "Knoxville, TN",
+  "Darrell K Royal-Texas Memorial Stadium": "Austin, TX",
+  "DKR-Texas Memorial Stadium": "Austin, TX",
+  "Hard Rock Stadium": "Miami Gardens, FL",
+  "Brooks Stadium": "Conway, SC",
+  "Albertsons Stadium": "Boise, ID",
+  "Ford Center at The Star": "Frisco, TX",
+  "Mercedes-Benz Stadium": "Atlanta, GA",
+  "Caesars Superdome": "New Orleans, LA",
+  "Allegiant Stadium": "Las Vegas, NV",
+  "Gerald J. Ford Stadium": "Dallas, TX",
+  "Amon G. Carter Stadium": "Fort Worth, TX"
+ },
+ "games": {
+  "Kennesaw State|Tulsa": {"venue": "Cramton Bowl", "event": "Salute to Veterans Bowl", "neutral": true},
+  "South Alabama|Fresno State": {"venue": "Hiram Bithorn Stadium", "event": "San Juan Bowl", "neutral": true},
+  "UConn|Florida Atlantic": {"venue": "Flagler Credit Union Stadium", "event": "Boca Raton Bowl", "neutral": false},
+  "Cincinnati|Alabama": {"venue": "Raymond James Stadium", "event": "Gasparilla Bowl", "neutral": true},
+  "Indiana|BYU": {"venue": "LaVell Edwards Stadium", "event": "CFP first round", "neutral": false},
+  "Iowa|Tennessee": {"venue": "Neyland Stadium", "event": "CFP first round", "neutral": false},
+  "Boise State|Texas": {"venue": "Darrell K Royal-Texas Memorial Stadium", "event": "CFP first round", "neutral": false},
+  "Texas Tech|Miami": {"venue": "Hard Rock Stadium", "event": "CFP first round", "neutral": false},
+  "App State|Middle Tennessee": {"venue": "Brooks Stadium", "event": "Myrtle Beach Bowl", "neutral": true},
+  "Western Michigan|Texas State": {"venue": "Albertsons Stadium", "event": "Famous Idaho Potato Bowl", "neutral": true}
+ }
+}

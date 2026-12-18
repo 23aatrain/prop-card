@@ -19,7 +19,15 @@
    "weather": "",
    "proj_away": 23.7,
    "proj_home": 31.0,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Cramton Bowl",
+    "city": "Montgomery, AL",
+    "event": "Salute to Veterans Bowl",
+    "neutral": true,
+    "edge_team": null,
+    "edge_pts": null
+   }
   },
   {
    "away": "South Alabama",
@@ -37,7 +45,15 @@
    "weather": "25-43% chance of a light shower, wind 7-8 mph, 78F (Open-Meteo forecast Dec 15)",
    "proj_away": 25.6,
    "proj_home": 31.2,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Hiram Bithorn Stadium",
+    "city": "San Juan, PR",
+    "event": "San Juan Bowl",
+    "neutral": true,
+    "edge_team": null,
+    "edge_pts": null
+   }
   },
   {
    "away": "UConn",
@@ -55,7 +71,15 @@
    "weather": "Wind 11-14 mph (gusts 16), 75F, slight shower chance (Open-Meteo forecast Dec 15)",
    "proj_away": 32.6,
    "proj_home": 36.4,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Flagler Credit Union Stadium",
+    "city": "Boca Raton, FL",
+    "event": "Boca Raton Bowl",
+    "neutral": false,
+    "edge_team": "Florida Atlantic",
+    "edge_pts": 2.6
+   }
   },
   {
    "away": "Cincinnati",
@@ -73,7 +97,15 @@
    "weather": "",
    "proj_away": 16.4,
    "proj_home": 38.4,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Raymond James Stadium",
+    "city": "Tampa, FL",
+    "event": "Gasparilla Bowl",
+    "neutral": true,
+    "edge_team": null,
+    "edge_pts": null
+   }
   },
   {
    "away": "Indiana",
@@ -91,7 +123,15 @@
    "weather": "",
    "proj_away": 24.3,
    "proj_home": 22.2,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "LaVell Edwards Stadium",
+    "city": "Provo, UT",
+    "event": "CFP first round",
+    "neutral": false,
+    "edge_team": "BYU",
+    "edge_pts": 2.6
+   }
   },
   {
    "away": "Iowa",
@@ -109,7 +149,15 @@
    "weather": "",
    "proj_away": 18.2,
    "proj_home": 24.0,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Neyland Stadium",
+    "city": "Knoxville, TN",
+    "event": "CFP first round",
+    "neutral": false,
+    "edge_team": "Tennessee",
+    "edge_pts": 2.9
+   }
   },
   {
    "away": "Boise State",
@@ -127,7 +175,15 @@
    "weather": "",
    "proj_away": 16.8,
    "proj_home": 37.9,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Darrell K Royal-Texas Memorial Stadium",
+    "city": "Austin, TX",
+    "event": "CFP first round",
+    "neutral": false,
+    "edge_team": "Texas",
+    "edge_pts": 2.7
+   }
   },
   {
    "away": "Texas Tech",
@@ -145,7 +201,15 @@
    "weather": "Wind 11-13 mph (gusts 26), 74F, dry (Open-Meteo forecast Dec 15)",
    "proj_away": 26.6,
    "proj_home": 34.6,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Hard Rock Stadium",
+    "city": "Miami Gardens, FL",
+    "event": "CFP first round",
+    "neutral": false,
+    "edge_team": "Miami",
+    "edge_pts": 2.6
+   }
   },
   {
    "away": "App State",
@@ -165,7 +229,15 @@
    "proj_home": 22.4,
    "qb_out": [
     "Middle Tennessee"
-   ]
+   ],
+   "site": {
+    "venue": "Brooks Stadium",
+    "city": "Conway, SC",
+    "event": "Myrtle Beach Bowl",
+    "neutral": true,
+    "edge_team": null,
+    "edge_pts": null
+   }
   },
   {
    "away": "Western Michigan",
@@ -183,7 +255,15 @@
    "weather": "",
    "proj_away": 26.0,
    "proj_home": 36.1,
-   "qb_out": []
+   "qb_out": [],
+   "site": {
+    "venue": "Albertsons Stadium",
+    "city": "Boise, ID",
+    "event": "Famous Idaho Potato Bowl",
+    "neutral": true,
+    "edge_team": null,
+    "edge_pts": null
+   }
   }
  ]
 }

@@ -40,6 +40,44 @@ def num(x):
         return None
 
 
+# Dec 18 2026 (Aidan): every game carries its site (venue, city, event) and whether the listed home team gets its home
+# edge, shown on the Line Shop and This week game cards. Venue and neutral flag come from this run's schedule
+# (sched_YEAR.csv, CFBD/cfbfastR: venue, neutral_site, notes); cities and hand-checked games from cfb-data/sites.json
+# (a game listed there wins over the schedule); a game with neither keeps its old site. Home edge points from cfb-data/grades.csv.
+import os, glob
+REPO = os.path.dirname(os.path.abspath(OUT))
+try:
+    SITES = json.load(open(f'{REPO}/cfb-data/sites.json'))
+except FileNotFoundError:
+    SITES = {'venues': {}, 'games': {}}
+try:
+    HE = pd.read_csv(f'{REPO}/cfb-data/grades.csv').set_index('team').home_edge.to_dict()
+except Exception:
+    HE = {}
+SCHED = {}
+for f in sorted(glob.glob(f'{D}/sched_*.csv'))[-1:]:
+    sc = pd.read_csv(f, low_memory=False)
+    hcol = 'home_team' if 'home_team' in sc.columns else None
+    if hcol and 'away_team' in sc.columns:
+        sc = sc[sc.completed != True] if 'completed' in sc.columns else sc
+        for x in sc.itertuples():
+            SCHED[(x.away_team, x.home_team)] = dict(venue=str(getattr(x, 'venue', '') or '').replace('nan', ''),
+                                                    neutral=bool(getattr(x, 'neutral_site', False) == True),
+                                                    event=str(getattr(x, 'notes', '') or '').replace('nan', ''))
+
+
+def site_for(away, home, old_site):
+    s = SITES.get('games', {}).get(f'{away}|{home}') or SCHED.get((away, home))
+    if not s:
+        return old_site
+    venue = s.get('venue', '')
+    neutral = bool(s.get('neutral'))
+    he = None if neutral else HE.get(home)
+    return dict(venue=venue, city=s.get('city') or SITES.get('venues', {}).get(venue, ''), event=s.get('event', ''),
+                neutral=neutral, edge_team=None if neutral else home,
+                edge_pts=None if he is None or he != he else round(float(he), 1))
+
+
 games = []
 for r in L.itertuples():
     k = (r.away, r.home)
@@ -68,6 +106,7 @@ for r in L.itertuples():
         # adjustment (cfb-optout-data state.json) doesn't count the same QB twice
         qb_out=[x.split(':')[0].strip() for x in str(B.loc[r.matchup, 'qb_note']).split(';') if ':' in x]
                if r.matchup in B.index and 'qb_note' in B.columns and isinstance(B.loc[r.matchup, 'qb_note'], str) else [],
+        site=site_for(r.away, r.home, o.get('site')),
     ))
 
 today = datetime.date.today().isoformat()

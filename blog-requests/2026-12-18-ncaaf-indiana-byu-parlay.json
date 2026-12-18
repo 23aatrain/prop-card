@@ -1,0 +1,16 @@
+{
+ "requested_at": "2026-12-18T22:45:00.000Z",
+ "id": "ncaaf-indiana-byu-parlay",
+ "sport": "ncaaf",
+ "page": "cfb.html",
+ "player": "",
+ "bet": "Parlay: Indiana ML + Indiana TT Over 20.5",
+ "odds": "+203",
+ "book": "Fanatics",
+ "size": "0.60u to win 1.22u",
+ "game": "Indiana at BYU · Fri, Dec 18 · 8:00 PM ET",
+ "legs": ["Indiana ML", "Indiana Team Total Over 20.5"],
+ "status": "open",
+ "result": "Pending",
+ "why": "Correlated same-game parlay: if Indiana wins on the road, it very likely gets past 20.5 points, so the two legs tend to hit together."
+}

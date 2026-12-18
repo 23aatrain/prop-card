@@ -14,7 +14,8 @@ Units only, at -110. Writes cbb-data/paper_totals.json.
 ONLY BETTABLE PICKS (Aidan, Dec 18 2026: "I don't want you to have bets in the tracked totals unless I could have bet them"): a pick is
 tracked only once the cbb-alerts Action found one of his books (or Novig) at the opener's number or better at a price better than -115
 and sent the Discord alert (state.json "total_alerts", model "v2"). It is logged at the alert's number, price and book, and graded there.
-Picks that never reached a bettable number are not tracked; earlier ones were moved to "excluded" (kept for reference, never counted).
+From Dec 18 2026 on, picks that never reached a bettable number are not tracked. Picks logged before then stay as they were, at
+Action Network's opener (Aidan, Dec 18 2026: "We can keep the past picks but moving forward only add them").
 usage: python3 tools/totals/paper.py <model_totals.json> <data dir with an_games.json.gz> <cbb-data/paper_totals.json> [state.json]"""
 import json, gzip, sys, os
 from datetime import datetime, timedelta, timezone
@@ -52,11 +53,6 @@ def rec(G, k):
     return dict(w=w, l=l, p=p, units=round(w - 1.1 * l, 2))
 
 
-# Picks with no Discord alert that he still got at the opener's number at a price better than -115 (from his CBB bet card): bettable.
-# Akron @ Buffalo was logged 3 minutes before the v2 alerts started on Dec 15 2026; he bet Over 140.5 -110 at Caesars.
-BET_ANYWAY = {'2026-12-16|Akron|Buffalo': dict(line=140.5, odds=-110, book='Caesars')}
-
-
 def alert_key(a):
     return (a.get('date'), frozenset((norm(a.get('away')), norm(a.get('home')))))
 
@@ -65,7 +61,6 @@ def main(mp, dd, pp, sp=None):
     try: P = json.load(open(pp))
     except Exception: P = {}
     bets = {b['key']: b for b in P.get('bets') or []}
-    excluded = {b['key']: b for b in P.get('excluded') or []}
     now = datetime.now(timezone.utc)
     # ONLY BETTABLE PICKS (Dec 18 2026): the v2 Discord alerts are the picks he could have bet
     try: S = json.load(open(sp)) if sp else None
@@ -76,19 +71,6 @@ def main(mp, dd, pp, sp=None):
         ALERTS = {}
         for a in S.get('total_alerts') or []:
             if a.get('model') == 'v2' and a.get('market', 'total') == 'total': ALERTS.setdefault(alert_key(a), a)
-        for k, b in list(bets.items()):   # drop tracked picks that never got an alert (never at a bettable number)
-            a = ALERTS.get(alert_key(b))
-            if a is None and k in BET_ANYWAY:
-                a = dict(side_line=BET_ANYWAY[k]['line'], best_odds=BET_ANYWAY[k]['odds'], best_book=BET_ANYWAY[k]['book'], at='on his bet card')
-            if a is None:
-                b['excluded_reason'] = ('before the v2 alerts started (Dec 15 2026): bettability unknown' if b['date'] < '2026-12-16'
-                                        else 'never at a bettable number (no book at the opener or better at a price better than -115)')
-                excluded[k] = bets.pop(k)
-            elif b.get('alert_at') is None:   # re-log at the alert's number and price, and grade it there
-                b.update(open_total=b['line'], line=float(a['side_line']), odds=a.get('best_odds'), book=a.get('best_book'), alert_at=a.get('at'))
-                if b.get('final') is not None:
-                    sg = 1 if b['side'] == 'Over' else -1; b['result'] = grade(b['final'], b['line'], sg)
-                    if b.get('close') is not None: b['clv_pts'] = round((b['close'] - b['line']) * sg, 1)
         for a in ALERTS.values():   # every v2 alert is tracked, from the alert itself (also after tip-off)
             k = f"{a['date']}|{a['away']}|{a['home']}"
             if k in bets or any(alert_key(b) == alert_key(a) for b in bets.values()): continue
@@ -119,11 +101,10 @@ def main(mp, dd, pp, sp=None):
     R = dict(at_open=rec(G, 'result'), vs_close=rec([b for b in G if b.get('result_close')], 'result_close'), open=len(B) - len(G),
              clv_n=len(C), clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None, clv_beat=sum(b['clv_pts'] > 0 for b in C),
              overs=rec([b for b in G if b['side'] == 'Over'], 'result'), unders=rec([b for b in G if b['side'] == 'Under'], 'result'))
-    X = sorted(excluded.values(), key=lambda b: (b['date'], b.get('start') or '', b['key']))
-    new = {'rule': RULE, 'record': R, 'bets': B, 'excluded': X}
-    if new != {k: P.get(k) for k in ('rule', 'record', 'bets', 'excluded')}:
+    new = {'rule': RULE, 'record': R, 'bets': B}
+    if new != {k: P.get(k) for k in ('rule', 'record', 'bets')}:
         new['updated'] = now.isoformat(); json.dump(new, open(pp, 'w'), indent=0)
-    print('paper totals', len(B), 'tracked (bettable only),', len(X), 'excluded;', R)
+    print('paper totals', len(B), 'tracked (new ones bettable only, from Dec 18 2026);', R)
 
 
 if __name__ == '__main__':

@@ -1678,6 +1678,15 @@
    "first_seen": "2026-11-28T23:01:00Z",
    "out_since": "2026-11-28",
    "note": "Starting DL; left the Auburn game early with a lower-body injury (first_seen = that report); bowl absence confirmed Dec 17: did not travel, preparing for the draft (SI)"
+  },
+  {
+   "team": "Washington",
+   "player": "Derek Colman-Brusa",
+   "reason": "injury",
+   "source": "https://sports.yahoo.com/college-football/articles/washington-huskies-football-freshman-defensive-032915954.html",
+   "first_seen": "2026-12-03T03:29:00Z",
+   "out_since": "2026-11-28",
+   "note": "DT, 12-game starter; hurt in the regular-season finale at Oregon (Nov 28), ankle surgery, Fisch said Dec 2 he will miss the bowl; first_seen = earliest timed report found (injury itself happened in the Nov 28 game)"
   }
  ]
 }

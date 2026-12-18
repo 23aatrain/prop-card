@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-sport="nhl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NHL Player Grades</title>
+<!-- NHL Player Grades (Aidan, Dec 17 2026): every player ranked at his or her position by GmSc. Drawn by players.js from the
+     same data the NHL Team Grades page reads, so it updates whenever that does. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="wcbb.css">
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.chips button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#12132a}
+#pt td.pl{min-width:210px;white-space:normal}#pt .pw{display:flex;align-items:center;gap:10px}#pt .pw>img,#pt .pw>.hs0{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;flex:none}
+#pt .tm{font-size:13px;color:var(--mut);display:inline-flex;align-items:center}#pt .tm .lg{width:16px;height:16px;margin-right:5px}
+#pt th[data-k]{cursor:pointer}#pt th.on{color:var(--or)}#pt td.gs{white-space:nowrap;min-width:110px}#pt td.gs b{font-family:"Bebas Neue","Barlow Condensed",Impact,sans-serif;font-weight:400;font-size:21px;vertical-align:middle}
+.out{color:var(--bad);font-size:12px;font-weight:700}
+@media(max-width:600px){#pt td.gs .bar{display:none}#pt td.gs{min-width:0}}
+</style>
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script src="site-nav.js"></script>
+<header class="band" style="padding-bottom:6px"><div class="wrap">
+<div class="eyebrow" id="eb">NHL · player grades</div>
+<h1>NHL Player Grades</h1>
+<p class="no-fold">The best players at each position, ranked by GmSc (Game Score per game).</p>
+<p class="mut no-fold" id="asof">Loading…</p>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="chips" id="chips" role="group" aria-label="Position"></div>
+<div class="tools"><input id="q" type="search" placeholder="Find a player or team" aria-label="Find a player or team"><select id="cf" aria-label="Conference" hidden></select></div>
+<p class="mut no-fold" id="cnt"></p>
+<div class="scroll"><table id="pt"><thead id="th"></thead><tbody id="pb"></tbody></table></div>
+<p><button id="more" type="button" hidden>Show more</button></p>
+<p class="note" id="note"></p>
+</div></section>
+<script src="players.js"></script>
+</body></html>

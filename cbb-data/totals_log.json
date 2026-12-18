@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 0,
+"w": 1,
 "l": 3,
 "p": 0,
-"units": -3.18,
-"clv_n": 3,
-"clv_avg": -0.67,
+"units": -2.18,
+"clv_n": 4,
+"clv_avg": -0.62,
 "clv_beat": 1,
-"open": 3
+"open": 2
 },
 "bets": [
 {
@@ -368,11 +368,11 @@
 "at": "2026-12-17T00:00:58.650315+00:00",
 "an_id": 301818,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 152,
+"result": "Win",
+"close": 136,
+"clv_pts": -0.5,
+"units_won": 1
 },
 {
 "key": "2026-12-18|Florida Atlantic|Loyola Chicago",
@@ -431,5 +431,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-17T22:20:38.852672+00:00"
+"updated": "2026-12-18T09:07:49.062805+00:00"
 }

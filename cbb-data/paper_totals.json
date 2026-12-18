@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Paper only, not a bet.",
 "record": {
 "at_open": {
+"w": 15,
+"l": 9,
+"p": 0,
+"units": 5.1
+},
+"vs_close": {
+"w": 14,
+"l": 9,
+"p": 1,
+"units": 4.1
+},
+"open": 4,
+"clv_n": 24,
+"clv_avg": 1.42,
+"clv_beat": 17,
+"overs": {
 "w": 14,
 "l": 9,
 "p": 0,
 "units": 4.1
-},
-"vs_close": {
-"w": 13,
-"l": 9,
-"p": 1,
-"units": 3.1
-},
-"open": 5,
-"clv_n": 23,
-"clv_avg": 1.5,
-"clv_beat": 17,
-"overs": {
-"w": 13,
-"l": 9,
-"p": 0,
-"units": 3.1
 },
 "unders": {
 "w": 1,
@@ -553,11 +553,11 @@
 "model": "v2",
 "cons_at_log": 136.5,
 "logged": "2026-12-16T22:22:17.301331+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 152,
+"close": 136,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": -0.5
 },
 {
 "key": "2026-12-18|Florida Atlantic|Loyola Chicago",
@@ -648,5 +648,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-17T22:20:39.006843+00:00"
+"updated": "2026-12-18T09:07:49.312187+00:00"
 }

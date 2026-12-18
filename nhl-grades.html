@@ -122,6 +122,12 @@ html[data-view=bets] #slate{padding-top:8px}
 <p class="mut" id="grnote"></p>
 <div class="rec" id="rec"></div>
 <div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Grade</th><th class="r">Logged at</th><th class="r">Close</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="bl"></tbody></table></div>
+<h2 style="margin-top:26px">Paper test: home team on a back-to-back → under</h2>
+<div class="mut" id="b2bnote" style="margin:6px 0 12px">When the home team played the day before, take the under. Backtest against DraftKings' totals: <b>2024-25</b> 121 bets +7.1%, <b>2025-26</b> 161 bets +16.0%, <b>2026-27</b> (to Dec 17) 40 bets +5.8% at the opener, and +6.6% / +15.5% / +9.3% at the close. Paper only, no alerts, 1 unit each. The price is the best under at your books and keeps updating until puck drop; it locks when the game starts.</div>
+<style>#b2bup .bk2{display:flex;gap:12px;align-items:flex-start;border:1px solid #c9d3e4;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}#b2bup .bk2 b.p{font-size:18px;color:#6b7a99}#b2bup small{color:#6b7a99}</style>
+<div id="b2bup"></div>
+<div class="rec" id="b2brec"></div>
+<div class="scroll" style="max-height:420px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Line</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="b2bl"></tbody></table></div>
 </div></section>
 
 <section class="band" id="grades" style="padding-top:0"><div class="wrap">
@@ -170,6 +176,7 @@ async function boot(){
  ['aw','hm'].forEach(i=>$(i).addEventListener('change',board));board();
  $('injsrc').textContent=M.inj.src==='ESPN injury report'?`Injuries: ESPN injury report, ${M.inj.updated}. Number after each skater = goals a game he's worth (points per 60 and usual minutes).`:'Injuries: ESPN’s report wasn’t available, so regulars who missed their team’s last game count as out for its next game.';
  fetch('nhl-data/bets.json?'+Date.now()).then(r=>r.json()).then(renderBets).catch(()=>renderBets([]));
+ fetch('nhl-data/b2b.json?'+Date.now()).then(r=>r.json()).then(renderB2B).catch(()=>renderB2B({bets:[]}));
  renderSlate();$('more').onclick=()=>{showDays=showDays===3?10:3;$('more').textContent=showDays===3?'Show the next 10 days':'Show fewer days';renderSlate()};
  $('wkh').title=`Grade change from ${M.wk_from} to ${M.wk_to} (Monday noon to Monday noon)`;
  document.querySelectorAll('#gt th[data-k]').forEach(th=>th.onclick=()=>{const k=th.dataset.k;sortD=sortK===k?-sortD:SDEF[k];sortK=k;renderGrades()});
@@ -258,6 +265,16 @@ function injTxt(g){
  const a=f(g.a,g.ia),h=f(g.h,g.ih);if(!a&&!h)return '';
  const d=g.ph-(g.ph0??g.ph);
  return `<div class="inj">${[a,h].filter(Boolean).join('<br>')}${Math.abs(d)>=.02?`<br><span>Full strength, average goalies: ${esc(byT[g.h].sn)} ${pct(g.ph0)}</span>`:''}</div>`;
+}
+// Dec 18 2026 (Aidan): paper test of home-team back-to-back unders (tools/nhl_b2b.py writes nhl-data/b2b.json). Units only.
+function renderB2B(L){
+ const B=L.bets||[],nm=t=>esc(byT[t]?.sn||t),dt=b=>new Date(b.t).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+ const tm=b=>new Date(b.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+ const up=B.filter(b=>!b.res&&new Date(b.t).getTime()>Date.now());
+ $('b2bup').innerHTML=up.length?up.map(b=>`<div class="bk2"><b class="p">P</b><span>${dt(b)} ${tm(b)} · ${nm(b.a)} @ ${nm(b.h)}: <b>Under ${b.line}</b> ${odd(b.odds)}${b.bk?` at ${esc(b.bk)}`:''} · 1 unit<br><small>${esc(nm(b.h))} played the night before${b.both?` (so did ${nm(b.a)})`:''}${b.dk_open!=null?` · DraftKings opened ${b.dk_open} ${odd(b.dk_open_odds)}`:''}</small></span></div>`).join(''):'<p class="mut">No home back-to-back spots with a line at your books right now.</p>';
+ const done=B.filter(b=>b.res),u=done.reduce((a,b)=>a+b.pl,0),c=k=>done.filter(b=>b.res===k).length;
+ $('b2brec').innerHTML=[['Record',`${c('W')}-${c('L')}${c('P')?'-'+c('P'):''}`],['Units',(u>=0?'+':'')+u.toFixed(2)],['ROI',done.length?(100*u/done.length).toFixed(1)+'%':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
+ $('b2bl').innerHTML=[...B].filter(b=>b.res||new Date(b.t).getTime()<=Date.now()).reverse().map(b=>`<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>Under ${b.line}</b> ${odd(b.odds)}${b.bk?` <span class="mut">${esc(b.bk)}</span>`:''}</td><td class="r">${b.line}</td><td>${b.res?`${b.res} · ${b.score}`:'<span class="mut">in progress</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">No graded spots yet.</td></tr>';
 }
 function renderBets(B){
  const R=D.m.rules||[],G=D.m.grading,bn=D.m.books||[];

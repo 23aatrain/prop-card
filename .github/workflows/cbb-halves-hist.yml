@@ -1,0 +1,20 @@
+name: CBB half-line history (one-off, for the backtest)
+# Aidan, Dec 17 2026: test first- and second-half CBB spreads and totals like the NBA halves work. Saves to the cbb-halves-hist branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cbb-halves-hist.yml']
+permissions:
+  contents: write
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/cbb_halves_hist.py /tmp/pub
+          cd /tmp/pub && git init -q -b cbb-halves-hist && git add .
+          git -c user.name="cbb-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "CBB half-line history"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" cbb-halves-hist

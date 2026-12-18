@@ -804,12 +804,68 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-19|Nicholls|Incarnate Word",
+   "date": "2026-12-19",
+   "start": "2026-12-19T17:00:00-05:00",
+   "away": "Nicholls",
+   "home": "Incarnate Word",
+   "miss_val": 0.342,
+   "away_out": [
+    "Christian Winborne",
+    "Sheridan Sharp"
+   ],
+   "home_out": [
+    "Mekhi Connor"
+   ],
+   "model_total": 139.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-20|Northwestern|Oklahoma State",
+   "date": "2026-12-20",
+   "start": "2026-12-20T13:00:00-05:00",
+   "away": "Northwestern",
+   "home": "Oklahoma State",
+   "miss_val": 0.337,
+   "away_out": [
+    "Jake West"
+   ],
+   "home_out": [
+    "Jordan Burks"
+   ],
+   "model_total": 150.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-20|Bethune-Cookman|North Texas",
+   "date": "2026-12-20",
+   "start": "2026-12-20T16:00:00-05:00",
+   "away": "Bethune-Cookman",
+   "home": "North Texas",
+   "miss_val": 0.347,
+   "away_out": [
+    "Daniel Perez-Rouzan"
+   ],
+   "home_out": [
+    "Reece Robinson",
+    "Cole Franklin"
+   ],
+   "model_total": 140.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 19,
   "l": 17,
   "p": 0,
-  "open": 8
+  "open": 11
  }
 }

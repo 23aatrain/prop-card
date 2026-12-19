@@ -1,7 +1,7 @@
 {
  "label": "Week 15 grades",
  "week": 15,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "league_home_edge": 1.69,
  "games": [
   {
@@ -29,8 +29,8 @@
    "model_home": 12.2,
    "tue_home": 11.5,
    "model_total": 40.2,
-   "tue_total": 38.5,
-   "total_grade": "C",
+   "tue_total": 39.5,
+   "total_grade": "D",
    "proj_away": 26.2,
    "proj_home": 14.0,
    "weather": "37F, wind 4 mph",
@@ -249,12 +249,12 @@
    "grade": "C",
    "model_home": -8.8,
    "tue_home": -10.5,
-   "model_total": 36.2,
+   "model_total": 36.8,
    "tue_total": 37.5,
    "total_grade": "D",
-   "proj_away": 13.7,
-   "proj_home": 22.5,
-   "weather": "57F, wind 23 mph",
+   "proj_away": 14.0,
+   "proj_home": 22.8,
+   "weather": "57F, wind 21 mph",
    "home_field": 2.0,
    "home_qb": "Patrick Mahomes",
    "away_qb": "Tommy DeVito"

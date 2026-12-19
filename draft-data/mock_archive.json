@@ -1,0 +1,1643 @@
+{
+ "note": "Every full first-round 2027 mock the weekly run finds, kept even after it drops out of mocks.json, so each expert's accuracy can be scored after the April 2027 draft.",
+ "mocks": [
+  {
+   "key": "W",
+   "name": "Walt (WalterFootball)",
+   "date": "2026-11-25",
+   "url": "https://walterfootball.com/draft2027.php",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Titans",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 2,
+     "team": "Chargers",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 3,
+     "team": "Dolphins",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 4,
+     "team": "Jets",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 5,
+     "team": "Jets",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 6,
+     "team": "Cardinals",
+     "player": "Ellis Robinson",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 7,
+     "team": "Buccaneers",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 8,
+     "team": "Saints",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 9,
+     "team": "Eagles",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 10,
+     "team": "Falcons",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 11,
+     "team": "Ravens",
+     "player": "Trey'Dez Green",
+     "pos": "TE",
+     "school": "LSU"
+    },
+    {
+     "pick": 12,
+     "team": "Raiders",
+     "player": "Ryan Coleman-Williams",
+     "pos": "WR",
+     "school": "Alabama"
+    },
+    {
+     "pick": 13,
+     "team": "Texans",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 14,
+     "team": "Commanders",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 15,
+     "team": "Jets",
+     "player": "Luke Talich",
+     "pos": "S",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 16,
+     "team": "Patriots",
+     "player": "Jelani McDonald",
+     "pos": "S",
+     "school": "Texas"
+    },
+    {
+     "pick": 17,
+     "team": "Browns",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 18,
+     "team": "Patriots",
+     "player": "Luke Talich",
+     "pos": "S",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Trey'Dez Green",
+     "pos": "TE",
+     "school": "LSU"
+    },
+    {
+     "pick": 20,
+     "team": "Giants",
+     "player": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida"
+    },
+    {
+     "pick": 21,
+     "team": "Browns",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 22,
+     "team": "Steelers",
+     "player": "Emmanuel Oyebadejo",
+     "pos": "DT",
+     "school": "Florida"
+    },
+    {
+     "pick": 23,
+     "team": "Seahawks",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 24,
+     "team": "Chiefs",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 25,
+     "team": "Bengals",
+     "player": "Boubacar Traore",
+     "pos": "EDGE",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 26,
+     "team": "Eagles",
+     "player": "Bear Alexander",
+     "pos": "DT",
+     "school": "Oregon"
+    },
+    {
+     "pick": 27,
+     "team": "Lions",
+     "player": "Andrew Marshall",
+     "pos": "CB",
+     "school": "Nebraska"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 29,
+     "team": "Broncos",
+     "player": "Trevor Goosby",
+     "pos": "OT",
+     "school": "Texas"
+    },
+    {
+     "pick": 30,
+     "team": "Titans",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 31,
+     "team": "Bills",
+     "player": "Vicari Swain",
+     "pos": "CB",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 32,
+     "team": "49ers",
+     "player": "Damon Wilson II",
+     "pos": "EDGE",
+     "school": "Miami"
+    }
+   ],
+   "analyst": "Walt",
+   "outlet": "WalterFootball"
+  },
+  {
+   "key": "C",
+   "name": "Charlie Campbell (WalterFootball)",
+   "date": "2026-12-18",
+   "url": "https://walterfootball.com/draft2027charlie.php",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Dolphins",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 2,
+     "team": "Titans",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 3,
+     "team": "Chargers",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 4,
+     "team": "Saints",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 5,
+     "team": "Falcons",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 6,
+     "team": "Jets",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 7,
+     "team": "Ravens",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 8,
+     "team": "Eagles",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 9,
+     "team": "Jets",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 10,
+     "team": "Cardinals",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 11,
+     "team": "Texans",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 12,
+     "team": "Jets",
+     "player": "Emmanuel Oyebadejo",
+     "pos": "DT",
+     "school": "Florida"
+    },
+    {
+     "pick": 13,
+     "team": "Buccaneers",
+     "player": "Reed Harris",
+     "pos": "WR",
+     "school": "Arizona State"
+    },
+    {
+     "pick": 14,
+     "team": "Raiders",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 15,
+     "team": "Commanders",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 16,
+     "team": "Cowboys",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 17,
+     "team": "Browns",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 18,
+     "team": "Patriots",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 20,
+     "team": "Giants",
+     "player": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida"
+    },
+    {
+     "pick": 21,
+     "team": "Browns",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 22,
+     "team": "Steelers",
+     "player": "Austin Simmons",
+     "pos": "QB",
+     "school": "Missouri"
+    },
+    {
+     "pick": 23,
+     "team": "Seahawks",
+     "player": "Will Heldt",
+     "pos": "EDGE",
+     "school": "Clemson"
+    },
+    {
+     "pick": 24,
+     "team": "Chiefs",
+     "player": "K.J. Duff",
+     "pos": "WR",
+     "school": "Rutgers"
+    },
+    {
+     "pick": 25,
+     "team": "Bengals",
+     "player": "Qua Moss",
+     "pos": "CB",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 26,
+     "team": "Eagles",
+     "player": "A.J. Holmes Jr.",
+     "pos": "DT",
+     "school": "Texas Tech"
+    },
+    {
+     "pick": 27,
+     "team": "Lions",
+     "player": "Greg Johnson",
+     "pos": "IOL",
+     "school": "Minnesota"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Ty Benefield",
+     "pos": "S",
+     "school": "LSU"
+    },
+    {
+     "pick": 29,
+     "team": "Broncos",
+     "player": "Trevor Goosby",
+     "pos": "OT",
+     "school": "Texas"
+    },
+    {
+     "pick": 30,
+     "team": "Titans",
+     "player": "Trey'Dez Green",
+     "pos": "TE",
+     "school": "LSU"
+    },
+    {
+     "pick": 31,
+     "team": "Bills",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 32,
+     "team": "49ers",
+     "player": "K.J. Bolden",
+     "pos": "S",
+     "school": "Georgia"
+    }
+   ],
+   "analyst": "Charlie Campbell",
+   "outlet": "WalterFootball"
+  },
+  {
+   "key": "Y",
+   "name": "Field Yates (ESPN)",
+   "date": "2026-12-16",
+   "url": "https://abc7news.com/post/2027-nfl-mock-draft-yates-predicts-32-first-round-picks-qb-landing-spots/20168219/",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Dolphins",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 2,
+     "team": "Chargers",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 3,
+     "team": "Titans",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 4,
+     "team": "Saints",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 5,
+     "team": "Falcons",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 6,
+     "team": "Ravens",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 7,
+     "team": "Jets (via IND)",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 8,
+     "team": "Eagles",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 9,
+     "team": "Jets",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 10,
+     "team": "Cardinals",
+     "player": "Austin Simmons",
+     "pos": "QB",
+     "school": "Missouri"
+    },
+    {
+     "pick": 11,
+     "team": "Jets (via DAL)",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 12,
+     "team": "Texans",
+     "player": "Trevor Lauck",
+     "pos": "OT",
+     "school": "Iowa"
+    },
+    {
+     "pick": 13,
+     "team": "Raiders",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 14,
+     "team": "Buccaneers",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 15,
+     "team": "Commanders",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 16,
+     "team": "Cowboys (via GB)",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 17,
+     "team": "Browns (via LAR)",
+     "player": "Kade Pieper",
+     "pos": "IOL",
+     "school": "Iowa"
+    },
+    {
+     "pick": 18,
+     "team": "Patriots",
+     "player": "A.J. Holmes Jr.",
+     "pos": "DT",
+     "school": "Texas Tech"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Kyngstonn Viliamu-Asa",
+     "pos": "LB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 20,
+     "team": "Giants",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 21,
+     "team": "Browns",
+     "player": "Boubacar Traore",
+     "pos": "EDGE",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 22,
+     "team": "Steelers",
+     "player": "Ty Benefield",
+     "pos": "S",
+     "school": "LSU"
+    },
+    {
+     "pick": 23,
+     "team": "Seahawks",
+     "player": "Jordan Ross",
+     "pos": "EDGE",
+     "school": "LSU"
+    },
+    {
+     "pick": 24,
+     "team": "Bengals",
+     "player": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida"
+    },
+    {
+     "pick": 25,
+     "team": "Chiefs",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 26,
+     "team": "Eagles (via JAX)",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 27,
+     "team": "Lions",
+     "player": "K.J. Bolden",
+     "pos": "S",
+     "school": "Georgia"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Emmanuel Oyebadejo",
+     "pos": "EDGE",
+     "school": "Florida"
+    },
+    {
+     "pick": 29,
+     "team": "Broncos",
+     "player": "Anthonie Knapp",
+     "pos": "IOL",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 30,
+     "team": "Titans (via CHI)",
+     "player": "David Stone",
+     "pos": "DT",
+     "school": "Oklahoma"
+    },
+    {
+     "pick": 31,
+     "team": "Bills",
+     "player": "Greg Johnson",
+     "pos": "IOL",
+     "school": "Minnesota"
+    },
+    {
+     "pick": 32,
+     "team": "49ers",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    }
+   ],
+   "analyst": "Field Yates",
+   "outlet": "ESPN"
+  },
+  {
+   "key": "B",
+   "name": "Bleacher Report Scouting Dept.",
+   "date": "2026-12-01",
+   "url": "https://bleacherreport.com/articles/25539612-br-nfl-scouting-depts-2027-nfl-mock-draft-entering-final-month-regular-season",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Jets (trade up)",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 2,
+     "team": "Chargers",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 3,
+     "team": "Dolphins",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 4,
+     "team": "Titans (trade down)",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 5,
+     "team": "Cardinals",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 6,
+     "team": "Buccaneers",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 7,
+     "team": "Saints",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 8,
+     "team": "Falcons",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 9,
+     "team": "Ravens",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 10,
+     "team": "Jets",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 11,
+     "team": "Eagles",
+     "player": "Anthonie Knapp",
+     "pos": "IOL",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 12,
+     "team": "Titans (from NYJ)",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 13,
+     "team": "Raiders",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 14,
+     "team": "Texans",
+     "player": "Boubacar Traore",
+     "pos": "EDGE",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 15,
+     "team": "Commanders",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 16,
+     "team": "Browns",
+     "player": "Arch Manning",
+     "pos": "QB",
+     "school": "Texas"
+    },
+    {
+     "pick": 17,
+     "team": "Cowboys (via GB)",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 18,
+     "team": "Seahawks",
+     "player": "Dante Moore",
+     "pos": "QB",
+     "school": "Oregon"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 20,
+     "team": "Patriots",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 21,
+     "team": "Steelers",
+     "player": "Reed Harris",
+     "pos": "WR",
+     "school": "Arizona State"
+    },
+    {
+     "pick": 22,
+     "team": "Browns (via LAR)",
+     "player": "Zabien Brown",
+     "pos": "CB",
+     "school": "Alabama"
+    },
+    {
+     "pick": 23,
+     "team": "Giants",
+     "player": "David Stone",
+     "pos": "DT",
+     "school": "Oklahoma"
+    },
+    {
+     "pick": 24,
+     "team": "Chiefs",
+     "player": "Lance Heard",
+     "pos": "OT",
+     "school": "Kentucky"
+    },
+    {
+     "pick": 25,
+     "team": "Bengals",
+     "player": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida"
+    },
+    {
+     "pick": 26,
+     "team": "Lions",
+     "player": "Trey'Dez Green",
+     "pos": "TE",
+     "school": "LSU"
+    },
+    {
+     "pick": 27,
+     "team": "Broncos",
+     "player": "K.J. Duff",
+     "pos": "WR",
+     "school": "Rutgers"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 29,
+     "team": "Eagles (via JAX)",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 30,
+     "team": "Titans (via CHI)",
+     "player": "Elijah Paige",
+     "pos": "OT",
+     "school": "USC"
+    },
+    {
+     "pick": 31,
+     "team": "49ers",
+     "player": "Jelani McDonald",
+     "pos": "S",
+     "school": "Texas"
+    },
+    {
+     "pick": 32,
+     "team": "Bills",
+     "player": "Amare Thomas",
+     "pos": "WR",
+     "school": "Houston"
+    }
+   ],
+   "analyst": "Bleacher Report Scouting Dept.",
+   "outlet": "Bleacher Report Scouting Dept."
+  },
+  {
+   "key": "S",
+   "name": "Gilberto Manzano (SI)",
+   "date": "2026-12-09",
+   "url": "https://www.si.com/nfl/2027-nfl-mock-draft-four-quarterbacks-selected-first-11-picks",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Chargers",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 2,
+     "team": "Dolphins",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 3,
+     "team": "Titans",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 4,
+     "team": "Jets",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 5,
+     "team": "Saints",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 6,
+     "team": "Falcons",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 7,
+     "team": "Cardinals",
+     "player": "Austin Simmons",
+     "pos": "QB",
+     "school": "Missouri"
+    },
+    {
+     "pick": 8,
+     "team": "Ravens",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 9,
+     "team": "Buccaneers",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 10,
+     "team": "Eagles",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 11,
+     "team": "Jets",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 12,
+     "team": "Jets (via DAL)",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 13,
+     "team": "Texans",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 14,
+     "team": "Raiders",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 15,
+     "team": "Commanders",
+     "player": "K.J. Duff",
+     "pos": "WR",
+     "school": "Rutgers"
+    },
+    {
+     "pick": 16,
+     "team": "Browns",
+     "player": "Greg Johnson",
+     "pos": "IOL",
+     "school": "Minnesota"
+    },
+    {
+     "pick": 17,
+     "team": "Browns (via LAR)",
+     "player": "Boubacar Traore",
+     "pos": "EDGE",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 18,
+     "team": "Seahawks",
+     "player": "Reed Harris",
+     "pos": "WR",
+     "school": "Arizona State"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 20,
+     "team": "Cowboys (via GB)",
+     "player": "Devan Thompkins",
+     "pos": "DT",
+     "school": "Alabama"
+    },
+    {
+     "pick": 21,
+     "team": "Patriots",
+     "player": "A.J. Holmes Jr.",
+     "pos": "DT",
+     "school": "Texas Tech"
+    },
+    {
+     "pick": 22,
+     "team": "Giants",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 23,
+     "team": "Bengals",
+     "player": "Kade Pieper",
+     "pos": "IOL",
+     "school": "Iowa"
+    },
+    {
+     "pick": 24,
+     "team": "Steelers",
+     "player": "Dante Moore",
+     "pos": "QB",
+     "school": "Oregon"
+    },
+    {
+     "pick": 25,
+     "team": "Eagles (via JAX)",
+     "player": "K.J. Bolden",
+     "pos": "S",
+     "school": "Georgia"
+    },
+    {
+     "pick": 26,
+     "team": "Chiefs",
+     "player": "Trevor Lauck",
+     "pos": "OT",
+     "school": "Iowa"
+    },
+    {
+     "pick": 27,
+     "team": "Lions",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 29,
+     "team": "Broncos",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 30,
+     "team": "Titans (via CHI)",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 31,
+     "team": "Bills",
+     "player": "Ty Benefield",
+     "pos": "S",
+     "school": "LSU"
+    },
+    {
+     "pick": 32,
+     "team": "49ers",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    }
+   ],
+   "analyst": "Gilberto Manzano",
+   "outlet": "SI"
+  },
+  {
+   "key": "R",
+   "name": "Jordan Reid (ESPN)",
+   "date": "2026-11-18",
+   "url": "https://abc7news.com/post/2027-nfl-mock-draft-reids-midseason-first-round-predictions-32-picks/20050986/",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Titans",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 2,
+     "team": "Jets (via LAC)",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 3,
+     "team": "Dolphins",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 4,
+     "team": "Chargers (via NYJ)",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 5,
+     "team": "Eagles",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 6,
+     "team": "Jets (via IND)",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 7,
+     "team": "Cardinals",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 8,
+     "team": "Falcons",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 9,
+     "team": "Texans",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 10,
+     "team": "Saints",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 11,
+     "team": "Buccaneers",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 12,
+     "team": "Commanders",
+     "player": "Jackson Harris",
+     "pos": "WR",
+     "school": "LSU"
+    },
+    {
+     "pick": 13,
+     "team": "Chargers (via DAL/NYJ)",
+     "player": "Trevor Lauck",
+     "pos": "OT",
+     "school": "Iowa"
+    },
+    {
+     "pick": 14,
+     "team": "Ravens",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 15,
+     "team": "Raiders",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 16,
+     "team": "Patriots",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 17,
+     "team": "Browns (via LAR)",
+     "player": "LaNorris Sellers",
+     "pos": "QB",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 18,
+     "team": "Seahawks",
+     "player": "Devan Thompkins",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Greg Johnson",
+     "pos": "IOL",
+     "school": "Minnesota"
+    },
+    {
+     "pick": 20,
+     "team": "Browns",
+     "player": "Boubacar Traore",
+     "pos": "EDGE",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 21,
+     "team": "Cowboys (via GB)",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 22,
+     "team": "Giants",
+     "player": "A.J. Holmes Jr.",
+     "pos": "DT",
+     "school": "Texas Tech"
+    },
+    {
+     "pick": 23,
+     "team": "Steelers",
+     "player": "Reed Harris",
+     "pos": "WR",
+     "school": "Arizona State"
+    },
+    {
+     "pick": 24,
+     "team": "Chiefs",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 25,
+     "team": "Bengals",
+     "player": "K.J. Bolden",
+     "pos": "S",
+     "school": "Georgia"
+    },
+    {
+     "pick": 26,
+     "team": "Titans (via CHI)",
+     "player": "Jadan Baugh",
+     "pos": "RB",
+     "school": "Florida"
+    },
+    {
+     "pick": 27,
+     "team": "Eagles (via JAX)",
+     "player": "Kade Pieper",
+     "pos": "IOL",
+     "school": "Iowa"
+    },
+    {
+     "pick": 28,
+     "team": "Lions",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 29,
+     "team": "Vikings",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 30,
+     "team": "Broncos",
+     "player": "K.J. Duff",
+     "pos": "WR",
+     "school": "Rutgers"
+    },
+    {
+     "pick": 31,
+     "team": "49ers",
+     "player": "Yhonzae Pierre",
+     "pos": "EDGE",
+     "school": "Alabama"
+    },
+    {
+     "pick": 32,
+     "team": "Bills",
+     "player": "Anthonie Knapp",
+     "pos": "IOL",
+     "school": "Notre Dame"
+    }
+   ],
+   "analyst": "Jordan Reid",
+   "outlet": "ESPN"
+  },
+  {
+   "key": "P",
+   "name": "Dalton Wasserman (PFF)",
+   "date": "2026-11-12",
+   "url": "https://www.pff.com/news/draft-2027-nfl-mock-draft-chargers-land-jeremiah-smith-dolphins-find-their-quarterback-in-drew-mestermaker",
+   "picks": [
+    {
+     "pick": 1,
+     "team": "Chargers",
+     "player": "Jeremiah Smith",
+     "pos": "WR",
+     "school": "Ohio State"
+    },
+    {
+     "pick": 2,
+     "team": "Titans",
+     "player": "Colin Simmons",
+     "pos": "EDGE",
+     "school": "Texas"
+    },
+    {
+     "pick": 3,
+     "team": "Dolphins",
+     "player": "Drew Mestemaker",
+     "pos": "QB",
+     "school": "Oklahoma State"
+    },
+    {
+     "pick": 4,
+     "team": "Jets (via IND)",
+     "player": "Leonard Moore",
+     "pos": "CB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 5,
+     "team": "Eagles",
+     "player": "Dylan Stewart",
+     "pos": "EDGE",
+     "school": "South Carolina"
+    },
+    {
+     "pick": 6,
+     "team": "Jets",
+     "player": "C.J. Carr",
+     "pos": "QB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 7,
+     "team": "Commanders",
+     "player": "Charlie Becker",
+     "pos": "WR",
+     "school": "Indiana"
+    },
+    {
+     "pick": 8,
+     "team": "Buccaneers",
+     "player": "Chris Cole",
+     "pos": "LB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 9,
+     "team": "Cardinals",
+     "player": "Arch Manning",
+     "pos": "QB",
+     "school": "Texas"
+    },
+    {
+     "pick": 10,
+     "team": "Falcons",
+     "player": "Cam Coleman",
+     "pos": "WR",
+     "school": "Texas"
+    },
+    {
+     "pick": 11,
+     "team": "Texans",
+     "player": "Jordan Seaton",
+     "pos": "OT",
+     "school": "LSU"
+    },
+    {
+     "pick": 12,
+     "team": "Saints",
+     "player": "Will Echoles",
+     "pos": "DT",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 13,
+     "team": "Jets (via DAL)",
+     "player": "Xavier Gilliam",
+     "pos": "DT",
+     "school": "Tennessee"
+    },
+    {
+     "pick": 14,
+     "team": "Ravens",
+     "player": "Ellis Robinson IV",
+     "pos": "CB",
+     "school": "Georgia"
+    },
+    {
+     "pick": 15,
+     "team": "Raiders",
+     "player": "Greg Johnson",
+     "pos": "IOL",
+     "school": "Minnesota"
+    },
+    {
+     "pick": 16,
+     "team": "Browns",
+     "player": "A'Mauri Washington",
+     "pos": "DT",
+     "school": "Oregon"
+    },
+    {
+     "pick": 17,
+     "team": "Seahawks",
+     "player": "Ashton Hampton",
+     "pos": "CB",
+     "school": "Clemson"
+    },
+    {
+     "pick": 18,
+     "team": "Browns (via LAR)",
+     "player": "Dante Moore",
+     "pos": "QB",
+     "school": "Oregon"
+    },
+    {
+     "pick": 19,
+     "team": "Panthers",
+     "player": "Kyngstonn Viliamu-Asa",
+     "pos": "LB",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 20,
+     "team": "Patriots",
+     "player": "K.J. Bolden",
+     "pos": "S",
+     "school": "Georgia"
+    },
+    {
+     "pick": 21,
+     "team": "Cowboys (via GB)",
+     "player": "Trevor Goosby",
+     "pos": "OT",
+     "school": "Texas"
+    },
+    {
+     "pick": 22,
+     "team": "Giants",
+     "player": "David Stone",
+     "pos": "DT",
+     "school": "Oklahoma"
+    },
+    {
+     "pick": 23,
+     "team": "Bengals",
+     "player": "Brauntae Johnson",
+     "pos": "S",
+     "school": "Notre Dame"
+    },
+    {
+     "pick": 24,
+     "team": "Chiefs",
+     "player": "Zereoue Williams",
+     "pos": "OT",
+     "school": "Utah"
+    },
+    {
+     "pick": 25,
+     "team": "Eagles (via JAX)",
+     "player": "Carter Smith",
+     "pos": "OT",
+     "school": "Indiana"
+    },
+    {
+     "pick": 26,
+     "team": "Steelers",
+     "player": "Darian Mensah",
+     "pos": "QB",
+     "school": "Miami"
+    },
+    {
+     "pick": 27,
+     "team": "Lions",
+     "player": "Kelley Jones",
+     "pos": "CB",
+     "school": "Mississippi State"
+    },
+    {
+     "pick": 28,
+     "team": "Vikings",
+     "player": "Trinidad Chambliss",
+     "pos": "QB",
+     "school": "Ole Miss"
+    },
+    {
+     "pick": 29,
+     "team": "Broncos",
+     "player": "Jamari Johnson",
+     "pos": "TE",
+     "school": "Oregon"
+    },
+    {
+     "pick": 30,
+     "team": "Titans (via CHI)",
+     "player": "Lance Heard",
+     "pos": "OT",
+     "school": "Kentucky"
+    },
+    {
+     "pick": 31,
+     "team": "49ers",
+     "player": "Trevor Lauck",
+     "pos": "OT",
+     "school": "Iowa"
+    },
+    {
+     "pick": 32,
+     "team": "Bills",
+     "player": "Nick Marsh",
+     "pos": "WR",
+     "school": "Indiana"
+    }
+   ],
+   "analyst": "Dalton Wasserman",
+   "outlet": "PFF"
+  }
+ ]
+}

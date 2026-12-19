@@ -1,29 +1,29 @@
 {
- "checked": "2026-12-19T20:47:48Z",
+ "checked": "2026-12-19T21:18:37Z",
  "feeds": {
   "cfb.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   },
   "cbb.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   },
   "nfl.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   },
   "nfl-history.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   },
   "ufc.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   },
   "ufc-history.csv": {
    "ok": true,
-   "last_good": "2026-12-19T20:47:48Z"
+   "last_good": "2026-12-19T21:18:37Z"
   }
  }
 }

@@ -1,0 +1,180 @@
+{
+ "updated": "2026-12-18",
+ "source": "WalterFootball mock write-ups (team needs notes), Dec 2026",
+ "teams": {
+  "Dolphins": {
+   "needs": [
+    "QB"
+   ],
+   "note": "Needs a franchise quarterback."
+  },
+  "Chargers": {
+   "needs": [
+    "WR",
+    "EDGE",
+    "CB"
+   ],
+   "note": "A receiver who can catch, and a top defensive player after losing Jesse Minter."
+  },
+  "Titans": {
+   "needs": [],
+   "note": "No clear need listed; out of the QB race with Cam Ward playing better."
+  },
+  "Falcons": {
+   "needs": [
+    "WR",
+    "QB"
+   ],
+   "note": "Nothing at receiver outside Drake London; QB is a possibility."
+  },
+  "Saints": {
+   "needs": [
+    "EDGE",
+    "CB"
+   ],
+   "note": "Little pass rush, and corner depth beyond Kool-Aid McKinstry."
+  },
+  "Eagles": {
+   "needs": [
+    "OT"
+   ],
+   "note": "Need a successor to the retired Lane Johnson."
+  },
+  "Cardinals": {
+   "needs": [
+    "QB",
+    "CB",
+    "EDGE"
+   ],
+   "note": "Quarterback is the biggest need, plus corner and edge."
+  },
+  "Jets": {
+   "needs": [
+    "QB",
+    "CB",
+    "DT",
+    "S"
+   ],
+   "note": "Franchise QB, a corner to replace Sauce Gardner, and D-line help to replace Quinnen Williams."
+  },
+  "Ravens": {
+   "needs": [
+    "CB"
+   ],
+   "note": "Corners haven't played well."
+  },
+  "Raiders": {
+   "needs": [
+    "WR"
+   ],
+   "note": "Didn't upgrade receiver in the 2026 draft."
+  },
+  "Buccaneers": {
+   "needs": [
+    "LB"
+   ],
+   "note": "Need a long-term answer in the middle of the defense after Lavonte David retired."
+  },
+  "Texans": {
+   "needs": [
+    "DT",
+    "S",
+    "CB"
+   ],
+   "note": "Interior D-line or the back end of the defense."
+  },
+  "Commanders": {
+   "needs": [
+    "EDGE",
+    "CB",
+    "S"
+   ],
+   "note": "More pressure on the quarterback, and help against the pass."
+  },
+  "Cowboys": {
+   "needs": [
+    "CB"
+   ],
+   "note": "Poor cornerback play."
+  },
+  "Browns": {
+   "needs": [
+    "EDGE",
+    "OT"
+   ],
+   "note": "Edge rush next to Jared Verse, and blocking help."
+  },
+  "Patriots": {
+   "needs": [
+    "TE"
+   ],
+   "note": "Another weapon for Drake Maye."
+  },
+  "Panthers": {
+   "needs": [
+    "CB"
+   ],
+   "note": "Corner help alongside Jaycee Horn."
+  },
+  "Giants": {
+   "needs": [
+    "RB"
+   ],
+   "note": "A feature back, with Cam Skattebo as No. 2."
+  },
+  "Steelers": {
+   "needs": [
+    "QB"
+   ],
+   "note": "A potential franchise quarterback."
+  },
+  "Seahawks": {
+   "needs": [
+    "EDGE"
+   ],
+   "note": "Young edge-rush talent."
+  },
+  "Chiefs": {
+   "needs": [
+    "WR"
+   ],
+   "note": "A big receiver for size mismatches."
+  },
+  "Bengals": {
+   "needs": [
+    "CB"
+   ],
+   "note": "Better coverage, plus punt-return help."
+  },
+  "Lions": {
+   "needs": [
+    "IOL"
+   ],
+   "note": "Interior line help, and an eventual Frank Ragnow replacement."
+  },
+  "Vikings": {
+   "needs": [
+    "S"
+   ],
+   "note": "A replacement for Harrison Smith."
+  },
+  "Broncos": {
+   "needs": [
+    "OT"
+   ],
+   "note": "Young tackles behind aging Garett Bolles and Mike McGlinchey."
+  },
+  "Bills": {
+   "needs": [
+    "EDGE"
+   ],
+   "note": "Edge-rush youth; Bradley Chubb is a stopgap."
+  },
+  "49ers": {
+   "needs": [
+    "S"
+   ],
+   "note": "Young safety talent."
+  }
+ }
+}

@@ -1,0 +1,1888 @@
+{
+ "built": "2026-12-18",
+ "sim_updated": "Dec. 18",
+ "window": 4,
+ "absent": 40,
+ "mocks": [
+  {
+   "key": "W",
+   "name": "Walt (WalterFootball)",
+   "date": "2026-11-25",
+   "url": "https://walterfootball.com/draft2027.php"
+  },
+  {
+   "key": "C",
+   "name": "Charlie Campbell (WalterFootball)",
+   "date": "2026-12-18",
+   "url": "https://walterfootball.com/draft2027charlie.php"
+  },
+  {
+   "key": "Y",
+   "name": "Field Yates (ESPN)",
+   "date": "2026-12-16",
+   "url": "https://abc7news.com/post/2027-nfl-mock-draft-yates-predicts-32-first-round-picks-qb-landing-spots/20168219/"
+  },
+  {
+   "key": "B",
+   "name": "Bleacher Report Scouting Dept.",
+   "date": "2026-12-01",
+   "url": "https://bleacherreport.com/articles/25539612-br-nfl-scouting-depts-2027-nfl-mock-draft-entering-final-month-regular-season"
+  },
+  {
+   "key": "S",
+   "name": "Gilberto Manzano (SI)",
+   "date": "2026-12-09",
+   "url": "https://www.si.com/nfl/2027-nfl-mock-draft-four-quarterbacks-selected-first-11-picks"
+  },
+  {
+   "key": "R",
+   "name": "Jordan Reid (ESPN)",
+   "date": "2026-11-18",
+   "url": "https://abc7news.com/post/2027-nfl-mock-draft-reids-midseason-first-round-predictions-32-picks/20050986/"
+  },
+  {
+   "key": "P",
+   "name": "Dalton Wasserman (PFF)",
+   "date": "2026-11-12",
+   "url": "https://www.pff.com/news/draft-2027-nfl-mock-draft-chargers-land-jeremiah-smith-dolphins-find-their-quarterback-in-drew-mestermaker"
+  }
+ ],
+ "picks": [
+  {
+   "pick": 1,
+   "team": "Dolphins",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/MIA.png",
+   "record": "1-12",
+   "proj_w": 1.8,
+   "playoff_pct": 0.0,
+   "needs": [
+    "QB"
+   ],
+   "need_note": "Needs a franchise quarterback.",
+   "fit": true,
+   "player": "Drew Mestemaker",
+   "pos": "QB",
+   "school": "Oklahoma State",
+   "school_logo": "logos/197.png",
+   "avg": 7.9,
+   "in_mocks": 6,
+   "best": 1,
+   "worst": 6,
+   "by_mock": {
+    "C": 6,
+    "Y": 1,
+    "B": 1,
+    "S": 2,
+    "R": 2,
+    "P": 3
+   },
+   "writeup": "A former high school punter who became the top-rated QB in the class. He threw for 3,926 yards with 34 touchdowns and 11 interceptions at Oklahoma State, and Mel Kiper ranks him the No. 2 player overall. He has declared for the draft.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": 52
+  },
+  {
+   "pick": 2,
+   "team": "Chargers",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/LAC.png",
+   "record": "2-12",
+   "proj_w": 2.9,
+   "playoff_pct": 0.0,
+   "needs": [
+    "WR",
+    "EDGE",
+    "CB"
+   ],
+   "need_note": "A receiver who can catch, and a top defensive player after losing Jesse Minter.",
+   "fit": true,
+   "player": "Jeremiah Smith",
+   "pos": "WR",
+   "school": "Ohio State",
+   "school_logo": "logos/194.png",
+   "avg": 1.3,
+   "in_mocks": 7,
+   "best": 1,
+   "worst": 2,
+   "by_mock": {
+    "W": 1,
+    "C": 1,
+    "Y": 2,
+    "B": 2,
+    "S": 1,
+    "R": 1,
+    "P": 1
+   },
+   "writeup": "The best prospect in the class on most boards: 257 catches, 4,130 yards and 47 touchdowns in three seasons at Ohio State. He has rare size and speed, and ESPN's Jordan Reid compares him to Julio Jones.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": 30
+  },
+  {
+   "pick": 3,
+   "team": "Titans",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/TEN.png",
+   "record": "2-11",
+   "proj_w": 3.5,
+   "playoff_pct": 0.0,
+   "needs": [],
+   "need_note": "No clear need listed; out of the QB race with Cam Ward playing better.",
+   "fit": false,
+   "player": "Colin Simmons",
+   "pos": "EDGE",
+   "school": "Texas",
+   "school_logo": "logos/251.png",
+   "avg": 3.1,
+   "in_mocks": 7,
+   "best": 2,
+   "worst": 5,
+   "by_mock": {
+    "W": 2,
+    "C": 3,
+    "Y": 3,
+    "B": 4,
+    "S": 5,
+    "R": 3,
+    "P": 2
+   },
+   "writeup": "An explosive edge rusher who never takes a play off. The main question is whether he can add weight to hold up against NFL tackles.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 4,
+   "team": "Falcons",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/ATL.png",
+   "record": "3-10",
+   "proj_w": 4.5,
+   "playoff_pct": 0.0,
+   "needs": [
+    "WR",
+    "QB"
+   ],
+   "need_note": "Nothing at receiver outside Drake London; QB is a possibility.",
+   "fit": true,
+   "player": "Charlie Becker",
+   "pos": "WR",
+   "school": "Indiana",
+   "school_logo": "logos/84.png",
+   "avg": 6.7,
+   "in_mocks": 7,
+   "best": 3,
+   "worst": 13,
+   "by_mock": {
+    "W": 7,
+    "C": 7,
+    "Y": 13,
+    "B": 6,
+    "S": 3,
+    "R": 4,
+    "P": 7
+   },
+   "writeup": "A big-play receiver who wins deep and is one of the safer receivers in the class. Route running is the part of his game that still needs work.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 5,
+   "team": "Eagles",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/PHI.png",
+   "record": "4-9",
+   "proj_w": 4.7,
+   "playoff_pct": 0.0,
+   "needs": [
+    "OT"
+   ],
+   "need_note": "Need a successor to the retired Lane Johnson.",
+   "fit": true,
+   "player": "Jordan Seaton",
+   "pos": "OT",
+   "school": "LSU",
+   "school_logo": "logos/99.png",
+   "avg": 8.4,
+   "in_mocks": 7,
+   "best": 6,
+   "worst": 11,
+   "by_mock": {
+    "W": 9,
+    "C": 8,
+    "Y": 6,
+    "B": 8,
+    "S": 10,
+    "R": 7,
+    "P": 11
+   },
+   "writeup": "An athletic left tackle who has allowed very little pressure since moving from Colorado to LSU (seven pressures on 835 snaps in 2026). Some team sources rank him the top tackle; his run blocking needs to get stronger.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 6,
+   "team": "Saints",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/NO.png",
+   "record": "3-10",
+   "proj_w": 4.7,
+   "playoff_pct": 0.0,
+   "needs": [
+    "EDGE",
+    "CB"
+   ],
+   "need_note": "Little pass rush, and corner depth beyond Kool-Aid McKinstry.",
+   "fit": true,
+   "player": "Leonard Moore",
+   "pos": "CB",
+   "school": "Notre Dame",
+   "school_logo": "logos/87.png",
+   "avg": 4,
+   "in_mocks": 7,
+   "best": 2,
+   "worst": 6,
+   "by_mock": {
+    "W": 5,
+    "C": 2,
+    "Y": 4,
+    "B": 3,
+    "S": 4,
+    "R": 6,
+    "P": 4
+   },
+   "writeup": "A big, fast cornerback who goes in the top five of most mocks. Injuries are the one worry.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 7,
+   "team": "Cardinals",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/ARI.png",
+   "record": "4-9",
+   "proj_w": 5.2,
+   "playoff_pct": 0.0,
+   "needs": [
+    "QB",
+    "CB",
+    "EDGE"
+   ],
+   "need_note": "Quarterback is the biggest need, plus corner and edge.",
+   "fit": true,
+   "player": "Dylan Stewart",
+   "pos": "EDGE",
+   "school": "South Carolina",
+   "school_logo": "logos/2579.png",
+   "avg": 8.1,
+   "in_mocks": 7,
+   "best": 5,
+   "worst": 17,
+   "by_mock": {
+    "W": 8,
+    "C": 17,
+    "Y": 8,
+    "B": 5,
+    "S": 9,
+    "R": 5,
+    "P": 5
+   },
+   "writeup": "Was very productive early in his South Carolina career and has a high ceiling as a pass rusher.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 8,
+   "team": "Jets",
+   "via": "Colts",
+   "deal": "Sauce Gardner trade",
+   "team_logo": "logos/nfl/NYJ.png",
+   "record": "4-9",
+   "proj_w": 5.4,
+   "playoff_pct": 0.1,
+   "needs": [
+    "QB"
+   ],
+   "need_note": "Franchise QB, a corner to replace Sauce Gardner, and D-line help to replace Quinnen Williams.",
+   "fit": true,
+   "player": "C.J. Carr",
+   "pos": "QB",
+   "school": "Notre Dame",
+   "school_logo": "logos/87.png",
+   "avg": 10.4,
+   "in_mocks": 6,
+   "best": 3,
+   "worst": 8,
+   "by_mock": {
+    "W": 3,
+    "C": 5,
+    "Y": 5,
+    "S": 6,
+    "R": 8,
+    "P": 6
+   },
+   "writeup": "An accurate passer who throws with anticipation and has a good arm and enough mobility. Six of the seven mocks take him between No. 3 and No. 8.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": 8
+  },
+  {
+   "pick": 9,
+   "team": "Jets",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/NYJ.png",
+   "record": "4-9",
+   "proj_w": 5.6,
+   "playoff_pct": 0.1,
+   "needs": [
+    "CB"
+   ],
+   "need_note": "Franchise QB, a corner to replace Sauce Gardner, and D-line help to replace Quinnen Williams.",
+   "fit": true,
+   "player": "Ellis Robinson",
+   "pos": "CB",
+   "school": "Georgia",
+   "school_logo": "logos/61.png",
+   "avg": 12.9,
+   "in_mocks": 7,
+   "best": 6,
+   "worst": 22,
+   "by_mock": {
+    "W": 6,
+    "C": 9,
+    "Y": 16,
+    "B": 9,
+    "S": 22,
+    "R": 14,
+    "P": 14
+   },
+   "writeup": "A long cornerback who covers well but needs to add strength and weight.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 10,
+   "team": "Ravens",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/BAL.png",
+   "record": "4-9",
+   "proj_w": 5.8,
+   "playoff_pct": 0.1,
+   "needs": [
+    "CB"
+   ],
+   "need_note": "Corners haven't played well.",
+   "fit": true,
+   "player": "Ashton Hampton",
+   "pos": "CB",
+   "school": "Clemson",
+   "school_logo": "logos/228.png",
+   "avg": 16.9,
+   "in_mocks": 6,
+   "best": 7,
+   "worst": 19,
+   "by_mock": {
+    "C": 19,
+    "Y": 11,
+    "B": 7,
+    "S": 14,
+    "R": 10,
+    "P": 17
+   },
+   "writeup": "A Clemson corner ranked fourth at his position by WalterFootball. Mocks have him as early as No. 7 and as late as No. 19.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 11,
+   "team": "Raiders",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/LV.png",
+   "record": "5-8",
+   "proj_w": 6.4,
+   "playoff_pct": 0.1,
+   "needs": [
+    "WR"
+   ],
+   "need_note": "Didn't upgrade receiver in the 2026 draft.",
+   "fit": true,
+   "player": "Jackson Harris",
+   "pos": "WR",
+   "school": "LSU",
+   "school_logo": "logos/99.png",
+   "avg": 21.1,
+   "in_mocks": 6,
+   "best": 12,
+   "worst": 29,
+   "by_mock": {
+    "W": 24,
+    "C": 15,
+    "Y": 15,
+    "B": 13,
+    "S": 29,
+    "R": 12
+   },
+   "writeup": "A dynamic receiver who gets open easily. Mocks have him between No. 12 and No. 29.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 12,
+   "team": "Jets",
+   "via": "Cowboys",
+   "deal": "Quinnen Williams trade",
+   "team_logo": "logos/nfl/NYJ.png",
+   "record": "5-8",
+   "proj_w": 7.0,
+   "playoff_pct": 3.6,
+   "needs": [
+    "DT",
+    "S",
+    "CB"
+   ],
+   "need_note": "Franchise QB, a corner to replace Sauce Gardner, and D-line help to replace Quinnen Williams.",
+   "fit": true,
+   "player": "Xavier Gilliam",
+   "pos": "DT",
+   "school": "Tennessee",
+   "school_logo": "logos/2633.png",
+   "avg": 11.3,
+   "in_mocks": 7,
+   "best": 4,
+   "worst": 15,
+   "by_mock": {
+    "W": 13,
+    "C": 4,
+    "Y": 14,
+    "B": 12,
+    "S": 8,
+    "R": 15,
+    "P": 13
+   },
+   "writeup": "A dominant interior lineman who played as a redshirt sophomore and is WalterFootball's top-ranked defensive tackle.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 13,
+   "team": "Buccaneers",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/TB.png",
+   "record": "5-8",
+   "proj_w": 7.5,
+   "playoff_pct": 9.7,
+   "needs": [
+    "LB"
+   ],
+   "need_note": "Need a long-term answer in the middle of the defense after Lavonte David retired.",
+   "fit": true,
+   "player": "Chris Cole",
+   "pos": "LB",
+   "school": "Georgia",
+   "school_logo": "logos/61.png",
+   "avg": 16.4,
+   "in_mocks": 6,
+   "best": 8,
+   "worst": 19,
+   "by_mock": {
+    "C": 11,
+    "Y": 9,
+    "B": 17,
+    "S": 19,
+    "R": 11,
+    "P": 8
+   },
+   "writeup": "WalterFootball's top inside linebacker. Field Yates sees him as a defensive cornerstone, and mocks have him between No. 8 and No. 19.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 14,
+   "team": "Texans",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/HOU.png",
+   "record": "5-8",
+   "proj_w": 7.6,
+   "playoff_pct": 1.1,
+   "needs": [
+    "DT",
+    "S",
+    "CB"
+   ],
+   "need_note": "Interior D-line or the back end of the defense.",
+   "fit": true,
+   "player": "Will Echoles",
+   "pos": "DT",
+   "school": "Ole Miss",
+   "school_logo": "logos/145.png",
+   "avg": 21.6,
+   "in_mocks": 6,
+   "best": 10,
+   "worst": 30,
+   "by_mock": {
+    "W": 30,
+    "Y": 26,
+    "B": 10,
+    "S": 12,
+    "R": 21,
+    "P": 12
+   },
+   "writeup": "A nose tackle with a good mix of quickness, athleticism and strength. Mocks range from No. 10 to the late first round.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 15,
+   "team": "Commanders",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/WAS.png",
+   "record": "6-6-1",
+   "proj_w": 8.3,
+   "playoff_pct": 32.0,
+   "needs": [
+    "EDGE",
+    "CB",
+    "S"
+   ],
+   "need_note": "More pressure on the quarterback, and help against the pass.",
+   "fit": true,
+   "player": "Boubacar Traore",
+   "pos": "EDGE",
+   "school": "Notre Dame",
+   "school_logo": "logos/87.png",
+   "avg": 25.3,
+   "in_mocks": 5,
+   "best": 14,
+   "worst": 25,
+   "by_mock": {
+    "W": 25,
+    "Y": 21,
+    "B": 14,
+    "S": 17,
+    "R": 20
+   },
+   "writeup": "A talented edge rusher from Notre Dame who needs to add bulk. Five of the seven mocks take him, between No. 14 and No. 25.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 16,
+   "team": "Browns",
+   "via": "Rams",
+   "deal": "Myles Garrett trade (June 2026); Browns also get the Rams' 2028 2nd and 2029 3rd",
+   "team_logo": "logos/nfl/CLE.png",
+   "record": "7-6",
+   "proj_w": 8.9,
+   "playoff_pct": 12.6,
+   "needs": [
+    "EDGE"
+   ],
+   "need_note": "Edge rush next to Jared Verse, and blocking help.",
+   "fit": false,
+   "player": "Darian Mensah",
+   "pos": "QB",
+   "school": "Miami",
+   "school_logo": "logos/2390.png",
+   "avg": 16.4,
+   "in_mocks": 7,
+   "best": 4,
+   "worst": 29,
+   "by_mock": {
+    "W": 4,
+    "C": 10,
+    "Y": 7,
+    "B": 28,
+    "S": 11,
+    "R": 29,
+    "P": 26
+   },
+   "writeup": "A very accurate passer with good feel in the pocket but limited athleticism. Projected as a first-round pick, though mocks range from No. 4 to No. 29.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 17,
+   "team": "Patriots",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/NE.png",
+   "record": "7-6",
+   "proj_w": 9.0,
+   "playoff_pct": 53.6,
+   "needs": [
+    "TE"
+   ],
+   "need_note": "Another weapon for Drake Maye.",
+   "fit": true,
+   "player": "Jamari Johnson",
+   "pos": "TE",
+   "school": "Oregon",
+   "school_logo": "logos/2483.png",
+   "avg": 26,
+   "in_mocks": 6,
+   "best": 15,
+   "worst": 29,
+   "by_mock": {
+    "W": 28,
+    "C": 18,
+    "B": 15,
+    "S": 28,
+    "R": 24,
+    "P": 29
+   },
+   "writeup": "An athletic tight end who fits teams that use multiple tight ends. Mocks have him from the middle to the late first round.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 18,
+   "team": "Cowboys",
+   "via": "Packers",
+   "deal": "Micah Parsons trade",
+   "team_logo": "logos/nfl/DAL.png",
+   "record": "7-6",
+   "proj_w": 9.3,
+   "playoff_pct": 17.6,
+   "needs": [
+    "CB"
+   ],
+   "need_note": "Poor cornerback play.",
+   "fit": true,
+   "player": "Kelley Jones",
+   "pos": "CB",
+   "school": "Mississippi State",
+   "school_logo": "logos/344.png",
+   "avg": 25.7,
+   "in_mocks": 6,
+   "best": 16,
+   "worst": 30,
+   "by_mock": {
+    "C": 16,
+    "Y": 20,
+    "B": 19,
+    "S": 30,
+    "R": 28,
+    "P": 27
+   },
+   "writeup": "A Mississippi State corner that WalterFootball projects as a first-rounder. Most mocks have him between No. 16 and No. 30.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 19,
+   "team": "Browns",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/CLE.png",
+   "record": "8-5",
+   "proj_w": 9.7,
+   "playoff_pct": 68.8,
+   "needs": [
+    "OT"
+   ],
+   "need_note": "Edge rush next to Jared Verse, and blocking help.",
+   "fit": true,
+   "player": "Zereoue Williams",
+   "pos": "OT",
+   "school": "Utah",
+   "school_logo": "logos/254.png",
+   "avg": 21.9,
+   "in_mocks": 6,
+   "best": 9,
+   "worst": 25,
+   "by_mock": {
+    "W": 21,
+    "C": 21,
+    "Y": 25,
+    "S": 13,
+    "R": 9,
+    "P": 24
+   },
+   "writeup": "A tall, long tackle who moves well. WalterFootball's position rankings call him a Round 3-4 player, but six of the seven mocks put him in Round 1.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 20,
+   "team": "Giants",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/NYG.png",
+   "record": "7-5-1",
+   "proj_w": 9.3,
+   "playoff_pct": 64.9,
+   "needs": [
+    "RB"
+   ],
+   "need_note": "A feature back, with Cam Skattebo as No. 2.",
+   "fit": true,
+   "player": "Jadan Baugh",
+   "pos": "RB",
+   "school": "Florida",
+   "school_logo": "logos/57.png",
+   "avg": 27.9,
+   "in_mocks": 5,
+   "best": 20,
+   "worst": 26,
+   "by_mock": {
+    "W": 20,
+    "C": 20,
+    "Y": 24,
+    "B": 25,
+    "R": 26
+   },
+   "writeup": "The top running back in the class. He's strong after contact and could be a feature back right away.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 21,
+   "team": "Steelers",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/PIT.png",
+   "record": "8-5",
+   "proj_w": 10.2,
+   "playoff_pct": 78.6,
+   "needs": [
+    "QB"
+   ],
+   "need_note": "A potential franchise quarterback.",
+   "fit": true,
+   "player": "Austin Simmons",
+   "pos": "QB",
+   "school": "Missouri",
+   "school_logo": "logos/142.png",
+   "avg": 28.4,
+   "in_mocks": 3,
+   "best": 7,
+   "worst": 22,
+   "by_mock": {
+    "C": 22,
+    "Y": 10,
+    "S": 7
+   },
+   "writeup": "A Missouri QB who rose during the season and is on Kiper's list of the top five QBs. Mocks that take him have him at No. 7, No. 10 or No. 22.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": 7
+  },
+  {
+   "pick": 22,
+   "team": "Panthers",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/CAR.png",
+   "record": "7-6",
+   "proj_w": 8.9,
+   "playoff_pct": 90.6,
+   "needs": [
+    "CB"
+   ],
+   "need_note": "Corner help alongside Jaycee Horn.",
+   "fit": false,
+   "player": "Nick Marsh",
+   "pos": "WR",
+   "school": "Indiana",
+   "school_logo": "logos/84.png",
+   "avg": 22.3,
+   "in_mocks": 7,
+   "best": 10,
+   "worst": 32,
+   "by_mock": {
+    "W": 10,
+    "C": 14,
+    "Y": 32,
+    "B": 20,
+    "S": 32,
+    "R": 16,
+    "P": 32
+   },
+   "writeup": "A big, fast receiver who moved from Michigan State to Indiana. Drops and route running are the concerns.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 23,
+   "team": "Lions",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/DET.png",
+   "record": "10-3",
+   "proj_w": 12.0,
+   "playoff_pct": 94.2,
+   "needs": [
+    "IOL"
+   ],
+   "need_note": "Interior line help, and an eventual Frank Ragnow replacement.",
+   "fit": true,
+   "player": "Greg Johnson",
+   "pos": "IOL",
+   "school": "Minnesota",
+   "school_logo": "logos/135.png",
+   "avg": 26.9,
+   "in_mocks": 5,
+   "best": 15,
+   "worst": 31,
+   "by_mock": {
+    "C": 27,
+    "Y": 31,
+    "S": 16,
+    "R": 19,
+    "P": 15
+   },
+   "writeup": "WalterFootball's top interior lineman; he can play guard or center. Projected in Rounds 1-2.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 24,
+   "team": "Vikings",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/MIN.png",
+   "record": "10-3",
+   "proj_w": 12.4,
+   "playoff_pct": 99.6,
+   "needs": [
+    "S"
+   ],
+   "need_note": "A replacement for Harrison Smith.",
+   "fit": true,
+   "player": "K.J. Bolden",
+   "pos": "S",
+   "school": "Georgia",
+   "school_logo": "logos/61.png",
+   "avg": 29.9,
+   "in_mocks": 5,
+   "best": 20,
+   "worst": 32,
+   "by_mock": {
+    "C": 32,
+    "Y": 27,
+    "S": 25,
+    "R": 25,
+    "P": 20
+   },
+   "writeup": "WalterFootball's top safety, projected in Rounds 1-2. Mocks have him in the back half of the first round.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 25,
+   "team": "Bengals",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/CIN.png",
+   "record": "9-4",
+   "proj_w": 11.8,
+   "playoff_pct": 98.4,
+   "needs": [
+    "CB"
+   ],
+   "need_note": "Better coverage, plus punt-return help.",
+   "fit": false,
+   "player": "Reed Harris",
+   "pos": "WR",
+   "school": "Arizona State",
+   "school_logo": "logos/9.png",
+   "avg": 27.9,
+   "in_mocks": 4,
+   "best": 13,
+   "worst": 23,
+   "by_mock": {
+    "C": 13,
+    "B": 21,
+    "S": 18,
+    "R": 23
+   },
+   "writeup": "A riser after a big 2026: clutch catches, red-zone scores and yards after the catch. WalterFootball says he could go in the top 20.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 26,
+   "team": "Seahawks",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/SEA.png",
+   "record": "8-5",
+   "proj_w": 10.8,
+   "playoff_pct": 75.5,
+   "needs": [
+    "EDGE"
+   ],
+   "need_note": "Young edge-rush talent.",
+   "fit": true,
+   "player": "Yhonzae Pierre",
+   "pos": "EDGE",
+   "school": "Alabama",
+   "school_logo": "logos/333.png",
+   "avg": 30.3,
+   "in_mocks": 5,
+   "best": 14,
+   "worst": 31,
+   "by_mock": {
+    "W": 14,
+    "C": 31,
+    "B": 29,
+    "S": 27,
+    "R": 31
+   },
+   "writeup": "A fast, physical edge rusher. Mocks have him from No. 14 to the end of Round 1.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 27,
+   "team": "Eagles",
+   "via": "Jaguars",
+   "deal": "Jordan Davis trade (Nov 2026); Eagles also get the Jaguars' 2029 2nd",
+   "team_logo": "logos/nfl/PHI.png",
+   "record": "9-4",
+   "proj_w": 11.6,
+   "playoff_pct": 99.8,
+   "needs": [
+    "DT"
+   ],
+   "need_note": "Need a successor to the retired Lane Johnson.",
+   "fit": true,
+   "player": "A.J. Holmes Jr.",
+   "pos": "DT",
+   "school": "Texas Tech",
+   "school_logo": "logos/2641.png",
+   "avg": 29.6,
+   "in_mocks": 4,
+   "best": 18,
+   "worst": 26,
+   "by_mock": {
+    "C": 26,
+    "Y": 18,
+    "S": 21,
+    "R": 22
+   },
+   "writeup": "A Texas Tech defensive tackle who can return to school (he's eligible for 2028). Team sources see him as more of a second-rounder or late first.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 28,
+   "team": "Broncos",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/DEN.png",
+   "record": "10-3",
+   "proj_w": 12.7,
+   "playoff_pct": 99.9,
+   "needs": [
+    "OT"
+   ],
+   "need_note": "Young tackles behind aging Garett Bolles and Mike McGlinchey.",
+   "fit": true,
+   "player": "Trevor Lauck",
+   "pos": "OT",
+   "school": "Iowa",
+   "school_logo": "logos/2294.png",
+   "avg": 28.9,
+   "in_mocks": 4,
+   "best": 12,
+   "worst": 31,
+   "by_mock": {
+    "Y": 12,
+    "S": 26,
+    "R": 13,
+    "P": 31
+   },
+   "writeup": "An Iowa tackle who can also play guard. He's eligible for 2028, so he could return to school.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 29,
+   "team": "Titans",
+   "via": "Bears",
+   "deal": "Jeffery Simmons trade (Oct 2026); Titans also get the Bears' 2028 1st and 2027 4th",
+   "team_logo": "logos/nfl/TEN.png",
+   "record": "11-2",
+   "proj_w": 13.2,
+   "playoff_pct": 99.7,
+   "needs": [
+    "TE"
+   ],
+   "need_note": "No clear need listed; out of the QB race with Cam Ward playing better.",
+   "fit": true,
+   "player": "Trey'Dez Green",
+   "pos": "TE",
+   "school": "LSU",
+   "school_logo": "logos/99.png",
+   "avg": 32.4,
+   "in_mocks": 3,
+   "best": 11,
+   "worst": 30,
+   "by_mock": {
+    "W": 11,
+    "C": 30,
+    "B": 26
+   },
+   "writeup": "An athletic, fast tight end who creates mismatches. The top tight end on WalterFootball's board.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 30,
+   "team": "Chiefs",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/KC.png",
+   "record": "9-4",
+   "proj_w": 12.0,
+   "playoff_pct": 99.6,
+   "needs": [
+    "WR"
+   ],
+   "need_note": "A big receiver for size mismatches.",
+   "fit": true,
+   "player": "K.J. Duff",
+   "pos": "WR",
+   "school": "Rutgers",
+   "school_logo": "logos/164.png",
+   "avg": 30.9,
+   "in_mocks": 4,
+   "best": 15,
+   "worst": 30,
+   "by_mock": {
+    "C": 24,
+    "B": 27,
+    "S": 15,
+    "R": 30
+   },
+   "writeup": "A big Rutgers receiver who creates size mismatches. Ranked No. 13 on Charlie Campbell's big board.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 31,
+   "team": "Bills",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/BUF.png",
+   "record": "11-2",
+   "proj_w": 13.9,
+   "playoff_pct": 100.0,
+   "needs": [
+    "EDGE"
+   ],
+   "need_note": "Edge-rush youth; Bradley Chubb is a stopgap.",
+   "fit": false,
+   "player": "Dante Moore",
+   "pos": "QB",
+   "school": "Oregon",
+   "school_logo": "logos/2483.png",
+   "avg": 31.4,
+   "in_mocks": 3,
+   "best": 18,
+   "worst": 24,
+   "by_mock": {
+    "B": 18,
+    "S": 24,
+    "P": 18
+   },
+   "writeup": "Would likely have been a top-two pick in 2026 but returned to Oregon. Three mocks still take him in Round 1, between No. 18 and No. 24.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  },
+  {
+   "pick": 32,
+   "team": "49ers",
+   "via": "",
+   "deal": "",
+   "team_logo": "logos/nfl/SF.png",
+   "record": "13-1",
+   "proj_w": 15.4,
+   "playoff_pct": 100.0,
+   "needs": [
+    "S"
+   ],
+   "need_note": "Young safety talent.",
+   "fit": false,
+   "player": "Emmanuel Oyebadejo",
+   "pos": "DT",
+   "school": "Florida",
+   "school_logo": "logos/57.png",
+   "avg": 31.7,
+   "in_mocks": 3,
+   "best": 12,
+   "worst": 28,
+   "by_mock": {
+    "W": 22,
+    "C": 12,
+    "Y": 28
+   },
+   "writeup": "A raw Florida nose tackle with little football experience but a lot of upside. Projected in Rounds 1-2.",
+   "writeup_date": "2026-12-18",
+   "kalshi_no1": null
+  }
+ ],
+ "board": [
+  {
+   "rank": 1,
+   "player": "Jeremiah Smith",
+   "pos": "WR",
+   "school": "Ohio State",
+   "avg": 1.3,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 1,
+    "C": 1,
+    "Y": 2,
+    "B": 2,
+    "S": 1,
+    "R": 1,
+    "P": 1
+   }
+  },
+  {
+   "rank": 2,
+   "player": "Colin Simmons",
+   "pos": "EDGE",
+   "school": "Texas",
+   "avg": 3.1,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 2,
+    "C": 3,
+    "Y": 3,
+    "B": 4,
+    "S": 5,
+    "R": 3,
+    "P": 2
+   }
+  },
+  {
+   "rank": 3,
+   "player": "Leonard Moore",
+   "pos": "CB",
+   "school": "Notre Dame",
+   "avg": 4,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 5,
+    "C": 2,
+    "Y": 4,
+    "B": 3,
+    "S": 4,
+    "R": 6,
+    "P": 4
+   }
+  },
+  {
+   "rank": 4,
+   "player": "Charlie Becker",
+   "pos": "WR",
+   "school": "Indiana",
+   "avg": 6.7,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 7,
+    "C": 7,
+    "Y": 13,
+    "B": 6,
+    "S": 3,
+    "R": 4,
+    "P": 7
+   }
+  },
+  {
+   "rank": 5,
+   "player": "Drew Mestemaker",
+   "pos": "QB",
+   "school": "Oklahoma State",
+   "avg": 7.9,
+   "in_mocks": 6,
+   "by_mock": {
+    "C": 6,
+    "Y": 1,
+    "B": 1,
+    "S": 2,
+    "R": 2,
+    "P": 3
+   }
+  },
+  {
+   "rank": 6,
+   "player": "Dylan Stewart",
+   "pos": "EDGE",
+   "school": "South Carolina",
+   "avg": 8.1,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 8,
+    "C": 17,
+    "Y": 8,
+    "B": 5,
+    "S": 9,
+    "R": 5,
+    "P": 5
+   }
+  },
+  {
+   "rank": 7,
+   "player": "Jordan Seaton",
+   "pos": "OT",
+   "school": "LSU",
+   "avg": 8.4,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 9,
+    "C": 8,
+    "Y": 6,
+    "B": 8,
+    "S": 10,
+    "R": 7,
+    "P": 11
+   }
+  },
+  {
+   "rank": 8,
+   "player": "C.J. Carr",
+   "pos": "QB",
+   "school": "Notre Dame",
+   "avg": 10.4,
+   "in_mocks": 6,
+   "by_mock": {
+    "W": 3,
+    "C": 5,
+    "Y": 5,
+    "S": 6,
+    "R": 8,
+    "P": 6
+   }
+  },
+  {
+   "rank": 9,
+   "player": "Xavier Gilliam",
+   "pos": "DT",
+   "school": "Tennessee",
+   "avg": 11.3,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 13,
+    "C": 4,
+    "Y": 14,
+    "B": 12,
+    "S": 8,
+    "R": 15,
+    "P": 13
+   }
+  },
+  {
+   "rank": 10,
+   "player": "Ellis Robinson",
+   "pos": "CB",
+   "school": "Georgia",
+   "avg": 12.9,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 6,
+    "C": 9,
+    "Y": 16,
+    "B": 9,
+    "S": 22,
+    "R": 14,
+    "P": 14
+   }
+  },
+  {
+   "rank": 11,
+   "player": "Darian Mensah",
+   "pos": "QB",
+   "school": "Miami",
+   "avg": 16.4,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 4,
+    "C": 10,
+    "Y": 7,
+    "B": 28,
+    "S": 11,
+    "R": 29,
+    "P": 26
+   }
+  },
+  {
+   "rank": 12,
+   "player": "Chris Cole",
+   "pos": "LB",
+   "school": "Georgia",
+   "avg": 16.4,
+   "in_mocks": 6,
+   "by_mock": {
+    "C": 11,
+    "Y": 9,
+    "B": 17,
+    "S": 19,
+    "R": 11,
+    "P": 8
+   }
+  },
+  {
+   "rank": 13,
+   "player": "Ashton Hampton",
+   "pos": "CB",
+   "school": "Clemson",
+   "avg": 16.9,
+   "in_mocks": 6,
+   "by_mock": {
+    "C": 19,
+    "Y": 11,
+    "B": 7,
+    "S": 14,
+    "R": 10,
+    "P": 17
+   }
+  },
+  {
+   "rank": 14,
+   "player": "Jackson Harris",
+   "pos": "WR",
+   "school": "LSU",
+   "avg": 21.1,
+   "in_mocks": 6,
+   "by_mock": {
+    "W": 24,
+    "C": 15,
+    "Y": 15,
+    "B": 13,
+    "S": 29,
+    "R": 12
+   }
+  },
+  {
+   "rank": 15,
+   "player": "Will Echoles",
+   "pos": "DT",
+   "school": "Ole Miss",
+   "avg": 21.6,
+   "in_mocks": 6,
+   "by_mock": {
+    "W": 30,
+    "Y": 26,
+    "B": 10,
+    "S": 12,
+    "R": 21,
+    "P": 12
+   }
+  },
+  {
+   "rank": 16,
+   "player": "Zereoue Williams",
+   "pos": "OT",
+   "school": "Utah",
+   "avg": 21.9,
+   "in_mocks": 6,
+   "by_mock": {
+    "W": 21,
+    "C": 21,
+    "Y": 25,
+    "S": 13,
+    "R": 9,
+    "P": 24
+   }
+  },
+  {
+   "rank": 17,
+   "player": "Nick Marsh",
+   "pos": "WR",
+   "school": "Indiana",
+   "avg": 22.3,
+   "in_mocks": 7,
+   "by_mock": {
+    "W": 10,
+    "C": 14,
+    "Y": 32,
+    "B": 20,
+    "S": 32,
+    "R": 16,
+    "P": 32
+   }
+  },
+  {
+   "rank": 18,
+   "player": "Boubacar Traore",
+   "pos": "EDGE",
+   "school": "Notre Dame",
+   "avg": 25.3,
+   "in_mocks": 5,
+   "by_mock": {
+    "W": 25,
+    "Y": 21,
+    "B": 14,
+    "S": 17,
+    "R": 20
+   }
+  },
+  {
+   "rank": 19,
+   "player": "Kelley Jones",
+   "pos": "CB",
+   "school": "Mississippi State",
+   "avg": 25.7,
+   "in_mocks": 6,
+   "by_mock": {
+    "C": 16,
+    "Y": 20,
+    "B": 19,
+    "S": 30,
+    "R": 28,
+    "P": 27
+   }
+  },
+  {
+   "rank": 20,
+   "player": "Jamari Johnson",
+   "pos": "TE",
+   "school": "Oregon",
+   "avg": 26,
+   "in_mocks": 6,
+   "by_mock": {
+    "W": 28,
+    "C": 18,
+    "B": 15,
+    "S": 28,
+    "R": 24,
+    "P": 29
+   }
+  },
+  {
+   "rank": 21,
+   "player": "Greg Johnson",
+   "pos": "IOL",
+   "school": "Minnesota",
+   "avg": 26.9,
+   "in_mocks": 5,
+   "by_mock": {
+    "C": 27,
+    "Y": 31,
+    "S": 16,
+    "R": 19,
+    "P": 15
+   }
+  },
+  {
+   "rank": 22,
+   "player": "Jadan Baugh",
+   "pos": "RB",
+   "school": "Florida",
+   "avg": 27.9,
+   "in_mocks": 5,
+   "by_mock": {
+    "W": 20,
+    "C": 20,
+    "Y": 24,
+    "B": 25,
+    "R": 26
+   }
+  },
+  {
+   "rank": 23,
+   "player": "Reed Harris",
+   "pos": "WR",
+   "school": "Arizona State",
+   "avg": 27.9,
+   "in_mocks": 4,
+   "by_mock": {
+    "C": 13,
+    "B": 21,
+    "S": 18,
+    "R": 23
+   }
+  },
+  {
+   "rank": 24,
+   "player": "Austin Simmons",
+   "pos": "QB",
+   "school": "Missouri",
+   "avg": 28.4,
+   "in_mocks": 3,
+   "by_mock": {
+    "C": 22,
+    "Y": 10,
+    "S": 7
+   }
+  },
+  {
+   "rank": 25,
+   "player": "Trevor Lauck",
+   "pos": "OT",
+   "school": "Iowa",
+   "avg": 28.9,
+   "in_mocks": 4,
+   "by_mock": {
+    "Y": 12,
+    "S": 26,
+    "R": 13,
+    "P": 31
+   }
+  },
+  {
+   "rank": 26,
+   "player": "A.J. Holmes Jr.",
+   "pos": "DT",
+   "school": "Texas Tech",
+   "avg": 29.6,
+   "in_mocks": 4,
+   "by_mock": {
+    "C": 26,
+    "Y": 18,
+    "S": 21,
+    "R": 22
+   }
+  },
+  {
+   "rank": 27,
+   "player": "K.J. Bolden",
+   "pos": "S",
+   "school": "Georgia",
+   "avg": 29.9,
+   "in_mocks": 5,
+   "by_mock": {
+    "C": 32,
+    "Y": 27,
+    "S": 25,
+    "R": 25,
+    "P": 20
+   }
+  },
+  {
+   "rank": 28,
+   "player": "Yhonzae Pierre",
+   "pos": "EDGE",
+   "school": "Alabama",
+   "avg": 30.3,
+   "in_mocks": 5,
+   "by_mock": {
+    "W": 14,
+    "C": 31,
+    "B": 29,
+    "S": 27,
+    "R": 31
+   }
+  },
+  {
+   "rank": 29,
+   "player": "K.J. Duff",
+   "pos": "WR",
+   "school": "Rutgers",
+   "avg": 30.9,
+   "in_mocks": 4,
+   "by_mock": {
+    "C": 24,
+    "B": 27,
+    "S": 15,
+    "R": 30
+   }
+  },
+  {
+   "rank": 30,
+   "player": "Dante Moore",
+   "pos": "QB",
+   "school": "Oregon",
+   "avg": 31.4,
+   "in_mocks": 3,
+   "by_mock": {
+    "B": 18,
+    "S": 24,
+    "P": 18
+   }
+  },
+  {
+   "rank": 31,
+   "player": "Emmanuel Oyebadejo",
+   "pos": "DT",
+   "school": "Florida",
+   "avg": 31.7,
+   "in_mocks": 3,
+   "by_mock": {
+    "W": 22,
+    "C": 12,
+    "Y": 28
+   }
+  },
+  {
+   "rank": 32,
+   "player": "Arch Manning",
+   "pos": "QB",
+   "school": "Texas",
+   "avg": 32.1,
+   "in_mocks": 2,
+   "by_mock": {
+    "B": 16,
+    "P": 9
+   }
+  },
+  {
+   "rank": 33,
+   "player": "Trey'Dez Green",
+   "pos": "TE",
+   "school": "LSU",
+   "avg": 32.4,
+   "in_mocks": 3,
+   "by_mock": {
+    "W": 11,
+    "C": 30,
+    "B": 26
+   }
+  },
+  {
+   "rank": 34,
+   "player": "Kade Pieper",
+   "pos": "IOL",
+   "school": "Iowa",
+   "avg": 32.4,
+   "in_mocks": 3,
+   "by_mock": {
+    "Y": 17,
+    "S": 23,
+    "R": 27
+   }
+  },
+  {
+   "rank": 35,
+   "player": "Anthonie Knapp",
+   "pos": "IOL",
+   "school": "Notre Dame",
+   "avg": 33.1,
+   "in_mocks": 3,
+   "by_mock": {
+    "Y": 29,
+    "B": 11,
+    "R": 32
+   }
+  },
+  {
+   "rank": 36,
+   "player": "David Stone",
+   "pos": "DT",
+   "school": "Oklahoma",
+   "avg": 33.6,
+   "in_mocks": 3,
+   "by_mock": {
+    "Y": 30,
+    "B": 23,
+    "P": 22
+   }
+  },
+  {
+   "rank": 37,
+   "player": "Kyngstonn Viliamu-Asa",
+   "pos": "LB",
+   "school": "Notre Dame",
+   "avg": 34,
+   "in_mocks": 2,
+   "by_mock": {
+    "Y": 19,
+    "P": 19
+   }
+  },
+  {
+   "rank": 38,
+   "player": "Devan Thompkins",
+   "pos": "DT",
+   "school": "Alabama",
+   "avg": 34,
+   "in_mocks": 2,
+   "by_mock": {
+    "S": 20,
+    "R": 18
+   }
+  },
+  {
+   "rank": 39,
+   "player": "Trevor Goosby",
+   "pos": "OT",
+   "school": "Texas",
+   "avg": 34.1,
+   "in_mocks": 3,
+   "by_mock": {
+    "W": 29,
+    "C": 29,
+    "P": 21
+   }
+  },
+  {
+   "rank": 40,
+   "player": "Ty Benefield",
+   "pos": "S",
+   "school": "LSU",
+   "avg": 34.4,
+   "in_mocks": 3,
+   "by_mock": {
+    "C": 28,
+    "Y": 22,
+    "S": 31
+   }
+  },
+  {
+   "rank": 41,
+   "player": "Jelani McDonald",
+   "pos": "S",
+   "school": "Texas",
+   "avg": 35.3,
+   "in_mocks": 2,
+   "by_mock": {
+    "W": 16,
+    "B": 31
+   }
+  },
+  {
+   "rank": 42,
+   "player": "Cam Coleman",
+   "pos": "WR",
+   "school": "Texas",
+   "avg": 35.7,
+   "in_mocks": 1,
+   "by_mock": {
+    "P": 10
+   }
+  },
+  {
+   "rank": 43,
+   "player": "Ryan Coleman-Williams",
+   "pos": "WR",
+   "school": "Alabama",
+   "avg": 36,
+   "in_mocks": 1,
+   "by_mock": {
+    "W": 12
+   }
+  },
+  {
+   "rank": 44,
+   "player": "Lance Heard",
+   "pos": "OT",
+   "school": "Kentucky",
+   "avg": 36.3,
+   "in_mocks": 2,
+   "by_mock": {
+    "B": 24,
+    "P": 30
+   }
+  },
+  {
+   "rank": 45,
+   "player": "Luke Talich",
+   "pos": "S",
+   "school": "Notre Dame",
+   "avg": 36.4,
+   "in_mocks": 1,
+   "by_mock": {
+    "W": 15
+   }
+  },
+  {
+   "rank": 46,
+   "player": "A'Mauri Washington",
+   "pos": "DT",
+   "school": "Oregon",
+   "avg": 36.6,
+   "in_mocks": 1,
+   "by_mock": {
+    "P": 16
+   }
+  },
+  {
+   "rank": 47,
+   "player": "LaNorris Sellers",
+   "pos": "QB",
+   "school": "South Carolina",
+   "avg": 36.7,
+   "in_mocks": 1,
+   "by_mock": {
+    "R": 17
+   }
+  },
+  {
+   "rank": 48,
+   "player": "Zabien Brown",
+   "pos": "CB",
+   "school": "Alabama",
+   "avg": 37.4,
+   "in_mocks": 1,
+   "by_mock": {
+    "B": 22
+   }
+  },
+  {
+   "rank": 49,
+   "player": "Will Heldt",
+   "pos": "EDGE",
+   "school": "Clemson",
+   "avg": 37.6,
+   "in_mocks": 1,
+   "by_mock": {
+    "C": 23
+   }
+  },
+  {
+   "rank": 50,
+   "player": "Jordan Ross",
+   "pos": "EDGE",
+   "school": "LSU",
+   "avg": 37.6,
+   "in_mocks": 1,
+   "by_mock": {
+    "Y": 23
+   }
+  }
+ ],
+ "traded": [
+  {
+   "from": "Colts",
+   "to": "Jets",
+   "deal": "Sauce Gardner trade"
+  },
+  {
+   "from": "Cowboys",
+   "to": "Jets",
+   "deal": "Quinnen Williams trade"
+  },
+  {
+   "from": "Packers",
+   "to": "Cowboys",
+   "deal": "Micah Parsons trade"
+  },
+  {
+   "from": "Rams",
+   "to": "Browns",
+   "deal": "Myles Garrett trade (June 2026); Browns also get the Rams' 2028 2nd and 2029 3rd"
+  },
+  {
+   "from": "Bears",
+   "to": "Titans",
+   "deal": "Jeffery Simmons trade (Oct 2026); Titans also get the Bears' 2028 1st and 2027 4th"
+  },
+  {
+   "from": "Jaguars",
+   "to": "Eagles",
+   "deal": "Jordan Davis trade (Nov 2026); Eagles also get the Jaguars' 2029 2nd"
+  }
+ ],
+ "kalshi_no1": {
+  "date": "2026-12-19",
+  "prices": {
+   "austin simmons": 7,
+   "cj carr": 8,
+   "drew mestemaker": 52,
+   "jeremiah smith": 30
+  }
+ }
+}

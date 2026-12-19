@@ -1,0 +1,30 @@
+name: NFL Draft Kalshi prices (daily)
+# Aidan, Dec 18 2026: save NFL Draft odds every day (for the mock draft page and a later backtest), and pull past
+# drafts' Kalshi price history once. Writes draft-data/kalshi_log.csv and draft-data/kalshi_history.csv.
+on:
+  schedule:
+    - cron: '23 14 * * *'   # 9:23 AM ET (EST)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/draft_kalshi.py', '.github/workflows/draft-kalshi.yml']
+permissions:
+  contents: write
+concurrency:
+  group: draft-kalshi
+  cancel-in-progress: false
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/draft_kalshi.py
+      - name: Commit
+        run: |
+          git config user.name "draft-bot"; git config user.email "actions@users.noreply.github.com"
+          git add draft-data/kalshi_log.csv $(ls draft-data/kalshi_history.csv 2>/dev/null)
+          git diff --cached --quiet && exit 0
+          git commit -qm "NFL Draft Kalshi prices $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          exit 1

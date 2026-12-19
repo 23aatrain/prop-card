@@ -1,0 +1,67 @@
+{
+ "updated": "2026-12-18",
+ "picks": [
+  {
+   "from": "Colts",
+   "to": "Jets",
+   "deal": "Sauce Gardner trade"
+  },
+  {
+   "from": "Cowboys",
+   "to": "Jets",
+   "deal": "Quinnen Williams trade"
+  },
+  {
+   "from": "Packers",
+   "to": "Cowboys",
+   "deal": "Micah Parsons trade"
+  },
+  {
+   "from": "Rams",
+   "to": "Browns",
+   "deal": "Myles Garrett trade (June 2026); Browns also get the Rams' 2028 2nd and 2029 3rd"
+  },
+  {
+   "from": "Bears",
+   "to": "Titans",
+   "deal": "Jeffery Simmons trade (Oct 2026); Titans also get the Bears' 2028 1st and 2027 4th"
+  },
+  {
+   "from": "Jaguars",
+   "to": "Eagles",
+   "deal": "Jordan Davis trade (Nov 2026); Eagles also get the Jaguars' 2029 2nd"
+  }
+ ],
+ "needs_for_extra_picks": {
+  "Jets via Colts": [
+   "QB"
+  ],
+  "Jets": [
+   "CB"
+  ],
+  "Jets via Cowboys": [
+   "DT",
+   "S",
+   "CB"
+  ],
+  "Browns via Rams": [
+   "EDGE"
+  ],
+  "Browns": [
+   "OT"
+  ],
+  "Eagles": [
+   "OT"
+  ],
+  "Eagles via Jaguars": [
+   "DT"
+  ],
+  "Titans": [],
+  "Titans via Bears": [
+   "TE"
+  ],
+  "Cowboys via Packers": [
+   "CB"
+  ]
+ }
+}

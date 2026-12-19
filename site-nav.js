@@ -16,7 +16,8 @@
       { href: 'nfl-grades.html', label: 'Team grades', desc: 'Model grades, spreads and injuries' },
       { href: 'nfl-sim.html', label: 'Playoff sim', desc: 'Playoff odds from the model' },
       { href: 'nfl-grades.html#week', label: 'This week', desc: "This week's spreads and over/unders, with line movement" },
-      { href: 'nfl-history.html', label: 'Bet history', desc: 'Your graded NFL bets by week' } ] },
+      { href: 'nfl-history.html', label: 'Bet history', desc: 'Your graded NFL bets by week' },
+      { href: 'draft.html', label: 'Mock draft', desc: 'Our 2027 first-round mock with write-ups, updated weekly' } ] },
     { id: 'cfb', label: 'College FB', icon: '\ud83c\udfdf\ufe0f', pages: [
       { href: 'cfb.html', label: 'Bet card', desc: "This week's CFB bets, live" },
       { href: 'cfb-grades.html', label: 'Team grades', desc: 'All FBS teams graded 1-100' },

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 NFL Mock Draft</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+/* AAtrain 2027 mock draft (Dec 18 2026). Reads draft-data/mock.json, built weekly by tools/draft_mock.py.
+   Same broadcast look as nfl-sim.html. */
+:root{--bg:#f3f5f1;--panel:#ffffff;--ink:#17211b;--mute:#5c6b61;--line:#d6ddd5;--turf:#1f5a3a;--gold:#c8962b;--win:#e7f2ea;
+--disp:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--body:"Barlow",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1511;--panel:#16201a;--ink:#e6ece7;--mute:#93a399;--line:#2a372f;--turf:#5fbf86;--gold:#e0b24f;--win:#1c3326;color-scheme:dark}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--disp);letter-spacing:.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);line-height:1}
+h2{font-size:24px;text-transform:uppercase;color:var(--turf)}
+.eyebrow{font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.lede{color:var(--mute);max-width:70ch;margin:6px 0 0}
+section{display:flex;flex-direction:column;gap:10px}
+.note{color:var(--mute);font-size:13px;max-width:80ch}
+.tw{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th{font:600 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:6px 10px;border-top:1px solid var(--line);white-space:nowrap}
+td.n,th.n{text-align:right}
+.lg{width:22px;height:22px;object-fit:contain;vertical-align:-6px}
+a{color:var(--turf)}
+</style>
+</head>
+<body><script src="site-nav.js"></script>
+<div class="wrap">
+
+<header>
+ <div class="eyebrow">AAtrain Sports · 2027 NFL Draft</div>
+ <h1>Our 2027 mock draft</h1>
+ <p class="lede" id="sub">Loading the latest mock…</p>
+</header>
+
+<style>
+.top3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.hero{background:var(--turf);color:#fff;border-radius:12px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.hero .no{font:700 54px/1 var(--disp);color:var(--gold);grid-row:span 3}
+.hero b{font:700 26px/1.05 var(--disp);letter-spacing:.02em}
+.hero span{font-size:14px;opacity:.9}
+.hero img{width:26px;height:26px;object-fit:contain;vertical-align:-7px;margin-right:6px;background:#fff;border-radius:50%;padding:2px}
+</style>
+<section aria-label="Top three picks"><div class="top3" id="top3"></div></section>
+
+<style>
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{font:600 14px var(--body);min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--turf);border-color:var(--turf);color:#fff}
+.filters button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px}
+.pk{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.pk .hd{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:center}
+.pk .num{font:700 34px/1 var(--disp);color:var(--gold);min-width:1.4em}
+.pk .tlogo{width:40px;height:40px;object-fit:contain}
+.pk .team{font:700 18px/1.1 var(--disp);letter-spacing:.02em}
+.pk .team small{display:block;font:500 12px var(--body);color:var(--mute);letter-spacing:0}
+.pk .pl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;padding:10px 12px;background:var(--win);border-radius:10px}
+.pk .slogo{width:44px;height:44px;object-fit:contain}
+.pk .pname{font:700 22px/1.05 var(--disp);letter-spacing:.02em}
+.pk .pmeta{font-size:13px;color:var(--mute)}
+.pk .pos{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--turf);color:#fff;margin-right:6px;vertical-align:1px}
+.pk p{margin:0;font-size:14.5px}
+.pk .stats{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mute)}
+.pk .stats span{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.pk .stats .fit{border-color:var(--turf);color:var(--turf);font-weight:600}
+.pk .stats .k{border-color:var(--gold);color:var(--gold);font-weight:600}
+.need{display:inline-block;font:600 11px var(--body);padding:0 6px;border:1px solid var(--line);border-radius:4px;margin:3px 4px 0 0;color:var(--mute)}
+.need.hit{border-color:var(--gold);color:var(--gold)}
+</style>
+<section>
+ <h2>Round 1</h2>
+ <div class="filters" id="filters" role="group" aria-label="Filter by position"></div>
+ <div class="picks" id="picks"></div>
+</section>
+
+<section>
+ <h2>Consensus board</h2>
+ <p class="note">Top 50 players by average pick across the mocks; a mock that leaves a player out counts as pick 40.</p>
+ <div class="tw"><table><thead><tr id="bh"></tr></thead><tbody id="bb"></tbody></table></div>
+</section>
+
+<section>
+ <h2>Traded first-round picks</h2>
+ <div class="tw"><table><thead><tr><th>Pick</th><th>Original team</th><th>Now owned by</th><th>Deal</th></tr></thead><tbody id="tb"></tbody></table></div>
+</section>
+
+<section>
+ <h2>How it works</h2>
+ <p class="note">Consensus: every player in the first round of any mock below, ranked by his average pick. Draft order: from the NFL playoff sim; the 18 teams with the lowest playoff chance pick 1–18 by projected wins, the rest pick 19–32 by Super Bowl chance, and traded picks go to their new owners. Needs: each team takes the best player on the board who fills one of its needs, if he is within 4 spots of the best player left; otherwise it takes the best player left. That 4-spot window tested best on the 2025 and 2026 drafts, missing real draft slots by 5.8 picks on average against 6.7 for the plain consensus. About a quarter of real first-rounders weren't in any December mock in those years, and the quarterback slots were the least reliable. Updated every week.</p>
+ <p class="note" id="src"></p>
+</section>
+
+</div>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const fmtDate=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+let data=null,pos='All';
+function card(p){
+ const rng=p.best===p.worst?'No. '+p.best:'Nos. '+p.best+'–'+p.worst;
+ return `<article class="pk" data-pos="${esc(p.pos)}">
+  <div class="hd"><span class="num">${p.pick}</span><img class="tlogo" src="${esc(p.team_logo)}" alt="" loading="lazy">
+   <span class="team">${esc(p.team)}${p.via?` <small>via ${esc(p.via)}</small>`:''}<small>${esc(p.via||p.team)} ${esc(p.record)} · sim ${Number(p.proj_w).toFixed(1)} wins</small>
+   ${p.needs.length?p.needs.map(n=>`<span class="need${n===p.pos?' hit':''}">${esc(n)}</span>`).join(''):'<span class="need">No clear need</span>'}</span></div>
+  <div class="pl">${p.school_logo?`<img class="slogo" src="${esc(p.school_logo)}" alt="${esc(p.school)} logo" loading="lazy">`:'<span></span>'}
+   <span><span class="pname">${esc(p.player)}</span><br><span class="pmeta"><span class="pos">${esc(p.pos)}</span>${esc(p.school)}</span></span></div>
+  <p>${esc(p.writeup)}</p>
+  <div class="stats"><span class="${p.fit?'fit':''}">${p.fit?'Fills a need':'Best available'}</span><span>Consensus avg ${Number(p.avg).toFixed(1)}</span><span>In ${p.in_mocks} of ${data.mocks.length} mocks, ${rng}</span>${p.kalshi_no1?`<span class="k">Kalshi No. 1 pick: ${p.kalshi_no1}%</span>`:''}</div>
+ </article>`;
+}
+function draw(){
+ const list=data.picks.filter(p=>pos==='All'||p.pos===pos);
+ $('picks').innerHTML=list.map(card).join('')||'<p class="note">No picks at this position.</p>';
+ for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.p===pos);
+}
+fetch('draft-data/mock.json?v='+Date.now()).then(r=>r.json()).then(d=>{
+ data=d;
+ $('sub').textContent=`Updated ${fmtDate(d.built)}. Built from ${d.mocks.length} expert mocks, team needs and the draft order from our NFL playoff sim (${d.sim_updated}).`;
+ $('top3').innerHTML=d.picks.slice(0,3).map(p=>`<div class="hero"><span class="no">${p.pick}</span><b>${esc(p.player)}</b><span>${esc(p.pos)} · ${esc(p.school)}</span><span><img src="${esc(p.team_logo)}" alt="">${esc(p.team)}${p.via?' (via '+esc(p.via)+')':''}</span></div>`).join('');
+ const P=['All',...new Set(d.picks.map(p=>p.pos))];
+ $('filters').innerHTML=P.map(x=>`<button type="button" data-p="${esc(x)}">${esc(x)}</button>`).join('');
+ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;try{sessionStorage.setItem('draftPos',pos)}catch(_){}draw()});
+ try{const s=sessionStorage.getItem('draftPos');if(s&&P.includes(s))pos=s}catch(_){}
+ draw();
+ $('bh').innerHTML='<th class="n">#</th><th>Player</th><th>Pos</th><th>School</th><th class="n">Avg</th>'+d.mocks.map(m=>`<th class="n" title="${esc(m.name)}">${esc(m.key)}</th>`).join('');
+ $('bb').innerHTML=d.board.map(o=>`<tr><td class="n">${o.rank}</td><td>${esc(o.player)}</td><td>${esc(o.pos)}</td><td>${esc(o.school)}</td><td class="n">${Number(o.avg).toFixed(1)}</td>${d.mocks.map(m=>`<td class="n">${o.by_mock[m.key]??'–'}</td>`).join('')}</tr>`).join('');
+ $('tb').innerHTML=d.traded.map(t=>{const p=d.picks.find(x=>x.via===t.from);return `<tr><td>${p?'No. '+p.pick:''}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td>${esc(t.deal)}</td></tr>`}).join('');
+ const src=$('src');src.textContent='Mocks: ';
+ d.mocks.forEach((m,i)=>{const a=document.createElement('a');a.href=m.url;a.textContent=`${m.key} = ${m.name} (${fmtDate(m.date)})`;src.append(a);if(i<d.mocks.length-1)src.append(' · ')});
+ src.append('. Write-ups from WalterFootball scouting notes plus ESPN and SI reporting.'+(d.kalshi_no1&&d.kalshi_no1.date?` Kalshi prices from ${fmtDate(d.kalshi_no1.date)}.`:''));
+}).catch(()=>{$('sub').textContent='Could not load the mock right now. Try again in a minute.'});
+}
+</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

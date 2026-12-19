@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESPN app link test</title>
+<!-- Dec 19 2026 (Aidan): Gamecast opens the ESPN app but not the game. Tap each way below on your phone and
+     report which number lands on the game; the site's Gamecast links then switch to that way. -->
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+  body { margin: 0; padding: 16px; background: #0f1216; color: #e8ecf1; font: 16px/1.4 system-ui, sans-serif; }
+  h1 { font-size: 20px; margin: 0 0 6px; }
+  p.note { color: #9aa4b1; font-size: 14px; margin: 0 0 16px; }
+  .game { background: #181c22; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+  .game h2 { font-size: 16px; margin: 0 0 8px; }
+  .game small { color: #9aa4b1; font-weight: 400; }
+  a.way { display: block; padding: 11px 12px; margin: 6px 0; border-radius: 9px; background: #232a33; color: #8ec5ff;
+          text-decoration: none; font-weight: 600; }
+  a.way span { color: #9aa4b1; font-weight: 400; font-size: 13px; display: block; }
+</style>
+</head>
+<body>
+<h1>ESPN app link test</h1>
+<p class="note">For one game, tap way 1, then come back here and tap way 2, and so on. Tell Claude which number opens that exact game in the ESPN app. If you can, try once with the ESPN app fully closed (swiped away) and once with it already open.</p>
+<div id="games">Loading today's games…</div>
+<script>
+const LEAGUES = [
+  ['basketball', 'mens-college-basketball', 'College basketball'],
+  ['football', 'college-football', 'College football'],
+  ['football', 'nfl', 'NFL'],
+  ['basketball', 'nba', 'NBA'],
+  ['hockey', 'nhl', 'NHL']
+];
+function pick(evs) {
+  return evs.find(e => e.status?.type?.state === 'in') || evs.find(e => e.status?.type?.state === 'pre') || evs[0];
+}
+function way(n, href, label, sub) {
+  const a = document.createElement('a');
+  a.className = 'way'; a.href = href;
+  a.innerHTML = n + '. ' + label + '<span>' + sub + '</span>';
+  return a;
+}
+(async () => {
+  const box = document.getElementById('games'); box.textContent = '';
+  for (const [sport, league, name] of LEAGUES) {
+    let ev;
+    try {
+      const r = await fetch('https://site.api.espn.com/apis/site/v2/sports/' + sport + '/' + league + '/scoreboard');
+      ev = pick((await r.json()).events || []);
+    } catch (e) {}
+    if (!ev) continue;
+    const id = ev.id, uid = ev.uid || '';
+    const web = ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href
+      || 'https://www.espn.com/' + league + '/game/_/gameId/' + id;
+    const base = 'sportscenter://x-callback-url/showGame?';
+    const g = document.createElement('div'); g.className = 'game';
+    g.innerHTML = '<h2>' + name + ': ' + (ev.shortName || ev.name) + ' <small>' + (ev.status?.type?.shortDetail || '') + '</small></h2>';
+    g.append(
+      way(1, base + 'sportName=' + sport + '&leagueAbbrev=' + league + '&gameId=' + id, 'Current way', 'what the site uses now'),
+      way(2, base + 'sportName=' + sport + '&leagueAbbrev=' + league + '&gameId=' + id + '&uid=' + encodeURIComponent(uid), 'Current way + game uid', uid),
+      way(3, base + 'uid=' + encodeURIComponent(uid), 'Game uid only', 'showGame?uid=…'),
+      way(4, base + 'gameId=' + id, 'Game id only', 'showGame?gameId=' + id),
+      way(5, web, 'Plain espn.com link', 'lets iPhone decide (app or Safari)')
+    );
+    box.append(g);
+  }
+  if (!box.children.length) box.textContent = "Couldn't load ESPN's games right now.";
+})();
+</script>
+</body>
+</html>

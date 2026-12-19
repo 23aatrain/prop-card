@@ -19,7 +19,8 @@
       var path = m ? 'watch/' + m[1] : '';
       return { ios: 'youtubetv://' + path, android: 'intent://tv.youtube.com/' + path + '#Intent;scheme=https;package=' + YTV_PKG + ';S.browser_fallback_url=' + encodeURIComponent(url) + ';end' };
     }
-    if (host === 'espn.com') {
+    // Dec 19 2026: ESPN game links are handled by site-nav.js (one format, ESPN's own); this file only does YouTube TV.
+    if (host === 'espn.com' && false) {
       var g = u.pathname.match(/^\/([a-z-]+)\/(?:game|boxscore|playbyplay)\/(?:_\/gameId\/|\?gameId=)?(\d+)/) || [];
       var gid = g[2] || u.searchParams.get('gameId'), league = g[1];
       var ios = gid && LEAGUES[league]

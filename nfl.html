@@ -380,6 +380,7 @@ function readGame(ev, cfb) {
     names: Object.fromEntries(cs.map(x => [x.team.abbreviation, ['location', 'displayName', 'shortDisplayName', 'abbreviation'].map(k => norm(x.team[k])).filter(Boolean)])), date: ev.date, state: ty.state, detail: ty.shortDetail || ty.detail || '', period: st.period || 0, clock: st.clock || 0,
     teams: cs.map(x => x.team.abbreviation), home: side('home'), away: side('away'),
     score: Object.fromEntries(cs.map(x => [x.team.abbreviation, +x.score || 0])),
+    ls: Object.fromEntries(cs.map(x => [x.team.abbreviation, (x.linescores || []).map(q => +q.value || 0)])), brk: ty,
     nick: Object.fromEntries(cs.map(x => [x.homeAway, x.team.shortDisplayName || x.team.name || x.team.abbreviation])),
     tv: (c.broadcasts || []).map(b => ({ market: b.market, names: b.names || [] })),
     // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
@@ -657,7 +658,7 @@ async function loadFeed() {
 }
 
 // Game-line bets from the pre-game board (Nov 23 2026): Spread / Total / Team Total / Moneyline, scored from the game score.
-const GAMELINE = /^(spread|total|team total|moneyline)$/i;
+const GAMELINE = /^((1h|1q|1st half|first half|1st quarter|first quarter)\s+)?(spread|total|team total|moneyline)$/i;   // Dec 19 2026: 1H / 1Q game lines too
 // ---- Current market line on each bet (Nov 26 2026, Aidan: "any way to show live lines for bets"). Action Network's public odds for his
 // books, read in the browser: the pre-game price before kickoff, the in-game (live) price once the game starts, when his books offer one.
 // Same line as his bet if it's still up, otherwise the nearest line. Refreshed every minute during games, every 5 minutes otherwise.
@@ -734,8 +735,18 @@ function marketTxt(p, m) {
   const ln = st === 'moneyline' || m.line == null ? 'ML' : st === 'spread' ? (m.line > 0 ? '+' : '') + m.line : sd + ' ' + m.line;
   return ln + ' ' + amer(m.odds) + ' ' + m.book;
 }
+// Dec 19 2026 (Aidan): 1H / 1Q bets grade on that half or quarter only, and as soon as it ends (halftime / end of the 1st), not at the final.
+const perOf = p => { const t = [p.stat, p.player, p.text, p.bet].filter(Boolean).join(' '); return /(^|\s)(1h|1st half|first half)\b/i.test(t) ? '1H' : /(^|\s)(1q|1st quarter|first quarter)\b/i.test(t) ? '1Q' : ''; };
+function periodGame(g, per) {
+  if (!g || !per || g.state === 'pre') return g;
+  const n = per === '1Q' ? 1 : 2, brk = n === 2 ? half(g.brk) : /^end of (the )?1st/i.test(g.detail || '');
+  const sum = t => (g.ls[t] || []).slice(0, n).reduce((a, x) => a + x, 0);
+  if (!g.teams.some(t => (g.ls[t] || []).length)) return Object.assign({}, g, { state: 'pre' });
+  const done = g.state === 'post' || g.period > n || (g.period === n && brk);
+  return Object.assign({}, g, { state: done ? 'post' : 'in', score: Object.fromEntries(g.teams.map(t => [t, sum(t)])) });
+}
 function evalLine(p) {
-  const team = p.cfb ? p.team : tm(p.team), g = p.cfb ? (p.g || null) : gameOf(team), state = g ? g.state : 'pre', st = String(p.stat).toLowerCase();
+  const per = perOf(p), team = p.cfb ? p.team : tm(p.team), g0 = p.cfb ? (p.g || null) : gameOf(team), g = periodGame(g0, per), state = g ? g.state : 'pre', st = String(p.stat).toLowerCase().replace(/^\s*(1h|1q|1st half|first half|1st quarter|first quarter)\s+/, '');
   const opp = g ? g.teams.find(t => t !== team) : null, s = g ? g.score : {};
   const cur = state === 'pre' || !g ? null : st === 'total' ? s[g.home] + s[g.away] : st === 'team total' ? s[team] : s[team] - s[opp];
   const short = st === 'total' ? 'Total pts' : st === 'team total' ? team + ' pts' : team + ' margin';
@@ -754,12 +765,12 @@ function parlayLegs(p) {
   const games = String(p.game || '').split(/\s+\+\s+/);
   // Dec 5 2026: legs can name a college team in full ("TOLEDO -1.5", "Texas A&M ML"); anything that isn't an NFL team is a college leg.
   return String(p.player || '').replace(/^\s*parlay\s*:?\s*/i, '').split(/\s+\+\s+/).map(t => t.trim()).filter(Boolean).map((t, i) => {
-    let m, l;
-    if ((m = /^(.+?)\s+ML$/i.exec(t))) l = { text: t, stat: 'Moneyline', team: m[1], line: 0 };
-    else if ((m = /^(.+?)\s+([+-]\d+(?:\.\d+)?|pk)$/i.exec(t))) l = { text: t, stat: 'Spread', team: m[1], line: /pk/i.test(m[2]) ? 0 : +m[2] };
-    else if ((m = /^(.+?)\s*@\s*(.+?)\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t, stat: 'Total', team: m[2], side: /^o/i.test(m[3]) ? 'Over' : 'Under', line: +m[4] };
-    else if ((m = /^(.+?)\s+(?:team total\s+|tt\s+)?(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t, stat: 'Team Total', team: m[1], side: /^o/i.test(m[2]) ? 'Over' : 'Under', line: +m[3] };
-    else return { text: t, stat: '', team: '', side: '', line: NaN, game: games[i] || '' };
+    let m, l; const t0 = t; t = t.replace(/^(1h|1q|1st half|first half|1st quarter|first quarter)\s+/i, '');   // the 1H / 1Q tag stays in .text
+    if ((m = /^(.+?)\s+ML$/i.exec(t))) l = { text: t0, stat: 'Moneyline', team: m[1], line: 0 };
+    else if ((m = /^(.+?)\s+([+-]\d+(?:\.\d+)?|pk)$/i.exec(t))) l = { text: t0, stat: 'Spread', team: m[1], line: /pk/i.test(m[2]) ? 0 : +m[2] };
+    else if ((m = /^(.+?)\s*@\s*(.+?)\s+(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t0, stat: 'Total', team: m[2], side: /^o/i.test(m[3]) ? 'Over' : 'Under', line: +m[4] };
+    else if ((m = /^(.+?)\s+(?:team total\s+|tt\s+)?(over|under)\s+(\d+(?:\.\d+)?)$/i.exec(t))) l = { text: t0, stat: 'Team Total', team: m[1], side: /^o/i.test(m[2]) ? 'Over' : 'Under', line: +m[3] };
+    else return { text: t0, stat: '', team: '', side: '', line: NaN, game: games[i] || '' };
     l.game = games[i] || '';
     const nfl = /^[A-Z]{2,3}$/i.test(l.team.trim()) && logoSrc(tm(l.team));
     if (nfl) { l.team = tm(l.team); if (l.stat !== 'Total' && l.stat !== 'Team Total') l.side = l.team; return l; }

@@ -419,7 +419,9 @@ def main(sp, op):
                 # ----- end of the first quarter / half: 1Q / 1H bets and legs -----
                 ls = lambda c, n: sum(int(float(x.get('value') or 0)) for x in (c.get('linescores') or [])[:n])
                 for per, done_key, n, label in (('1Q', 'q1', 1, 'END OF 1Q'), ('1H', 'h1', 2, 'HALFTIME')):
-                    if s[done_key] or not (period > n or st.get('completed')): continue
+                    # Dec 19 2026: graded the moment the half / quarter ends (halftime, end of the 1st), not when the next period starts
+                    brk = period == n and re.match(r'(half|end of (the )?(2nd|1st))', str(st.get('shortDetail') or st.get('detail') or ''), re.I) is not None or (n == 2 and period == 2 and 'HALFTIME' in str(st.get('name') or '').upper())
+                    if s[done_key] or not (period > n or brk or st.get('completed')): continue
                     a_p, h_p = ls(ca, n), ls(ch, n)
                     lines = []
                     for b in eb:

@@ -11,12 +11,12 @@
    "grade": "D",
    "model_home": -3.5,
    "tue_home": -3.0,
-   "model_total": 49.6,
+   "model_total": 49.7,
    "tue_total": 56.5,
    "total_grade": "A",
    "proj_away": 23.1,
-   "proj_home": 26.5,
-   "weather": "30F, wind 6 mph",
+   "proj_home": 26.6,
+   "weather": "31F, wind 8 mph",
    "home_field": 1.3,
    "home_qb": "Josh Allen",
    "away_qb": "Caleb Williams"
@@ -33,7 +33,7 @@
    "total_grade": "D",
    "proj_away": 26.2,
    "proj_home": 14.0,
-   "weather": "37F, wind 4 mph",
+   "weather": "37F, wind 5 mph",
    "home_field": 1.3,
    "home_qb": "Joe Milton III",
    "away_qb": "Sam Darnold"
@@ -50,7 +50,7 @@
    "total_grade": "A",
    "proj_away": 20.7,
    "proj_home": 26.2,
-   "weather": "49F, wind 7 mph",
+   "weather": "46F, wind 9 mph",
    "home_field": 1.9,
    "home_qb": "Jayden Daniels",
    "away_qb": "Andy Dalton"
@@ -67,7 +67,7 @@
    "total_grade": "B",
    "proj_away": 20.7,
    "proj_home": 22.9,
-   "weather": "42F, wind 9 mph",
+   "weather": "44F, wind 10 mph",
    "home_field": 1.1,
    "home_qb": "Mason Rudolph",
    "away_qb": "Jacoby Brissett"
@@ -84,7 +84,7 @@
    "total_grade": "C",
    "proj_away": 28.3,
    "proj_home": 25.1,
-   "weather": "52F, wind 10 mph",
+   "weather": "50F, wind 8 mph",
    "home_field": 1.9,
    "home_qb": "Bryce Young",
    "away_qb": "Joe Burrow"
@@ -101,7 +101,7 @@
    "total_grade": "D",
    "proj_away": 20.3,
    "proj_home": 21.2,
-   "weather": "42F, wind 9 mph",
+   "weather": "43F, wind 10 mph",
    "home_field": 1.9,
    "home_qb": "J.J. McCarthy",
    "away_qb": "Shedeur Sanders"
@@ -182,7 +182,7 @@
    "model_home": 0.5,
    "tue_home": -4.5,
    "model_total": 47.0,
-   "tue_total": 39.5,
+   "tue_total": 40.5,
    "total_grade": "A",
    "proj_away": 23.8,
    "proj_home": 23.3,
@@ -203,7 +203,7 @@
    "total_grade": "B",
    "proj_away": 16.3,
    "proj_home": 29.7,
-   "weather": "37F, wind 6 mph",
+   "weather": "42F, wind 12 mph",
    "home_field": 1.3,
    "home_qb": "Jordan Love",
    "away_qb": "Kyle McCord"

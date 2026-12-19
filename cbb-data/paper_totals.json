@@ -2,32 +2,32 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Tracked only when one of your books had the opener's number or better at a price better than -115 (the Discord alert), at that number and price. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 15,
-"l": 9,
+"w": 18,
+"l": 10,
 "p": 0,
-"units": 5.1
+"units": 7.0
 },
 "vs_close": {
-"w": 14,
-"l": 9,
+"w": 17,
+"l": 10,
 "p": 1,
-"units": 4.1
+"units": 6.0
 },
-"open": 7,
-"clv_n": 24,
-"clv_avg": 1.42,
-"clv_beat": 17,
+"open": 3,
+"clv_n": 28,
+"clv_avg": 1.39,
+"clv_beat": 20,
 "overs": {
-"w": 14,
-"l": 9,
+"w": 16,
+"l": 10,
 "p": 0,
-"units": 4.1
+"units": 5.0
 },
 "unders": {
-"w": 1,
+"w": 2,
 "l": 0,
 "p": 0,
-"units": 1.0
+"units": 2.0
 }
 },
 "bets": [
@@ -575,11 +575,11 @@
 "model": "v2",
 "cons_at_log": 147.5,
 "logged": "2026-12-17T22:20:39.006843+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 122,
+"close": 149.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 1.0
 },
 {
 "key": "2026-12-18|Northern Colorado|Charleston",
@@ -597,11 +597,11 @@
 "model": "v2",
 "cons_at_log": 163.5,
 "logged": "2026-12-17T22:20:39.006843+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 167,
+"close": 164.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 5.0
 },
 {
 "key": "2026-12-18|South Dakota State|Eastern Kentucky",
@@ -619,11 +619,11 @@
 "model": "v2",
 "cons_at_log": 150.5,
 "logged": "2026-12-17T22:20:39.006843+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 131,
+"close": 150.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 1.0
 },
 {
 "key": "2026-12-18|Utah Tech|UC Riverside",
@@ -641,11 +641,11 @@
 "model": "v2",
 "cons_at_log": 155.5,
 "logged": "2026-12-17T22:20:39.006843+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 190,
+"close": 152.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": -2.0
 },
 {
 "key": "2026-12-19|Western Carolina|Furman",
@@ -720,5 +720,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-19T03:21:41.400831+00:00"
+"updated": "2026-12-19T08:56:58.480933+00:00"
 }

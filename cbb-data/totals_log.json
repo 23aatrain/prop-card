@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 1,
+"w": 3,
 "l": 3,
 "p": 0,
-"units": -2.18,
-"clv_n": 4,
-"clv_avg": -0.62,
-"clv_beat": 1,
-"open": 5
+"units": -0.18,
+"clv_n": 6,
+"clv_avg": -0.58,
+"clv_beat": 2,
+"open": 3
 },
 "bets": [
 {
@@ -394,11 +394,11 @@
 "at": "2026-12-17T19:11:34.146486+00:00",
 "an_id": 299853,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 122,
+"result": "Win",
+"close": 149.5,
+"clv_pts": 1.0,
+"units_won": 1
 },
 {
 "key": "2026-12-18|Utah Tech|UC Riverside",
@@ -420,11 +420,11 @@
 "at": "2026-12-17T20:08:15.304130+00:00",
 "an_id": 298326,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 190,
+"result": "Win",
+"close": 152.5,
+"clv_pts": -2.0,
+"units_won": 1
 },
 {
 "key": "2026-12-19|Western Carolina|Furman",
@@ -509,5 +509,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-19T03:21:41.259463+00:00"
+"updated": "2026-12-19T08:56:58.252437+00:00"
 }

@@ -130,6 +130,8 @@ table.sc th{font-family:var(--cond);font-size:12px;letter-spacing:.08em;text-tra
     <div class="tiles" id="eTiles"></div>
     <div class="ladder" id="eLadder"></div>
     <div id="eNote" style="font-size:15px;line-height:1.45;margin:0 0 4px"></div>
+    <div class="ev">Did the line move your way?</div>
+    <div id="mvBox"><p class="hint">Loading…</p></div>
     <div class="ev">The model on every game it priced</div>
     <div id="mBox"><p class="hint">Loading…</p></div>
   </section>
@@ -262,6 +264,31 @@ function drawEdge(g){
     note += ` At ${pct.m.toFixed(1)}% a bet, proving it from wins and losses alone would take about ${n.toLocaleString()} bets (you have ${s.length}), which is why CLV is the number to watch.`; }
   $('#eNote').textContent = note;
 }
+// Line movement split (Aidan, Dec 18 2026): record when the line moved for vs against his bet after it went on the card.
+// Spreads/totals by points moved (clv_pts); moneylines have no points, so the last rows use CLV after price for every bet.
+function drawMove(g){
+  const box = $('#mvBox'), s = g.filter(r => r.result);
+  const line = s.filter(r => r.clvpts != null && /spread|total/i.test(r.type || ''));
+  const rec = rows => { const w = rows.filter(r=>r.result==='Win').length, l = rows.filter(r=>r.result==='Loss').length, p = rows.filter(r=>r.result==='Push').length;
+    const u = rows.reduce((a,r)=>a+r.pl,0), rk = rows.reduce((a,r)=>a+(r.result==='Push'?0:r.risk),0);
+    return `<td>${rows.length}</td><td>${rows.length?`${w}-${l}${p?'-'+p:''}`:'–'}</td><td><span class="${u>0?'up':u<0?'down':''}">${rows.length?sgn(u.toFixed(2))+'u':'–'}</span></td><td>${rk?sgn((100*u/rk).toFixed(1))+'%':'–'}</td>`; };
+  const grp = (label, rows) => [
+    `<tr><td colspan="5" style="font-weight:700;padding-top:10px;white-space:normal">${label}</td></tr>`,
+    `<tr><td>Moved for you</td>${rec(rows.filter(r=>r.clvpts>0))}</tr>`,
+    `<tr><td>Moved against you</td>${rec(rows.filter(r=>r.clvpts<0))}</tr>`,
+    `<tr><td>No move</td>${rec(rows.filter(r=>r.clvpts===0))}</tr>`].join('');
+  if (!line.length && !s.length){ box.innerHTML = '<p class="hint">No graded bets yet.</p>'; return; }
+  const cp = s.filter(r => r.clvp != null);
+  box.innerHTML = `<div class="scroll"><table class="sc"><thead><tr><th>Line after your bet</th><th>Bets</th><th>Record</th><th>Units</th><th>ROI</th></tr></thead><tbody>
+    ${grp('Spreads + totals (points moved)', line)}
+    ${grp('Spreads', line.filter(r=>/spread/i.test(r.type)))}
+    ${grp('Totals', line.filter(r=>/total/i.test(r.type)))}
+    <tr><td colspan="5" style="font-weight:700;padding-top:10px;white-space:normal">All bets, closing price after juice (moneylines included)</td></tr>
+    <tr><td>Beat the close</td>${rec(cp.filter(r=>r.clvp>0))}</tr>
+    <tr><td>Worse than the close</td>${rec(cp.filter(r=>r.clvp<0))}</tr>
+    </tbody></table></div>
+    <p class="hint" style="margin-top:8px">"Moved for you" = the closing line (DraftKings, via ESPN) ended up worse for your side than the number you took, so the market moved toward your bet. Small samples swing on one or two results; CLV is the steadier signal.</p>`;
+}
 async function drawModel(){
   const box = $('#mBox');
   let S; try { const r = await fetch('cbb-data/scorecard.json?t=' + Math.floor(Date.now()/60000)); if (!r.ok) throw 0; S = await r.json(); }
@@ -287,7 +314,7 @@ async function init(){
   let rows = null, src = '';
   try { const r = await fetch(HIST_PUB + '&t=' + Math.floor(Date.now()/60000)); if (r.ok){ const t = await r.text(); if (/^week,/.test(t)) { rows = parseCSV(t); src = 'your CBB Bet Card sheet (History tab), live'; } } } catch (e) {}
   if (!rows){ try { rows = parseCSV(await (await fetch('cbb-data/bet_history.csv?t=' + Math.floor(Date.now()/60000))).text()); src = 'the morning run’s copy of your History tab'; } catch (e) { rows = []; } }
-  const R = rows.map(norm); draw(R, src); drawEdge(R.filter(r => r.result)); drawModel();
+  const R = rows.map(norm); draw(R, src); drawEdge(R.filter(r => r.result)); drawMove(R); drawModel();
 }
 init();
 </script>

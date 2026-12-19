@@ -17,7 +17,7 @@
 "clv_n": 4,
 "clv_avg": -0.62,
 "clv_beat": 1,
-"open": 3
+"open": 5
 },
 "bets": [
 {
@@ -451,11 +451,63 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-19|LSU New Orleans|Houston Christian",
+"date": "2026-12-19",
+"start": "2026-12-19T21:30:00.000Z",
+"away": "LSU New Orleans",
+"home": "Houston Christian",
+"neutral": false,
+"side": "Over",
+"line": 151.5,
+"odds": -110,
+"book": "BetMGM",
+"open_total": 151.5,
+"model_total": 154.7,
+"edge": 3.2,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-19T01:24:35.842210+00:00",
+"an_id": 298341,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-19|Old Dominion|South Alabama",
+"date": "2026-12-19",
+"start": "2026-12-19T22:30:00.000Z",
+"away": "Old Dominion",
+"home": "South Alabama",
+"neutral": false,
+"side": "Over",
+"line": 127.5,
+"odds": -110,
+"book": "theScore Bet",
+"open_total": 127.5,
+"model_total": 131.6,
+"edge": 4.1,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-18T22:29:50.838232+00:00",
+"an_id": 298400,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-18T22:16:12.293978+00:00"
+"updated": "2026-12-19T03:21:41.259463+00:00"
 }

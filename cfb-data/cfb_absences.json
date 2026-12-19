@@ -1727,6 +1727,15 @@
    "source": "https://www.columbiatribune.com/story/sports/college/tiger-extra/2026/12/19/two-mizzou-football-defensive-starters-opt-out-of-texas-bowl/93309248007/",
    "first_seen": "2026-12-19T15:47:00Z",
    "note": "Drinkwitz Dec 19: out of eligibility, beginning NFL training, not playing Texas Bowl"
+  },
+  {
+   "team": "Miami (OH)",
+   "player": "Caleb Heavner",
+   "reason": "injury",
+   "source": "https://miamiredhawks.com/news/2026/12/16/football-bowl-preview-miami-vs-delaware",
+   "first_seen": "2026-11-11T12:00:00Z",
+   "out_since": "2026-11-10",
+   "note": "QB hurt in week 10 vs Ohio; school's Dec 16 bowl preview says Miami enters the bowl on its No. 4 QB; first injury report not found, first_seen = day after the game"
   }
  ]
 }

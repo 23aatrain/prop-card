@@ -53,6 +53,12 @@ def post(hook, text):
     return False
 
 
+def half_over(stt):
+    """ESPN status: the 1st half is over at halftime, in the 3rd quarter or later, or at the final (Aidan, Dec 19 2026)."""
+    ty = stt.get('type') or {}; per = int(stt.get('period') or 0); d = str(ty.get('shortDetail') or ty.get('detail') or '')
+    return bool(ty.get('completed')) or per >= 3 or 'HALFTIME' in str(ty.get('name') or '').upper() or (per == 2 and re.match(r'(half|end of (the )?2nd)', d, re.I) is not None)
+
+
 def norm(s):
     s = unicodedata.normalize('NFKD', str(s or '').lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
     s = re.sub(r"[^a-z0-9 ]", ' ', s.replace('&', ' and ')); s = re.sub(r'\bstate\b', 'st', re.sub(r'\s+', ' ', s)).strip()
@@ -110,7 +116,7 @@ def main(sin, sout):
     for key, p in st['paper_1h'].items():
         if p.get('result') or p.get('line_1h') is None: continue
         ko = datetime.fromisoformat(p['kickoff'])
-        if now - ko < timedelta(hours=4): continue
+        if now - ko < timedelta(minutes=75): continue   # Dec 19 2026: graded at halftime, not the final (a 1st half takes ~1.5 hours)
         d, away, home = key.split('|')
         try:
             ev = json.loads(get(ESPN.format(ko.astimezone(ET).strftime('%Y%m%d')))).get('events', [])
@@ -119,7 +125,7 @@ def main(sin, sout):
         for e in ev:
             c = e['competitions'][0]; tm = {x['homeAway']: x for x in c['competitors']}
             names = lambda x: {norm(x['team'].get(k)) for k in ('location', 'displayName', 'shortDisplayName', 'abbreviation')}
-            if norm(home) in names(tm['home']) | names(tm['away']) and norm(away) in names(tm['home']) | names(tm['away']) and c['status']['type'].get('completed'):
+            if norm(home) in names(tm['home']) | names(tm['away']) and norm(away) in names(tm['home']) | names(tm['away']) and half_over(c['status']):
                 h1 = sum(sum(float(q.get('value', 0)) for q in (x.get('linescores') or [])[:2]) for x in c['competitors'])
                 p['h1'] = h1; p['result'] = 'Under' if h1 < p['line_1h'] else 'Over' if h1 > p['line_1h'] else 'Push'
     done = [p for p in st['paper_1h'].values() if p.get('result')]

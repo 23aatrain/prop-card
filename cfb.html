@@ -459,7 +459,9 @@ function periodView(g, per) {
   if (!g || !per) return g;
   const n = per === '1Q' ? 1 : 2;
   if (g.state === 'pre') return g;
-  const done = g.state === 'post' || g.per > n;
+  // Dec 19 2026: a 1H bet grades at halftime, a 1Q bet at the end of the 1st (not when the next period starts)
+  const brk = n === 2 ? half({ name: '', shortDetail: g.detail }) : /^end of (the )?1st/i.test(g.detail || '');
+  const done = g.state === 'post' || g.per > n || (g.per === n && brk);
   if (!g.home.ls.length && !g.away.ls.length) return null;
   const sum = ls => ls.slice(0, n).reduce((a, x) => a + x, 0);
   return Object.assign({}, g, { state: done ? 'post' : 'in', home: Object.assign({}, g.home, { score: sum(g.home.ls) }), away: Object.assign({}, g.away, { score: sum(g.away.ls) }) });

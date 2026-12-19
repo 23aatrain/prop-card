@@ -272,6 +272,8 @@ function parseCSV(t) {
 }
 
 let feed = null, games = [];
+// Dec 19 2026: the sheet sometimes sends kickoff as a day fraction (0.6458333333 = 3:30 PM); turn it into a clock time.
+const fixKO = t => { const s = String(t || '').trim(); if (!/^0?\.\d+$|^0$/.test(s)) return s; const mins = Math.round(parseFloat(s) * 1440) % 1440, hh = Math.floor(mins / 60), mm = mins % 60; return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'}`; };
 async function loadFeed() {
   try {
     if (!window.TEST_FEED && /^__/.test(FEED_URL)) throw new Error('The CBB Bet Card feed sheet isn\u2019t published yet (File > Share > Publish to web > CSV).');
@@ -283,7 +285,7 @@ async function loadFeed() {
     const m = recs[0];
     feed = { label: m.week_label, dates: m.dates, updated: m.updated, unit: +m.unit || 50,
       rec: { w: +m.rec_w || 0, l: +m.rec_l || 0, p: +m.rec_p || 0, u: +m.rec_units || 0 },
-      bets: recs.filter(r => r.bet) };
+      bets: recs.filter(r => r.bet).map(r => (r.kickoff = fixKO(r.kickoff), r)) };
     $('err').hidden = true;
   } catch (e) { $('err').textContent = /^The CBB/.test(e.message) ? e.message : 'Could not load the bets right now. Refresh in a minute.'; $('err').hidden = false; }
 }

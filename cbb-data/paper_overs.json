@@ -676,9 +676,9 @@
     "Shadrak Lasu"
    ],
    "model_total": 155.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 150.5,
+   "final": 131.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-19|Rice|Denver",
@@ -860,12 +860,159 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-20|Illinois|Missouri",
+   "date": "2026-12-20",
+   "start": "2026-12-20T19:30:00-05:00",
+   "away": "Illinois",
+   "home": "Missouri",
+   "miss_val": 0.311,
+   "away_out": [
+    "Andrej Stojakovic"
+   ],
+   "home_out": [
+    "Mark Mitchell Jr."
+   ],
+   "model_total": 174.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|App State|Grambling",
+   "date": "2026-12-21",
+   "start": "2026-12-21T14:00:00-05:00",
+   "away": "App State",
+   "home": "Grambling",
+   "miss_val": 0.379,
+   "away_out": [
+    "Eren Banks"
+   ],
+   "home_out": [
+    "Isaiah Miranda",
+    "Antonio Shannon"
+   ],
+   "model_total": 143.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Tulsa|San Francisco",
+   "date": "2026-12-21",
+   "start": "2026-12-21T16:00:00-05:00",
+   "away": "Tulsa",
+   "home": "San Francisco",
+   "miss_val": 0.35,
+   "away_out": [],
+   "home_out": [
+    "Ben Oosterbaan",
+    "Gustav Knudsen"
+   ],
+   "model_total": 136.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Florida A&M|Florida",
+   "date": "2026-12-21",
+   "start": "2026-12-21T19:00:00-05:00",
+   "away": "Florida A&M",
+   "home": "Florida",
+   "miss_val": 0.321,
+   "away_out": [
+    "Antonio Baker Jr."
+   ],
+   "home_out": [
+    "Boogie Fland"
+   ],
+   "model_total": 148.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Texas Tech|Duke",
+   "date": "2026-12-21",
+   "start": "2026-12-21T19:00:00-05:00",
+   "away": "Texas Tech",
+   "home": "Duke",
+   "miss_val": 0.422,
+   "away_out": [
+    "Darrion Williams",
+    "Donovan Atwell"
+   ],
+   "home_out": [
+    "Patrick Ngongba II"
+   ],
+   "model_total": 132.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Jacksonville State|Wichita State",
+   "date": "2026-12-21",
+   "start": "2026-12-21T19:00:00-05:00",
+   "away": "Jacksonville State",
+   "home": "Wichita State",
+   "miss_val": 0.363,
+   "away_out": [
+    "Naas Cunningham"
+   ],
+   "home_out": [
+    "William Berg"
+   ],
+   "model_total": 149.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Tarleton State|Stetson",
+   "date": "2026-12-21",
+   "start": "2026-12-21T19:00:00-05:00",
+   "away": "Tarleton State",
+   "home": "Stetson",
+   "miss_val": 0.362,
+   "away_out": [
+    "Kade Douglas",
+    "Brett Freeman"
+   ],
+   "home_out": [
+    "Collin Kuhl"
+   ],
+   "model_total": 152.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-21|Green Bay|South Dakota State",
+   "date": "2026-12-21",
+   "start": "2026-12-21T20:00:00-05:00",
+   "away": "Green Bay",
+   "home": "South Dakota State",
+   "miss_val": 0.431,
+   "away_out": [
+    "Orlando Lovejoy"
+   ],
+   "home_out": [
+    "Kalen Garry",
+    "Alec Squires"
+   ],
+   "model_total": 149.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 19,
-  "l": 17,
+  "l": 18,
   "p": 0,
-  "open": 11
+  "open": 18
  }
 }

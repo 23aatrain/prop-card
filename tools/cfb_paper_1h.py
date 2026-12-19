@@ -7,8 +7,9 @@ Usage:
 lines.json: [{"date": "YYYY-MM-DD" (ET), "away", "home", "kickoff": ISO time, "open_1h", "line_1h", "line_fg", "source"}]
   One entry per bowl or CFP game, read from a public odds page. `log` keeps one row per game: open_1h from the first
   sighting, line_1h / line_fg updated on every run until kickoff (the last pre-kickoff number stands as the close).
-scores.json: [{"date", "away", "home", "away_1h", "home_1h", "final": true}] first-half points from a scoreboard;
-  `grade` sets h1 and result (Under / Over / Push vs line_1h) on rows whose game is final.
+scores.json: [{"date", "away", "home", "away_1h", "home_1h", "half_over": true}] first-half points from a scoreboard;
+  `grade` sets h1 and result (Under / Over / Push vs line_1h) as soon as the first half is over (Aidan, Dec 19 2026: grade at
+  halftime). "half_over" is true at halftime, in the 2nd half or at the final; "final": true still counts.
 The paper bet is always the first-half Under at the logged closing number, 1 unit at -110. Nothing here is a bet.
 """
 import sys, json, os, datetime
@@ -31,7 +32,7 @@ for r in json.load(open(src)):
         g['line_1h'], g['line_fg'], g['updated'] = r['line_1h'], r.get('line_fg'), now.isoformat(timespec='minutes')
     elif cmd == 'grade':
         g = idx.get(k)
-        if g is None or g.get('result') or not r.get('final') or g.get('line_1h') is None: continue
+        if g is None or g.get('result') or not (r.get('half_over') or r.get('final')) or g.get('line_1h') is None: continue
         h1 = r['away_1h'] + r['home_1h']; g['h1'] = h1
         g['result'] = 'Under' if h1 < g['line_1h'] else 'Over' if h1 > g['line_1h'] else 'Push'
 done = [g for g in db['games'] if g.get('result')]

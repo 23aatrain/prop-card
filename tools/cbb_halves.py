@@ -64,14 +64,31 @@ def pl(line, pts, odds):
     return 'W', round(odds / 100 if odds > 0 else 100 / -odds, 3)
 
 
+LIVE = ('inprogress', 'in_progress', 'halftime')
+
+
+def half_points(st, b):
+    """First-half points once the first half is over (Aidan, Dec 19 2026: grade halftime bets at halftime, not at the final).
+    Over = final, halftime, 2nd half or OT under way, or the 1st-half clock at 0:00. Uses Action Network's first-half score, or at the
+    break the game score (which is the first half then)."""
+    try: per = int(b.get('period') or 0)
+    except (TypeError, ValueError): per = 0
+    brk = st == 'halftime' or (st in LIVE and per == 1 and str(b.get('clock') or '').strip() in ('0:00', '00:00', '0.0'))
+    if not (st == 'complete' or brk or (st in LIVE and per >= 2)): return None
+    hh, ha = b.get('total_home_firsthalf_points'), b.get('total_away_firsthalf_points')
+    if hh is not None and ha is not None: return int(hh) + int(ha)
+    if brk and b.get('total_home_points') is not None and b.get('total_away_points') is not None: return int(b['total_home_points']) + int(b['total_away_points'])
+    return None
+
+
 def read(j):
     out = []
     for g in (j or {}).get('games') or []:
         T = {t['id']: t for t in g.get('teams') or []}; b = g.get('boxscore') or {}
         h, a = (T.get(g.get(k)) or {} for k in ('home_team_id', 'away_team_id'))
         x = dict(id=str(g['id']), t=parse_t(g['start_time']), status=g.get('status'), h=h.get('full_name') or h.get('location'), a=a.get('full_name') or a.get('location'), mk=g.get('markets') or {})
-        if g.get('status') == 'complete' and b.get('total_home_firsthalf_points') is not None and b.get('total_away_firsthalf_points') is not None:
-            x['h1'] = int(b['total_home_firsthalf_points']) + int(b['total_away_firsthalf_points'])
+        h1 = half_points(g.get('status'), b)
+        if h1 is not None: x['h1'] = h1
         out.append(x)
     return out
 
@@ -96,6 +113,9 @@ def step(S, games, now):
     summary(S); S['updated'] = iso(now)
     soon = [g['t'] for g in games if g['status'] in ('scheduled', 'time-tbd') and g['t'] > now]
     nxt = min(soon, default=None)
+    # a paper play that has tipped but isn't graded yet: check every 5 minutes so it grades at halftime (first halves end ~1 hour in)
+    live = [x for x in S['games'].values() if 'l' in x and 'r' not in x and timedelta(0) <= now - parse_t(x['t']) < timedelta(hours=3)]
+    if live: return 300
     return 600 if nxt and nxt - now < timedelta(minutes=90) else 0
 
 
@@ -114,7 +134,13 @@ def test():
     tip = datetime(2026, 12, 18, 0, 0, tzinfo=timezone.utc)
     S = {}; assert step(S, R(gm()), tip - timedelta(minutes=60)) == 600; x = S['games']['1']; assert x['l'] == 72.5 and x['bk'] == 'FanDuel'
     step(S, R(gm(h1=73.5, od=-150)), tip - timedelta(minutes=5)); assert x['l'] == 72.5 and x['now']['l'] == 73.5            # keeps the last playable number
-    step(S, R(gm(st='in_progress')), tip + timedelta(minutes=30)); assert 'r' not in x
+    assert step(S, R(gm(st='inprogress')), tip + timedelta(minutes=30)) == 300 and 'r' not in x                        # 1st half: keep checking
+    half = lambda st, **b: dict(gm(st=st), boxscore=b)
+    assert read(dict(games=[half('inprogress', period=1, clock='4:12', total_home_points=30, total_away_points=28)]))[0].get('h1') is None
+    step(S, R(half('halftime', period=1, total_home_points=35, total_away_points=33)), tip + timedelta(minutes=50)); assert x['r'] == 'W' and x['h1'] == 68
+    assert read(dict(games=[half('inprogress', period=1, clock='0:00', total_home_points=40, total_away_points=35)]))[0]['h1'] == 75
+    assert read(dict(games=[half('inprogress', period=2, clock='18:40', total_home_points=44, total_away_points=37, total_home_firsthalf_points=40, total_away_firsthalf_points=35)]))[0]['h1'] == 75
+    assert read(dict(games=[half('inprogress', period=2, clock='18:40', total_home_points=44, total_away_points=37)]))[0].get('h1') is None   # 2nd half needs the 1H score
     step(S, R(gm(st='complete', half=(35, 33))), tip + timedelta(hours=2)); assert x['r'] == 'W' and S['rec']['w'] == 1
     n = json.dumps(S); step(S, R(gm(st='complete', half=(35, 33))), tip + timedelta(hours=3)); assert json.dumps(S['games']) == json.dumps(json.loads(n)['games'])
     S2 = {}; step(S2, R(gm(od=-150)), tip - timedelta(minutes=60)); assert 'l' not in S2['games']['1']; step(S2, R(gm(st='in_progress')), tip); assert not S2['games']

@@ -1,7 +1,8 @@
 name: CBB 1H Unders paper tracker
 # Aidan, Dec 17 2026: paper-only tracker on CBB Potential bets for the one half spot that backtested as profitable: the 1H Under when a
 # book's first-half total is 48%+ of its own full-game total (tools/cbb_halves.py). No alerts, no bets. Hourly in season; a run stays
-# alive while a game is within 90 minutes of tip (a pass every 10 minutes). Publishes to the cbb-halves-data branch.
+# alive while a game is within 90 minutes of tip (a pass every 10 minutes), and every 5 minutes while a paper play is in its first half
+# so it grades at halftime (Dec 19 2026). Publishes to the cbb-halves-data branch.
 on:
   schedule:
     - cron: '41 * * 11,12,1,2,3,4 *'

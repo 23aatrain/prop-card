@@ -20,6 +20,7 @@ const SL_COLS = ['league','game_time','away_nick','home_nick','market','pick','u
 function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents);
+    if (d.action === 'kickoff') { if (d.kkey !== KEY) return out({ ok: false, error: 'wrong key' }); return setKickoff(d); }
     if (d.key !== KEY) return out({ ok: false, error: 'wrong key' });
     const sh = cardSheet(d);
     const head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
@@ -71,6 +72,28 @@ function setBetAlerts(d) {
       return out({ ok: true, alerts: d.on ? 'on' : 'off' });
     }
     return out({ ok: false, error: 'bet not found on the card' });
+  } finally { lock.releaseLock(); }
+}
+// Dec 19 2026 (Aidan): set a game's start time by hand from the CFB / CBB bet card (tap the time). Writes it as text ("3:30 PM")
+// into the kickoff column of every bet on that game (same matchup, and same date when given). The key arrives as "kkey".
+function setKickoff(d) {
+  if (!/^\d{1,2}:\d{2} [AP]M$/.test(d.kickoff || '')) return out({ ok: false, error: 'use a time like 7:30 PM' });
+  const lock = LockService.getScriptLock(); lock.waitLock(20000);
+  try {
+    const sh = cardSheet(d), head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+    const ix = n => head.indexOf(n), last = sh.getLastRow();
+    if (ix('kickoff') < 0 || last < 3) return out({ ok: false, error: 'bet not found' });
+    const rows = sh.getRange(3, 1, last - 2, head.length).getDisplayValues();
+    let n = 0;
+    rows.forEach((r, i) => {
+      if (r[ix('matchup')] !== d.matchup) return;
+      if (d.date && ix('date') >= 0 && r[ix('date')] && r[ix('date')] !== String(d.date)) return;
+      sh.getRange(i + 3, ix('kickoff') + 1).setValue("'" + d.kickoff); n++;
+    });
+    if (!n) return out({ ok: false, error: 'that game isn\'t on the card' });
+    const iu = ix('updated');
+    if (iu >= 0) sh.getRange(2, iu + 1).setValue(Utilities.formatDate(new Date(), 'America/New_York', "MMM d, h:mm a 'ET'"));
+    return out({ ok: true, updated: n });
   } finally { lock.releaseLock(); }
 }
 // The card sheet for a CFB-style bet: college basketball (sport 'ncaab') has its own sheet, college football is this script's own sheet.

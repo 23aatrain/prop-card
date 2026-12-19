@@ -87,6 +87,7 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 .plt{font-family:var(--display);font-size:24px;line-height:1.05;letter-spacing:.02em;min-width:0;overflow-wrap:anywhere}
 .pst{font:700 13px var(--cond);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}.pst.up{color:var(--win)}.pst.down{color:var(--loss)}
 .slip .bet .tlg.big{width:36px;height:36px;vertical-align:-6px;margin-right:10px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+.slip .game .koedit{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .slip .game .clock{border-radius:999px;padding:1px 10px;background:var(--chip)}
 .slip .game .clock.live{color:var(--bg);background:var(--accent)}
 .slip .game .score{color:var(--fg);font-variant-numeric:tabular-nums;letter-spacing:.06em;font-size:16px}
@@ -283,6 +284,7 @@ async function loadFeed() {
     feed = { label: m.week_label, dates: m.dates, updated: m.updated, unit: +m.unit || 50,
       rec: { w: +m.rec_w || 0, l: +m.rec_l || 0, p: +m.rec_p || 0, u: +m.rec_units || 0 },
       bets: recs.filter(r => r.bet).map(r => (r.kickoff = fixKO(r.kickoff), r)) };
+    applyKoEdits();
     $('err').hidden = true;
   } catch (e) { $('err').textContent = 'Could not load the bets right now. Refresh in a minute.'; $('err').hidden = false; }
 }
@@ -552,6 +554,35 @@ const when = (d, t) => { let s = ''; if (/^\d{8}$/.test(d || '')) { const dt = n
 // Remove a bet before kickoff (only on a device where the Line Shop's College football card connection is saved; same site, same storage).
 const ls = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
 const RM_KEY = 'cfbcard.removed';
+// Dec 19 2026 (Aidan): tap a bet's start time to fix it by hand. Saved to the feed sheet (every bet on that game) through the
+// Line Shop's card connection, so it shows on every device; kept in this browser too until the published sheet catches up.
+const KO_KEY = 'cfb.koEdits';
+function koEdits() { const m = ls(KO_KEY) || {}, now = Date.now(); for (const k in m) if (!m[k] || now - m[k].t > 30 * 60000) delete m[k]; try { localStorage.setItem(KO_KEY, JSON.stringify(m)); } catch (e) {} return m; }
+function applyKoEdits() { const m = koEdits(); (feed && feed.bets || []).forEach(x => { const e = m[x.date + '|' + x.matchup]; if (e) x.kickoff = e.k; }); }
+function koSpan(b) {
+  const sp = h('span', null, when(b.date, b.kickoff));
+  if (!(ls('lineshop.cfbUrl') && ls('lineshop.cfbKey'))) return sp;
+  sp.className = 'koedit'; sp.title = 'Tap to change the start time'; sp.tabIndex = 0; sp.setAttribute('role', 'button');
+  const go = async ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    const v = prompt('Start time (ET) for ' + (b.matchup || 'this game') + ', e.g. 7:30 PM', b.kickoff || '');
+    if (v == null) return;
+    const m = /^\s*(\d{1,2})(?::(\d{2}))?\s*([ap])\.?\s*m?\.?\s*$/i.exec(v);
+    if (!m || +m[1] < 1 || +m[1] > 12 || +(m[2] || 0) > 59) { alert('Use a time like 7:30 PM.'); return; }
+    const t = `${+m[1]}:${m[2] || '00'} ${m[3].toUpperCase()}M`;
+    sp.textContent = 'Saving…';
+    try {
+      // The key goes in "kkey" so an Apps Script older than Dec 19 refuses it ("wrong key") instead of adding a bad row.
+      const r = await fetch(ls('lineshop.cfbUrl'), { method: 'POST', body: JSON.stringify({ action: 'kickoff', sport: undefined, kkey: ls('lineshop.cfbKey'), matchup: b.matchup, date: b.date || '', kickoff: t }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(/wrong key/.test(j.error || '') ? 'the Apps Script needs the Dec 19 update (tools/cfb_add_bet.gs)' : (j.error || 'not saved'));
+      const e = koEdits(); e[b.date + '|' + b.matchup] = { k: t, t: Date.now() }; try { localStorage.setItem(KO_KEY, JSON.stringify(e)); } catch (er) {}
+      applyKoEdits(); render();
+    } catch (err) { sp.textContent = when(b.date, b.kickoff); alert('Couldn’t save the time: ' + err.message); }
+  };
+  sp.addEventListener('click', go); sp.addEventListener('keydown', e => { if (e.key === 'Enter') go(e); });
+  return sp;
+}
 const rmKey = b => [b.matchup, b.bet, b.book, b.odds].join('|');
 function removedRecently() { const m = ls(RM_KEY) || {}; const now = Date.now(); for (const k in m) if (now - m[k] > 20 * 60000) delete m[k]; try { localStorage.setItem(RM_KEY, JSON.stringify(m)); } catch (e) {} return m; }
 function kickoffMs(b) {
@@ -747,7 +778,7 @@ function render() {
     if (graded(b) && !sep) { sep = true; slips.append(h('div', 'gsep', 'Graded')); }
     const a = h('article', 'slip');
     const g0 = gameFor(b);
-    const gh = h('div', 'game'); gh.append(matchupLabel(b, g0), h('span', null, when(b.date, b.kickoff)));
+    const gh = h('div', 'game'); gh.append(matchupLabel(b, g0), koSpan(b));
     const pr = h('div', 'price'); pr.append(h('span', 'odds', b.odds || '')); if (b.book) pr.append(h('small', null, b.book));
     { const ru = riskWin(b); if (ru && isFinite(ru.risk) && isFinite(ru.win)) pr.append(h('small', 'units', ru.risk.toFixed(2) + 'u to win ' + ru.win.toFixed(2) + 'u')); }   // unit size, shown folded too
     const why = h('div', 'why');

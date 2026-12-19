@@ -1,0 +1,21 @@
+name: NBA flip split by side (one-off backtest)
+# Aidan, Dec 19 2026: does the second-half flip boost differ by side (home vs visitor, arena)? Saves to the nba-flip-split branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nba-flip-split.yml', 'tools/research/nba_flip_split.py']
+permissions:
+  contents: write
+jobs:
+  split:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git fetch -q --depth 1 origin nba-halves-hist && git show FETCH_HEAD:hist.csv > /tmp/hist.csv
+          mkdir /tmp/pub && python3 tools/research/nba_flip_split.py /tmp/hist.csv /tmp/pub
+          cd /tmp/pub && git init -q -b nba-flip-split && git add .
+          git -c user.name="nba-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA flip split by side"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" nba-flip-split

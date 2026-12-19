@@ -1711,6 +1711,22 @@
    "source": "https://www.espn.com/college-football/story/_/id/50821305/arizona-state-wide-receiver-reed-harris-enter-nfl-draft",
    "first_seen": "2026-12-18T22:40:29Z",
    "note": "ESPN: declaring for 2027 draft, not expected to play in Independence Bowl"
+  },
+  {
+   "team": "Missouri",
+   "player": "Darris Smith",
+   "reason": "draft opt-out",
+   "source": "https://www.columbiatribune.com/story/sports/college/tiger-extra/2026/12/19/two-mizzou-football-defensive-starters-opt-out-of-texas-bowl/93309248007/",
+   "first_seen": "2026-12-19T15:47:00Z",
+   "note": "Drinkwitz Dec 19: out of eligibility, beginning NFL training, not playing Texas Bowl"
+  },
+  {
+   "team": "Missouri",
+   "player": "Chris Graves Jr.",
+   "reason": "draft opt-out",
+   "source": "https://www.columbiatribune.com/story/sports/college/tiger-extra/2026/12/19/two-mizzou-football-defensive-starters-opt-out-of-texas-bowl/93309248007/",
+   "first_seen": "2026-12-19T15:47:00Z",
+   "note": "Drinkwitz Dec 19: out of eligibility, beginning NFL training, not playing Texas Bowl"
   }
  ]
 }

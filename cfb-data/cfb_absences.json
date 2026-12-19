@@ -1736,6 +1736,14 @@
    "first_seen": "2026-11-11T12:00:00Z",
    "out_since": "2026-11-10",
    "note": "QB hurt in week 10 vs Ohio; school's Dec 16 bowl preview says Miami enters the bowl on its No. 4 QB; first injury report not found, first_seen = day after the game"
+  },
+  {
+   "team": "Florida",
+   "player": "Vernell Brown III",
+   "reason": "injury",
+   "source": "https://floridagators.com/news/2026/12/8/football-carters-corner-reliaquest-bowl-history-baughs-ranking-browns-surgery-more-gators-tidbits",
+   "first_seen": "2026-09-28T12:00:00Z",
+   "note": "Knee injury first reported late Sept (Tampa Bay Times 2026-09-28); season-ending knee surgery reported 2026-11-24; out for ReliaQuest Bowl per Florida 2026-12-08"
   }
  ]
 }

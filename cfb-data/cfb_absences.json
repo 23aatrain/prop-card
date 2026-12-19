@@ -1703,6 +1703,14 @@
    "source": "https://lastwordonsports.com/collegefootball/2026/12/18/myrtle-beach-bowl/",
    "first_seen": "2026-12-01T12:00:00Z",
    "note": "portal plan first reported Tuesday night Dec 1 by ESPN's Max Olson (Heavy, https://heavy.com/sports/college-football/app-state-50-catch-wr-makes-transfer-decision/, no time found); bowl absence confirmed Dec 18 by Last Word on Sports"
+  },
+  {
+   "team": "Tennessee",
+   "player": "Faizon Brandon",
+   "reason": "injury (season-ending knee surgery)",
+   "source": "https://www.timesfreepress.com/news/2026/nov/30/brandon-out-for-tennessees-upcoming-playoff-run-with-knee-injury/",
+   "first_seen": "2026-11-30T17:00:00Z",
+   "note": "Backup/rotation QB (George MacIntyre starts vs Iowa and was the main passer); not main QB, valued ~0.5 pts by cfb_optouts.py"
   }
  ]
 }

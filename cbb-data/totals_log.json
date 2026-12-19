@@ -17,7 +17,7 @@
 "clv_n": 6,
 "clv_avg": -0.58,
 "clv_beat": 2,
-"open": 3
+"open": 5
 },
 "bets": [
 {
@@ -503,11 +503,63 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-19|Xavier|Marquette",
+"date": "2026-12-19",
+"start": "2026-12-19T23:30:00.000Z",
+"away": "Xavier",
+"home": "Marquette",
+"neutral": false,
+"side": "Over",
+"line": 148.5,
+"odds": -102,
+"book": "Novig",
+"open_total": 148.5,
+"model_total": 151.6,
+"edge": 3.1,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-19T21:53:55.315577+00:00",
+"an_id": 301320,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
+"key": "2026-12-20|Houston|Florida State",
+"date": "2026-12-20",
+"start": "2026-12-20T18:00:00.000Z",
+"away": "Houston",
+"home": "Florida State",
+"neutral": true,
+"side": "Under",
+"line": 150.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 150.5,
+"model_total": 146.5,
+"edge": 4.0,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-19T20:56:11.726729+00:00",
+"an_id": 298421,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-19T08:56:58.252437+00:00"
+"updated": "2026-12-19T22:14:50.794296+00:00"
 }

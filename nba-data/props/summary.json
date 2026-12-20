@@ -1,0 +1,214 @@
+{
+"updated": "Sun Dec 20, 1:25 AM ET",
+"record": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"roi": null,
+"n": 0
+},
+"by_month": {},
+"by_stat": {},
+"open": 1,
+"voids": 0,
+"analysts": [
+{
+"name": "Joe Dellera",
+"w": 1391,
+"l": 1370,
+"p": 85,
+"units": 131.0
+},
+{
+"name": "Kyle Murray",
+"w": 1478,
+"l": 1379,
+"p": 63,
+"units": 115.1
+},
+{
+"name": "The Propfessor",
+"w": 363,
+"l": 265,
+"p": 4,
+"units": 112.7
+},
+{
+"name": "Jim Turvey",
+"w": 634,
+"l": 584,
+"p": 26,
+"units": 90.4
+},
+{
+"name": "Topper",
+"w": 1568,
+"l": 1480,
+"p": 74,
+"units": 85.2
+},
+{
+"name": "Cam Is Money",
+"w": 732,
+"l": 597,
+"p": 18,
+"units": 56.1
+},
+{
+"name": "Brian Matthews",
+"w": 131,
+"l": 123,
+"p": 8,
+"units": 40.9
+},
+{
+"name": "Matt DiLeo",
+"w": 326,
+"l": 246,
+"p": 7,
+"units": 39.4
+},
+{
+"name": "Doug Ziefel",
+"w": 169,
+"l": 124,
+"p": 3,
+"units": 36.6
+},
+{
+"name": "Gilles Gallant",
+"w": 399,
+"l": 407,
+"p": 15,
+"units": 35.3
+},
+{
+"name": "Colby Marchio",
+"w": 51,
+"l": 43,
+"p": 1,
+"units": 34.2
+},
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"w": 210,
+"l": 143,
+"p": 3,
+"units": 34.0
+},
+{
+"name": "Chris Gimino",
+"w": 200,
+"l": 149,
+"p": 31,
+"units": 31.8
+},
+{
+"name": "PvB Bets",
+"w": 94,
+"l": 53,
+"p": 6,
+"units": 27.7
+},
+{
+"name": "Collin Whitchurch",
+"w": 439,
+"l": 366,
+"p": 13,
+"units": 25.7
+},
+{
+"name": "MJC",
+"w": 87,
+"l": 122,
+"p": 0,
+"units": 23.4
+},
+{
+"name": "Austin Pendergrass",
+"w": 144,
+"l": 140,
+"p": 8,
+"units": 21.1
+},
+{
+"name": "Brandon Anderson",
+"w": 125,
+"l": 214,
+"p": 0,
+"units": 13.5
+},
+{
+"name": "Babs .",
+"w": 99,
+"l": 82,
+"p": 9,
+"units": 12.5
+},
+{
+"name": "Sandy Plashkes",
+"w": 341,
+"l": 292,
+"p": 30,
+"units": 7.2
+},
+{
+"name": "The Degenerate",
+"w": 54,
+"l": 61,
+"p": 1,
+"units": 4.5
+},
+{
+"name": "nbaWatts",
+"w": 336,
+"l": 347,
+"p": 5,
+"units": 3.8
+},
+{
+"name": "Lines at Lunch",
+"w": 115,
+"l": 96,
+"p": 13,
+"units": 3.7
+},
+{
+"name": "Brian Condon",
+"w": 358,
+"l": 310,
+"p": 14,
+"units": 2.3
+},
+{
+"name": "MoneyLineWixted",
+"w": 39,
+"l": 31,
+"p": 4,
+"units": 1.3
+},
+{
+"name": "Calvin Wetzel",
+"w": 63,
+"l": 54,
+"p": 2,
+"units": 1.1
+},
+{
+"name": "Wright BrosBet",
+"w": 34,
+"l": 27,
+"p": 1,
+"units": 0.5
+},
+{
+"name": "Grant Neiffer",
+"w": 301,
+"l": 290,
+"p": 28,
+"units": 0.2
+}
+],
+"analysts_rule": "Up in units on 50+ graded NBA prop picks (Action Network, 2023-24 on, 1 unit risked at the posted price)."
+}

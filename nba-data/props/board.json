@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 3:02 PM ET",
+"updated": "Sun Dec 20, 3:52 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -75,8 +75,36 @@
 "home": "Toronto Raptors",
 "start": "2026-12-20T20:30:00.000Z",
 "tip_et": "Sun Dec 20, 3:30 PM ET",
-"started": false,
+"started": true,
 "props": [
+{
+"player": "Jabari Smith Jr.",
+"team": "Houston Rockets",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1391-1370-85",
+"units": 131.0,
+"line": 12.5,
+"odds": -120.0,
+"posted": "3:20 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 12.5,
+"odds": -120.0,
+"model": {
+"proj": 14.8,
+"min": 31.0,
+"p": 0.59,
+"push": 0.0,
+"ev": 0.082
+}
+},
 {
 "player": "Amen Thompson",
 "team": "Houston Rockets",
@@ -144,7 +172,7 @@
 "tip_et": "Sun Dec 20, 4:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Utah Jazz @ Cleveland Cavaliers",

@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 2:18 PM ET",
+"updated": "Sun Dec 20, 3:02 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Brooklyn Nets",
 "start": "2026-12-20T20:00:00.000Z",
 "tip_et": "Sun Dec 20, 3:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Egor Demin",

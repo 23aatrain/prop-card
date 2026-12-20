@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 1:25 AM ET",
+"updated": "Sun Dec 20, 1:27 AM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -157,8 +157,8 @@
 "started": false,
 "props": [
 {
-"player": "V.Wembanyama",
-"team": "",
+"player": "Victor Wembanyama",
+"team": "San Antonio Spurs",
 "stat": "Blocks",
 "side": "Over",
 "experts": [
@@ -172,11 +172,17 @@
 }
 ],
 "n_experts": 1,
-"status": "no model",
-"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
 "line": 3.5,
 "odds": 124.0,
-"model": null
+"model": {
+"proj": 3.5,
+"min": 34.0,
+"p": 0.326,
+"push": 0.0,
+"ev": -0.27
+}
 }
 ],
 "other_picks": 0

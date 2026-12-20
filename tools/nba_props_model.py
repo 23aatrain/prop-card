@@ -28,7 +28,8 @@ def norm(s):
 
 def short_key(full):
     p = re.sub(r"['’`]", '', unicodedata.normalize('NFKD', str(full or '')).encode('ascii', 'ignore').decode()).replace('.', ' ')
-    p = [x for x in re.sub(r'\b(Jr|Sr|II|III|IV|V)\b', '', p).split() if x]
+    p = p.split()
+    p = p[:2] + [x for x in p[2:] if x not in ('Jr', 'Sr', 'II', 'III', 'IV', 'V')]   # suffixes only after the first two names ('V. Wembanyama')
     return (p[0][0] + ''.join(p[1:])).lower() if len(p) > 1 else norm(full)
 
 

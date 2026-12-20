@@ -17,13 +17,16 @@ for r in s.itertuples():
     ID[str(r.home_id)] = r.home_team; ID[str(r.away_id)] = r.away_team
 try: old = json.load(open(OUT))
 except Exception: old = {'games': []}
-season = int(s.season.max())
-URL = (f'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard'
-       f'?seasontype=3&groups=80&limit=300&dates={season}1215-{season + 1}0131')
+URL = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates={}&groups=80&limit=300'
+import datetime
+_now = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=5)   # ET day; yesterday too, for late finals
+DAYS = [(_now - datetime.timedelta(days=d)).strftime('%Y%m%d') for d in (1, 0)]
 games = []
 try:
-    req = urllib.request.Request(URL, headers={'User-Agent': 'Mozilla/5.0'})
-    ev = json.load(urllib.request.urlopen(req, timeout=30)).get('events', [])
+    ev = []
+    for d in DAYS:
+        req = urllib.request.Request(URL.format(d), headers={'User-Agent': 'Mozilla/5.0'})
+        ev += json.load(urllib.request.urlopen(req, timeout=30)).get('events', [])
     for e in ev:
         c = e['competitions'][0]; tm = {}
         for x in c['competitors']:
@@ -34,7 +37,10 @@ try:
         games.append({'home': tm['home'][0], 'away': tm['away'][0], 'home_points': tm['home'][1], 'away_points': tm['away'][1],
                       'final': bool(stt.get('completed')), 'status': stt.get('shortDetail', ''), 'start': e.get('date')})
 except Exception as ex:
-    print('ESPN scoreboard not reached:', ex); games = old.get('games', [])
+    print('ESPN scoreboard not reached:', ex); games = []
+# keep earlier days' games already saved
+for g in old.get('games', []):
+    if not any({x['home'], x['away']} == {g['home'], g['away']} for x in games): games.append(g)
 # schedule finals count as finals too, so a slow ESPN feed never hides one
 for r in s[(s.season_type == 'postseason') & (s.completed == True)].itertuples():
     if r.home_team in BT and r.away_team in BT and not any({g['home'], g['away']} == {r.home_team, r.away_team} and g['final'] for g in games):

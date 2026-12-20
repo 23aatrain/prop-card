@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 3,
-"l": 3,
+"w": 5,
+"l": 5,
 "p": 0,
-"units": -0.18,
-"clv_n": 6,
-"clv_avg": -0.58,
-"clv_beat": 2,
-"open": 6
+"units": -0.3,
+"clv_n": 10,
+"clv_avg": -0.05,
+"clv_beat": 4,
+"open": 2
 },
 "bets": [
 {
@@ -446,11 +446,11 @@
 "at": "2026-12-18T22:09:08.418173+00:00",
 "an_id": 298361,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 138,
+"result": "Loss",
+"close": 150.5,
+"clv_pts": 1.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-19|LSU New Orleans|Houston Christian",
@@ -472,11 +472,11 @@
 "at": "2026-12-19T01:24:35.842210+00:00",
 "an_id": 298341,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 158,
+"result": "Win",
+"close": 149.5,
+"clv_pts": -2.0,
+"units_won": 1
 },
 {
 "key": "2026-12-19|Old Dominion|South Alabama",
@@ -498,11 +498,11 @@
 "at": "2026-12-18T22:29:50.838232+00:00",
 "an_id": 298400,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 140,
+"result": "Win",
+"close": 131.5,
+"clv_pts": 4.0,
+"units_won": 1
 },
 {
 "key": "2026-12-19|Xavier|Marquette",
@@ -524,11 +524,11 @@
 "at": "2026-12-19T21:53:55.315577+00:00",
 "an_id": 301320,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 128,
+"result": "Loss",
+"close": 148.5,
+"clv_pts": 0.0,
+"units_won": -1.02
 },
 {
 "key": "2026-12-20|Houston|Florida State",
@@ -587,5 +587,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-20T03:22:00.474568+00:00"
+"updated": "2026-12-20T08:59:06.525684+00:00"
 }

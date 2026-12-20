@@ -1824,6 +1824,23 @@
    "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
    "first_seen": "2026-12-12T12:00:00Z",
    "note": "starting LT; portal plan dated 12/12 on Ozark Edge tracker; Idaho Press Dec 19 (spelled Burnes)"
+  },
+  {
+   "team": "New Mexico",
+   "player": "Scottre Humphrey",
+   "reason": "injury",
+   "source": "https://www.abqjournal.com/sports/rb-scottre-humphrey-ruled-out-for-frisco-bowl/3183898",
+   "first_seen": "2026-12-05T12:00:00Z",
+   "out_since": "2026-12-04",
+   "note": "Lower-body injury in Mountain West title game Dec 4; first_seen set to day after the injury (no earlier report found); ruled out for Frisco Bowl by interim coach Nowinsky Dec 18 (article 2026-12-19T01:59Z)"
+  },
+  {
+   "team": "New Mexico",
+   "player": "Will Hicks",
+   "reason": "left team",
+   "source": "https://www.abqjournal.com/sports/rb-scottre-humphrey-ruled-out-for-frisco-bowl/3183898",
+   "first_seen": "2026-12-19T01:59:00Z",
+   "note": "Reserve safety; UNM spokesman said no longer with team entering Frisco Bowl"
   }
  ]
 }

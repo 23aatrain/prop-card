@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/nba-props-bt.yml', 'tools/research/nba_props_probe.py', 'tools/research/nba_props_bt.py']
+    paths: ['.github/workflows/nba-props-bt.yml', 'tools/research/nba_props_bt.py']
 permissions:
   contents: write
 jobs:
@@ -15,7 +15,6 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           mkdir /tmp/pub
-          python3 tools/research/nba_props_probe.py /tmp/pub || echo probe failed
           if [ -f tools/research/nba_props_bt.py ]; then python3 tools/research/nba_props_bt.py /tmp/pub 2>&1 | tee /tmp/pub/log.txt; fi
           cd /tmp/pub && git init -q -b nba-props-bt && git add .
           git -c user.name="nba-props-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA props backtest"

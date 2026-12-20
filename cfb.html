@@ -480,7 +480,17 @@ function gamesOf(b) {
   return out;
 }
 const isParlay = b => /parlay/i.test(b.type || '') || /^\s*parlay/i.test(b.bet || '');
+// Dec 19 2026 (Aidan: his "1H Texas -9.5" bet, type "1H Spread", never graded): a single 1H / 1Q bet grades like a parlay leg on that
+// half or quarter only, the moment it ends. Returns the bet with the plain type and the game cut to that period, or null.
+const PER_RE = /^\s*(1h|1q|1st half|first half|1st quarter|first quarter)\b\s*/i;
+function perBet(b, g) {
+  if (!b || b.period !== undefined || isParlay(b)) return null;
+  const m = PER_RE.exec(b.type || '') || PER_RE.exec(b.bet || ''); if (!m) return null;
+  const per = /q/i.test(m[1]) ? '1Q' : '1H';
+  return { b: Object.assign({}, b, { type: (b.type || '').replace(PER_RE, '').trim(), period: per }), g: periodView(g, per) };
+}
 function liveResult(b, g) {
+  { const pb = perBet(b, g); if (pb) return pb.g ? liveResult(pb.b, pb.g) : null; }
   if (isParlay(b)) {
     const legs = parlayLegs(b); if (!legs.length || legs.some(l => !l)) return null;
     const r = legs.map(l => liveResult(l, periodView(l.g !== undefined ? l.g : g, l.period)));
@@ -531,6 +541,7 @@ function scoreBox(b, g, stOverride) {
   box.append(ft); return box;
 }
 function standing(b, g) {
+  { const pb = perBet(b, g); if (pb) return pb.g ? standing(pb.b, pb.g) : null; }
   if (!g || g.state === 'pre') return null;
   const line = parseFloat(b.line), type = (b.type || '').toLowerCase();
   const sl = slotOf(b, g), sideIsHome = sl === 'home', sideIsAway = sl === 'away';

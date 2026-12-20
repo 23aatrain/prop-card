@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 9:47 AM ET",
+"updated": "Sun Dec 20, 10:36 AM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -261,7 +261,7 @@
 "model": null
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Sacramento Kings @ Miami Heat",
@@ -500,7 +500,7 @@
 "tip_et": "Sun Dec 20, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Golden State Warriors @ Milwaukee Bucks",
@@ -577,7 +577,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 }
 ]
 }

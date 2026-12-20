@@ -14,6 +14,10 @@ then head-to-head, then grade (an approximation of real tiebreakers). Committee:
 lifts it ~2, plus noise. Field: 4 power champions + top Group of 6 champion + next 7; top 4 get byes.
 Once tools/cfp_state.json has a bracket, only the playoff is simulated.
 
+Finished playoff games (Dec 20 2026, Aidan: "update the CFB Sim now and after each game"): a CFP game that is final in
+SCHEDULE.csv, or in cfb-data/cfp_results.json (next to grades.csv; written from ESPN's scoreboard by tools/cfp_live.py in
+the cfp-sim GitHub Action), always goes to its real winner, and the bracket shows the final score in place of the odds.
+
 Players out, round by round (Dec 5 2026, Aidan: "factor in when players will return from injury"): absences in
 cfb-data/cfb_absences.json (next to grades.csv) count only in the rounds they miss. An entry with "back_for" (first round,
 quarterfinal, semifinal or title game) plays from that round on; one without it (opt-outs, portal, season-ending injuries)
@@ -135,9 +139,27 @@ def season(rng, chalk=False):
         if t not in field: field.append(t)
     return sorted(field, key=lambda t: (sc[t], RK[t])), part, champ, res
 R1 = [(8, 9, 1), (5, 12, 4), (6, 11, 3), (7, 10, 2)]
+RES = {}   # frozenset({a, b}) -> (winner, {team: points}) for finished CFP games
+def _addres(a, b, pa, pb):
+    try: pa, pb = int(float(pa)), int(float(pb))
+    except (TypeError, ValueError): return
+    if a != b and pa != pb: RES[frozenset((a, b))] = (a if pa > pb else b, {a: pa, b: pb})
+_BT = set(st.get('bracket') or [])
+_cfp = s.notes.fillna('').astype(str).str.contains('College Football Playoff')
+if 'playoff.competition' in s.columns: _cfp |= s['playoff.competition'].fillna('').astype(str).str.contains('Playoff')
+for _r in s[(s.season_type == 'postseason') & _cfp & (s.completed == True)].itertuples():
+    if _r.home_team in _BT and _r.away_team in _BT: _addres(_r.home_team, _r.away_team, _r.home_points, _r.away_points)
+_RP = os.path.join(os.path.dirname(os.path.abspath(GPATH)), 'cfp_results.json')
+if os.path.exists(_RP):
+    for _x in json.load(open(_RP)).get('games', []):
+        if _x.get('final') and _x.get('home') in _BT and _x.get('away') in _BT: _addres(_x['home'], _x['away'], _x.get('home_points'), _x.get('away_points'))
+print('finished CFP games:', {' vs '.join(sorted(k)): v[0] for k, v in RES.items()})
 def playoff(seeds, rng, cnt):
     S = dict(enumerate(seeds, 1))
-    pl = lambda a, b, k, home=None: a if rng.random() < (ph(a, b, False, k) if home == a else ph(a, b, True, k)) else b
+    def pl(a, b, k, home=None):
+        r = RES.get(frozenset((a, b)))
+        if r: return r[0]
+        return a if rng.random() < (ph(a, b, False, k) if home == a else ph(a, b, True, k)) else b
     r1 = {q: pl(S[h], S[a], 0, S[h]) for h, a, q in R1}
     qf = [(S[q], r1[q]) for q in (1, 4, 3, 2)]
     for a, b in qf: cnt[a]['quarterfinal'] += 1; cnt[b]['quarterfinal'] += 1
@@ -162,8 +184,15 @@ for _ in range(M): playoff(seeds, rng2, rc)
 run = {t: [100.0 if i < 4 else round(100 * rc[t]['quarterfinal'] / M, 1)] + [round(100 * rc[t][k] / M, 1) for k in ('semifinal', 'title game', 'champion')] for i, t in enumerate(seeds)}
 # ---- page
 E = lambda x: html.escape(str(x)); inv = {t: i + 1 for i, t in enumerate(seeds)}; S = dict(enumerate(seeds, 1))
-P = lambda a, b, home=None, k=None: ph(a, b, False, k) if home == a else ph(a, b, True, k)
+def P(a, b, home=None, k=None):
+    r = RES.get(frozenset((a, b)))
+    if r: return 1.0 if r[0] == a else 0.0
+    return ph(a, b, False, k) if home == a else ph(a, b, True, k)
 fav = lambda a, b, home=None, k=None: a if P(a, b, home, k) >= .5 else b
+def tx(a, b, p):   # chip text: final score once the game is over, else the model's win chance
+    r = RES.get(frozenset((a, b)))
+    return (str(r[1][a]), str(r[1][b])) if r else (f"{p*100:.0f}%", f"{(1-p)*100:.0f}%")
+fin = lambda a, b: ' · <b>Final</b>' if frozenset((a, b)) in RES else ''
 def lnrow(a, b, home=None):
     l, t = mline(a, b, home), mtot(a, b)
     if l is None and t is None: return ''
@@ -173,17 +202,17 @@ BG = st.get('bracket_games', {}) if fixed else {}
 cols = [[], [], [], []]; w1 = {}
 for h, a, q in R1:
     th, ta = S[h], S[a]; p = P(th, ta, th, 0); w = fav(th, ta, th, 0); w1[q] = w
-    cols[0].append(f'<div class="gm"><div class="gl">First round · at {E(th)}{(" · " + E(BG["first_round"][str(h)])) if BG.get("first_round", {}).get(str(h)) else ""}</div>{chip(h, th, f"{p*100:.0f}%", w == th)}{chip(a, ta, f"{(1-p)*100:.0f}%", w == ta)}{lnrow(th, ta, th)}</div>')
+    cols[0].append(f'<div class="gm"><div class="gl">First round · at {E(th)}{(" · " + E(BG["first_round"][str(h)])) if BG.get("first_round", {}).get(str(h)) and not fin(th, ta) else ""}{fin(th, ta)}</div>{chip(h, th, tx(th, ta, p)[0], w == th)}{chip(a, ta, tx(th, ta, p)[1], w == ta)}{lnrow(th, ta, th)}</div>')
 wq = []
 for q in (1, 4, 3, 2):
     a, b = S[q], w1[q]; p = P(a, b, None, 1); w = fav(a, b, None, 1); wq.append(w)
-    cols[1].append(f'<div class="gm"><div class="gl">{E(BG["quarterfinal"][str(q)]) if BG.get("quarterfinal", {}).get(str(q)) else "Quarterfinal"}</div>{chip(q, a, f"{p*100:.0f}%", w == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", w == b)}{lnrow(a, b)}</div>')
+    cols[1].append(f'<div class="gm"><div class="gl">{E(BG["quarterfinal"][str(q)]) if BG.get("quarterfinal", {}).get(str(q)) else "Quarterfinal"}{fin(a, b)}</div>{chip(q, a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b)}</div>')
 ws = []
 for a, b in ((wq[0], wq[1]), (wq[2], wq[3])):
     p = P(a, b, None, 2); w = fav(a, b, None, 2); ws.append(w)
-    cols[2].append(f'<div class="gm"><div class="gl">Semifinal{(" · " + E(BG["semifinal"])) if BG.get("semifinal") else ""}</div>{chip(inv[a], a, f"{p*100:.0f}%", w == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", w == b)}{lnrow(a, b)}</div>')
+    cols[2].append(f'<div class="gm"><div class="gl">Semifinal{(" · " + E(BG["semifinal"])) if BG.get("semifinal") else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b)}</div>')
 a, b = ws; p = P(a, b, None, 3); ch = fav(a, b, None, 3)
-cols[3].append(f'<div class="gm fin"><div class="gl">Title game{(" · " + E(BG["title"])) if BG.get("title") else ""}</div>{chip(inv[a], a, f"{p*100:.0f}%", ch == a)}{chip(inv[b], b, f"{(1-p)*100:.0f}%", ch == b)}{lnrow(a, b)}<div class="champ">Projected champion<br><b>{E(ch)}</b> · wins it all {run[ch][3]}%</div></div>')
+cols[3].append(f'<div class="gm fin"><div class="gl">Title game{(" · " + E(BG["title"])) if BG.get("title") else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], ch == a)}{chip(inv[b], b, tx(a, b, p)[1], ch == b)}{lnrow(a, b)}<div class="champ">{"National champion" if fin(a, b) else "Projected champion"}<br><b>{E(ch)}</b>{"" if fin(a, b) else f" · wins it all {run[ch][3]}%"}</div></div>')
 bracket = '<div class="bk">' + ''.join(f'<div class="col">{"".join(c)}</div>' for c in cols) + '</div>'
 runrows = ''.join(f'<tr><td class="n">{i}</td><td>{E(t)}</td><td class="n">{gr(t)}</td>' + ''.join(f'<td class="n"><span class="bar" style="--v:{v}"></span><span class="v">{"bye" if (k == 0 and i <= 4) else f"{v:.1f}%"}</span></td>' for k, v in enumerate(run[t])) + '</tr>' for i, t in S.items())
 pc = lambda t, k: 100 * cnt[t][k] / N

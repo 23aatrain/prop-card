@@ -1,0 +1,47 @@
+name: CFP Simulator after each game
+# Dec 20 2026 (Aidan): "update the CFB Sim now and after each game". Checks ESPN every 15 minutes; when a CFP game
+# has gone final, reruns tools/cfp_sim.py with that result locked in and publishes cfp-sim.html.
+on:
+  schedule:
+    - cron: '4,19,34,49 * 15-31 12 *'
+    - cron: '4,19,34,49 * 1-31 1 *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Rerun the sim even if no new game is final'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: cfp-sim
+  cancel-in-progress: false
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Finished CFP games
+        id: live
+        run: |
+          pip install -q numpy pandas pyarrow
+          Y=$(python3 -c "import json;print(json.load(open('cfb-data/meta.json')).get('season',''))" 2>/dev/null || true)
+          [ -n "$Y" ] || Y=$(date -u -d '-60 days' +%Y)
+          curl -sfL "https://raw.githubusercontent.com/sportsdataverse/cfbfastR-data/main/schedules/csv/cfb_schedules_${Y}.csv" -o /tmp/sched.csv
+          python3 -I tools/cfp_live.py /tmp/sched.csv tools/cfp_state.json cfb-data/cfp_results.json | tee /tmp/live.txt
+          grep -q '^changed=true' /tmp/live.txt && echo "run=true" >> "$GITHUB_OUTPUT" || true
+      - name: Rerun the CFP Simulator
+        if: steps.live.outputs.run == 'true' || inputs.force
+        run: python3 -I tools/cfp_sim.py cfb-data/grades.csv /tmp/sched.csv tools/cfp_state.json cfp-sim.html
+      - name: Publish
+        if: steps.live.outputs.run == 'true' || inputs.force
+        run: |
+          git config user.name "cfp-sim-bot"; git config user.email "actions@users.noreply.github.com"
+          git add cfp-sim.html cfb-data/cfp_results.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "CFP Simulator after a final $(date -u +%FT%TZ)"
+          for i in 1 2 3 4; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done; exit 1

@@ -1,0 +1,41 @@
+{
+ "_about": "CFP games from ESPN (finals lock in on the CFP Simulator). Written by tools/cfp_live.py.",
+ "games": [
+  {
+   "home": "BYU",
+   "away": "Indiana",
+   "home_points": 31,
+   "away_points": 21,
+   "final": true,
+   "status": "Final",
+   "start": "2026-12-19T01:00:00.000Z"
+  },
+  {
+   "home": "Tennessee",
+   "away": "Iowa",
+   "home_points": 24,
+   "away_points": 25,
+   "final": true,
+   "status": "Final",
+   "start": "2026-12-19T17:00:00.000Z"
+  },
+  {
+   "home": "Texas",
+   "away": "Boise State",
+   "home_points": 44,
+   "away_points": 18,
+   "final": true,
+   "status": "Final",
+   "start": "2026-12-19T20:30:00.000Z"
+  },
+  {
+   "home": "Miami",
+   "away": "Texas Tech",
+   "home_points": 35,
+   "away_points": 33,
+   "final": true,
+   "status": "Final",
+   "start": "2026-12-20T00:30:00.000Z"
+  }
+ ]
+}

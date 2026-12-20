@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 1:27 AM ET",
+"updated": "Sun Dec 20, 8:51 AM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -9,8 +9,65 @@
 "start": "2026-12-20T20:00:00.000Z",
 "tip_et": "Sun Dec 20, 3:00 PM ET",
 "started": false,
-"props": [],
-"other_picks": 1
+"props": [
+{
+"player": "Egor Demin",
+"team": "Brooklyn Nets",
+"stat": "Assists",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 2.5,
+"odds": 101.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 2.5,
+"odds": 101.0,
+"model": {
+"proj": 2.8,
+"min": 20.4,
+"p": 0.49,
+"push": 0.0,
+"ev": -0.016
+}
+},
+{
+"player": "Anthony Davis",
+"team": "Washington Wizards",
+"stat": "Pts+Reb",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 33.5,
+"odds": -103.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 33.5,
+"odds": -103.0,
+"model": {
+"proj": 37.0,
+"min": 35.2,
+"p": 0.408,
+"push": 0.0,
+"ev": -0.195
+}
+}
+],
+"other_picks": 2
 },
 {
 "game": "Houston Rockets @ Toronto Raptors",
@@ -19,7 +76,36 @@
 "start": "2026-12-20T20:30:00.000Z",
 "tip_et": "Sun Dec 20, 3:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"stat": "Reb+Ast",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 11.5,
+"odds": 102.0,
+"posted": "1:53 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 11.5,
+"odds": 102.0,
+"model": {
+"proj": 11.7,
+"min": 33.2,
+"p": 0.523,
+"push": 0.0,
+"ev": 0.057
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -40,6 +126,34 @@
 "tip_et": "Sun Dec 20, 6:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Meleek Thomas",
+"team": "Cleveland Cavaliers",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 8.5,
+"odds": 102.0,
+"posted": "1:52 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 8.5,
+"odds": 102.0,
+"model": {
+"proj": 10.1,
+"min": 19.0,
+"p": 0.567,
+"push": 0.0,
+"ev": 0.145
+}
+},
 {
 "player": "Jarrett Allen",
 "team": "Cleveland Cavaliers",
@@ -95,6 +209,56 @@
 "push": 0.0,
 "ev": -0.093
 }
+},
+{
+"player": "Lauri Markkanen",
+"team": "Utah Jazz",
+"stat": "Threes",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 2.5,
+"odds": 124.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 2.5,
+"odds": 124.0,
+"model": {
+"proj": 3.1,
+"min": 28.0,
+"p": 0.371,
+"push": 0.0,
+"ev": -0.169
+}
+},
+{
+"player": "Jaren Jackson Jr.",
+"team": "Utah Jazz",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 11.5,
+"odds": 114.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"line": 11.5,
+"odds": 114.0,
+"model": null
 }
 ],
 "other_picks": 0
@@ -107,6 +271,34 @@
 "tip_et": "Sun Dec 20, 6:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Domantas Sabonis",
+"team": "Sacramento Kings",
+"stat": "Assists",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 3.5,
+"odds": 116.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 3.5,
+"odds": 116.0,
+"model": {
+"proj": 3.5,
+"min": 27.2,
+"p": 0.562,
+"push": 0.0,
+"ev": 0.214
+}
+},
 {
 "player": "Bam Adebayo",
 "team": "Miami Heat",
@@ -145,7 +337,36 @@
 "start": "2026-12-21T00:00:00.000Z",
 "tip_et": "Sun Dec 20, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 16.5,
+"odds": 103.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 16.5,
+"odds": 103.0,
+"model": {
+"proj": 17.2,
+"min": 31.4,
+"p": 0.503,
+"push": 0.0,
+"ev": 0.021
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -156,6 +377,90 @@
 "tip_et": "Sun Dec 20, 7:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Dylan Harper",
+"team": "San Antonio Spurs",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1571-1484-74",
+"units": 84.5,
+"line": 19.5,
+"odds": -103.0,
+"posted": "8:42 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 19.5,
+"odds": -103.0,
+"model": {
+"proj": 18.1,
+"min": 28.0,
+"p": 0.612,
+"push": 0.0,
+"ev": 0.206
+}
+},
+{
+"player": "Jeremiah Fears",
+"team": "New Orleans Pelicans",
+"stat": "Assists",
+"side": "Over",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 4.5,
+"odds": 114.0,
+"posted": "1:54 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 4.5,
+"odds": 114.0,
+"model": {
+"proj": 4.9,
+"min": 28.0,
+"p": 0.511,
+"push": 0.0,
+"ev": 0.094
+}
+},
+{
+"player": "Jalen Green",
+"team": "New Orleans Pelicans",
+"stat": "Rebounds",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 3.5,
+"odds": 119.0,
+"posted": "1:53 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 3.5,
+"odds": 119.0,
+"model": {
+"proj": 4.0,
+"min": 30.0,
+"p": 0.47,
+"push": 0.0,
+"ev": 0.03
+}
+},
 {
 "player": "Victor Wembanyama",
 "team": "San Antonio Spurs",
@@ -214,7 +519,64 @@
 "start": "2026-12-21T03:00:00.000Z",
 "tip_et": "Sun Dec 20, 10:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Kobe Sanders",
+"team": "LA Clippers",
+"stat": "PRA",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 17.5,
+"odds": -106.0,
+"posted": "1:52 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 17.5,
+"odds": -106.0,
+"model": {
+"proj": 8.7,
+"min": 17.0,
+"p": 0.914,
+"push": 0.0,
+"ev": 0.777
+}
+},
+{
+"player": "Max Strus",
+"team": "LA Clippers",
+"stat": "Reb+Ast",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 8.5,
+"odds": -102.0,
+"posted": "1:52 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 8.5,
+"odds": -102.0,
+"model": {
+"proj": 6.2,
+"min": 23.0,
+"p": 0.769,
+"push": 0.0,
+"ev": 0.522
+}
+}
+],
 "other_picks": 0
 }
 ]

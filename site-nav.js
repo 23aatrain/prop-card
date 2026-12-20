@@ -39,7 +39,8 @@
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },
       { href: 'nba-players.html', label: 'Player grades', desc: 'Every rotation player ranked at his position by GmSc' },
       { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' },
-      { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' } ] },
+      { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' },
+      { href: 'nba-props.html', label: 'Props (paper)', desc: 'Profitable analysts\' props checked by the model; paper test, no bets' } ] },
     { id: 'nhl', label: 'NHL', icon: '\ud83c\udfd2', pages: [
       { href: 'nhl-grades.html', label: 'Team grades', desc: 'Model grades, goalies, upcoming games and team profiles' },
       { href: 'nhl-players.html', label: 'Player grades', desc: 'Skaters and goalies ranked at their position by GmSc' },

@@ -1,0 +1,204 @@
+{
+ "through": "2026-12-19",
+ "source": "Action Network NBA pre-game player-prop picks, 2023-24 season to Dec 19 2026, graded by Action Network, 1 unit risked at the posted price. Walk-forward: an analyst counts only on his record before the day of the pick; the model only uses games before that day (model tested from 2024-25 on: it needs a season of miss bands).",
+ "rows": [
+  {
+   "label": "Every analyst prop pick",
+   "n": 30956,
+   "w": 15498,
+   "l": 14749,
+   "p": 709,
+   "units": 482.4,
+   "roi": 1.6
+  },
+  {
+   "label": "Analysts up on 50+ NBA props",
+   "n": 19643,
+   "w": 9899,
+   "l": 9282,
+   "p": 462,
+   "units": 463.3,
+   "roi": 2.4
+  },
+  {
+   "label": "Analysts up at that prop type (50+), the NFL-style list",
+   "n": 10409,
+   "w": 5238,
+   "l": 4910,
+   "p": 261,
+   "units": 143.2,
+   "roi": 1.4
+  },
+  {
+   "label": "Profitable analysts, model disagrees",
+   "n": 7456,
+   "w": 3884,
+   "l": 3564,
+   "p": 8,
+   "units": 72.4,
+   "roi": 1.0
+  },
+  {
+   "label": "Profitable analysts, model gap 3+ points (the old Nov rule)",
+   "n": 1143,
+   "w": 625,
+   "l": 516,
+   "p": 2,
+   "units": 26.8,
+   "roi": 2.3
+  },
+  {
+   "label": "PAPER RULE: profitable analysts + model EV above 0, -150 or better",
+   "n": 5950,
+   "w": 3200,
+   "l": 2747,
+   "p": 3,
+   "units": 251.1,
+   "roi": 4.2
+  }
+ ],
+ "by_season": {
+  "2024-25": {
+   "n": 3514,
+   "w": 1851,
+   "l": 1663,
+   "p": 0,
+   "units": 96.9,
+   "roi": 2.8
+  },
+  "2025-26": {
+   "n": 1696,
+   "w": 936,
+   "l": 759,
+   "p": 1,
+   "units": 94.6,
+   "roi": 5.6
+  },
+  "2026-27": {
+   "n": 740,
+   "w": 413,
+   "l": 325,
+   "p": 2,
+   "units": 59.6,
+   "roi": 8.1
+  }
+ },
+ "by_stat": {
+  "Points": {
+   "n": 1844,
+   "w": 1001,
+   "l": 840,
+   "p": 3,
+   "units": 73.8,
+   "roi": 4.0
+  },
+  "Rebounds": {
+   "n": 902,
+   "w": 491,
+   "l": 411,
+   "p": 0,
+   "units": 81.3,
+   "roi": 9.0
+  },
+  "Assists": {
+   "n": 753,
+   "w": 429,
+   "l": 324,
+   "p": 0,
+   "units": 87.0,
+   "roi": 11.6
+  },
+  "Threes": {
+   "n": 668,
+   "w": 336,
+   "l": 332,
+   "p": 0,
+   "units": -7.1,
+   "roi": -1.1
+  },
+  "PRA": {
+   "n": 729,
+   "w": 363,
+   "l": 366,
+   "p": 0,
+   "units": -40.5,
+   "roi": -5.6
+  },
+  "Pts+Reb": {
+   "n": 347,
+   "w": 183,
+   "l": 164,
+   "p": 0,
+   "units": 0.9,
+   "roi": 0.3
+  },
+  "Pts+Ast": {
+   "n": 320,
+   "w": 187,
+   "l": 133,
+   "p": 0,
+   "units": 30.3,
+   "roi": 9.5
+  },
+  "Reb+Ast": {
+   "n": 306,
+   "w": 172,
+   "l": 134,
+   "p": 0,
+   "units": 17.9,
+   "roi": 5.8
+  }
+ },
+ "by_side": {
+  "Over": {
+   "n": 3518,
+   "w": 1854,
+   "l": 1662,
+   "p": 2,
+   "units": 107.0,
+   "roi": 3.0
+  },
+  "Under": {
+   "n": 2432,
+   "w": 1346,
+   "l": 1085,
+   "p": 1,
+   "units": 144.1,
+   "roi": 5.9
+  }
+ },
+ "by_posted": {
+  "0-2 hours before tip": {
+   "n": 1574,
+   "w": 852,
+   "l": 721,
+   "p": 1,
+   "units": 70.4,
+   "roi": 4.5
+  },
+  "2-6 hours before tip": {
+   "n": 1474,
+   "w": 785,
+   "l": 689,
+   "p": 0,
+   "units": 56.2,
+   "roi": 3.8
+  },
+  "6-12 hours before tip": {
+   "n": 1895,
+   "w": 1025,
+   "l": 869,
+   "p": 1,
+   "units": 103.9,
+   "roi": 5.5
+  },
+  "12+ hours before tip": {
+   "n": 1007,
+   "w": 538,
+   "l": 468,
+   "p": 1,
+   "units": 20.6,
+   "roi": 2.0
+  }
+ }
+}

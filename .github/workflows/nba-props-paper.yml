@@ -1,0 +1,46 @@
+name: NBA props paper board
+# Aidan, Dec 20 2026: "resume the test but only use it as paper", set up like NFL (pre-game board, profitable analysts only, early board,
+# nightly grading). tools/nba_props_paper.py: profitable Action Network analysts' NBA props + model EV > 0 + -150 or better = paper play.
+# PAPER ONLY: no alerts, no bets. Writes nba-data/props/ (read by nba-props.html); the pick history lives on the nba-props-data branch.
+on:
+  schedule:
+    - cron: '7,37 13-23 * 10,11,12,1,2,3,4,5,6 *'   # 8 AM - 6:37 PM ET (EST): morning grading, then early posts as they appear
+    - cron: '7,37 0-4 * 10,11,12,1,2,3,4,5,6 *'     # 7 PM - 11:37 PM ET: updates to tip for late games
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/nba_props_paper.py', 'tools/nba_props_model.py', '.github/workflows/nba-props-paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: nba-props-paper
+  cancel-in-progress: false
+jobs:
+  board:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pandas pyarrow
+      - name: Build board
+        run: |
+          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+          if [ "$M" -ge 9 ]; then S=$((Y+1)); else S=$Y; fi
+          B=https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/player_box/parquet
+          curl -sfL -o /tmp/pb.parquet "$B/player_box_${S}.parquet" || echo "current box scores missing"
+          curl -sfL -o /tmp/pb0.parquet "$B/player_box_$((S-1)).parquet"
+          if git fetch -q --depth 1 origin nba-props-data; then git show FETCH_HEAD:picks.csv.gz > /tmp/hist.csv.gz
+          else git fetch -q --depth 1 origin nba-props-bt && git show FETCH_HEAD:picks.csv.gz > /tmp/hist.csv.gz; fi
+          python3 tools/nba_props_paper.py /tmp/hist.csv.gz /tmp/pb.parquet /tmp/pb0.parquet
+      - name: Save pick history
+        run: |
+          mkdir /tmp/pub && cp /tmp/hist.csv.gz /tmp/pub/picks.csv.gz && cd /tmp/pub && git init -q -b nba-props-data && git add .
+          git -c user.name="nba-props-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA props pick history $(date -u +%FT%H:%MZ)"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" nba-props-data
+      - name: Commit board
+        run: |
+          git config user.name "nba-props-bot"; git config user.email "actions@users.noreply.github.com"
+          git add nba-data/props/board.json nba-data/props/summary.json nba-data/props/paper.csv
+          git diff --cached --quiet && exit 0
+          git commit -qm "NBA props paper board $(TZ=America/New_York date '+%b %-d %-I:%M %p') ET"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

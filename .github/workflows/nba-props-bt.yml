@@ -1,0 +1,22 @@
+name: NBA props backtest (one-off)
+# Aidan, Dec 20 2026: "backtest how our NBA props would've done" before a paper-only restart. Saves to the nba-props-bt branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nba-props-bt.yml', 'tools/research/nba_props_probe.py', 'tools/research/nba_props_bt.py']
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir /tmp/pub
+          python3 tools/research/nba_props_probe.py /tmp/pub || echo probe failed
+          if [ -f tools/research/nba_props_bt.py ]; then python3 tools/research/nba_props_bt.py /tmp/pub 2>&1 | tee /tmp/pub/log.txt; fi
+          cd /tmp/pub && git init -q -b nba-props-bt && git add .
+          git -c user.name="nba-props-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA props backtest"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" nba-props-bt

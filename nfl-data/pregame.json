@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-20T15:31-05:00",
- "updated_et": "Sun Dec 20, 3:31 PM ET",
- "note": "Team grades as of Sun Dec 20 2026, 3:14 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Garrett Wilson receiving yards; Konata Mumpfield receiving yards; Pat Bryant receiving yards.",
+ "updated": "2026-12-20T18:47-05:00",
+ "updated_et": "Sun Dec 20, 6:47 PM ET",
+ "note": "Team grades as of Sun Dec 20 2026, 5:37 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
    "id": 291043,
@@ -5617,6 +5617,164 @@
    "kick_et": "Sun Dec 20, 8:20 PM ET",
    "props": [
     {
+     "player": "Justin Jefferson",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 82.5,
+     "experts": [
+      "Brandon Anderson (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 82.6,
+     "best": {
+      "book": "Novig",
+      "line": 84.5,
+      "odds": -117,
+      "edge": -0.173,
+      "p": 0.367,
+      "stake": 58.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Brandon Anderson: Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays "
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 84.5,
+       "odds": -117,
+       "edge": -0.173,
+       "p": 0.367,
+       "stake": 58.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 84.5,
+       "odds": -121,
+       "edge": -0.181,
+       "p": 0.367,
+       "stake": 60.5
+      },
+      "book": null
+     },
+     "p_lines": [
+      [
+       78.5,
+       0.409
+      ],
+      [
+       79.0,
+       0.4065
+      ],
+      [
+       79.5,
+       0.404
+      ],
+      [
+       80.0,
+       0.399
+      ],
+      [
+       80.5,
+       0.3965
+      ],
+      [
+       81.0,
+       0.394
+      ],
+      [
+       81.5,
+       0.3915
+      ],
+      [
+       82.0,
+       0.389
+      ],
+      [
+       82.5,
+       0.3865
+      ],
+      [
+       83.0,
+       0.3766
+      ],
+      [
+       83.5,
+       0.3741
+      ],
+      [
+       84.0,
+       0.3691
+      ],
+      [
+       84.5,
+       0.3666
+      ],
+      [
+       85.0,
+       0.3641
+      ],
+      [
+       85.5,
+       0.3566
+      ],
+      [
+       86.0,
+       0.3541
+      ],
+      [
+       86.5,
+       0.3516
+      ]
+     ],
+     "q": [
+      -5.1,
+      6.57,
+      12.15,
+      18.27,
+      21.96,
+      26.51,
+      30.27,
+      34.03,
+      36.41,
+      39.18,
+      42.13,
+      44.7,
+      47.45,
+      50.27,
+      52.15,
+      54.4,
+      57.06,
+      59.73,
+      62.48,
+      66.15,
+      68.19,
+      70.14,
+      72.71,
+      75.3,
+      79.93,
+      83.19,
+      87.11,
+      91.6,
+      95.66,
+      99.57,
+      103.56,
+      107.82,
+      113.1,
+      116.66,
+      121.31,
+      127.02,
+      135.3,
+      145.0,
+      160.55,
+      184.12,
+      303.9
+     ]
+    },
+    {
      "player": "Amon-Ra St. Brown",
      "team": "DET",
      "stat": "receptions",
@@ -5627,15 +5785,29 @@
      ],
      "n_experts": 1,
      "model_proj": 6.5,
-     "best": null,
-     "price_ok": false,
+     "best": {
+      "book": "Novig",
+      "line": 6.5,
+      "odds": -138,
+      "edge": -0.203,
+      "p": 0.377,
+      "stake": 69.0
+     },
+     "price_ok": true,
      "injury": "",
-     "status": "no price",
+     "status": "negative",
      "why": [
       "Action Pod NFL Picks: @wheatonbrando https://youtu.be/ZQknvraosAc?is=RaFiN6eZ9t0dRKTp"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 6.5,
+       "odds": -138,
+       "edge": -0.203,
+       "p": 0.377,
+       "stake": 69.0
+      },
       "kalshi": null,
       "book": null
      },
@@ -5688,9 +5860,386 @@
       12.36,
       17.73
      ]
+    },
+    {
+     "player": "T.J. Hockenson",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 43.5,
+     "experts": [
+      "Grant Neiffer (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 59.6,
+     "best": {
+      "book": "Novig",
+      "line": 44.5,
+      "odds": -100,
+      "edge": 0.066,
+      "p": 0.566,
+      "stake": 50.0
+     },
+     "price_ok": true,
+     "injury": "Questionable",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 44.5,
+       "odds": -100,
+       "edge": 0.066,
+       "p": 0.566,
+       "stake": 50.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 44.5,
+       "odds": -107,
+       "edge": 0.049,
+       "p": 0.566,
+       "stake": 53.5
+      },
+      "book": {
+       "book": "BetMGM",
+       "line": 42.5,
+       "odds": -111,
+       "edge": 0.062,
+       "p": 0.589,
+       "stake": 55.5
+      }
+     },
+     "p_lines": [
+      [
+       41.5,
+       0.601
+      ],
+      [
+       42.0,
+       0.596
+      ],
+      [
+       42.5,
+       0.5885
+      ],
+      [
+       43.0,
+       0.581
+      ],
+      [
+       43.5,
+       0.5761
+      ],
+      [
+       44.0,
+       0.5686
+      ],
+      [
+       44.5,
+       0.5661
+      ],
+      [
+       45.0,
+       0.5611
+      ],
+      [
+       45.5,
+       0.5561
+      ]
+     ],
+     "q": [
+      -5.37,
+      0.0,
+      3.06,
+      8.59,
+      12.66,
+      15.75,
+      17.8,
+      20.74,
+      23.6,
+      25.81,
+      28.09,
+      30.59,
+      32.77,
+      34.93,
+      37.75,
+      39.85,
+      41.62,
+      43.53,
+      46.02,
+      48.82,
+      50.96,
+      53.22,
+      56.23,
+      58.8,
+      61.27,
+      63.41,
+      66.42,
+      69.2,
+      72.1,
+      75.4,
+      78.65,
+      83.29,
+      88.29,
+      92.85,
+      98.01,
+      104.54,
+      114.83,
+      119.72,
+      130.33,
+      146.67,
+      235.22
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     }
    ],
    "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Grant Neiffer",
+     "play": "T.Hockenson 60+ Receiving Yards Yes",
+     "odds": 223,
+     "note": "",
+     "grade": {
+      "p": 0.419,
+      "be": 0.31,
+      "edge": 0.109,
+      "odds": 223.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 59.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 59.5,
+      "type": "core_bet_type_530_1026_player_receiving_yards_milestones_60_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 60,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Grant Neiffer",
+     "play": "T.Hockenson 70+ Receiving Yards Yes",
+     "odds": 355,
+     "note": "",
+     "grade": {
+      "p": 0.324,
+      "be": 0.22,
+      "edge": 0.104,
+      "odds": 355.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 59.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 69.5,
+      "type": "core_bet_type_530_1027_player_receiving_yards_milestones_70_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 70,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Grant Neiffer",
+     "play": "T.Hockenson 80+ Receiving Yards Yes",
+     "odds": 567,
+     "note": "",
+     "grade": {
+      "p": 0.244,
+      "be": 0.15,
+      "edge": 0.094,
+      "odds": 567.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 59.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 79.5,
+      "type": "core_bet_type_530_1028_player_receiving_yards_milestones_80_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Grant Neiffer",
+     "play": "T.Hockenson 90+ Receiving Yards Yes",
+     "odds": 809,
+     "note": "",
+     "grade": {
+      "p": 0.192,
+      "be": 0.11,
+      "edge": 0.082,
+      "odds": 809.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 59.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 89.5,
+      "type": "core_bet_type_530_1029_player_receiving_yards_milestones_90_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 90,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "A.St. Brown 7+ Receptions Yes",
+     "odds": -115,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "A.St. Brown 8+ Receptions Yes",
+     "odds": 300,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "J.Jefferson 100+ Receiving Yards Yes",
+     "odds": 170,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.277,
+      "be": 0.37,
+      "edge": -0.094,
+      "odds": 170.0,
+      "status": "negative",
+      "note": "Model projection 82.6. At the expert's price; not backtested against prices.",
+      "model": null
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 99.5,
+      "type": "core_bet_type_530_1030_player_receiving_yards_milestones_100_or_more",
+      "pid": 146710,
+      "an_side": "noside",
+      "an_value": 100,
+      "name": "Justin Jefferson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "J.Jefferson 150+ Receiving Yards Yes",
+     "odds": 809,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.067,
+      "be": 0.11,
+      "edge": -0.043,
+      "odds": 809.0,
+      "status": "negative",
+      "note": "Model projection 82.6. At the expert's price; not backtested against prices.",
+      "model": null
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 149.5,
+      "type": "core_bet_type_530_1033_player_receiving_yards_milestones_150_or_more",
+      "pid": 146710,
+      "an_side": "noside",
+      "an_value": 150,
+      "name": "Justin Jefferson",
+      "team": "MIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Nick Giffen",
+     "play": "T.Felton Anytime TD Scorer Yes",
+     "odds": 2000,
+     "note": "",
+     "grade": {
+      "p": 0.095,
+      "be": 0.048,
+      "edge": 0.048,
+      "odds": 2000.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.00 rush + rec TDs a game (weighted), opponent factor 1.00; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 305080,
+      "an_side": "noside",
+      "an_value": 0
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Dale Tanhardt",
+     "play": "J.Addison Anytime TD Scorer Yes",
+     "odds": 225,
+     "note": "",
+     "grade": {
+      "p": 0.153,
+      "be": 0.308,
+      "edge": -0.154,
+      "odds": 225.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.12 rush + rec TDs a game (weighted), opponent factor 1.00; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241831,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jordan Addison",
+      "team": "MIN"
+     }
+    },
     {
      "src": "Action Network",
      "expert": "Action Pod NFL Picks",
@@ -5702,6 +6251,34 @@
       "note": "No model for this market."
      },
      "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "J.Williams Anytime TD Scorer Yes",
+     "odds": 270,
+     "note": "@GDAWG5000 https://www.youtube.com/live/yiZaILosc0w?is=mRiFahCMf8D1sZQm",
+     "grade": {
+      "p": 0.3,
+      "be": 0.27,
+      "edge": 0.029,
+      "odds": 270.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.65 rush + rec TDs a game (weighted), opponent factor 0.71; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195000,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Jameson Williams",
+      "team": "DET"
+     }
     }
    ],
    "lines": [
@@ -5715,7 +6292,7 @@
      "play": "DET u20.5",
      "odds": -120,
      "units": 1.2,
-     "record": "33-18-1",
+     "record": "35-23-1",
      "note": "",
      "grade": {
       "p": 0.5,
@@ -5731,7 +6308,7 @@
    "model_home": 2.5,
    "teaser": {
     "spread_home": 3.5,
-    "total": 45.5,
+    "total": 46.5,
     "legs": [
      {
       "team": "DET",
@@ -5751,7 +6328,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 45.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 46.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -5899,7 +6476,7 @@
  "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-15). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "teaser_records": {
   "dog": {
-   "season": "34-8 (81.0%)",
+   "season": "37-8 (82.2%)",
    "since2021": "209-61 (77.4%)"
   },
   "fav": {
@@ -5907,7 +6484,7 @@
    "since2021": "81-35 (69.8%)"
   }
  },
- "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 34-8 (81.0%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
+ "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 37-8 (82.2%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
  "tiers": {
   "A": 0.535,
   "B": 0.5529999999999999,

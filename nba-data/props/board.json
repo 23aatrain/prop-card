@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 11:25 AM ET",
+"updated": "Sun Dec 20, 12:29 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -431,6 +431,34 @@
 "p": 0.511,
 "push": 0.0,
 "ev": 0.094
+}
+},
+{
+"player": "Stephon Castle",
+"team": "San Antonio Spurs",
+"stat": "Pts+Ast",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1391-1370-85",
+"units": 131.0,
+"line": 25.5,
+"odds": -108.0,
+"posted": "11:53 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 25.5,
+"odds": -108.0,
+"model": {
+"proj": 27.9,
+"min": 35.2,
+"p": 0.564,
+"push": 0.0,
+"ev": 0.086
 }
 },
 {

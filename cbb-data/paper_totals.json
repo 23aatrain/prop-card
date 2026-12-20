@@ -13,7 +13,7 @@
 "p": 1,
 "units": 6.0
 },
-"open": 5,
+"open": 6,
 "clv_n": 28,
 "clv_avg": 1.39,
 "clv_beat": 20,
@@ -766,7 +766,31 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-20|Manhattan|New Hampshire",
+"date": "2026-12-20",
+"start": "2026-12-20T18:00:00.000Z",
+"away": "Manhattan",
+"home": "New Hampshire",
+"neutral": false,
+"an_id": 298423,
+"side": "Over",
+"line": 143.5,
+"odds": -110,
+"book": "theScore Bet",
+"open_total": 144.5,
+"model_total": 147.9,
+"edge": 3.4,
+"model": "v2",
+"alert_at": "2026-12-19T23:38:23.940835+00:00",
+"logged": "2026-12-20T03:22:00.647178+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-19T22:14:50.930879+00:00"
+"updated": "2026-12-20T03:22:00.647178+00:00"
 }

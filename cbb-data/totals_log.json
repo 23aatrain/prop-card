@@ -17,7 +17,7 @@
 "clv_n": 6,
 "clv_avg": -0.58,
 "clv_beat": 2,
-"open": 5
+"open": 6
 },
 "bets": [
 {
@@ -555,11 +555,37 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-20|Manhattan|New Hampshire",
+"date": "2026-12-20",
+"start": "2026-12-20T18:00:00.000Z",
+"away": "Manhattan",
+"home": "New Hampshire",
+"neutral": false,
+"side": "Over",
+"line": 143.5,
+"odds": -110,
+"book": "theScore Bet",
+"open_total": 144.5,
+"model_total": 147.9,
+"edge": 3.4,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-19T23:38:23.940835+00:00",
+"an_id": 298423,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-19T22:14:50.794296+00:00"
+"updated": "2026-12-20T03:22:00.474568+00:00"
 }

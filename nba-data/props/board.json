@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 5:44 PM ET",
+"updated": "Sun Dec 20, 6:39 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -180,7 +180,7 @@
 "home": "Cleveland Cavaliers",
 "start": "2026-12-20T23:00:00.000Z",
 "tip_et": "Sun Dec 20, 6:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Meleek Thomas",
@@ -353,7 +353,7 @@
 "home": "Miami Heat",
 "start": "2026-12-20T23:00:00.000Z",
 "tip_et": "Sun Dec 20, 6:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Ryan Conwell",
@@ -440,7 +440,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Oklahoma City Thunder @ Atlanta Hawks",

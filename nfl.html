@@ -365,19 +365,31 @@ function scoreBox(g) {
   const box = h('div', 'sb'), si = g.sit || {}, lead = g.score[g.away] === g.score[g.home] ? '' : g.score[g.away] > g.score[g.home] ? g.away : g.home;
   const row = ab => { const r = h('div', 'sbr' + (lead === ab ? ' lead' : '')), im = document.createElement('img'); im.className = 'sbl'; im.alt = ''; im.src = 'logos/nfl/' + tm(ab) + '.png'; im.onerror = () => im.remove();
     const n = h('span', 'sbn', ab); if (si.poss === ab) n.append(h('span', 'ball', '\u{1F3C8}'));
-    const to = h('span', 'tos'); const k = si.to ? si.to[ab] : null; if (k != null) { for (let i = 0; i < 3; i++) to.append(h('i', i < +k ? 'on' : '')); to.title = k + ' timeout' + (+k === 1 ? '' : 's') + ' left'; }
+    const to = h('span', 'tos'); const k = si.to ? si.to[ab] : null; if (k != null) { for (let i = 0; i < (g.period > 4 ? (g.cfb ? 1 : otTOs(g)) : 3); i++) to.append(h('i', i < +k ? 'on' : '')); to.title = k + ' timeout' + (+k === 1 ? '' : 's') + ' left'; }
     r.append(im, n, to, h('b', null, String(g.score[ab] ?? 0))); return r; };
   box.append(row(g.away), row(g.home));
   if (si.dd || si.spot) box.append(h('div', 'sbd' + (si.rz ? ' rz' : ''), [si.dd, si.spot ? 'at ' + si.spot : ''].filter(Boolean).join(' ')));
   box.append(h('div', 'sbf', g.detail || '')); return box;
 }
+// Dec 19 2026 (Aidan): overtime on the scoreboards. A finished OT game reads Final/OT (Final/2OT, ...), not just Final.
+const otTag = (per, reg) => +per > reg ? '/' + (+per - reg > 1 ? (+per - reg) : '') + 'OT' : '';
+// NFL overtime timeouts: 2 a team in the regular season, 3 in the playoffs. At the end of a tied 4th they reset for OT.
+const otTOs = g => g.post ? 3 : 2;
 const half = ty => /halftime/i.test((ty || {}).name || '') || /^(half|end of (the )?2nd)/i.test((ty || {}).shortDetail || (ty || {}).detail || '');   // halftime or 'End of 2nd'
+// Timeouts left: 3 each at halftime; in OT (or at the end of a tied 4th) the OT count, never more than that.
+function nflTOs(ty, per, si, cs, side, post, cfb) {
+  const both = n => ({ [side('home')]: n, [side('away')]: n }), m = cfb ? 1 : otTOs({ post });   // college OT: 1 a team per OT period
+  if (half(ty)) return both(3);
+  if (/^end of (the )?4th/i.test(ty.shortDetail || ty.detail || '') && cs.length === 2 && +cs[0].score === +cs[1].score) return both(m);
+  const cap = k => k == null ? k : per > 4 ? Math.min(+k, m) : k;
+  return { [side('home')]: cap(si.homeTimeouts), [side('away')]: cap(si.awayTimeouts) };
+}
 function readGame(ev, cfb) {
   const st = ev.status || {}, ty = st.type || {}, c = ev.competitions[0], cs = c.competitors || [];
   const side = ha => (cs.find(x => x.homeAway === ha) || { team: {} }).team.abbreviation;
   if (!cfb) cs.forEach(x => { NFL.teams[x.team.abbreviation] = { id: x.team.id, color: x.team.color, alt: x.team.alternateColor }; });
   return { id: ev.id, cfb: !!cfb, logo: Object.fromEntries(cs.map(x => [x.team.abbreviation, x.team.logo || ''])),
-    names: Object.fromEntries(cs.map(x => [x.team.abbreviation, ['location', 'displayName', 'shortDisplayName', 'abbreviation'].map(k => norm(x.team[k])).filter(Boolean)])), date: ev.date, state: ty.state, detail: ty.shortDetail || ty.detail || '', period: st.period || 0, clock: st.clock || 0,
+    names: Object.fromEntries(cs.map(x => [x.team.abbreviation, ['location', 'displayName', 'shortDisplayName', 'abbreviation'].map(k => norm(x.team[k])).filter(Boolean)])), date: ev.date, post: +((ev.season || {}).type) === 3, state: ty.state, detail: ty.shortDetail || ty.detail || '', period: st.period || 0, clock: st.clock || 0,
     teams: cs.map(x => x.team.abbreviation), home: side('home'), away: side('away'),
     score: Object.fromEntries(cs.map(x => [x.team.abbreviation, +x.score || 0])),
     ls: Object.fromEntries(cs.map(x => [x.team.abbreviation, (x.linescores || []).map(q => +q.value || 0)])), brk: ty,
@@ -385,7 +397,7 @@ function readGame(ev, cfb) {
     tv: (c.broadcasts || []).map(b => ({ market: b.market, names: b.names || [] })),
     // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
     sit: (si => ({ poss: (cs.find(x => String(x.team.id) === String(si.possession || '')) || { team: {} }).team.abbreviation || '', dd: si.shortDownDistanceText || '', spot: si.possessionText || '', rz: !!si.isRedZone,
-      to: half(ty) ? { [side('home')]: 3, [side('away')]: 3 } : { [side('home')]: si.homeTimeouts, [side('away')]: si.awayTimeouts } }))(c.situation || {}),   // Nov 28 2026: timeouts reset to 3 at halftime
+      to: nflTOs(ty, st.period || 0, si, cs, side, +((ev.season || {}).type) === 3, cfb) }))(c.situation || {}),   // Nov 28 2026: timeouts reset to 3 at halftime; Dec 19 2026: OT timeout count (2, or 3 in the playoffs)
     gamecast: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || ('https://www.espn.com/' + (cfb ? 'college-football' : 'nfl') + '/game/_/gameId/' + ev.id) };
 }
 const num = x => parseFloat(String(x == null ? '' : x)) || 0;
@@ -807,7 +819,7 @@ function parlayLegRow(l) {
   else {
     const sc = h('span', 'pscore'), a = g.score[g.away], hm = g.score[g.home];
     sc.append(h('span', null, g.away), h('b', a > hm ? 'up' : null, String(a)), h('span', null, '\u2013'), h('b', hm > a ? 'up' : null, String(hm)), h('span', null, g.home));
-    meta.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final'));
+    meta.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final' + otTag(g.period, 4)));
   }
   if (g) {
     const link = (txt, url) => { const x = h('a', null, txt + ' ↗'); x.href = url; x.target = '_blank'; x.rel = 'noopener'; meta.append(x); };

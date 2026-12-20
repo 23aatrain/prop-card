@@ -311,7 +311,7 @@ function legMeta(g, b) {
   else {   // the score, big, then the clock or Final
     const sc = h('span', 'pscore'), lead = g.away.score === g.home.score ? '' : g.away.score > g.home.score ? 'a' : 'h';
     sc.append(h('span', null, g.away.abbr), h('b', lead === 'a' ? 'up' : null, String(g.away.score)), h('span', null, '\u2013'), h('b', lead === 'h' ? 'up' : null, String(g.home.score)), h('span', null, g.home.abbr));
-    m.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final'));
+    m.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final' + otTag(g.per, 4)));
   }
   const chip = (txt, url) => { const x = h('a', null, txt + ' ↗'); x.href = url; x.target = '_blank'; x.rel = 'noopener'; m.append(x); };
   const ytv = g.tv.map(ytvLink).filter((x, i, a) => x && a.findIndex(y => y && y.url === x.url) === i);
@@ -331,6 +331,8 @@ function watchRow(tv, link, linkText, who) {   // who: the game's name, on parla
   const g = h('a', null, linkText + ' ↗'); g.href = link; g.target = '_blank'; g.rel = 'noopener'; w.append(g);
   return w;
 }
+// Dec 19 2026 (Aidan): overtime on the scoreboards. A finished OT game reads Final/OT (Final/2OT, ...), not just Final.
+const otTag = (per, reg) => +per > reg ? '/' + (+per - reg > 1 ? (+per - reg) : '') + 'OT' : '';
 const half = ty => /halftime/i.test((ty || {}).name || '') || /^(half|end of (the )?2nd)/i.test((ty || {}).shortDetail || (ty || {}).detail || '');   // halftime or 'End of 2nd'
 async function loadLive() {
   if (!feed) return;
@@ -348,7 +350,7 @@ async function loadLive() {
         // Nov 27 2026: ball situation for the live scoreboard (possession, spot, down and distance, timeouts)
         const si = c.situation || {}, hid = String((side('home').team || {}).id || ''), aid = String((side('away').team || {}).id || '');
         const sit = { poss: String(si.possession || '') === hid ? 'home' : String(si.possession || '') === aid ? 'away' : '', dd: si.shortDownDistanceText || '', spot: si.possessionText || '',
-          rz: !!si.isRedZone, to: half(ty) ? { home: 3, away: 3 } : { home: si.homeTimeouts, away: si.awayTimeouts } };   // Nov 28 2026: timeouts reset to 3 at halftime (ESPN keeps the 1st-half count)
+          rz: !!si.isRedZone, to: half(ty) ? { home: 3, away: 3 } : (+(ev.status || {}).period || 0) >= 5 || (/^end of (the )?4th/i.test(ty.shortDetail || ty.detail || '') && +side('home').score === +side('away').score) ? { home: Math.min(1, si.homeTimeouts ?? 1), away: Math.min(1, si.awayTimeouts ?? 1) } : { home: si.homeTimeouts, away: si.awayTimeouts } };   // Dec 19 2026: 1 timeout a team per OT period   // Nov 28 2026: timeouts reset to 3 at halftime (ESPN keeps the 1st-half count)
         all.push({ id: ev.id, start: Date.parse(ev.date) || null, per: +(ev.status || {}).period || 0, state: ty.state, detail: ty.shortDetail || ty.detail || '', sit, home: tm(side('home')), away: tm(side('away')), tv: tvOf(c),
           link: ((ev.links || []).find(l => /gamecast/i.test(l.text || '')) || {}).href || 'https://www.espn.com/college-football/game/_/gameId/' + ev.id });
       }
@@ -531,12 +533,12 @@ function scoreBox(b, g, stOverride) {
     const n = h('span', 'sbn', g[side].abbr || nm);
     if (si.poss === side) n.append(h('span', 'ball', '\u{1F3C8}'));   // has the ball
     const to = si.to && si.to[side] != null ? h('span', 'tos', '') : null;   // timeouts left: up to 3 marks
-    if (to) { for (let i = 0; i < 3; i++) to.append(h('i', i < +si.to[side] ? 'on' : '')); to.title = si.to[side] + ' timeout' + (+si.to[side] === 1 ? '' : 's') + ' left'; }
+    if (to) { for (let i = 0; i < (g.per >= 5 ? 1 : 3); i++) to.append(h('i', i < +si.to[side] ? 'on' : '')); to.title = si.to[side] + ' timeout' + (+si.to[side] === 1 ? '' : 's') + ' left'; }
     if (lg) r.append(lg); r.append(n); if (to) r.append(to); r.append(h('b', null, String(g[side].score ?? 0))); return r; };
   box.append(team('away', b.away || ''), team('home', b.home || ''));
   if (si.dd || si.spot) box.append(h('div', 'sbd' + (si.rz ? ' rz' : ''), [si.dd, si.spot ? 'at ' + si.spot : ''].filter(Boolean).join(' ')));   // "2nd & 7 at OSU 35"
 
-  const ft = h('div', 'sbf'); ft.append(h('span', 'sbc' + (g.state === 'in' ? ' on' : ''), g.state === 'post' ? 'Final' : g.detail || ''));
+  const ft = h('div', 'sbf'); ft.append(h('span', 'sbc' + (g.state === 'in' ? ' on' : ''), g.state === 'post' ? 'Final' + otTag(g.per, 4) : g.detail || ''));
   const st = stOverride !== undefined ? stOverride : isParlay(b) ? parlayStanding(b, g) : standing(b, g); if (st) ft.append(h('span', 'st ' + st.cls, st.text));
   box.append(ft); return box;
 }

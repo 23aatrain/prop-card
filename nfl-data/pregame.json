@@ -1,1504 +1,8 @@
 {
- "updated": "2026-12-20T12:40-05:00",
- "updated_et": "Sun Dec 20, 12:40 PM ET",
- "note": "Team grades as of Sun Dec 20 2026, 12:38 PM ET, automatic: new injury report, new roster file, line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): BAL / PIT moneyline; Tony Pollard rushing yards; Anthony Richardson passing yards; Cam Ward passing tds; Caleb Douglas receiving yards.",
+ "updated": "2026-12-20T15:31-05:00",
+ "updated_et": "Sun Dec 20, 3:31 PM ET",
+ "note": "Team grades as of Sun Dec 20 2026, 3:14 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Garrett Wilson receiving yards; Konata Mumpfield receiving yards; Pat Bryant receiving yards.",
  "games": [
-  {
-   "id": 291038,
-   "game": "SEA @ PHI",
-   "away": "SEA",
-   "home": "PHI",
-   "start": "2026-12-19T22:00:00.000Z",
-   "kick_et": "Sat Dec 19, 5:00 PM ET",
-   "props": [
-    {
-     "player": "Saquon Barkley",
-     "team": "PHI",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 46.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 42.0,
-     "best": {
-      "book": "Novig",
-      "line": 44.5,
-      "odds": -100,
-      "edge": 0.106,
-      "p": 0.606,
-      "stake": 50.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "bet",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 44.5,
-       "odds": -100,
-       "edge": 0.106,
-       "p": 0.606,
-       "stake": 50.0
-      },
-      "kalshi": null,
-      "book": {
-       "book": "Fanatics",
-       "line": 45.5,
-       "odds": -115,
-       "edge": 0.081,
-       "p": 0.616,
-       "stake": 57.5
-      }
-     },
-     "p_lines": [
-      [
-       44.5,
-       0.606
-      ],
-      [
-       45.0,
-       0.6135
-      ],
-      [
-       45.5,
-       0.616
-      ],
-      [
-       46.0,
-       0.6259
-      ],
-      [
-       46.5,
-       0.6309
-      ],
-      [
-       47.0,
-       0.6384
-      ],
-      [
-       47.5,
-       0.6459
-      ],
-      [
-       48.0,
-       0.6509
-      ],
-      [
-       48.5,
-       0.6608
-      ]
-     ],
-     "q": [
-      -4.63,
-      2.02,
-      4.86,
-      8.2,
-      10.56,
-      12.25,
-      13.73,
-      15.06,
-      17.32,
-      19.2,
-      20.82,
-      22.4,
-      23.39,
-      24.9,
-      26.31,
-      29.04,
-      30.56,
-      31.76,
-      32.75,
-      34.28,
-      36.2,
-      38.47,
-      40.6,
-      42.51,
-      44.01,
-      45.99,
-      47.78,
-      49.5,
-      51.94,
-      54.35,
-      56.21,
-      59.7,
-      62.39,
-      66.28,
-      70.31,
-      75.6,
-      81.15,
-      86.91,
-      96.74,
-      108.49,
-      174.42
-     ]
-    },
-    {
-     "player": "Drake Thomas",
-     "team": "SEA",
-     "stat": "tackles + assists",
-     "side": "Under",
-     "expert_line": 5.5,
-     "experts": [
-      "Allan Lem (Action Network)",
-      "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
-     ],
-     "n_experts": 3,
-     "model_proj": 5.41,
-     "best": {
-      "book": "theScore Bet",
-      "line": 5.5,
-      "odds": -140,
-      "edge": -0.017,
-      "p": 0.566,
-      "stake": 70.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Sean Koerner🔮: Seattle has been increasing its dime usage against 11 personnel, which is starting to chip away at Thomas’ snap rate since that’s the only time he comes off the field.\n\nThe Eagles use 11 personnel at the highest rate in the league and were up to 90% last week, so that could really cut into Thomas’ playing time.\n\nThe Eagles have also been a terrible matchup for LBs with Milton under ",
-      "Allan Lem: Tailing @The_Oddsmaker"
-     ],
-     "model_proj_old": 5.9,
-     "model_proj_snap": 4.92,
-     "band_key": "tkl_u_LB",
-     "tkl_note": "blend: current 5.9, snap share 4.9 (0.130 a snap x 62% x 61 snaps)",
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": {
-       "book": "theScore Bet",
-       "line": 5.5,
-       "odds": -140,
-       "edge": -0.017,
-       "p": 0.566,
-       "stake": 70.0
-      }
-     },
-     "p_lines": [
-      [
-       5.5,
-       0.5661
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.18,
-      0.99,
-      1.08,
-      1.13,
-      1.87,
-      2.02,
-      2.13,
-      2.27,
-      2.79,
-      2.91,
-      3.12,
-      3.28,
-      3.45,
-      3.79,
-      4.03,
-      4.23,
-      4.48,
-      4.66,
-      4.79,
-      5.05,
-      5.34,
-      5.54,
-      5.74,
-      5.94,
-      6.27,
-      6.57,
-      6.79,
-      6.98,
-      7.34,
-      7.53,
-      7.77,
-      8.22,
-      8.53,
-      9.09,
-      9.62,
-      10.19,
-      10.98,
-      12.07,
-      18.58
-     ]
-    },
-    {
-     "player": "Jaxon Smith-Njigba",
-     "team": "SEA",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 100.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 134.0,
-     "best": {
-      "book": "Novig",
-      "line": 102.5,
-      "odds": -106,
-      "edge": 0.032,
-      "p": 0.546,
-      "stake": 53.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "no edge",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 102.5,
-       "odds": -106,
-       "edge": 0.032,
-       "p": 0.546,
-       "stake": 53.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 99.5,
-       "odds": -131,
-       "edge": -0.008,
-       "p": 0.559,
-       "stake": 65.5
-      },
-      "book": {
-       "book": "theScore Bet",
-       "line": 104.5,
-       "odds": -105,
-       "edge": 0.024,
-       "p": 0.536,
-       "stake": 52.5
-      }
-     },
-     "p_lines": [
-      [
-       95.5,
-       0.586
-      ],
-      [
-       96.0,
-       0.581
-      ],
-      [
-       96.5,
-       0.5786
-      ],
-      [
-       97.0,
-       0.5736
-      ],
-      [
-       97.5,
-       0.5736
-      ],
-      [
-       98.0,
-       0.5686
-      ],
-      [
-       98.5,
-       0.5686
-      ],
-      [
-       99.0,
-       0.5636
-      ],
-      [
-       99.5,
-       0.5586
-      ],
-      [
-       100.0,
-       0.5561
-      ],
-      [
-       100.5,
-       0.5536
-      ],
-      [
-       101.0,
-       0.5511
-      ],
-      [
-       101.5,
-       0.5486
-      ],
-      [
-       102.0,
-       0.5486
-      ],
-      [
-       102.5,
-       0.5461
-      ],
-      [
-       103.0,
-       0.5436
-      ],
-      [
-       103.5,
-       0.5387
-      ],
-      [
-       104.0,
-       0.5362
-      ],
-      [
-       104.5,
-       0.5362
-      ],
-      [
-       105.0,
-       0.5337
-      ],
-      [
-       105.5,
-       0.5312
-      ]
-     ],
-     "q": [
-      -8.27,
-      10.67,
-      19.71,
-      29.64,
-      35.63,
-      43.0,
-      49.11,
-      55.21,
-      59.07,
-      63.56,
-      68.34,
-      72.52,
-      76.97,
-      81.55,
-      84.61,
-      88.25,
-      92.57,
-      96.9,
-      101.36,
-      107.32,
-      110.62,
-      113.79,
-      117.96,
-      122.15,
-      129.67,
-      134.95,
-      141.32,
-      148.61,
-      155.19,
-      161.54,
-      168.01,
-      174.91,
-      183.49,
-      189.26,
-      196.81,
-      206.07,
-      219.49,
-      235.22,
-      260.46,
-      298.7,
-      493.01
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
-    },
-    {
-     "player": "Emanuel Wilson",
-     "team": "SEA",
-     "stat": "rush attempts",
-     "side": "Over",
-     "expert_line": 8.5,
-     "experts": [
-      "Collin Whitchurch (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 16.1,
-     "best": null,
-     "price_ok": false,
-     "injury": "",
-     "status": "no price",
-     "why": [],
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": null
-     },
-     "p_lines": [
-      [
-       8.5,
-       0.8928
-      ]
-     ],
-     "q": [
-      1.1,
-      5.45,
-      6.29,
-      7.56,
-      8.27,
-      9.04,
-      9.69,
-      10.3,
-      10.8,
-      11.24,
-      11.62,
-      12.04,
-      12.43,
-      12.83,
-      13.16,
-      13.48,
-      13.83,
-      14.22,
-      14.72,
-      15.06,
-      15.43,
-      15.67,
-      16.1,
-      16.45,
-      16.8,
-      17.24,
-      17.64,
-      18.1,
-      18.4,
-      18.7,
-      19.1,
-      19.57,
-      20.1,
-      20.65,
-      21.22,
-      22.03,
-      22.89,
-      23.86,
-      25.22,
-      27.13,
-      34.53
-     ]
-    },
-    {
-     "player": "Tank Bigsby",
-     "team": "PHI",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 10.5,
-     "experts": [
-      "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 18.8,
-     "best": null,
-     "price_ok": false,
-     "injury": "",
-     "status": "no price",
-     "why": [
-      "Sean Koerner🔮: Both of Tank’s carries last week in his return from IR came in the final 3 minutes of garbage time. Barkley was actually playing at a season high rate before the Eagles pulled their starters.\n\nThey could increase Tank’s snap rate in his second game back, but this is still a matchup where I expect Philadelphia to trail most of the game, which sets up better for Will Shipley to mix in"
-     ],
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": null
-     },
-     "p_lines": [
-      [
-       10.0,
-       0.4239
-      ],
-      [
-       10.5,
-       0.4364
-      ],
-      [
-       11.0,
-       0.4514
-      ]
-     ],
-     "q": [
-      -10.38,
-      -1.05,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.01,
-      1.73,
-      2.45,
-      3.12,
-      3.93,
-      4.57,
-      5.32,
-      6.0,
-      6.62,
-      7.92,
-      8.9,
-      10.0,
-      10.95,
-      12.09,
-      13.45,
-      14.28,
-      15.26,
-      16.69,
-      17.73,
-      19.14,
-      20.75,
-      22.52,
-      24.38,
-      25.78,
-      27.85,
-      30.33,
-      32.82,
-      34.86,
-      37.82,
-      41.53,
-      45.98,
-      49.22,
-      57.77,
-      68.68,
-      127.98
-     ]
-    },
-    {
-     "player": "Tory Horton",
-     "team": "SEA",
-     "stat": "receiving yards",
-     "side": "Under",
-     "expert_line": 1.5,
-     "experts": [
-      "Collin Whitchurch (Action Network)",
-      "Sean Koerner🔮 (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 18.8,
-     "best": null,
-     "price_ok": false,
-     "injury": "",
-     "status": "no price",
-     "why": [
-      "Sean Koerner🔮: This isn’t a bet against talent because I love me some Tory Horton, but he was largely phased out of this offense once Seattle acquired Rashid Shaheed via trade last year.\n\nThey tried getting Horton more involved in Week 13, when he saw a 19% routes run rate, but that dropped back to just 10% last week. He also hasn’t been the first read on a route since Week 9, so it’s not like Fle"
-     ],
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": null
-     },
-     "p_lines": [
-      [
-       1.5,
-       0.202
-      ]
-     ],
-     "q": [
-      -7.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.03,
-      2.76,
-      3.79,
-      4.76,
-      5.33,
-      6.16,
-      7.27,
-      8.17,
-      9.2,
-      9.99,
-      11.01,
-      11.98,
-      13.23,
-      14.35,
-      15.16,
-      16.21,
-      17.73,
-      18.92,
-      20.25,
-      21.95,
-      23.84,
-      25.63,
-      27.28,
-      29.75,
-      32.07,
-      33.97,
-      37.13,
-      40.74,
-      44.64,
-      50.09,
-      56.64,
-      67.88,
-      110.72
-     ]
-    }
-   ],
-   "other_props": [
-    {
-     "src": "Action Network",
-     "expert": "Nick Giffen",
-     "play": "E.Wilson Anytime TD Scorer Yes",
-     "odds": 440,
-     "note": "",
-     "grade": {
-      "p": 0.258,
-      "be": 0.185,
-      "edge": 0.073,
-      "odds": 440.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.38 rush + rec TDs a game (weighted), opponent factor 0.95; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 243957,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Emanuel Wilson",
-      "team": "SEA"
-     }
-    }
-   ],
-   "lines": [
-    {
-     "src": "Action Network",
-     "expert": "Anthony Dabbundo",
-     "user": "AnthonyDabbundo",
-     "market": "teamtotal",
-     "side": "PHI under",
-     "value": 13.5,
-     "play": "PHI u13.5",
-     "odds": -115,
-     "units": 1.73,
-     "record": "33-18-1",
-     "note": "",
-     "grade": {
-      "p": 0.5,
-      "be": 0.535,
-      "edge": -0.035,
-      "odds": -115.0,
-      "status": "negative",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
-      "model": null
-     }
-    }
-   ],
-   "model_home": -12.2,
-   "teaser": {
-    "spread_home": -11.5,
-    "total": 38.5,
-    "legs": [
-     {
-      "team": "SEA",
-      "line": -11.5,
-      "teased": -5.5,
-      "kind": null,
-      "profitable": false,
-      "note": "-11.5 to -5.5 crosses the 7, not both: not a classic teaser leg."
-     },
-     {
-      "team": "PHI",
-      "line": 11.5,
-      "teased": 17.5,
-      "kind": null,
-      "profitable": false,
-      "note": "+11.5 to +17.5 crosses neither key number: not a classic teaser leg."
-     }
-    ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 38.5 (49 or under, where teasers do best)."
-   }
-  },
-  {
-   "id": 291039,
-   "game": "CHI @ BUF",
-   "away": "CHI",
-   "home": "BUF",
-   "start": "2026-12-20T01:20:00.000Z",
-   "kick_et": "Sat Dec 19, 8:20 PM ET",
-   "props": [
-    {
-     "player": "Khalil Shakir",
-     "team": "BUF",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 55.5,
-     "experts": [
-      "Charlie DiSturco (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 60.1,
-     "best": {
-      "book": "Novig",
-      "line": 55.5,
-      "odds": -106,
-      "edge": -0.058,
-      "p": 0.456,
-      "stake": 53.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 55.5,
-       "odds": -106,
-       "edge": -0.058,
-       "p": 0.456,
-       "stake": 53.0
-      },
-      "kalshi": null,
-      "book": {
-       "book": "FanDuel",
-       "line": 55.5,
-       "odds": -113,
-       "edge": -0.074,
-       "p": 0.456,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       53.0,
-       0.4838
-      ],
-      [
-       53.5,
-       0.4788
-      ],
-      [
-       54.0,
-       0.4713
-      ],
-      [
-       54.5,
-       0.4638
-      ],
-      [
-       55.0,
-       0.4589
-      ],
-      [
-       55.5,
-       0.4564
-      ],
-      [
-       56.0,
-       0.4539
-      ],
-      [
-       56.5,
-       0.4514
-      ],
-      [
-       57.0,
-       0.4464
-      ],
-      [
-       57.5,
-       0.4389
-      ],
-      [
-       58.0,
-       0.4339
-      ]
-     ],
-     "q": [
-      -5.42,
-      0.0,
-      3.09,
-      8.66,
-      12.77,
-      15.88,
-      17.95,
-      20.91,
-      23.79,
-      26.02,
-      28.33,
-      30.85,
-      33.04,
-      35.22,
-      38.07,
-      40.18,
-      41.97,
-      43.89,
-      46.41,
-      49.23,
-      51.39,
-      53.66,
-      56.7,
-      59.29,
-      61.79,
-      63.95,
-      66.98,
-      69.78,
-      72.7,
-      76.03,
-      79.31,
-      83.98,
-      89.03,
-      93.63,
-      98.83,
-      105.42,
-      115.79,
-      120.72,
-      131.43,
-      147.9,
-      237.19
-     ]
-    },
-    {
-     "player": "Rome Odunze",
-     "team": "CHI",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 66.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 66.5,
-     "best": {
-      "book": "Novig",
-      "line": 69.5,
-      "odds": 120,
-      "edge": -0.103,
-      "p": 0.352,
-      "stake": 41.67
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 69.5,
-       "odds": 120,
-       "edge": -0.103,
-       "p": 0.352,
-       "stake": 41.67
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 69.5,
-       "odds": 114,
-       "edge": -0.116,
-       "p": 0.352,
-       "stake": 43.86
-      },
-      "book": {
-       "book": "theScore Bet",
-       "line": 64.5,
-       "odds": -110,
-       "edge": -0.125,
-       "p": 0.399,
-       "stake": 55.0
-      }
-     },
-     "p_lines": [
-      [
-       63.5,
-       0.409
-      ],
-      [
-       64.0,
-       0.404
-      ],
-      [
-       64.5,
-       0.399
-      ],
-      [
-       65.0,
-       0.3965
-      ],
-      [
-       65.5,
-       0.3915
-      ],
-      [
-       66.0,
-       0.389
-      ],
-      [
-       66.5,
-       0.384
-      ],
-      [
-       67.0,
-       0.3741
-      ],
-      [
-       67.5,
-       0.3691
-      ],
-      [
-       68.0,
-       0.3666
-      ],
-      [
-       68.5,
-       0.3641
-      ],
-      [
-       69.0,
-       0.3566
-      ],
-      [
-       69.5,
-       0.3516
-      ]
-     ],
-     "q": [
-      -4.1,
-      5.29,
-      9.78,
-      14.71,
-      17.68,
-      21.34,
-      24.37,
-      27.4,
-      29.31,
-      31.54,
-      33.91,
-      35.99,
-      38.2,
-      40.47,
-      41.99,
-      43.8,
-      45.94,
-      48.09,
-      50.3,
-      53.26,
-      54.9,
-      56.47,
-      58.54,
-      60.62,
-      64.35,
-      66.97,
-      70.13,
-      73.75,
-      77.01,
-      80.17,
-      83.38,
-      86.8,
-      91.06,
-      93.92,
-      97.67,
-      102.26,
-      108.93,
-      116.73,
-      129.26,
-      148.24,
-      244.67
-     ]
-    },
-    {
-     "player": "D.J. Moore",
-     "team": "BUF",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 61.5,
-     "experts": [
-      "Frank Ammirante (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 56.4,
-     "best": {
-      "book": "Novig",
-      "line": 58.5,
-      "odds": -109,
-      "edge": -0.13,
-      "p": 0.392,
-      "stake": 54.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 58.5,
-       "odds": -109,
-       "edge": -0.13,
-       "p": 0.392,
-       "stake": 54.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 59.5,
-       "odds": -112,
-       "edge": -0.147,
-       "p": 0.382,
-       "stake": 56.0
-      },
-      "book": {
-       "book": "BetMGM",
-       "line": 58.5,
-       "odds": -115,
-       "edge": -0.143,
-       "p": 0.392,
-       "stake": 57.5
-      }
-     },
-     "p_lines": [
-      [
-       58.5,
-       0.3915
-      ],
-      [
-       59.0,
-       0.3865
-      ],
-      [
-       59.5,
-       0.3815
-      ],
-      [
-       60.0,
-       0.3766
-      ],
-      [
-       60.5,
-       0.3716
-      ],
-      [
-       61.0,
-       0.3691
-      ],
-      [
-       61.5,
-       0.3641
-      ],
-      [
-       62.0,
-       0.3616
-      ],
-      [
-       62.5,
-       0.3541
-      ],
-      [
-       63.0,
-       0.3491
-      ],
-      [
-       63.5,
-       0.3441
-      ],
-      [
-       64.0,
-       0.3392
-      ],
-      [
-       64.5,
-       0.3367
-      ]
-     ],
-     "q": [
-      -5.08,
-      0.0,
-      2.9,
-      8.13,
-      11.98,
-      14.91,
-      16.84,
-      19.63,
-      22.33,
-      24.42,
-      26.58,
-      28.95,
-      31.01,
-      33.06,
-      35.72,
-      37.71,
-      39.38,
-      41.19,
-      43.55,
-      46.2,
-      48.22,
-      50.36,
-      53.21,
-      55.64,
-      57.98,
-      60.01,
-      62.86,
-      65.48,
-      68.23,
-      71.35,
-      74.43,
-      78.81,
-      83.55,
-      87.87,
-      92.75,
-      98.93,
-      108.66,
-      113.29,
-      123.34,
-      138.79,
-      222.59
-     ]
-    },
-    {
-     "player": "Luther Burden",
-     "team": "CHI",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 58.5,
-     "experts": [
-      "Charlie DiSturco (Action Network)",
-      "RoyalsProps (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 56.8,
-     "best": {
-      "book": "FanDuel",
-      "line": 58.5,
-      "odds": -113,
-      "edge": -0.132,
-      "p": 0.399,
-      "stake": 56.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Charlie DiSturco: 30% boost "
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 58.5,
-       "odds": -115,
-       "edge": -0.136,
-       "p": 0.399,
-       "stake": 57.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 59.5,
-       "odds": -121,
-       "edge": -0.161,
-       "p": 0.387,
-       "stake": 60.5
-      },
-      "book": {
-       "book": "FanDuel",
-       "line": 58.5,
-       "odds": -113,
-       "edge": -0.132,
-       "p": 0.399,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       56.0,
-       0.4264
-      ],
-      [
-       56.5,
-       0.4214
-      ],
-      [
-       57.0,
-       0.414
-      ],
-      [
-       57.5,
-       0.409
-      ],
-      [
-       58.0,
-       0.404
-      ],
-      [
-       58.5,
-       0.399
-      ],
-      [
-       59.0,
-       0.3865
-      ],
-      [
-       59.5,
-       0.3865
-      ],
-      [
-       60.0,
-       0.3815
-      ],
-      [
-       60.5,
-       0.3741
-      ],
-      [
-       61.0,
-       0.3716
-      ]
-     ],
-     "q": [
-      -5.12,
-      0.0,
-      2.92,
-      8.18,
-      12.07,
-      15.01,
-      16.96,
-      19.77,
-      22.49,
-      24.59,
-      26.77,
-      29.16,
-      31.23,
-      33.29,
-      35.98,
-      37.98,
-      39.66,
-      41.48,
-      43.86,
-      46.53,
-      48.56,
-      50.72,
-      53.59,
-      56.04,
-      58.4,
-      60.44,
-      63.3,
-      65.94,
-      68.71,
-      71.86,
-      74.96,
-      79.37,
-      84.14,
-      88.49,
-      93.41,
-      99.63,
-      109.43,
-      114.09,
-      124.21,
-      139.78,
-      224.17
-     ]
-    }
-   ],
-   "other_props": [
-    {
-     "src": "Action Network",
-     "expert": "Ryan Minion",
-     "play": "K.Monangai Anytime TD Scorer Yes",
-     "odds": 120,
-     "note": "https://discord.gg/kQcJkHFFW",
-     "grade": {
-      "p": 0.371,
-      "be": 0.455,
-      "edge": -0.084,
-      "odds": 120.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.65 rush + rec TDs a game (weighted), opponent factor 1.01; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 305232,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Kyle Monangai",
-      "team": "CHI"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Brandon Anderson",
-     "play": "J.Cook Anytime TD Scorer Yes",
-     "odds": -185,
-     "note": "Week 15 playground bets ",
-     "grade": {
-      "p": 0.515,
-      "be": 0.649,
-      "edge": -0.134,
-      "odds": -185.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 1.12 rush + rec TDs a game (weighted), opponent factor 1.01; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 195079,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "James Cook",
-      "team": "BUF"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Action Pod NFL Picks",
-     "play": "J.Cook Anytime TD Scorer Yes",
-     "odds": -185,
-     "note": "@wheatonbrando https://youtu.be/ZQknvraosAc?is=RaFiN6eZ9t0dRKTp",
-     "grade": {
-      "p": 0.515,
-      "be": 0.649,
-      "edge": -0.134,
-      "odds": -185.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 1.12 rush + rec TDs a game (weighted), opponent factor 1.01; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 195079,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "James Cook",
-      "team": "BUF"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Alex Hinton",
-     "play": "R.Odunze 60+ Receiving Yards Yes",
-     "odds": -132,
-     "note": "",
-     "grade": {
-      "p": 0.439,
-      "be": 0.569,
-      "edge": -0.13,
-      "odds": -132.0,
-      "status": "negative",
-      "note": "Model projection 66.5. At the expert's price; not backtested against prices.",
-      "model": null
-     },
-     "bet": {
-      "stat": "Receiving Yards",
-      "side": "Over",
-      "line": 59.5,
-      "type": "core_bet_type_530_1026_player_receiving_yards_milestones_60_or_more",
-      "pid": 277069,
-      "an_side": "noside",
-      "an_value": 60,
-      "name": "Rome Odunze",
-      "team": "CHI"
-     }
-    },
-    {
-     "src": "SportsLine",
-     "expert": "Sia Nejad",
-     "play": "Subscribers Only",
-     "odds": -148,
-     "note": "How much Caleb Williams magic will we see in Buffalo on Saturday night?...",
-     "grade": {
-      "status": "no model",
-      "note": "No model for this market."
-     },
-     "bet": null
-    }
-   ],
-   "lines": [
-    {
-     "src": "Action Network",
-     "expert": "Ryan Minion",
-     "user": "VegasMinion",
-     "market": "teamtotal",
-     "side": "CHI over",
-     "value": 26.5,
-     "play": "CHI o26.5",
-     "odds": -118,
-     "units": 1.18,
-     "record": "82-56-1",
-     "note": "",
-     "grade": {
-      "p": 0.5,
-      "be": 0.541,
-      "edge": -0.041,
-      "odds": -118.0,
-      "status": "negative",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
-      "model": null
-     }
-    },
-    {
-     "src": "SportsLine",
-     "expert": "Todd Fuhrman",
-     "user": "",
-     "market": "teamtotal",
-     "side": "Subscribers Only",
-     "value": null,
-     "play": "Subscribers Only",
-     "odds": null,
-     "units": "1",
-     "record": "",
-     "note": "We couldn't ask for a better stand alone game on Saturday night featuring two teams playing for seeding in their respective conferences. ...",
-     "grade": {
-      "status": "no model",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price."
-     }
-    }
-   ],
-   "model_home": 3.5,
-   "split": [
-    {
-     "player": "CHI / BUF",
-     "stat": "moneyline",
-     "over": [
-      "CHI"
-     ],
-     "under": [
-      "BUF"
-     ]
-    }
-   ],
-   "teaser": {
-    "spread_home": 3.0,
-    "total": 56.5,
-    "legs": [
-     {
-      "team": "CHI",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
-     },
-     {
-      "team": "BUF",
-      "line": -3.0,
-      "teased": 3.0,
-      "kind": null,
-      "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
-     }
-    ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 56.5 (over 49: in higher-scoring games 6 points is worth a little less)."
-   }
-  },
   {
    "id": 291043,
    "game": "ATL @ WAS",
@@ -5346,35 +3850,51 @@
      "side": "Over",
      "expert_line": 4.5,
      "experts": [
-      "Action Pod NFL Picks (Action Network)"
+      "Action Pod NFL Picks (Action Network)",
+      "Brandon Anderson (Action Network)"
      ],
-     "n_experts": 1,
+     "n_experts": 2,
      "model_proj": 4.4,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 4.5,
-      "odds": 129,
-      "edge": -0.033,
+      "odds": 138,
+      "edge": -0.016,
       "p": 0.404,
-      "stake": 38.76
+      "stake": 36.23
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [
+      "Brandon Anderson: Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
       "Action Pod NFL Picks: @wheatonbrando https://youtu.be/ZQknvraosAc?is=RaFiN6eZ9t0dRKTp"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 4.5,
+       "odds": 138,
+       "edge": -0.016,
+       "p": 0.404,
+       "stake": 36.23
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 4.5,
-       "odds": 129,
-       "edge": -0.033,
+       "odds": 134,
+       "edge": -0.023,
        "p": 0.404,
-       "stake": 38.76
+       "stake": 37.31
       },
-      "book": null
+      "book": {
+       "book": "FanDuel",
+       "line": 4.5,
+       "odds": 130,
+       "edge": -0.031,
+       "p": 0.404,
+       "stake": 38.46
+      }
      },
      "p_lines": [
       [
@@ -5436,27 +3956,34 @@
       "Frank Ammirante (Action Network)"
      ],
      "n_experts": 1,
-     "model_proj": 69.9,
+     "model_proj": 70.1,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 69.5,
-      "odds": 134,
-      "edge": -0.041,
-      "p": 0.387,
-      "stake": 37.31
+      "odds": 138,
+      "edge": -0.031,
+      "p": 0.389,
+      "stake": 36.23
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 69.5,
+       "odds": 138,
+       "edge": -0.031,
+       "p": 0.389,
+       "stake": 36.23
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 69.5,
        "odds": 134,
-       "edge": -0.041,
-       "p": 0.387,
+       "edge": -0.038,
+       "p": 0.389,
        "stake": 37.31
       },
       "book": null
@@ -5464,7 +3991,7 @@
      "p_lines": [
       [
        63.5,
-       0.4289
+       0.4314
       ],
       [
        64.0,
@@ -5476,7 +4003,7 @@
       ],
       [
        65.0,
-       0.4165
+       0.419
       ],
       [
        65.5,
@@ -5496,15 +4023,15 @@
       ],
       [
        67.5,
-       0.4015
+       0.404
       ],
       [
        68.0,
-       0.3965
+       0.399
       ],
       [
        68.5,
-       0.394
+       0.3965
       ],
       [
        69.0,
@@ -5512,52 +4039,153 @@
       ],
       [
        69.5,
-       0.3865
+       0.389
       ]
      ],
      "q": [
-      -4.31,
-      5.56,
-      10.28,
-      15.46,
-      18.59,
-      22.43,
-      25.62,
-      28.8,
-      30.81,
-      33.15,
-      35.65,
-      37.83,
-      40.15,
-      42.54,
-      44.13,
-      46.04,
-      48.29,
-      50.54,
-      52.87,
-      55.98,
-      57.7,
-      59.36,
-      61.53,
-      63.72,
-      67.64,
-      70.4,
-      73.72,
-      77.52,
-      80.95,
-      84.26,
-      87.64,
-      91.24,
-      95.71,
-      98.73,
-      102.66,
-      107.49,
-      114.5,
-      122.7,
-      135.86,
-      155.81,
-      257.18
+      -4.33,
+      5.58,
+      10.31,
+      15.51,
+      18.64,
+      22.5,
+      25.69,
+      28.88,
+      30.9,
+      33.25,
+      35.75,
+      37.94,
+      40.27,
+      42.66,
+      44.26,
+      46.17,
+      48.43,
+      50.69,
+      53.02,
+      56.14,
+      57.87,
+      59.53,
+      61.71,
+      63.9,
+      67.84,
+      70.6,
+      73.93,
+      77.74,
+      81.18,
+      84.51,
+      87.89,
+      91.5,
+      95.99,
+      99.01,
+      102.96,
+      107.8,
+      114.82,
+      123.05,
+      136.25,
+      156.26,
+      257.91
      ]
+    },
+    {
+     "player": "Reggie Virgil",
+     "team": "ARI",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 1.5,
+     "experts": [
+      "Topper (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 1.2,
+     "best": {
+      "book": "Novig",
+      "line": 1.5,
+      "odds": 104,
+      "edge": 0.211,
+      "p": 0.701,
+      "stake": 48.08
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": 104,
+       "edge": 0.211,
+       "p": 0.701,
+       "stake": 48.08
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 1.5,
+       "odds": -103,
+       "edge": 0.193,
+       "p": 0.701,
+       "stake": 51.5
+      },
+      "book": {
+       "book": "Caesars",
+       "line": 1.5,
+       "odds": -107,
+       "edge": 0.184,
+       "p": 0.701,
+       "stake": 53.5
+      }
+     },
+     "p_lines": [
+      [
+       1.5,
+       0.7007
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.98,
+      0.99,
+      1.01,
+      1.03,
+      1.04,
+      1.07,
+      1.09,
+      1.11,
+      1.13,
+      1.16,
+      1.18,
+      1.21,
+      1.23,
+      1.26,
+      1.99,
+      2.05,
+      2.11,
+      2.2,
+      2.27,
+      2.36,
+      2.47,
+      3.04,
+      3.37,
+      3.63,
+      4.41,
+      8.4
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     },
     {
      "player": "Garrett Wilson",
@@ -5571,28 +4199,42 @@
      "n_experts": 1,
      "model_proj": 4.6,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 4.5,
-      "odds": -103,
-      "edge": 0.054,
+      "odds": 108,
+      "edge": 0.08,
       "p": 0.561,
-      "stake": 51.5
+      "stake": 46.3
      },
      "price_ok": true,
      "injury": "",
      "status": "no edge",
      "why": [],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 4.5,
+       "odds": 108,
+       "edge": 0.08,
+       "p": 0.561,
+       "stake": 46.3
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 4.5,
-       "odds": -103,
-       "edge": 0.054,
+       "odds": 101,
+       "edge": 0.064,
        "p": 0.561,
-       "stake": 51.5
+       "stake": 49.5
       },
-      "book": null
+      "book": {
+       "book": "BetMGM",
+       "line": 4.5,
+       "odds": 100,
+       "edge": 0.061,
+       "p": 0.561,
+       "stake": 50.0
+      }
      },
      "p_lines": [
       [
@@ -5650,6 +4292,58 @@
    "other_props": [
     {
      "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "H.Wallace 8+ Receptions Yes",
+     "odds": 960,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Dale Tanhardt",
+     "play": "G.Wilson Anytime TD Scorer Yes",
+     "odds": 155,
+     "note": "",
+     "grade": {
+      "p": 0.203,
+      "be": 0.392,
+      "edge": -0.189,
+      "odds": 155.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.20 rush + rec TDs a game (weighted), opponent factor 1.17; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195004,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Garrett Wilson",
+      "team": "NYJ"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Topper",
+     "play": "T.McBride Anytime TD Scorer",
+     "odds": 155,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
      "expert": "Action Pod NFL Picks",
      "play": "H.Wallace 8+ Receptions Yes",
      "odds": 960,
@@ -5661,11 +4355,112 @@
      "bet": null
     }
    ],
-   "lines": [],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "teamtotal",
+     "side": "NYJ over",
+     "value": 23.5,
+     "play": "NYJ o23.5",
+     "odds": -113,
+     "units": 0.75,
+     "record": "41-89-2",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.531,
+      "edge": -0.031,
+      "odds": -113.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "teamtotal",
+     "side": "NYJ over",
+     "value": 29.5,
+     "play": "NYJ o29.5",
+     "odds": 220,
+     "units": 0.35,
+     "record": "41-89-2",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.312,
+      "edge": 0.188,
+      "odds": 220.0,
+      "status": "profitable",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "user": "wheatonbrando",
+     "market": "teamtotal",
+     "side": "NYJ over",
+     "value": 33.5,
+     "play": "NYJ o33.5",
+     "odds": 440,
+     "units": 0.15,
+     "record": "41-89-2",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.185,
+      "edge": 0.315,
+      "odds": 440.0,
+      "status": "profitable",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Nick Giffen",
+     "user": "nick_giffen",
+     "market": "teamtotal",
+     "side": "NYJ over",
+     "value": 23.5,
+     "play": "NYJ o23.5",
+     "odds": -125,
+     "units": 0.63,
+     "record": "47-56",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.556,
+      "edge": -0.056,
+      "odds": -125.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
    "model_home": -2.7,
+   "split": [
+    {
+     "player": "Garrett Wilson",
+     "stat": "receiving yards",
+     "over": [
+      "Ryan Minion (Action Network)"
+     ],
+     "under": [
+      "Sean Koerner🔮 (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": -4.5,
-    "total": 42.5,
+    "total": 43.5,
     "legs": [
      {
       "team": "NYJ",
@@ -5685,7 +4480,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 43.5 (49 or under, where teasers do best)."
    }
   },
   {
@@ -5696,6 +4491,153 @@
    "start": "2026-12-20T21:25:00.000Z",
    "kick_et": "Sun Dec 20, 4:25 PM ET",
    "props": [
+    {
+     "player": "Javonte Williams",
+     "team": "DAL",
+     "stat": "rushing yards",
+     "side": "Under",
+     "expert_line": 61.5,
+     "experts": [
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 58.8,
+     "best": {
+      "book": "Kalshi",
+      "line": 59.5,
+      "odds": -103,
+      "edge": 0.066,
+      "p": 0.574,
+      "stake": 51.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "bet",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 59.5,
+       "odds": -104,
+       "edge": 0.064,
+       "p": 0.574,
+       "stake": 52.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 59.5,
+       "odds": -103,
+       "edge": 0.066,
+       "p": 0.574,
+       "stake": 51.5
+      },
+      "book": {
+       "book": "Fanatics",
+       "line": 60.5,
+       "odds": -110,
+       "edge": 0.065,
+       "p": 0.589,
+       "stake": 55.0
+      }
+     },
+     "p_lines": [
+      [
+       58.5,
+       0.5636
+      ],
+      [
+       59.0,
+       0.5686
+      ],
+      [
+       59.5,
+       0.5736
+      ],
+      [
+       60.0,
+       0.581
+      ],
+      [
+       60.5,
+       0.5885
+      ],
+      [
+       61.0,
+       0.5935
+      ],
+      [
+       61.5,
+       0.5985
+      ],
+      [
+       62.0,
+       0.6035
+      ],
+      [
+       62.5,
+       0.6085
+      ],
+      [
+       63.0,
+       0.6135
+      ],
+      [
+       63.5,
+       0.616
+      ],
+      [
+       64.0,
+       0.6209
+      ],
+      [
+       64.5,
+       0.6259
+      ]
+     ],
+     "q": [
+      -6.49,
+      2.83,
+      6.81,
+      11.48,
+      14.78,
+      17.15,
+      19.22,
+      21.09,
+      24.25,
+      26.88,
+      29.15,
+      31.36,
+      32.75,
+      34.86,
+      36.83,
+      40.65,
+      42.79,
+      44.47,
+      45.85,
+      47.99,
+      50.67,
+      53.86,
+      56.84,
+      59.51,
+      61.61,
+      64.38,
+      66.89,
+      69.3,
+      72.71,
+      76.09,
+      78.7,
+      83.58,
+      87.35,
+      92.8,
+      98.43,
+      105.85,
+      113.61,
+      121.68,
+      135.44,
+      151.88,
+      244.18
+     ]
+    },
     {
      "player": "Blake Corum",
      "team": "LA",
@@ -5708,28 +4650,42 @@
      "n_experts": 1,
      "model_proj": 94.2,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 99.5,
-      "odds": 105,
-      "edge": -0.131,
+      "odds": 108,
+      "edge": -0.124,
       "p": 0.357,
-      "stake": 47.62
+      "stake": 46.3
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 99.5,
+       "odds": 108,
+       "edge": -0.124,
+       "p": 0.357,
+       "stake": 46.3
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 99.5,
-       "odds": 105,
-       "edge": -0.131,
+       "odds": 101,
+       "edge": -0.141,
        "p": 0.357,
-       "stake": 47.62
+       "stake": 49.5
       },
-      "book": null
+      "book": {
+       "book": "Fanatics",
+       "line": 95.5,
+       "odds": -115,
+       "edge": -0.153,
+       "p": 0.382,
+       "stake": 57.5
+      }
      },
      "p_lines": [
       [
@@ -5852,9 +4808,138 @@
       201.8,
       278.57
      ]
+    },
+    {
+     "player": "Kyren Williams",
+     "team": "LA",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 2.5,
+     "experts": [
+      "Topper (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 2.4,
+     "best": {
+      "book": "Novig",
+      "line": 2.5,
+      "odds": -104,
+      "edge": 0.064,
+      "p": 0.574,
+      "stake": 52.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "no edge",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 2.5,
+       "odds": -104,
+       "edge": 0.064,
+       "p": 0.574,
+       "stake": 52.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 2.5,
+       "odds": -112,
+       "edge": 0.045,
+       "p": 0.574,
+       "stake": 56.0
+      },
+      "book": {
+       "book": "Fanatics",
+       "line": 2.5,
+       "odds": -110,
+       "edge": 0.05,
+       "p": 0.574,
+       "stake": 55.0
+      }
+     },
+     "p_lines": [
+      [
+       2.5,
+       0.5736
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.88,
+      0.89,
+      0.91,
+      0.93,
+      0.95,
+      0.97,
+      0.99,
+      1.02,
+      1.03,
+      1.75,
+      1.79,
+      1.83,
+      1.88,
+      1.92,
+      1.95,
+      1.99,
+      2.02,
+      2.06,
+      2.62,
+      2.69,
+      2.75,
+      2.83,
+      2.9,
+      2.98,
+      3.06,
+      3.51,
+      3.6,
+      3.69,
+      3.83,
+      3.97,
+      4.16,
+      4.69,
+      5.08,
+      5.6,
+      6.26,
+      10.27
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     }
    ],
    "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "K.Mumpfield Anytime TD Scorer Yes",
+     "odds": 200,
+     "note": "https://discord.gg/q3CUcnh5d",
+     "grade": {
+      "p": 0.128,
+      "be": 0.333,
+      "edge": -0.205,
+      "odds": 200.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.05 rush + rec TDs a game (weighted), opponent factor 1.28; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 305241,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Konata Mumpfield",
+      "team": "LA"
+     }
+    },
     {
      "src": "Action Network",
      "expert": "Ryan Minion",
@@ -5874,8 +4959,118 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195054,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "George Pickens",
+      "team": "DAL"
      }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "K.Williams 4+ Receptions Yes",
+     "odds": 289,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "K.Williams 6+ Receptions Yes",
+     "odds": 1440,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Dale Tanhardt",
+     "play": "G.Pickens Anytime TD Scorer Yes",
+     "odds": 130,
+     "note": "",
+     "grade": {
+      "p": 0.302,
+      "be": 0.435,
+      "edge": -0.132,
+      "odds": 130.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.53 rush + rec TDs a game (weighted), opponent factor 0.89; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 195054,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "George Pickens",
+      "team": "DAL"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Dale Tanhardt",
+     "play": "T.Atwell Anytime TD Scorer Yes",
+     "odds": 550,
+     "note": "",
+     "grade": {
+      "p": 0.109,
+      "be": 0.154,
+      "edge": -0.045,
+      "odds": 550.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.02 rush + rec TDs a game (weighted), opponent factor 1.28; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 166332,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Tutu Atwell",
+      "team": "LA"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Topper",
+     "play": "B.Corum Anytime TD Scorer",
+     "odds": -219,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Topper",
+     "play": "C.Lamb Anytime TD Scorer",
+     "odds": -103,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
     },
     {
      "src": "Action Network",
@@ -5904,6 +5099,18 @@
    ],
    "lines": [],
    "model_home": 2.6,
+   "split": [
+    {
+     "player": "Konata Mumpfield",
+     "stat": "receiving yards",
+     "over": [
+      "Ryan Minion (Action Network)"
+     ],
+     "under": [
+      "Topper (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": 3.5,
     "total": 51.5,
@@ -5938,134 +5145,187 @@
    "kick_et": "Sun Dec 20, 4:25 PM ET",
    "props": [
     {
-     "player": "Pat Bryant",
-     "team": "DEN",
+     "player": "Brock Bowers",
+     "team": "LV",
      "stat": "receiving yards",
      "side": "Over",
-     "expert_line": 74.5,
+     "expert_line": 79.5,
      "experts": [
-      "Grant Neiffer (Action Network)"
+      "Brandon Anderson (Action Network)"
      ],
      "n_experts": 1,
-     "model_proj": 56.8,
-     "best": null,
-     "price_ok": false,
+     "model_proj": 79.1,
+     "best": {
+      "book": "Novig",
+      "line": 79.5,
+      "odds": 182,
+      "edge": 0.022,
+      "p": 0.377,
+      "stake": 27.47
+     },
+     "price_ok": true,
      "injury": "",
-     "status": "no price",
-     "why": [],
+     "status": "no edge",
+     "why": [
+      "Brandon Anderson: Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays "
+     ],
      "venues": {
-      "novig": null,
-      "kalshi": null,
+      "novig": {
+       "book": "Novig",
+       "line": 79.5,
+       "odds": 182,
+       "edge": 0.022,
+       "p": 0.377,
+       "stake": 27.47
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 79.5,
+       "odds": 173,
+       "edge": 0.01,
+       "p": 0.377,
+       "stake": 28.9
+      },
       "book": null
      },
      "p_lines": [
       [
-       71.0,
-       0.2843
-      ],
-      [
-       71.5,
-       0.2793
-      ],
-      [
-       72.0,
-       0.2743
-      ],
-      [
-       72.5,
-       0.2718
-      ],
-      [
-       73.0,
-       0.2693
-      ],
-      [
-       73.5,
-       0.2668
-      ],
-      [
-       74.0,
-       0.2594
-      ],
-      [
-       74.5,
-       0.2544
-      ],
-      [
-       75.0,
-       0.2494
-      ],
-      [
-       75.5,
-       0.2469
-      ],
-      [
        76.0,
-       0.2419
+       0.404
       ],
       [
        76.5,
-       0.2369
+       0.4015
       ],
       [
        77.0,
-       0.2369
+       0.3965
       ],
       [
        77.5,
-       0.2344
+       0.394
       ],
       [
        78.0,
-       0.2319
+       0.3915
+      ],
+      [
+       78.5,
+       0.389
+      ],
+      [
+       79.0,
+       0.3865
+      ],
+      [
+       79.5,
+       0.3766
+      ],
+      [
+       80.0,
+       0.3741
+      ],
+      [
+       80.5,
+       0.3691
+      ],
+      [
+       81.0,
+       0.3641
+      ],
+      [
+       81.5,
+       0.3641
+      ],
+      [
+       82.0,
+       0.3566
+      ],
+      [
+       82.5,
+       0.3541
+      ],
+      [
+       83.0,
+       0.3516
       ]
      ],
      "q": [
-      -5.12,
-      0.0,
-      2.92,
-      8.18,
-      12.07,
-      15.01,
-      16.96,
-      19.77,
-      22.49,
-      24.59,
-      26.77,
-      29.16,
-      31.23,
-      33.29,
-      35.98,
-      37.98,
-      39.66,
-      41.48,
-      43.86,
-      46.53,
-      48.56,
-      50.72,
-      53.59,
-      56.04,
-      58.4,
-      60.44,
-      63.3,
-      65.94,
-      68.71,
-      71.86,
-      74.96,
-      79.37,
-      84.14,
-      88.49,
-      93.41,
-      99.63,
-      109.43,
-      114.09,
-      124.21,
-      139.78,
-      224.17
-     ]
+      -4.88,
+      6.3,
+      11.64,
+      17.5,
+      21.03,
+      25.38,
+      28.99,
+      32.59,
+      34.87,
+      37.52,
+      40.34,
+      42.81,
+      45.44,
+      48.14,
+      49.94,
+      52.1,
+      54.64,
+      57.2,
+      59.83,
+      63.35,
+      65.3,
+      67.17,
+      69.63,
+      72.11,
+      76.55,
+      79.66,
+      83.42,
+      87.72,
+      91.61,
+      95.36,
+      99.18,
+      103.25,
+      108.31,
+      111.72,
+      116.17,
+      121.64,
+      129.57,
+      138.85,
+      153.75,
+      176.32,
+      291.02
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     }
    ],
    "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Ryan Minion",
+     "play": "B.Bowers Anytime TD Scorer Yes",
+     "odds": 140,
+     "note": "https://discord.gg/XtMMq7Wf5",
+     "grade": {
+      "p": 0.406,
+      "be": 0.417,
+      "edge": -0.011,
+      "odds": 140.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.61 rush + rec TDs a game (weighted), opponent factor 1.25; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 277049,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Brock Bowers",
+      "team": "LV"
+     }
+    },
     {
      "src": "Action Network",
      "expert": "Ryan Minion",
@@ -6085,30 +5345,110 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 304952,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Ashton Jeanty",
+      "team": "LV"
      }
     },
     {
      "src": "Action Network",
-     "expert": "Grant Neiffer",
-     "play": "P.Bryant 100+ Receiving Yards Yes",
-     "odds": 850,
-     "note": "",
+     "expert": "Brandon Anderson",
+     "play": "B.Bowers 70+ Receiving Yards Yes",
+     "odds": 144,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
      "grade": {
-      "p": 0.125,
-      "be": 0.105,
-      "edge": 0.019,
-      "odds": 850.0,
+      "p": 0.451,
+      "be": 0.41,
+      "edge": 0.042,
+      "odds": 144.0,
       "status": "no edge",
-      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 56.6. At the expert's price; not backtested against prices.",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 79.1. At the expert's price; not backtested against prices.",
       "model": null,
       "no_bt": true
      },
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 99.5
+      "line": 69.5,
+      "type": "core_bet_type_530_1027_player_receiving_yards_milestones_70_or_more",
+      "pid": 277049,
+      "an_side": "noside",
+      "an_value": 70,
+      "name": "Brock Bowers",
+      "team": "LV"
      }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "B.Bowers 80+ Receiving Yards Yes",
+     "odds": 223,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.379,
+      "be": 0.31,
+      "edge": 0.069,
+      "odds": 223.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 79.1. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 79.5,
+      "type": "core_bet_type_530_1028_player_receiving_yards_milestones_80_or_more",
+      "pid": 277049,
+      "an_side": "noside",
+      "an_value": 80,
+      "name": "Brock Bowers",
+      "team": "LV"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "B.Bowers 100+ Receiving Yards Yes",
+     "odds": 488,
+     "note": "Week 15 NFL playground https://www.actionnetwork.com/nfl/nfl-week-15-sunday-mega-preview-brandon-anderson-props-picks-parlays ",
+     "grade": {
+      "p": 0.247,
+      "be": 0.17,
+      "edge": 0.077,
+      "odds": 488.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 79.1. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 99.5,
+      "type": "core_bet_type_530_1030_player_receiving_yards_milestones_100_or_more",
+      "pid": 277049,
+      "an_side": "noside",
+      "an_value": 100,
+      "name": "Brock Bowers",
+      "team": "LV"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Brandon Anderson",
+     "play": "B.Bowers 10+ Receptions Yes",
+     "odds": 1100,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
     },
     {
      "src": "Action Network",
@@ -6116,6 +5456,46 @@
      "play": "F.Mendoza o0.5 Int",
      "odds": -108,
      "note": "NFL INT PICKS - W15",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Dale Tanhardt",
+     "play": "B.Bowers Anytime TD Scorer Yes",
+     "odds": 140,
+     "note": "",
+     "grade": {
+      "p": 0.406,
+      "be": 0.417,
+      "edge": -0.011,
+      "odds": 140.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.61 rush + rec TDs a game (weighted), opponent factor 1.25; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 277049,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Brock Bowers",
+      "team": "LV"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Topper",
+     "play": "J.Coleman Anytime TD Scorer",
+     "odds": -137,
+     "note": "",
      "grade": {
       "status": "no model",
       "note": "No model for this market."
@@ -6133,6 +5513,34 @@
       "note": "No model for this market."
      },
      "bet": null
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "P.Bryant Anytime TD Scorer Yes",
+     "odds": 230,
+     "note": "@The_Oddsmaker https://www.youtube.com/live/yiZaILosc0w?is=0ldbm3wEnxZKtEs8",
+     "grade": {
+      "p": 0.371,
+      "be": 0.303,
+      "edge": 0.068,
+      "odds": 230.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.54 rush + rec TDs a game (weighted), opponent factor 1.23; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 305052,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Pat Bryant",
+      "team": "DEN"
+     }
     }
    ],
    "lines": [
@@ -6162,6 +5570,19 @@
     }
    ],
    "model_home": -9.7,
+   "split": [
+    {
+     "player": "Pat Bryant",
+     "stat": "receiving yards",
+     "over": [
+      "Action Network Live! (Action Network)",
+      "Grant Neiffer (Action Network)"
+     ],
+     "under": [
+      "Topper (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": -6.5,
     "total": 44.5,
@@ -6355,10 +5776,10 @@
      "best": {
       "book": "Kalshi",
       "line": 19.5,
-      "odds": -112,
-      "edge": -0.087,
+      "odds": -116,
+      "edge": -0.096,
       "p": 0.441,
-      "stake": 56.0
+      "stake": 58.0
      },
      "price_ok": true,
      "injury": "",
@@ -6369,10 +5790,10 @@
       "kalshi": {
        "book": "Kalshi",
        "line": 19.5,
-       "odds": -112,
-       "edge": -0.087,
+       "odds": -116,
+       "edge": -0.096,
        "p": 0.441,
-       "stake": 56.0
+       "stake": 58.0
       },
       "book": null
      },

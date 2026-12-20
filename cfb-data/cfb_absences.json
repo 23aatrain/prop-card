@@ -1752,6 +1752,78 @@
    "source": "https://bleacherreport.com/articles/25544595-notable-college-football-players-sitting-out-2026-bowl-games",
    "first_seen": "2026-12-07T15:25:04Z",
    "note": "Portal plan first reported Dec 7 (ESPN Olson via Heavy, 10:25 AM ET); Bleacher Report Dec 14 lists him among players sitting out bowls ('will end his career at another program')"
+  },
+  {
+   "team": "Western Michigan",
+   "player": "Austin Alexander",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/portal_depleted_western_michigan_braces_for_texas_state_in_famous_idaho_potato_bowl/s1_17047_44738677",
+   "first_seen": "2026-12-14T12:00:00Z",
+   "note": "portal plan dated 12/14 on Ozark Edge tracker; Field Level Media Dec 20: not expected to play in the Famous Idaho Potato Bowl"
+  },
+  {
+   "team": "Western Michigan",
+   "player": "Joey Pope",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/portal_depleted_western_michigan_braces_for_texas_state_in_famous_idaho_potato_bowl/s1_17047_44738677",
+   "first_seen": "2026-12-18T16:38:00Z",
+   "note": "exact first portal report not found; listed as portal entrant on SportsBookReview tracker by Dec 18 11:38 AM ET (may be earlier); Field Level Media Dec 20: not expected to play"
+  },
+  {
+   "team": "Western Michigan",
+   "player": "Daeh McCullough",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/portal_depleted_western_michigan_braces_for_texas_state_in_famous_idaho_potato_bowl/s1_17047_44738677",
+   "first_seen": "2026-12-18T16:38:00Z",
+   "note": "exact first portal report not found; listed as portal entrant on SportsBookReview tracker by Dec 18 11:38 AM ET (may be earlier); Field Level Media Dec 20: not expected to play"
+  },
+  {
+   "team": "Western Michigan",
+   "player": "Micah Davis",
+   "reason": "transfer portal",
+   "source": "https://www.yardbarker.com/college_football/articles/portal_depleted_western_michigan_braces_for_texas_state_in_famous_idaho_potato_bowl/s1_17047_44738677",
+   "first_seen": "2026-12-18T16:38:00Z",
+   "note": "exact first portal report not found; listed as portal entrant on SportsBookReview tracker by Dec 18 11:38 AM ET (may be earlier); Field Level Media Dec 20: not expected to play"
+  },
+  {
+   "team": "Texas State",
+   "player": "Jayden Bradley",
+   "reason": "transfer portal",
+   "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
+   "first_seen": "2026-12-12T12:00:00Z",
+   "note": "leading tackler; portal plan dated 12/12 on Ozark Edge tracker; Idaho Press Dec 19 and Covers Dec 19: out for the bowl"
+  },
+  {
+   "team": "Texas State",
+   "player": "Jo'Laison Landry",
+   "reason": "transfer portal",
+   "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
+   "first_seen": "2026-12-18T16:38:00Z",
+   "note": "exact first portal report not found; listed on SportsBookReview tracker by Dec 18 11:38 AM ET (may be earlier); Idaho Press Dec 19: announced he will enter the portal, team without portal starters"
+  },
+  {
+   "team": "Texas State",
+   "player": "Cole Nilles",
+   "reason": "transfer portal",
+   "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
+   "first_seen": "2026-12-10T12:00:00Z",
+   "note": "portal plan dated 12/10 on Ozark Edge tracker; Idaho Press Dec 19"
+  },
+  {
+   "team": "Texas State",
+   "player": "Justin DeLeon",
+   "reason": "transfer portal",
+   "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
+   "first_seen": "2026-12-14T12:00:00Z",
+   "note": "starting RG; portal plan dated 12/14 on Ozark Edge tracker; Idaho Press Dec 19"
+  },
+  {
+   "team": "Texas State",
+   "player": "Sully Burns",
+   "reason": "transfer portal",
+   "source": "https://www.idahopress.com/sports/texas-state-western-michigan-to-clash-in-famous-idaho-potato-bowl/article_1f87f529-3aa9-4f97-9481-245ac8d5e47d.html",
+   "first_seen": "2026-12-12T12:00:00Z",
+   "note": "starting LT; portal plan dated 12/12 on Ozark Edge tracker; Idaho Press Dec 19 (spelled Burnes)"
   }
  ]
 }

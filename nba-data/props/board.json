@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 3:52 PM ET",
+"updated": "Sun Dec 20, 4:46 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -170,9 +170,9 @@
 "home": "Memphis Grizzlies",
 "start": "2026-12-20T21:00:00.000Z",
 "tip_et": "Sun Dec 20, 4:00 PM ET",
-"started": false,
+"started": true,
 "props": [],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Utah Jazz @ Cleveland Cavaliers",
@@ -208,6 +208,34 @@
 "p": 0.567,
 "push": 0.0,
 "ev": 0.145
+}
+},
+{
+"player": "Ace Bailey",
+"team": "Utah Jazz",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1391-1370-85",
+"units": 131.0,
+"line": 12.5,
+"odds": -110.0,
+"posted": "4:01 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 12.5,
+"odds": -110.0,
+"model": {
+"proj": 14.4,
+"min": 29.4,
+"p": 0.57,
+"push": 0.0,
+"ev": 0.088
 }
 },
 {
@@ -317,7 +345,7 @@
 "model": null
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Sacramento Kings @ Miami Heat",
@@ -423,7 +451,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 2
 },
 {
 "game": "San Antonio Spurs @ New Orleans Pelicans",
@@ -574,7 +602,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 3
 },
 {
 "game": "Detroit Pistons @ Boston Celtics",
@@ -594,7 +622,7 @@
 "tip_et": "Sun Dec 20, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 2
 },
 {
 "game": "Indiana Pacers @ LA Clippers",

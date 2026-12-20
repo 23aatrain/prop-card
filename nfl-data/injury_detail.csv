@@ -51,7 +51,7 @@ DET,Brian Branch,CB,91,current,noneL,0.98,0.93,0.64,0.22
 DET,Kerby Joseph,S,88,current,noneL,0.75,0.93,0.3,0.29
 GB,Tucker Kraft,TE,86,current,roster_out,0.78,0.0,0.76,-0.51
 GB,Brandon Cisse,CB,72,current,out,0.75,0.0,0.7,-0.19
-GB,Karl Brooks,DL,72,current,out,0.5,0.0,0.56,-0.15
+GB,Karl Brooks,DL,72,current,roster_out,0.5,0.0,0.56,-0.15
 GB,Edgerrin Cooper,LB,80,current,roster_out,0.82,0.0,0.24,-0.12
 GB,Josh Jacobs,RB,85,current,listedL,0.52,0.97,0.26,0.16
 GB,Zaire Franklin,LB,78,current,noneL,0.98,0.93,0.53,0.17
@@ -141,7 +141,6 @@ PIT,Daylen Everette,CB,74,current,noneL,1.0,0.93,0.56,0.12
 TB,Bucky Irving,RB,90,current,out,0.74,0.0,0.65,-0.51
 TB,Antoine Winfield Jr.,S,93,current,out,0.84,0.0,0.38,-0.33
 TB,Kenny Gainwell,RB,79,current,roster_out,0.38,0.0,0.27,-0.13
-TEN,Peter Skoronski,OL,84,current,roster_out,0.94,0.0,0.53,-0.32
 TEN,Wan'Dale Robinson,WR,82,current,roster_out,0.62,0.0,0.36,-0.2
 TEN,Alontae Taylor,CB,77,current,noneN,0.63,0.03,0.47,-0.19
 TEN,Chimere Dike,WR,74,current,roster_out,0.87,0.0,0.38,-0.13

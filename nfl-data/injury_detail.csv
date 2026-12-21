@@ -1,24 +1,4 @@
 team,player,grp,madden,madden_source,status,snap_share,chance_to_play,already_in_results,points
-ARI,Michael Wilson,WR,83,current,roster_out,0.86,0.0,0.56,-0.32
-ARI,Paris Johnson Jr.,OL,87,current,roster_out,1.0,0.0,0.26,-0.18
-ARI,Elijah Wilkinson,OL,71,current,noneN,1.0,0.03,0.65,-0.16
-ARI,Andrew Wingard,S,77,current,roster_out,1.0,0.0,0.39,-0.16
-ARI,Kendrick Bourne,WR,75,current,roster_out,0.48,0.0,0.26,-0.1
-ARI,Jon Gaines II,OL,70,current,listedN,0.9,0.77,0.24,0.1
-ARI,Starling Thomas V,CB,73,current,noneL,0.59,0.93,0.03,0.16
-DAL,DaRon Bland,CB,76,current,roster_out,0.76,0.0,0.61,-0.24
-DAL,TJ Bass,OL,70,current,roster_out,0.9,0.0,0.47,-0.1
-DAL,Jaishawn Barham,LB,74,current,noneN,0.41,0.03,0.31,-0.1
-DAL,Tyler Smith,OL,89,current,noneL,1.0,0.93,0.78,0.11
-DAL,P.J. Locke,S,74,current,noneL,0.57,0.93,0.17,0.12
-DAL,Cobie Durant,CB,79,current,noneL,0.87,0.93,0.53,0.13
-DAL,Joey Porter Jr.,CB,87,current,noneL,0.86,0.93,0.46,0.24
-DAL,Jalen Thompson,S,84,current,noneL,0.78,0.93,0.29,0.27
-DEN,Jonathon Cooper,LB,84,current,out,0.52,0.0,0.37,-0.23
-DEN,Ben Powers,OL,74,current,noneL,0.54,0.93,0.79,-0.1
-DEN,Jonah Coleman,RB,80,current,noneL,0.63,0.93,0.39,0.1
-DEN,Pat Surtain II,CB,95,current,noneL,0.91,0.93,0.73,0.11
-DEN,Talanoa Hufanga,S,89,current,listedL,0.91,0.97,0.66,0.17
 DET,Penei Sewell,OL,98,current,roster_out,0.75,0.0,0.8,-0.8
 DET,Aidan Hutchinson,DL,94,current,roster_out,0.71,0.0,0.5,-0.45
 DET,Blake Miller,OL,77,current,out,0.77,0.0,0.79,-0.33
@@ -27,31 +7,18 @@ DET,Jack Campbell,LB,86,current,roster_out,0.94,0.0,0.46,-0.31
 DET,Jahmyr Gibbs,RB,98,current,listedN,0.69,0.77,0.66,-0.13
 DET,Malcolm Rodriguez,LB,74,current,roster_out,0.8,0.0,0.37,-0.12
 DET,Devin White,LB,73,current,noneL,0.67,0.93,0.24,0.12
-DET,Derrick Moore,DL,77,current,noneL,0.77,0.93,0.42,0.12
+DET,Derrick Moore,DL,77,current,noneL,0.77,0.93,0.42,0.13
 DET,Brian Branch,CB,91,current,noneL,0.98,0.93,0.64,0.23
 DET,Kerby Joseph,S,88,current,noneL,0.75,0.93,0.3,0.29
-KC,Kahlil Benson,OL,69,current,noneN,0.98,0.03,0.82,-0.15
+KC,Kahlil Benson,OL,69,current,noneN,0.98,0.03,0.82,-0.16
 KC,L'Jarius Sneed,CB,79,current,roster_out,0.54,0.0,0.21,-0.1
 KC,Mansoor Delane,CB,84,current,noneL,0.82,0.93,0.58,0.11
 KC,Josh Downs,WR,81,current,listedL,0.39,0.97,0.16,0.12
-KC,Kenneth Walker III,RB,96,current,noneL,0.72,0.93,0.5,0.16
-LA,Puka Nacua,WR,98,current,roster_out,0.91,0.0,0.45,-0.45
-LA,Warren McClendon Jr.,OL,73,current,roster_out,0.99,0.0,0.97,-0.3
-LA,Davante Adams,WR,91,current,roster_out,0.81,0.0,0.3,-0.24
-LA,Jaylen Watson,CB,81,current,roster_out,0.91,0.0,0.35,-0.18
-LA,Josh Wallace,CB,71,current,out,0.94,0.0,0.69,-0.17
-LA,Omar Speights,LB,78,current,out,0.3,0.0,0.37,-0.16
-LA,Poona Ford,DL,83,current,roster_out,0.38,0.0,0.17,-0.1
-LA,Blake Corum,RB,86,current,noneL,0.6,0.93,0.41,0.1
-LA,Myles Garrett,LB,99,current,qL,0.6,0.75,0.3,0.16
-LA,Trent McDuffie,CB,97,current,listedL,0.96,0.97,0.68,0.25
-LV,Darien Porter,CB,74,current,noneN,0.66,0.03,0.4,-0.13
-LV,Jackson Powers-Johnson,OL,78,current,roster_out,0.98,0.0,0.24,-0.1
-LV,Hezekiah Masses,CB,73,current,noneN,0.18,0.03,0.32,-0.1
-LV,Brock Bowers,TE,96,current,listedL,0.64,0.97,0.51,0.11
+KC,Kenneth Walker III,RB,96,current,noneL,0.72,0.93,0.5,0.17
 MIN,Andrew Van Ginkel,LB,85,current,roster_out,0.62,0.0,0.66,-0.42
 MIN,Jauan Jennings,WR,81,launch or unrated,noneN,0.63,0.03,0.36,-0.18
 MIN,Christian Darrisaw,OL,90,current,listedL,0.9,0.97,0.75,0.1
+MIN,Jordan Addison,WR,83,current,noneL,0.76,0.93,0.55,0.1
 MIN,Blake Cashman,LB,91,current,noneL,0.85,0.93,0.65,0.11
 MIN,James Pierre,CB,77,current,noneL,0.95,0.93,0.61,0.12
 NE,Kyle Williams,WR,73,current,noneN,0.57,0.03,0.4,-0.12
@@ -61,7 +28,3 @@ NE,Mack Hollins,WR,78,current,noneL,0.82,0.93,0.53,0.11
 NE,Alijah Vera-Tucker,OL,83,current,noneL,0.81,0.93,0.56,0.11
 NE,Romeo Doubs,WR,79,current,noneL,0.62,0.93,0.28,0.14
 NE,Carlton Davis III,CB,85,current,noneL,0.85,0.93,0.43,0.23
-NYJ,Jordan Meredith,OL,73,current,noneN,0.96,0.03,0.35,-0.1
-NYJ,Minkah Fitzpatrick,S,90,current,noneL,1.0,0.93,0.78,0.12
-NYJ,David Onyemata,DL,77,current,noneL,0.48,0.93,0.1,0.14
-NYJ,Omar Cooper Jr.,WR,76,current,noneL,0.76,0.93,0.31,0.16

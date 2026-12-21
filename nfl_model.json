@@ -1,7 +1,7 @@
 {
  "label": "Week 15 grades",
  "week": 15,
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "league_home_edge": 1.69,
  "games": [
   {
@@ -12,7 +12,7 @@
    "model_home": -8.9,
    "tue_home": -10.5,
    "model_total": 36.6,
-   "tue_total": 36.5,
+   "tue_total": 37.5,
    "total_grade": "D",
    "proj_away": 13.9,
    "proj_home": 22.8,

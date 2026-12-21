@@ -118,5 +118,13 @@ out = {
     'updated': today,
     'games': games,
 }
-json.dump(out, open(OUT, 'w'), indent=1, ensure_ascii=False)
+# Dec 21 2026: missing SportsLine numbers came through as NaN, which is not valid JSON and broke the Line Shop's CFB
+# model and matchup cards; write them as null instead, and refuse any other NaN/inf
+import math
+def _clean(v):
+    if isinstance(v, float) and (math.isnan(v) or math.isinf(v)): return None
+    if isinstance(v, dict): return {k: _clean(x) for k, x in v.items()}
+    if isinstance(v, (list, tuple)): return [_clean(x) for x in v]
+    return v
+json.dump(_clean(out), open(OUT, 'w'), indent=1, ensure_ascii=False, allow_nan=False)
 print(len(games), 'games written;', sum(g['tue_home'] is None for g in games), 'without a Tuesday line')

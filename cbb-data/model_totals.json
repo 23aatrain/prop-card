@@ -1,38 +1,8 @@
 {
-"updated": "2026-12-21T09:23:11.498343+00:00",
+"updated": "2026-12-21T17:25:07.338399+00:00",
 "bias": -0.66,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-21",
-"start": "2026-12-21T17:00Z",
-"home": "Incarnate Word",
-"away": "LSU New Orleans",
-"neutral": false,
-"total": 149.4,
-"poss": 70.8,
-"gp_home": 13,
-"gp_away": 12,
-"season_day": 50,
-"ok": true,
-"v2": {
-"p_poss": 70.7626,
-"raw_total": 150.0213,
-"pace_gap": 1.6794,
-"dn": 50.0,
-"neu": 0.0,
-"gp_min": 12.0,
-"tp_sum": 0.6228,
-"otp_sum": 0.6978,
-"tpr_sum": 0.7678,
-"ftr_sum": 0.7288,
-"luck3_h": -0.0623,
-"luck3_a": 0.0739,
-"res3": -1.3333,
-"res5": -4.55,
-"rest_min": 2.0
-}
-},
 {
 "date": "2026-12-21",
 "start": "2026-12-21T18:00Z",
@@ -636,8 +606,8 @@
 {
 "date": "2026-12-21",
 "start": "2026-12-22T00:00Z",
-"home": "Omaha",
-"away": "Howard",
+"home": "Howard",
+"away": "Omaha",
 "neutral": true,
 "total": 141.3,
 "poss": 70.1,
@@ -656,8 +626,8 @@
 "otp_sum": 0.6192,
 "tpr_sum": 0.7839,
 "ftr_sum": 0.7918,
-"luck3_h": -0.0401,
-"luck3_a": -0.0392,
+"luck3_h": -0.0392,
+"luck3_a": -0.0401,
 "res3": -26.0,
 "res5": -22.325,
 "rest_min": 1.0

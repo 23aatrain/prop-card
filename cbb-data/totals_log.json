@@ -17,7 +17,7 @@
 "clv_n": 12,
 "clv_avg": 0.04,
 "clv_beat": 5,
-"open": 3
+"open": 4
 },
 "bets": [
 {
@@ -659,11 +659,37 @@
 "close": null,
 "clv_pts": null,
 "units_won": null
+},
+{
+"key": "2026-12-22|Southern Miss|Ole Miss",
+"date": "2026-12-22",
+"start": "2026-12-22T21:00:00.000Z",
+"away": "Southern Miss",
+"home": "Ole Miss",
+"neutral": true,
+"side": "Under",
+"line": 149.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 149.5,
+"model_total": 145.9,
+"edge": 3.6,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-21T21:12:24.117916+00:00",
+"an_id": 302302,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-21T09:23:12.294811+00:00"
+"updated": "2026-12-21T22:26:44.631907+00:00"
 }

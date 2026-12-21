@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 9:34 PM ET",
+"updated": "Sun Dec 20, 10:25 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -694,7 +694,7 @@
 "home": "LA Clippers",
 "start": "2026-12-21T03:00:00.000Z",
 "tip_et": "Sun Dec 20, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Kobe Sanders",
@@ -779,6 +779,56 @@
 "push": 0.0,
 "ev": 0.038
 }
+},
+{
+"player": "Keaton Wagler",
+"team": "LA Clippers",
+"stat": "Threes",
+"side": "Over",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 1.5,
+"odds": 135.0,
+"posted": "9:52 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 1.5,
+"odds": 135.0,
+"model": {
+"proj": 1.2,
+"min": 20.0,
+"p": 0.312,
+"push": 0.0,
+"ev": -0.266
+}
+},
+{
+"player": "T.McConnell",
+"team": "",
+"stat": "Assists",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 5.5,
+"odds": -125.0,
+"posted": "9:53 PM"
+}
+],
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"line": 5.5,
+"odds": -125.0,
+"model": null
 }
 ],
 "other_picks": 5

@@ -1,26 +1,9 @@
 team,player,grp,madden,madden_source,status,snap_share,chance_to_play,already_in_results,points
-DET,Penei Sewell,OL,98,current,roster_out,0.75,0.0,0.8,-0.8
-DET,Aidan Hutchinson,DL,94,current,roster_out,0.71,0.0,0.5,-0.45
-DET,Blake Miller,OL,77,current,out,0.77,0.0,0.79,-0.33
-DET,Chuck Clark,S,79,current,roster_out,0.73,0.0,0.69,-0.33
-DET,Jack Campbell,LB,86,current,roster_out,0.94,0.0,0.46,-0.31
-DET,Jahmyr Gibbs,RB,98,current,listedN,0.69,0.77,0.66,-0.13
-DET,Malcolm Rodriguez,LB,74,current,roster_out,0.8,0.0,0.37,-0.12
-DET,Devin White,LB,73,current,noneL,0.67,0.93,0.24,0.12
-DET,Derrick Moore,DL,77,current,noneL,0.77,0.93,0.42,0.13
-DET,Brian Branch,CB,91,current,noneL,0.98,0.93,0.64,0.23
-DET,Kerby Joseph,S,88,current,noneL,0.75,0.93,0.3,0.29
 KC,Kahlil Benson,OL,69,current,noneN,0.98,0.03,0.82,-0.16
 KC,L'Jarius Sneed,CB,79,current,roster_out,0.54,0.0,0.21,-0.1
 KC,Mansoor Delane,CB,84,current,noneL,0.82,0.93,0.58,0.11
 KC,Josh Downs,WR,81,current,listedL,0.39,0.97,0.16,0.12
 KC,Kenneth Walker III,RB,96,current,noneL,0.72,0.93,0.5,0.17
-MIN,Andrew Van Ginkel,LB,85,current,roster_out,0.62,0.0,0.66,-0.42
-MIN,Jauan Jennings,WR,81,launch or unrated,noneN,0.63,0.03,0.36,-0.18
-MIN,Christian Darrisaw,OL,90,current,listedL,0.9,0.97,0.75,0.1
-MIN,Jordan Addison,WR,83,current,noneL,0.76,0.93,0.55,0.1
-MIN,Blake Cashman,LB,91,current,noneL,0.85,0.93,0.65,0.11
-MIN,James Pierre,CB,77,current,noneL,0.95,0.93,0.61,0.12
 NE,Kyle Williams,WR,73,current,noneN,0.57,0.03,0.4,-0.12
 NE,A.J. Brown,WR,86,current,roster_out,0.64,0.0,0.17,-0.11
 NE,Mike Onwenu,OL,86,current,roster_out,0.82,0.0,0.15,-0.1

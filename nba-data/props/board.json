@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 8:25 PM ET",
+"updated": "Sun Dec 20, 9:34 PM ET",
 "date": "2026-12-20",
 "games": [
 {
@@ -750,6 +750,34 @@
 "p": 0.769,
 "push": 0.0,
 "ev": 0.522
+}
+},
+{
+"player": "Aaron Nesmith",
+"team": "Indiana Pacers",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1478-1379-63",
+"units": 115.1,
+"line": 14.5,
+"odds": -115.0,
+"posted": "8:33 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 14.5,
+"odds": -115.0,
+"model": {
+"proj": 14.2,
+"min": 30.6,
+"p": 0.555,
+"push": 0.0,
+"ev": 0.038
 }
 }
 ],

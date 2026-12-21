@@ -13,7 +13,7 @@
 "p": 1,
 "units": 5.8
 },
-"open": 3,
+"open": 5,
 "clv_n": 32,
 "clv_avg": 1.31,
 "clv_beat": 22,
@@ -792,6 +792,54 @@
 "clv_pts": null
 },
 {
+"key": "2026-12-21|LSU New Orleans|Incarnate Word",
+"date": "2026-12-21",
+"start": "2026-12-21T17:00:00.000Z",
+"away": "LSU New Orleans",
+"home": "Incarnate Word",
+"neutral": false,
+"an_id": 298457,
+"side": "Over",
+"line": 143.5,
+"odds": -105,
+"book": "BetMGM",
+"open_total": 143.5,
+"model_total": 147.4,
+"edge": 3.9,
+"model": "v2",
+"alert_at": "2026-12-20T23:14:08.512465+00:00",
+"logged": "2026-12-21T03:37:48.828372+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+},
+{
+"key": "2026-12-21|McNeese|East Texas A&M",
+"date": "2026-12-21",
+"start": "2026-12-22T00:30:00.000Z",
+"away": "McNeese",
+"home": "East Texas A&M",
+"neutral": false,
+"an_id": 298448,
+"side": "Over",
+"line": 145.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 145.5,
+"model_total": 148.6,
+"edge": 3.1,
+"model": "v2",
+"alert_at": "2026-12-20T23:50:41.799446+00:00",
+"logged": "2026-12-21T03:37:48.828372+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
+},
+{
 "key": "2026-12-21|Belmont|Illinois State",
 "date": "2026-12-21",
 "start": "2026-12-22T02:00:00.000Z",
@@ -816,5 +864,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-20T22:25:46.566181+00:00"
+"updated": "2026-12-21T03:37:48.828372+00:00"
 }

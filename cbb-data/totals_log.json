@@ -11,13 +11,13 @@
 },
 "record_v2": {
 "w": 5,
-"l": 5,
+"l": 7,
 "p": 0,
-"units": -0.3,
-"clv_n": 10,
-"clv_avg": -0.05,
-"clv_beat": 4,
-"open": 5
+"units": -2.5,
+"clv_n": 12,
+"clv_avg": 0.04,
+"clv_beat": 5,
+"open": 3
 },
 "bets": [
 {
@@ -550,11 +550,11 @@
 "at": "2026-12-19T20:56:11.726729+00:00",
 "an_id": 298421,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 151,
+"result": "Loss",
+"close": 147.5,
+"clv_pts": 3.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-20|Manhattan|New Hampshire",
@@ -576,11 +576,11 @@
 "at": "2026-12-19T23:38:23.940835+00:00",
 "an_id": 298423,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 119,
+"result": "Loss",
+"close": 141.5,
+"clv_pts": -2.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-21|LSU New Orleans|Incarnate Word",
@@ -665,5 +665,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-21T03:37:48.677531+00:00"
+"updated": "2026-12-21T09:23:12.294811+00:00"
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 4:39 PM ET",
+"updated": "Mon Dec 21, 5:39 PM ET",
 "date": "2026-12-21",
 "games": [
 {
@@ -10,7 +10,7 @@
 "tip_et": "Mon Dec 21, 7:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "New York Knicks @ Cleveland Cavaliers",
@@ -81,7 +81,7 @@
 "tip_et": "Mon Dec 21, 7:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Portland Trail Blazers @ Brooklyn Nets",
@@ -100,8 +100,37 @@
 "start": "2026-12-22T00:30:00.000Z",
 "tip_et": "Mon Dec 21, 7:30 PM ET",
 "started": false,
-"props": [],
-"other_picks": 1
+"props": [
+{
+"player": "Nic Claxton",
+"team": "Chicago Bulls",
+"stat": "Rebounds",
+"side": "Under",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"rec": "210-145-3",
+"units": 32.0,
+"line": 6.5,
+"odds": -135.0,
+"posted": "5:35 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 6.5,
+"odds": -135.0,
+"model": {
+"proj": 4.5,
+"min": 21.8,
+"p": 0.792,
+"push": 0.0,
+"ev": 0.379
+}
+}
+],
+"other_picks": 3
 },
 {
 "game": "Phoenix Suns @ Minnesota Timberwolves",
@@ -110,7 +139,36 @@
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "LaMelo Ball",
+"team": "Minnesota Timberwolves",
+"stat": "Threes",
+"side": "Over",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"rec": "210-145-3",
+"units": 32.0,
+"line": 3.5,
+"odds": -116.0,
+"posted": "5:36 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 3.5,
+"odds": -116.0,
+"model": {
+"proj": 3.8,
+"min": 32.0,
+"p": 0.526,
+"push": 0.0,
+"ev": -0.021
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -120,8 +178,37 @@
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
 "started": false,
-"props": [],
-"other_picks": 0
+"props": [
+{
+"player": "Luke Kornet",
+"team": "San Antonio Spurs",
+"stat": "Assists",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1393-1373-85",
+"units": 130.0,
+"line": 1.5,
+"odds": -170.0,
+"posted": "5:31 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 1.5,
+"odds": -170.0,
+"model": {
+"proj": 0.9,
+"min": 12.2,
+"p": 0.293,
+"push": 0.0,
+"ev": -0.534
+}
+}
+],
+"other_picks": 1
 },
 {
 "game": "Memphis Grizzlies @ New Orleans Pelicans",
@@ -130,7 +217,36 @@
 "start": "2026-12-22T01:00:00.000Z",
 "tip_et": "Mon Dec 21, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Cedric Coward",
+"team": "Memphis Grizzlies",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"rec": "210-145-3",
+"units": 32.0,
+"line": 20.5,
+"odds": -117.0,
+"posted": "5:36 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 20.5,
+"odds": -117.0,
+"model": {
+"proj": 21.5,
+"min": 31.8,
+"p": 0.492,
+"push": 0.0,
+"ev": -0.087
+}
+}
+],
 "other_picks": 1
 },
 {
@@ -170,7 +286,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Denver Nuggets @ LA Clippers",

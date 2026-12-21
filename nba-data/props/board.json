@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 10:48 AM ET",
+"updated": "Mon Dec 21, 11:46 AM ET",
 "date": "2026-12-21",
 "games": [
 {
@@ -140,7 +140,36 @@
 "start": "2026-12-22T03:00:00.000Z",
 "tip_et": "Mon Dec 21, 10:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Luka Doncic",
+"team": "Los Angeles Lakers",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1393-1373-85",
+"units": 130.0,
+"line": 32.5,
+"odds": -115.0,
+"posted": "11:43 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 32.5,
+"odds": -115.0,
+"model": {
+"proj": 36.2,
+"min": 36.8,
+"p": 0.596,
+"push": 0.0,
+"ev": 0.114
+}
+}
+],
 "other_picks": 1
 },
 {

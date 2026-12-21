@@ -1,16 +1,74 @@
 {
-"updated": "Mon Dec 21, 12:33 AM ET",
+"updated": "Mon Dec 21, 8:59 AM ET",
 "record": {
-"w": 0,
+"w": 6,
+"l": 9,
+"p": 0,
+"units": -3.02,
+"roi": -20.1,
+"n": 15
+},
+"by_month": {
+"2026-12": {
+"w": 6,
+"l": 9,
+"p": 0,
+"units": -3.02,
+"roi": -20.1,
+"n": 15
+}
+},
+"by_stat": {
+"Assists": {
+"w": 1,
+"l": 1,
+"p": 0,
+"units": 0.16,
+"roi": 8.0,
+"n": 2
+},
+"PRA": {
+"w": 1,
 "l": 0,
 "p": 0,
-"units": 0,
-"roi": null,
-"n": 0
+"units": 0.94,
+"roi": 94.0,
+"n": 1
 },
-"by_month": {},
-"by_stat": {},
-"open": 15,
+"Points": {
+"w": 2,
+"l": 5,
+"p": 0,
+"units": -3.12,
+"roi": -44.6,
+"n": 7
+},
+"Pts+Ast": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.0,
+"roi": -100.0,
+"n": 1
+},
+"Reb+Ast": {
+"w": 2,
+"l": 0,
+"p": 0,
+"units": 2.0,
+"roi": 100.0,
+"n": 2
+},
+"Rebounds": {
+"w": 0,
+"l": 2,
+"p": 0,
+"units": -2.0,
+"roi": -100.0,
+"n": 2
+}
+},
+"open": 0,
 "voids": 0,
 "analysts": [
 {
@@ -21,18 +79,18 @@
 "units": 130.0
 },
 {
-"name": "Kyle Murray",
-"w": 1479,
-"l": 1382,
-"p": 63,
-"units": 113.1
-},
-{
 "name": "The Propfessor",
 "w": 363,
 "l": 265,
 "p": 4,
 "units": 112.7
+},
+{
+"name": "Kyle Murray",
+"w": 1481,
+"l": 1385,
+"p": 63,
+"units": 112.0
 },
 {
 "name": "Jim Turvey",

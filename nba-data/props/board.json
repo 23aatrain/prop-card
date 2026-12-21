@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 5:39 PM ET",
+"updated": "Mon Dec 21, 6:35 PM ET",
 "date": "2026-12-21",
 "games": [
 {
@@ -10,7 +10,7 @@
 "tip_et": "Mon Dec 21, 7:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 1
+"other_picks": 4
 },
 {
 "game": "New York Knicks @ Cleveland Cavaliers",
@@ -46,6 +46,34 @@
 "p": 0.354,
 "push": 0.0,
 "ev": -0.317
+}
+},
+{
+"player": "Jose Alvarado",
+"team": "New York Knicks",
+"stat": "Steals",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1393-1373-85",
+"units": 130.0,
+"line": 0.5,
+"odds": -130.0,
+"posted": "6:26 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 0.5,
+"odds": -130.0,
+"model": {
+"proj": 0.2,
+"min": 8.8,
+"p": 0.276,
+"push": 0.0,
+"ev": -0.512
 }
 },
 {
@@ -91,7 +119,7 @@
 "tip_et": "Mon Dec 21, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Chicago Bulls @ Miami Heat",
@@ -130,7 +158,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 5
 },
 {
 "game": "Phoenix Suns @ Minnesota Timberwolves",
@@ -247,7 +275,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "Indiana Pacers @ Los Angeles Lakers",
@@ -296,7 +324,7 @@
 "tip_et": "Mon Dec 21, 10:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 2
 }
 ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 20, 11:32 PM ET",
+"updated": "Mon Dec 21, 12:33 AM ET",
 "record": {
 "w": 0,
 "l": 0,
@@ -15,17 +15,17 @@
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1391,
-"l": 1370,
+"w": 1393,
+"l": 1373,
 "p": 85,
-"units": 131.0
+"units": 130.0
 },
 {
 "name": "Kyle Murray",
-"w": 1478,
-"l": 1379,
+"w": 1479,
+"l": 1382,
 "p": 63,
-"units": 115.1
+"units": 113.1
 },
 {
 "name": "The Propfessor",
@@ -36,17 +36,17 @@
 },
 {
 "name": "Jim Turvey",
-"w": 634,
-"l": 584,
+"w": 635,
+"l": 587,
 "p": 26,
-"units": 90.4
+"units": 88.6
 },
 {
 "name": "Topper",
-"w": 1571,
-"l": 1484,
+"w": 1573,
+"l": 1485,
 "p": 74,
-"units": 84.5
+"units": 85.4
 },
 {
 "name": "Cam Is Money",
@@ -93,9 +93,9 @@
 {
 "name": "Prop Bomb \ud83c\udfdd",
 "w": 210,
-"l": 143,
+"l": 145,
 "p": 3,
-"units": 34.0
+"units": 32.0
 },
 {
 "name": "Chris Gimino",

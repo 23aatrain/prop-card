@@ -1,8 +1,8 @@
 {
-"through": "2026-12-15",
+"through": "2026-12-21",
 "league": "nba",
 "min_picks": 50,
-"picks": 20355,
+"picks": 20586,
 "days_missed": 0,
 "rule": "Walk-forward: analysts up in units on 50+ graded NBA picks before the day of the pick. Shown on the Line Shop only for bet types where those picks made 3%+ (100+ picks).",
 "passed": true,
@@ -102,84 +102,84 @@
 "roi_all": -0.22
 },
 "2026-27|all": {
-"n_ok": 719,
-"roi_ok": 6.6,
-"n_all": 1599,
-"roi_all": 4.68
+"n_ok": 880,
+"roi_ok": 5.39,
+"n_all": 1830,
+"roi_all": 3.93
 },
 "2026-27|moneyline": {
-"n_ok": 87,
-"roi_ok": 18.45,
-"n_all": 187,
-"roi_all": 6.32
+"n_ok": 101,
+"roi_ok": 11.12,
+"n_all": 213,
+"roi_all": 3.5
 },
 "2026-27|spread": {
-"n_ok": 350,
-"roi_ok": 10.81,
-"n_all": 870,
-"roi_all": 7.56
+"n_ok": 413,
+"roi_ok": 8.48,
+"n_all": 976,
+"roi_all": 5.65
 },
 "2026-27|teamtotal": {
-"n_ok": 46,
-"roi_ok": 4.03,
-"n_all": 53,
-"roi_all": 2.83
+"n_ok": 70,
+"roi_ok": 11.94,
+"n_all": 78,
+"roi_all": 11.5
 },
 "2026-27|total": {
-"n_ok": 236,
-"roi_ok": -3.52,
-"n_all": 489,
-"roi_all": -0.88
+"n_ok": 296,
+"roi_ok": -2.43,
+"n_all": 563,
+"roi_all": 0.06
 },
 "all|all": {
-"n_ok": 7665,
-"roi_ok": 0.85,
-"n_all": 20355,
-"roi_all": 0.25
+"n_ok": 7826,
+"roi_ok": 0.83,
+"n_all": 20586,
+"roi_all": 0.23
 },
 "all|moneyline": {
-"n_ok": 1339,
-"roi_ok": 3.43,
-"n_all": 2946,
-"roi_all": 2.17
+"n_ok": 1353,
+"roi_ok": 3.03,
+"n_all": 2972,
+"roi_all": 2.01
 },
 "all|spread": {
-"n_ok": 4268,
-"roi_ok": 0.25,
-"n_all": 11493,
-"roi_all": 0.59
+"n_ok": 4331,
+"roi_ok": 0.18,
+"n_all": 11599,
+"roi_all": 0.49
 },
 "all|teamtotal": {
-"n_ok": 157,
-"roi_ok": 11.22,
-"n_all": 431,
-"roi_all": 2.23
+"n_ok": 181,
+"roi_ok": 13.33,
+"n_all": 456,
+"roi_all": 3.74
 },
 "all|total": {
-"n_ok": 1901,
-"roi_ok": -0.47,
-"n_all": 5485,
-"roi_all": -1.66
+"n_ok": 1961,
+"roi_ok": -0.4,
+"n_all": 5559,
+"roi_all": -1.56
 }
 },
 "an": {
 "Joe Dellera": [
-135,
+136,
 153,
 4,
--11.8
+-10.9
 ],
 "Jim Turvey": [
-232,
-262,
+234,
+264,
 5,
--26.78
+-27.01
 ],
 "nbaWatts": [
-1107,
-1055,
+1147,
+1080,
 28,
-51.43
+63.86
 ],
 "Collin Whitchurch": [
 94,
@@ -188,10 +188,10 @@
 -13.26
 ],
 "Buckets Podcast": [
-362,
-353,
+368,
+365,
 1,
-16.79
+10.65
 ],
 "Colby Marchio": [
 26,
@@ -212,22 +212,22 @@
 3.89
 ],
 "Matt Moore": [
-942,
-1009,
+946,
+1019,
 19,
--103.28
+-109.54
 ],
 "Mjaybrod": [
-471,
-388,
+473,
+392,
 10,
-56.26
+54.2
 ],
 "Scott Rickenbach": [
-383,
-392,
+386,
+395,
 1,
--38.68
+-38.92
 ],
 "Steak Friend": [
 754,
@@ -243,21 +243,21 @@
 ],
 "YBK Picks.com": [
 232,
-229,
+230,
 5,
--8.05
+-9.05
 ],
 "Kevin Thomas": [
 34,
-31,
+32,
 2,
--0.05
+-1.05
 ],
 "Brian Bitler": [
-530,
-496,
+538,
+503,
 12,
--2.2
+-1.01
 ],
 "Cam Is Money": [
 61,
@@ -351,9 +351,9 @@
 ],
 "Ryan Minion": [
 117,
-101,
+102,
 0,
-17.17
+16.17
 ],
 "Kyle Murray": [
 39,
@@ -386,16 +386,16 @@
 6.48
 ],
 "The Pick Don": [
-88,
-70,
+89,
+71,
 1,
-10.53
+10.44
 ],
 "Picks Office": [
-857,
-735,
-10,
-47.25
+884,
+760,
+11,
+46.8
 ],
 "VegasIsMyBitch": [
 83,
@@ -452,10 +452,10 @@
 1.71
 ],
 "Sean Zerillo": [
-28,
-14,
+32,
+15,
 0,
-12.25
+14.02
 ],
 "Doug Ziefel": [
 39,
@@ -530,10 +530,10 @@
 -4.19
 ],
 "Wags Wins": [
-280,
-256,
+290,
+259,
 2,
--1.73
+4.44
 ],
 "Andrew A": [
 5,
@@ -572,10 +572,10 @@
 12.55
 ],
 "Brandon Kravitz": [
-437,
-429,
+440,
+434,
 6,
-3.01
+0.66
 ],
 "Roger Goodell": [
 13,
@@ -620,12 +620,12 @@
 -2.13
 ],
 "Allan Lem": [
-14,
+15,
 17,
 0,
--4.55
+-3.66
 ],
-"Analytics Trends": [
+"MOB": [
 0,
 1,
 0,
@@ -638,10 +638,10 @@
 -0.22
 ],
 "Alex Hinton": [
-33,
+35,
 41,
 0,
--10.3
+-8.5
 ],
 "RankScore by Bet Labs": [
 4,
@@ -657,9 +657,9 @@
 ],
 "Nick Griffith": [
 31,
-22,
+23,
 0,
-6.27
+5.27
 ],
 "Ameer Tyree": [
 3,
@@ -675,15 +675,15 @@
 ],
 "Adam Kaufman": [
 9,
-8,
+9,
 0,
-0.48
+-0.52
 ],
 "Sam": [
-10,
-6,
+14,
+12,
 0,
-3.09
+0.76
 ],
 "Charlie DiSturco": [
 1,
@@ -699,9 +699,9 @@
 ],
 "Doug Kezirian": [
 1,
-1,
+4,
 0,
--0.11
+-3.11
 ]
 },
 "an_users": {
@@ -782,7 +782,7 @@
 "mikemcnamara33": "Mike McNamara",
 "theotherbabs": "Babs .",
 "allanlemdfs": "Allan Lem",
-"analyticstrends": "Analytics Trends",
+"mobpicks": "MOB",
 "johnfeltmanli_": "John Feltman",
 "alhinton_23": "Alex Hinton",
 "rankscore": "RankScore by Bet Labs",

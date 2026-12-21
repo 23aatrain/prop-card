@@ -838,9 +838,9 @@
     "Jordan Burks"
    ],
    "model_total": 150.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 149.5,
+   "final": 167.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-20|Bethune-Cookman|North Texas",
@@ -857,9 +857,9 @@
     "Cole Franklin"
    ],
    "model_total": 140.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 142.5,
+   "final": 128.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-20|Illinois|Missouri",
@@ -875,9 +875,9 @@
     "Mark Mitchell Jr."
    ],
    "model_total": 174.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 169.5,
+   "final": 194.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|App State|Grambling",
@@ -1123,9 +1123,9 @@
   }
  ],
  "record": {
-  "w": 23,
-  "l": 22,
+  "w": 25,
+  "l": 23,
   "p": 0,
-  "open": 16
+  "open": 13
  }
 }

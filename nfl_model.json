@@ -18,7 +18,7 @@
    "proj_home": 25.0,
    "weather": "indoors",
    "home_field": 1.3,
-   "home_qb": "Carson Wentz",
+   "home_qb": "Kirk Cousins",
    "away_qb": "Jared Goff"
   },
   {
@@ -28,11 +28,11 @@
    "grade": "C",
    "model_home": -8.9,
    "tue_home": -10.5,
-   "model_total": 36.7,
-   "tue_total": 37.5,
+   "model_total": 36.6,
+   "tue_total": 36.5,
    "total_grade": "D",
    "proj_away": 13.9,
-   "proj_home": 22.8,
+   "proj_home": 22.7,
    "weather": "55F, wind 20 mph",
    "home_field": 2.0,
    "home_qb": "Patrick Mahomes",

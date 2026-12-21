@@ -1857,6 +1857,22 @@
       "source": "https://www.oxfreepress.com/preview-miami-football-travels-south-for-puerto-rico-bowl-against-delaware/",
       "first_seen": "2026-12-11T12:00:00Z",
       "note": "Portal plan first reported Dec 11 (On3 via Rotowire); Oxford Free Press Dec 20 lists him among transfers sitting out the Puerto Rico Bowl"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Jaylen McGill",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/unc/tar-heels-what-losing-jaylen-mcgill-means-football",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "portal plan first reported Dec 16 by Pete Nakos/On3 (no time); SI Dec 17 says UNC faces Illinois without him; listed as Duke's Mayo Bowl absence by SportsBookReview tracker"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Adrian Wilson",
+      "reason": "transfer portal",
+      "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/adrian-boogie-wilson-transfer-portal",
+      "first_seen": "2026-12-10T20:35:48Z",
+      "note": "starting S 'Boogie' Wilson's portal plan reported Dec 10 (Arizona Sports); listed as Independence Bowl headline absence by SportsBookReview tracker"
     }
   ]
 }

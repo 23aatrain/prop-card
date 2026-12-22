@@ -1,7 +1,7 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-16,2026-12-27,NE @ NYJ,-0.5,2.5,NE,2.5,3.0,B,Geno Smith,Tommy DeVito
 16,2026-12-25,BUF @ DEN,-5.7,-3.0,BUF,-3.0,2.7,C,Bo Nix,Josh Allen
 16,2026-12-27,TEN @ LV,-0.2,2.5,TEN,2.5,2.7,C,Fernando Mendoza,Cam Ward
+16,2026-12-27,NE @ NYJ,-0.5,1.5,NE,1.5,2.0,C,Geno Smith,Tommy DeVito
 16,2026-12-27,TB @ ATL,-1.2,-3.0,ATL,3.0,1.8,C,Daniel Jones,Baker Mayfield
 16,2026-12-28,NYG @ DET,7.0,5.5,DET,-5.5,1.5,C,Jared Goff,J.J. McCarthy
 16,2026-12-25,GB @ CHI,2.7,3.5,GB,3.5,0.8,D,Caleb Williams,Jordan Love

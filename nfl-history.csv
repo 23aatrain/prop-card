@@ -43,3 +43,10 @@ date,week,player,team,side,line,stat,game,odds,book,actual,result,units
 2026-12-13,14,Jaylen Waddle,DEN,Under,39.5,Receiving Yards,DEN @ NYJ,-126,Novig,57,Loss,-0.63
 2026-12-13,14,Isaiah Likely,NYG,Under,45.5,Receiving Yards,NYG @ SEA,-113,FanDuel,66,Loss,-0.56
 2026-12-14,14,Rico Dowdle,PIT,Under,30.5,Rushing Yards,PIT @ JAX,-115,BetMGM,8,Win,0.5
+2026-12-19,15,Saquon Barkley,PHI,Under,45.5,Rushing Yards,SEA @ PHI,100,Fanatics,37,Win,0.5
+2026-12-20,15,Derrick Henry,BAL,Under,60.5,Rushing Yards,BAL @ PIT,100,Fanatics,40,Win,0.5
+2026-12-20,15,Bhayshul Tuten,JAX,Under,16.5,Rush Attempts,JAX @ HOU,100,BetMGM,21,Loss,-0.5
+2026-12-20,15,Parlay: IND +7.5 + BAL +8.5,,Parlay,0,Parlay,IND @ TEN + BAL @ PIT,-120,,,Win,1
+2026-12-20,15,Jacoby Brissett,BAL,Under,3.5,Rushing Yards,BAL @ PIT,-113,FanDuel,1,Win,0.5
+2026-12-20,15,Javonte Williams,DAL,Under,59.5,Rushing Yards,DAL @ LA,-113,NoVig,65,Loss,-0.56
+2026-12-20,15,DEN -6.5,DEN,DEN,-6.5,Spread,LV @ DEN,-108,Novig,,Loss,-1.08

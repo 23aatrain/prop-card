@@ -2054,6 +2054,24 @@
       "first_seen": "2026-10-15T18:01:00Z",
       "out_since": "2026-10-15",
       "note": "LB, broken shoulder bone reported Oct 15 (ABQ Journal); ABQ Journal Dec 21 headline: will miss the Frisco Bowl"
+    },
+    {
+      "team": "Arizona",
+      "player": "Ismail Mahdi",
+      "reason": "ineligible (court ruling)",
+      "source": "https://arizonasports.com/ncaa/arizona-wildcats/uofa-football/arizona-rb-ismail-mahdi-lb-max-harris-reportedly-ruled-ineligible-by-court",
+      "first_seen": "2026-10-04T02:07:00Z",
+      "out_since": "2026-10-03",
+      "note": "RB; judge denied TRO Oct 2-3, ending eligibility; has not played since early October (old news)"
+    },
+    {
+      "team": "Arizona",
+      "player": "Max Harris",
+      "reason": "ineligible (court ruling)",
+      "source": "https://arizonasports.com/ncaa/arizona-wildcats/uofa-football/arizona-rb-ismail-mahdi-lb-max-harris-reportedly-ruled-ineligible-by-court",
+      "first_seen": "2026-10-04T02:07:00Z",
+      "out_since": "2026-10-03",
+      "note": "LB; judge denied TRO Oct 2-3, ending eligibility; has not played since early October (old news)"
     }
   ]
 }

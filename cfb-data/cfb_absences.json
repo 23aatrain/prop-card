@@ -1,5 +1,115 @@
 {
-  "note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries.",
+  "note": "Players who will NOT play in their bowl or CFP game. Added by the Claude opt-out news check or by hand: team = cfbfastR schedule name, first_seen = when the news came out (ISO, UTC). The GitHub opt-out alerts read this file. Optional \"back_for\" (first round, quarterfinal, semifinal or title game): the CFP round an injured player is expected back for; he then counts only in games before it (CFP Simulator and the opt-out alerts). Leave it out for opt-outs, portal entries and season-ending injuries. \"unconfirmed\" (Dec 21 2026): reported departures with no word on the bowl. They count 0 points everywhere, but the opt-out alerts never back a team that has one, and the slow-book alerts name them. When one is confirmed out, move the entry to \"absences\"; if he is playing, delete it.",
+  "unconfirmed": [
+    {
+      "team": "Louisiana Tech",
+      "player": "Blake Baker",
+      "pos": "QB",
+      "reason": "plans to enter transfer portal",
+      "source": "https://www.espn.com/college-football/story/_/id/50762202/louisiana-tech-qb-blake-baker-entering-transfer-portal",
+      "first_seen": "2026-12-12T19:01:00Z",
+      "note": "starting QB; agent said Dec 12 he plans to enter the portal. No report found saying he will miss the First Responder Bowl (Jan 2, before the portal window opens)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Roy Brackins",
+      "pos": "C",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Sam Fongang",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Jordan McRae",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Hayden Christman",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Troy Smith",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Kaleb Coleman",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Lane Condry",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Kam Franklin",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Janard Lockhardt",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Trey Kukuk",
+      "pos": "QB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Alonzo Jackson",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    }
+  ],
   "absences": [
     {
       "team": "Alabama",

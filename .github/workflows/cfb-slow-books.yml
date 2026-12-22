@@ -1,0 +1,52 @@
+name: CFB bowl slow-book alerts (Discord, paper only)
+# Aidan, Dec 21 2026: "Can you notice spread movement to get ahead of it?" / "Yes and send discord". Bowl season only (December, January).
+# Every ~4 minutes: posts when the market spread moved 1.5+ points within 6 hours and one of his books is still 1+ point behind
+# (tools/cfb_slow_books.py). Paper only: the log is graded on closing line value. Same pattern as cfb-optout-alerts.yml: each run stays
+# alive almost 6 hours and the hourly schedule queues the next one. State and log live on the cfb-slow-data branch.
+on:
+  schedule:
+    - cron: '37 * * 12,1 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/cfb-slow-books.yml']
+permissions:
+  contents: write
+concurrency:
+  group: cfb-slow-books
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Watch bowl spreads every ~4 min for ~5h40m
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CFB_BETS || secrets.DISCORD_WEBHOOK_CFB || secrets.DISCORD_WEBHOOK }}
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          # the paper log lives in slow.json: never start from an empty one unless the branch really doesn't exist yet
+          heads=$(git ls-remote --heads origin cfb-slow-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin cfb-slow-data && git show FETCH_HEAD:slow.json > /tmp/slow.json || { echo "could not load the paper log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/slow.json'))" || { echo "paper log did not parse"; exit 1; }
+          else echo '{}' > /tmp/slow.json; fi
+          python3 tools/cfb_slow_books.py --test > /dev/null || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            t0=$(date +%s)
+            # pick up script changes and new absences pushed while this run is going
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_slow_books.py tools/arb_scan.py tools/cfb_optout_alerts.py cfb-data/cfb_absences.json
+            cp /tmp/slow.json /tmp/next.json
+            if timeout 300 python3 tools/cfb_slow_books.py /tmp/next.json; then
+              mv /tmp/next.json /tmp/slow.json
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b cfb-slow-data && cp /tmp/slow.json . && git add slow.json
+              git -c user.name="cfb-slow-bot" -c user.email="actions@users.noreply.github.com" commit -qm "slow books $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" cfb-slow-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else echo "check failed at $(date -u +%T); trying again next loop"; fi
+            left=$(( 240 - ($(date +%s) - t0) )); [ $left -gt 20 ] || left=20; sleep $left
+          done

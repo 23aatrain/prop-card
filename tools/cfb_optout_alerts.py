@@ -132,6 +132,9 @@ def main(sin, sout):
     u = sum(p['result'] == 'Under' for p in done); o = sum(p['result'] == 'Over' for p in done)
     st['paper_1h_record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u / 1.1 - o, 2))
     # ---- absences -> points
+    # Dec 21 2026: teams with reported but unconfirmed departures ("unconfirmed" in the file) are never the side an alert backs.
+    af = os.path.join(ROOT, 'cfb-data/cfb_absences.json')
+    unsure = {x['team'] for x in (json.load(open(af)).get('unconfirmed') or [])} if os.path.exists(af) else set()
     ab = json.load(open(os.path.join(ROOT, 'cfb-data/cfb_absences.json'))).get('absences', []) if os.path.exists(os.path.join(ROOT, 'cfb-data/cfb_absences.json')) else []
     # an injured player with a "back_for" CFP round (first round, quarterfinal, semifinal, title game) only counts for games before it
     RND = ['first round', 'quarterfinal', 'semifinal', 'title game']
@@ -205,6 +208,7 @@ def main(sin, sout):
         # edge). A line that already moved more than est_points is not a bet on the depleted team.
         if abs(eh - ea) < 2.5 or abs(left) < 3.0 or (left > 0) != (net > 0) or not ({hm, aw} & fresh_teams): continue
         side = aw if left > 0 else hm
+        if side in unsure: continue
         side_line = -g['cur'] if side == aw else g['cur']
         worst = side_line - (abs(left) - 3.0)   # line at which 3 points of value are left
         prev = [x for x in st['alerts'] if x['key'] == g['key'] and x['side'] == side]

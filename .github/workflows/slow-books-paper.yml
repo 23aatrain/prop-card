@@ -1,0 +1,47 @@
+name: Slow-book paper log, CBB and NBA (silent)
+# Aidan, Dec 21 2026: CBB and NBA as silent paper logs. No Discord, no page. Reads the spreads the Arb Finder already collects (arb-data
+# branch) every ~3 minutes and logs books that lag a 1.5+ point move (tools/slow_books_paper.py). Log: slow.json on slow-paper-data.
+on:
+  schedule:
+    - cron: '52 * * 12,1,2,3,4 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/slow-books-paper.yml']
+permissions:
+  contents: write
+concurrency:
+  group: slow-books-paper
+  cancel-in-progress: false
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log every new scan for ~5h40m
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e
+          # never start from an empty log unless the branch really doesn't exist yet
+          heads=$(git ls-remote --heads origin slow-paper-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin slow-paper-data && git show FETCH_HEAD:slow.json > /tmp/slow.json || { echo "could not load the log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/slow.json'))" || { echo "log did not parse"; exit 1; }
+          else echo '{}' > /tmp/slow.json; fi
+          python3 tools/slow_books_paper.py --test || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/slow_books_paper.py tools/cfb_slow_books.py tools/cfb_optout_alerts.py tools/arb_scan.py
+            cp /tmp/slow.json /tmp/next.json
+            if git fetch -q --depth 1 origin arb-data && git show FETCH_HEAD:arb.json > /tmp/arb.json && timeout 120 python3 tools/slow_books_paper.py /tmp/arb.json /tmp/next.json; then
+              mv /tmp/next.json /tmp/slow.json
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b slow-paper-data && cp /tmp/slow.json . && git add slow.json
+              git -c user.name="slow-paper-bot" -c user.email="actions@users.noreply.github.com" commit -qm "slow-book paper log $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" slow-paper-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else echo "check failed at $(date -u +%T); trying again next loop"; fi
+            sleep 120
+          done

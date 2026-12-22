@@ -404,6 +404,18 @@ def alert_text(r):
     return t + 'Seen twice, about 40 seconds apart. Open both bets and check the prices and limits before placing either one.\nhttps://23aatrain.github.io/prop-card/arb.html'
 
 
+# ---------- spreads for the slow-book paper log ----------
+def share_spreads(games):
+    """Dec 21 2026: CBB and NBA spreads for tools/slow_books_paper.py, so it doesn't read every book a second time. Offers are
+    [book, side, line, cost after fees, American odds]; exchanges keep only the strikes near even money."""
+    out = {}
+    for g in games.values():
+        if g['lg'] not in ('ncaab', 'nba'): continue
+        of = [[o['bk'], o['sd'], o['ln'], round(o['c'], 4), o.get('am', american(o['c']))] for o in g['offers'] if o['mk'] == 'sp' and (o['bk'] not in FEE or .38 < o['c'] < .62)]
+        if of: out[g['id']] = {'lg': g['lg'], 'st': iso(g['st']), 'a': long_name(g, g['ta']), 'b': long_name(g, g['tb']), 'o': of}
+    return out
+
+
 # ---------- one scan ----------
 def recheck(games, hot, ids, now, held):
     """Fresh prices, from every source, for only the games with something positive."""
@@ -497,6 +509,9 @@ def run(path):
     held, swapped = hold_swapped(games, st.get('hold') or {}, now)
     for g in games.values(): apply_hold(g, held)
     dropped = [f'{games[i]["lg"]} {tname(games[i]["ta"])} @ {tname(games[i]["tb"])}: {", ".join(b)}' for i in games for b in [drop_outliers(games[i])] if b]
+    try: spreads = share_spreads(games)
+    except Exception as x: spreads = {}; errs.append(f'spreads: {x}')
+    scanned = iso(now)
     rows = pairs_for(games, now); hot = {r['k'].split('|')[0] for r in rows if r['m'] > 0}
     confirmed, check, skip = [], [], set()
     if hot:
@@ -523,7 +538,7 @@ def run(path):
     near = closest(rows, skip)
     out = {'updated': iso(now), 'hold': held, 'swapped': swapped, 'start': st.get('start'), 'days': TEST_DAYS, 'scans': (st.get('scans') or 0) + 1, 'games': len(games), 'read': n,
            'books': [*BOOKS.values(), *FEE], 'pairsSince': pairs_since, 'pairs': len({market_of(r['k']) for r in rows if r['sc'] == 'm'}), 'errors': errs[:12], 'dropped': dropped[:12], 'alerts': bool(hook), 'sentN': (st.get('sentN') or 0) + posted,
-           'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent}
+           'arbs': sorted(confirmed, key=lambda r: -r['m']), 'check': check, 'near': near, 'log': log, 'sent': sent, 'spreadsAt': scanned, 'spreads': spreads}
     json.dump(out, open(path, 'w'), separators=(',', ':'), ensure_ascii=False)
     print(f'{iso(now)}: {len(games)} games (books {n["books"]}, Novig {n["novig"]}, Kalshi {n["kalshi"]}), {len(rows)} pairs, {len(hot)} rechecked, '
           f'{len(confirmed)} arbs, {len(check)} too good, {posted} alerts, {len(errs)} errors, swapped {swapped}; best {near[0]["m"] if near else None}')

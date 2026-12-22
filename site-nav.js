@@ -57,7 +57,8 @@
       { href: 'maker.html', label: 'Maker lab', desc: 'Is posting your own price on Novig profitable?' },
       { href: 'blog-editor.html', label: 'Blog editor', desc: 'Edit the AI drafts and publish to the blog' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
-      { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" } ] }
+      { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" },
+      { href: 'games.html#history/', label: 'Past games', desc: "Play any earlier day of You're the Ref or Call the Play" } ] }
   ];
   window.PROP_SITE = SITE;
   // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.

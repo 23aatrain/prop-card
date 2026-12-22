@@ -24,14 +24,22 @@ noscript a{color:#f4c430}
 (function () {
   var BASE = 'https://23aatrain.github.io/atrains-games/';
   var f = document.getElementById('game');
-  // Only paths inside the games site (letters, digits, - _ / . ? = &), never another address.
-  function clean(p) { p = (p || '').replace(/^#/, ''); return /^[\w\-\/\.\?=&]*$/.test(p) && p.indexOf('..') < 0 ? p : ''; }
+  // Only paths inside the games site (letters, digits, - _ / . ? = & #), never another address.
+  function clean(p) { p = (p || '').replace(/^#/, ''); return /^[\w\-\/\.\?=&#]*$/.test(p) && p.indexOf('..') < 0 ? p : ''; }
   f.src = BASE + clean(location.hash);
   // The nav hides itself on scroll; this page doesn't scroll, so pin it and size the game to the space left.
   function fit() {
     var nav = document.querySelector('nav.sn');
     if (nav) { nav.style.transform = 'none'; nav.style.flex = '0 0 auto'; }
   }
+  // Light up "Past games" in the menu while the past days list is open, "Atrain's Games" otherwise.
+  function mark(path) {
+    var past = path.indexOf('history/') === 0;
+    document.querySelectorAll('nav.sn a.sn-s').forEach(function (a) {
+      if ((a.hash === '#history/') === past) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+  }
+  mark(clean(location.hash));
   fit(); window.addEventListener('load', fit);
   // Keep the address in step with the game being played (same site, so the frame's location is readable).
   f.addEventListener('load', function () {
@@ -40,6 +48,7 @@ noscript a{color:#f4c430}
       if (u.indexOf(BASE) !== 0) return;
       var rest = u.slice(BASE.length);
       history.replaceState(null, '', rest ? '#' + rest : location.pathname + location.search);
+      mark(rest);
       var t = f.contentDocument && f.contentDocument.title;
       document.title = t && t !== "Atrain's Games" ? t + " · Atrain's Games" : "Atrain's Games";
     } catch (e) {}

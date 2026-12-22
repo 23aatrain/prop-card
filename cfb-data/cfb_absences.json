@@ -2001,6 +2001,23 @@
       "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/adrian-boogie-wilson-transfer-portal",
       "first_seen": "2026-12-10T20:35:48Z",
       "note": "starting S 'Boogie' Wilson's portal plan reported Dec 10 (Arizona Sports); listed as Independence Bowl headline absence by SportsBookReview tracker"
+    },
+    {
+      "team": "Washington",
+      "player": "Jacob Manu",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/huskies-lose-jacob-manu-independence-190426573.html",
+      "first_seen": "2026-12-21T19:04:00Z",
+      "note": "LB, team captain; Fisch Dec 21: hurt in practice about a week earlier, out of the Independence Bowl"
+    },
+    {
+      "team": "New Mexico",
+      "player": "Jaxton Eck",
+      "reason": "injury",
+      "source": "https://www.abqjournal.com/sports/unm-linebacker-jaxton-eck-to-miss-frisco-bowl/3185163",
+      "first_seen": "2026-10-15T18:01:00Z",
+      "out_since": "2026-10-15",
+      "note": "LB, broken shoulder bone reported Oct 15 (ABQ Journal); ABQ Journal Dec 21 headline: will miss the Frisco Bowl"
     }
   ]
 }

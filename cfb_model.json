@@ -1,62 +1,8 @@
 {
- "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), Tuesday run of 2026-12-20",
+ "source": "CFB Team Grades (https://claude.ai/artifact/SzBTNvffYWB7d22EaNiCXX), update run of 2026-12-22",
  "week": 16,
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "games": [
-  {
-   "away": "App State",
-   "home": "Middle Tennessee",
-   "grade": "D",
-   "cap": "C",
-   "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": 7.2,
-   "sl_home": null,
-   "tue_home": 7.0,
-   "model_total": 52.1,
-   "sl_total": null,
-   "tue_total": 51.5,
-   "total_grade": "D",
-   "weather": "",
-   "proj_away": 29.7,
-   "proj_home": 22.4,
-   "qb_out": [
-    "Middle Tennessee"
-   ],
-   "site": {
-    "venue": "Brooks Stadium",
-    "city": "Conway, SC",
-    "event": "Myrtle Beach Bowl",
-    "neutral": true,
-    "edge_team": null,
-    "edge_pts": null
-   }
-  },
-  {
-   "away": "Western Michigan",
-   "home": "Texas State",
-   "grade": "C",
-   "cap": "C",
-   "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": -10.2,
-   "sl_home": null,
-   "tue_home": -13.5,
-   "model_total": 62.1,
-   "sl_total": null,
-   "tue_total": 56.5,
-   "total_grade": "C",
-   "weather": "",
-   "proj_away": 26.0,
-   "proj_home": 36.1,
-   "qb_out": [],
-   "site": {
-    "venue": "Albertsons Stadium",
-    "city": "Boise, ID",
-    "event": "Famous Idaho Potato Bowl",
-    "neutral": true,
-    "edge_team": null,
-    "edge_pts": null
-   }
-  },
   {
    "away": "Delaware",
    "home": "Miami (OH)",
@@ -89,7 +35,7 @@
    "grade": "D",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": -9.3,
+   "model_home": -13.4,
    "sl_home": null,
    "tue_home": -10.5,
    "model_total": 50.2,
@@ -97,9 +43,11 @@
    "tue_total": 53.5,
    "total_grade": "D",
    "weather": "Rain: 46% chance, light (0.02 in), wind 12 mph",
-   "proj_away": 20.5,
-   "proj_home": 29.8,
-   "qb_out": [],
+   "proj_away": 18.4,
+   "proj_home": 31.8,
+   "qb_out": [
+    "Toledo"
+   ],
    "site": {
     "venue": "FBC Mortgage Stadium",
     "city": "",
@@ -138,10 +86,10 @@
   {
    "away": "Louisiana",
    "home": "Jacksonville State",
-   "grade": "C",
+   "grade": "D",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": -1.7,
+   "model_home": 2.4,
    "sl_home": null,
    "tue_home": 3.0,
    "model_total": 49.8,
@@ -149,9 +97,11 @@
    "tue_total": 48.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 24.0,
-   "proj_home": 25.8,
-   "qb_out": [],
+   "proj_away": 26.1,
+   "proj_home": 23.7,
+   "qb_out": [
+    "Jacksonville State"
+   ],
    "site": {
     "venue": "Caesars Superdome",
     "city": "New Orleans, LA",
@@ -174,7 +124,7 @@
    "sl_total": null,
    "tue_total": 54.5,
    "total_grade": "D",
-   "weather": "Wind 17 mph (gusts 24), 48F",
+   "weather": "Wind 14 mph (Fort Worth, 44F)",
    "proj_away": 27.3,
    "proj_home": 28.2,
    "qb_out": [],
@@ -193,7 +143,7 @@
    "grade": "C",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": -6.8,
+   "model_home": -6.9,
    "sl_home": null,
    "tue_home": -1.5,
    "model_total": 63.9,
@@ -201,7 +151,7 @@
    "tue_total": 64.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 28.6,
+   "proj_away": 28.5,
    "proj_home": 35.4,
    "qb_out": [],
    "site": {
@@ -304,7 +254,7 @@
    "sl_total": null,
    "tue_total": 43.5,
    "total_grade": "B",
-   "weather": "Wind 13 mph (gusts 29), 50F",
+   "weather": "Wind 13-14 mph (Yankee Stadium, 47F)",
    "proj_away": 23.5,
    "proj_home": 27.2,
    "qb_out": [],
@@ -320,7 +270,7 @@
   {
    "away": "James Madison",
    "home": "Pittsburgh",
-   "grade": "C",
+   "grade": "D",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
    "model_home": 2.5,
@@ -375,7 +325,7 @@
    "grade": "D",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": 1.4,
+   "model_home": 5.4,
    "sl_home": null,
    "tue_home": 3.5,
    "model_total": 49.1,
@@ -383,9 +333,11 @@
    "tue_total": 47.5,
    "total_grade": "D",
    "weather": "",
-   "proj_away": 25.2,
-   "proj_home": 23.9,
-   "qb_out": [],
+   "proj_away": 27.2,
+   "proj_home": 21.9,
+   "qb_out": [
+    "Central Michigan"
+   ],
    "site": {
     "venue": "Hancock Whitney Stadium",
     "city": "",
@@ -401,7 +353,7 @@
    "grade": "D",
    "cap": "C",
    "rule": "Bowl game: information only (the model went 32-47 on bowl gaps of 3+ in 2023-25; the market prices opt-outs)",
-   "model_home": -0.7,
+   "model_home": -4.7,
    "sl_home": null,
    "tue_home": -3.0,
    "model_total": 45.9,
@@ -409,9 +361,11 @@
    "tue_total": 41.5,
    "total_grade": "C",
    "weather": "",
-   "proj_away": 22.6,
-   "proj_home": 23.3,
-   "qb_out": [],
+   "proj_away": 20.6,
+   "proj_home": 25.3,
+   "qb_out": [
+    "Minnesota"
+   ],
    "site": {
     "venue": "Mountain America Stadium",
     "city": "",

@@ -894,9 +894,9 @@
     "Antonio Shannon"
    ],
    "model_total": 143.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 137.5,
+   "final": 130.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-21|Tulsa|San Francisco",
@@ -911,9 +911,9 @@
     "Gustav Knudsen"
    ],
    "model_total": 136.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 138.5,
+   "final": 125.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-21|Florida A&M|Florida",
@@ -929,9 +929,9 @@
     "Boogie Fland"
    ],
    "model_total": 148.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 147.5,
+   "final": 157.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|Texas Tech|Duke",
@@ -948,9 +948,9 @@
     "Patrick Ngongba II"
    ],
    "model_total": 132.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 138.5,
+   "final": 116.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-21|Jacksonville State|Wichita State",
@@ -966,9 +966,9 @@
     "William Berg"
    ],
    "model_total": 149.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 145.5,
+   "final": 159.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|Tarleton State|Stetson",
@@ -985,9 +985,9 @@
     "Collin Kuhl"
    ],
    "model_total": 152.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 149.5,
+   "final": 159.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|Green Bay|South Dakota State",
@@ -1004,9 +1004,9 @@
     "Alec Squires"
    ],
    "model_total": 149.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 144.5,
+   "final": 153.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|Lipscomb|Austin Peay",
@@ -1022,9 +1022,9 @@
     "Felipe Minzer"
    ],
    "model_total": 160.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 162.5,
+   "final": 164.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-21|Northern Illinois|Arizona",
@@ -1040,9 +1040,9 @@
     "Ivan Kharchenkov"
    ],
    "model_total": 157.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 151.5,
+   "final": 151.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-22|Charleston Southern|IU Indianapolis",
@@ -1123,9 +1123,9 @@
   }
  ],
  "record": {
-  "w": 25,
-  "l": 23,
+  "w": 30,
+  "l": 27,
   "p": 0,
-  "open": 13
+  "open": 4
  }
 }

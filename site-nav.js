@@ -6,7 +6,7 @@
    - Folds each page's long footer into "How this page works" (the last line, the disclaimer, stays visible).
    - Folds long explanation notes into an "i How this works" button that opens the text in a pop-out (Dec 4 2026).
    - Remembers the last page you opened so Home can offer "Pick up where you left off".
-   To add a page: add it to SITE below. Nothing else needs to change. */
+   To add a page: add it to SITE below. Nothing else needs to change. (menu: false = listed on Home, no button in this menu.) */
 (function () {
   // Shown inside another page (e.g. the Edge Sheet tab on ufc.html): no second menu.
   try { if (window.self !== window.top) return; } catch (e) { return; }
@@ -58,7 +58,7 @@
       { href: 'blog-editor.html', label: 'Blog editor', desc: 'Edit the AI drafts and publish to the blog' } ] },
     { id: 'games', label: 'Games', icon: '\ud83c\udfae', pages: [
       { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" },
-      { href: 'games.html#history/', label: 'Past games', desc: "Play any earlier day of You're the Ref or Call the Play" } ] }
+      { href: 'games.html#history/', label: 'Past games', menu: false, desc: "Play any earlier day of You're the Ref or Call the Play" } ] }
   ];
   window.PROP_SITE = SITE;
   // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.
@@ -137,9 +137,10 @@
     tabs.appendChild(t);
   });
   var r2 = null;
-  if (cur && cur.pages.length > 1) {
+  var row = cur ? cur.pages.filter(function (p) { return p.menu !== false; }) : [];
+  if (row.length > 1) {
     r2 = document.createElement('div'); r2.className = 'sn-r2'; inn.appendChild(r2);
-    cur.pages.forEach(function (p) { r2.appendChild(a('sn-s', p.href, esc(p.label), p === curPage, p.ext)); });
+    row.forEach(function (p) { r2.appendChild(a('sn-s', p.href, esc(p.label), p === curPage, p.ext)); });
   }
 
   function mount() {

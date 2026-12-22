@@ -1,17 +1,17 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-16,2026-12-25,BUF @ DEN,-5.8,-3.0,BUF,-3.0,2.8,C,Bo Nix,Josh Allen
-16,2026-12-27,TEN @ LV,-0.1,2.5,TEN,2.5,2.6,C,Fernando Mendoza,Cam Ward
-16,2026-12-27,NE @ NYJ,-0.6,1.5,NE,1.5,2.1,C,Geno Smith,Tommy DeVito
-16,2026-12-27,TB @ ATL,-1.0,-3.0,ATL,3.0,2.0,C,Andy Dalton,Baker Mayfield
-16,2026-12-28,NYG @ DET,7.2,6.0,DET,-6.0,1.2,D,Jared Goff,J.J. McCarthy
-16,2026-12-27,ARI @ NO,7.1,6.0,NO,-6.0,1.1,D,Spencer Rattler,Kedon Slovis
-16,2026-12-25,GB @ CHI,2.6,3.5,GB,3.5,0.9,D,Caleb Williams,Jordan Love
+16,2026-12-25,BUF @ DEN,-5.7,-3.0,BUF,-3.0,2.7,C,Bo Nix,Josh Allen
+16,2026-12-27,TEN @ LV,-0.2,2.5,TEN,2.5,2.7,C,Fernando Mendoza,Cam Ward
+16,2026-12-27,NE @ NYJ,-0.5,1.5,NE,1.5,2.0,C,Geno Smith,Tommy DeVito
+16,2026-12-27,TB @ ATL,-1.2,-3.0,ATL,3.0,1.8,C,Daniel Jones,Baker Mayfield
+16,2026-12-28,NYG @ DET,7.0,5.5,DET,-5.5,1.5,C,Jared Goff,J.J. McCarthy
+16,2026-12-25,GB @ CHI,2.7,3.5,GB,3.5,0.8,D,Caleb Williams,Jordan Love
 16,2026-12-26,WAS @ MIN,6.2,7.0,WAS,7.0,0.8,D,Kirk Cousins,Jayden Daniels
-16,2026-12-27,LAC @ MIA,-5.0,-4.5,LAC,-4.5,0.5,D,Kyle McCord,Justin Herbert
-16,2026-12-27,SF @ KC,-2.5,-3.0,KC,3.0,0.5,D,Patrick Mahomes,Brock Purdy
+16,2026-12-27,CAR @ PIT,-2.4,-3.0,PIT,3.0,0.6,D,Will Howard,Bryce Young
+16,2026-12-27,LAC @ MIA,-5.1,-4.5,LAC,-4.5,0.6,D,Kyle McCord,Justin Herbert
+16,2026-12-27,SF @ KC,-2.4,-3.0,KC,3.0,0.6,D,Patrick Mahomes,Brock Purdy
 16,2026-12-25,LA @ SEA,4.0,3.5,SEA,-3.5,0.5,D,Sam Darnold,Matthew Stafford
-16,2026-12-27,CAR @ PIT,-2.6,-3.0,PIT,3.0,0.4,D,Will Howard,Bryce Young
+16,2026-12-27,ARI @ NO,7.0,6.5,NO,-6.5,0.5,D,Spencer Rattler,Kedon Slovis
 16,2026-12-27,JAX @ DAL,-3.9,-3.5,JAX,-3.5,0.4,D,Dak Prescott,Trevor Lawrence
-16,2026-12-26,CIN @ IND,-6.7,-7.0,IND,7.0,0.3,D,Anthony Richardson,Joe Burrow
-16,2026-12-24,HOU @ PHI,-6.9,-7.0,PHI,7.0,0.1,D,Joe Milton III,C.J. Stroud
-16,2026-12-27,CLE @ BAL,2.9,3.0,CLE,3.0,0.1,D,Jacoby Brissett,Shedeur Sanders
+16,2026-12-24,HOU @ PHI,-6.8,-7.0,PHI,7.0,0.2,D,Joe Milton III,C.J. Stroud
+16,2026-12-26,CIN @ IND,-7.0,-7.0,IND,7.0,0.0,D,Anthony Richardson,Joe Burrow
+16,2026-12-27,CLE @ BAL,3.0,3.0,BAL,-3.0,0.0,D,Jacoby Brissett,Shedeur Sanders

@@ -2072,6 +2072,22 @@
       "first_seen": "2026-10-04T02:07:00Z",
       "out_since": "2026-10-03",
       "note": "LB; judge denied TRO Oct 2-3, ending eligibility; has not played since early October (old news)"
+    },
+    {
+      "team": "New Mexico",
+      "player": "Shawn Miller",
+      "reason": "injury",
+      "source": "https://www.abqjournal.com/sports/everything-you-need-to-know-about-new-mexicos-frisco-bowl-matchup-against-liberty/3184371",
+      "first_seen": "2026-12-20T03:28:00Z",
+      "note": "WR; ABQ Journal Dec 19 Frisco Bowl preview lists him injured (undisclosed) and out; injury date not reported, not a regular"
+    },
+    {
+      "team": "New Mexico",
+      "player": "Abraham Williams",
+      "reason": "injury",
+      "source": "https://www.abqjournal.com/sports/everything-you-need-to-know-about-new-mexicos-frisco-bowl-matchup-against-liberty/3184371",
+      "first_seen": "2026-12-20T03:28:00Z",
+      "note": "WR; ABQ Journal Dec 19 Frisco Bowl preview lists him injured (undisclosed) and out; injury date not reported, not a regular"
     }
   ]
 }

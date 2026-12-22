@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 6:35 PM ET",
+"updated": "Mon Dec 21, 7:08 PM ET",
 "record": {
 "w": 6,
 "l": 9,
@@ -68,7 +68,7 @@
 "n": 2
 }
 },
-"open": 2,
+"open": 14,
 "voids": 0,
 "analysts": [
 {
@@ -101,10 +101,10 @@
 },
 {
 "name": "Topper",
-"w": 1573,
-"l": 1485,
+"w": 1575,
+"l": 1487,
 "p": 74,
-"units": 85.4
+"units": 85.7
 },
 {
 "name": "Cam Is Money",

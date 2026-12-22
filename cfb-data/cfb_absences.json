@@ -135,6 +135,33 @@
       "source": "https://heavy.com/sports/college-football/nebraska-cornhuskers/nebraska-losing-39-game-player-transfer-portal/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "On3 (citing his agents) reported Monday Dec 21 he will enter the portal and 'likely won't be playing' the ReliaQuest Bowl; no confirmation from Nebraska"
+    },
+    {
+      "team": "Miami (OH)",
+      "player": "OJ Alexander",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://www.oxfreepress.com/the-2026-27-miami-university-football-transfer-portal-tracker/",
+      "first_seen": "2026-12-01T20:39:00Z",
+      "note": "listed as leaving (per On3's Pete Nakos) in Oxford Free Press portal tracker (published Dec 1, updated Dec 15; entry time unknown). Dec 20 OFP bowl preview says portal players will sit out but does not name him"
+    },
+    {
+      "team": "Miami (OH)",
+      "player": "Kris Manu",
+      "pos": "C",
+      "reason": "transfer portal reported",
+      "source": "https://thereportoh.com/miami-redhawks-football-transfer-portal-news/",
+      "first_seen": "2026-12-01T12:00:00Z",
+      "note": "starting center; plans to enter portal per On3 (The Report, Dec 1). Dec 20 OFP preview names him among transfers but no explicit bowl ruling"
+    },
+    {
+      "team": "Miami (OH)",
+      "player": "Kaleb Martin",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://thereportoh.com/miami-redhawks-football-transfer-portal-news/",
+      "first_seen": "2026-12-01T12:00:00Z",
+      "note": "listed entering portal / no longer on roster (The Report, Dec 1); no explicit bowl ruling"
     }
   ],
   "absences": [

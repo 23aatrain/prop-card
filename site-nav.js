@@ -26,26 +26,26 @@
       { href: 'cfb-history.html', label: 'Bet history', desc: 'Your graded CFB bets by week' } ] },
     { id: 'cbb', label: 'College BB', icon: '\ud83c\udfc0', pages: [
       { href: 'cbb.html', label: 'Bet card', desc: 'Live CBB bets' },
+      { href: 'cbb-bets.html', label: 'Potential bets', desc: 'Future edges, totals and injury plays' },
       { href: 'cbb-grades.html', label: 'Team grades', desc: 'Upcoming games, all D1 grades and team profiles' },
       { href: 'cbb-players.html', label: 'Player grades', desc: 'Every D1 player ranked at his position by GmSc' },
       { href: 'cbb-bracket.html', label: 'Bracketology', desc: "The model's projected NCAA tournament field, updated every morning" },
-      { href: 'cbb-bets.html', label: 'Potential bets', desc: 'Future edges, totals and injury plays' },
       { href: 'cbb-history.html', label: 'Bet history', desc: 'Your graded CBB bets by day' } ] },
     { id: 'wcbb', label: 'Women\'s BB', icon: '\ud83c\udfc0', pages: [
+      { href: 'wcbb-bets.html', label: 'Potential bets', desc: 'Over/unders on paper: model vs opening totals' },
       { href: 'wcbb-grades.html', label: 'Team grades', desc: 'All D1 women\'s teams graded, with team profiles' },
-      { href: 'wcbb-players.html', label: 'Player grades', desc: 'Every D1 player ranked at her position by GmSc' },
-      { href: 'wcbb-bets.html', label: 'Potential bets', desc: 'Over/unders on paper: model vs opening totals' } ] },
+      { href: 'wcbb-players.html', label: 'Player grades', desc: 'Every D1 player ranked at her position by GmSc' } ] },
     { id: 'nba', label: 'NBA', icon: '\u26f9\ufe0f', pages: [
+      { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' },
       { href: 'nba-grades.html', label: 'Team grades', desc: 'Model grades, upcoming games and team profiles' },
       { href: 'nba-players.html', label: 'Player grades', desc: 'Every rotation player ranked at his position by GmSc' },
       { href: 'nba-sim.html', label: 'Playoff sim', desc: 'Seeds, play-in and title odds from the model' },
-      { href: 'nba-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' },
       { href: 'nba-props.html', label: 'Props (paper)', desc: 'Profitable analysts\' props checked by the model; paper test, no bets' } ] },
     { id: 'nhl', label: 'NHL', icon: '\ud83c\udfd2', pages: [
+      { href: 'nhl-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' },
       { href: 'nhl-grades.html', label: 'Team grades', desc: 'Model grades, goalies, upcoming games and team profiles' },
       { href: 'nhl-players.html', label: 'Player grades', desc: 'Skaters and goalies ranked at their position by GmSc' },
-      { href: 'nhl-sim.html', label: 'Playoff sim', desc: 'Division seeds, wild cards and Cup odds from the model' },
-      { href: 'nhl-bets.html', label: 'Potential bets', desc: 'Upcoming games with model lines, backtest and how it works' } ] },
+      { href: 'nhl-sim.html', label: 'Playoff sim', desc: 'Division seeds, wild cards and Cup odds from the model' } ] },
     { id: 'ufc', label: 'UFC', icon: '\ud83e\udd4a', pages: [
       { href: 'ufc.html', label: 'Bet card', desc: 'Fight-night bets, live' },
       { href: 'ufc.html#edge', label: 'Edge sheet', desc: 'Octagon Edge: backtested angles' } ] },

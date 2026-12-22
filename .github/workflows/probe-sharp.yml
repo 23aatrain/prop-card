@@ -1,0 +1,14 @@
+name: Probe sharp books (one-off test)
+on:
+  push:
+    branches: [probe-sharp-books]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: probe-sharp-books}
+      - run: python3 tools/research/probe_sharp.py

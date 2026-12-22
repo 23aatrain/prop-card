@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 21, 7:08 PM ET",
+"updated": "Mon Dec 21, 7:57 PM ET",
 "date": "2026-12-21",
 "games": [
 {
@@ -398,7 +398,7 @@
 "home": "Brooklyn Nets",
 "start": "2026-12-22T00:30:00.000Z",
 "tip_et": "Mon Dec 21, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Keon Ellis",
@@ -549,7 +549,7 @@
 "home": "Miami Heat",
 "start": "2026-12-22T00:30:00.000Z",
 "tip_et": "Mon Dec 21, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Nic Claxton",
@@ -590,6 +590,34 @@
 "tip_et": "Mon Dec 21, 8:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Dejounte Murray",
+"team": "Phoenix Suns",
+"stat": "Rebounds",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1575-1487-74",
+"units": 85.7,
+"line": 4.5,
+"odds": -139.0,
+"posted": "7:34 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 4.5,
+"odds": -139.0,
+"model": {
+"proj": 3.5,
+"min": 24.4,
+"p": 0.704,
+"push": 0.0,
+"ev": 0.211
+}
+},
 {
 "player": "LaMelo Ball",
 "team": "Minnesota Timberwolves",
@@ -731,7 +759,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "Milwaukee Bucks @ San Antonio Spurs",
@@ -798,7 +826,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Memphis Grizzlies @ New Orleans Pelicans",
@@ -1003,9 +1031,37 @@
 "push": 0.0,
 "ev": -0.146
 }
+},
+{
+"player": "Cedric Coward",
+"team": "Memphis Grizzlies",
+"stat": "Rebounds",
+"side": "Under",
+"experts": [
+{
+"name": "Topper",
+"rec": "1575-1487-74",
+"units": 85.7,
+"line": 6.5,
+"odds": 126.0,
+"posted": "7:34 PM"
 }
 ],
-"other_picks": 4
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 6.5,
+"odds": 126.0,
+"model": {
+"proj": 8.0,
+"min": 31.8,
+"p": 0.361,
+"push": 0.0,
+"ev": -0.184
+}
+}
+],
+"other_picks": 6
 },
 {
 "game": "Indiana Pacers @ Los Angeles Lakers",

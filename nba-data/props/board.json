@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 5:15 PM ET",
+"updated": "Tue Dec 22, 6:07 PM ET",
 "date": "2026-12-22",
 "games": [
 {
@@ -72,6 +72,34 @@
 "p": 0.328,
 "push": 0.0,
 "ev": -0.368
+}
+},
+{
+"player": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"stat": "Rebounds",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1396-1373-85",
+"units": 132.2,
+"line": 6.5,
+"odds": -137.0,
+"posted": "6:02 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 6.5,
+"odds": -137.0,
+"model": {
+"proj": 5.4,
+"min": 24.6,
+"p": 0.314,
+"push": 0.0,
+"ev": -0.457
 }
 }
 ],

@@ -1,37 +1,32 @@
-import json,gzip,urllib.request,collections,datetime,time,re
-def get(u,t=60):
-    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'}),timeout=t) as r:
+import json,gzip,urllib.request,collections,datetime,re,statistics as S
+def get(u):
+    with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept':'application/json'}),timeout=90) as r:
         b=r.read(); return gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b
-j=lambda u:json.loads(get(u))
-AN='https://api.actionnetwork.com/web/v2/scoreboard'
-I={'3':'Pinnacle','78':'Circa','1':'BetOnline','34':'Bookmaker','5':'CRIS','16':'Heritage','14':'Westgate','31':'South Point','18':'Stations','21':'Bovada','5205':'ProphetX','5204':'Novig','4727':'Kalshi','5203':'PolymarketUS','68':'DraftKings','69':'FanDuel','49':'Caesars','2988':'Fanatics','75':'BetMGM','30':'Open'}
-now=datetime.datetime.now(datetime.timezone.utc); D=[(now+datetime.timedelta(hours=-5+24*k)).strftime('%Y%m%d') for k in range(0,3)]
-shown=False
-for lg,x in (('ncaab','&division=D1'),('nba',''),('nfl',''),('ncaaf','post')):
-    for d in (D if lg in('ncaab','nba') else [None]):
-        u=f"{AN}/{lg}?bookIds={','.join(I)}&periods=event"+(f'{x}&date={d}' if d else '')+('&season=2026&week=1&seasonType=post' if lg=='ncaaf' else '')
-        try: gs=j(u).get('games') or []
-        except Exception as e: print('##',lg,d,'ERR',e); continue
-        c=collections.Counter(); 
-        for g in gs:
-            for b,m in (g.get('markets') or {}).items():
-                sp=(m.get('event') or {}).get('spread')
-                if sp:
-                    c[I.get(b,b)]+=1
-                    if not shown: shown=True; print('outcome sample',json.dumps(sp[0])[:700])
-        print('##AN',lg,d,'games',len(gs),c.most_common())
-for n,u in (('unabated','https://content.unabated.com/markets/game-odds/b_gameodds.json'),):
-    d=j(u); print('##',n,'keys',list(d)); ms=d.get('marketSources') or []
-    nm={str(m['id']):m.get('name') for m in ms}; print('sources',len(ms),json.dumps(ms[0])[:400]); print([ (m['id'],m['name'],m.get('statusId')) for m in ms])
-    for k,evs in (d.get('gameOddsEvents') or {}).items():
-        c=collections.Counter(); last={}; t=None
-        for e in evs:
-            for sd,v in (e.get('gameOddsMarketSourcesLines') or {}).items():
-                m=re.match(r'si(\d+):ms(\d+)',sd)
-                if not m or m[1]!='0': continue
-                L=(v or {}).get('bt2')
-                if L:
-                    c[nm.get(m[2],m[2])]+=1; t=t or L; last[nm.get(m[2],m[2])]=max(last.get(nm.get(m[2],m[2]),''),str(L.get('modifiedOn')))
-        if c: print('##ev',k,len(evs),c.most_common(60)); print('   newest change',last)
-        if t: print('   line sample',json.dumps(t)[:500])
-    print('lastTimestamp',d.get('lastTimestamp'),now.isoformat())
+d=json.loads(get('https://content.unabated.com/markets/game-odds/b_gameodds.json')); now=datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+nm={str(m['id']):m['name'] for m in d['marketSources']}; tm=d.get('teams') or {}
+P=lambda s:datetime.datetime.fromisoformat(s[:26]) if s else None
+SH=['Circa','Bookmaker','BetOnline','SouthPoint','Sharp Book Price','Bet105','Prophet Exchange','Pinnacle - 3838','Matchbook','Bovada','SuperBook']; MY=['FanDuel','BetMGM','Caesars','Fanatics','Novig','Kalshi']
+print('leagues',[(k,len(v)) for k,v in d['gameOddsEvents'].items() if ':pt1:pregame' in k])
+for lg,n in (('lg4','CBB'),('lg3','NBA'),('lg2','CFB'),('lg1','NFL')):
+    ev=d['gameOddsEvents'].get(lg+':pt1:pregame') or []; c=collections.Counter(); blur=collections.Counter(); age=collections.defaultdict(list); gap=collections.defaultdict(list); ex=[]; G=0
+    for e in ev:
+        try: st=P(e.get('eventStart'))
+        except Exception: st=None
+        if not st or not (now<st<now+datetime.timedelta(hours=36 if lg in('lg4','lg3') else 400)): continue
+        G+=1; L={}
+        for k,v in (e.get('gameOddsMarketSourcesLines') or {}).items():
+            m=re.match(r'si(\d+):ms(\d+)',k)
+            if not m or m[1]!='1' or not v or not v.get('bt2'): continue
+            b=v['bt2']; s=nm.get(m[2],m[2]); c[s]+=1; blur[s]+=bool(b.get('isBlurred'))
+            if b.get('points') is None or b.get('isBlurred'): continue
+            L[s]=(b['points'],b.get('americanPrice'),P(b.get('modifiedOn'))); age[s].append((now-L[s][2]).total_seconds()/60)
+        sh=[L[x][0] for x in SH[:5] if x in L]
+        if len(sh)>=2:
+            m=S.median(sh)
+            for b in MY:
+                if b in L: gap[b].append(abs(L[b][0]-m))
+            if any(b in L and abs(L[b][0]-m)>=1 for b in MY[:5]): ex.append((e.get('eventName') or e.get('eventId'),str(st),{x:L[x][0] for x in SH[:5]+MY if x in L}))
+    print('##',n,'events',len(ev),'upcoming',G); print('  coverage',[(x,c[x]) for x in SH+MY+['DraftKings','Bet365'] if c[x]],'blurred',{k:v for k,v in blur.items() if v})
+    print('  median minutes since last change',{k:round(S.median(v)) for k,v in age.items() if k in SH+MY})
+    print('  vs sharp middle: share 1+ pt away',{b:f'{sum(x>=1 for x in v)}/{len(v)}' for b,v in gap.items()}, 'half+',{b:f'{sum(x>=.5 for x in v)}/{len(v)}' for b,v in gap.items()})
+    print('  examples',ex[:6])

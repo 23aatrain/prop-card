@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 8:59 AM ET",
+"updated": "Tue Dec 22, 9:49 AM ET",
 "date": "2026-12-22",
 "games": [
 {
@@ -75,7 +75,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Detroit Pistons @ Oklahoma City Thunder",
@@ -170,7 +170,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "Dallas Mavericks @ Golden State Warriors",
@@ -180,7 +180,7 @@
 "tip_et": "Tue Dec 22, 10:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 4
 }
 ]
 }

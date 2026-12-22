@@ -108,6 +108,24 @@
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-20T12:00:00Z",
       "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+    },
+    {
+      "team": "Oregon State",
+      "player": "Braden Atkinson",
+      "pos": "QB",
+      "reason": "plans to enter transfer portal",
+      "source": "https://www.kptv.com/2026/12/19/report-osu-quarterback-braden-atkinson-enter-transfer-portal/",
+      "first_seen": "2026-12-19T01:52:28Z",
+      "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Greg Johnson",
+      "pos": "IOL",
+      "reason": "declared for NFL draft",
+      "source": "https://www.on3.com/sites/gophers-nation/news/greg-johnson-declares-2027-nfl-draft/",
+      "first_seen": "2026-12-12T19:44:27Z",
+      "note": "All-American IOL declared Dec 12; On3: did not announce whether he plays the Cactus Bowl; one tracker (Top Tier) says Dec 19 announcement but no dated source found"
     }
   ],
   "absences": [

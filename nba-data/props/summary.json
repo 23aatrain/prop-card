@@ -1,47 +1,47 @@
 {
-"updated": "Mon Dec 21, 11:51 PM ET",
+"updated": "Tue Dec 22, 8:59 AM ET",
 "record": {
-"w": 6,
-"l": 9,
+"w": 15,
+"l": 15,
 "p": 0,
-"units": -3.02,
-"roi": -20.1,
-"n": 15
+"units": -0.47,
+"roi": -1.6,
+"n": 30
 },
 "by_month": {
 "2026-12": {
-"w": 6,
-"l": 9,
+"w": 15,
+"l": 15,
 "p": 0,
-"units": -3.02,
-"roi": -20.1,
-"n": 15
+"units": -0.47,
+"roi": -1.6,
+"n": 30
 }
 },
 "by_stat": {
 "Assists": {
-"w": 1,
+"w": 5,
 "l": 1,
 "p": 0,
-"units": 0.16,
-"roi": 8.0,
-"n": 2
+"units": 4.22,
+"roi": 70.3,
+"n": 6
 },
 "PRA": {
-"w": 1,
+"w": 2,
 "l": 0,
 "p": 0,
-"units": 0.94,
-"roi": 94.0,
-"n": 1
+"units": 1.77,
+"roi": 88.5,
+"n": 2
 },
 "Points": {
-"w": 2,
-"l": 5,
+"w": 5,
+"l": 6,
 "p": 0,
-"units": -3.12,
-"roi": -44.6,
-"n": 7
+"units": -1.33,
+"roi": -12.1,
+"n": 11
 },
 "Pts+Ast": {
 "w": 0,
@@ -60,23 +60,38 @@
 "n": 2
 },
 "Rebounds": {
-"w": 0,
-"l": 2,
+"w": 1,
+"l": 6,
 "p": 0,
-"units": -2.0,
+"units": -5.13,
+"roi": -73.3,
+"n": 7
+},
+"Threes": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.0,
 "roi": -100.0,
-"n": 2
+"n": 1
 }
 },
-"open": 15,
+"open": 2,
 "voids": 0,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1393,
+"w": 1396,
 "l": 1373,
 "p": 85,
-"units": 130.0
+"units": 132.2
+},
+{
+"name": "Kyle Murray",
+"w": 1485,
+"l": 1386,
+"p": 63,
+"units": 115.1
 },
 {
 "name": "The Propfessor",
@@ -84,13 +99,6 @@
 "l": 265,
 "p": 4,
 "units": 112.7
-},
-{
-"name": "Kyle Murray",
-"w": 1481,
-"l": 1385,
-"p": 63,
-"units": 112.0
 },
 {
 "name": "Jim Turvey",
@@ -101,10 +109,10 @@
 },
 {
 "name": "Topper",
-"w": 1575,
-"l": 1487,
+"w": 1577,
+"l": 1488,
 "p": 74,
-"units": 85.7
+"units": 86.9
 },
 {
 "name": "Cam Is Money",
@@ -149,18 +157,18 @@
 "units": 34.2
 },
 {
-"name": "Prop Bomb \ud83c\udfdd",
-"w": 210,
-"l": 145,
-"p": 3,
-"units": 32.0
-},
-{
 "name": "Chris Gimino",
 "w": 200,
 "l": 149,
 "p": 31,
 "units": 31.8
+},
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"w": 212,
+"l": 147,
+"p": 3,
+"units": 31.7
 },
 {
 "name": "PvB Bets",
@@ -220,10 +228,10 @@
 },
 {
 "name": "nbaWatts",
-"w": 336,
-"l": 347,
+"w": 337,
+"l": 348,
 "p": 5,
-"units": 3.8
+"units": 3.7
 },
 {
 "name": "Lines at Lunch",

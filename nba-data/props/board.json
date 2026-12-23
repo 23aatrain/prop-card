@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 11:48 AM ET",
+"updated": "Wed Dec 23, 12:44 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -340,7 +340,64 @@
 "start": "2026-12-24T03:00:00.000Z",
 "tip_et": "Wed Dec 23, 10:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks",
+"stat": "Steals",
+"side": "Over",
+"experts": [
+{
+"name": "Jim Turvey",
+"rec": "637-588-26",
+"units": 89.4,
+"line": 1.5,
+"odds": 117.0,
+"posted": "11:46 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 1.5,
+"odds": 117.0,
+"model": {
+"proj": 2.3,
+"min": 37.6,
+"p": 0.687,
+"push": 0.0,
+"ev": 0.49
+}
+},
+{
+"player": "Morez Johnson Jr.",
+"team": "Dallas Mavericks",
+"stat": "Rebounds",
+"side": "Over",
+"experts": [
+{
+"name": "Jim Turvey",
+"rec": "637-588-26",
+"units": 89.4,
+"line": 6.5,
+"odds": -102.0,
+"posted": "11:48 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 6.5,
+"odds": -102.0,
+"model": {
+"proj": 7.1,
+"min": 25.2,
+"p": 0.529,
+"push": 0.0,
+"ev": 0.048
+}
+}
+],
 "other_picks": 1
 },
 {
@@ -350,7 +407,36 @@
 "start": "2026-12-24T03:30:00.000Z",
 "tip_et": "Wed Dec 23, 10:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"stat": "Assists",
+"side": "Over",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1486-1390-63",
+"units": 111.8,
+"line": 3.5,
+"odds": -120.0,
+"posted": "11:59 AM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 3.5,
+"odds": -120.0,
+"model": {
+"proj": 4.5,
+"min": 33.0,
+"p": 0.639,
+"push": 0.0,
+"ev": 0.172
+}
+}
+],
 "other_picks": 0
 }
 ]

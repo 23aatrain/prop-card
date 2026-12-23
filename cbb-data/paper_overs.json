@@ -1061,9 +1061,9 @@
     "Peyton Heiss"
    ],
    "model_total": 158.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 162.5,
+   "final": 176.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-22|Bethune-Cookman|Florida State",
@@ -1080,9 +1080,9 @@
     "Shon Abaev"
    ],
    "model_total": 161.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 155.5,
+   "final": 149.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-22|UC San Diego|San Jos\u00e9 State",
@@ -1098,9 +1098,9 @@
    ],
    "home_out": [],
    "model_total": 158.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 150.5,
+   "final": 150.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-22|Cal Poly|UNLV",
@@ -1117,15 +1117,15 @@
     "Tyrin Jones"
    ],
    "model_total": 164.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 167.5,
+   "final": 181.0,
+   "result": "Win"
   }
  ],
  "record": {
-  "w": 30,
-  "l": 27,
+  "w": 32,
+  "l": 29,
   "p": 0,
-  "open": 4
+  "open": 0
  }
 }

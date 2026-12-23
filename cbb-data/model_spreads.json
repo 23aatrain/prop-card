@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T23:34:54.406304+00:00",
+"updated": "2026-12-23T23:46:10.644827+00:00",
 "edge": 1.0,
 "season_check": {
 "games": 822,
@@ -19,7 +19,99 @@
 "clv_avg": 1.21,
 "clv_beat": 97,
 "clv_against": 18,
-"n": 138
+"n": 138,
+"split": {
+"agree": {
+"at_open": {
+"w": 52,
+"l": 43,
+"p": 0,
+"pct": 54.7
+},
+"vs_close": {
+"w": 43,
+"l": 52,
+"p": 0,
+"pct": 45.3
+},
+"clv_avg": 1.61,
+"clv_beat": 75,
+"clv_against": 6,
+"n": 95
+},
+"disagree": {
+"at_open": {
+"w": 18,
+"l": 22,
+"p": 0,
+"pct": 45.0
+},
+"vs_close": {
+"w": 17,
+"l": 23,
+"p": 0,
+"pct": 42.5
+},
+"clv_avg": 0.39,
+"clv_beat": 21,
+"clv_against": 11,
+"n": 40
+},
+"agree2": {
+"at_open": {
+"w": 26,
+"l": 17,
+"p": 0,
+"pct": 60.5
+},
+"vs_close": {
+"w": 18,
+"l": 25,
+"p": 0,
+"pct": 41.9
+},
+"clv_avg": 1.9,
+"clv_beat": 36,
+"clv_against": 0,
+"n": 43
+},
+"agree4": {
+"at_open": {
+"w": 12,
+"l": 5,
+"p": 0,
+"pct": 70.6
+},
+"vs_close": {
+"w": 8,
+"l": 9,
+"p": 0,
+"pct": 47.1
+},
+"clv_avg": 2.21,
+"clv_beat": 15,
+"clv_against": 0,
+"n": 17
+},
+"disagree2": {
+"at_open": {
+"w": 5,
+"l": 8,
+"p": 0,
+"pct": 38.5
+},
+"vs_close": {
+"w": 4,
+"l": 9,
+"p": 0,
+"pct": 30.8
+},
+"clv_avg": -0.19,
+"clv_beat": 6,
+"clv_against": 5,
+"n": 13
+}
+}
 },
 "games": [
 {

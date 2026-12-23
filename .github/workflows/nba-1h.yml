@@ -1,0 +1,48 @@
+name: NBA 1H Unders paper tracker
+# Aidan, Dec 23 2026: paper-only tracker on NBA Potential bets: the 1H Under when the first-half total is 51.5%+ of the full-game total
+# (tools/nba_1h.py). No alerts, no bets. Hourly in season, every 10 minutes near tip, every 5 while a paper play is in its first half.
+# Publishes to the nba-1h-data branch.
+on:
+  schedule:
+    - cron: '11 * * 10,11,12,1,2,3,4 *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/nba-1h.yml', 'tools/nba_1h.py']
+permissions:
+  contents: write
+concurrency:
+  group: nba-1h
+  cancel-in-progress: false
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+      - name: Log prices and results
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          set +e -o pipefail
+          heads=$(git ls-remote --heads origin nba-1h-data) || { echo "could not reach the repo"; exit 1; }
+          if [ -n "$heads" ]; then
+            git fetch -q --depth 1 origin nba-1h-data && git show FETCH_HEAD:halves.json > /tmp/halves.json || { echo "could not load the log"; exit 1; }
+            python3 -c "import json;json.load(open('/tmp/halves.json'))" || { echo "log did not parse"; exit 1; }
+          else echo '{}' > /tmp/halves.json; fi
+          python3 tools/nba_1h.py --test || { echo "self-check failed"; exit 1; }
+          end=$(( $(date +%s) + 340*60 )); fails=0
+          while [ "$(date +%s)" -lt "$end" ]; do
+            cp /tmp/halves.json /tmp/next.json
+            if timeout 300 python3 tools/nba_1h.py run /tmp/next.json | tee /tmp/log.txt && python3 -c "import json;json.load(open('/tmp/next.json'))"; then
+              fails=0; mv /tmp/next.json /tmp/halves.json; wait=$(tail -1 /tmp/log.txt)
+              rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub
+              git init -q -b nba-1h-data && cp /tmp/halves.json . && git add halves.json
+              git -c user.name="nba-1h-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA 1H unders $(date -u +%FT%TZ)"
+              git push -q --force "$REPO_URL" nba-1h-data || echo "publish failed"
+              cd "$GITHUB_WORKSPACE"
+            else fails=$((fails+1)); wait=120; [ $fails -ge 5 ] && { echo "five failed passes in a row"; exit 1; }; fi
+            case "$wait" in ''|*[!0-9]*) wait=120;; esac
+            [ "$wait" -eq 0 ] && break
+            sleep "$wait"
+          done

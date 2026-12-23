@@ -1,0 +1,20 @@
+name: WCBB half-line history (one-off, for the backtest)
+# Aidan, Dec 23 2026: does the 1H Under rule carry over to WCBB? Saves to the wcbb-halves-hist branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/wcbb-halves-hist.yml']
+permissions:
+  contents: write
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/wcbb_halves_hist.py /tmp/pub
+          cd /tmp/pub && git init -q -b wcbb-halves-hist && git add .
+          git -c user.name="wcbb-halves-bot" -c user.email="actions@users.noreply.github.com" commit -qm "WCBB half-line history"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" wcbb-halves-hist

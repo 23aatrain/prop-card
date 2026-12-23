@@ -677,15 +677,17 @@ def parse_covers(page):
     """{normalized 'school nickname': [(normalized player, status, reason)]} from the page's team and player links, whatever the layout."""
     out, team, cur = {}, None, None
     page = re.sub(r'<(script|style)\b.*?</\1>', ' ', page, flags=re.S | re.I)
-    for m in re.finditer(r'/ncaab/teams/main/([a-z0-9-]+)|/ncaab/players/\d+/([a-z0-9-]+)|\b(Out|Doubtful|Questionable|Probable|Day-to-Day|Game Time Decision)\s*-\s*([A-Za-z /]{2,40})', page, re.I):
-        if m.group(1): team = norm(re.sub(r'\ba (m|t)\b', r'a and \1', m.group(1).replace('-', ' '))); out.setdefault(team, []); cur = None
+    for m in re.finditer(r'/ncaab/teams/main/([^"/?#\s<>]+)|/ncaab/players/\d+/([a-z0-9-]+)|\b(Out|Doubtful|Questionable|Probable|Day-to-Day|Game Time Decision)\s*-\s*([A-Za-z /]{2,40})', page, re.I):
+        if m.group(1): team = norm(re.sub(r'\ba (m|t)\b', r'a and \1', urllib.parse.unquote(m.group(1)).replace('-', ' '))); out.setdefault(team, []); cur = None
         elif m.group(2): cur = person(m.group(2))
         elif team and cur: out[team].append((cur, m.group(3).title(), m.group(4).strip())); cur = None
     return out
 
 
 # Covers' team name when neither the exact name nor the school + nickname rule in inj_for() finds it: {norm(our full name): norm(theirs)}
-COVERS_ALIAS = {}
+COVERS_ALIAS = {'connecticuthuskies': 'uconnhuskies', 'massachusettsminutemen': 'umassminutemen', 'williamandmarytribe': 'williammarytribe',
+                'georgewashingtoncolonials': 'georgewashingtonrevolutionaries', 'grandcanyonantelopes': 'grandcanyonlopes',
+                'longbeachst49ers': 'longbeachstbeach', 'lsuneworleansprivateers': 'neworleansprivateers'}
 
 
 def inj_key(inj, t):
@@ -696,7 +698,7 @@ def inj_key(inj, t):
     if COVERS_ALIAS.get(full) in inj: return COVERS_ALIAS[full]
     fn, dn = str(t.get('full_name') or ''), str(t.get('display_name') or '')
     schools = {norm(v) for v in (t.get('location'), fn[:-len(dn)] if dn and fn.endswith(dn) else '') if norm(v)}
-    nick = norm((dn or fn).split()[-1]) if (dn or fn).split() else ''
+    nick = norm(fn.split()[-1]) if fn.split() else ''   # Action Network's display_name is usually the school, not the nickname
     hits = [k for k in inj if nick and k.endswith(nick) and any(k.startswith(x) for x in schools)]
     return hits[0] if len(hits) == 1 else None
 

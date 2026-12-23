@@ -16,3 +16,9 @@ for t in T.values():
     else: print('NONE',t['full_name'],'|',t.get('location'),'|',t.get('display_name'))
     if k: used.setdefault(k,[]).append(t['full_name'])
 print('TOTAL',len(T),'exact',ex,'covers',len(inj)); print('DUP',[v for v in used.values() if len(v)>1]); print('UNUSED',sorted(set(inj)-set(used)))
+# dry run of the real function on today's games: nothing is posted or saved
+from datetime import datetime,timezone
+import os
+ML=json.load(open('cbb-data/model_lines.json')); ML=ML if isinstance(ML,list) else ML.get('games',ML.get('lines'))
+st={}; c.injury_watch(st,datetime.now(timezone.utc),ML); W=st['injury_watch']; print('DRY',json.dumps({k:W.get(k) for k in('checked','unread','daily')}))
+print('SAINTS',{k:len(v) for k,v in inj.items() if k.startswith('st') or 'mountst' in k})

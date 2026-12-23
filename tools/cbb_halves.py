@@ -202,7 +202,7 @@ if __name__ == '__main__':
         S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()
     games = list({g['id']: g for g in games}.values()); wait = step(S, games, now)
     try:
-        w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'])
+        w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'], 'first number', S['fn']['rec'])
         wait = min(x for x in (wait, w) if x) if wait or w else 0
         print('model totals tagged', M.tag(sys.modules[__name__], S, games, M.model_rows(sys.modules[__name__], now), now))
     except Exception as e: S['err_more'] = f'{type(e).__name__}: {e}'[:160]; print(S['err_more'])

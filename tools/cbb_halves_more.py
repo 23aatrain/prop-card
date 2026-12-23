@@ -8,6 +8,13 @@ tools/cbb_halves.py runs track() after its own pass and keeps the plain 48% rule
   so   2H Over at the pregame line when that book's 1H total is 48%+ of its full-game total (the same mispricing from the other side, not a
        separate edge). 181-129 (58.4%), +9.7%; spreads of 8.5+ 143-97. Graded on everything after halftime, overtime included.
        The feed marks some in-game 2H numbers as pregame, so a 2H line must sit within NEAR points of full game minus 1H at the same book.
+  fn   First number (Dec 23 2026, from "What about at opening because the lines unders tend to move in our favor"): the moving-cutoff play
+       at the number and price where the tracker first saw it pass at a playable price, up to a day ahead. It is kept even if the game stops
+       passing before tip (mv drops those). m0 = the middle of the books then, cl = the middle at the last look before tip, so m0 - cl is
+       how far the line really moved. No backtest: the saved history only has openers and closers. At the openers the rule lost 4.1%.
+AT HIS BOOKS ONLY (FanDuel, BetMGM, Caesars, Fanatics; tools/research/cbb_1h_how_to_bet.py), the numbers the page shows: mv 249-182 (57.8%,
++7.6%; -0.7%, +20.7%, +2.9% by season), flat 48% 442-356 (55.4%, +3.2%), so 291-237 (55.1%, +3.4%). The higher figures above also used
+DraftKings, bet365 and BetRivers, where he can't bet. "Another book agrees" was tested and turned down (Dec 23 2026).
 "Model agrees" (Dec 23 2026: "Yes track it"): tag() saves the totals model v2 projection (mt) on both 1H Under rules' plays, with
 ag = 1 when it is under the full-game total of the play, 0 when it is over. The model starts from the opener, as in tools/totals/paper.py.
 Backtest on 2024-25 and 2025-26, each graded by a model fitted on the other season: moving cutoff 113-57 (66.5%) when it agreed, 201-142
@@ -20,7 +27,7 @@ from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NORM, CAP, OVER, SHARE, NEAR, MAXP = (.4652, .000492), 30, .012, .48, 1.5, -130
-KEYS = ('mv', 'so')
+KEYS = ('mv', 'so', 'fn')
 MODEL = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_totals.json?t={}'
 OPENER = '30'                                                   # Action Network's opening line, which the model starts from
 
@@ -53,14 +60,21 @@ def pick(C, k, mk):
     return max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
 
 
+def best_now(C, mk):
+    """Best 1H Under at his books right now, whether or not the game still passes."""
+    q = [(L['u'], name) for b, name in C.BOOKS.items() for L in [book_lines(C, mk or {}, b)] if L]
+    if not q: return None
+    u, name = max(q, key=lambda x: (x[0][0], -C.cost(x[0][1]))); return dict(l=u[0], od=u[1], bk=name)
+
+
 def middle(C, k, mk):
     """Middle of the books' pregame lines. Kept from the last pass before tip, because the feed later mixes in halftime numbers."""
     v = []
     for b in C.CLOSERS:
         L = book_lines(C, mk or {}, b)
         if not L: continue
-        p = L['u'] if k == 'mv' else C.pre(mk, b, 'secondhalf', 'over')
-        if p and (k == 'mv' or abs(p[0] - (L['fg'] - L['u'][0])) <= NEAR): v.append(p[0])
+        p = L['u'] if k != 'so' else C.pre(mk, b, 'secondhalf', 'over')
+        if p and (k != 'so' or abs(p[0] - (L['fg'] - L['u'][0])) <= NEAR): v.append(p[0])
     return statistics.median(v) if v else None
 
 
@@ -73,6 +87,17 @@ def track(C, S, games, now):
             i = g['id']; x = G.get(i)
             if g['status'] in ('postponed', 'cancelled'): G.pop(i, None); continue
             if g['status'] in ('scheduled', 'time-tbd') and now < g['t']:
+                if k == 'fn':
+                    m = middle(C, k, g['mk'])
+                    if not x:
+                        q = pick(C, 'mv', g['mk'])
+                        if not q or not q['ok']: continue
+                        x = G[i] = dict(h=g['h'], a=g['a'], t0=C.iso(now), m0=m) | {n: v for n, v in q.items() if n != 'ok' and v is not None}
+                    x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), still=int(bool(pick(C, 'mv', g['mk']))))
+                    if m is not None: x['cl'] = m
+                    b = best_now(C, g['mk'])
+                    if b: x['now'] = b
+                    continue
                 q = pick(C, k, g['mk'])
                 if not q: G.pop(i, None); continue
                 x = G.setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), now=q)
@@ -81,14 +106,14 @@ def track(C, S, games, now):
                 if q['ok']: x.update({n: v for n, v in q.items() if n != 'ok' and v is not None})
             elif x and 'l' not in x: del G[i]
             elif x and 'r' not in x:
-                h1, fin = g.get('h1'), g.get('fin'); pts = h1 if k == 'mv' else None if h1 is None or fin is None else fin - h1
+                h1, fin = g.get('h1'), g.get('fin'); pts = h1 if k != 'so' else None if h1 is None or fin is None else fin - h1
                 if pts is None: continue
                 r, _ = C.pl(x['l'], pts, x['od'])
                 if k == 'so': r = {'W': 'L', 'L': 'W'}.get(r, r)
                 x.update(pts=pts, r=r, pl=C.units(r, x['od']))
         D = [x for x in G.values() if x.get('r')]; c = lambda r: sum(x['r'] == r for x in D)
         S[k]['rec'] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(x['pl'] for x in D), 2))
-        if k == 'mv' and any('l' in x and 'r' not in x and timedelta(0) <= now - C.parse_t(x['t']) < timedelta(hours=3) for x in G.values()): wait = 300
+        if k != 'so' and any('l' in x and 'r' not in x and timedelta(0) <= now - C.parse_t(x['t']) < timedelta(hours=3) for x in G.values()): wait = 300
     return wait
 
 
@@ -145,6 +170,10 @@ def test():
     x = S['mv']['games']['1']; assert abs(x['mt'] - 151) < 8 and x['ag'] == int(x['mt'] < x['fg']) and S['games']['1']['mt'] == x['mt'] and 'mt' not in S['so']['games']['1']
     v = x['mt']; assert tag(C, S, G, [], now) == 0 and x['mt'] == v                                                          # model file missing: keeps the last one
     x['fg'] = v - 1; tag(C, S, G, [], now); assert x['ag'] == 0; tag(C, S, gm(c, 'inprogress'), rows, tip + timedelta(minutes=5)); assert x['ag'] == 0   # frozen at tip
+    f = {'69': bk(150, 73, 77, -3)}; S = {}; track(C, S, gm(f), tip - timedelta(hours=20)); F = S['fn']['games']; assert (F['1']['l'], F['1']['m0'], F['1']['still']) == (73, 73, 1)
+    track(C, S, gm({'69': bk(150, 71, 79, -3)}), tip - timedelta(minutes=9)); assert not S['mv']['games'] and (F['1']['l'], F['1']['cl'], F['1']['still'], F['1']['now']['l']) == (73, 71, 0, 71)
+    track(C, S, gm(f, 'inprogress', **(half | dict(total_home_firsthalf_points=37))), tip + timedelta(hours=1)) ; assert F['1']['pts'] == 70 and F['1']['r'] == 'W' and F['1']['cl'] == 71 and S['fn']['rec']['w'] == 1
+    S = {}; track(C, S, gm({'69': bk(150, 73, 77, -3, u=-140)}), tip - timedelta(hours=20)); assert not S['fn']['games']           # first pass counts only at a playable price
     print('cbb_halves_more: all checks passed')
 
 

@@ -234,6 +234,33 @@
       "source": "https://www.abqjournal.com/sports/portal-activity-seems-to-favor-tulane/3184155",
       "first_seen": "2026-12-20T00:07:00Z",
       "note": "Albuquerque Journal Dec 19 names him among Tulane portal entrants; coach Will Hall says bowl participation is case-by-case; no report on whether he plays the New Mexico Bowl"
+    },
+    {
+      "team": "UTSA",
+      "player": "A'Marion Breland",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "starting LT; listed under UTSA transfer portal in Yahoo bowl tracker (updated Dec 14); StatsAlt Dec 19 and Journal Arta Dec 21 say entering the portal; interim coach Loepp says portal players may still play; no Armed Forces Bowl ruling found"
+    },
+    {
+      "team": "UTSA",
+      "player": "Davion Hurth",
+      "pos": "IOL",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "starting RG; listed under UTSA transfer portal in Yahoo bowl tracker (updated Dec 14); StatsAlt Dec 19 and Journal Arta Dec 21 say entering the portal; interim coach Loepp says portal players may still play; no Armed Forces Bowl ruling found"
+    },
+    {
+      "team": "UTSA",
+      "player": "Cameron Upshaw Jr.",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "safety; listed under UTSA transfer portal in Yahoo bowl tracker (updated Dec 14); StatsAlt Dec 19 and Journal Arta Dec 21 say entering the portal; interim coach Loepp says portal players may still play; no Armed Forces Bowl ruling found"
     }
   ],
   "absences": [

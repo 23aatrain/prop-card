@@ -1,0 +1,20 @@
+name: theScore CBB half-line history (one-off, for the backtest)
+# Aidan, Dec 23 2026: "Look into ScoreBet as well". Saves to the thescore-halves-hist branch only.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/thescore-halves-hist.yml']
+permissions:
+  contents: write
+jobs:
+  hist:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 tools/thescore_halves_hist.py /tmp/pub
+          cd /tmp/pub && git init -q -b thescore-halves-hist && git add .
+          git -c user.name="thescore-hist-bot" -c user.email="actions@users.noreply.github.com" commit -qm "theScore half-line history"
+          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" thescore-halves-hist

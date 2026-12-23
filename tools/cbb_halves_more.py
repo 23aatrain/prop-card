@@ -57,14 +57,19 @@ def pick(C, k, mk):
         q.append(dict(l=p[0], od=p[1], bk=name, fg=L['fg'], sh=round(L['sh'], 4), sp=L['sp'], ok=C.cost(p[1]) <= C.cost(MAXP) + 1e-9) | (dict(nm=round(normal(L['sp']), 4)) if k == 'mv' else {}))
     if not q: return None
     s = 1 if k == 'mv' else -1                                  # Unders want the higher line, Overs the lower one, then the better price
-    return max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
+    p = max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
+    if k == 'so': return p
+    import cbb_novig
+    return cbb_novig.better(p, mk)
 
 
 def best_now(C, mk):
     """Best 1H Under at his books right now, whether or not the game still passes."""
     q = [(L['u'], name) for b, name in C.BOOKS.items() for L in [book_lines(C, mk or {}, b)] if L]
     if not q: return None
-    u, name = max(q, key=lambda x: (x[0][0], -C.cost(x[0][1]))); return dict(l=u[0], od=u[1], bk=name)
+    u, name = max(q, key=lambda x: (x[0][0], -C.cost(x[0][1])))
+    import cbb_novig
+    return cbb_novig.better(dict(l=u[0], od=u[1], bk=name), mk)
 
 
 def middle(C, k, mk):
@@ -103,7 +108,7 @@ def track(C, S, games, now):
                 x = G.setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), now=q)
                 m = middle(C, k, g['mk'])
                 if m is not None: x['cl'] = m
-                if q['ok']: x.update({n: v for n, v in q.items() if n != 'ok' and v is not None})
+                if q['ok']: x.pop('via', None); x.update({n: v for n, v in q.items() if n != 'ok' and v is not None})
             elif x and 'l' not in x: del G[i]
             elif x and 'r' not in x:
                 h1, fin = g.get('h1'), g.get('fin'); pts = h1 if k != 'so' else None if h1 is None or fin is None else fin - h1

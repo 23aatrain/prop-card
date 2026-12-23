@@ -70,7 +70,8 @@ def best_under(mk):
         if sh >= SHARE - 1e-9: q.append(dict(l=u[0], od=u[1], bk=BOOKS[b], fg=fg[0], sh=round(sh, 4), ok=cost(u[1]) <= cost(MAXP) + 1e-9))
     if not q: return None
     ok = [x for x in q if x['ok']] or q
-    return max(ok, key=lambda x: (x['l'], -cost(x['od'])))
+    import cbb_novig                                                  # his four books start the play; Novig can only improve the number
+    return cbb_novig.better(max(ok, key=lambda x: (x['l'], -cost(x['od']))), mk)
 
 
 def closing(mk):
@@ -184,7 +185,7 @@ def test():
     S5 = {}; step(S5, R(withsp('scheduled', -7.5)), tip - timedelta(minutes=30)); assert S5['games']['1']['sp'] == -7.5
     S6 = {'games': {'1': dict(h='Duke', a='UNC', t='2026-12-18T00:00:00Z', day='2026-12-17', l=72.5, od=-110, bk='FanDuel', h1=68, r='W', pl=1.0, cl=72.5)}}
     step(S6, R(withsp('complete', 16.5, half=(35, 33))), tip + timedelta(days=5)); assert S6['games']['1']['sp'] == 16.5 and S6['games']['1']['l'] == 72.5   # older plays get filled in
-    print('cbb_halves: all checks passed'); import cbb_halves_more; cbb_halves_more.test()
+    print('cbb_halves: all checks passed'); import cbb_halves_more; cbb_halves_more.test(); import cbb_novig; cbb_novig.test()
 
 
 if __name__ == '__main__':
@@ -200,7 +201,13 @@ if __name__ == '__main__':
         S.pop('err', None)
     except Exception as e:
         S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()
-    games = list({g['id']: g for g in games}.values()); wait = step(S, games, now)
+    games = list({g['id']: g for g in games}.values())
+    try:
+        import cbb_novig
+        fn = (S.get('fn') or {}).get('games') or {}
+        print('novig first-half prices on', cbb_novig.attach(sys.modules[__name__], games, lambda g: g['id'] in fn or best_under(g['mk']) or M.pick(sys.modules[__name__], 'mv', g['mk']), now), 'plays'); S.pop('err_nv', None)
+    except Exception as e: S['err_nv'] = f'{type(e).__name__}: {e}'[:160]; print('novig', S['err_nv'])
+    wait = step(S, games, now)
     try:
         w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'], 'first number', S['fn']['rec'])
         wait = min(x for x in (wait, w) if x) if wait or w else 0

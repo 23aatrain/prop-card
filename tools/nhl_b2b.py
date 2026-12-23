@@ -10,7 +10,8 @@ it lost against closing lines in 2025-26 and changed sign with small setting cha
 
 Prices: best under at his books only (nhl-data/shop.json, FanDuel/BetMGM/Caesars/Fanatics/Novig/Kalshi). The line keeps updating
 until puck drop (the last playable number counts, as in the backtest's close test); it locks once the game starts. DraftKings'
-opener (nhl-data/odds_now.json) is kept for reference. 1 unit each; units only, no dollars.
+opener (nhl-data/odds_now.json) is kept for reference, and its closing total and under price (ESPN's odds feed) are added once the game
+is graded (dk_close, dk_close_odds; Dec 22 2026, for the closing-line stats on the page). 1 unit each; units only, no dollars.
 
   python3 tools/nhl_b2b.py SCHEDULE.parquet nhl-data      (in nhl-grades.yml after nhl_shop.py)
   python3 tools/nhl_b2b.py --test
@@ -42,6 +43,22 @@ def grade(b, hs, as_):
     elif tot > b['line']: b['res'], b['pl'] = 'L', -1.0
     else: b['res'], b['pl'] = 'P', 0.0
     return b
+
+
+def add_closes(bets):
+    """DraftKings' closing total and under price for graded games that don't have one yet."""
+    import nhl_espn as E
+    from zoneinfo import ZoneInfo
+    boards = {}
+    for b in bets:
+        if not b.get('res') or 'dk_close' in b: continue
+        try:
+            d = datetime.fromisoformat(b['t']).astimezone(ZoneInfo('America/New_York')).strftime('%Y%m%d')
+            if d not in boards: boards[d] = E.board(d)
+            r = next((r for r in boards[d] if (r['home'], r['away']) == (b['h'], b['a'])), None)
+            o = E.parse_core(E.get(E.ODDS.format(r['eid']))) if r else None
+            if o and o.get('tot') is not None: b['dk_close'], b['dk_close_odds'] = o['tot'], o.get('under')
+        except Exception as e: print('no close for', b['gid'], repr(e)[:120])
 
 
 def run(sched_path, D, now=None):
@@ -77,6 +94,7 @@ def run(sched_path, D, now=None):
                      dk_open=o.get('tot_open'), dk_open_odds=o.get('under_open'))
         elif b is not None and not b.get('res') and str(x.game_state) in ('OFF', 'FINAL') and pd.notna(x.home_score):
             grade(b, int(x.home_score), int(x.away_score))
+    add_closes(log['bets'])
     log['bets'].sort(key=lambda b: b['t'])
     log['updated'] = datetime.now(timezone(timedelta(hours=-5))).strftime('%a %b %-d, %-I:%M %p ET')
     json.dump(log, open(os.path.join(D, 'b2b.json'), 'w'), indent=1)

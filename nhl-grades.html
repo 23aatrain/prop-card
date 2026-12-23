@@ -98,7 +98,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
 <script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="prob-chart.js"></script>
-</head><body><script src="team-pop.js"></script><script src="site-nav.js"></script><script src="paper-fold.js"></script>
+</head><body><script src="team-pop.js"></script><script src="site-nav.js"></script><script src="paper-fold.js"></script><script src="paper-stats.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow" id="eb">NHL · model grades</div>
 <h1 id="ptitle">NHL Team Grades</h1>
@@ -126,8 +126,7 @@ html[data-view=bets] #slate{padding-top:8px}
 <div class="mut" id="b2bnote" style="margin:6px 0 12px">When the home team played the day before, take the under. Backtest against DraftKings' totals: <b>2024-25</b> 121 bets +7.1%, <b>2025-26</b> 161 bets +16.0%, <b>2026-27</b> (to Dec 17) 40 bets +5.8% at the opener, and +6.6% / +15.5% / +9.3% at the close. Paper only, no alerts, 1 unit each. The price is the best under at your books and keeps updating until puck drop; it locks when the game starts.</div>
 <style>#b2bup .bk2{display:flex;gap:12px;align-items:flex-start;border:1px solid #c9d3e4;border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}#b2bup .bk2 b.p{font-size:18px;color:#6b7a99}#b2bup small{color:#6b7a99}</style>
 <div id="b2bup"></div>
-<div class="rec" id="b2brec"></div>
-<div class="scroll" style="max-height:420px"><table><thead><tr><th>Date</th><th>Bet</th><th class="r">Line</th><th>Result</th><th class="r">Units</th></tr></thead><tbody id="b2bl"></tbody></table></div></div>
+<div id="b2bstats"></div></div>
 </div></section>
 
 <section class="band" id="grades" style="padding-top:0"><div class="wrap">
@@ -272,9 +271,12 @@ function renderB2B(L){
  const tm=b=>new Date(b.t).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
  const up=B.filter(b=>!b.res&&new Date(b.t).getTime()>Date.now());
  $('b2bup').innerHTML=up.length?up.map(b=>`<div class="bk2"><b class="p">P</b><span>${dt(b)} ${tm(b)} · ${nm(b.a)} @ ${nm(b.h)}: <b>Under ${b.line}</b> ${odd(b.odds)}${b.bk?` at ${esc(b.bk)}`:''} · 1 unit<br><small>${esc(nm(b.h))} played the night before${b.both?` (so did ${nm(b.a)})`:''}${b.dk_open!=null?` · DraftKings opened ${b.dk_open} ${odd(b.dk_open_odds)}`:''}</small></span></div>`).join(''):'<p class="mut">No home back-to-back spots with a line at your books right now.</p>';
- const done=B.filter(b=>b.res),u=done.reduce((a,b)=>a+b.pl,0),c=k=>done.filter(b=>b.res===k).length;
- $('b2brec').innerHTML=[['Record',`${c('W')}-${c('L')}${c('P')?'-'+c('P'):''}`],['Units',(u>=0?'+':'')+u.toFixed(2)],['ROI',done.length?(100*u/done.length).toFixed(1)+'%':'–']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
- $('b2bl').innerHTML=[...B].filter(b=>b.res||new Date(b.t).getTime()<=Date.now()).reverse().map(b=>`<tr><td>${new Date(b.t).toLocaleDateString('en-US',{month:'short',day:'numeric'})}</td><td>${nm(b.a)} @ ${nm(b.h)}: <b>Under ${b.line}</b> ${odd(b.odds)}${b.bk?` <span class="mut">${esc(b.bk)}</span>`:''}</td><td class="r">${b.line}</td><td>${b.res?`${b.res} · ${b.score}`:'<span class="mut">in progress</span>'}</td><td class="r">${b.res?(b.pl>=0?'+':'')+b.pl.toFixed(2):''}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">No graded spots yet.</td></tr>';
+ // stats block like CBB's tracked totals (Dec 22 2026). NHL totals mostly move in price, so "beat the close" also counts the same number at a better price.
+ const imp=o=>o==null?null:o<0?-o/(100-o):100/(100+o);
+ $('b2bstats').innerHTML=paperStats(B.map(b=>{const c=b.res?b.dk_close??null:null,v=c==null?null:b.line-c,pc=imp(b.dk_close_odds);return{t:b.t,r:b.res||'',u:b.pl,clv:v,beat:v==null?undefined:v>0||(v===0&&pc!=null&&imp(b.odds)<pc-1e-9),
+  alt:{cl:c==null?null:paperGrade(c-b.final,b.dk_close_odds),op:b.res&&b.dk_open!=null?paperGrade(b.dk_open-b.final,b.dk_open_odds):null},g:[b.both?'both':'home'],live:new Date(b.t).getTime()<=Date.now(),
+  game:`${nm(b.a)} @ ${nm(b.h)}`,pick:`<b>Under ${b.line}</b> ${odd(b.odds)}${b.bk?` <span class="mut">${esc(b.bk)}</span>`:''}`,close:c==null?null:`${c}${b.dk_close_odds==null?'':' '+odd(b.dk_close_odds)}`,fin:b.res?`${b.final} <span class="mut">(${b.score})</span>`:null,op:b.dk_open==null?null:`${b.dk_open} ${odd(b.dk_open_odds)}`}}),
+  {main:'At your books',clv:'Avg CLV, goals',alt:[['cl','At DraftKings’ close','At close'],['op','At DraftKings’ opener','At opener']],groups:[['home','Only the home team on a back-to-back'],['both','Both teams on a back-to-back']],cols:[['Opener',b=>b.op]]});
 }
 function renderBets(B){
  const R=D.m.rules||[],G=D.m.grading,bn=D.m.books||[];

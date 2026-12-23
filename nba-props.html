@@ -46,7 +46,7 @@ dialog{max-width:640px;width:calc(100% - 28px);background:var(--card);color:var(
 dialog::backdrop{background:#000a}
 dialog button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer}
 </style>
-</head><body><script src="site-nav.js"></script>
+</head><body><script src="site-nav.js"></script><script src="paper-stats.js"></script>
 <div class="band"><div class="wrap">
   <div class="eyebrow">NBA · Player props · Paper test</div>
   <h1>NBA Props Board</h1>
@@ -114,7 +114,9 @@ function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');ret
   // record
   const rc=document.getElementById('rec');
   const g=L.filter(r=>r.result).reverse();
-  let h='';
+  // same stats block as CBB's tracked totals (Dec 22 2026); no closing prop lines in the free feed, so no CLV here
+  const FL=L.filter(r=>r.result!=='Void'&&r.start);
+  let h=FL.length?paperStats(FL.map(r=>({t:r.start,r:(r.result||'')[0]||'',u:+r.units,g:[r.side]})),{main:'At the posted price',groups:[['Over','Overs'],['Under','Unders']],tiles:[[String(L.filter(r=>r.result==='Void').length),'Void (didn\u2019t play)']],table:false}):'';
   if(S&&Object.keys(S.by_month).length){h+='<h3>By month</h3><div class="tw"><table><tr><th>Month</th><th class="n">Record</th><th class="n">Units</th><th class="n">Per play</th></tr>'+
     Object.entries(S.by_month).map(([m,r])=>`<tr><td>${m}</td><td class="n">${rcd(r)}</td><td class="n ${r.units>=0?'good':'bad'}">${u(r.units)}</td><td class="n">${r.roi}%</td></tr>`).join('')+'</table></div>'}
   const open=L.filter(r=>!r.result);

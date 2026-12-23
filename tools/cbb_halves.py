@@ -7,18 +7,21 @@ its own full-game total. At 0.48 or more the book has the first half priced too 
   Under 0.47 the Under loses; 0.475-0.48 is break-even. Tested and dropped: 1H spreads (the edge was only in the consensus line),
   halftime 2H lines after a big first half, 1H totals by pace, 1H spreads by favorite size, and the NBA basket idea (college teams
   always attack their own bench end in the second half, so nothing changes game to game).
+Closing number (Dec 22 2026, for CLV on Potential bets): 'cl' = the middle of the closing 1H totals at FanDuel, BetMGM, Caesars, Fanatics,
+DraftKings, bet365 and BetRivers, read from the finished game's board. None = no book had one.
 Only his books (FanDuel, BetMGM, Caesars, Fanatics) count; the last playable pregame number at the best of them is the paper bet.
 
   python3 tools/cbb_halves.py run STATE.json     one pass. Last output line = seconds to wait (0 = stop; the next hourly run picks it up)
   python3 tools/cbb_halves.py --test             offline checks
 """
-import sys, json, os, time, urllib.request
+import sys, json, os, statistics, time, urllib.request
 from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo('America/New_York')
 AN = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds={b}&division=D1&periods=event,firsthalf&date={d}'
 BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics'}
+CLOSERS = tuple(BOOKS) + ('68', '79', '71')          # + DraftKings, bet365, BetRivers: only for the closing number, never a bet
 SHARE, MAXP = .48, -130          # 1H total / full-game total at the same book; skip prices worse than -130
 
 now_utc = lambda: datetime.now(timezone.utc)
@@ -56,6 +59,12 @@ def best_under(mk):
     if not q: return None
     ok = [x for x in q if x['ok']] or q
     return max(ok, key=lambda x: (x['l'], -cost(x['od'])))
+
+
+def closing(mk):
+    """Middle of the books' last pregame first-half totals."""
+    v = [x[0] for x in (pre(mk, b, 'firsthalf', 'under') or pre(mk, b, 'firsthalf', 'over') for b in CLOSERS) if x and 40 <= x[0] <= 110]
+    return statistics.median(v) if v else None
 
 
 def pl(line, pts, odds):
@@ -110,6 +119,7 @@ def step(S, games, now):
             if q['ok']: x.update(l=q['l'], od=q['od'], bk=q['bk'], fg=q['fg'], sh=q['sh'])        # last playable pregame number
         elif x and 'l' not in x: del S['games'][i]                                                 # tipped with no playable number
         elif x and g.get('h1') is not None and 'r' not in x: x['h1'] = g['h1']; x['r'], x['pl'] = pl(x['l'], g['h1'], x['od'])
+        if x and 'r' in x and 'cl' not in x and g['status'] == 'complete': x['cl'] = closing(g['mk'])
     summary(S); S['updated'] = iso(now)
     soon = [g['t'] for g in games if g['status'] in ('scheduled', 'time-tbd') and g['t'] > now]
     nxt = min(soon, default=None)
@@ -145,6 +155,7 @@ def test():
     n = json.dumps(S); step(S, R(gm(st='complete', half=(35, 33))), tip + timedelta(hours=3)); assert json.dumps(S['games']) == json.dumps(json.loads(n)['games'])
     S2 = {}; step(S2, R(gm(od=-150)), tip - timedelta(minutes=60)); assert 'l' not in S2['games']['1']; step(S2, R(gm(st='in_progress')), tip); assert not S2['games']
     S3 = {}; step(S3, R(gm()), tip - timedelta(hours=5)); step(S3, R(gm(h1=70)), tip - timedelta(hours=1)); assert not S3['games']   # dropped below the cut before tip
+    assert x['cl'] == 72.5 and closing(R(two)[0]['mk']) == 73.25 and closing({}) is None                                  # live 60 is ignored
     print('cbb_halves: all checks passed')
 
 
@@ -152,11 +163,11 @@ if __name__ == '__main__':
     if sys.argv[1] == '--test': test(); sys.exit()
     path = sys.argv[2]; S = json.load(open(path)) if os.path.exists(path) else {}
     now = now_utc(); d0 = now.astimezone(ET).date()
-    open_days = {x['day'] for x in (S.get('games') or {}).values() if 'r' not in x and x.get('day')}
+    open_days = {x['day'] for x in (S.get('games') or {}).values() if ('r' not in x or 'cl' not in x) and x.get('day')}
     days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
     games = []
     try:
-        for d in days: games += read(get(AN.format(b=','.join(BOOKS), d=d.replace('-', ''))))
+        for d in days: games += read(get(AN.format(b=','.join(CLOSERS), d=d.replace('-', ''))))
         S.pop('err', None)
     except Exception as e:
         S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()

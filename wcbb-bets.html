@@ -8,17 +8,15 @@
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
 <script>window.goatcounter={no_onload:false};try{if(localStorage.getItem("skipgc"))window.goatcounter.no_onload=true}catch(e){}</script>
 <script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head><body><script src="site-nav.js"></script>
+</head><body><script src="site-nav.js"></script><script src="paper-stats.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow">Women's college basketball · paper test</div><h1>WCBB Potential Bets</h1>
 <p class="no-fold">Over/unders where the model is 2+ points off the opening total. <b>Paper only: these aren't bets yet.</b></p>
 <p class="mut no-fold" id="st">Loading…</p></div></header>
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Open picks</h2><div class="games" id="open"></div>
-<h2 style="margin-top:28px">Record</h2><div class="rec" id="rec"></div>
+<h2 style="margin-top:28px">Record</h2><div id="rec"></div>
 <p class="mut no-fold">1 unit each. Break-even at −110 is 52.4%. Review after about 100 graded picks.</p>
-<h2 style="margin-top:28px">Graded picks</h2>
-<div class="scroll" style="max-height:520px"><table><thead><tr><th>Date</th><th>Game</th><th>Pick</th><th class="r">Opener</th><th class="r">Close</th><th class="r">Final</th><th>At your books</th><th>At the opener</th></tr></thead><tbody id="log"></tbody></table></div>
 <h2 style="margin-top:28px">How it works</h2>
 <ul><li><b>The pick.</b> Pace, efficiency, 3-point and free-throw style, shooting luck, rest and recent totals predict where the opening total is off. It's the men's CBB totals model, refit on women's games.</li>
 <li><b>When it counts.</b> From early December, once both teams have played 8+ games and last night's results are in the model.</li>
@@ -34,21 +32,23 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({
 const U='https://raw.githubusercontent.com/23aatrain/prop-card/wcbb-paper-data/paper.json?t=';
 const MA=['Boston College','Boston University','Harvard','Holy Cross','Massachusetts','UMass','UMass Lowell','Merrimack','Northeastern','Stonehill'];
 const f=x=>x==null?'–':(+x).toFixed(1),od=o=>o==null?'':(o>0?'+':'−')+Math.abs(o),ou=s=>s==='over'?'Over':'Under';
-const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),day=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
 let LG={};const lg=t=>LG[t]?`<img class="lg" src="${E(LG[t])}" alt="" loading="lazy">`:'',nov=p=>MA.includes(p.hn)||MA.includes(p.an);
-const rec=r=>{r=r||{w:0,l:0,p:0,u:0};const n=r.w+r.l;return `${r.w}-${r.l}${r.p?'-'+r.p:''} <small style="font:400 14px Barlow,sans-serif;color:var(--mut)">${n?(100*r.w/n).toFixed(0)+'% · ':''}${r.u>=0?'+':'−'}${Math.abs(r.u).toFixed(1)}u</small>`};
 function card(p){const g=p.got,n=p.now,live=new Date(p.t)<=new Date(),lim=p.s==='over'?p.op+1:p.op-1;
  return `<div class="pk"><div class="hd"><span>${lg(p.a)}${E(p.an)} ${p.neu?'vs':'@'} ${lg(p.h)}${E(p.hn)}</span></div><div class="row">${live?'Started '+when(p.t):when(p.t)}${nov(p)?' · <b>Novig only</b>':''}</div>
  <div class="bet">${ou(p.s)} ${f(g?g.l:p.op)} <small>${g?`${od(g.od)} at ${E(g.bk)}`:'opener'}</small></div>
  <div class="row">Opened <b>${f(p.op)}</b> · Model <b>${f(p.m)}</b> · ${f(p.e)} points off</div>
  <div class="row">Counts at <b>${f(lim)}</b> or ${p.s==='over'?'lower':'higher'}${live?'':n?` · Best now: <b>${f(n.l)}</b> ${od(n.od)} at ${E(n.bk)}`:' · No playable number at your books right now'}</div></div>`}
-function draw(S){const P=Object.values(S.picks||{}),O=P.filter(p=>!p.r_op).sort((a,b)=>a.t<b.t?-1:1),G=P.filter(p=>p.r_op&&p.r_op!=='V').sort((a,b)=>a.t<b.t?1:-1),R=S.rec||{},n=S.n||{};
+function draw(S){const P=Object.values(S.picks||{}),O=P.filter(p=>!p.r_op).sort((a,b)=>a.t<b.t?-1:1),R=S.rec||{},n=S.n||{};
  const old=S.model&&(Date.now()-new Date(S.model))/36e5>30;
  $('st').innerHTML=S.updated?`Updated ${E(when(S.updated))}. ${n.lined||0} upcoming games have an opening total${n.wait?`; ${n.wait} of them wait until each team's earlier game is final`:''}.${S.err?.length?` <b class="down">Couldn't read: ${E(S.err.join(', '))}.</b>`:''}${old?' <b class="down">The model is over a day old.</b>':''}`:'The first check hasn’t run yet.';
  $('open').innerHTML=O.map(card).join('')||'<p class="mut no-fold">No open picks. They appear when an opening total is 2+ points off the model.</p>';
- $('rec').innerHTML=[['At your books',rec(R.got)],['At the opener',rec(R.op)],['At the close',rec(R.cl)],['Average line move our way',R.clv==null?'–':(R.clv>0?'+':'')+R.clv.toFixed(2)+' pts']].map(([a,b])=>`<div><span class="mut">${a}</span><b>${b}</b></div>`).join('');
- const w=r=>r?`<span class="${r}">${{W:'Won',L:'Lost',P:'Push'}[r]}</span>`:'<span class="mut">–</span>';
- $('log').innerHTML=G.map(p=>`<tr><td>${day(p.t)}</td><td>${E(p.an)} ${p.neu?'vs':'@'} ${E(p.hn)}</td><td><b>${ou(p.s)} ${f(p.got?p.got.l:p.op)}</b></td><td class="r">${f(p.op)}</td><td class="r">${f(p.cl)}</td><td class="r">${p.fin}</td><td>${p.got?w(p.r)+` <span class="mut">${E(p.got.bk)} ${od(p.got.od)}</span>`:'<span class="mut">No number</span>'}</td><td>${w(p.r_op)}</td></tr>`).join('')||'<tr><td colspan="8" class="mut">Nothing graded yet.</td></tr>'}
+ // same stats block as CBB's tracked totals (Dec 22 2026)
+ const s=p=>p.s==='over'?1:-1,alt=(r)=>r&&r!=='V'?{r,u:r==='W'?100/110:r==='L'?-1:0}:null;
+ $('rec').innerHTML=paperStats(P.map(p=>{const dn=p.r_op&&p.r_op!=='V';return{t:p.t,r:p.r||'',u:p.u,clv:dn&&p.got&&p.cl!=null?(p.cl-p.got.l)*s(p):null,alt:{cl:alt(p.r_cl),op:alt(p.r_op)},g:[p.s],live:new Date(p.t)<=new Date(),skip:p.r_op==='V'?'Void':dn&&!p.r?'No number':'',
+  game:`${E(p.an)} ${p.neu?'vs':'@'} ${E(p.hn)}`,pick:`<b>${ou(p.s)} ${f(p.got?p.got.l:p.op)}</b> <span class="mut">${p.got?`${od(p.got.od)} ${E(p.got.bk)}`:'opener'}</span>`,close:p.cl==null?null:f(p.cl),fin:p.fin,m:p.m,e:p.e,op:p.op}}),
+  {main:'At your books',alt:[['cl','Vs the close','Vs close'],['op','At the opener','At opener']],groups:[['over','Overs'],['under','Unders']],tiles:R.clv==null?[]:[[(R.clv>0?'+':'')+R.clv.toFixed(2),'Avg move, opener to close']],cols:[['Model',b=>f(b.m)],['Edge',b=>f(b.e)],['Opener',b=>f(b.op)]]});
+}
 async function load(){try{const r=await fetch(U+Date.now(),{cache:'no-store'});if(r.status===404)return draw({});if(!r.ok)throw r.status;draw(await r.json())}catch(e){if($('st').textContent==='Loading…')$('st').textContent='Couldn’t load the picks. Refresh to try again.'}}
 fetch('wcbb-data/grades.json?'+Date.now()).then(r=>r.json()).then(d=>d.g.forEach(t=>LG[t.t]=t.lg)).catch(()=>0).finally(load);setInterval(load,12e4);
 </script></body></html>

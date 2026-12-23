@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/wcbb/build.py', 'tools/wcbb/coef.json', 'tools/wcbb/backtest.json', '.github/workflows/wcbb-grades.yml']
+    paths: ['tools/wcbb/build.py', 'tools/player_grades.py', 'tools/wcbb/coef.json', 'tools/wcbb/backtest.json', '.github/workflows/wcbb-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -33,6 +33,7 @@ jobs:
           curl -sfL -o /tmp/w/sch0.parquet "$B/schedules/parquet/wbb_schedule_$((S-1)).parquet"
           curl -sfL -o /tmp/w/pb.parquet   "$B/player_box/parquet/player_box_${S}.parquet"
           python3 tools/wcbb/build.py /tmp/w wcbb-data
+          python3 tools/player_grades.py --test && python3 tools/player_grades.py wcbb /tmp/w/pb.parquet wcbb-data/player_grades.json || echo "Player grades not updated"
       - name: Commit
         run: |
           git config user.name "wcbb-grades-bot"; git config user.email "actions@users.noreply.github.com"

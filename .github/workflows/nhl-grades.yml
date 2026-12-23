@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nhl_model.py', 'tools/nhl_build.py', 'tools/nhl_sim.py', 'tools/nhl_inj.py', 'tools/nhl_espn.py', 'tools/nhl_shop.py', 'tools/nhl_grade_rules.py', 'tools/nhl_b2b.py', '.github/workflows/nhl-grades.yml']
+    paths: ['tools/nhl_model.py', 'tools/nhl_build.py', 'tools/player_grades.py', 'tools/nhl_sim.py', 'tools/nhl_inj.py', 'tools/nhl_espn.py', 'tools/nhl_shop.py', 'tools/nhl_grade_rules.py', 'tools/nhl_b2b.py', '.github/workflows/nhl-grades.yml']
 permissions:
   contents: write
 concurrency:
@@ -47,6 +47,7 @@ jobs:
           # which bet types earn a grade, once the past lines are in (nhl-odds-history.yml)
           if ls nhl-data/lines/hist_*.csv >/dev/null 2>&1 && [ ! -f nhl-data/rules.json ]; then python3 tools/nhl_grade_rules.py nhl-data || echo "Grading check failed"; fi
           python3 tools/nhl_build.py /tmp/nhl $S nhl-data $INJ
+          python3 tools/player_grades.py --test && python3 tools/player_grades.py nhl /tmp/nhl/skater_box_$S.parquet /tmp/nhl/goalie_box_$S.parquet /tmp/nhl/nhl_schedule_$S.parquet nhl-data/player_grades.json || echo "Player grades not updated"
           python3 tools/nhl_sim.py nhl-data 20000
       - name: Commit
         run: |

@@ -162,6 +162,33 @@
       "source": "https://thereportoh.com/miami-redhawks-football-transfer-portal-news/",
       "first_seen": "2026-12-01T12:00:00Z",
       "note": "listed entering portal / no longer on roster (The Report, Dec 1); no explicit bowl ruling"
+    },
+    {
+      "team": "UTSA",
+      "player": "Will Henderson III",
+      "pos": "RB",
+      "reason": "plans to enter transfer portal",
+      "source": "https://heavy.com/sports/college-football/baylor-will-henderson-utsa-transfer-portal-jeff-traylor/",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "On3 reported Dec 19 he plans to enter the portal; interim coach Loepp (Express-News Dec 20): portal players can play 'as long as they want to'; no word on his Armed Forces Bowl status"
+    },
+    {
+      "team": "UTSA",
+      "player": "A'Marion Peterson",
+      "pos": "RB",
+      "reason": "plans to enter transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/utsa-anticipates-near-full-roster-231648968.html",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "portal news Dec 17 (tracker); Express-News Dec 20 and SB Nation Dec 22: headed to portal, may still play; no bowl ruling"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Bryce Yates",
+      "pos": "WR",
+      "reason": "plans to enter transfer portal",
+      "source": "https://heavy.com/sports/college-football/pitt-bryce-yates-transfer-portal-former-quarterback/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "rep told On3's Pete Nakos Dec 20 he plans to enter the portal; no word on the Fenway Bowl"
     }
   ],
   "absences": [
@@ -2209,6 +2236,15 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
       "first_seen": "2026-12-22T21:30:00Z",
       "note": "Athlon final injury report Dec 22; no earlier dated report found"
+    },
+    {
+      "team": "Air Force",
+      "player": "Kemper Hodges",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-armed-forces-bowl-preview-184813043.html",
+      "first_seen": "2026-11-20T12:00:00Z",
+      "out_since": "2026-11-20",
+      "note": "lower-body injury, on crutches Nov 20 vs UTEP, missed regular-season finale; SB Nation preview Dec 22 says he will miss the Armed Forces Bowl"
     }
   ]
 }

@@ -9,6 +9,9 @@ its own full-game total. At 0.48 or more the book has the first half priced too 
   always attack their own bench end in the second half, so nothing changes game to game).
 Closing number (Dec 22 2026, for CLV on Potential bets): 'cl' = the middle of the closing 1H totals at FanDuel, BetMGM, Caesars, Fanatics,
 DraftKings, bet365 and BetRivers, read from the finished game's board. None = no book had one.
+Full-game spread (Dec 23 2026, for the records by spread size on Potential bets): 'sp' = the home team's last pregame full-game spread at the
+paper bet's book, else the middle of the books. Tracking only: by game, spreads under 7 went 194-132, 7-14.5 165-148, 15+ 339-281
+(tools/research/cbb_1h_by_spread.py), and a gap that big comes up by luck about 9% of the time, so no game is cut for it.
 Only his books (FanDuel, BetMGM, Caesars, Fanatics) count; the last playable pregame number at the best of them is the paper bet.
 
   python3 tools/cbb_halves.py run STATE.json     one pass. Last output line = seconds to wait (0 = stop; the next hourly run picks it up)
@@ -43,6 +46,15 @@ def pre(mk, b, p, side):
     for m in (((mk or {}).get(b) or {}).get(p) or {}).get('total') or []:
         if not m.get('is_live') and m.get('side') == side and m.get('value') is not None and m.get('odds'): return float(m['value']), int(m['odds'])
     return None
+
+
+def spread(mk, book=None):
+    """Home team's pregame full-game spread at the named book, else the middle of the books. None = no line."""
+    v = {}
+    for b in CLOSERS:
+        for m in (((mk or {}).get(b) or {}).get('event') or {}).get('spread') or []:
+            if not m.get('is_live') and m.get('side') == 'home' and m.get('value') is not None: v[BOOKS.get(b, b)] = float(m['value']); break
+    return v[book] if book in v else statistics.median_low(v.values()) if v else None
 
 
 def cost(o): return -o / (100 - o) if o < 0 else 100 / (100 + o)
@@ -122,10 +134,13 @@ def step(S, games, now):
             q = best_under(g['mk'])
             if not q: S['games'].pop(i, None); continue                                           # fell below the cut before tip (the backtest used closing lines)
             x = S['games'].setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=iso(g['t']), day=g['t'].astimezone(ET).date().isoformat(), now=q)
+            sp = spread(g['mk'], q['bk'])
+            if sp is not None: x['sp'] = sp
             if q['ok']: x.update(l=q['l'], od=q['od'], bk=q['bk'], fg=q['fg'], sh=q['sh'])        # last playable pregame number
         elif x and 'l' not in x: del S['games'][i]                                                 # tipped with no playable number
         elif x and g.get('h1') is not None and 'r' not in x: x['h1'] = g['h1']; x['r'], x['pl'] = pl(x['l'], g['h1'], x['od'])
         if x and 'r' in x and 'cl' not in x and g['status'] == 'complete': x['cl'] = closing(g['mk'])
+        if x and 'r' in x and 'sp' not in x and g['status'] == 'complete': x['sp'] = spread(g['mk'], x.get('bk'))       # plays from before Dec 23 2026
     summary(S); S['updated'] = iso(now)
     soon = [g['t'] for g in games if g['status'] in ('scheduled', 'time-tbd') and g['t'] > now]
     nxt = min(soon, default=None)
@@ -162,6 +177,12 @@ def test():
     S2 = {}; step(S2, R(gm(od=-150)), tip - timedelta(minutes=60)); assert 'l' not in S2['games']['1']; step(S2, R(gm(st='in_progress')), tip); assert not S2['games']
     S3 = {}; step(S3, R(gm()), tip - timedelta(hours=5)); step(S3, R(gm(h1=70)), tip - timedelta(hours=1)); assert not S3['games']   # dropped below the cut before tip
     assert x['cl'] == 72.5 and closing(R(two)[0]['mk']) == 73.25 and closing({}) is None                                  # live 60 is ignored
+    sm = lambda b, v, live=False: {b: {'event': {'spread': [dict(side='home', value=v, is_live=live), dict(side='away', value=-v, is_live=live)]}}}
+    assert spread(sm('69', -7.5) | sm('75', -6.5), 'BetMGM') == -6.5 and spread(sm('69', -7.5) | sm('75', -6.5), 'Caesars') == -7.5 and spread(sm('69', 3, True)) is None and spread({}) is None
+    withsp = lambda st, v, **k: (lambda g: (g['markets']['69']['event'].update(sm('69', v)['69']['event']), g)[1])(gm(st=st, **k))
+    S5 = {}; step(S5, R(withsp('scheduled', -7.5)), tip - timedelta(minutes=30)); assert S5['games']['1']['sp'] == -7.5
+    S6 = {'games': {'1': dict(h='Duke', a='UNC', t='2026-12-18T00:00:00Z', day='2026-12-17', l=72.5, od=-110, bk='FanDuel', h1=68, r='W', pl=1.0, cl=72.5)}}
+    step(S6, R(withsp('complete', 16.5, half=(35, 33))), tip + timedelta(days=5)); assert S6['games']['1']['sp'] == 16.5 and S6['games']['1']['l'] == 72.5   # older plays get filled in
     print('cbb_halves: all checks passed')
 
 
@@ -169,7 +190,7 @@ if __name__ == '__main__':
     if sys.argv[1] == '--test': test(); sys.exit()
     path = sys.argv[2]; S = json.load(open(path)) if os.path.exists(path) else {}
     now = now_utc(); d0 = now.astimezone(ET).date()
-    open_days = {x['day'] for x in (S.get('games') or {}).values() if ('r' not in x or 'cl' not in x) and x.get('day')}
+    open_days = {x['day'] for x in (S.get('games') or {}).values() if ('r' not in x or 'cl' not in x or 'sp' not in x) and x.get('day')}
     days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
     games = []
     try:

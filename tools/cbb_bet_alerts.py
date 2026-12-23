@@ -351,6 +351,8 @@ def main(sp, op):
     if not ML:
         try: totals_alerts(state, now, hook, today, None, None)
         except Exception as e: print('totals check failed', repr(e))
+        try: spread_v2_watch(state, now, None)
+        except Exception as e: print('spread v2 check failed', repr(e))
         state['updated'] = now.isoformat()
         json.dump(state, open(op, 'w')); print('no upcoming model lines'); return
     games, picks, sl_status = fetch_picks(now)
@@ -492,6 +494,8 @@ def main(sp, op):
             sent += 1
     try: totals_alerts(state, now, hook, today, board, fetch_picks.tot)
     except Exception as e: print('totals check failed', repr(e))
+    try: spread_v2_watch(state, now, board)
+    except Exception as e: print('spread v2 check failed', repr(e))
     state['updated'] = now.isoformat()
     json.dump(state, open(op, 'w'))
     print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
@@ -595,6 +599,72 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
             sent += 1
     state['totals_v2'] = dict(games=len(rows), with_opener=opened, picks=found, not_bettable=moved)   # last check, to see that it runs
     print(f'totals v2: {len(rows)} upcoming games; {opened} with an opener; {found} picks; {moved} not at a bettable number; {sent} alerts sent')
+
+
+def spread_v2_watch(state, now, board):
+    """Spread model v2, PAPER ONLY and silent (Aidan, Dec 23 2026: "look to improve the spread bets and track it like you do for model V2").
+    Records a pick the first time one of his books or Novig has the opener's number or better at a price better than -115, the same
+    bettable-only rule as totals v2, for tools/spreads/paper.py to log and grade. No Discord message, and real bets don't change."""
+    v = '?t=' + str(int(time.time()) // 60)
+    MS = get(RAW + 'cbb-data/model_spreads.json' + v); C = get(RAW + 'tools/spreads/v2_coef.json' + v)
+    state.setdefault('spread_v2', [])
+    state['spread_v2'] = [a for a in state['spread_v2'] if a.get('day', '') >= (now - timedelta(days=21)).strftime('%Y-%m-%d')]
+    have = {a['key'] for a in state['spread_v2']}
+    rows = [m for m in MS.get('games') or [] if m.get('ok') and m.get('start') and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now]
+    if board is None:
+        board = {}
+        for d in (0, 1, 2):
+            try:
+                for g in get(AN_LINES.format((now.astimezone(ET) + timedelta(days=d)).strftime('%Y%m%d'))).get('games') or []: board[g['id']] = g
+            except Exception as e: print('AN lines failed', e)
+    opened = found = moved = new = 0; NL = None
+    for m in rows:
+        g = None; flip = False
+        for x in board.values():
+            T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
+            if not h or not a: continue
+            if team_is(h, m['home']) and team_is(a, m['away']): g = x; break
+            if team_is(h, m['away']) and team_is(a, m['home']): g = x; flip = True; break
+        if not g or g.get('status') not in (None, 'scheduled'): continue
+        if g.get('start_time') and g['start_time'] <= now.strftime('%Y-%m-%dT%H:%M:%S'): continue
+        o30, cons = spread(g, 30), spread(g, 15)
+        if not o30: continue
+        opened += 1; opn = -o30[0] if flip else o30[0]        # our home team's opening line
+        cur = None if not cons else (-cons[0] if flip else cons[0])
+        if cur is not None and abs(cur - opn) > 12: continue   # a feed error, not a line move
+        pr = v2_spread_pred(C, m['v2'], opn)
+        if abs(pr) < float(MS.get('edge') or 1): continue
+        found += 1; key = f"{m['date']}|{m['away']}|{m['home']}"
+        if key in have: continue
+        side_home = pr > 0; op_s = opn if side_home else -opn; cur_s = None if cur is None else (cur if side_home else -cur)
+        an_side = 'home' if side_home != flip else 'away'
+        T = {t['id']: t for t in g['teams']}; team = T[g['home_team_id'] if an_side == 'home' else g['away_team_id']]
+        ma = is_ma(m['home'], m['away']) or ma_game(g)         # Massachusetts team: Novig only
+        offs = [] if ma else [dict(book=nm, line=s[0], odds=s[1]) for b, nm in BOOKS.items() if nm != 'Fanatics' for s in [spread(g, b, an_side)] if s and s[1] is not None and -200 <= s[1] <= 200]
+        offs = [o for i, o in enumerate(offs) if o['book'] not in {z['book'] for z in offs[:i]}]
+        n_all = len(offs)
+        try:
+            if NL is None: j = get(f'{NOVIG}/events/league-list?league=NCAAB'); NL = j if isinstance(j, list) else (j.get('events') or [])
+            top = max((o['line'] for o in offs), default=op_s)
+            offs += sorted((o for o in novig_offers(NL, g, team) if -135 <= o['odds'] <= 135 and abs(o['line'] - top) <= 1.5), key=lambda o: (abs(o['line'] - top), -o['odds']))[:1]
+        except Exception as e: print('novig spreads failed', e)
+        offs.sort(key=lambda o: (-o['line'], -o['odds']))
+        reach = [o for o in offs if o['line'] >= op_s - 1e-9 and implied(o['odds']) < implied(-115) - 1e-12]
+        stale = not ma and len(reach) == 1 and n_all >= 3 and not (cur_s is not None and cur_s >= op_s - 0.5 - 1e-9)   # one book behind the rest is usually an old feed
+        if not reach or stale: moved += 1; continue
+        b = reach[0]
+        state['spread_v2'].append(dict(key=key, day=now.astimezone(ET).strftime('%Y-%m-%d'), at=now.isoformat(), date=m['date'], start=m['start'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
+                                       an_id=g['id'], an_side=an_side, side=m['home'] if side_home else m['away'], line=b['line'], odds=b['odds'], book=b['book'], open_line=op_s, consensus=cur_s,
+                                       model_line=round(op_s - abs(pr), 1), edge=round(abs(pr), 2)))
+        have.add(key); new += 1
+    state['spread_v2_check'] = dict(games=len(rows), with_opener=opened, picks=found, not_bettable=moved)
+    print(f'spread v2 (paper): {len(rows)} eligible games; {opened} with an opener; {found} picks; {moved} not at a bettable number; {new} new')
+
+
+def v2_spread_pred(C, m, opn):
+    """Points the home side is expected to gain by the close (same as predict() in tools/spreads/model.py)."""
+    x = [m['p_' + k] + opn for k in ('mkt', 'luck', 'pts', 'fast')] + [-opn] + [m[k] for k in C['features'][5:]]
+    return C['intercept'] + sum(c * (a - mu) / sd for c, a, mu, sd in zip(C['coef'], x, C['mu'], C['sd']))
 
 
 CARD_FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSnaoP-WppcKUHqd9AJiQ1DCLYUNVw2NBR4HBTYd1rXyYvJIfcDmagjsgQKlfhMN/pub?gid=0&single=true&output=csv'

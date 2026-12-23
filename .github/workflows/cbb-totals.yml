@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/totals/**', '.github/workflows/cbb-totals.yml']
+    paths: ['tools/totals/**', 'tools/spreads/**', '.github/workflows/cbb-totals.yml']
 permissions:
   contents: write
 concurrency:
@@ -31,16 +31,21 @@ jobs:
           FROM_SEASON=2027 python3 tools/totals/fetch.py
           python3 tools/totals/merge.py /tmp/hist out /tmp/data
           TOTALS_OUT=cbb-data/model_totals.json python3 tools/totals/model.py /tmp/data /tmp/games.json
+      - name: Spread model v2, paper only (Aidan, Dec 23 2026)
+        run: python3 tools/spreads/model.py /tmp/data /tmp/games.json cbb-data/model_spreads.json || echo 'spread v2 model failed'
       - name: Log and grade the total bets (results and CLV)
         run: |
           curl -sfL "https://raw.githubusercontent.com/${{ github.repository }}/cbb-alerts-data/state.json?t=$(date +%s)" -o /tmp/state.json || echo '{}' > /tmp/state.json
           python3 tools/totals/log.py /tmp/state.json /tmp/data cbb-data/totals_log.json
       - name: Paper totals (paper only, not bets; Aidan, Dec 10 2026; only picks he could have bet, Dec 18 2026)
         run: python3 tools/totals/paper.py cbb-data/model_totals.json /tmp/data cbb-data/paper_totals.json /tmp/state.json || echo 'paper totals failed'   # bettable picks only: the v2 Discord alerts (Dec 18 2026)
+      - name: Paper spreads from spread model v2 (only picks he could have bet)
+        run: python3 tools/spreads/paper.py /tmp/state.json /tmp/data cbb-data/model_spreads.json cbb-data/paper_spreads.json || echo 'paper spreads failed'
       - name: Commit
         run: |
           git config user.name "cbb-totals-bot"; git config user.email "actions@users.noreply.github.com"
           git add cbb-data/model_totals.json cbb-data/totals_log.json cbb-data/paper_totals.json
+          for f in cbb-data/model_spreads.json cbb-data/paper_spreads.json; do [ -f $f ] && git add $f; done
           git diff --cached --quiet && exit 0
           git commit -qm "CBB model totals $(date -u +%FT%RZ)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

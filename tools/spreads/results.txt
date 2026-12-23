@@ -1,0 +1,17 @@
+Spread model v2 blind test, Dec 23 2026 (fit on one season, graded on the other; opener = Action Network book 30)
+edge 0.5+  both {'at_open': {'w': 1854, 'l': 1522, 'p': 11, 'pct': 54.9}, 'vs_close': {'w': 1721, 'l': 1632, 'p': 34, 'pct': 51.3}, 'clv_avg': 0.94, 'clv_beat': 2155, 'clv_against': 540, 'n': 3387}
+    2024-25 {'at_open': {'w': 1047, 'l': 835, 'p': 8, 'pct': 55.6}, 'vs_close': {'w': 976, 'l': 887, 'p': 27, 'pct': 52.4}, 'clv_avg': 0.82, 'clv_beat': 1168, 'clv_against': 366, 'n': 1890}
+    2025-26 {'at_open': {'w': 807, 'l': 687, 'p': 3, 'pct': 54.0}, 'vs_close': {'w': 745, 'l': 745, 'p': 7, 'pct': 50.0}, 'clv_avg': 1.1, 'clv_beat': 987, 'clv_against': 174, 'n': 1497}
+edge 0.75+  both {'at_open': {'w': 996, 'l': 781, 'p': 7, 'pct': 56.0}, 'vs_close': {'w': 897, 'l': 873, 'p': 14, 'pct': 50.7}, 'clv_avg': 1.24, 'clv_beat': 1244, 'clv_against': 230, 'n': 1784}
+    2024-25 {'at_open': {'w': 588, 'l': 459, 'p': 5, 'pct': 56.2}, 'vs_close': {'w': 541, 'l': 500, 'p': 11, 'pct': 52.0}, 'clv_avg': 1.05, 'clv_beat': 699, 'clv_against': 170, 'n': 1052}
+    2025-26 {'at_open': {'w': 408, 'l': 322, 'p': 2, 'pct': 55.9}, 'vs_close': {'w': 356, 'l': 373, 'p': 3, 'pct': 48.8}, 'clv_avg': 1.52, 'clv_beat': 545, 'clv_against': 60, 'n': 732}
+edge 1.0+  both {'at_open': {'w': 491, 'l': 345, 'p': 3, 'pct': 58.7}, 'vs_close': {'w': 440, 'l': 393, 'p': 6, 'pct': 52.8}, 'clv_avg': 1.58, 'clv_beat': 643, 'clv_against': 93, 'n': 839}
+    2024-25 {'at_open': {'w': 304, 'l': 224, 'p': 3, 'pct': 57.6}, 'vs_close': {'w': 278, 'l': 248, 'p': 5, 'pct': 52.9}, 'clv_avg': 1.33, 'clv_beat': 390, 'clv_against': 78, 'n': 531}
+    2025-26 {'at_open': {'w': 187, 'l': 121, 'p': 0, 'pct': 60.7}, 'vs_close': {'w': 162, 'l': 145, 'p': 1, 'pct': 52.8}, 'clv_avg': 2.02, 'clv_beat': 253, 'clv_against': 15, 'n': 308}
+edge 1.25+  both {'at_open': {'w': 239, 'l': 165, 'p': 1, 'pct': 59.2}, 'vs_close': {'w': 210, 'l': 193, 'p': 2, 'pct': 52.1}, 'clv_avg': 1.94, 'clv_beat': 327, 'clv_against': 41, 'n': 405}
+    2024-25 {'at_open': {'w': 142, 'l': 113, 'p': 1, 'pct': 55.7}, 'vs_close': {'w': 128, 'l': 126, 'p': 2, 'pct': 50.4}, 'clv_avg': 1.63, 'clv_beat': 202, 'clv_against': 32, 'n': 256}
+    2025-26 {'at_open': {'w': 97, 'l': 52, 'p': 0, 'pct': 65.1}, 'vs_close': {'w': 82, 'l': 67, 'p': 0, 'pct': 55.0}, 'clv_avg': 2.46, 'clv_beat': 125, 'clv_against': 9, 'n': 149}
+edge 1.5+  both {'at_open': {'w': 116, 'l': 64, 'p': 0, 'pct': 64.4}, 'vs_close': {'w': 103, 'l': 76, 'p': 1, 'pct': 57.5}, 'clv_avg': 2.54, 'clv_beat': 154, 'clv_against': 16, 'n': 180}
+    2024-25 {'at_open': {'w': 67, 'l': 49, 'p': 0, 'pct': 57.8}, 'vs_close': {'w': 61, 'l': 54, 'p': 1, 'pct': 53.0}, 'clv_avg': 2.02, 'clv_beat': 94, 'clv_against': 14, 'n': 116}
+    2025-26 {'at_open': {'w': 49, 'l': 15, 'p': 0, 'pct': 76.6}, 'vs_close': {'w': 42, 'l': 22, 'p': 0, 'pct': 65.6}, 'clv_avg': 3.48, 'clv_beat': 60, 'clv_against': 2, 'n': 64}
+November 2026, 3+ games (never fit on, outside the December rule) {'at_open': {'w': 137, 'l': 98, 'p': 1, 'pct': 58.3}, 'vs_close': {'w': 127, 'l': 108, 'p': 1, 'pct': 54.0}, 'clv_avg': 1.41, 'clv_beat': 163, 'clv_against': 28, 'n': 236}

@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 10:23 PM ET",
+"updated": "Tue Dec 22, 10:51 PM ET",
 "date": "2026-12-22",
 "games": [
 {
@@ -318,7 +318,7 @@
 "home": "Golden State Warriors",
 "start": "2026-12-23T03:30:00.000Z",
 "tip_et": "Tue Dec 22, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Caleb Martin",

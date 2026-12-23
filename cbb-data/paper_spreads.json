@@ -1,1 +1,35 @@
-{"edge":1.0,"season_check":null,"bets":[],"record":{}}
+{
+"edge": 1.0,
+"season_check": {
+"games": 822,
+"through": "2026-12-22",
+"at_open": {
+"w": 72,
+"l": 66,
+"p": 0,
+"pct": 52.2
+},
+"vs_close": {
+"w": 62,
+"l": 76,
+"p": 0,
+"pct": 44.9
+},
+"clv_avg": 1.21,
+"clv_beat": 97,
+"clv_against": 18,
+"n": 138
+},
+"bets": [],
+"record": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"open": 0,
+"close_w": 0,
+"close_l": 0,
+"clv_avg": null
+},
+"updated": "2026-12-23T23:34:55.462185+00:00"
+}

@@ -1,0 +1,118 @@
+{
+"updated": "2026-12-23T23:34:54.406304+00:00",
+"edge": 1.0,
+"season_check": {
+"games": 822,
+"through": "2026-12-22",
+"at_open": {
+"w": 72,
+"l": 66,
+"p": 0,
+"pct": 52.2
+},
+"vs_close": {
+"w": 62,
+"l": 76,
+"p": 0,
+"pct": 44.9
+},
+"clv_avg": 1.21,
+"clv_beat": 97,
+"clv_against": 18,
+"n": 138
+},
+"games": [
+{
+"date": "2026-12-23",
+"start": "2026-12-24T00:00Z",
+"home": "Marshall",
+"away": "WVU Tech",
+"neutral": false,
+"ok": false,
+"v2": {
+"p_mkt": 12.3093,
+"p_pts": 24.9529,
+"p_luck": 22.3969,
+"p_fast": 21.4967,
+"site": 1.0,
+"ats3": 2.5,
+"ats10": 2.5714,
+"last": 1.1014,
+"lk": 4.9335,
+"rest": -6.0,
+"g7": 2.0,
+"away_run": 0.0,
+"gp": 1.0
+}
+},
+{
+"date": "2026-12-23",
+"start": "2026-12-24T00:00Z",
+"home": "Dayton",
+"away": "SE Louisiana",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mkt": 17.1789,
+"p_pts": 12.0592,
+"p_luck": 10.5719,
+"p_fast": 12.6229,
+"site": 1.0,
+"ats3": 2.6667,
+"ats10": -0.5714,
+"last": 2.2159,
+"lk": -1.2488,
+"rest": 2.0,
+"g7": -1.0,
+"away_run": -3.0,
+"gp": 13.0
+}
+},
+{
+"date": "2026-12-23",
+"start": "2026-12-24T01:00Z",
+"home": "Seton Hall",
+"away": "St. John's",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mkt": -7.6894,
+"p_pts": -0.5115,
+"p_luck": -3.48,
+"p_fast": 3.9139,
+"site": 1.0,
+"ats3": 8.1667,
+"ats10": 2.6786,
+"last": 0.5922,
+"lk": 11.823,
+"rest": 0.0,
+"g7": 0.0,
+"away_run": 1.0,
+"gp": 13.0
+}
+},
+{
+"date": "2026-12-23",
+"start": "2026-12-24T01:00Z",
+"home": "Arizona State",
+"away": "Idaho",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mkt": 19.0191,
+"p_pts": 13.1805,
+"p_luck": 11.6401,
+"p_fast": 10.1316,
+"site": 1.0,
+"ats3": -6.6667,
+"ats10": -3.011,
+"last": -1.2135,
+"lk": -0.6885,
+"rest": -2.0,
+"g7": 0.0,
+"away_run": 0.0,
+"gp": 12.0
+}
+}
+]
+}

@@ -207,6 +207,15 @@
       "source": "https://heavy.com/sports/college-football/tulane-kadin-semonza-transfer-portal-quarterback/",
       "first_seen": "2026-12-03T12:00:00Z",
       "note": "247Sports (Chris Hummer) reported Dec 3 he plans to enter the portal; ABQ Journal Dec 19: Will Hall left the door open (case-by-case), no word on the New Mexico Bowl"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Jelani Thurman",
+      "pos": "TE",
+      "reason": "declared for NFL draft",
+      "source": "https://www.cbssports.com/fantasy/football/news/jelani-thurman-declares-for-2027-nfl-draft/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "declared Dec 22 (per On3's Greg Barnes); no word on the Duke's Mayo Bowl; also has an arm injury and missed UNC's last game"
     }
   ],
   "absences": [
@@ -2263,6 +2272,14 @@
       "first_seen": "2026-11-20T12:00:00Z",
       "out_since": "2026-11-20",
       "note": "lower-body injury, on crutches Nov 20 vs UTEP, missed regular-season finale; SB Nation preview Dec 22 says he will miss the Armed Forces Bowl"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Peyton Bowen",
+      "reason": "draft opt-out",
+      "source": "https://sports.yahoo.com/nfl/articles/oklahoma-safety-peyton-bowen-declares-221653851.html",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "safety; declared for the NFL draft Dec 22 (first reported by ESPN's Pete Thamel Tuesday afternoon, no exact time) and will not play in the Citrus Bowl vs Wisconsin"
     }
   ]
 }

@@ -18,7 +18,8 @@ VIDEO GAME STARTING POINT (Aidan, Dec 22 2026: "Since we have access to each spo
   NHL later GmSc from 20/35/50% .63/.72/.72 -> .76/.77/.75, later margins .26 -> .31. In-season rating changes aren't used: they follow the
   same box scores (2K now vs GmSc: r = .95). Goalies (25) are too few to test. No college basketball game exists (EA's is due in 2028).
 LAST SEASON STARTING POINT, college (Aidan, Dec 22 2026: "Ok" to testing it): returning players and transfers start from what last season's value
-  predicts; newcomers from the newcomers' average. LAST_MIN minutes. Blind on 2024-25, 2025-26 and 2026-27, better in every season:
+  predicts; a player who missed last season uses the one before;
+  newcomers start from the newcomers' average. LAST_MIN minutes. Blind on 2024-25, 2025-26 and 2026-27, better in every season:
   later per-40 GmSc after ~4 / 9 / 17 games: CBB .57/.61/.60 -> .66/.65/.62, WCBB .67/.71/.74 -> .76/.75/.76 (transfers CBB early .54 -> .65);
   later margins early CBB .47 -> .56, WCBB .66 -> .73. Freshmen don't change. NBA: last season worked about as well as 2K and adding it to 2K didn't help.
 Grade = 50 + 10 x standard deviations from the average listed player (NHL: forwards, defensemen and goalies each against their own).
@@ -27,7 +28,7 @@ Blind test, 2023-24 to Dec 22 2026 (rate on earlier games, predict later ones; r
   later game margins from who played: NBA .345 -> .400, CBB .452 -> .540, WCBB .649 -> .701, NHL .194 -> .23
   next season for players who changed teams (per-40, opponent-adjusted): NBA .62 -> .70, CBB .37 -> .59, WCBB .56 -> .74
 
-usage: python3 tools/player_grades.py nba|cbb|wcbb PLAYER_BOX.parquet OUT.json [LAST_SEASON_PLAYER_BOX.parquet, college]
+usage: python3 tools/player_grades.py nba|cbb|wcbb PLAYER_BOX.parquet OUT.json [LAST_SEASON.parquet SEASON_BEFORE.parquet, college]
        python3 tools/player_grades.py nhl SKATER_BOX.parquet GOALIE_BOX.parquet SCHEDULE.parquet OUT.json   |  --test
        python3 tools/player_grades.py best GRADES.json PROFILES.json ...     after the grades: Best player tags on the team profiles"""
 import json, os, sys
@@ -101,11 +102,13 @@ def listed(a):
     return (a.m / a.n >= 10) & (a.n >= np.maximum(3, np.ceil(.4 * a.groupby('t').n.transform('max'))))
 
 
-def run_bb(sport, path, out, last=None):
+def run_bb(sport, path, out, *last):
     p = load_bb(path, sport); pre, now = ratings_2k(p) if sport == 'nba' else ({}, {}); print('2K ratings:', len(pre)) if sport == 'nba' else None
     lg = {}
     if last and sport != 'nba':
-        z = basketball(load_bb(last, sport), sport); lg = scale(z.v, listed(z)); z = z[z.m >= 100]; pre, lg = z.v.to_dict(), lg[z.index].to_dict(); print('last season:', len(pre), 'players')
+        for f in reversed(last):                                  # oldest first, so a more recent season wins
+            z = basketball(load_bb(f, sport), sport); x = scale(z.v, listed(z)); z = z[z.m >= 100]; pre.update(z.v.to_dict()); lg = x[z.index].to_dict()
+        print('last season:', len(pre), 'players')
     a = basketball(p, sport, pre); a['g'] = scale(a.v, listed(a))
     write(out, {i: dict(g=round(r.g, 1), r40=round(r.rate, 1), d=round(r['def'], 1), **({'pm': round(r.pmv, 1), **({'vg': int(now[i])} if i in now else {})} if sport == 'nba' else {'lg': round(lg[i], 1)} if i in lg else {})) for i, r in a[a.m >= 30].iterrows()})
 
@@ -176,4 +179,4 @@ if __name__ == '__main__':
     if sys.argv[1] == '--test': test()
     elif sys.argv[1] == 'best': best(*sys.argv[2:])
     elif sys.argv[1] == 'nhl': run_nhl(*sys.argv[2:6])
-    else: run_bb(*sys.argv[1:5])
+    else: run_bb(*sys.argv[1:])

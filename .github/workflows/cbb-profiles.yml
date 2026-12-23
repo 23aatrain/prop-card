@@ -35,7 +35,7 @@ jobs:
           # Dec 10 2026: starting five, bench rotation and best player per team (player box scores)
           curl -sfL -o /tmp/pbox.parquet "$B/player_box/parquet/player_box_${S}.parquet"
           python3 tools/cbb_rotations.py cbb-grades.html /tmp/pbox.parquet cbb-data/rotations.json
-          python3 tools/player_grades.py --test && curl -sfL -o /tmp/pbox0.parquet "$B/player_box/parquet/player_box_$((S-1)).parquet" && python3 tools/player_grades.py cbb /tmp/pbox.parquet cbb-data/player_grades.json /tmp/pbox0.parquet || echo "Player grades not updated"
+          python3 tools/player_grades.py --test && curl -sfL -o /tmp/pbox0.parquet "$B/player_box/parquet/player_box_$((S-1)).parquet" && curl -sfL -o /tmp/pbox00.parquet "$B/player_box/parquet/player_box_$((S-2)).parquet" && python3 tools/player_grades.py cbb /tmp/pbox.parquet cbb-data/player_grades.json /tmp/pbox0.parquet /tmp/pbox00.parquet || echo "Player grades not updated"
           python3 tools/player_grades.py best cbb-data/player_grades.json cbb-data/rotations.json || echo "Best players not updated"
           python3 tools/cbb_week_change.py cbb-grades.html cbb-data/grades_wk.json
       - name: Commit

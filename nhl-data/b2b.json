@@ -17,7 +17,9 @@
    "score": "4-5",
    "final": 9,
    "res": "L",
-   "pl": -1.0
+   "pl": -1.0,
+   "dk_close": 6.5,
+   "dk_close_odds": 100.0
   },
   {
    "gid": "2026020573",
@@ -36,7 +38,9 @@
    "score": "4-3",
    "final": 7,
    "res": "L",
-   "pl": -1.0
+   "pl": -1.0,
+   "dk_close": 5.5,
+   "dk_close_odds": 114.0
   },
   {
    "gid": "2026020576",
@@ -55,7 +59,9 @@
    "score": "4-1",
    "final": 5,
    "res": "W",
-   "pl": 0.952
+   "pl": 0.952,
+   "dk_close": 6.5,
+   "dk_close_odds": -112.0
   },
   {
    "gid": "2026020580",
@@ -74,7 +80,9 @@
    "score": "5-3",
    "final": 8,
    "res": "L",
-   "pl": -1.0
+   "pl": -1.0,
+   "dk_close": 5.5,
+   "dk_close_odds": 102.0
   },
   {
    "gid": "2026020581",
@@ -93,7 +101,9 @@
    "score": "3-2",
    "final": 5,
    "res": "W",
-   "pl": 0.877
+   "pl": 0.877,
+   "dk_close": 6.5,
+   "dk_close_odds": -115.0
   },
   {
    "gid": "2026020583",
@@ -112,7 +122,9 @@
    "score": "2-3",
    "final": 5,
    "res": "W",
-   "pl": 0.901
+   "pl": 0.901,
+   "dk_close": 6.5,
+   "dk_close_odds": -115.0
   },
   {
    "gid": "2026020587",
@@ -131,7 +143,9 @@
    "score": "4-3",
    "final": 7,
    "res": "L",
-   "pl": -1.0
+   "pl": -1.0,
+   "dk_close": 5.5,
+   "dk_close_odds": 102.0
   },
   {
    "gid": "2026020594",
@@ -149,5 +163,5 @@
    "dk_open_odds": -135.0
   }
  ],
- "updated": "Tue Dec 22, 7:05 PM ET"
+ "updated": "Tue Dec 22, 8:39 PM ET"
 }

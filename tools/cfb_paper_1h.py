@@ -10,12 +10,12 @@ lines.json: [{"date": "YYYY-MM-DD" (ET), "away", "home", "kickoff": ISO time, "o
 scores.json: [{"date", "away", "home", "away_1h", "home_1h", "half_over": true}] first-half points from a scoreboard;
   `grade` sets h1 and result (Under / Over / Push vs line_1h) as soon as the first half is over (Aidan, Dec 19 2026: grade at
   halftime). "half_over" is true at halftime, in the 2nd half or at the final; "final": true still counts.
-The paper bet is always the first-half Under at the logged closing number, 1 unit at -110. Nothing here is a bet.
+The paper bet is always the first-half Under at the logged closing number, to win 1 unit at -110 (Aidan, Dec 22 2026). Nothing here is a bet.
 """
 import sys, json, os, datetime
 
 cmd, path, src = sys.argv[1:4]
-db = json.load(open(path)) if os.path.exists(path) else {'note': 'Paper only: first-half unders in bowls and the CFP, closing 1H total, 1u at -110. Not bets.', 'games': []}
+db = json.load(open(path)) if os.path.exists(path) else {'note': 'Paper only: first-half unders in bowls and the CFP, closing 1H total, to win 1u at -110. Not bets.', 'games': []}
 key = lambda g: (g['date'], g['away'], g['home'])
 idx = {key(g): g for g in db['games']}
 now = datetime.datetime.now(datetime.timezone.utc)
@@ -37,6 +37,6 @@ for r in json.load(open(src)):
         g['result'] = 'Under' if h1 < g['line_1h'] else 'Over' if h1 > g['line_1h'] else 'Push'
 done = [g for g in db['games'] if g.get('result')]
 u = sum(g['result'] == 'Under' for g in done); o = sum(g['result'] == 'Over' for g in done)
-db['record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u * 100 / 110 - o, 2), open=sum(1 for g in db['games'] if not g.get('result')))
+db['record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u - 1.1 * o, 2), open=sum(1 for g in db['games'] if not g.get('result')))
 json.dump(db, open(path, 'w'), indent=1)
 print(json.dumps(db['record']))

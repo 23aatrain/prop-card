@@ -17,7 +17,7 @@
    "score": "4-5",
    "final": 9,
    "res": "L",
-   "pl": -1.0,
+   "pl": -0.901,
    "dk_close": 6.5,
    "dk_close_odds": 100.0
   },
@@ -38,7 +38,7 @@
    "score": "4-3",
    "final": 7,
    "res": "L",
-   "pl": -1.0,
+   "pl": -0.862,
    "dk_close": 5.5,
    "dk_close_odds": 114.0
   },
@@ -59,7 +59,7 @@
    "score": "4-1",
    "final": 5,
    "res": "W",
-   "pl": 0.952,
+   "pl": 1.0,
    "dk_close": 6.5,
    "dk_close_odds": -112.0
   },
@@ -80,7 +80,7 @@
    "score": "5-3",
    "final": 8,
    "res": "L",
-   "pl": -1.0,
+   "pl": -0.893,
    "dk_close": 5.5,
    "dk_close_odds": 102.0
   },
@@ -101,7 +101,7 @@
    "score": "3-2",
    "final": 5,
    "res": "W",
-   "pl": 0.877,
+   "pl": 1.0,
    "dk_close": 6.5,
    "dk_close_odds": -115.0
   },
@@ -122,7 +122,7 @@
    "score": "2-3",
    "final": 5,
    "res": "W",
-   "pl": 0.901,
+   "pl": 1.0,
    "dk_close": 6.5,
    "dk_close_odds": -115.0
   },
@@ -143,7 +143,7 @@
    "score": "4-3",
    "final": 7,
    "res": "L",
-   "pl": -1.0,
+   "pl": -0.935,
    "dk_close": 5.5,
    "dk_close_odds": 102.0
   },

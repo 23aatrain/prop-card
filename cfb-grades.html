@@ -429,7 +429,7 @@ function gradeOne(type, e, which){
 }
 const resTxt = x => !x || !x.bet ? '' : x.res === 'W' ? '<span class="up">Win</span>' : x.res === 'L' ? '<span class="down">Loss</span>' : x.res === 'P' ? 'Push' : '<span class="hint">Pending</span>';
 const gradeBet = x => !x ? '<span class="hint">—</span>' : `${grade(x.grade)} ${x.bet && AB(x.grade) ? `<b>${esc(x.bet)}</b>` : `<span class="hint">${x.bet ? esc(x.bet) : 'no edge'}</span>`} <span class="hint">gap ${x.gap}</span>`;
-function tally(xs){ let w = 0, l = 0, p = 0; xs.forEach(x => { if (x.res === 'W') w++; else if (x.res === 'L') l++; else if (x.res === 'P') p++; }); return { w, l, p, u: w * (100/110) - l }; }
+function tally(xs){ let w = 0, l = 0, p = 0; xs.forEach(x => { if (x.res === 'W') w++; else if (x.res === 'L') l++; else if (x.res === 'P') p++; }); return { w, l, p, u: w - 1.1 * l }; }
 function drawModel(){
   if (!$('#mTiles')) return;
   const rows = [];

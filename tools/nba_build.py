@@ -164,7 +164,8 @@ for x in up.itertuples():
                       ih=adj[0][1], ia=adj[1][1], **grade_game(str(x.id), m, tot)))
 
 # ---- graded bet log (nba-data/bets.json): a bet is logged at the line when it first earns a grade; the last line seen before
-# tip is kept as the close (CLV); results graded from final scores. Units only.
+# tip is kept as the close (CLV); results graded from final scores. Units only: u = units TO WIN (Aidan, Dec 22 2026: size paper bets
+# to win 1 unit, not to risk 1), so a win is +u and a loss is minus what it took to win u at the price.
 BL_PATH = os.path.join(OUT, 'bets.json')
 BL = json.load(open(BL_PATH)) if os.path.exists(BL_PATH) else []
 # never keep or log a bet from after tip-off (Dec 16 2026: a 10:32 PM run logged two 7 PM games; the schedule file lags, so 'live' can't be trusted)
@@ -186,10 +187,12 @@ for b in BL:   # closing line = last line seen before tip
     hs_, as_ = float(f.hs.iloc[0]), float(f.aws.iloc[0])
     if b['k'] == 'spread': v = (hs_ - as_ if b['side'] == 'home' else as_ - hs_) + b['line']
     else: v = (hs_ + as_ - b['line']) * (1 if b['side'] == 'over' else -1)
-    o = b['odds'] or -110
     b['res'] = 'W' if v > 0 else 'L' if v < 0 else 'P'
     b['score'] = f'{int(as_)}-{int(hs_)}'
-    b['pl'] = round(b['u'] * (100 / -o if o < 0 else o / 100), 2) if v > 0 else (-b['u'] if v < 0 else 0.0)
+for b in BL:   # worked out from the result every run, so older bets follow the same sizing
+    if b.get('res'):
+        o = b['odds'] or -110; b['risk'] = round(b['u'] * (-o / 100 if o < 0 else 100 / o), 3)
+        b['pl'] = b['u'] if b['res'] == 'W' else -b['risk'] if b['res'] == 'L' else 0.0
 json.dump(BL, open(BL_PATH, 'w'), indent=0, separators=(',', ':'))
 
 # backtest summary from tools/nba_backtest.py, if present

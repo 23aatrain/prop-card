@@ -179,10 +179,15 @@ def shop(now):
     return out
 
 
-def res(d, od=None):
-    if d == 0: return ['P', 0.0]
+def units(r, od=None):
+    """Sized to win 1 unit (Aidan, Dec 22 2026): win +1, loss minus the risk."""
     o = od or -110
-    return ['W', round(o / 100 if o > 0 else 100 / -o, 3)] if d > 0 else ['L', -1.0]
+    return 1.0 if r == 'W' else 0.0 if r == 'P' else -round(100 / o if o > 0 else -o / 100, 3)
+
+
+def res(d, od=None):
+    r = 'P' if d == 0 else 'W' if d > 0 else 'L'
+    return [r, units(r, od)]
 
 
 def half_prices(days):
@@ -244,13 +249,15 @@ def track(V, games, now, data=None, C=None, odds=fetch, prices=shop, halves=half
             h, a = fin[i]; m = h - a if p['side'] == 'h' else a - h; p['fin'] = f'{a}-{h}'; p['r'] = dict(got=res(m + p['l'], p.get('od')), cl=res(m + p.get('cl', p['l'])))
     for X in (T, W, B, K):
         for i in [i for i in X if i.split(':')[0] in off or (X is B and parse_t(X[i]['t']) < now)]: del X[i]
+    for p in (p for X in (T, W, K) for p in X.values() if 'r' in p):                          # older bets follow the same sizing
+        for k, v in p['r'].items(): v[1] = units(v[0], p.get('od') if k == 'got' else None)
     tally = lambda X, k: (lambda r: dict(w=sum(x[0] == 'W' for x in r), l=sum(x[0] == 'L' for x in r), p=sum(x[0] == 'P' for x in r), u=round(sum(x[1] for x in r), 2)))([p['r'][k] for p in X.values() if 'r' in p])
     V['rec'] = dict(op=tally(T, 'op'), got=tally(T, 'got'), cl=tally(T, 'cl'), half=tally(K, 'got'), inj=tally(W, 'got'), injcl=tally(W, 'cl')); V['built'], V['closes'] = data['built'], data.get('closes')
 
 
 def test():
     C = dict(features=['diff', 'line'], coef=[2.0, 0.0], mu=[0, 230], sd=[2.0, 10], median=[0, 230], b0=0.5)
-    assert predict(dict(p_tot=234), 230, C) == 4.5 and res(1)[1] == .909 and res(-.5)[0] == 'L' and res(0)[0] == 'P'
+    assert predict(dict(p_tot=234), 230, C) == 4.5 and res(1)[1] == 1 and res(-.5) == ['L', -1.1] and res(-1, 125)[1] == -.8 and res(0)[0] == 'P'
     now = datetime(2026, 12, 18, 15, tzinfo=timezone.utc); t = '2026-12-19T00:00:00Z'
     G = lambda i, fresh=True, p=234, gp=20, sh=.05, sa=.45: dict(id=i, t=t, h='BOS', a='NY', fresh=fresh, f=dict(p_tot=p, gp_min=gp, sh=sh, sa=sa), mh=[], ma=['X'])
     O = lambda ids: {i: dict(op=230.0, tot=231.5, ov=-105, un=-115, sp=-4.5, sh=-110, sa=-110) for i in ids}; pre = lambda i: dict(id=i, state='pre', off=False)

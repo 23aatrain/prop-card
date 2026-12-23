@@ -16,7 +16,7 @@
 <section class="band" style="padding-top:0"><div class="wrap">
 <h2>Open picks</h2><div class="games" id="open"></div>
 <h2 style="margin-top:28px">Record</h2><div id="rec"></div>
-<p class="mut no-fold">1 unit each. Break-even at −110 is 52.4%. Review after about 100 graded picks.</p>
+<p class="mut no-fold">Each pick is sized to win 1 unit. Break-even at −110 is 52.4%. Review after about 100 graded picks.</p>
 <h2 style="margin-top:28px">How it works</h2>
 <ul><li><b>The pick.</b> Pace, efficiency, 3-point and free-throw style, shooting luck, rest and recent totals predict where the opening total is off. It's the men's CBB totals model, refit on women's games.</li>
 <li><b>When it counts.</b> From early December, once both teams have played 8+ games and last night's results are in the model.</li>
@@ -44,7 +44,7 @@ function draw(S){const P=Object.values(S.picks||{}),O=P.filter(p=>!p.r_op).sort(
  $('st').innerHTML=S.updated?`Updated ${E(when(S.updated))}. ${n.lined||0} upcoming games have an opening total${n.wait?`; ${n.wait} of them wait until each team's earlier game is final`:''}.${S.err?.length?` <b class="down">Couldn't read: ${E(S.err.join(', '))}.</b>`:''}${old?' <b class="down">The model is over a day old.</b>':''}`:'The first check hasn’t run yet.';
  $('open').innerHTML=O.map(card).join('')||'<p class="mut no-fold">No open picks. They appear when an opening total is 2+ points off the model.</p>';
  // same stats block as CBB's tracked totals (Dec 22 2026)
- const s=p=>p.s==='over'?1:-1,alt=(r)=>r&&r!=='V'?{r,u:r==='W'?100/110:r==='L'?-1:0}:null;
+ const s=p=>p.s==='over'?1:-1,alt=(r)=>r&&r!=='V'?{r,u:r==='W'?1:r==='L'?-1.1:0}:null;
  $('rec').innerHTML=paperStats(P.map(p=>{const dn=p.r_op&&p.r_op!=='V';return{t:p.t,r:p.r||'',u:p.u,clv:dn&&p.got&&p.cl!=null?(p.cl-p.got.l)*s(p):null,alt:{cl:alt(p.r_cl),op:alt(p.r_op)},g:[p.s],live:new Date(p.t)<=new Date(),skip:p.r_op==='V'?'Void':dn&&!p.r?'No number':'',
   game:`${E(p.an)} ${p.neu?'vs':'@'} ${E(p.hn)}`,pick:`<b>${ou(p.s)} ${f(p.got?p.got.l:p.op)}</b> <span class="mut">${p.got?`${od(p.got.od)} ${E(p.got.bk)}`:'opener'}</span>`,close:p.cl==null?null:f(p.cl),fin:p.fin,m:p.m,e:p.e,op:p.op}}),
   {main:'At your books',alt:[['cl','Vs the close','Vs close'],['op','At the opener','At opener']],groups:[['over','Overs'],['under','Unders']],tiles:R.clv==null?[]:[[(R.clv>0?'+':'')+R.clv.toFixed(2),'Avg move, opener to close']],cols:[['Model',b=>f(b.m)],['Edge',b=>f(b.e)],['Opener',b=>f(b.op)]]});

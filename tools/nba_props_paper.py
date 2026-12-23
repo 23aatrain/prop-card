@@ -44,6 +44,7 @@ def get(u):
 
 
 def pay(o): return o / 100 if o > 0 else 100 / -o
+def to_win(res, o): return 1.0 if res == 'Win' else -1 / pay(o) if res == 'Loss' else 0.0   # paper plays are sized to win 1 unit (Aidan, Dec 22 2026)
 
 
 def main(histf, curf, prevf):
@@ -173,16 +174,18 @@ def main(histf, curf, prevf):
         if not b: r.update(actual='DNP', result='Void', units='0'); continue
         a = sum(b[s] for s in inv[r['stat']]); line, odds = float(r['line']), float(r['odds'])
         res = 'Push' if a == line else ('Win' if (a > line) == (r['side'] == 'Over') else 'Loss')
-        r.update(actual=f'{a:g}', result=res, units=f"{pay(odds) if res == 'Win' else -1.0 if res == 'Loss' else 0.0:.2f}")
+        r.update(actual=f'{a:g}', result=res, units=f'{to_win(res, odds):.2f}')
+    for r in log:   # older plays follow the same sizing
+        if r['result'] in ('Win', 'Loss', 'Push'): r['units'] = f"{to_win(r['result'], float(r['odds'])):.2f}"
     with open(logf, 'w', newline='') as f:
         w = csv.DictWriter(f, fieldnames=LOGC); w.writeheader()
         for r in log: w.writerow({k: r.get(k, '') for k in LOGC})
     # 6. summary
     gd = [r for r in log if r['result'] in ('Win', 'Loss', 'Push')]
     def rs(xs):
-        u = sum(float(x['units']) for x in xs)
+        u = sum(float(x['units']) for x in xs); risk = sum(1 / pay(float(x['odds'])) for x in xs)
         return dict(w=sum(x['result'] == 'Win' for x in xs), l=sum(x['result'] == 'Loss' for x in xs), p=sum(x['result'] == 'Push' for x in xs),
-                    units=round(u, 2), roi=round(100 * u / len(xs), 1) if xs else None, n=len(xs))
+                    units=round(u, 2), roi=round(100 * u / risk, 1) if xs else None, n=len(xs))
     months = sorted({x['date'][:7] for x in gd})
     stamp = now.astimezone(ET).strftime('%a %b %-d, %-I:%M %p ET')
     summary = dict(updated=stamp, record=rs(gd), by_month={m: rs([x for x in gd if x['date'][:7] == m]) for m in months},

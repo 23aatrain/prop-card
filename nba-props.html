@@ -73,7 +73,7 @@ dialog button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:
   <h2 style="margin-top:0">How this works</h2>
   <p><b>Where picks come from.</b> Every 30 minutes from late morning to late night, the board reads Action Network's public NBA picks and keeps the player props from analysts who are up in units on 50 or more graded NBA prop picks. Early posts show up as soon as they're posted, and the board keeps updating until tip.</p>
   <p><b>The model.</b> It projects each player from his games before today: his per-minute rate over his last 25 games (recent games count more) times his average minutes over his last 5. It turns that into a chance to go over or under the analyst's line using last season's real spread of misses, then works out the expected value (EV) at the analyst's price.</p>
-  <p><b>Paper play</b> = a profitable analyst's pick, priced -150 or better, where the model's EV is above 0. Each prop is logged once, at the first price that qualified, and never changed after that. Plays are graded from the next morning's box scores. If a player doesn't play, the play is void.</p>
+  <p><b>Paper play</b> = a profitable analyst's pick, priced -150 or better, where the model's EV is above 0. Each prop is logged once, at the first price that qualified, and never changed after that. Each is sized to win 1 unit. Plays are graded from the next morning's box scores. If a player doesn't play, the play is void.</p>
   <p><b>Backtest.</b> Same rule, walk-forward, on 2024-25 through Dec 19 2026: about +4% a pick (3,200-2,747 in the table below; 3,283-2,830, +3.9%, rerun with the live board's own code), up in every season. Picks from the same analysts that the model disagreed with made about +1%.</p>
   <p><b>Caveats.</b> Results are at the analyst's posted price, and your price may be worse. The model's chances run high (props it gave 60-70% won about 56%), so read EV as a yes/no filter, not a size. PRA props lost in the backtest (-5.6% on 729) and are kept in for now. SportsLine NBA prop picks aren't included because their history can't be read in bulk, so no SportsLine analyst can be shown to be profitable. Units only, never dollars.</p>
   <form method="dialog"><button>Close</button></form>
@@ -96,7 +96,7 @@ function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');ret
   try{L=csv(await J('nba-data/props/paper.csv'))}catch(e){}
   if(S){document.getElementById('upd').textContent='Updated '+S.updated+' · refreshes about every 30 minutes';
     const R=S.record;document.getElementById('kpis').innerHTML=
-     `<div><b>${rcd(R)}</b>Paper record</div><div><b class="${R.units>=0?'good':'bad'}">${R.n?u(R.units):'—'}</b>Units</div><div><b>${R.roi==null?'—':(R.roi>0?'+':'')+R.roi+'%'}</b>Per play</div><div><b>${S.open}</b>Open plays</div>`}
+     `<div><b>${rcd(R)}</b>Paper record</div><div><b class="${R.units>=0?'good':'bad'}">${R.n?u(R.units):'—'}</b>Units</div><div><b>${R.roi==null?'—':(R.roi>0?'+':'')+R.roi+'%'}</b>ROI</div><div><b>${S.open}</b>Open plays</div>`}
   // board
   const bd=document.getElementById('board');
   if(B&&B.games&&B.games.length){
@@ -117,7 +117,7 @@ function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');ret
   // same stats block as CBB's tracked totals (Dec 22 2026); no closing prop lines in the free feed, so no CLV here
   const FL=L.filter(r=>r.result!=='Void'&&r.start);
   let h=FL.length?paperStats(FL.map(r=>({t:r.start,r:(r.result||'')[0]||'',u:+r.units,g:[r.side]})),{main:'At the posted price',groups:[['Over','Overs'],['Under','Unders']],tiles:[[String(L.filter(r=>r.result==='Void').length),'Void (didn\u2019t play)']],table:false}):'';
-  if(S&&Object.keys(S.by_month).length){h+='<h3>By month</h3><div class="tw"><table><tr><th>Month</th><th class="n">Record</th><th class="n">Units</th><th class="n">Per play</th></tr>'+
+  if(S&&Object.keys(S.by_month).length){h+='<h3>By month</h3><div class="tw"><table><tr><th>Month</th><th class="n">Record</th><th class="n">Units</th><th class="n">ROI</th></tr>'+
     Object.entries(S.by_month).map(([m,r])=>`<tr><td>${m}</td><td class="n">${rcd(r)}</td><td class="n ${r.units>=0?'good':'bad'}">${u(r.units)}</td><td class="n">${r.roi}%</td></tr>`).join('')+'</table></div>'}
   const open=L.filter(r=>!r.result);
   if(open.length) h+='<h3>Open</h3><div class="tw"><table><tr><th>Date</th><th>Player</th><th>Play</th><th class="n">Price</th><th>Analysts</th><th>Logged</th></tr>'+open.map(r=>`<tr><td>${r.date.slice(5)}</td><td>${esc(r.player)} <span class="mut">${esc(T(r.team))}</span></td><td>${esc(r.side)} ${r.line} ${esc(r.stat)}</td><td class="n">${od(r.odds)}</td><td>${esc(r.experts)}</td><td>${esc(r.logged)}</td></tr>`).join('')+'</table></div>';

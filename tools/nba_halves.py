@@ -137,15 +137,21 @@ def best_half(markets, side):
 
 
 # ---------- paper bets ----------
-def pl(side, line, pts, odds):
-    if pts == line: return 'P', 0.0
-    if (pts > line) != (side == 'over'): return 'L', -1.0
+def units(r, odds):
+    """Sized to win 1 unit (Aidan, Dec 22 2026): win +1, loss minus the risk."""
     o = odds or -110
-    return 'W', round(o / 100 if o > 0 else 100 / -o, 3)
+    return 1.0 if r == 'W' else 0.0 if r == 'P' else -round(100 / o if o > 0 else -o / 100, 3)
+
+
+def pl(side, line, pts, odds):
+    r = 'P' if pts == line else 'W' if (pts > line) == (side == 'over') else 'L'
+    return r, units(r, odds)
 
 
 def summary(S):
     rec = {}
+    for g in S['games'].values():
+        if g.get('r'): g['pl'] = units(g['r'], g.get('od'))                                   # older bets follow the same sizing
     for k in KEYS:
         x = [g for g in S['games'].values() if g.get('r') and (k == 'fr' or g.get('slow'))]; c = lambda r: sum(y['r'] == r for y in x)
         rec[k] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
@@ -204,7 +210,7 @@ def test():
     g = rb(ev('post', 5, 'STATUS_FINAL', ((20, 20, 20, 20, 10), (22, 22, 18, 20, 9))))[0]
     assert g['h1'] == 84 and g['h2'] == 97 and g['reg2'] == 78 and g['margin'] == 4                 # overtime counts in the second half only
     assert not rb(ev(h='EAST')) and rb(ev('in', 2, 'STATUS_IN_PROGRESS', ((20, 9), (22, 8))))[0].get('h1') is None
-    assert pl('over', 110.5, 111, -105) == ('W', .952) and pl('under', 111, 111, None)[0] == 'P' and pl('under', 100, 111, 120)[1] == -1
+    assert pl('over', 110.5, 111, -105) == ('W', 1.0) and pl('under', 111, 111, None)[0] == 'P' and pl('under', 100, 111, 125)[1] == -.8 and pl('under', 100, 111, None)[1] == -1.1
     up, dn = ([dict(a=t, t=f'2026-11-{i + 10}', g=x) for i in range(12) for t in ('CHA', 'SAC')] for x in (15, -10))
     assert habit('CHA', []) < .25 and habit('CHA', up) > .85 and habit('SAC', dn) < .15 and habit('SAC', dn, '2026-11-01') > .75
     bk = lambda **L: {b: {'secondhalf': dict(total=[dict(side='over', value=v, odds=o, is_live=False), dict(side='under', value=v, odds=-110, is_live=False)])} for b, (v, o) in ((k[1:], x) for k, x in L.items())}

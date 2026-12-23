@@ -48,6 +48,7 @@ def espn_total(j):
 
 def payout(od): return od / 100 if od > 0 else 100 / -od
 def cost(od): return 1 / (1 + payout(od))
+def units(r, od): return 1.0 if r == 'W' else -round(1 / payout(od), 3) if r == 'L' else 0.0     # sized to win 1 unit (Aidan, Dec 22 2026)
 
 
 def best(offers, side, opn, pred):
@@ -85,11 +86,13 @@ def step(S, D, now, lines, offers, finals):
             o = lines.get(i) or {}; c = o.get('close') if o.get('close') is not None else p.get('last')
             p['fin'] = finals[i]; p['r_op'] = grade(p, p['op'], finals[i]); p.pop('now', None)
             if c is not None: p['cl'] = c; p['r_cl'] = grade(p, c, finals[i]); p['clv'] = round((c - p['op']) * (1 if p['s'] == 'over' else -1), 1)
-            if p.get('got'): p['r'] = grade(p, p['got']['l'], finals[i]); p['u'] = round(payout(p['got']['od']), 2) if p['r'] == 'W' else -1.0 if p['r'] == 'L' else 0.0
+            if p.get('got'): p['r'] = grade(p, p['got']['l'], finals[i]); p['u'] = units(p['r'], p['got']['od'])
         elif now - P(p['t']) > timedelta(days=4): p['r_op'] = 'V'          # never finished: void
+    for p in K.values():
+        if p.get('r') and p.get('got'): p['u'] = units(p['r'], p['got']['od'])       # older picks follow the same sizing
     def rec(k, u):
         X = [p for p in K.values() if p.get(k) in ('W', 'L', 'P')]; w, l = sum(p[k] == 'W' for p in X), sum(p[k] == 'L' for p in X)
-        return dict(w=w, l=l, p=len(X) - w - l, u=round(sum(p['u'] for p in X) if u else w / 1.1 - l, 2))
+        return dict(w=w, l=l, p=len(X) - w - l, u=round(sum(p['u'] for p in X) if u else w - 1.1 * l, 2))
     v = [p['clv'] for p in K.values() if 'clv' in p]
     S.update(updated=now.isoformat(timespec='seconds'), model=D.get('built'), n=n, rec=dict(got=rec('r', True), op=rec('r_op', False), cl=rec('r_cl', False), clv=round(sum(v) / len(v), 2) if v else None))
     return S
@@ -162,7 +165,7 @@ def test():
     step(S, D, now + timedelta(hours=2), {}, {'1': of(129., -110)}, {}); assert K['1']['got']['l'] == 130.5 and K['1']['now']['l'] == 129.      # first playable number stays
     step(S, D, now + timedelta(hours=16), {'1': ln(130., 133., 132.5), '2': ln(130., 128.)}, {}, {'1': 131, '2': 131})
     a, b = K['1'], K['2']; assert (a['r'], a['r_op'], a['r_cl'], a['clv']) == ('W', 'W', 'L', 2.5) and (b['r'], b['r_op'], b['cl'], b['clv']) == ('W', 'L', 130., 0.), (a, b)
-    assert S['rec']['got']['w'] == 2 and S['rec']['op'] == dict(w=1, l=1, p=0, u=-.09), S['rec']
+    assert S['rec']['got']['w'] == 2 and S['rec']['op'] == dict(w=1, l=1, p=0, u=-.1), S['rec']
     n = len(K); step(S, D, now + timedelta(hours=17), lines, {}, {'1': 999}); assert len(K) == n and K['1']['fin'] == 131                        # never regraded, nothing logged after tip
     print('tracker self-check passed')
 

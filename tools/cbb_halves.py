@@ -67,10 +67,14 @@ def closing(mk):
     return statistics.median(v) if v else None
 
 
+def units(r, odds):
+    """Sized to win 1 unit (Aidan, Dec 22 2026): win +1, loss minus the risk."""
+    return 1.0 if r == 'W' else 0.0 if r == 'P' else -round(100 / odds if odds > 0 else -odds / 100, 3)
+
+
 def pl(line, pts, odds):
-    if pts == line: return 'P', 0.0
-    if pts > line: return 'L', -1.0
-    return 'W', round(odds / 100 if odds > 0 else 100 / -odds, 3)
+    r = 'P' if pts == line else 'L' if pts > line else 'W'
+    return r, units(r, odds)
 
 
 LIVE = ('inprogress', 'in_progress', 'halftime')
@@ -103,7 +107,9 @@ def read(j):
 
 
 def summary(S):
-    x = [g for g in S['games'].values() if g.get('r')]; c = lambda r: sum(y['r'] == r for y in x)
+    x = [g for g in S['games'].values() if g.get('r')]
+    for g in x: g['pl'] = units(g['r'], g['od'])                                                   # older plays follow the same sizing
+    c = lambda r: sum(y['r'] == r for y in x)
     S['rec'] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(y['pl'] for y in x), 2))
 
 
@@ -140,7 +146,7 @@ def test():
     two = gm(h1=73, extra={'49': {'event': {'total': [dict(side='under', value=150.5, odds=-110, is_live=False)]}, 'firsthalf': {'total': [dict(side='under', value=73.5, odds=-140, is_live=False)]}}})
     q = best_under(R(two)[0]['mk']); assert (q['bk'], q['l']) == ('FanDuel', 73)                                          # -140 is too expensive
     assert best_under(R(gm(bk='68'))[0]['mk']) is None                                                                     # not his book
-    assert pl(72.5, 70, -115) == ('W', .87) and pl(72, 72, -110)[0] == 'P' and pl(72.5, 80, -110) == ('L', -1.0)
+    assert pl(72.5, 70, -115) == ('W', 1.0) and pl(72, 72, -110)[0] == 'P' and pl(72.5, 80, -110) == ('L', -1.1) and pl(72.5, 80, 125) == ('L', -.8)
     tip = datetime(2026, 12, 18, 0, 0, tzinfo=timezone.utc)
     S = {}; assert step(S, R(gm()), tip - timedelta(minutes=60)) == 600; x = S['games']['1']; assert x['l'] == 72.5 and x['bk'] == 'FanDuel'
     step(S, R(gm(h1=73.5, od=-150)), tip - timedelta(minutes=5)); assert x['l'] == 72.5 and x['now']['l'] == 73.5            # keeps the last playable number

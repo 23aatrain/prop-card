@@ -192,7 +192,7 @@ for x in up.itertuples():
                       ph0=round(pr0['ph'], 3), fair_h=round(M.to_american(pr['ph'])), fair_a=round(M.to_american(1 - pr['ph'])),
                       gh=gh, ga=ga, ih=ih, ia=ia, mk=mk, bets=bets))
 
-# ---------------- graded bet log (units only) ----------------
+# ---------------- graded bet log (units only; u = units TO WIN, Aidan, Dec 22 2026: win = +u, loss = minus the risk) ----------------
 BL_PATH = os.path.join(OUT, 'bets.json')
 BL = json.load(open(BL_PATH)) if os.path.exists(BL_PATH) else []
 have = {(b['gid'], b['k']) for b in BL}
@@ -212,10 +212,12 @@ for b in BL:
     x = fin_by[b['gid']]
     if b['k'] == 'ml': v = (x.hsc - x.asc) * (1 if b['side'] == 'home' else -1)
     else: v = (x.hsc + x.asc - b['line']) * (1 if b['side'] == 'over' else -1)
-    o = b['odds'] or -110
     b['res'] = 'W' if v > 0 else 'L' if v < 0 else 'P'
     b['score'] = f'{int(x.asc)}-{int(x.hsc)}{" OT" if x.ot and not x.so else " SO" if x.so else ""}'
-    b['pl'] = round(b['u'] * (100 / -o if o < 0 else o / 100), 2) if v > 0 else (-b['u'] if v < 0 else 0.0)
+for b in BL:   # worked out from the result every run, so older bets follow the same sizing
+    if b.get('res'):
+        o = b['odds'] or -110; b['risk'] = round(b['u'] * (-o / 100 if o < 0 else 100 / o), 3)
+        b['pl'] = b['u'] if b['res'] == 'W' else -b['risk'] if b['res'] == 'L' else 0.0
 json.dump(BL, open(BL_PATH, 'w'), indent=0, separators=(',', ':'))
 
 # ---------------- team table ----------------

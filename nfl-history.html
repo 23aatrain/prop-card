@@ -275,7 +275,7 @@ async function drawModelRecord(){
   try { [M, T, SS] = await Promise.all(['bet_log.csv','tiers.csv','seasons.csv'].map(loadND)); } catch (e) { $('#mTiles').innerHTML = '<p class="hint">Could not load the model record.</p>'; return; }
   try { [OT] = await Promise.all(['total_tiers.csv'].map(loadND)); OSUM = (await loadND('total_summary.csv'))[0] || {}; } catch (e) {}
   let w=0,l=0,p=0; M.forEach(r=>{ if(r.result==='W') w++; else if(r.result==='L') l++; else if(r.result==='P') p++; });
-  $('#mTiles').innerHTML = `<div class="tile"><b>${w}-${l}${p?'-'+p:''}</b><span>Logged model bets</span></div><div class="tile"><b>${sgn((w*100/110-l).toFixed(2))}u</b><span>Units at -110</span></div>`;
+  $('#mTiles').innerHTML = `<div class="tile"><b>${w}-${l}${p?'-'+p:''}</b><span>Logged model bets</span></div><div class="tile"><b>${sgn((w-1.1*l).toFixed(2))}u</b><span>Units at -110, each to win 1</span></div>`;
   table($('#mTable'), [
     {k:'week',h:'Wk',n:1}, {k:'matchup',h:'Game',t:1,f:r=>gm(r.matchup)}, {k:'grade',h:'Grade',f:r=>grade(r.grade)}, {k:'side',h:'Side',f:r=>`<b>${esc(r.side)} ${esc(sgn(num(r.line)))}</b>`},
     {k:'gap',h:'Gap',n:1}, {k:'side_margin',h:'Margin',n:1,f:r=>pm(r.side_margin)},

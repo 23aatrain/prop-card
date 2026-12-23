@@ -11,7 +11,8 @@ it lost against closing lines in 2025-26 and changed sign with small setting cha
 Prices: best under at his books only (nhl-data/shop.json, FanDuel/BetMGM/Caesars/Fanatics/Novig/Kalshi). The line keeps updating
 until puck drop (the last playable number counts, as in the backtest's close test); it locks once the game starts. DraftKings'
 opener (nhl-data/odds_now.json) is kept for reference, and its closing total and under price (ESPN's odds feed) are added once the game
-is graded (dk_close, dk_close_odds; Dec 22 2026, for the closing-line stats on the page). 1 unit each; units only, no dollars.
+is graded (dk_close, dk_close_odds; Dec 22 2026, for the closing-line stats on the page). Each bet is sized
+to win 1 unit (Aidan, Dec 22 2026); units only, no dollars.
 
   python3 tools/nhl_b2b.py SCHEDULE.parquet nhl-data      (in nhl-grades.yml after nhl_shop.py)
   python3 tools/nhl_b2b.py --test
@@ -39,9 +40,13 @@ def b2b_teams(games):
 def grade(b, hs, as_):
     tot = hs + as_
     b['score'] = f"{as_}-{hs}"; b['final'] = tot
-    if tot < b['line']: b['res'], b['pl'] = 'W', round(pay(b['odds']), 3)
-    elif tot > b['line']: b['res'], b['pl'] = 'L', -1.0
-    else: b['res'], b['pl'] = 'P', 0.0
+    b['res'] = 'W' if tot < b['line'] else 'L' if tot > b['line'] else 'P'
+    return size(b)
+
+
+def size(b):
+    """to win 1 unit: win +1, loss minus the risk"""
+    b['pl'] = {'W': 1.0, 'L': -round(1 / pay(b['odds']), 3), 'P': 0.0}[b['res']]
     return b
 
 
@@ -94,6 +99,8 @@ def run(sched_path, D, now=None):
                      dk_open=o.get('tot_open'), dk_open_odds=o.get('under_open'))
         elif b is not None and not b.get('res') and str(x.game_state) in ('OFF', 'FINAL') and pd.notna(x.home_score):
             grade(b, int(x.home_score), int(x.away_score))
+    for b in log['bets']:
+        if b.get('res'): size(b)   # older bets follow the same sizing
     add_closes(log['bets'])
     log['bets'].sort(key=lambda b: b['t'])
     log['updated'] = datetime.now(timezone(timedelta(hours=-5))).strftime('%a %b %-d, %-I:%M %p ET')
@@ -107,7 +114,7 @@ def _test():
     assert grade(dict(line=5.5, odds=-110), 2, 3)['res'] == 'W'
     assert grade(dict(line=5.5, odds=-110), 4, 3)['res'] == 'L'
     assert grade(dict(line=6.0, odds=-110), 3, 3)['res'] == 'P'
-    assert abs(grade(dict(line=6.5, odds=120), 1, 2)['pl'] - 1.2) < 1e-9
+    assert grade(dict(line=6.5, odds=120), 1, 2)['pl'] == 1 and grade(dict(line=2.5, odds=125), 1, 2)['pl'] == -.8 and grade(dict(line=2.5, odds=-130), 1, 2)['pl'] == -1.3
     print('ok')
 
 

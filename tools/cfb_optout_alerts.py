@@ -14,7 +14,7 @@ Every 10 minutes in bowl season (.github/workflows/cfb-optout-alerts.yml):
      first reported after the bowl line opened (news before the opener is already priced) (Dec 9 2026). Backtest 2024-25: the healthier side went 19-6 at the open, 13-12 at the
      close, so the edge is speed. 1 unit max. Units only, no dollar amounts (GitHub/Discord rule, Nov 30 2026).
   4. Paper only: logs each game's consensus first-half total until kickoff (the last number = the close) and grades it from
-     ESPN first-half scores; the paper bet is the 1H Under, 1 unit at -110 (Aidan, Dec 4 2026: "track, no bets").
+     ESPN first-half scores; the paper bet is the 1H Under, to win 1 unit at -110 (Aidan, Dec 4 2026: "track, no bets").
 
 usage: python3 tools/cfb_optout_alerts.py <state.json in> <state.json out>    (DISCORD_WEBHOOK env; 'dry' prints)
 """
@@ -130,7 +130,7 @@ def main(sin, sout):
                 p['h1'] = h1; p['result'] = 'Under' if h1 < p['line_1h'] else 'Over' if h1 > p['line_1h'] else 'Push'
     done = [p for p in st['paper_1h'].values() if p.get('result')]
     u = sum(p['result'] == 'Under' for p in done); o = sum(p['result'] == 'Over' for p in done)
-    st['paper_1h_record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u / 1.1 - o, 2))
+    st['paper_1h_record'] = dict(under=u, over=o, push=len(done) - u - o, units=round(u - 1.1 * o, 2))
     # ---- absences -> points
     # Dec 21 2026: teams with reported but unconfirmed departures ("unconfirmed" in the file) are never the side an alert backs.
     af = os.path.join(ROOT, 'cfb-data/cfb_absences.json')

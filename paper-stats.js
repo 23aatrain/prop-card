@@ -1,6 +1,6 @@
 // Stats block for every paper tracker (Aidan, Dec 22 2026: "apply what we have for Tracked totals: model v2 over/unders regarding tracking and
 // stats to each paper bet tracker"). Same tiles, running tally and results table as that section, worked out here from each tracker's own
-// graded picks, so they update by themselves. Units only.
+// graded picks, so they update by themselves. Units only. Every paper bet is sized to WIN 1 unit (Aidan, Dec 22 2026).
 //   paperStats(bets, opts) -> html
 //   bet:  {t: start time, r: 'W'|'L'|'P'|'' , u: units, clv, beat (optional true/false when points don't tell the whole story),
 //          alt: {key: {r, u}}, g: [group keys], live: true when it has started, game, pick, close, fin: html for the table}
@@ -38,7 +38,7 @@ window.paperStats = (bets, o = {}) => {
   const B = bets.slice().sort((a, b) => String(b.t).localeCompare(String(a.t))), G = B.filter(b => b.r), T = sum(G), D = o.clvd ?? 2, alt = o.alt || [];
   const tile = (v, l, c) => `<div><b class="${c || ''}">${v}</b><span>${l}</span></div>`;
   if (!B.length) return '<div class="ps"><p class="mut no-fold">No picks tracked yet. The stats start with the first one.</p></div>';
-  let h = '<div class="ps"><div class="ps-tiles">' + tile(rec(T), o.main || 'Record') + tile(pct(T), 'Win rate') + tile(sg(T.u, 2) + 'u', o.unit || 'Units at the logged prices', cl(T.u));
+  let h = '<div class="ps"><div class="ps-tiles">' + tile(rec(T), o.main || 'Record') + tile(pct(T), 'Win rate') + tile(sg(T.u, 2) + 'u', o.unit || 'Units, each to win 1', cl(T.u));
   if (T.n) h += tile(sg(T.c / T.n, D), o.clv || 'Avg CLV, points', cl(T.c)) + tile(`${T.b}/${T.n}`, 'Beat the close');
   for (const [k, l] of alt) { const s = B.reduce((a, b) => b.alt?.[k] ? add(a, b.alt[k].r, b.alt[k].u) : a, nw()); if (s.w + s.l + s.p) h += tile(rec(s), `${l} (${sg(s.u, 2)}u)`); }
   for (const [k, l] of o.groups || []) { const s = sum(G.filter(b => (b.g || []).includes(k))); h += tile(rec(s), `${l} (${sg(s.u, 2)}u)`); }
@@ -55,6 +55,6 @@ window.paperStats = (bets, o = {}) => {
     `<tr><td>${dd(day(b.t))}</td><td>${b.game}</td><td>${b.pick}</td>${(o.cols || []).map(c => `<td class="n">${c[1](b) ?? '\u2013'}</td>`).join('')}${hasC ? `<td class="n">${b.close ?? '\u2013'}</td>` : ''}<td class="n">${b.fin ?? '\u2013'}</td><td>${b.r ? word(b.r) : `<span class="mt">${b.skip || 'open'}</span>`}</td>${A.map(a => `<td>${word(b.alt?.[a[0]]?.r)}</td>`).join('')}${hasV ? `<td class="n">${b.clv == null ? '\u2013' : sg(b.clv, b.clv % 1 && (b.clv * 10) % 1 ? 2 : 1)}</td>` : ''}<td class="n">${b.r ? sg(b.u || 0, 2) : ''}</td></tr>`).join('')}</tbody></table></div>`;
   return h + '</div>';
 };
-// Result of a line: d = points past it in the pick's favour; odds default to -110. One unit risked.
-window.paperGrade = (d, odds) => d == null || isNaN(d) ? null : d > 0 ? { r: 'W', u: odds > 0 ? odds / 100 : 100 / -(odds || -110) } : d < 0 ? { r: 'L', u: -1 } : { r: 'P', u: 0 };
+// Result of a line: d = points past it in the pick's favour; odds default to -110. Sized to win one unit: win +1, loss minus the risk.
+window.paperGrade = (d, odds) => d == null || isNaN(d) ? null : d > 0 ? { r: 'W', u: 1 } : d < 0 ? { r: 'L', u: -(odds > 0 ? 100 / odds : -(odds || -110) / 100) } : { r: 'P', u: 0 };
 })();

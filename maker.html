@@ -299,10 +299,10 @@ function renderPaper(){
   const rows = [1, 2, 3].map(d => {
     const all = P.filter(p => p.d === d), f = all.filter(p => p.f), fr = f.filter(p => p.r);
     const clv = f.length ? f.reduce((a, p) => a + p.c / p.p - 1, 0) / f.length : null;
-    const pl = fr.reduce((a, p) => a + profit(p.r, p.p, 1), 0);
+    const pl = fr.reduce((a, p) => a + profit(p.r, p.p, p.p / (1 - p.p)), 0), rk = fr.reduce((a, p) => a + p.p / (1 - p.p), 0);   // each sized to win 1 unit (Aidan, Dec 22 2026)
     const top = all.filter(p => !p.f && p.top), tclv = top.length ? top.reduce((a, p) => a + p.c / p.p - 1, 0) / top.length : null;
     const cell = (x, fmt) => x == null ? '<td class="mut">—</td>' : `<td class="${x >= 0 ? 'good' : 'bad'}">${fmt(x)}</td>`;
-    return `<tr><td>${d}¢ better</td><td>${all.length}</td><td>${f.length}${all.length ? ` <span class="mut">(${Math.round(100 * f.length / all.length)}%)</span>` : ''}</td>${cell(clv, pct)}${fr.length ? cell(pl / fr.length, x => pct(x)) : '<td class="mut">—</td>'}<td>${top.length}</td>${cell(tclv, pct)}</tr>`;
+    return `<tr><td>${d}¢ better</td><td>${all.length}</td><td>${f.length}${all.length ? ` <span class="mut">(${Math.round(100 * f.length / all.length)}%)</span>` : ''}</td>${cell(clv, pct)}${fr.length ? cell(pl / rk, x => pct(x)) : '<td class="mut">—</td>'}<td>${top.length}</td>${cell(tclv, pct)}</tr>`;
   });
   $('#paperTbl').innerHTML = `<thead><tr><th>Order</th><th>Graded</th><th>Filled</th><th>Filled: vs close</th><th>Filled: ROI</th><th>Best price, unfilled</th><th>Those: vs close</th></tr></thead><tbody>${rows.join('')}</tbody>` +
     `<caption style="caption-side:bottom;text-align:left" class="hint">${P.length ? '' : 'No graded orders yet: the first ones grade when their games start. '}${pending} order${pending === 1 ? '' : 's'} resting on games that haven't started.</caption>`;

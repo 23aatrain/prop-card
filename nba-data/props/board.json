@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 7:06 PM ET",
+"updated": "Tue Dec 22, 7:59 PM ET",
 "date": "2026-12-22",
 "games": [
 {
@@ -114,6 +114,62 @@
 "started": false,
 "props": [
 {
+"player": "Nikola Topic",
+"team": "Oklahoma City Thunder",
+"stat": "Assists",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1485-1386-63",
+"units": 115.1,
+"line": 2.5,
+"odds": 112.0,
+"posted": "7:10 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 2.5,
+"odds": 112.0,
+"model": {
+"proj": 1.4,
+"min": 12.8,
+"p": 0.789,
+"push": 0.0,
+"ev": 0.672
+}
+},
+{
+"player": "Paul Reed",
+"team": "Detroit Pistons",
+"stat": "Pts+Ast",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1485-1386-63",
+"units": 115.1,
+"line": 13.5,
+"odds": -110.0,
+"posted": "7:08 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 13.5,
+"odds": -110.0,
+"model": {
+"proj": 10.9,
+"min": 21.2,
+"p": 0.686,
+"push": 0.0,
+"ev": 0.31
+}
+},
+{
 "player": "Jared McCain",
 "team": "Oklahoma City Thunder",
 "stat": "Assists",
@@ -196,9 +252,65 @@
 "push": 0.0,
 "ev": -0.049
 }
+},
+{
+"player": "Shai Gilgeous-Alexander",
+"team": "Oklahoma City Thunder",
+"stat": "Assists",
+"side": "Over",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1485-1386-63",
+"units": 115.1,
+"line": 5.5,
+"odds": 120.0,
+"posted": "7:09 PM"
 }
 ],
-"other_picks": 6
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 5.5,
+"odds": 120.0,
+"model": {
+"proj": 5.5,
+"min": 34.4,
+"p": 0.432,
+"push": 0.0,
+"ev": -0.049
+}
+},
+{
+"player": "Aday Mara",
+"team": "Oklahoma City Thunder",
+"stat": "PRA",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1485-1386-63",
+"units": 115.1,
+"line": 23.5,
+"odds": -118.0,
+"posted": "7:07 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 23.5,
+"odds": -118.0,
+"model": {
+"proj": 25.0,
+"min": 28.0,
+"p": 0.464,
+"push": 0.0,
+"ev": -0.143
+}
+}
+],
+"other_picks": 9
 },
 {
 "game": "Dallas Mavericks @ Golden State Warriors",
@@ -208,6 +320,34 @@
 "tip_et": "Tue Dec 22, 10:30 PM ET",
 "started": false,
 "props": [
+{
+"player": "Caleb Martin",
+"team": "Dallas Mavericks",
+"stat": "Rebounds",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1485-1386-63",
+"units": 115.1,
+"line": 4.5,
+"odds": -147.0,
+"posted": "7:09 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 4.5,
+"odds": -147.0,
+"model": {
+"proj": 3.8,
+"min": 26.4,
+"p": 0.659,
+"push": 0.0,
+"ev": 0.107
+}
+},
 {
 "player": "De'Anthony Melton",
 "team": "Golden State Warriors",

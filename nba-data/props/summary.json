@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 7:06 PM ET",
+"updated": "Tue Dec 22, 7:59 PM ET",
 "record": {
 "w": 15,
 "l": 15,
@@ -76,7 +76,7 @@
 "n": 1
 }
 },
-"open": 2,
+"open": 5,
 "voids": 0,
 "analysts": [
 {
@@ -101,18 +101,18 @@
 "units": 112.7
 },
 {
-"name": "Topper",
-"w": 1579,
-"l": 1488,
-"p": 74,
-"units": 88.9
-},
-{
 "name": "Jim Turvey",
 "w": 635,
 "l": 587,
 "p": 26,
 "units": 88.6
+},
+{
+"name": "Topper",
+"w": 1579,
+"l": 1489,
+"p": 74,
+"units": 87.9
 },
 {
 "name": "Cam Is Money",

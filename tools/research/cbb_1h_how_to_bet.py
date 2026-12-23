@@ -39,3 +39,29 @@ u = p = dd = 0; S = L_ = 0
 for x in sorted(M, key=lambda x: x['day']):
     d = x['l'] - x['p']; u += 0 if not d else 1 if d > 0 else -k(x['o']); S = S + 1 if d < 0 else 0 if d > 0 else S; L_ = max(L_, S); p = max(p, u); dd = max(dd, p - u)
 print('units', round(u, 1), 'worst drop', round(dd, 1), 'longest losing run', L_)
+print('\n=== signal from other books, bet at his ===')
+G = collections.defaultdict(dict)
+for x in R: G[x['g']][x['b']] = x
+SG = ('68', '79', '71')
+def sig(D, need):
+    return sum(b in D and D[b]['ex'] >= .012-1e-9 for b in SG) >= need
+def his(D, f=lambda x: True, books=MINE): 
+    X = [D[b] for b in books if b in D and ok(D[b], -130) and f(D[b])]
+    return max(X, key=lambda x: (x['l'], -k(x['o']))) if X else None
+def run(n, need, f=lambda D, x: True, books=MINE):
+    X = []
+    for D in G.values():
+        if sig(D, need):
+            x = his(D, books=books)
+            if x and f(D, x): X.append(x)
+    line(n, X); return X
+mid = lambda D: sorted(D[b]['l'] for b in SG if b in D)[(sum(b in D for b in SG)-1)//2]
+for need in (1, 2, 3): run(f'{need}+ of DK/365/BR flag', need)
+for need in (1, 2): run(f'{need}+ flag, his line >= theirs', need, lambda D, x: x['l'] >= max(D[b]['l'] for b in SG if b in D and D[b]['ex'] >= .012-1e-9))
+for need in (1, 2): run(f'{need}+ flag, his line >= mid', need, lambda D, x: x['l'] >= mid(D))
+run('1+ flag, not Fanatics', 1, books=('69', '75', '49')); run('1+ flag and his book flags', 1, lambda D, x: x['ex'] >= .012-1e-9)
+print('his book flags, others do NOT:'); line('  any his book', [x for D in G.values() if any(b in D for b in SG) and not sig(D, 1) for x in [his(D, lambda x: x['ex'] >= .012-1e-9)] if x])
+line('  Fanatics only', [D['2988'] for D in G.values() if '2988' in D and D['2988']['ex'] >= .012-1e-9 and any(b in D for b in SG) and not sig(D, 1)])
+line('  Fanatics + others flag', [D['2988'] for D in G.values() if '2988' in D and D['2988']['ex'] >= .012-1e-9 and sig(D, 1)])
+line('his books minus Fanatics', best([x for x in Q if x['b'] in ('69', '75', '49') and ok(x, -130)]))
+F = [x['ex'] for x in R if x['b'] == '2988']; print('avg share over normal, Fanatics', sum(F)/len(F), {N[b]: round(sum(x['ex'] for x in R if x['b'] == b and x['y'] == 2027)/max(1, sum(x['b'] == b and x['y'] == 2027 for x in R)), 5) for b in N})

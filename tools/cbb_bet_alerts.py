@@ -483,7 +483,9 @@ def main(sp, op):
                 + (f"Profitable analysts with it: {', '.join(n + took_txt(n) for n in with_)}." if with_
                    else 'No profitable analyst on it yet.')
                 + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
-        if post(hook, text):
+        # NO DISCORD FOR THIS RULE (Aidan, Dec 23 2026: "Only send discord messages for our new model with 4+ and v2"): the only CBB spread picks
+        # sent are the both4 ones (spread_v2_watch). The bet is still saved in state "alerts", so the morning run logs and grades it as before.
+        if SPREAD_BET_DISCORD is False or post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                                         kind=(faded.get('kind') if faded else kind), side=side, side_line=side_line, book_home_line=ln_, model_home_line=round(model, 2),
@@ -498,7 +500,7 @@ def main(sp, op):
     except Exception as e: print('spread v2 check failed', repr(e))
     state['updated'] = now.isoformat()
     json.dump(state, open(op, 'w'))
-    print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} alerts sent')
+    print(f'{len(ML)} upcoming model lines; {len(board)} games with lines; {found} model edges; {len(picks)} analyst picks; {sent} new spread bets saved (not sent)')
 
 
 RAW = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/'
@@ -601,6 +603,7 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
     print(f'totals v2: {len(rows)} upcoming games; {opened} with an opener; {found} picks; {moved} not at a bettable number; {sent} alerts sent')
 
 
+SPREAD_BET_DISCORD = False   # current model's own spread bets: saved and graded, not sent (Dec 23 2026)
 SPREAD_CUR_EDGE = 4.0   # the current model's edge at the opener, the same 4+ as the real bet rule
 DEC_BT = 'paper test: 101-59 (63.1%) in 2024-25 and 2025-26 with stand-in ratings for the current model, 12-5 this December through the 22nd'
 
@@ -688,7 +691,7 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
                             f"Opener {side} {L(op_s)}. Spread v2 expects a close near {L(x['model_line'])}. Current model {L(ca)}: {op_s - ca:.1f} pts off the opener.\n"
                             + 'Best now: ' + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in offs[:5]) + ('' if cur_s is None else f" · market {L(cur_s)}") + '.\n'
                             f"Tracked at {b['book']} {L(b['line'])} ({int(b['odds']):+d}). Counts only at {L(op_s)} or better at a price better than -115."
-                            + (' Massachusetts team: Novig only.' if ma else '') + f"\nNot a proven bet yet ({DEC_BT}). If the regular CBB bet alert also sent this game, it's the same side, not a second bet.\n{PAGE}")
+                            + (' Massachusetts team: Novig only.' if ma else '') + f"\nNot a proven bet yet ({DEC_BT}).\n{PAGE}")
                     if not hook or not post(hook, text): continue   # tracked only once it was sent; tried again in 5 minutes
                     sent += 1
                 state['spread_v2'].append(x); have.add(x['key']); new += 1

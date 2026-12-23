@@ -1,0 +1,16 @@
+{
+ "requested_at": "2026-12-23T18:45:00.000Z",
+ "id": "ncaaf-louisiana-airforce-parlay",
+ "sport": "ncaaf",
+ "page": "cfb.html",
+ "player": "",
+ "bet": "Parlay: Louisiana ML + Air Force ML",
+ "odds": "-112",
+ "book": "Novig",
+ "size": "2.24u to win 2.00u",
+ "game": "Louisiana at Jacksonville State + UTSA at Air Force · Wed, Dec 23 · 2:00 PM ET",
+ "legs": ["Louisiana ML (at Jacksonville State)", "Air Force ML (vs UTSA)"],
+ "status": "open",
+ "result": "Pending",
+ "why": ""
+}

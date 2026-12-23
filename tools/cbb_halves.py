@@ -22,7 +22,7 @@ from datetime import datetime, timezone, timedelta
 from zoneinfo import ZoneInfo
 
 ET = ZoneInfo('America/New_York')
-AN = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds={b}&division=D1&periods=event,firsthalf&date={d}'
+AN = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds={b}&division=D1&periods=event,firsthalf,secondhalf&date={d}'
 BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics'}
 CLOSERS = tuple(BOOKS) + ('68', '79', '71')          # + DraftKings, bet365, BetRivers: only for the closing number, never a bet
 SHARE, MAXP = .48, -130          # 1H total / full-game total at the same book; skip prices worse than -130
@@ -114,6 +114,7 @@ def read(j):
         x = dict(id=str(g['id']), t=parse_t(g['start_time']), status=g.get('status'), h=h.get('full_name') or h.get('location'), a=a.get('full_name') or a.get('location'), mk=g.get('markets') or {})
         h1 = half_points(g.get('status'), b)
         if h1 is not None: x['h1'] = h1
+        if g.get('status') == 'complete' and b.get('total_home_points') is not None and b.get('total_away_points') is not None: x['fin'] = int(b['total_home_points']) + int(b['total_away_points'])
         out.append(x)
     return out
 
@@ -183,7 +184,7 @@ def test():
     S5 = {}; step(S5, R(withsp('scheduled', -7.5)), tip - timedelta(minutes=30)); assert S5['games']['1']['sp'] == -7.5
     S6 = {'games': {'1': dict(h='Duke', a='UNC', t='2026-12-18T00:00:00Z', day='2026-12-17', l=72.5, od=-110, bk='FanDuel', h1=68, r='W', pl=1.0, cl=72.5)}}
     step(S6, R(withsp('complete', 16.5, half=(35, 33))), tip + timedelta(days=5)); assert S6['games']['1']['sp'] == 16.5 and S6['games']['1']['l'] == 72.5   # older plays get filled in
-    print('cbb_halves: all checks passed')
+    print('cbb_halves: all checks passed'); import cbb_halves_more; cbb_halves_more.test()
 
 
 if __name__ == '__main__':
@@ -191,13 +192,18 @@ if __name__ == '__main__':
     path = sys.argv[2]; S = json.load(open(path)) if os.path.exists(path) else {}
     now = now_utc(); d0 = now.astimezone(ET).date()
     open_days = {x['day'] for x in (S.get('games') or {}).values() if ('r' not in x or 'cl' not in x or 'sp' not in x) and x.get('day')}
-    days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
+    import cbb_halves_more as M                                       # moving-cutoff 1H Unders and 2H Overs, saved alongside
+    open_days |= M.open_days(S); days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
     games = []
     try:
         for d in days: games += read(get(AN.format(b=','.join(CLOSERS), d=d.replace('-', ''))))
         S.pop('err', None)
     except Exception as e:
         S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()
-    wait = step(S, list({g['id']: g for g in games}.values()), now)
+    games = list({g['id']: g for g in games}.values()); wait = step(S, games, now)
+    try:
+        w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'])
+        wait = min(x for x in (wait, w) if x) if wait or w else 0
+    except Exception as e: S['err_more'] = f'{type(e).__name__}: {e}'[:160]; print(S['err_more'])
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"CBB 1H unders: {len(S['games'])} tracked, record {S['rec']}"); print(wait)

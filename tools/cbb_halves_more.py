@@ -1,0 +1,113 @@
+"""Two more CBB half PAPER tests, saved in the same halves.json as tools/cbb_halves.py (Aidan, Dec 23 2026: "Yes"). No alerts, not bets.
+tools/cbb_halves.py runs track() after its own pass and keeps the plain 48% rule unchanged, so the three can be compared.
+
+  mv   1H Under, cutoff that moves with the spread. Late fouling adds second-half points in close games, so the normal first-half share
+       of the final score is NORM[0] + NORM[1] * spread (46.5% at pick'em, 47.0% at 10, 47.7% at 25; 13,200 games). The play is the
+       1H Under at a book whose own 1H share is OVER or more above that. Backtest, one a game, normal share fitted on the other seasons:
+       415-281 (59.6%), +10.1%; +10.6%, +10.7%, +8.0% by season. The 1.2 was picked after seeing the results.
+  so   2H Over at the pregame line when that book's 1H total is 48%+ of its full-game total (the same mispricing from the other side, not a
+       separate edge). 181-129 (58.4%), +9.7%; spreads of 8.5+ 143-97. Graded on everything after halftime, overtime included.
+       The feed marks some in-game 2H numbers as pregame, so a 2H line must sit within NEAR points of full game minus 1H at the same book.
+Research: tools/research/cbb_late_fouls.py.       python3 tools/cbb_halves_more.py --test
+"""
+import sys, os, statistics
+from datetime import datetime, timezone, timedelta
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+NORM, CAP, OVER, SHARE, NEAR, MAXP = (.4652, .000492), 30, .012, .48, 1.5, -130
+KEYS = ('mv', 'so')
+
+
+def normal(sp): return NORM[0] + NORM[1] * min(abs(sp), CAP)
+
+
+def book_lines(C, mk, b):
+    """This book's pregame full-game total, 1H total and spread, or None."""
+    fg = C.pre(mk, b, 'event', 'over') or C.pre(mk, b, 'event', 'under'); u = C.pre(mk, b, 'firsthalf', 'under')
+    if not fg or not u or not 100 <= fg[0] <= 200 or not 40 <= u[0] <= 110: return None
+    sp = next((float(m['value']) for m in (((mk.get(b) or {}).get('event') or {}).get('spread') or []) if not m.get('is_live') and m.get('side') == 'home' and m.get('value') is not None), None)
+    return dict(fg=fg[0], u=u, sp=sp, sh=u[0] / fg[0])
+
+
+def pick(C, k, mk):
+    q = []
+    for b, name in C.BOOKS.items():
+        L = book_lines(C, mk or {}, b)
+        if not L: continue
+        if k == 'mv':
+            if L['sp'] is None or L['sh'] - normal(L['sp']) < OVER - 1e-9: continue
+            p = L['u']
+        else:
+            p = C.pre(mk, b, 'secondhalf', 'over')
+            if L['sh'] < SHARE - 1e-9 or not p or abs(p[0] - (L['fg'] - L['u'][0])) > NEAR: continue
+        q.append(dict(l=p[0], od=p[1], bk=name, fg=L['fg'], sh=round(L['sh'], 4), sp=L['sp'], ok=C.cost(p[1]) <= C.cost(MAXP) + 1e-9) | (dict(nm=round(normal(L['sp']), 4)) if k == 'mv' else {}))
+    if not q: return None
+    s = 1 if k == 'mv' else -1                                  # Unders want the higher line, Overs the lower one, then the better price
+    return max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
+
+
+def middle(C, k, mk):
+    """Middle of the books' pregame lines. Kept from the last pass before tip, because the feed later mixes in halftime numbers."""
+    v = []
+    for b in C.CLOSERS:
+        L = book_lines(C, mk or {}, b)
+        if not L: continue
+        p = L['u'] if k == 'mv' else C.pre(mk, b, 'secondhalf', 'over')
+        if p and (k == 'mv' or abs(p[0] - (L['fg'] - L['u'][0])) <= NEAR): v.append(p[0])
+    return statistics.median(v) if v else None
+
+
+def track(C, S, games, now):
+    """One pass over both tests. Returns seconds to wait (0 = nothing pending)."""
+    wait = 0
+    for k in KEYS:
+        G = S.setdefault(k, {}).setdefault('games', {})
+        for g in games:
+            i = g['id']; x = G.get(i)
+            if g['status'] in ('postponed', 'cancelled'): G.pop(i, None); continue
+            if g['status'] in ('scheduled', 'time-tbd') and now < g['t']:
+                q = pick(C, k, g['mk'])
+                if not q: G.pop(i, None); continue
+                x = G.setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), now=q)
+                m = middle(C, k, g['mk'])
+                if m is not None: x['cl'] = m
+                if q['ok']: x.update({n: v for n, v in q.items() if n != 'ok' and v is not None})
+            elif x and 'l' not in x: del G[i]
+            elif x and 'r' not in x:
+                h1, fin = g.get('h1'), g.get('fin'); pts = h1 if k == 'mv' else None if h1 is None or fin is None else fin - h1
+                if pts is None: continue
+                r, _ = C.pl(x['l'], pts, x['od'])
+                if k == 'so': r = {'W': 'L', 'L': 'W'}.get(r, r)
+                x.update(pts=pts, r=r, pl=C.units(r, x['od']))
+        D = [x for x in G.values() if x.get('r')]; c = lambda r: sum(x['r'] == r for x in D)
+        S[k]['rec'] = dict(w=c('W'), l=c('L'), p=c('P'), u=round(sum(x['pl'] for x in D), 2))
+        if k == 'mv' and any('l' in x and 'r' not in x and timedelta(0) <= now - C.parse_t(x['t']) < timedelta(hours=3) for x in G.values()): wait = 300
+    return wait
+
+
+def open_days(S): return {x['day'] for k in KEYS for x in ((S.get(k) or {}).get('games') or {}).values() if 'r' not in x and x.get('day')}
+
+
+def test():
+    import cbb_halves as C
+    def bk(fg, h1, h2, sp, u=-110, o=-110):
+        T = lambda v, a, b: [dict(side='over', value=v, odds=a, is_live=False), dict(side='under', value=v, odds=b, is_live=False)]
+        return {'event': dict(total=T(fg, -110, -110), spread=[dict(side='home', value=sp, is_live=False)]), 'firsthalf': dict(total=T(h1, -110, u)), 'secondhalf': dict(total=T(h2, o, -110))}
+    gm = lambda mk, st='scheduled', **b: C.read(dict(games=[dict(id=1, start_time='2026-12-24T00:00:00Z', status=st, home_team_id=1, away_team_id=2, teams=[dict(id=1, full_name='Duke'), dict(id=2, full_name='UNC')], boxscore=b, markets=mk)]))
+    assert round(normal(0), 4) == .4652 and round(normal(-10), 4) == .4701 and normal(45) == normal(30)
+    a = {'69': bk(150, 71.7, 78.5, -1)}; assert pick(C, 'mv', a)['l'] == 71.7 and pick(C, 'so', a) is None              # 47.8% clears a pick'em, not the flat 48%
+    b = {'69': bk(150, 72.5, 77.5, -25)}; assert pick(C, 'mv', b) is None and pick(C, 'so', b)['l'] == 77.5             # 48.3% isn't enough at 25
+    assert pick(C, 'so', {'69': bk(150, 72.5, 84.5, -25)}) is None and pick(C, 'mv', {'68': bk(150, 74, 76, -1)}) is None  # in-game 2H number; not his book
+    c = {'69': bk(150, 73, 77, -3, o=-140), '75': bk(150, 73.5, 77.5, -3)}
+    assert pick(C, 'mv', c)['bk'] == 'BetMGM' and pick(C, 'so', c)['bk'] == 'BetMGM' and middle(C, 'so', c) == 77.25       # -140 is too expensive
+    tip = datetime(2026, 12, 24, tzinfo=timezone.utc); S = {}; track(C, S, gm(c), tip - timedelta(minutes=30)); assert set(S['mv']['games']) == set(S['so']['games']) == {'1'}
+    assert open_days(S) == {'2026-12-23'}
+    half = dict(period=2, clock='15:00', total_home_firsthalf_points=35, total_away_firsthalf_points=33, total_home_points=40, total_away_points=35)
+    assert track(C, S, gm(c, 'inprogress', **half), tip + timedelta(hours=1)) == 0 and S['mv']['games']['1']['r'] == 'W' and 'r' not in S['so']['games']['1']
+    track(C, S, gm(c, 'complete', **(half | dict(total_home_points=80, total_away_points=70))), tip + timedelta(hours=3)); x = S['so']['games']['1']
+    assert x['pts'] == 82 and x['r'] == 'W' and x['cl'] == 77.25 and S['so']['rec']['w'] == 1 and not open_days(S)
+    S = {}; track(C, S, gm(c), tip - timedelta(minutes=30)); track(C, S, gm({'69': bk(150, 70, 80, -3)}), tip - timedelta(minutes=5)); assert not S['mv']['games'] and not S['so']['games']
+    print('cbb_halves_more: all checks passed')
+
+
+if __name__ == '__main__': test()

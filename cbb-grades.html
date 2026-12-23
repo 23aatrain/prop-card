@@ -225,7 +225,7 @@ h2,.num,.big,.grd,.gr,.kpis b,.tp-head h4,.tp-tiles b{font-weight:400;letter-spa
 <h2>Future edges</h2>
 <p class="mut" id="emeta"></p>
 <div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Bet</th><th>Best now</th><th class="r">Units</th><th class="r">Edge</th><th>Vs</th><th class="r">Blend line</th><th class="r">Mine / TR</th><th>Analysts with it</th><th>Card</th></tr></thead><tbody id="eb"></tbody></table></div>
-<div id="totedges" data-pfold="totedges"></div><div id="injwatch" data-pfold="injwatch"></div><div id="h1unders" data-pfold="h1unders"></div><div id="papertotals" data-pfold="papertotals"></div>
+<div id="totedges" data-pfold="totedges"></div><div id="injwatch" data-pfold="injwatch"></div><div id="halves" data-pfold="halves"></div><div id="papertotals" data-pfold="papertotals"></div>
 <p class="mut" id="units-note">Every model edge on a game in the next 3 days is a bet, except games in November: 4+ points off the opening line (or 5+ off the current consensus) on a game with a spread under 20. Bets are sized to win: <b>1 unit</b> on every bet (4+ vs the opener from December on went 50-32, 61.0%, in 2025-26 with the month weights; November edges lost in both seasons tested, so November games get no bets). Profitable CBB analysts (Action Network or SportsLine list) with or against a bet are shown as a note and don't change the stake (Dec 15 2026). <b>Only profitable bets are listed</b> (Dec 2 2026), checked at today's best number for every unit: 7+ points from the model at any price (58.2% against the close over six seasons), or 4+ at the opener's number or better at a price better than -115. 5–7 points at a moved number went 52.8% against the close, about break-even, so it is not a bet. The edges log notes who agreed, so bets with and without analyst agreement can be compared. Games with a Massachusetts team (Boston College, Boston University, Harvard, Holy Cross, Merrimack, Northeastern, Stonehill, UMass, UMass Lowell) can only be bet at Novig, so only Novig's line is shown for them. Lines refresh every 5 minutes while this page is open, and new openers are alerted on Discord. Lines are the home team's (− = home favored).</p>
 </div></section>
 <section class="band" id="slate"><div class="wrap">
@@ -844,25 +844,5 @@ async function draw(){try{
  }catch(_){}}
 draw();setInterval(draw,3e5)})();
 </script>
-<script>
-// 1H Unders paper tracker (Aidan, Dec 17 2026): tools/cbb_halves.py, data on the cbb-halves-data branch. Paper only, never a bet or alert.
-(async()=>{const el=document.getElementById('h1unders');if(!el)return;
-const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const dtm=s=>new Date(s).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});   // day + time (Aidan, Dec 22 2026)
-const tm=s=>new Date(s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'});
-const day=d=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(d||'');return m?new Date(+m[1],m[2]-1,+m[3]).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):e(d)};
-const od=o=>o==null?'':(o>0?'+':'')+o;const pc=v=>(v*100).toFixed(1)+'%';
-const sp=g=>g.sp==null?'–':g.sp===0?'PK':String(Math.abs(g.sp));   // full-game spread size (Aidan, Dec 23 2026)
-const res=r=>r?`<b class="${r==='W'?'pos':r==='L'?'neg':''}">${r==='W'?'Win':r==='L'?'Loss':'Push'}</b>`:'<span class="mut">open</span>';
-async function draw(){try{
- const S=await (await fetch('https://raw.githubusercontent.com/23aatrain/prop-card/cbb-halves-data/halves.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'})).json();
- const now=Date.now(),A=Object.values(S.games||{}),U=A.filter(g=>Date.parse(g.t)>now).sort((a,b)=>a.t.localeCompare(b.t));
- el.innerHTML=`<h3 style="margin:22px 0 4px">1st half Unders (paper only, not bets)</h3><p class="mut">When a book’s first-half total is 48% or more of its own full-game total, it has priced the first half too high. The paper play is that 1H Under at the best of FanDuel, BetMGM, Caesars and Fanatics, −130 or better, at the last number before tip. Backtest on each book’s own lines: 1017-784 (56.5%), about +4% at the real prices, from 2024-25 to Dec 16, 2026, positive each season (2025-26 only just). Below 47.5% the Under loses. Each is sized to win 1 unit, graded at halftime. Records are also split by the full-game spread: in the backtest, counting each game once, spreads under 7 went 194-132 (59.5%), 7 to 14.5 went 165-148 (52.7%) and 15+ went 339-281 (54.7%). That gap could be luck, so every game is still tracked.${S.updated?` Checked ${tm(S.updated)} ET.`:''}</p>`
- +(U.length?`<div class="scroll s2"><table class="stack"><thead><tr><th>Tip (ET)</th><th>Game</th><th>Paper play</th><th class="r">Spread</th><th class="r">Full game</th><th class="r">1H share</th><th>Best now</th></tr></thead><tbody>${U.map(g=>`<tr><td>${dtm(g.t)}</td><td>${e(g.a)} @ ${e(g.h)}</td><td>${g.l!=null?`<b>1H Under ${g.l} ${od(g.od)}</b> <span class="mut">${e(g.bk)}</span>`:'<span class="mut">no playable price yet</span>'}</td><td class="r">${sp(g)}</td><td class="r">${g.fg??g.now?.fg??''}</td><td class="r">${pc(g.sh??g.now?.sh??0)}</td><td>${g.now?`${g.now.l} ${od(g.now.od)} <span class="mut">${e(g.now.bk)}</span>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">No 1H Under spots in the games left today and tomorrow.</p>')
- +paperStats(A.filter(g=>g.l!=null).map(g=>{const c=g.r&&g.cl!=null?g.cl:null,k=c==null?null:paperGrade(c-g.h1);return{t:g.t,r:g.r||'',u:g.pl,clv:c==null?null:g.l-c,alt:{cl:k},live:Date.parse(g.t)<=now,game:`${e(g.a)} @ ${e(g.h)}`,pick:`<b>Under ${g.l}</b> ${od(g.od)} <span class="mut">${e(g.bk)}</span>`,close:c,fin:g.h1,fg:g.fg,sh:g.sh,sp:sp(g),g:g.sp==null?[]:[Math.abs(g.sp)<7?'s':Math.abs(g.sp)<15?'m':'b']}}),
-  {main:'At your books',alt:[['cl','Vs the close','Vs close']],groups:[['s','Spread under 7'],['m','Spread 7 to 14.5'],['b','Spread 15+']],fin:'1H points',cols:[['Spread',b=>b.sp],['Full game',b=>b.fg],['1H share',b=>b.sh==null?null:pc(b.sh)]]})
- +'<p class="mut no-fold">Close = the middle of the books’ last 1st half totals.</p>';
- }catch(_){}}
-draw();setInterval(draw,3e5)})();
-</script>
+<script src="cbb-halves.js"></script>
 </body></html>

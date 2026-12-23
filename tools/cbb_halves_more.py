@@ -14,7 +14,8 @@ tools/cbb_halves.py runs track() after its own pass and keeps the plain 48% rule
        how far the line really moved. No backtest: the saved history only has openers and closers. At the openers the rule lost 4.1%.
 AT HIS BOOKS ONLY (FanDuel, BetMGM, Caesars, Fanatics; tools/research/cbb_1h_how_to_bet.py), the numbers the page shows: mv 249-182 (57.8%,
 +7.6%; -0.7%, +20.7%, +2.9% by season), flat 48% 442-356 (55.4%, +3.2%), so 291-237 (55.1%, +3.4%). The higher figures above also used
-DraftKings, bet365 and BetRivers, where he can't bet. "Another book agrees" was tested and turned down (Dec 23 2026).
+DraftKings, bet365 and BetRivers, where he can't bet. theScore added Dec 23 2026 (saved lines start in 2025-26): mv with it 344-235 (59.4%, +10.4%), flat 48% 551-431 (56.1%, +4.3%).
+"Another book agrees" was tested and turned down (Dec 23 2026).
 "Model agrees" (Dec 23 2026: "Yes track it"): tag() saves the totals model v2 projection (mt) on both 1H Under rules' plays, with
 ag = 1 when it is under the full-game total of the play, 0 when it is over. The model starts from the opener, as in tools/totals/paper.py.
 Backtest on 2024-25 and 2025-26, each graded by a model fitted on the other season: moving cutoff 113-57 (66.5%) when it agreed, 201-142
@@ -59,6 +60,7 @@ def pick(C, k, mk):
     s = 1 if k == 'mv' else -1                                  # Unders want the higher line, Overs the lower one, then the better price
     p = max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
     if k == 'so': return p
+    p = p | dict(trig=[x['bk'] for x in q])                      # every book whose own lines pass
     import cbb_novig
     return cbb_novig.better(p, mk)
 

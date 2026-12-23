@@ -3,9 +3,10 @@ name: CBB 1H Unders paper tracker
 # book's first-half total is 48%+ of its own full-game total (tools/cbb_halves.py). No alerts, no bets. Hourly in season; a run stays
 # alive while a game is within 90 minutes of tip (a pass every 10 minutes), and every 5 minutes while a paper play is in its first half
 # so it grades at halftime (Dec 19 2026). Publishes to the cbb-halves-data branch.
+# Dec 23 2026 ("Send bet in discord when bettable"): moving-cutoff 1H Unders go to the CBB Discord channel near tip (tools/cbb_1h_alerts.py).
 on:
   schedule:
-    - cron: '41 * * 11,12,1,2,3,4 *'
+    - cron: '11,41 * * 11,12,1,2,3,4 *'   # twice an hour since Dec 23 2026: GitHub starts some runs 40+ minutes late, and the Discord plays go out near tip
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Log prices and results
         env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CBB || secrets.DISCORD_WEBHOOK }}   # moving-cutoff 1H Unders when bettable (Dec 23 2026)
           REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
         run: |
           set +e -o pipefail

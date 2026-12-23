@@ -15,6 +15,7 @@ import sys, json, os, statistics
 from datetime import datetime, timezone, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cbb_halves as C
+C.BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics'}; C.CLOSERS = tuple(C.BOOKS) + ('68', '79', '71')   # theScore was added for CBB only (Dec 23 2026)
 
 AN = 'https://api.actionnetwork.com/web/v2/scoreboard/nba?bookIds={b}&periods=event,firsthalf&date={d}'
 SHARE, MAXP = .515, -120

@@ -23,7 +23,7 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo('America/New_York')
 AN = 'https://api.actionnetwork.com/web/v2/scoreboard/ncaab?bookIds={b}&division=D1&periods=event,firsthalf,secondhalf&date={d}'
-BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics'}
+BOOKS = {'69': 'FanDuel', '75': 'BetMGM', '49': 'Caesars', '2988': 'Fanatics', '4620': 'theScore'}   # theScore: Aidan, Dec 23 2026 ("Yes"); tools/research/cbb_1h_thescore.py
 CLOSERS = tuple(BOOKS) + ('68', '79', '71')          # + DraftKings, bet365, BetRivers: only for the closing number, never a bet
 SHARE, MAXP = .48, -130          # 1H total / full-game total at the same book; skip prices worse than -130
 
@@ -185,7 +185,7 @@ def test():
     S5 = {}; step(S5, R(withsp('scheduled', -7.5)), tip - timedelta(minutes=30)); assert S5['games']['1']['sp'] == -7.5
     S6 = {'games': {'1': dict(h='Duke', a='UNC', t='2026-12-18T00:00:00Z', day='2026-12-17', l=72.5, od=-110, bk='FanDuel', h1=68, r='W', pl=1.0, cl=72.5)}}
     step(S6, R(withsp('complete', 16.5, half=(35, 33))), tip + timedelta(days=5)); assert S6['games']['1']['sp'] == 16.5 and S6['games']['1']['l'] == 72.5   # older plays get filled in
-    print('cbb_halves: all checks passed'); import cbb_halves_more; cbb_halves_more.test(); import cbb_novig; cbb_novig.test()
+    print('cbb_halves: all checks passed'); import cbb_halves_more; cbb_halves_more.test(); import cbb_novig; cbb_novig.test(); import cbb_1h_alerts; cbb_1h_alerts.test()
 
 
 if __name__ == '__main__':
@@ -211,6 +211,8 @@ if __name__ == '__main__':
     try:
         w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'], 'first number', S['fn']['rec'])
         wait = min(x for x in (wait, w) if x) if wait or w else 0
+        import cbb_1h_alerts
+        print('discord', cbb_1h_alerts.run(sys.modules[__name__], S, games, now), 'sent')
         print('model totals tagged', M.tag(sys.modules[__name__], S, games, M.model_rows(sys.modules[__name__], now), now))
     except Exception as e: S['err_more'] = f'{type(e).__name__}: {e}'[:160]; print(S['err_more'])
     json.dump(S, open(path, 'w'), separators=(',', ':'))

@@ -213,6 +213,8 @@ if __name__ == '__main__':
         wait = min(x for x in (wait, w) if x) if wait or w else 0
         import cbb_1h_alerts
         print('discord', cbb_1h_alerts.run(sys.modules[__name__], S, games, now), 'sent')
+        # look every 10 minutes from five hours before a tip, so early looks go out while the number is still there (Dec 23 2026)
+        if not wait and any(g['status'] in ('scheduled', 'time-tbd') and timedelta(0) < g['t'] - now <= timedelta(hours=5) for g in games): wait = 600
         print('model totals tagged', M.tag(sys.modules[__name__], S, games, M.model_rows(sys.modules[__name__], now), now))
     except Exception as e: S['err_more'] = f'{type(e).__name__}: {e}'[:160]; print(S['err_more'])
     json.dump(S, open(path, 'w'), separators=(',', ':'))

@@ -116,7 +116,7 @@
       "reason": "plans to enter transfer portal",
       "source": "https://www.kptv.com/2026/12/19/report-osu-quarterback-braden-atkinson-enter-transfer-portal/",
       "first_seen": "2026-12-19T01:52:28Z",
-      "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl"
+      "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl; CBS/Field Level Media Dec 22: status 'in limbo', coach hedged; Stanford notebook Dec 20: 'unlikely' to play"
     },
     {
       "team": "Minnesota",
@@ -2112,6 +2112,103 @@
       "source": "https://www.cbssports.com/betting/news/arizona-state-vs-washington-independence-bowl-picks-former-pac-12-rivals-reunite-tuesday-but-asu-depleted/",
       "first_seen": "2026-12-14T18:57:47Z",
       "note": "First news: his own X post announcing portal plans (x.com/albert_smith3/status/2132550635895849145, Dec 14); CBS Sports Dec 22 reports him out of the Independence Bowl."
+    },
+    {
+      "team": "Arizona State",
+      "player": "Cameron Dyer",
+      "reason": "transfer portal",
+      "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/transfer-portal-tracker",
+      "first_seen": "2026-12-22T01:23:38Z",
+      "note": "listed as departing in Arizona Sports portal tracker (Dec 21 6:23 PM MST, earliest dated report found); Athlon final injury report Dec 22 lists him out"
+    },
+    {
+      "team": "Arizona State",
+      "player": "DeSean Bryant Jr.",
+      "reason": "transfer portal",
+      "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/transfer-portal-tracker",
+      "first_seen": "2026-12-22T01:23:38Z",
+      "note": "listed as departing in Arizona Sports portal tracker (Dec 21, earliest dated report found); Athlon Dec 22 lists him out"
+    },
+    {
+      "team": "Arizona State",
+      "player": "AJ Ia",
+      "reason": "transfer portal",
+      "source": "https://arizonasports.com/ncaa/arizona-state/asu-football/transfer-portal-tracker",
+      "first_seen": "2026-12-22T01:23:38Z",
+      "note": "listed as departing in Arizona Sports portal tracker (Dec 21, earliest dated report found); Athlon Dec 22 lists him out; missed last game"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Jarmaine Mitchell",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T01:23:38Z",
+      "note": "listed as departing OT in Arizona Sports portal tracker (Dec 21); Athlon Dec 22 final injury report lists him out"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Nigel Prince",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no earlier dated report found"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Zeth Thues",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; missed last game; no earlier dated report found"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Zyrus Fiaseu",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no earlier dated report found"
+    },
+    {
+      "team": "Arizona State",
+      "player": "Harry Hassmann",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no earlier dated report found"
+    },
+    {
+      "team": "Washington",
+      "player": "CJ Christian",
+      "reason": "injury",
+      "source": "https://www.si.com/college/washington/football/safety-cj-christian-lost-to-uw-with-achilles-tear-01kph72kzw5h",
+      "first_seen": "2026-04-18T22:08:09Z",
+      "out_since": "2026-04-14",
+      "note": "Achilles tear in spring practice; Athlon Dec 22 lists him out"
+    },
+    {
+      "team": "Washington",
+      "player": "Jordan Washington",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no dated report of this injury found (neck injury in spring 2026 per SI Apr 18)"
+    },
+    {
+      "team": "Washington",
+      "player": "Christian Moss",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no earlier dated report found"
+    },
+    {
+      "team": "Washington",
+      "player": "Landen Hatchett",
+      "reason": "out (reason not given)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-arizona-state-washington-independence-bowl-will-cutter-boley-omarion-miller-play",
+      "first_seen": "2026-12-22T21:30:00Z",
+      "note": "Athlon final injury report Dec 22; no earlier dated report found"
     }
   ]
 }

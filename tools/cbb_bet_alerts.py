@@ -677,11 +677,34 @@ def parse_covers(page):
     """{normalized 'school nickname': [(normalized player, status, reason)]} from the page's team and player links, whatever the layout."""
     out, team, cur = {}, None, None
     page = re.sub(r'<(script|style)\b.*?</\1>', ' ', page, flags=re.S | re.I)
-    for m in re.finditer(r'/ncaab/teams/main/([a-z0-9-]+)|/ncaab/players/\d+/([a-z0-9-]+)|\b(Out|Doubtful|Questionable|Probable|Day-to-Day|Game Time Decision)\s*-\s*([A-Za-z /]{2,40})', page, re.I):
-        if m.group(1): team = norm(re.sub(r'\ba (m|t)\b', r'a and \1', m.group(1).replace('-', ' '))); out.setdefault(team, []); cur = None
+    for m in re.finditer(r'/ncaab/teams/main/([^"/?#\s<>]+)|/ncaab/players/\d+/([a-z0-9-]+)|\b(Out|Doubtful|Questionable|Probable|Day-to-Day|Game Time Decision)\s*-\s*([A-Za-z /]{2,40})', page, re.I):
+        if m.group(1): team = norm(re.sub(r'\ba (m|t)\b', r'a and \1', urllib.parse.unquote(m.group(1)).replace('-', ' '))); out.setdefault(team, []); cur = None
         elif m.group(2): cur = person(m.group(2))
         elif team and cur: out[team].append((cur, m.group(3).title(), m.group(4).strip())); cur = None
     return out
+
+
+# Covers' team name when neither the exact name nor the school + nickname rule in inj_for() finds it: {norm(our full name): norm(theirs)}
+COVERS_ALIAS = {'connecticuthuskies': 'uconnhuskies', 'massachusettsminutemen': 'umassminutemen', 'williamandmarytribe': 'williammarytribe',
+                'georgewashingtoncolonials': 'georgewashingtonrevolutionaries', 'grandcanyonantelopes': 'grandcanyonlopes',
+                'longbeachst49ers': 'longbeachstbeach', 'lsuneworleansprivateers': 'neworleansprivateers'}
+
+
+def inj_key(inj, t):
+    """The team's key on Covers' page, or None. Aidan, Dec 22 2026: exact full names missed about 1 game in 7 ("Utah Utes" is "Utah Runnin'
+    Utes" there), so next try the same school at the start and the same last nickname word at the end, only when exactly one team fits."""
+    full = norm(t.get('full_name'))
+    if full in inj: return full
+    if COVERS_ALIAS.get(full) in inj: return COVERS_ALIAS[full]
+    fn, dn = str(t.get('full_name') or ''), str(t.get('display_name') or '')
+    schools = {norm(v) for v in (t.get('location'), fn[:-len(dn)] if dn and fn.endswith(dn) else '') if norm(v)}
+    nick = norm(fn.split()[-1]) if fn.split() else ''   # Action Network's display_name is usually the school, not the nickname
+    hits = [k for k in inj if nick and k.endswith(nick) and any(k.startswith(x) for x in schools)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def inj_for(inj, t):
+    return inj.get(inj_key(inj, t))
 
 
 def covers_page():
@@ -747,14 +770,17 @@ def injury_watch(state, now, ML):
     inj = covers_page()
     if not inj: raise ValueError('no teams read from the injury page')
     rot = json.load(open(os.path.join(ROOT, 'cbb-data', 'rotations.json'), encoding='utf-8'))['teams']
-    rows, unread, n = [], [], 0
+    rows, unread, n, missed, top = [], [], 0, set(), None
     for m in left:
         g = next((g for g in board if (team_is(Tm(g)[0], m['home']) and team_is(Tm(g)[1], m['away'])) or (team_is(Tm(g)[0], m['away']) and team_is(Tm(g)[1], m['home']))), None)
         if not g: continue
         n += 1; h, a = Tm(g); flip = not team_is(h, m['home'])
         if flip: h, a = a, h
-        lh, la = inj.get(norm(h.get('full_name'))), inj.get(norm(a.get('full_name')))
-        if lh is None or la is None or m['home'] not in rot or m['away'] not in rot: unread.append(f"{m['away']} @ {m['home']}"); continue
+        lh, la = inj_for(inj, h), inj_for(inj, a)
+        if lh is None or la is None or m['home'] not in rot or m['away'] not in rot: 
+            unread.append(f"{m['away']} @ {m['home']}")
+            missed |= {str(t.get('full_name')) for t, l in ((h, lh), (a, la)) if l is None} | {f'{x} (no rotation)' for x in (m['home'], m['away']) if x not in rot}
+            continue
         (sh, wh), (sa, wa) = out_share(rot[m['home']], lh), out_share(rot[m['away']], la)
         if not wh and not wa: continue
         v = spread(g, 15, 'away' if flip else 'home'); cur = v[0] if v else None; model = -float(m['model_margin'])
@@ -762,6 +788,7 @@ def injury_watch(state, now, ML):
         x = dict(date=today, start=start, away=m['away'], home=m['home'], neutral=bool(m.get('neutral')), away_out=wa, home_out=wh, away_share=round(sa, 3), home_share=round(sh, 3), away_bench=bench_g40(rot[m['away']]), home_bench=bench_g40(rot[m['home']]),
                  model=round(model, 1), adj=round(model - INJ_PTS * (sa - sh), 1), cur=cur, play=None)
         gap = sa - sh   # positive: the home team is the healthier one
+        if top is None or abs(gap) > top['gap']: top = dict(gap=round(abs(gap), 3), game=f"{m['away']} @ {m['home']}", line=cur)
         if abs(gap) >= INJ_GAP and cur is not None:
             x['play'] = m['home'] if gap > 0 else m['away']
             if not any(b['gid'] == g['id'] for b in paper):
@@ -769,6 +796,13 @@ def injury_watch(state, now, ML):
                                   line=cur if gap > 0 else -cur, close=cur if gap > 0 else -cur, gap=round(abs(gap), 3), away_out=wa, home_out=wh, seen=now.isoformat()))
         rows.append(x)
     W.update(games=sorted(rows, key=lambda x: x['start']), at=int(now.timestamp()), checked=n, unread=unread)
+    # one line a day (Aidan, Dec 22 2026): most games checked, teams that couldn't be read and the biggest gap, so a quiet day can be checked later
+    log = W.setdefault('daily', {}); d = log.setdefault(today, dict(checked=0, unread=0, teams=[], top=None))
+    d['checked'], d['unread'] = max(d['checked'], n), max(d['unread'], len(unread)); d['teams'] = sorted(set(d['teams']) | missed)
+    if top and (not d['top'] or top['gap'] > d['top']['gap']): d['top'] = top
+    for k in sorted(log)[:-60]: del log[k]
+    if missed: print('injury watch: not found:', '; '.join(sorted(missed)))
+    print(f'injury watch: biggest gap {top["gap"]:.1%} {top["game"]}' if top else 'injury watch: no gaps')
     print(f'injury watch: {n} games checked; {len(rows)} with a regular listed; {len(unread)} unread; {len(paper)} paper plays')
 
 
@@ -801,7 +835,7 @@ def injury_alerts(state, now, hook, ML=()):
     for key, (g, h, a, on, left) in due.items():
         s = st.setdefault(key, {'told': []}); s['at'] = int(now.timestamp()); lines, fresh, unchecked = [], [], []; shares = {}
         for t in (a, h):
-            ours = next((n for n in rot if team_is(t, n)), None); listed = inj.get(norm(t.get('full_name')))
+            ours = next((n for n in rot if team_is(t, n)), None); listed = inj_for(inj, t)
             if listed is None or not ours: unchecked.append(t.get('location')); continue
             R = rot[ours]; shares[ours] = out_share(R, listed)[0]
             for p in (R.get('start') or []) + (R.get('bench') or []):

@@ -2341,6 +2341,23 @@
       "source": "https://lastwordonsports.com/collegefootball/2026/12/22/2026-frisco-bowl-preview/",
       "first_seen": "2026-12-12T12:00:00Z",
       "note": "Portal entry listed by trackers Dec 12; Frisco Bowl absence confirmed in LWOS preview Dec 22"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Owen Chambliss",
+      "reason": "draft opt-out",
+      "source": "https://www.1011now.com/2026/12/22/nebraska-linebacker-owen-chambliss-declares-nfl-draft/",
+      "first_seen": "2026-12-22T19:07:50Z",
+      "note": "declared Dec 22; per ESPN's Pete Thamel will not play the ReliaQuest Bowl (KOLN 1:07 PM CST, earliest dated report found); missed four games with injury this season"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Jacob Sexton",
+      "reason": "injury",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma-state/news/oklahoma-state-lt-jacob-sexton-out-for-season-with-leg-injury",
+      "first_seen": "2026-09-05T23:55:00Z",
+      "out_since": "2026-09-05",
+      "note": "LT broke his leg in the season opener at Tulsa; ruled out for the season Sep 8"
     }
   ]
 }

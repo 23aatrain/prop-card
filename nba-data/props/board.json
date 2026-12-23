@@ -1,383 +1,357 @@
 {
-"updated": "Tue Dec 22, 11:52 PM ET",
-"date": "2026-12-22",
+"updated": "Wed Dec 23, 8:57 AM ET",
+"date": "2026-12-23",
 "games": [
 {
-"game": "Toronto Raptors @ Washington Wizards",
-"away": "Toronto Raptors",
+"game": "Cleveland Cavaliers @ Washington Wizards",
+"away": "Cleveland Cavaliers",
 "home": "Washington Wizards",
-"start": "2026-12-23T00:00:00.000Z",
-"tip_et": "Tue Dec 22, 7:00 PM ET",
-"started": true,
+"start": "2026-12-24T00:00:00.000Z",
+"tip_et": "Wed Dec 23, 7:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Charlotte Hornets @ Orlando Magic",
+"away": "Charlotte Hornets",
+"home": "Orlando Magic",
+"start": "2026-12-24T00:00:00.000Z",
+"tip_et": "Wed Dec 23, 7:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Kyshawn George",
-"team": "Washington Wizards",
+"player": "Ryan Kalkbrenner",
+"team": "Charlotte Hornets",
 "stat": "Points",
 "side": "Over",
 "experts": [
 {
-"name": "Joe Dellera",
-"rec": "1396-1373-85",
-"units": 132.2,
-"line": 14.5,
-"odds": -115.0,
-"posted": "12:01 AM"
-},
-{
 "name": "Jim Turvey",
-"rec": "635-587-26",
-"units": 88.6,
-"line": 14.5,
-"odds": -115.0,
-"posted": "12:00 AM"
-}
-],
-"n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 14.5,
-"odds": -115.0,
-"model": {
-"proj": 15.4,
-"min": 32.0,
-"p": 0.512,
-"push": 0.0,
-"ev": -0.043
-}
-},
-{
-"player": "Collin Murray-Boyles",
-"team": "Toronto Raptors",
-"stat": "PRA",
-"side": "Over",
-"experts": [
-{
-"name": "Jim Turvey",
-"rec": "635-587-26",
-"units": 88.6,
-"line": 22.5,
-"odds": -108.0,
-"posted": "11:51 PM"
+"rec": "637-588-26",
+"units": 89.4,
+"line": 5.5,
+"odds": -130.0,
+"posted": "8:38 AM"
 }
 ],
 "n_experts": 1,
 "status": "model disagrees",
 "why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 22.5,
-"odds": -108.0,
+"line": 5.5,
+"odds": -130.0,
 "model": {
-"proj": 19.3,
-"min": 24.6,
-"p": 0.328,
+"proj": 6.6,
+"min": 21.6,
+"p": 0.549,
 "push": 0.0,
-"ev": -0.368
+"ev": -0.029
 }
 },
 {
-"player": "Collin Murray-Boyles",
-"team": "Toronto Raptors",
-"stat": "Rebounds",
-"side": "Over",
+"player": "Ryan Kalkbrenner",
+"team": "Charlotte Hornets",
+"stat": "Points",
+"side": "Under",
 "experts": [
 {
-"name": "Joe Dellera",
-"rec": "1396-1373-85",
-"units": 132.2,
+"name": "Jim Turvey",
+"rec": "637-588-26",
+"units": 89.4,
 "line": 6.5,
-"odds": -137.0,
-"posted": "6:02 PM"
+"odds": -122.0,
+"posted": "10:55 PM"
 }
 ],
 "n_experts": 1,
 "status": "model disagrees",
 "why": "The model\u2019s chance is below the price\u2019s break-even.",
 "line": 6.5,
-"odds": -137.0,
+"odds": -122.0,
 "model": {
-"proj": 5.4,
-"min": 24.6,
-"p": 0.314,
+"proj": 6.6,
+"min": 21.6,
+"p": 0.533,
 "push": 0.0,
-"ev": -0.457
+"ev": -0.03
 }
 }
 ],
-"other_picks": 4
+"other_picks": 2
 },
 {
-"game": "Detroit Pistons @ Oklahoma City Thunder",
+"game": "Detroit Pistons @ Atlanta Hawks",
 "away": "Detroit Pistons",
-"home": "Oklahoma City Thunder",
-"start": "2026-12-23T01:00:00.000Z",
-"tip_et": "Tue Dec 22, 8:00 PM ET",
-"started": true,
+"home": "Atlanta Hawks",
+"start": "2026-12-24T00:00:00.000Z",
+"tip_et": "Wed Dec 23, 7:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Nikola Topic",
-"team": "Oklahoma City Thunder",
-"stat": "Assists",
-"side": "Under",
-"experts": [
-{
-"name": "Kyle Murray",
-"rec": "1485-1386-63",
-"units": 115.1,
-"line": 2.5,
-"odds": 112.0,
-"posted": "7:10 PM"
-}
-],
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"line": 2.5,
-"odds": 112.0,
-"model": {
-"proj": 1.4,
-"min": 12.8,
-"p": 0.789,
-"push": 0.0,
-"ev": 0.672
-}
-},
-{
-"player": "Paul Reed",
+"player": "Duncan Robinson",
 "team": "Detroit Pistons",
-"stat": "Pts+Ast",
-"side": "Under",
-"experts": [
-{
-"name": "Kyle Murray",
-"rec": "1485-1386-63",
-"units": 115.1,
-"line": 13.5,
-"odds": -110.0,
-"posted": "7:08 PM"
-}
-],
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"line": 13.5,
-"odds": -110.0,
-"model": {
-"proj": 10.9,
-"min": 21.2,
-"p": 0.686,
-"push": 0.0,
-"ev": 0.31
-}
-},
-{
-"player": "Jared McCain",
-"team": "Oklahoma City Thunder",
-"stat": "Assists",
-"side": "Under",
-"experts": [
-{
-"name": "nbaWatts",
-"rec": "337-348-5",
-"units": 3.7,
-"line": 1.5,
-"odds": 129.0,
-"posted": "4:24 AM"
-}
-],
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"line": 1.5,
-"odds": 129.0,
-"model": {
-"proj": 1.9,
-"min": 30.8,
-"p": 0.471,
-"push": 0.0,
-"ev": 0.079
-}
-},
-{
-"player": "Bennett Stirtz",
-"team": "Oklahoma City Thunder",
-"stat": "Pts+Ast",
+"stat": "Points",
 "side": "Over",
 "experts": [
 {
 "name": "Jim Turvey",
-"rec": "635-587-26",
-"units": 88.6,
-"line": 12.5,
-"odds": -102.0,
-"posted": "11:54 PM"
+"rec": "637-588-26",
+"units": 89.4,
+"line": 13.5,
+"odds": -104.0,
+"posted": "11:52 PM"
 }
 ],
 "n_experts": 1,
 "status": "paper",
 "why": "",
-"line": 12.5,
-"odds": -102.0,
+"line": 13.5,
+"odds": -104.0,
 "model": {
-"proj": 13.2,
-"min": 25.2,
-"p": 0.509,
+"proj": 15.7,
+"min": 31.6,
+"p": 0.582,
 "push": 0.0,
-"ev": 0.008
+"ev": 0.141
 }
 },
 {
-"player": "John Collins",
-"team": "Detroit Pistons",
+"player": "Nickeil Alexander-Walker",
+"team": "Atlanta Hawks",
+"stat": "Rebounds",
+"side": "Over",
+"experts": [
+{
+"name": "Jim Turvey",
+"rec": "637-588-26",
+"units": 89.4,
+"line": 3.5,
+"odds": 125.0,
+"posted": "11:47 PM"
+}
+],
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"line": 3.5,
+"odds": 125.0,
+"model": {
+"proj": 3.6,
+"min": 33.2,
+"p": 0.472,
+"push": 0.0,
+"ev": 0.063
+}
+}
+],
+"other_picks": 0
+},
+{
+"game": "Utah Jazz @ New York Knicks",
+"away": "Utah Jazz",
+"home": "New York Knicks",
+"start": "2026-12-24T00:30:00.000Z",
+"tip_et": "Wed Dec 23, 7:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Portland Trail Blazers @ Boston Celtics",
+"away": "Portland Trail Blazers",
+"home": "Boston Celtics",
+"start": "2026-12-24T00:30:00.000Z",
+"tip_et": "Wed Dec 23, 7:30 PM ET",
+"started": false,
+"props": [
+{
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers",
 "stat": "Points",
 "side": "Over",
 "experts": [
 {
 "name": "Joe Dellera",
-"rec": "1396-1373-85",
-"units": 132.2,
+"rec": "1399-1373-85",
+"units": 134.7,
 "line": 13.5,
-"odds": -118.0,
-"posted": "12:01 AM"
-}
-],
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 13.5,
-"odds": -118.0,
-"model": {
-"proj": 14.5,
-"min": 28.2,
-"p": 0.515,
-"push": 0.0,
-"ev": -0.049
-}
-},
-{
-"player": "Shai Gilgeous-Alexander",
-"team": "Oklahoma City Thunder",
-"stat": "Assists",
-"side": "Over",
-"experts": [
-{
-"name": "Kyle Murray",
-"rec": "1485-1386-63",
-"units": 115.1,
-"line": 5.5,
-"odds": 120.0,
-"posted": "7:09 PM"
-}
-],
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 5.5,
-"odds": 120.0,
-"model": {
-"proj": 5.5,
-"min": 34.4,
-"p": 0.432,
-"push": 0.0,
-"ev": -0.049
-}
-},
-{
-"player": "Aday Mara",
-"team": "Oklahoma City Thunder",
-"stat": "PRA",
-"side": "Under",
-"experts": [
-{
-"name": "Kyle Murray",
-"rec": "1485-1386-63",
-"units": 115.1,
-"line": 23.5,
-"odds": -118.0,
-"posted": "7:07 PM"
-}
-],
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 23.5,
-"odds": -118.0,
-"model": {
-"proj": 25.0,
-"min": 28.0,
-"p": 0.464,
-"push": 0.0,
-"ev": -0.143
-}
-}
-],
-"other_picks": 9
-},
-{
-"game": "Dallas Mavericks @ Golden State Warriors",
-"away": "Dallas Mavericks",
-"home": "Golden State Warriors",
-"start": "2026-12-23T03:30:00.000Z",
-"tip_et": "Tue Dec 22, 10:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "Caleb Martin",
-"team": "Dallas Mavericks",
-"stat": "Rebounds",
-"side": "Under",
-"experts": [
-{
-"name": "Kyle Murray",
-"rec": "1485-1386-63",
-"units": 115.1,
-"line": 4.5,
-"odds": -147.0,
-"posted": "7:09 PM"
+"odds": -112.0,
+"posted": "12:11 AM"
 }
 ],
 "n_experts": 1,
 "status": "paper",
 "why": "",
-"line": 4.5,
-"odds": -147.0,
+"line": 13.5,
+"odds": -112.0,
 "model": {
-"proj": 3.8,
-"min": 26.4,
-"p": 0.659,
+"proj": 15.1,
+"min": 35.8,
+"p": 0.551,
 "push": 0.0,
-"ev": 0.107
+"ev": 0.042
 }
+}
+],
+"other_picks": 0
 },
 {
-"player": "De'Anthony Melton",
-"team": "Golden State Warriors",
+"game": "Houston Rockets @ Philadelphia 76ers",
+"away": "Houston Rockets",
+"home": "Philadelphia 76ers",
+"start": "2026-12-24T00:30:00.000Z",
+"tip_et": "Wed Dec 23, 7:30 PM ET",
+"started": false,
+"props": [
+{
+"player": "Amen Thompson",
+"team": "Houston Rockets",
 "stat": "Points",
 "side": "Over",
 "experts": [
 {
-"name": "nbaWatts",
-"rec": "337-348-5",
-"units": 3.7,
-"line": 11.5,
-"odds": 110.0,
-"posted": "6:58 PM"
+"name": "Joe Dellera",
+"rec": "1399-1373-85",
+"units": 134.7,
+"line": 16.5,
+"odds": -120.0,
+"posted": "12:11 AM"
 }
 ],
 "n_experts": 1,
 "status": "model disagrees",
 "why": "The model\u2019s chance is below the price\u2019s break-even.",
-"line": 11.5,
-"odds": 110.0,
+"line": 16.5,
+"odds": -120.0,
 "model": {
-"proj": 11.0,
-"min": 25.0,
-"p": 0.428,
+"proj": 16.9,
+"min": 32.8,
+"p": 0.479,
 "push": 0.0,
-"ev": -0.101
+"ev": -0.123
 }
 }
 ],
-"other_picks": 9
+"other_picks": 1
+},
+{
+"game": "San Antonio Spurs @ Brooklyn Nets",
+"away": "San Antonio Spurs",
+"home": "Brooklyn Nets",
+"start": "2026-12-24T00:30:00.000Z",
+"tip_et": "Wed Dec 23, 7:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 1
+},
+{
+"game": "Chicago Bulls @ Miami Heat",
+"away": "Chicago Bulls",
+"home": "Miami Heat",
+"start": "2026-12-24T00:30:00.000Z",
+"tip_et": "Wed Dec 23, 7:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Toronto Raptors @ Memphis Grizzlies",
+"away": "Toronto Raptors",
+"home": "Memphis Grizzlies",
+"start": "2026-12-24T01:00:00.000Z",
+"tip_et": "Wed Dec 23, 8:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Minnesota Timberwolves @ Milwaukee Bucks",
+"away": "Minnesota Timberwolves",
+"home": "Milwaukee Bucks",
+"start": "2026-12-24T01:00:00.000Z",
+"tip_et": "Wed Dec 23, 8:00 PM ET",
+"started": false,
+"props": [
+{
+"player": "Ayo Dosunmu",
+"team": "Minnesota Timberwolves",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1399-1373-85",
+"units": 134.7,
+"line": 17.5,
+"odds": -115.0,
+"posted": "12:11 AM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 17.5,
+"odds": -115.0,
+"model": {
+"proj": 18.7,
+"min": 35.4,
+"p": 0.52,
+"push": 0.0,
+"ev": -0.028
+}
+}
+],
+"other_picks": 0
+},
+{
+"game": "Oklahoma City Thunder @ New Orleans Pelicans",
+"away": "Oklahoma City Thunder",
+"home": "New Orleans Pelicans",
+"start": "2026-12-24T01:00:00.000Z",
+"tip_et": "Wed Dec 23, 8:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Indiana Pacers @ Phoenix Suns",
+"away": "Indiana Pacers",
+"home": "Phoenix Suns",
+"start": "2026-12-24T02:00:00.000Z",
+"tip_et": "Wed Dec 23, 9:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Denver Nuggets @ Los Angeles Lakers",
+"away": "Denver Nuggets",
+"home": "Los Angeles Lakers",
+"start": "2026-12-24T03:00:00.000Z",
+"tip_et": "Wed Dec 23, 10:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Dallas Mavericks @ Sacramento Kings",
+"away": "Dallas Mavericks",
+"home": "Sacramento Kings",
+"start": "2026-12-24T03:00:00.000Z",
+"tip_et": "Wed Dec 23, 10:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Golden State Warriors @ LA Clippers",
+"away": "Golden State Warriors",
+"home": "LA Clippers",
+"start": "2026-12-24T03:30:00.000Z",
+"tip_et": "Wed Dec 23, 10:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 }
 ]
 }

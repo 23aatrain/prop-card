@@ -216,6 +216,15 @@
       "source": "https://www.cbssports.com/fantasy/football/news/jelani-thurman-declares-for-2027-nfl-draft/",
       "first_seen": "2026-12-22T12:00:00Z",
       "note": "declared Dec 22 (per On3's Greg Barnes); no word on the Duke's Mayo Bowl; also has an arm injury and missed UNC's last game"
+    },
+    {
+      "team": "Illinois",
+      "player": "Will Holmes",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "trackers only (cfbrosterwatch: portal Dec 21; SBD: out per Bielema Dec 22); no dated report naming him found. Bielema Dec 22: portal entrants won't play"
     }
   ],
   "absences": [
@@ -2280,6 +2289,14 @@
       "source": "https://sports.yahoo.com/nfl/articles/oklahoma-safety-peyton-bowen-declares-221653851.html",
       "first_seen": "2026-12-22T12:00:00Z",
       "note": "safety; declared for the NFL draft Dec 22 (first reported by ESPN's Pete Thamel Tuesday afternoon, no exact time) and will not play in the Citrus Bowl vs Wisconsin"
+    },
+    {
+      "team": "Illinois",
+      "player": "Isaiah Thomison",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/illinois-isaiah-thomison-transfer-portal/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "rep told On3's Pete Nakos Mon Dec 21 he will enter the portal (Heavy 15:23 UTC); Bielema Dec 22 (News-Gazette): players who entered the portal won't play the Duke's Mayo Bowl"
     }
   ]
 }

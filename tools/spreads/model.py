@@ -153,6 +153,9 @@ if __name__ == '__main__':
     except Exception as e: print('scorecard unavailable', e); SC = {}
     J = [(s, g, s * (g['open'] - SC[(g['day'], g['away'], g['home'])])) for s, g in picks(C, cur) if SC.get((g['day'], g['away'], g['home'])) is not None]
     split = {k: record([(s, g) for s, g, d in J if f(d)]) for k, f in (('agree', lambda d: d > 0), ('disagree', lambda d: d <= 0), ('agree2', lambda d: d >= 2), ('agree4', lambda d: d >= 4), ('disagree2', lambda d: d <= -2))}
+    N4 = [(1 if g['open'] > SC[k] else -1, g) for g in rows if g['season'] > 2026 and g['day'][5:7] not in ('10', '11') and g['open'] is not None and g['close'] is not None and abs(g['open']) < 20
+          for k in [(g['day'], g['away'], g['home'])] if SC.get(k) is not None and abs(g['open'] - SC[k]) >= 4]
+    split['cur4'] = record(N4)   # the current model alone, 4+ off the opener
     print('current model on the same picks:', len(J), json.dumps(split))
     if len(sys.argv) > 3:
         json.dump(dict(updated=datetime.now(timezone.utc).isoformat(), edge=EDGE, season_check=dict(games=len(cur), through=max((g['day'] for g in cur), default=None), **chk['1.0'], split=split), games=up), open(sys.argv[3], 'w'), indent=0)

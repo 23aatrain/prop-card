@@ -261,6 +261,24 @@
       "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
       "first_seen": "2026-12-14T19:22:00Z",
       "note": "safety; listed under UTSA transfer portal in Yahoo bowl tracker (updated Dec 14); StatsAlt Dec 19 and Journal Arta Dec 21 say entering the portal; interim coach Loepp says portal players may still play; no Armed Forces Bowl ruling found"
+    },
+    {
+      "team": "LSU",
+      "player": "Ty Benefield",
+      "pos": "S",
+      "reason": "declared for NFL draft",
+      "source": "https://www.espn.co.uk/nfl/story/_/id/50851834/top-safety-prospect-benefield-declares-nfl-draft",
+      "first_seen": "2026-12-21T22:40:31Z",
+      "note": "told ESPN Dec 21 he is declaring; ESPN and CBS do not say whether he plays the Liberty Bowl; Covers tracker lists him as an opt-out with no dated source"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Tavion Gadson",
+      "pos": "IDL",
+      "reason": "declared for NFL draft",
+      "source": "https://www.cbssports.com/fantasy/football/news/tavion-gadson-moving-on-from-college-ranks/",
+      "first_seen": "2026-12-22T19:30:00Z",
+      "note": "announced Tue Dec 22 he will enter the draft (CBS/RotoWire 2:30 pm ET); no word on the Music City Bowl; Covers tracker lists him as an opt-out with no dated source"
     }
   ],
   "absences": [

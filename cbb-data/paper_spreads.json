@@ -109,6 +109,24 @@
 "clv_beat": 6,
 "clv_against": 5,
 "n": 13
+},
+"cur4": {
+"at_open": {
+"w": 19,
+"l": 20,
+"p": 0,
+"pct": 48.7
+},
+"vs_close": {
+"w": 17,
+"l": 21,
+"p": 1,
+"pct": 44.7
+},
+"clv_avg": 0.58,
+"clv_beat": 16,
+"clv_against": 7,
+"n": 39
 }
 }
 },
@@ -134,18 +152,99 @@
 "edge": 1.0,
 "result": "",
 "cur_line": 17.1,
-"agree": 1
+"agree": 1,
+"rule": "v2"
+},
+{
+"key": "2026-12-23|Idaho|Arizona State|both",
+"rule": "both",
+"day": "2026-12-23",
+"at": "2026-12-23T23:50:50.916095+00:00",
+"date": "2026-12-23",
+"start": "2026-12-24T01:00Z",
+"away": "Idaho",
+"home": "Arizona State",
+"neutral": false,
+"an_id": 298525,
+"an_side": "away",
+"side": "Idaho",
+"line": 21.5,
+"odds": -106,
+"book": "Novig",
+"open_line": 21.5,
+"consensus": 21.5,
+"model_line": 20.5,
+"edge": 1.0,
+"cur_line": 17.0,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-23|Idaho|Arizona State|both4",
+"rule": "both4",
+"day": "2026-12-23",
+"at": "2026-12-23T23:50:50.916095+00:00",
+"date": "2026-12-23",
+"start": "2026-12-24T01:00Z",
+"away": "Idaho",
+"home": "Arizona State",
+"neutral": false,
+"an_id": 298525,
+"an_side": "away",
+"side": "Idaho",
+"line": 21.5,
+"odds": -106,
+"book": "Novig",
+"open_line": 21.5,
+"consensus": 21.5,
+"model_line": 20.5,
+"edge": 1.0,
+"cur_line": 17.0,
+"agree": 1,
+"result": ""
 }
 ],
-"record": {
+"records": {
+"both4": {
 "w": 0,
 "l": 0,
 "p": 0,
 "units": 0,
-"open": 1,
 "close_w": 0,
 "close_l": 0,
-"clv_avg": null
+"clv_avg": null,
+"open": 1
 },
-"updated": "2026-12-23T23:46:11.503338+00:00"
+"both": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"close_w": 0,
+"close_l": 0,
+"clv_avg": null,
+"open": 1
+},
+"v2": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"close_w": 0,
+"close_l": 0,
+"clv_avg": null,
+"open": 1
+},
+"cur4": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"close_w": 0,
+"close_l": 0,
+"clv_avg": null,
+"open": 0
+}
+},
+"updated": "2026-12-23T23:53:23.211440+00:00"
 }

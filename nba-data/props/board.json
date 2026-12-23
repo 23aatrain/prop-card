@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 2:45 PM ET",
+"updated": "Wed Dec 23, 3:39 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -154,7 +154,7 @@
 "tip_et": "Wed Dec 23, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Portland Trail Blazers @ Boston Celtics",
@@ -252,7 +252,7 @@
 "tip_et": "Wed Dec 23, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Toronto Raptors @ Memphis Grizzlies",
@@ -330,8 +330,31 @@
 "start": "2026-12-24T03:00:00.000Z",
 "tip_et": "Wed Dec 23, 10:00 PM ET",
 "started": false,
-"props": [],
-"other_picks": 0
+"props": [
+{
+"player": "W.Kessler",
+"team": "",
+"stat": "Double-Double",
+"side": "Yes",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1399-1373-85",
+"units": 134.7,
+"line": 0.0,
+"odds": -109.0,
+"posted": "3:22 PM"
+}
+],
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"line": 0.0,
+"odds": -109.0,
+"model": null
+}
+],
+"other_picks": 2
 },
 {
 "game": "Dallas Mavericks @ Sacramento Kings",
@@ -398,7 +421,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Golden State Warriors @ LA Clippers",

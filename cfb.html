@@ -54,7 +54,7 @@ h1{font-family:var(--display);font-weight:400;font-size:64px;line-height:.9;marg
 .slips{display:flex;flex-direction:column;gap:14px}
 .slip.folded .more{display:none} .slip .bell{all:unset;cursor:pointer;font-size:15px;line-height:1;padding:0 4px;margin-left:auto} .slip .bell.off{opacity:.55} .slip .bell:focus-visible{outline:2px solid var(--accent)}
 .slip .sb{grid-column:1;align-self:start;display:grid;gap:4px;margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);max-width:260px}
-.slip .plegs .sb.legsb{margin:2px 0 8px 40px}
+.slip .plegs .sb.legsb{margin:4px 0 0;max-width:none;width:100%}
 .slip .sb.on{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .slip .sbr{display:grid;grid-template-columns:22px 1fr auto auto;align-items:center;gap:8px;color:var(--muted);font:700 14px var(--cond);letter-spacing:.06em;text-transform:uppercase}
 .slip .sbr .tlg{width:22px;height:22px;margin:0} .slip .sbr b{font:400 24px/1 var(--display);color:var(--fg);font-variant-numeric:tabular-nums}
@@ -304,11 +304,11 @@ const YTV = [
 ];
 function ytvLink(name) { const m = YTV.find(r => r[0].test(String(name).trim())); return m ? { name: m[1], url: 'https://tv.youtube.com/watch/' + m[2] } : null; }
 // Nov 27 2026 (Aidan): on a parlay leg row, the game's time (or live score), TV links and Gamecast, on one line.
-function legMeta(g, b) {
+function legMeta(g, b, noScore) {   // noScore: the leg's scoreboard shows the score and clock instead
   const m = h('div', 'pmeta');
   if (!g) { m.append(h('span', 'ptime', when(b.date, b.kickoff))); return m; }
   if (g.state === 'pre') m.append(h('span', 'ptime', g.start ? new Date(g.start).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : when(b.date, b.kickoff)));
-  else {   // the score, big, then the clock or Final
+  else if (!noScore) {   // the score, big, then the clock or Final
     const sc = h('span', 'pscore'), lead = g.away.score === g.home.score ? '' : g.away.score > g.home.score ? 'a' : 'h';
     sc.append(h('span', null, g.away.abbr), h('b', lead === 'a' ? 'up' : null, String(g.away.score)), h('span', null, '\u2013'), h('b', lead === 'h' ? 'up' : null, String(g.home.score)), h('span', null, g.home.abbr));
     m.append(sc, h('span', 'ptime' + (g.state === 'in' ? ' on' : ''), g.state === 'in' ? g.detail : 'Final' + otTag(g.per, 4)));
@@ -812,13 +812,14 @@ function render() {
         if (t) { const lg = cfbLogo(t, sideOf(t), 'big'); if (lg) ic.append(lg); }
         else [l.away, l.home].forEach(nm => { const lg = nm && cfbLogo(nm, sideOf(nm)); if (lg) ic.append(lg); });
         const tx = h('span', 'plt', l.type === 'total' && l.away && l.home && !(b.away && b.home) ? l.bet + ' · ' + (gl ? gl.away.abbr + ' @ ' + gl.home.abbr : l.away + ' at ' + l.home) : l.bet);
-        const col = h('div', 'pcol'); col.append(tx, legMeta(gl, b)); row.append(ic, col);
-        const gp = periodView(gl, l.period);
-        if (gp && gp.state !== 'pre') { const r = liveResult(l, gp), st = r ? { cls: r === 'Win' ? 'up' : r === 'Loss' ? 'down' : '', text: r === 'Win' ? 'Won' : r === 'Loss' ? 'Lost' : 'Push' } : standing(l, gp);
+        const gp = periodView(gl, l.period), live = !!(gl && gl.state === 'in');
+        // Dec 23 2026 (Aidan: "it looks weird"): a live leg's full scoreboard sits inside the leg's own row, and the row's
+        // own score line and status are left off so the score isn't shown twice
+        const col = h('div', 'pcol'); col.append(tx, legMeta(gl, b, live)); row.append(ic, col);
+        if (live) { const sbx = scoreBox({ away: l.away || '', home: l.home || '' }, gl, gp && gp.state !== 'pre' ? standing(l, gp) : null); sbx.classList.add('legsb'); col.append(sbx); }
+        else if (gp && gp.state !== 'pre') { const r = liveResult(l, gp), st = r ? { cls: r === 'Win' ? 'up' : r === 'Loss' ? 'down' : '', text: r === 'Win' ? 'Won' : r === 'Loss' ? 'Lost' : 'Push' } : standing(l, gp);
           if (st) row.append(h('span', 'pst ' + st.cls, st.text)); }
         ul.append(row);
-        // Nov 27 2026 (Aidan): a live leg gets the full scoreboard (possession, down and distance, timeouts) under it
-        if (gl && gl.state === 'in') { const sbx = scoreBox({ away: l.away || '', home: l.home || '' }, gl, gp && gp.state !== 'pre' ? standing(l, gp) : null); sbx.classList.add('legsb'); ul.append(sbx); }
       });
       a.append(ul);
     } else {

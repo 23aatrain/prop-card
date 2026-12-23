@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 4:37 PM ET",
+"updated": "Wed Dec 23, 5:39 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -77,7 +77,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 6
 },
 {
 "game": "Detroit Pistons @ Atlanta Hawks",
@@ -154,7 +154,7 @@
 "tip_et": "Wed Dec 23, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 3
+"other_picks": 5
 },
 {
 "game": "Portland Trail Blazers @ Boston Celtics",
@@ -193,7 +193,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Houston Rockets @ Philadelphia 76ers",
@@ -242,7 +242,7 @@
 "tip_et": "Wed Dec 23, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Chicago Bulls @ Miami Heat",
@@ -310,7 +310,36 @@
 "start": "2026-12-24T01:00:00.000Z",
 "tip_et": "Wed Dec 23, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jalen Green",
+"team": "New Orleans Pelicans",
+"stat": "Pts+Ast",
+"side": "Over",
+"experts": [
+{
+"name": "Joe Dellera",
+"rec": "1399-1373-85",
+"units": 134.7,
+"line": 21.5,
+"odds": -115.0,
+"posted": "4:43 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 21.5,
+"odds": -115.0,
+"model": {
+"proj": 20.2,
+"min": 31.8,
+"p": 0.402,
+"push": 0.0,
+"ev": -0.249
+}
+}
+],
 "other_picks": 1
 },
 {
@@ -321,7 +350,7 @@
 "tip_et": "Wed Dec 23, 9:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Denver Nuggets @ Los Angeles Lakers",
@@ -421,7 +450,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Golden State Warriors @ LA Clippers",

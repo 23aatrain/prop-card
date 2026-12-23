@@ -8,7 +8,12 @@ tools/cbb_halves.py runs track() after its own pass and keeps the plain 48% rule
   so   2H Over at the pregame line when that book's 1H total is 48%+ of its full-game total (the same mispricing from the other side, not a
        separate edge). 181-129 (58.4%), +9.7%; spreads of 8.5+ 143-97. Graded on everything after halftime, overtime included.
        The feed marks some in-game 2H numbers as pregame, so a 2H line must sit within NEAR points of full game minus 1H at the same book.
-Research: tools/research/cbb_late_fouls.py.       python3 tools/cbb_halves_more.py --test
+"Model agrees" (Dec 23 2026: "Yes track it"): tag() saves the totals model v2 projection (mt) on both 1H Under rules' plays, with
+ag = 1 when it is under the full-game total of the play, 0 when it is over. The model starts from the opener, as in tools/totals/paper.py.
+Backtest on 2024-25 and 2025-26, each graded by a model fitted on the other season: moving cutoff 113-57 (66.5%) when it agreed, 201-142
+(58.6%) when not; flat 48% 186-136 and 287-248. A gap that size comes up by luck about 11% (moving) and 25% (flat) of the time, so it
+only splits the records and drops no play. Plays that tipped before the tag existed have none.
+Research: tools/research/cbb_late_fouls.py, cbb_1h_model_agree.py.       python3 tools/cbb_halves_more.py --test
 """
 import sys, os, statistics
 from datetime import datetime, timezone, timedelta
@@ -16,6 +21,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 NORM, CAP, OVER, SHARE, NEAR, MAXP = (.4652, .000492), 30, .012, .48, 1.5, -130
 KEYS = ('mv', 'so')
+MODEL = 'https://raw.githubusercontent.com/23aatrain/prop-card/main/cbb-data/model_totals.json?t={}'
+OPENER = '30'                                                   # Action Network's opening line, which the model starts from
 
 
 def normal(sp): return NORM[0] + NORM[1] * min(abs(sp), CAP)
@@ -85,6 +92,32 @@ def track(C, S, games, now):
     return wait
 
 
+def model_rows(C, now):
+    """Upcoming games' totals-model inputs, written by the daily totals job."""
+    return C.get(MODEL.format(int(now.timestamp()) // 600)).get('games') or []
+
+
+def tag(C, S, games, rows, now):
+    """Save the model's full-game total on each upcoming 1H Under play, and whether it is under that play's full-game total."""
+    from cbb_bet_alerts import team_is
+    from totals.paper import v2_pred
+    n = 0
+    for g in games:
+        if not (g['status'] in ('scheduled', 'time-tbd') and now < g['t']): continue
+        X = [x for x in (S.get('games', {}).get(g['id']), S.get('mv', {}).get('games', {}).get(g['id'])) if x]
+        if not X: continue
+        day = g['t'].astimezone(C.ET).date().isoformat(); h, a = g['th'], g['ta']
+        m = next((m for m in rows if m.get('date') == day and ((team_is(h, m['home']) and team_is(a, m['away'])) or (team_is(h, m['away']) and team_is(a, m['home'])))), None)
+        op = C.pre(g['mk'], OPENER, 'event', 'over') or C.pre(g['mk'], OPENER, 'event', 'under')
+        mt = round(op[0] + v2_pred(m, op[0]), 1) if m and op else None
+        for x in X:
+            if mt is not None: x['mt'] = mt; n += 1
+            fg = x.get('fg') or (x.get('now') or {}).get('fg')
+            if x.get('mt') is None or not fg or x['mt'] == fg: x.pop('ag', None)
+            else: x['ag'] = int(x['mt'] < fg)
+    return n
+
+
 def open_days(S): return {x['day'] for k in KEYS for x in ((S.get(k) or {}).get('games') or {}).values() if 'r' not in x and x.get('day')}
 
 
@@ -107,6 +140,11 @@ def test():
     track(C, S, gm(c, 'complete', **(half | dict(total_home_points=80, total_away_points=70))), tip + timedelta(hours=3)); x = S['so']['games']['1']
     assert x['pts'] == 82 and x['r'] == 'W' and x['cl'] == 77.25 and S['so']['rec']['w'] == 1 and not open_days(S)
     S = {}; track(C, S, gm(c), tip - timedelta(minutes=30)); track(C, S, gm({'69': bk(150, 70, 80, -3)}), tip - timedelta(minutes=5)); assert not S['mv']['games'] and not S['so']['games']
+    c['30'] = bk(151, 72, 79, -3); rows = [dict(home='Duke', away='UNC', date='2026-12-23', total=150.0, v2={}), dict(home='Duke', away='UNC', date='2026-12-30', total=1.0)]
+    S = {}; now = tip - timedelta(minutes=30); G = gm(c); C.step(S, G, now); track(C, S, G, now); assert tag(C, S, G, rows, now) == 2
+    x = S['mv']['games']['1']; assert abs(x['mt'] - 151) < 8 and x['ag'] == int(x['mt'] < x['fg']) and S['games']['1']['mt'] == x['mt'] and 'mt' not in S['so']['games']['1']
+    v = x['mt']; assert tag(C, S, G, [], now) == 0 and x['mt'] == v                                                          # model file missing: keeps the last one
+    x['fg'] = v - 1; tag(C, S, G, [], now); assert x['ag'] == 0; tag(C, S, gm(c, 'inprogress'), rows, tip + timedelta(minutes=5)); assert x['ag'] == 0   # frozen at tip
     print('cbb_halves_more: all checks passed')
 
 

@@ -111,7 +111,7 @@ def read(j):
     for g in (j or {}).get('games') or []:
         T = {t['id']: t for t in g.get('teams') or []}; b = g.get('boxscore') or {}
         h, a = (T.get(g.get(k)) or {} for k in ('home_team_id', 'away_team_id'))
-        x = dict(id=str(g['id']), t=parse_t(g['start_time']), status=g.get('status'), h=h.get('full_name') or h.get('location'), a=a.get('full_name') or a.get('location'), mk=g.get('markets') or {})
+        x = dict(id=str(g['id']), t=parse_t(g['start_time']), status=g.get('status'), h=h.get('full_name') or h.get('location'), a=a.get('full_name') or a.get('location'), mk=g.get('markets') or {}, th=h, ta=a)
         h1 = half_points(g.get('status'), b)
         if h1 is not None: x['h1'] = h1
         if g.get('status') == 'complete' and b.get('total_home_points') is not None and b.get('total_away_points') is not None: x['fin'] = int(b['total_home_points']) + int(b['total_away_points'])
@@ -196,7 +196,7 @@ if __name__ == '__main__':
     open_days |= M.open_days(S); days = sorted({d0.isoformat(), (d0 + timedelta(days=1)).isoformat()} | open_days)
     games = []
     try:
-        for d in days: games += read(get(AN.format(b=','.join(CLOSERS), d=d.replace('-', ''))))
+        for d in days: games += read(get(AN.format(b=','.join(CLOSERS + (M.OPENER,)), d=d.replace('-', ''))))
         S.pop('err', None)
     except Exception as e:
         S['err'] = f'{type(e).__name__}: {e}'[:160]; json.dump(S, open(path, 'w'), separators=(',', ':')); print(S['err']); print(0); sys.exit()
@@ -204,6 +204,7 @@ if __name__ == '__main__':
     try:
         w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'])
         wait = min(x for x in (wait, w) if x) if wait or w else 0
+        print('model totals tagged', M.tag(sys.modules[__name__], S, games, M.model_rows(sys.modules[__name__], now), now))
     except Exception as e: S['err_more'] = f'{type(e).__name__}: {e}'[:160]; print(S['err_more'])
     json.dump(S, open(path, 'w'), separators=(',', ':'))
     print(f"CBB 1H unders: {len(S['games'])} tracked, record {S['rec']}"); print(wait)

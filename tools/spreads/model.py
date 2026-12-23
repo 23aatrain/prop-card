@@ -148,6 +148,12 @@ if __name__ == '__main__':
     C = json.load(open(cp)); cur = [g for g in L if g['season'] == max(x['season'] for x in rows) and g['season'] > 2026]
     chk = {str(e): record(picks(C, cur, e)) for e in (.75, 1., 1.25, 1.5)}
     print('this season, December on, every pick at the opener:', len(cur), 'games', json.dumps(chk))
+    # does the current spread model (its saved morning lines, cbb-data/scorecard_games.json) back the pick? (Aidan, Dec 23 2026: "Sure test that")
+    try: SC = {(x['date'], x['away'], x['home']): x['model'] for x in json.load(open(os.path.join(HERE, '..', '..', 'cbb-data', 'scorecard_games.json')))['games']}
+    except Exception as e: print('scorecard unavailable', e); SC = {}
+    J = [(s, g, s * (g['open'] - SC[(g['day'], g['away'], g['home'])])) for s, g in picks(C, cur) if SC.get((g['day'], g['away'], g['home'])) is not None]
+    split = {k: record([(s, g) for s, g, d in J if f(d)]) for k, f in (('agree', lambda d: d > 0), ('disagree', lambda d: d <= 0), ('agree2', lambda d: d >= 2), ('agree4', lambda d: d >= 4), ('disagree2', lambda d: d <= -2))}
+    print('current model on the same picks:', len(J), json.dumps(split))
     if len(sys.argv) > 3:
-        json.dump(dict(updated=datetime.now(timezone.utc).isoformat(), edge=EDGE, season_check=dict(games=len(cur), through=max((g['day'] for g in cur), default=None), **chk['1.0']), games=up), open(sys.argv[3], 'w'), indent=0)
+        json.dump(dict(updated=datetime.now(timezone.utc).isoformat(), edge=EDGE, season_check=dict(games=len(cur), through=max((g['day'] for g in cur), default=None), **chk['1.0'], split=split), games=up), open(sys.argv[3], 'w'), indent=0)
         print('upcoming', len(up), 'eligible', sum(x['ok'] for x in up))

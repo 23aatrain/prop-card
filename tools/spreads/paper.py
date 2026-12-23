@@ -20,6 +20,14 @@ def main(sp, dd, mp, pp):
     bets = {b['key']: b for b in P.get('bets') or []}
     for a in S.get('spread_v2') or []:
         if a['key'] not in bets: bets[a['key']] = dict(a, result='')
+    # which side the current spread model is on, at the pick's number: its first saved line for the game, kept once set (Dec 23 2026)
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'cbb-data'); CM = {}
+    for x in load(os.path.join(here, 'model_lines.json'), []): CM[f"{x['date']}|{x['away']}|{x['home']}"] = -float(x['model_margin'])
+    for x in (load(os.path.join(here, 'scorecard_games.json'), {}).get('games') or []): CM[x['key']] = x['model']
+    for b in bets.values():
+        if b.get('cur_line') is None and CM.get(b['key']) is not None:
+            c = CM[b['key']] if b['side'] == b['home'] else -CM[b['key']]      # the current model's line for our side
+            b['cur_line'] = round(c, 1); b['agree'] = int(b['open_line'] - c > 0)
     A = {g['id']: g for g in json.load(gzip.open(os.path.join(dd, 'an_games.json.gz'), 'rt'))}
     for b in bets.values():
         g = A.get(b['an_id'])

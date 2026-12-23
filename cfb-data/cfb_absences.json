@@ -116,7 +116,7 @@
       "reason": "plans to enter transfer portal",
       "source": "https://www.kptv.com/2026/12/19/report-osu-quarterback-braden-atkinson-enter-transfer-portal/",
       "first_seen": "2026-12-19T01:52:28Z",
-      "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl; CBS/Field Level Media Dec 22: status 'in limbo', coach hedged; Stanford notebook Dec 20: 'unlikely' to play"
+      "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl; CBS/Field Level Media Dec 22: status 'in limbo', coach hedged; Stanford notebook Dec 20: 'unlikely' to play; KLCC Dec 22: coach confirmed he is practicing, declined to say if he starts"
     },
     {
       "team": "Minnesota",
@@ -189,6 +189,15 @@
       "source": "https://heavy.com/sports/college-football/pitt-bryce-yates-transfer-portal-former-quarterback/",
       "first_seen": "2026-12-20T12:00:00Z",
       "note": "rep told On3's Pete Nakos Dec 20 he plans to enter the portal; no word on the Fenway Bowl"
+    },
+    {
+      "team": "Minnesota",
+      "player": "John Nestor",
+      "pos": "CB",
+      "reason": "declared for NFL draft",
+      "source": "https://www.on3.com/sites/gophers-nation/news/john-nestor-declares-2027-nfl-draft/",
+      "first_seen": "2026-12-10T18:35:01Z",
+      "note": "declared Dec 10; On3: did not say whether he will opt out of the Cactus Bowl; Daily Gopher (via Top Tier tracker) called him unlikely to play"
     }
   ],
   "absences": [

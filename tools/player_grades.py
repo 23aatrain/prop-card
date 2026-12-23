@@ -17,7 +17,8 @@ Blind test, 2023-24 to Dec 22 2026 (rate on earlier games, predict later ones; r
   next season for players who changed teams (per-40, opponent-adjusted): NBA .62 -> .70, CBB .37 -> .59, WCBB .56 -> .74
 
 usage: python3 tools/player_grades.py nba|cbb|wcbb PLAYER_BOX.parquet OUT.json
-       python3 tools/player_grades.py nhl SKATER_BOX.parquet GOALIE_BOX.parquet SCHEDULE.parquet OUT.json   |  --test"""
+       python3 tools/player_grades.py nhl SKATER_BOX.parquet GOALIE_BOX.parquet SCHEDULE.parquet OUT.json   |  --test
+       python3 tools/player_grades.py best GRADES.json PROFILES.json ...     after the grades: Best player tags on the team profiles"""
 import json, sys
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -25,6 +26,7 @@ import numpy as np, pandas as pd
 
 SHRINK, DEF, PM, PM_K, RIDGE = 100, .5, .3, 500, .3
 SHOTS, H_K, G_K = .04, 8, 2000
+BENCH = 35          # Best player tag: grade above a bench-level player x minutes (the grade alone tagged 16-minute reserves)
 
 
 def team_fit(p, lam=RIDGE):
@@ -97,6 +99,22 @@ def write(out, R):
     print(f'{len(R)} player grades -> {out}')
 
 
+def best(grades, *files):
+    """Put each player's grade ('gr') in the team profiles and pick 'best' (the Best player tag) among players with half the team's games
+    and 10+ minutes: basketball = (grade - BENCH) x minutes a game, NHL = highest grade, which already counts ice time (Aidan, Dec 22 2026). A team with no graded regular keeps the builder's GmSc pick."""
+    P = json.load(open(grades))['p']
+    for f in files:
+        raw = open(f, encoding='utf-8').read(); D = json.loads(raw); ch = 0
+        for x in (D.get('prof') or D['teams']).values():
+            r = x['rot'] if 'rot' in x else x; L = r['players'] if 'players' in r else r['start'] + r['bench']; gm = r.get('games') or r.get('gp') or max((q['gp'] for q in L), default=0)
+            for q in L + r.get('goalies', []):
+                g = P.get(q['id']); q.pop('gr', None)
+                if g: q['gr'] = g['g']
+            ok = [q for q in L if 'gr' in q and q['gp'] >= max(3, gm / 2) and q.get('mpg', q.get('toi', 0)) >= (10 if 'mpg' in q else 0)]
+            if ok: b = max(ok, key=lambda q: (q['gr'] - BENCH) * q['mpg'] if 'mpg' in q else q['gr'])['id']; ch += b != r.get('best'); r['best'] = b
+        json.dump(D, open(f, 'w', encoding='utf-8'), separators=(',', ':'), ensure_ascii='\\u' in raw); print(f'{f}: best player changed on {ch} teams')
+
+
 def test():
     rng = np.random.default_rng(1); rows = []; dq = {t: (t - 4.5) * 4 for t in range(10)}       # team t allows dq more GmSc than average
     for g in range(400):
@@ -112,5 +130,6 @@ def test():
 
 if __name__ == '__main__':
     if sys.argv[1] == '--test': test()
+    elif sys.argv[1] == 'best': best(*sys.argv[2:])
     elif sys.argv[1] == 'nhl': run_nhl(*sys.argv[2:6])
     else: run_bb(*sys.argv[1:4])

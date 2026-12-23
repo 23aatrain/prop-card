@@ -45,6 +45,7 @@ jobs:
           python3 tools/nba_odds.py now /tmp/sch.parquet nba-data/odds_now.json || echo "No current lines"
           python3 tools/nba_build.py /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data $INJ
           python3 tools/player_grades.py --test && python3 tools/player_grades.py nba /tmp/pb.parquet nba-data/player_grades.json || echo "Player grades not updated"
+          python3 tools/player_grades.py best nba-data/player_grades.json nba-data/profiles.json || echo "Best players not updated"
           # totals v2 + Injury watch inputs (paper only, Dec 16 2026): top up closing lines, then features for the next games
           python3 tools/nba_odds.py add /tmp/sch.parquet nba-data/lines/hist_${S}.csv || echo "Closing lines not topped up"
           python3 tools/nba_v2.py build /tmp/tb.parquet /tmp/tb0.parquet /tmp/sch.parquet /tmp/pb.parquet nba-data/lines/hist_${S}.csv nba-data/v2.json || echo "No v2 inputs"

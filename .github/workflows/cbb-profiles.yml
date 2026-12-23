@@ -36,6 +36,7 @@ jobs:
           curl -sfL -o /tmp/pbox.parquet "$B/player_box/parquet/player_box_${S}.parquet"
           python3 tools/cbb_rotations.py cbb-grades.html /tmp/pbox.parquet cbb-data/rotations.json
           python3 tools/player_grades.py --test && python3 tools/player_grades.py cbb /tmp/pbox.parquet cbb-data/player_grades.json || echo "Player grades not updated"
+          python3 tools/player_grades.py best cbb-data/player_grades.json cbb-data/rotations.json || echo "Best players not updated"
           python3 tools/cbb_week_change.py cbb-grades.html cbb-data/grades_wk.json
       - name: Commit
         run: |

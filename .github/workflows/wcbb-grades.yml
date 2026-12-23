@@ -34,6 +34,7 @@ jobs:
           curl -sfL -o /tmp/w/pb.parquet   "$B/player_box/parquet/player_box_${S}.parquet"
           python3 tools/wcbb/build.py /tmp/w wcbb-data
           python3 tools/player_grades.py --test && python3 tools/player_grades.py wcbb /tmp/w/pb.parquet wcbb-data/player_grades.json || echo "Player grades not updated"
+          python3 tools/player_grades.py best wcbb-data/player_grades.json wcbb-data/profiles.json || echo "Best players not updated"
       - name: Commit
         run: |
           git config user.name "wcbb-grades-bot"; git config user.email "actions@users.noreply.github.com"

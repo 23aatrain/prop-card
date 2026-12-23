@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 7,
-"l": 8,
+"w": 11,
+"l": 10,
 "p": 0,
-"units": -1.55,
-"clv_n": 15,
-"clv_avg": 0.37,
-"clv_beat": 8,
-"open": 6
+"units": 0.27,
+"clv_n": 21,
+"clv_avg": 0.36,
+"clv_beat": 11,
+"open": 0
 },
 "bets": [
 {
@@ -680,11 +680,11 @@
 "at": "2026-12-22T02:24:24.144538+00:00",
 "an_id": 298508,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 136,
+"result": "Win",
+"close": 135.5,
+"clv_pts": 0.0,
+"units_won": 1
 },
 {
 "key": "2026-12-22|Southern Miss|Ole Miss",
@@ -706,11 +706,11 @@
 "at": "2026-12-21T21:12:24.117916+00:00",
 "an_id": 302302,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 141,
+"result": "Win",
+"close": 146.5,
+"clv_pts": 3.0,
+"units_won": 1
 },
 {
 "key": "2026-12-22|Buffalo|Rhode Island",
@@ -732,11 +732,11 @@
 "at": "2026-12-21T22:56:19.279053+00:00",
 "an_id": 298507,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 126,
+"result": "Loss",
+"close": 143.5,
+"clv_pts": 1.0,
+"units_won": -1.13
 },
 {
 "key": "2026-12-22|Norfolk State|Drexel",
@@ -758,11 +758,11 @@
 "at": "2026-12-22T03:00:44.201781+00:00",
 "an_id": 298497,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 150,
+"result": "Win",
+"close": 139.5,
+"clv_pts": 3.0,
+"units_won": 1
 },
 {
 "key": "2026-12-22|Furman|East Tennessee State",
@@ -784,11 +784,11 @@
 "at": "2026-12-22T22:39:56.648509+00:00",
 "an_id": 298492,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 170,
+"result": "Win",
+"close": 145.5,
+"clv_pts": 0.0,
+"units_won": 1
 },
 {
 "key": "2026-12-22|Morgan State|VCU",
@@ -810,16 +810,16 @@
 "at": "2026-12-22T02:29:37.331426+00:00",
 "an_id": 298517,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 171,
+"result": "Loss",
+"close": 158.5,
+"clv_pts": -5.0,
+"units_won": -1.05
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-23T03:33:19.343274+00:00"
+"updated": "2026-12-23T09:08:15.751371+00:00"
 }

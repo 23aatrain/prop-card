@@ -2,32 +2,32 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Tracked only when one of your books had the opener's number or better at a price better than -115 (the Discord alert), at that number and price. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 22,
-"l": 15,
+"w": 26,
+"l": 17,
 "p": 0,
-"units": 5.5
+"units": 7.3
 },
 "vs_close": {
-"w": 20,
-"l": 16,
+"w": 24,
+"l": 18,
 "p": 1,
-"units": 2.4
+"units": 4.2
 },
-"open": 6,
-"clv_n": 37,
-"clv_avg": 1.3,
-"clv_beat": 26,
+"open": 0,
+"clv_n": 43,
+"clv_avg": 1.16,
+"clv_beat": 29,
 "overs": {
-"w": 20,
-"l": 14,
+"w": 23,
+"l": 15,
 "p": 0,
-"units": 4.6
+"units": 6.5
 },
 "unders": {
-"w": 2,
-"l": 1,
+"w": 3,
+"l": 2,
 "p": 0,
-"units": 0.9
+"units": 0.8
 }
 },
 "bets": [
@@ -881,11 +881,11 @@
 "model": "v2",
 "alert_at": "2026-12-22T02:24:24.144538+00:00",
 "logged": "2026-12-22T03:33:54.155232+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 136,
+"close": 135.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 0.0
 },
 {
 "key": "2026-12-22|Southern Miss|Ole Miss",
@@ -905,11 +905,11 @@
 "model": "v2",
 "alert_at": "2026-12-21T21:12:24.117916+00:00",
 "logged": "2026-12-21T22:26:44.746572+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 141,
+"close": 146.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-22|Buffalo|Rhode Island",
@@ -929,11 +929,11 @@
 "model": "v2",
 "alert_at": "2026-12-21T22:56:19.279053+00:00",
 "logged": "2026-12-22T03:33:54.155232+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 126,
+"close": 143.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 1.0
 },
 {
 "key": "2026-12-22|Norfolk State|Drexel",
@@ -953,11 +953,11 @@
 "model": "v2",
 "alert_at": "2026-12-22T03:00:44.201781+00:00",
 "logged": "2026-12-22T03:33:54.155232+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 150,
+"close": 139.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-22|Furman|East Tennessee State",
@@ -977,11 +977,11 @@
 "model": "v2",
 "alert_at": "2026-12-22T22:39:56.648509+00:00",
 "logged": "2026-12-23T03:33:19.464819+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 170,
+"close": 145.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 0.0
 },
 {
 "key": "2026-12-22|Morgan State|VCU",
@@ -1001,12 +1001,12 @@
 "model": "v2",
 "alert_at": "2026-12-22T02:29:37.331426+00:00",
 "logged": "2026-12-22T03:33:54.155232+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 171,
+"close": 158.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": -5.0
 }
 ],
-"updated": "2026-12-23T03:33:19.464819+00:00"
+"updated": "2026-12-23T09:08:16.137142+00:00"
 }

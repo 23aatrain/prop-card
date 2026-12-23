@@ -1,5 +1,5 @@
 week,week_label,dates,updated,rec_w,rec_l,rec_p,rec_units,date,kickoff,matchup,away,home,bet,type,side,line,odds,book,result,note,why,alerts
-16,Bowls & CFP,Dec 15–26,"Dec 22, 2:25 PM ET",65,65,0,-11.18,,,,,,,,,,,,,,,
+16,Bowls & CFP,Dec 15–26,"Dec 23, 1:05 PM ET",65,65,0,-11.18,,,,,,,,,,,,,,,
 16,,,,,,,,20261215,5:30 PM,Kennesaw State at Tulsa,Kennesaw State,Tulsa,Kennesaw State +7,Spread,Kennesaw State,7,-108,Caesars,Win,Added from Slip Drop: risk 1.08u to win 1.00u,,
 16,,,,,,,,20261218,8:00 PM,Indiana at BYU,Indiana,BYU,Parlay: Indiana ML + Indiana TT Over 20.5,Parlay,Indiana,,203,Fanatics,Loss,Added from chat: risk 0.60u to win 1.22u,"Correlated same-game parlay: if Indiana wins on the road, it very likely gets past 20.5 points, so the two legs tend to hit together.",
 16,,,,,,,,20261218,,Indiana at BYU,Indiana,BYU,Indiana ML,Moneyline,Indiana,,151,,Loss,Added from Slip Drop: risk 0.98u to win 1.47u,,
@@ -8,3 +8,5 @@ week,week_label,dates,updated,rec_w,rec_l,rec_p,rec_units,date,kickoff,matchup,a
 16,,,,,,,,20261219,0.5,Iowa at Tennessee,Iowa,Tennessee,Tennessee ML,Moneyline,Tennessee,,183,Novig,Loss,Added from Slip Drop: risk 1.00u to win 1.83u,,
 16,,,,,,,,20261219,0.3333333333,Texas Tech at Miami,Texas Tech,Miami,Over 46.5,Total,Over,46.5,115,Novig,Win,Added from Slip Drop: risk 1.00u to win 1.15u,,
 16,,,,,,,,20261219,0.8125,Texas Tech at Miami (FL),Texas Tech,Miami (FL),Over 44.5,Total,Over,44.5,-115,TheScore,Win,Added from Slip Drop: risk 0.20u to win 0.17u,,
+16,,,,,,,,20261223,0.5833333333,Louisiana at Jacksonville State + UTSA at Air Force,,,Parlay: Louisiana ML + Air Force ML,Parlay (multi-game),,,+89,Novig,,Added from Slip Drop: risk 2.24u to win 2.00u,,
+,,,,,,,,,2:00 PM,,,,,,,,-112,,,,,

@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 22, 6:07 PM ET",
+"updated": "Tue Dec 22, 7:06 PM ET",
 "date": "2026-12-22",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Washington Wizards",
 "start": "2026-12-23T00:00:00.000Z",
 "tip_et": "Tue Dec 22, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Kyshawn George",
@@ -103,7 +103,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Detroit Pistons @ Oklahoma City Thunder",
@@ -207,7 +207,36 @@
 "start": "2026-12-23T03:30:00.000Z",
 "tip_et": "Tue Dec 22, 10:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "De'Anthony Melton",
+"team": "Golden State Warriors",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "nbaWatts",
+"rec": "337-348-5",
+"units": 3.7,
+"line": 11.5,
+"odds": 110.0,
+"posted": "6:58 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 11.5,
+"odds": 110.0,
+"model": {
+"proj": 11.0,
+"min": 25.0,
+"p": 0.428,
+"push": 0.0,
+"ev": -0.101
+}
+}
+],
 "other_picks": 9
 }
 ]

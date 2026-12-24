@@ -338,34 +338,10 @@
 "cur_line": 17.1,
 "agree": 1,
 "rule": "v2"
-},
-{
-"key": "2026-12-23|Idaho|Arizona State|both",
-"rule": "both",
-"day": "2026-12-23",
-"at": "2026-12-23T23:50:50.916095+00:00",
-"date": "2026-12-23",
-"start": "2026-12-24T01:00Z",
-"away": "Idaho",
-"home": "Arizona State",
-"neutral": false,
-"an_id": 298525,
-"an_side": "away",
-"side": "Idaho",
-"line": 21.5,
-"odds": -106,
-"book": "Novig",
-"open_line": 21.5,
-"consensus": 21.5,
-"model_line": 20.5,
-"edge": 1.0,
-"cur_line": 17.0,
-"agree": 1,
-"result": ""
 }
 ],
 "records": {
-"both4": {
+"aat": {
 "w": 0,
 "l": 0,
 "p": 0,
@@ -375,7 +351,7 @@
 "clv_avg": null,
 "open": 0
 },
-"both": {
+"v3": {
 "w": 0,
 "l": 0,
 "p": 0,
@@ -383,7 +359,7 @@
 "close_w": 0,
 "close_l": 0,
 "clv_avg": null,
-"open": 1
+"open": 0
 },
 "v2": {
 "w": 0,
@@ -406,5 +382,5 @@
 "open": 0
 }
 },
-"updated": "2026-12-24T00:50:19.510445+00:00"
+"updated": "2026-12-24T00:59:09.814909+00:00"
 }

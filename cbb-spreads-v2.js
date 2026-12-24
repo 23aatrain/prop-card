@@ -1,7 +1,7 @@
 // CBB spread trackers on Potential bets, paper only (Aidan, Dec 23 2026: "add the v2 with 4+ ... track it in potential bets like you do for the
 // others? Send picks in discord. Setup other spread trackers"). Four rules compared up top, then open picks, then each rule's own stats.
 // Logged and graded: cbb-data/paper_spreads.json (tools/spreads/paper.py). New picks show within minutes from the alert job's state
-// (cbb-alerts-data/state.json "spread_v2", written by spread_v2_watch in tools/cbb_bet_alerts.py). Real spread bets still come from Future edges.
+// (cbb-alerts-data/state.json "spread_v2", written by spread_v2_watch in tools/cbb_bet_alerts.py). Future edges lists the both4 picks (same day).
 (() => {
 const el = document.getElementById('spreadsv2'); if (!el) return;
 const css = document.createElement('style');
@@ -24,7 +24,7 @@ const game = b => `${e(b.away)} ${b.neutral ? 'vs' : '@'} ${e(b.home)}`;
 const RULES = [
  { k: 'both4', name: 'v2 + current model 4+', tag: 'Sent to Discord', bt: '63.1%', bn: '101-59', dk: s => s.split?.agree4,
    sum: 'v2 picks it and the current model is 4+ points off the opener on the same side',
-   about: 'The strongest group when the two models were compared. The current model’s old lines weren’t saved, so the backtest uses similar ratings as a stand-in, and those ratings also feed v2. Several cutoffs were checked and this one looked best, so expect less than 63%. Many of these are also regular bets from Future edges: that’s one bet, not two.' },
+   about: 'The strongest group when the two models were compared. The current model’s old lines weren’t saved, so the backtest uses similar ratings as a stand-in, and those ratings also feed v2. Several cutoffs were checked and this one looked best, so expect less than 63%. These are also the picks in Future edges at the top of the page: one pick, not two.' },
  { k: 'both', name: 'v2 + current model agree', bt: '58.8%', bn: '330-231', dk: s => s.split?.agree,
    sum: 'v2 picks it and the current model is on the same side by any amount',
    about: 'Tests whether simple agreement helps. In the backtest it didn’t: v2 went 161-114 (58.5%) when the stand-in ratings disagreed.' },
@@ -33,7 +33,7 @@ const RULES = [
    about: 'v2 predicts how far the opening spread will move, from past closing lines, results with shooting luck taken out, recent form, rest and home court. December on, both teams 8+ games. The blind backtest went 440-393 (52.8%) against the close, so the edge is mostly in getting the early number.' },
  { k: 'cur4', name: 'Current model 4+', bt: '57.4%', bn: '143-106', dk: s => s.split?.cur4,
    sum: 'The current model alone, 4+ points off the opener, spread under 20',
-   about: 'The opener half of the Future edges rule, kept here so v2 has something to beat under the same tracking rules. It isn’t your bet record: that’s on the CBB bet card and Bet history.' }];
+   about: 'The rule Future edges used until Dec 23 2026 (its opener half), kept here so v2 has something to beat. It isn’t your bet record: that’s on the CBB bet card and Bet history.' }];
 const ORDER = Object.fromEntries(RULES.map((r, i) => [r.k, i]));
 const shut = k => { try { return localStorage.getItem('pfold:' + location.pathname.split('/').pop() + ':sv-' + k) !== '1'; } catch (_) { return true; } };
 const row = b => ({ t: b.start, r: b.result || '', u: b.units, clv: b.clv_pts, live: Date.parse(b.start) <= Date.now(), alt: b.result_close ? { cl: { r: b.result_close, u: b.units_close } } : {}, game: game(b),
@@ -54,7 +54,7 @@ async function draw() {
   const card = v => { const b = v[0], q = v.find(x => x.rule !== 'cur4'), nums = [...new Set(v.map(x => `${L(x.line)} ${od(x.odds)} ${x.book}`))];
     return `<div class="sv-c${b.rule === 'both4' ? ' top1' : ''}"><div class="sv-d">${tm(b.start)} ET</div><div class="sv-m">${game(b)}</div><div><b>${e(b.side)} ${L(b.line)} ${od(b.odds)}</b> <span class="mut">${e(b.book)}</span></div>`
       + `<div class="sv-i">Opener ${L(b.open_line)}${q ? `, v2 expects ${L(q.model_line)}` : ''}${b.cur_line == null ? '' : `, current model ${L(b.cur_line)}`}.${nums.length > 1 ? ' Some trackers logged it at a different price.' : ''}</div><div class="sv-t">${v.map(x => `<span class="${x.rule === 'both4' ? 'b4' : ''}">${RULES[ORDER[x.rule]].name}</span>`).join('')}</div></div>`; };
-  el.innerHTML = head + '<p class="mut no-fold">Four paper rules on opening spreads. A pick is tracked once one of your books or Novig has the opener’s number or better at a price better than −115, sized to win 1 unit. One game can be in several trackers, so don’t add the records together. Your real spread bets haven’t changed.</p>'
+  el.innerHTML = head + '<p class="mut no-fold">Four paper rules on opening spreads. A pick is tracked once one of your books or Novig has the opener’s number or better at a price better than −115, sized to win 1 unit. One game can be in several trackers, so don’t add the records together.</p>'
     + '<div class="sv-r">' + RULES.map(R => { const A = B.filter(b => b.rule === R.k), n = c => A.filter(b => b.result === c).length, w = n('W'), l = n('L'), u = A.reduce((s, b) => s + (b.result ? b.units || 0 : 0), 0), o = A.filter(b => !b.result).length, d = R.dk(K)?.at_open;
       return `<div class="sv-c${R.k === 'both4' ? ' top1' : ''}"><div class="sv-n"><span>${R.name}</span>${R.tag ? `<small>${R.tag}</small>` : ''}</div><div class="sv-w">${R.sum}</div><div class="sv-g"><div><b>${R.bt}</b><span>Backtest<br>${R.bn}</span></div><div><b>${d ? `${d.w}-${d.l}` : '–'}</b><span>All openers<br>since Dec 1</span></div><div><b class="${u > 0 ? 'pos' : u < 0 ? 'neg' : ''}">${w}-${l}${n('P') ? '-' + n('P') : ''}</b><span>Live paper<br>${w + l ? `${u < 0 ? '−' : '+'}${Math.abs(u).toFixed(1)}u` : 'No results yet'}${o ? `, ${o} open` : ''}</span></div></div></div>`; }).join('') + '</div>'
     + '<p class="sv-h">Open picks</p>' + (open.length ? `<div class="sv-p">${open.map(card).join('')}</div>` : '<p class="mut no-fold">No open picks at a bettable number right now.</p>')

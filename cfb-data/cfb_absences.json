@@ -2440,6 +2440,14 @@
       "source": "https://www.on3.com/teams/nebraska-cornhuskers/news/nebraska-wr-jacory-barney-jr-plans-to-enter-ncaa-transfer-portal/",
       "first_seen": "2026-12-22T16:11:00Z",
       "note": "WR; plans to enter the portal (ESPN's Max Olson, Tue Dec 22); On3 Dec 22: 'likely won't be playing' in the ReliaQuest Bowl; Daily Nebraskan same. On3 timestamps conflict (16:11Z vs 22:11Z), earlier used"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Bryce Yates",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/pittsburgh/football/pitt-panthers-make-numerous-depth-chart-changes-fenway-bowl",
+      "first_seen": "2026-12-20T16:45:09Z",
+      "note": "Portal plan first reported Dec 20 (On3 via Heavy); SI Dec 22 Fenway Bowl depth chart says portal departures will not play"
     }
   ]
 }

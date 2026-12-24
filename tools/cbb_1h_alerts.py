@@ -82,7 +82,7 @@ def text(C, M, g, q, rec, kind='bet', now=None, games=None):
     return (f"**CBB bet: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {tip} ET\n"
             f"Best now: {' · '.join(f'{b} {n(l)} ({o:+d})' for l, o, b in offers(C, M, g, q))}.\n"
             f"Risk {risk(.5, q['od']):.2f}u to win 0.5u at {q['bk']}'s {od}. Take it at {n(f)} or higher, -130 or better.\n"
-            f"Why: the first half is priced at {100 * q['sh']:.1f}% of the {n(q['fg'])} total. Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%."
+            f"Why: {q.get('by') or q['trig'][0]} prices the first half at {100 * q['sh']:.1f}% of its {n(q['fg'])} total. Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%."
             + ("\nMassachusetts team: Novig only." if q.get('ma') else '')
             + ("\nCheck that Novig has enough available at that price." if q['bk'] == 'Novig' else '')
             + f"\n{books_line(q, games)}\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")

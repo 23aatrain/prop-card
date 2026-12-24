@@ -70,8 +70,16 @@ def pick(C, k, mk):
     p = max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
     if k == 'so': return p
     p = p | dict(trig=[x['bk'] for x in q], ps=passing(C, mk))                      # every book whose own lines pass
-    import cbb_novig
-    return cbb_novig.better(p, mk)
+    import cbb_novig as V
+    # The percentage says whether to bet; the bet itself goes on the best number at any of his books, passing or not (Aidan, Dec 23 2026: "why bet
+    # an under at one book that's 79.5 instead of 80.5"). Within NEAR points of the play, so one bad line in the feed can't take over.
+    v = lambda l, o: l * V.PT - V.be(o)
+    O = [(*L['u'], n) for b, n in C.BOOKS.items() for L in [book_lines(C, mk or {}, b)] if L and abs(L['u'][0] - p['l']) <= V.NEAR and C.cost(L['u'][1]) <= C.cost(MAXP) + 1e-9]
+    p['by'] = p['bk']                                             # the book whose percentage is shown
+    if O and p['ok']:
+        l, o, n = max(O, key=lambda x: v(x[0], x[1]))
+        if v(l, o) > v(p['l'], p['od']) + 1e-9: p = p | dict(l=l, od=o, bk=n)
+    return V.better(p, mk)
 
 
 def best_now(C, mk):
@@ -192,6 +200,7 @@ def test():
     S = {}; track(C, S, gm({'69': bk(150, 73, 77, -3, u=-140)}), tip - timedelta(hours=20)); assert not S['fn']['games']           # first pass counts only at a playable price
     z = {'69': bk(150, 73, 77, -3), '68': bk(150, 73, 77, -3), '79': bk(150, 70, 80, -3)}; assert pick(C, 'mv', z)['ps'] == ['FanDuel', 'DraftKings'] and pick(C, 'mv', z)['trig'] == ['FanDuel']
     assert pick(C, 'mv', {'68': bk(150, 73, 77, -3)}) is None                                                             # an outside book never starts a play
+    z = pick(C, 'mv', {'4620': bk(163, 79.5, 84, -3), '69': bk(171, 80.5, 90, -3)}); assert (z['l'], z['bk'], z['by'], z['trig'], z['fg']) == (80.5, 'FanDuel', 'theScore', ['theScore'], 163), z
     print('cbb_halves_more: all checks passed')
 
 

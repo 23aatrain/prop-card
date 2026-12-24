@@ -1,31 +1,31 @@
 {
-"updated": "Wed Dec 23, 11:53 PM ET",
+"updated": "Thu Dec 24, 8:58 AM ET",
 "record": {
-"w": 16,
-"l": 19,
+"w": 17,
+"l": 25,
 "p": 0,
-"units": -3.47,
-"roi": -9.5,
-"n": 35
+"units": -8.63,
+"roi": -19.6,
+"n": 42
 },
 "by_month": {
 "2026-12": {
-"w": 16,
-"l": 19,
+"w": 17,
+"l": 25,
 "p": 0,
-"units": -3.47,
-"roi": -9.5,
-"n": 35
+"units": -8.63,
+"roi": -19.6,
+"n": 42
 }
 },
 "by_stat": {
 "Assists": {
 "w": 5,
-"l": 3,
+"l": 4,
 "p": 0,
-"units": 2.45,
-"roi": 32.5,
-"n": 8
+"units": 1.25,
+"roi": 14.3,
+"n": 9
 },
 "PRA": {
 "w": 2,
@@ -36,12 +36,12 @@
 "n": 2
 },
 "Points": {
-"w": 5,
-"l": 6,
+"w": 6,
+"l": 8,
 "p": 0,
-"units": -1.19,
-"roi": -10.3,
-"n": 11
+"units": -2.48,
+"roi": -16.6,
+"n": 14
 },
 "Pts+Ast": {
 "w": 0,
@@ -61,11 +61,19 @@
 },
 "Rebounds": {
 "w": 2,
-"l": 6,
+"l": 8,
 "p": 0,
-"units": -4.69,
-"roi": -50.3,
-"n": 8
+"units": -6.51,
+"roi": -58.4,
+"n": 10
+},
+"Steals": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -0.85,
+"roi": -99.4,
+"n": 1
 },
 "Threes": {
 "w": 0,
@@ -76,15 +84,15 @@
 "n": 1
 }
 },
-"open": 7,
+"open": 0,
 "voids": 0,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1399,
-"l": 1373,
+"w": 1402,
+"l": 1377,
 "p": 85,
-"units": 134.7
+"units": 133.3
 },
 {
 "name": "The Propfessor",
@@ -96,16 +104,9 @@
 {
 "name": "Kyle Murray",
 "w": 1486,
-"l": 1390,
+"l": 1391,
 "p": 63,
-"units": 111.8
-},
-{
-"name": "Jim Turvey",
-"w": 637,
-"l": 588,
-"p": 26,
-"units": 89.4
+"units": 110.8
 },
 {
 "name": "Topper",
@@ -113,6 +114,13 @@
 "l": 1490,
 "p": 74,
 "units": 86.9
+},
+{
+"name": "Jim Turvey",
+"w": 638,
+"l": 593,
+"p": 26,
+"units": 85.2
 },
 {
 "name": "Cam Is Money",
@@ -227,6 +235,13 @@
 "units": 4.5
 },
 {
+"name": "Brian Condon",
+"w": 361,
+"l": 310,
+"p": 14,
+"units": 4.0
+},
+{
 "name": "Lines at Lunch",
 "w": 115,
 "l": 96,
@@ -239,13 +254,6 @@
 "l": 349,
 "p": 6,
 "units": 2.7
-},
-{
-"name": "Brian Condon",
-"w": 358,
-"l": 310,
-"p": 14,
-"units": 2.3
 },
 {
 "name": "MoneyLineWixted",

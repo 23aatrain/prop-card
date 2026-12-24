@@ -156,6 +156,7 @@ if __name__ == '__main__':
     N4 = [(1 if g['open'] > SC[k] else -1, g) for g in rows if g['season'] > 2026 and g['day'][5:7] not in ('10', '11') and g['open'] is not None and g['close'] is not None and abs(g['open']) < 20
           for k in [(g['day'], g['away'], g['home'])] if SC.get(k) is not None and abs(g['open'] - SC[k]) >= 4]
     split['cur4'] = record(N4)   # the current model alone, 4+ off the opener
+    split['agree4'] = record([(s, g) for s, g, d in J if d >= 4 and abs(g['open']) < 20])   # the both4 rule: spreads under 20 only
     print('current model on the same picks:', len(J), json.dumps(split))
     if len(sys.argv) > 3:
         json.dump(dict(updated=datetime.now(timezone.utc).isoformat(), edge=EDGE, season_check=dict(games=len(cur), through=max((g['day'] for g in cur), default=None), **chk['1.0'], split=split), games=up), open(sys.argv[3], 'w'), indent=0)

@@ -30,6 +30,7 @@ def main(sp, dd, mp, pp):
         if b.get('cur_line') is None and CM.get(k) is not None:
             c = CM[k] if b['side'] == b['home'] else -CM[k]      # the current model's line for our side
             b['cur_line'] = round(c, 1); b['agree'] = int(b['open_line'] - c > 0)
+    bets = {k: b for k, b in bets.items() if not (b.get('rule') == 'both4' and abs(b['open_line']) >= 20)}   # under 20 only (Dec 23 2026)
     A = {g['id']: g for g in json.load(gzip.open(os.path.join(dd, 'an_games.json.gz'), 'rt'))}
     for b in bets.values():
         g = A.get(b['an_id'])

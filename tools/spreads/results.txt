@@ -27,3 +27,15 @@ efficiency only | disagree | both {'w': 166, 'l': 114, 'p': 0, 'pct': 59.3} {'w'
 efficiency only | agree 2+ | both {'w': 188, 'l': 133, 'p': 2, 'pct': 58.6} {'w': 170, 'l': 150, 'p': 3, 'pct': 53.1} 1.9 | 25 {'w': 110, 'l': 86, 'p': 2, 'pct': 56.1} | 26 {'w': 78, 'l': 47, 'p': 0, 'pct': 62.4}
 efficiency only | agree 4+ | both {'w': 101, 'l': 61, 'p': 1, 'pct': 62.3} {'w': 91, 'l': 72, 'p': 0, 'pct': 55.8} 2.2 | 25 {'w': 57, 'l': 38, 'p': 1, 'pct': 60.0} | 26 {'w': 44, 'l': 23, 'p': 0, 'pct': 65.7}
 efficiency only | disagree 2+ | both {'w': 59, 'l': 39, 'p': 0, 'pct': 60.2} {'w': 52, 'l': 46, 'p': 0, 'pct': 53.1} 1.12 | 25 {'w': 43, 'l': 31, 'p': 0, 'pct': 58.1} | 26 {'w': 16, 'l': 8, 'p': 0, 'pct': 66.7}
+
+Same agreement test, spreads under 20 only (the both4 rule since Dec 23 2026)
+efficiency+results stand-in | agree | both {'w': 301, 'l': 211, 'p': 3, 'pct': 58.8} {'w': 267, 'l': 243, 'p': 5, 'pct': 52.4} 1.71 | 25 {'w': 176, 'l': 129, 'p': 3, 'pct': 57.7} | 26 {'w': 125, 'l': 82, 'p': 0, 'pct': 60.4}
+efficiency+results stand-in | disagree | both {'w': 151, 'l': 108, 'p': 0, 'pct': 58.3} {'w': 135, 'l': 123, 'p': 1, 'pct': 52.3} 1.33 | 25 {'w': 108, 'l': 82, 'p': 0, 'pct': 56.8} | 26 {'w': 43, 'l': 26, 'p': 0, 'pct': 62.3}
+efficiency+results stand-in | agree 2+ | both {'w': 163, 'l': 121, 'p': 1, 'pct': 57.4} {'w': 143, 'l': 140, 'p': 2, 'pct': 50.5} 1.91 | 25 {'w': 95, 'l': 81, 'p': 1, 'pct': 54.0} | 26 {'w': 68, 'l': 40, 'p': 0, 'pct': 63.0}
+efficiency+results stand-in | agree 4+ | both {'w': 75, 'l': 45, 'p': 1, 'pct': 62.5} {'w': 65, 'l': 56, 'p': 0, 'pct': 53.7} 2.59 | 25 {'w': 40, 'l': 28, 'p': 1, 'pct': 58.8} | 26 {'w': 35, 'l': 17, 'p': 0, 'pct': 67.3}
+efficiency+results stand-in | disagree 2+ | both {'w': 51, 'l': 32, 'p': 0, 'pct': 61.4} {'w': 44, 'l': 39, 'p': 0, 'pct': 53.0} 0.97 | 25 {'w': 38, 'l': 26, 'p': 0, 'pct': 59.4} | 26 {'w': 13, 'l': 6, 'p': 0, 'pct': 68.4}
+efficiency only | agree | both {'w': 296, 'l': 212, 'p': 3, 'pct': 58.3} {'w': 262, 'l': 244, 'p': 5, 'pct': 51.8} 1.71 | 25 {'w': 170, 'l': 133, 'p': 3, 'pct': 56.1} | 26 {'w': 126, 'l': 79, 'p': 0, 'pct': 61.5}
+efficiency only | disagree | both {'w': 156, 'l': 107, 'p': 0, 'pct': 59.3} {'w': 140, 'l': 122, 'p': 1, 'pct': 53.4} 1.33 | 25 {'w': 114, 'l': 78, 'p': 0, 'pct': 59.4} | 26 {'w': 42, 'l': 29, 'p': 0, 'pct': 59.2}
+efficiency only | agree 2+ | both {'w': 159, 'l': 116, 'p': 2, 'pct': 57.8} {'w': 141, 'l': 133, 'p': 3, 'pct': 51.5} 2.0 | 25 {'w': 95, 'l': 76, 'p': 2, 'pct': 55.6} | 26 {'w': 64, 'l': 40, 'p': 0, 'pct': 61.5}
+efficiency only | agree 4+ | both {'w': 74, 'l': 46, 'p': 1, 'pct': 61.7} {'w': 64, 'l': 57, 'p': 0, 'pct': 52.9} 2.54 | 25 {'w': 44, 'l': 29, 'p': 1, 'pct': 60.3} | 26 {'w': 30, 'l': 17, 'p': 0, 'pct': 63.8}
+efficiency only | disagree 2+ | both {'w': 51, 'l': 36, 'p': 0, 'pct': 58.6} {'w': 45, 'l': 42, 'p': 0, 'pct': 51.7} 0.96 | 25 {'w': 38, 'l': 29, 'p': 0, 'pct': 56.7} | 26 {'w': 13, 'l': 7, 'p': 0, 'pct': 65.0}

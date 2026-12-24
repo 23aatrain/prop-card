@@ -22,9 +22,9 @@ const tm = s => new Date(s).toLocaleString('en-US', { weekday: 'short', hour: 'n
 const get = async u => { const r = await fetch(u + '?t=' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }); if (!r.ok) throw 0; return r.json(); };
 const game = b => `${e(b.away)} ${b.neutral ? 'vs' : '@'} ${e(b.home)}`;
 const RULES = [
- { k: 'both4', name: 'v2 + current model 4+', tag: 'Sent to Discord', bt: '63.1%', bn: '101-59', dk: s => s.split?.agree4,
-   sum: 'v2 picks it and the current model is 4+ points off the opener on the same side',
-   about: 'The strongest group when the two models were compared. The current model’s old lines weren’t saved, so the backtest uses similar ratings as a stand-in, and those ratings also feed v2. Several cutoffs were checked and this one looked best, so expect less than 63%. These are also the picks in Future edges at the top of the page: one pick, not two.' },
+ { k: 'both4', name: 'v2 + current model 4+', tag: 'Sent to Discord', bt: '62.5%', bn: '75-45', dk: s => s.split?.agree4,
+   sum: 'v2 picks it and the current model is 4+ points off the opener on the same side, spread under 20',
+   about: 'The strongest group when the two models were compared. The current model’s old lines weren’t saved, so the backtest uses similar ratings as a stand-in, and those ratings also feed v2. Several cutoffs were checked and this one looked best, so expect less than 62%. These are also the picks in Future edges at the top of the page: one pick, not two.' },
  { k: 'both', name: 'v2 + current model agree', bt: '58.8%', bn: '330-231', dk: s => s.split?.agree,
    sum: 'v2 picks it and the current model is on the same side by any amount',
    about: 'Tests whether simple agreement helps. In the backtest it didn’t: v2 went 161-114 (58.5%) when the stand-in ratings disagreed.' },

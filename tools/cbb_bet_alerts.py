@@ -604,15 +604,16 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
 
 
 SPREAD_BET_DISCORD = False   # current model's own spread bets: saved and graded, not sent (Dec 23 2026)
+SPREAD_CAP = 20   # both4 and cur4: opening spreads under 20 only (Aidan, Dec 23 2026: "I thought we only bet spreads of less the 20?")
 SPREAD_CUR_EDGE = 4.0   # the current model's edge at the opener, the same 4+ as the real bet rule
-DEC_BT = 'paper test: 101-59 (63.1%) in 2024-25 and 2025-26 with stand-in ratings for the current model, 12-5 this December through the 22nd'
+DEC_BT = 'spreads under 20: 75-45 (62.5%) in 2024-25 and 2025-26 with stand-in ratings for the current model'
 
 
 def spread_v2_watch(state, now, board, ML=(), hook=''):
     """CBB SPREAD TRACKERS, PAPER ONLY (Aidan, Dec 23 2026: "look to improve the spread bets and track it like you do for model V2", then "add the
     v2 with 4+ ... track it in potential bets like you do for the others? Send picks in discord. Setup other spread trackers"). Four rules, each
     pick saved once per rule in state "spread_v2" (field "rule") for tools/spreads/paper.py to log and grade:
-      both4  spread model v2 picks it (1+ point) and the current model is 4+ points off the opener on the same side. Sent to Discord.
+      both4  spread model v2 picks it (1+ point) and the current model is 4+ points off the opener on the same side, spread under 20. Sent to Discord.
       both   v2 picks it and the current model is on the same side of the opener by any amount
       v2     every v2 pick
       cur4   the current model alone, 4+ off the opener, spread under 20, no November, TeamRankings line present
@@ -622,6 +623,7 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
     MS = get(RAW + 'cbb-data/model_spreads.json' + v); C = get(RAW + 'tools/spreads/v2_coef.json' + v)
     state.setdefault('spread_v2', [])
     state['spread_v2'] = [a for a in state['spread_v2'] if a.get('day', '') >= (now - timedelta(days=21)).strftime('%Y-%m-%d')]
+    state['spread_v2'] = [a for a in state['spread_v2'] if not (a.get('rule') == 'both4' and abs(a['open_line']) >= SPREAD_CAP)]   # drops Idaho +21.5, logged before the cap
     have = {a['key'] for a in state['spread_v2']}
     gid = lambda m: (m['date'], frozenset((norm(m['home']), norm(m['away']))))
     up = lambda m: bool(m.get('start')) and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now
@@ -655,8 +657,8 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
         if pr:
             rules.append(('v2', pr > 0)); ag = None if cd is None else cd * (1 if pr > 0 else -1)
             if ag is not None and ag > 0: rules.append(('both', pr > 0))
-            if ag is not None and ag >= SPREAD_CUR_EDGE: rules.append(('both4', pr > 0))
-        if cd is not None and abs(cd) >= SPREAD_CUR_EDGE and abs(opn) < 20 and c.get('tv_line') is not None and k[0][5:7] != '11': rules.append(('cur4', cd > 0))
+            if ag is not None and ag >= SPREAD_CUR_EDGE and abs(opn) < SPREAD_CAP: rules.append(('both4', pr > 0))
+        if cd is not None and abs(cd) >= SPREAD_CUR_EDGE and abs(opn) < SPREAD_CAP and c.get('tv_line') is not None and k[0][5:7] != '11': rules.append(('cur4', cd > 0))
         for r, _ in rules: found[r] = found.get(r, 0) + 1
         gk = f"{m['date']}|{m['away']}|{m['home']}"; rk = lambda r: gk if r == 'v2' else gk + '|' + r
         rules = [(r, s) for r, s in rules if rk(r) not in have]

@@ -7,7 +7,7 @@ const E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;
 const nm=t=>E((typeof byT!=='undefined'&&byT[t]?.sn)||t),lg=t=>typeof byT!=='undefined'&&typeof logo==='function'?logo(t):'';
 const od=o=>o==null?'':` (${o>0?'+':''}${o})`,f1=x=>x==null?'–':(+x).toFixed(1),sg=x=>x==null?'–':x>0?'+'+x:x==0?'PK':''+x,O=s=>s==='over'?'Over':'Under',pc=x=>Math.round(100*x)+'%',at=b=>b?' at '+E(b):'';
 const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit'}),by=(a,b)=>a.t<b.t?-1:1;
-const card=(g,body)=>`<div class="hc"><div class="hm"><span>${lg(g.a)}${nm(g.a)} @ ${lg(g.h)}${nm(g.h)}</span><span class="mut">${new Date(g.t)<=new Date()?'Started':when(g.t)}</span></div>${body.map(x=>`<div>${x}</div>`).join('')}</div>`;
+const card=(g,body)=>`<div class="hc"><div class="hm"><span>${lg(g.a)}${nm(g.a)} @ ${lg(g.h)}${nm(g.h)}</span><span class="mut">${new Date(g.t)<=new Date()?'Started ':''}${when(g.t)}</span></div>${body.map(x=>`<div>${x}</div>`).join('')}</div>`;
 const wait='<span class="mut">Waiting for last night’s games to reach the model</span>';
 function draw(S){
  const V=S.v2||{},R=V.rec||{},H=S.rec||{},now=Date.now(),z={w:0,l:0,p:0,u:0};

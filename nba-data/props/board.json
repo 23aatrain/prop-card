@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 6:37 PM ET",
+"updated": "Wed Dec 23, 7:57 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Washington Wizards",
 "start": "2026-12-24T00:00:00.000Z",
 "tip_et": "Wed Dec 23, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 3
 },
@@ -18,7 +18,7 @@
 "home": "Orlando Magic",
 "start": "2026-12-24T00:00:00.000Z",
 "tip_et": "Wed Dec 23, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Dennis Schroder",
@@ -113,7 +113,7 @@
 "home": "Atlanta Hawks",
 "start": "2026-12-24T00:00:00.000Z",
 "tip_et": "Wed Dec 23, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Duncan Robinson",
@@ -180,7 +180,7 @@
 "home": "New York Knicks",
 "start": "2026-12-24T00:30:00.000Z",
 "tip_et": "Wed Dec 23, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 5
 },
@@ -190,7 +190,7 @@
 "home": "Boston Celtics",
 "start": "2026-12-24T00:30:00.000Z",
 "tip_et": "Wed Dec 23, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Toumani Camara",
@@ -219,6 +219,28 @@
 "push": 0.0,
 "ev": 0.042
 }
+},
+{
+"player": "P.George",
+"team": "",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Brian Condon",
+"rec": "358-310-14",
+"units": 2.3,
+"line": 14.5,
+"odds": -214.0,
+"posted": "7:08 PM"
+}
+],
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"line": 14.5,
+"odds": -214.0,
+"model": null
 }
 ],
 "other_picks": 3
@@ -229,7 +251,7 @@
 "home": "Philadelphia 76ers",
 "start": "2026-12-24T00:30:00.000Z",
 "tip_et": "Wed Dec 23, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Amen Thompson",
@@ -268,7 +290,7 @@
 "home": "Brooklyn Nets",
 "start": "2026-12-24T00:30:00.000Z",
 "tip_et": "Wed Dec 23, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Trey Murphy III",
@@ -307,7 +329,7 @@
 "home": "Miami Heat",
 "start": "2026-12-24T00:30:00.000Z",
 "tip_et": "Wed Dec 23, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 2
 },
@@ -319,7 +341,7 @@
 "tip_et": "Wed Dec 23, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 5
 },
 {
 "game": "Minnesota Timberwolves @ Milwaukee Bucks",
@@ -358,7 +380,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Oklahoma City Thunder @ New Orleans Pelicans",
@@ -406,7 +428,30 @@
 "start": "2026-12-24T02:00:00.000Z",
 "tip_et": "Wed Dec 23, 9:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "P.Siakam",
+"team": "",
+"stat": "Points",
+"side": "Over",
+"experts": [
+{
+"name": "Brian Condon",
+"rec": "358-310-14",
+"units": 2.3,
+"line": 19.5,
+"odds": -221.0,
+"posted": "7:08 PM"
+}
+],
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (player not matched, too few games, or a market the model doesn\u2019t cover).",
+"line": 19.5,
+"odds": -221.0,
+"model": null
+}
+],
 "other_picks": 1
 },
 {
@@ -417,6 +462,34 @@
 "tip_et": "Wed Dec 23, 10:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Luka Doncic",
+"team": "Los Angeles Lakers",
+"stat": "Points",
+"side": "Under",
+"experts": [
+{
+"name": "Brian Condon",
+"rec": "358-310-14",
+"units": 2.3,
+"line": 34.5,
+"odds": -120.0,
+"posted": "7:09 PM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 34.5,
+"odds": -120.0,
+"model": {
+"proj": 36.3,
+"min": 36.6,
+"p": 0.473,
+"push": 0.0,
+"ev": -0.132
+}
+},
 {
 "player": "W.Kessler",
 "team": "",

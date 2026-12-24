@@ -157,7 +157,9 @@ def load_offers(D, now, err):
     import arb_scan as A
     A.LEAGUES['ncaaw'] = ('NCAAWB', ''); A.LABEL['ncaaw'] = 'WCBB'; A.DAYS = 4
     G, e = A.load_an('ncaaw', now); err += e
-    if not G: err.append('sportsbook prices'); return {}, {}
+    if not G:
+        if any(P(g['t']) > now for g in D.get('games') or []): err.append('sportsbook prices')     # no games coming up (holiday break): nothing to read
+        return {}, {}
     for code in ('NCAAWB', 'NCAAW', 'WNCAAB', 'NCAAWBB'):
         A.LEAGUES['ncaaw'] = (code, '')
         try: ev = A.novig_list('ncaaw')

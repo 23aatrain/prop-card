@@ -1,126 +1,126 @@
 {
- "updated": "2026-12-23T12:22:44+00:00",
- "games": 933,
- "with_close": 907,
+ "updated": "2026-12-24T12:23:39+00:00",
+ "games": 942,
+ "with_close": 916,
  "first": "2026-11-30",
- "last": "2026-12-22",
+ "last": "2026-12-23",
  "sd": 11.0,
  "mae": {
-  "model": 9.33,
-  "opener": 9.41,
-  "close": 9.16
+  "model": 9.32,
+  "opener": 9.39,
+  "close": 9.15
  },
  "buckets": [
   {
    "name": "All games",
-   "n": 712,
+   "n": 720,
    "vs_open": {
-    "w": 372,
-    "l": 340,
+    "w": 376,
+    "l": 344,
     "p": 0,
     "pct": 52.2
    },
    "vs_close": {
-    "w": 363,
-    "l": 349,
+    "w": 365,
+    "l": 355,
     "p": 0,
-    "pct": 51.0
+    "pct": 50.7
    },
    "move": 0.41,
-   "move_t": 5.18,
-   "toward": 281,
-   "away": 189
+   "move_t": 5.24,
+   "toward": 284,
+   "away": 191
   },
   {
    "name": "Model 1-2 pts off the opener",
-   "n": 192,
+   "n": 195,
    "vs_open": {
-    "w": 104,
-    "l": 88,
+    "w": 106,
+    "l": 89,
+    "p": 0,
+    "pct": 54.4
+   },
+   "vs_close": {
+    "w": 109,
+    "l": 86,
+    "p": 0,
+    "pct": 55.9
+   },
+   "move": 0.19,
+   "move_t": 1.75,
+   "toward": 81,
+   "away": 64
+  },
+  {
+   "name": "2-4 pts off",
+   "n": 185,
+   "vs_open": {
+    "w": 94,
+    "l": 91,
+    "p": 0,
+    "pct": 50.8
+   },
+   "vs_close": {
+    "w": 91,
+    "l": 94,
+    "p": 0,
+    "pct": 49.2
+   },
+   "move": 0.48,
+   "move_t": 4.23,
+   "toward": 77,
+   "away": 38
+  },
+  {
+   "name": "4+ pts off (bet zone)",
+   "n": 48,
+   "vs_open": {
+    "w": 26,
+    "l": 22,
     "p": 0,
     "pct": 54.2
    },
    "vs_close": {
-    "w": 108,
-    "l": 84,
-    "p": 0,
-    "pct": 56.2
-   },
-   "move": 0.18,
-   "move_t": 1.66,
-   "toward": 79,
-   "away": 63
-  },
-  {
-   "name": "2-4 pts off",
-   "n": 182,
-   "vs_open": {
-    "w": 93,
-    "l": 89,
-    "p": 0,
-    "pct": 51.1
-   },
-   "vs_close": {
-    "w": 90,
-    "l": 92,
-    "p": 0,
-    "pct": 49.5
-   },
-   "move": 0.49,
-   "move_t": 4.29,
-   "toward": 77,
-   "away": 37
-  },
-  {
-   "name": "4+ pts off (bet zone)",
-   "n": 47,
-   "vs_open": {
-    "w": 25,
-    "l": 22,
-    "p": 0,
-    "pct": 53.2
-   },
-   "vs_close": {
     "w": 19,
-    "l": 28,
+    "l": 29,
     "p": 0,
-    "pct": 40.4
+    "pct": 39.6
    },
-   "move": 2.91,
-   "move_t": 3.5,
-   "toward": 24,
+   "move": 2.92,
+   "move_t": 3.58,
+   "toward": 25,
    "away": 6
   }
  ],
  "brier": {
-  "n": 907,
+  "n": 916,
   "model": 0.2578,
   "coin": 0.25,
-  "skill": -0.0313
+  "skill": -0.0312
  },
  "calibration": [
   {
-   "said": 52.5,
-   "hit": 48.6,
-   "n": 407,
+   "said": 52.4,
+   "hit": 48.5,
+   "n": 410,
    "band": "50-55%"
   },
   {
    "said": 57.3,
    "hit": 51.8,
-   "n": 272,
+   "n": 274,
    "band": "55-60%"
   },
   {
    "said": 62.1,
-   "hit": 52.1,
-   "n": 144,
+   "hit": 51.7,
+   "n": 147,
    "band": "60-65%"
   },
   {
    "said": 68.8,
-   "hit": 46.4,
-   "n": 84,
+   "hit": 47.1,
+   "n": 85,
    "band": "65-100%"
   }
  ]

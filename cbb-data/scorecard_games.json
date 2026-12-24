@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T12:22:44+00:00",
+"updated": "2026-12-24T12:23:39+00:00",
 "games": [
 {
 "key": "2026-11-30|Montana|Arizona State",
@@ -12152,9 +12152,9 @@
 "model": -17.09,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 12.0,
+"open": -22.5,
+"close": -22.5
 },
 {
 "key": "2026-12-23|New Mexico|Boise State",
@@ -12165,9 +12165,9 @@
 "model": -0.58,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -12.0,
+"open": 2.5,
+"close": 3.5
 },
 {
 "key": "2026-12-23|Marquette|Butler",
@@ -12178,9 +12178,9 @@
 "model": 7.59,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -3.0,
+"open": 7.5,
+"close": 7.5
 },
 {
 "key": "2026-12-23|SE Louisiana|Dayton",
@@ -12191,9 +12191,9 @@
 "model": -15.94,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 17.0,
+"open": -17.5,
+"close": -15.5
 },
 {
 "key": "2026-12-23|Santa Clara|Oregon State",
@@ -12204,9 +12204,9 @@
 "model": -2.66,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -15.0,
+"open": -1.5,
+"close": -2.5
 },
 {
 "key": "2026-12-23|Ohio|Robert Morris",
@@ -12217,9 +12217,9 @@
 "model": 3.38,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -18.0,
+"open": 6.5,
+"close": 6.5
 },
 {
 "key": "2026-12-23|St. John's|Seton Hall",
@@ -12230,9 +12230,9 @@
 "model": 5.12,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -7.0,
+"open": 8.5,
+"close": 8.5
 },
 {
 "key": "2026-12-23|Georgetown|UConn",
@@ -12243,9 +12243,9 @@
 "model": -16.0,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 24.0,
+"open": -14.5,
+"close": -13.5
 },
 {
 "key": "2026-12-23|NJIT|Wagner",
@@ -12256,9 +12256,9 @@
 "model": -7.13,
 "torvik": true,
 "taken": "2026-12-21T10:45:04-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 2.0,
+"open": -1.5,
+"close": -4.5
 }
 ]
 }

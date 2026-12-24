@@ -2375,6 +2375,54 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "DL; first portal report Dec 21 (cfbrosterwatch, per tracker); SportsBettingDime: Bielema confirmed Dec 22 that Clayton, Hansen and Will Holmes will miss the Duke's Mayo Bowl after announcing plans to transfer"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "BJ Williams",
+      "reason": "transfer portal",
+      "source": "https://triblive.com/sports/impact-of-impending-transfers-visible-on-pitts-fenway-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "reported out of Fenway Bowl (portal) Dec 22 per TribLive via gamblingsite/koogaprops trackers; earliest portal report not found"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Cruce Brookins",
+      "reason": "transfer portal",
+      "source": "https://triblive.com/sports/impact-of-impending-transfers-visible-on-pitts-fenway-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "reported out of Fenway Bowl (portal) Dec 22 per TribLive via gamblingsite/koogaprops trackers; earliest portal report not found"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Isaiah Neal",
+      "reason": "transfer portal",
+      "source": "https://triblive.com/sports/impact-of-impending-transfers-visible-on-pitts-fenway-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "reported out of Fenway Bowl (portal) Dec 22 per TribLive via gamblingsite/koogaprops trackers; earliest portal report not found"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Ryan Carretta",
+      "reason": "transfer portal",
+      "source": "https://triblive.com/sports/impact-of-impending-transfers-visible-on-pitts-fenway-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "reported out of Fenway Bowl (portal) Dec 22 per TribLive via gamblingsite/koogaprops trackers; earliest portal report not found"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Jeremiah Marcelin",
+      "reason": "transfer portal",
+      "source": "https://triblive.com/sports/impact-of-impending-transfers-visible-on-pitts-fenway-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "listed out of Fenway Bowl Dec 22 (TribLive via gamblingsite); earliest report not found"
+    },
+    {
+      "team": "USC",
+      "player": "Jontez Williams",
+      "reason": "opt-out (reason not given)",
+      "source": "https://sports.yahoo.com/college-football/articles/usc-opt-outs-las-vegas-130037754.html",
+      "first_seen": "2026-12-23T13:00:00Z",
+      "note": "Roundtable Dec 23: will sit out Las Vegas Bowl; accepted Senior Bowl invite"
     }
   ]
 }

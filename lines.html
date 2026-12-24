@@ -1226,7 +1226,7 @@ function flipModel(m){ const o = m.optout; return Object.assign({}, m, { away: m
 let OPTOUT = null;
 async function loadOptouts(){
   if (OPTOUT) return OPTOUT;
-  try{ const st = await getJSON('https://raw.githubusercontent.com/23aatrain/prop-card/cfb-optout-data/state.json?t=' + Math.floor(Date.now()/60000)); OPTOUT = st.absence_points || { games: {} }; }
+  try{ const st = await getJSON('https://raw.githubusercontent.com/23aatrain/prop-card/cfb-optout-data/state.json?t=' + Math.floor(Date.now()/60000)); OPTOUT = Object.assign({ games: {} }, st.absence_points, { sites: st.sites || {} }); }
   catch(e){ OPTOUT = { games: {}, error: e.message }; }
   return OPTOUT;
 }
@@ -1281,6 +1281,28 @@ function optList(g, m){
   if (who) parts.push(`<b>Opt-outs:</b> ${who}. Not regulars this season, so 0 pts and no change to the model line.`);
   if (gone) parts.push(`<b>Already out before the last game:</b> ${gone}. Old news, already in the opening line, so 0 pts.`);
   return parts.length ? `<p class="hint mt-foot">${parts.join(' ')}</p>` : '';
+}
+// Dec 23 2026 (Aidan): bowls past this week's CFB run have no model line yet, but still show where they're played and who's out.
+// Location comes from state.json `sites`, players out from the same opt-out feed. Never graded: there is no model line.
+function bowlInfo(g, league){
+  if (league !== 'ncaaf' || !OPTOUT) return null;
+  const away = g.teams.find(t=>t.id===g.away_team_id), home = g.teams.find(t=>t.id===g.home_team_id), S = OPTOUT.sites || {};
+  for (const k of new Set([...Object.keys(S), ...Object.keys(OPTOUT.games || {})])){
+    const [a, h] = k.split('|');
+    if ((modelNameMatch(away, a) && modelNameMatch(home, h)) || (modelNameMatch(away, h) && modelNameMatch(home, a))){
+      const flip = !modelNameMatch(away, a); return { away: flip ? h : a, home: flip ? a : h, site: S[k] || null }; }
+  }
+  return null;
+}
+function bowlInfoPanel(g){
+  const m = bowlInfo(g, 'ncaaf'); if (!m) return '';
+  const s = m.site, x = optEntry(m) || {}, home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
+  const where = s && siteWhere(s) ? `<p class="hint mt-foot"><b>Site:</b> ${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}. ${s.neutral ? 'Neutral site.' : esc(s.edge_team) + '\u2019s own field.'}</p>` : '';
+  const who = [[away, x.away], [home, x.home]].map(([t, e]) => { const n = optNames(e), p = e ? parseFloat(e.est_points) || 0 : 0;
+    return n.length ? `${esc(t.display_name)}: ${esc(n.join(', '))} (${p.toFixed(1)} pts)` : ''; }).filter(Boolean).join('; ');
+  const gone = [[away, x.away], [home, x.home]].map(([t, e]) => e && e.already_out && e.already_out !== 'nan' ? `${esc(t.display_name)}: ${esc(e.already_out)}` : '').filter(Boolean).join('; ');
+  return where + (who ? `<p class="hint mt-foot"><b>Out:</b> ${who}. Points are how far the line should move.</p>` : '') +
+    (gone ? `<p class="hint mt-foot"><b>Already out before the last game:</b> ${gone}. Old news, 0 pts.</p>` : '');
 }
 function optoutNote(g, m){
   const o = m.optout; if (!o) return '';
@@ -1834,7 +1856,7 @@ async function openGame(league, gameId){
   body.innerHTML = `<div class="row" style="justify-content:space-between"><div class="game">${esc(LEAGUE_NAME[league])} · ${esc(gameLabel(g))}</div><button class="x" id="dlgClose" aria-label="Close">×</button></div>
     <h2>${tlogo(away, league, 'hlg')}${esc(away.display_name)} ${g.ufc ? 'vs' : '@'} ${tlogo(home, league, 'hlg')}${esc(home.display_name)}</h2>
     ${(await loadPlaced(league), placedFor(g, league)).map(p => `<p class="mine" style="margin:0 0 6px">You already bet this game: ${esc(placedTxt(p))}</p>`).join('')}${Date.now() >= Date.parse(g.start_time) ? '<p class="err" style="margin:0 0 6px">This game has started, so these are live in-game prices. Your bets keep the prices from before kickoff.</p>' : ''}<p class="legend">Green = best price at the most common line. Outlined = a better line than most books. Tap any price to add that bet to your list. Novig and Kalshi "main" is their line closest to even money (all their alt lines show on your bets). Novig prices are the ask with no fee; Kalshi prices are the ask plus its trading fee. Neither shows depth.${nvNote?' '+esc(nvNote):''}</p>
-    ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] || league === 'ncaab' ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades ${league === 'ncaab' ? 'run for today' : 'for this week'}.</p>` : ''); })()}
+    ${(() => { const m = MODEL_FILE[league] ? findModel(g, league) : null; return m ? `<div class="model"><h3>Your ${MODEL_LB[league]} model</h3>${modelGame(g, m, league)}${modelFoot(league).replace('class="hint"','class="hint mt-foot"')}</div>` + (MU_FILE[league] || league === 'ncaab' ? matchupPanel(g, m, league) : '') : (MODEL_FILE[league] ? `<p class="hint">This game isn\u2019t in your ${MODEL_LB[league]} Team Grades ${league === 'ncaab' ? 'run for today' : 'for this week'}.</p>${league === 'ncaaf' ? bowlInfoPanel(g) : ''}` : ''); })()}
     ${g.ufc ? ufcModelPanel(g, rows) : ''}
     ${apk}
     ${g.ufc ? '' : tbl('Spread','sA','sH',away.display_name,home.display_name)}
@@ -1957,6 +1979,7 @@ async function renderGames(){
         if (tgr && tgr !== 'D') tags.push(`<span class="tag${tgr === 'A' || tgr === 'B' ? ' good' : ''}">Total ${grChip(tgr)}gap ${tg.toFixed(1)}</span>`);
         if (lg === 'ncaaf'){ const st = siteTag(m); if (st) tags.push(st); const ot = optTag(g, m); if (ot) tags.push(ot); }
         if (m.pro) for (const b of (m.bets || [])) tags.push(`<span class="tag good" title="Graded on your ${MODEL_LB[lg]} Potential bets page">${esc(proBetTxt(g, m, b))} ${grChip(b.g)}</span>`); }
+      else if (!begun){ const bi = bowlInfo(g, lg); if (bi) for (const t of [siteTag(bi).replace(', no home edge in the model line', '').replace(', its home edge is in the model line', ''), optTag(g, bi)]) if (t) tags.push(t); }
       // Nov 27 2026 (Aidan): a bet you've placed sits on its team's row, between the name and the spread (game totals on the top row)
       const legsHere = p => /^Parlay/i.test(p.text) ? p.text.replace(/^Parlay:\s*/i, '').split(' + ').filter(l => { const nm = l.replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, ''); return placedIs(a, nm, lg) || placedIs(h, nm, lg); }) : null;
       const teamOfP = p => { const lgs = legsHere(p); const nm = p.side || (lgs && lgs.length ? lgs[0].replace(/^(1H|1Q|2H)\s+/, '').replace(/\s+(ML|[+-]\d+(\.\d+)?)$/, '') : '');

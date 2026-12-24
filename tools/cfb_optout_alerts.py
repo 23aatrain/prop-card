@@ -198,6 +198,18 @@ def main(sin, sout):
             side = 'home' if k.split('|')[1] == t else 'away'
             feed.setdefault(k, {})[side] = {f: est[t].get(f) for f in keep}
     st['absence_points'] = dict(updated=now.isoformat(timespec='minutes'), n_absences=len(ab), games=feed)
+    # Dec 23 2026 (Aidan): where every remaining bowl/CFP game is played, so the Line Shop can show it before the weekly CFB run
+    # has a model line for the game (cfb_model.json only holds that week's games). Same shape as cfb_model.json's `site`.
+    try:
+        SJ = json.load(open(os.path.join(ROOT, 'cfb-data/sites.json')))
+    except Exception as e:
+        print('sites.json not read:', e); SJ = {}
+    st['sites'] = {}
+    for r in upcoming:
+        k = f"{r['away_team']}|{r['home_team']}"
+        s = SJ.get('games', {}).get(k) or dict(venue=r.get('venue') or '', event=r.get('notes') or '', neutral=(r.get('neutral_site') or '').lower() == 'true')
+        st['sites'][k] = dict(venue=s['venue'], city=s.get('city') or SJ.get('venues', {}).get(s['venue'], ''), event=s.get('event', ''),
+                              neutral=bool(s['neutral']), edge_team=None if s['neutral'] else r['home_team'], edge_pts=None)
     # ---- edges
     for g in games:
         if g['ko'] <= now or g['open'] is None or g['cur'] is None: continue

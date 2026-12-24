@@ -18,7 +18,21 @@
   "Caesars Superdome": "New Orleans, LA",
   "Allegiant Stadium": "Las Vegas, NV",
   "Gerald J. Ford Stadium": "Dallas, TX",
-  "Amon G. Carter Stadium": "Fort Worth, TX"
+  "Amon G. Carter Stadium": "Fort Worth, TX",
+  "Navy-Marine Corps Memorial Stadium": "Annapolis, MD",
+  "Snapdragon Stadium": "San Diego, CA",
+  "Protective Stadium": "Birmingham, AL",
+  "Camping World Stadium": "Orlando, FL",
+  "Alamodome": "San Antonio, TX",
+  "EverBank Stadium": "Jacksonville, FL",
+  "Nissan Stadium": "Nashville, TN",
+  "State Farm Stadium": "Glendale, AZ",
+  "Sun Bowl": "El Paso, TX",
+  "NRG Stadium": "Houston, TX",
+  "AT&T Stadium": "Arlington, TX",
+  "Rose Bowl": "Pasadena, CA",
+  "Arizona Stadium": "Tucson, AZ",
+  "Simmons Bank Liberty Stadium": "Memphis, TN"
  },
  "games": {
   "Kennesaw State|Tulsa": {"venue": "Cramton Bowl", "event": "Salute to Veterans Bowl", "neutral": true},

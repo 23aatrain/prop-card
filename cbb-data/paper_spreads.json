@@ -1,78 +1,78 @@
 {
 "edge": 1.0,
 "season_check": {
-"games": 822,
-"through": "2026-12-22",
+"games": 830,
+"through": "2026-12-23",
 "at_open": {
-"w": 72,
+"w": 75,
 "l": 66,
 "p": 0,
-"pct": 52.2
+"pct": 53.2
 },
 "vs_close": {
-"w": 62,
-"l": 76,
+"w": 64,
+"l": 77,
 "p": 0,
-"pct": 44.9
+"pct": 45.4
 },
-"clv_avg": 1.21,
-"clv_beat": 97,
-"clv_against": 18,
-"n": 138,
+"clv_avg": 1.2,
+"clv_beat": 98,
+"clv_against": 19,
+"n": 141,
 "split": {
 "agree": {
 "at_open": {
-"w": 52,
+"w": 54,
 "l": 43,
 "p": 0,
-"pct": 54.7
+"pct": 55.7
 },
 "vs_close": {
-"w": 43,
+"w": 45,
 "l": 52,
 "p": 0,
-"pct": 45.3
+"pct": 46.4
 },
-"clv_avg": 1.61,
+"clv_avg": 1.56,
 "clv_beat": 75,
-"clv_against": 6,
-"n": 95
+"clv_against": 7,
+"n": 97
 },
 "disagree": {
 "at_open": {
-"w": 18,
+"w": 19,
 "l": 22,
 "p": 0,
-"pct": 45.0
+"pct": 46.3
 },
 "vs_close": {
 "w": 17,
-"l": 23,
+"l": 24,
 "p": 0,
-"pct": 42.5
+"pct": 41.5
 },
-"clv_avg": 0.39,
-"clv_beat": 21,
+"clv_avg": 0.43,
+"clv_beat": 22,
 "clv_against": 11,
-"n": 40
+"n": 41
 },
 "agree2": {
 "at_open": {
-"w": 26,
+"w": 28,
 "l": 17,
 "p": 0,
-"pct": 60.5
+"pct": 62.2
 },
 "vs_close": {
-"w": 18,
+"w": 20,
 "l": 25,
 "p": 0,
-"pct": 41.9
+"pct": 44.4
 },
-"clv_avg": 1.9,
+"clv_avg": 1.79,
 "clv_beat": 36,
-"clv_against": 0,
-"n": 43
+"clv_against": 1,
+"n": 45
 },
 "agree4": {
 "at_open": {
@@ -112,93 +112,93 @@
 },
 "v3_1.0": {
 "at_open": {
-"w": 62,
-"l": 57,
+"w": 64,
+"l": 58,
 "p": 0,
-"pct": 52.1
+"pct": 52.5
 },
 "vs_close": {
-"w": 59,
-"l": 60,
+"w": 60,
+"l": 62,
 "p": 0,
-"pct": 49.6
+"pct": 49.2
 },
 "clv_avg": 1.28,
-"clv_beat": 82,
+"clv_beat": 84,
 "clv_against": 10,
-"n": 119
+"n": 122
 },
 "v2u20_1.0": {
 "at_open": {
-"w": 53,
+"w": 55,
 "l": 50,
 "p": 0,
-"pct": 51.5
+"pct": 52.4
 },
 "vs_close": {
-"w": 50,
-"l": 53,
+"w": 51,
+"l": 54,
 "p": 0,
-"pct": 48.5
+"pct": 48.6
 },
 "clv_avg": 0.99,
-"clv_beat": 69,
+"clv_beat": 70,
 "clv_against": 14,
-"n": 103
+"n": 105
 },
 "v3_1.25": {
 "at_open": {
-"w": 36,
+"w": 37,
 "l": 28,
 "p": 0,
-"pct": 56.2
+"pct": 56.9
 },
 "vs_close": {
-"w": 34,
+"w": 35,
 "l": 30,
 "p": 0,
-"pct": 53.1
+"pct": 53.8
 },
-"clv_avg": 1.62,
+"clv_avg": 1.59,
 "clv_beat": 51,
 "clv_against": 4,
-"n": 64
+"n": 65
 },
 "v2u20_1.25": {
 "at_open": {
-"w": 30,
+"w": 31,
 "l": 29,
 "p": 0,
-"pct": 50.8
+"pct": 51.7
 },
 "vs_close": {
-"w": 28,
+"w": 29,
 "l": 31,
 "p": 0,
-"pct": 47.5
+"pct": 48.3
 },
-"clv_avg": 1.45,
+"clv_avg": 1.43,
 "clv_beat": 47,
 "clv_against": 3,
-"n": 59
+"n": 60
 },
 "v3_1.5": {
 "at_open": {
-"w": 18,
+"w": 19,
 "l": 18,
 "p": 0,
-"pct": 50.0
+"pct": 51.4
 },
 "vs_close": {
-"w": 17,
+"w": 18,
 "l": 19,
 "p": 0,
-"pct": 47.2
+"pct": 48.6
 },
-"clv_avg": 2.17,
+"clv_avg": 2.11,
 "clv_beat": 34,
 "clv_against": 0,
-"n": 36
+"n": 37
 },
 "v2u20_1.5": {
 "at_open": {
@@ -220,75 +220,75 @@
 },
 "v3m0": {
 "at_open": {
-"w": 49,
-"l": 37,
+"w": 50,
+"l": 38,
 "p": 0,
-"pct": 57.0
+"pct": 56.8
 },
 "vs_close": {
-"w": 46,
-"l": 40,
+"w": 47,
+"l": 41,
 "p": 0,
-"pct": 53.5
+"pct": 53.4
 },
-"clv_avg": 1.43,
-"clv_beat": 64,
+"clv_avg": 1.42,
+"clv_beat": 65,
 "clv_against": 6,
-"n": 86
+"n": 88
 },
 "v3m2": {
 "at_open": {
-"w": 25,
-"l": 12,
+"w": 26,
+"l": 13,
 "p": 0,
-"pct": 67.6
+"pct": 66.7
 },
 "vs_close": {
-"w": 23,
-"l": 14,
+"w": 24,
+"l": 15,
 "p": 0,
-"pct": 62.2
+"pct": 61.5
 },
-"clv_avg": 1.59,
-"clv_beat": 27,
+"clv_avg": 1.56,
+"clv_beat": 28,
 "clv_against": 2,
-"n": 37
+"n": 39
 },
 "v3m3": {
 "at_open": {
 "w": 13,
-"l": 5,
+"l": 6,
 "p": 0,
-"pct": 72.2
+"pct": 68.4
 },
 "vs_close": {
 "w": 11,
-"l": 7,
+"l": 8,
 "p": 0,
-"pct": 61.1
+"pct": 57.9
 },
-"clv_avg": 1.78,
-"clv_beat": 15,
+"clv_avg": 1.79,
+"clv_beat": 16,
 "clv_against": 1,
-"n": 18
+"n": 19
 },
 "v3m4": {
 "at_open": {
 "w": 6,
-"l": 2,
+"l": 3,
 "p": 0,
-"pct": 75.0
+"pct": 66.7
 },
 "vs_close": {
 "w": 6,
-"l": 2,
+"l": 3,
 "p": 0,
-"pct": 75.0
+"pct": 66.7
 },
 "clv_avg": 2.0,
-"clv_beat": 6,
+"clv_beat": 7,
 "clv_against": 0,
-"n": 8
+"n": 9
 },
 "r_move": {
 "v2": 0.418,
@@ -297,20 +297,20 @@
 "cur4": {
 "at_open": {
 "w": 19,
-"l": 20,
+"l": 21,
 "p": 0,
-"pct": 48.7
+"pct": 47.5
 },
 "vs_close": {
 "w": 17,
-"l": 21,
+"l": 22,
 "p": 1,
-"pct": 44.7
+"pct": 43.6
 },
-"clv_avg": 0.58,
-"clv_beat": 16,
+"clv_avg": 0.61,
+"clv_beat": 17,
 "clv_against": 7,
-"n": 39
+"n": 40
 }
 }
 },
@@ -334,10 +334,16 @@
 "consensus": 21.5,
 "model_line": 20.5,
 "edge": 1.0,
-"result": "",
+"result": "W",
 "cur_line": 17.1,
 "agree": 1,
-"rule": "v2"
+"rule": "v2",
+"margin": -12,
+"units": 1.0,
+"close": 22.5,
+"clv_pts": -1.0,
+"result_close": "W",
+"units_close": 1.0
 }
 ],
 "records": {
@@ -362,14 +368,14 @@
 "open": 0
 },
 "v2": {
-"w": 0,
+"w": 1,
 "l": 0,
 "p": 0,
-"units": 0,
-"close_w": 0,
+"units": 1.0,
+"close_w": 1,
 "close_l": 0,
-"clv_avg": null,
-"open": 1
+"clv_avg": -1.0,
+"open": 0
 },
 "cur4": {
 "w": 0,
@@ -382,5 +388,5 @@
 "open": 0
 }
 },
-"updated": "2026-12-24T00:59:09.814909+00:00"
+"updated": "2026-12-24T09:10:47.916658+00:00"
 }

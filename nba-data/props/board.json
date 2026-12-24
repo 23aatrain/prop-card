@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 7:57 PM ET",
+"updated": "Wed Dec 23, 8:59 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -339,7 +339,7 @@
 "home": "Memphis Grizzlies",
 "start": "2026-12-24T01:00:00.000Z",
 "tip_et": "Wed Dec 23, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 5
 },
@@ -349,7 +349,7 @@
 "home": "Milwaukee Bucks",
 "start": "2026-12-24T01:00:00.000Z",
 "tip_et": "Wed Dec 23, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Ayo Dosunmu",
@@ -388,7 +388,7 @@
 "home": "New Orleans Pelicans",
 "start": "2026-12-24T01:00:00.000Z",
 "tip_et": "Wed Dec 23, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Jalen Green",

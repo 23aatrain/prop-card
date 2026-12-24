@@ -39,3 +39,24 @@ efficiency only | disagree | both {'w': 156, 'l': 107, 'p': 0, 'pct': 59.3} {'w'
 efficiency only | agree 2+ | both {'w': 159, 'l': 116, 'p': 2, 'pct': 57.8} {'w': 141, 'l': 133, 'p': 3, 'pct': 51.5} 2.0 | 25 {'w': 95, 'l': 76, 'p': 2, 'pct': 55.6} | 26 {'w': 64, 'l': 40, 'p': 0, 'pct': 61.5}
 efficiency only | agree 4+ | both {'w': 74, 'l': 46, 'p': 1, 'pct': 61.7} {'w': 64, 'l': 57, 'p': 0, 'pct': 52.9} 2.54 | 25 {'w': 44, 'l': 29, 'p': 1, 'pct': 60.3} | 26 {'w': 30, 'l': 17, 'p': 0, 'pct': 63.8}
 efficiency only | disagree 2+ | both {'w': 51, 'l': 36, 'p': 0, 'pct': 58.6} {'w': 45, 'l': 42, 'p': 0, 'pct': 51.7} 0.96 | 25 {'w': 38, 'l': 29, 'p': 0, 'pct': 56.7} | 26 {'w': 13, 'l': 7, 'p': 0, 'pct': 65.0}
+
+V3 (spreads under 20), Dec 23 2026: mk3 closing-line ratings, opener-move history, trained under 20 only. Same blind split; November 2026 never fit on.
+V3, spreads under 20, edge 0.75+  both {'at_open': {'w': 1115, 'l': 865, 'p': 7, 'pct': 56.3}, 'vs_close': {'w': 1008, 'l': 957, 'p': 22, 'pct': 51.3}, 'clv_avg': 1.23, 'clv_beat': 1398, 'clv_against': 236, 'n': 1987}
+    2024-25 {'at_open': {'w': 626, 'l': 478, 'p': 5, 'pct': 56.7}, 'vs_close': {'w': 573, 'l': 518, 'p': 18, 'pct': 52.5}, 'clv_avg': 1.05, 'clv_beat': 736, 'clv_against': 172, 'n': 1109}
+    2025-26 {'at_open': {'w': 489, 'l': 387, 'p': 2, 'pct': 55.8}, 'vs_close': {'w': 435, 'l': 439, 'p': 4, 'pct': 49.8}, 'clv_avg': 1.45, 'clv_beat': 662, 'clv_against': 64, 'n': 878}
+V3, spreads under 20, edge 1.0+  both {'at_open': {'w': 621, 'l': 432, 'p': 2, 'pct': 59.0}, 'vs_close': {'w': 551, 'l': 494, 'p': 10, 'pct': 52.7}, 'clv_avg': 1.56, 'clv_beat': 805, 'clv_against': 101, 'n': 1055}
+    2024-25 {'at_open': {'w': 342, 'l': 246, 'p': 2, 'pct': 58.2}, 'vs_close': {'w': 308, 'l': 273, 'p': 9, 'pct': 53.0}, 'clv_avg': 1.36, 'clv_beat': 431, 'clv_against': 77, 'n': 590}
+    2025-26 {'at_open': {'w': 279, 'l': 186, 'p': 0, 'pct': 60.0}, 'vs_close': {'w': 243, 'l': 221, 'p': 1, 'pct': 52.4}, 'clv_avg': 1.81, 'clv_beat': 374, 'clv_against': 24, 'n': 465}
+V3, spreads under 20, edge 1.25+  both {'at_open': {'w': 305, 'l': 205, 'p': 1, 'pct': 59.8}, 'vs_close': {'w': 263, 'l': 245, 'p': 3, 'pct': 51.8}, 'clv_avg': 1.96, 'clv_beat': 421, 'clv_against': 38, 'n': 511}
+    2024-25 {'at_open': {'w': 171, 'l': 126, 'p': 1, 'pct': 57.6}, 'vs_close': {'w': 152, 'l': 143, 'p': 3, 'pct': 51.5}, 'clv_avg': 1.71, 'clv_beat': 235, 'clv_against': 30, 'n': 298}
+    2025-26 {'at_open': {'w': 134, 'l': 79, 'p': 0, 'pct': 62.9}, 'vs_close': {'w': 111, 'l': 102, 'p': 0, 'pct': 52.1}, 'clv_avg': 2.32, 'clv_beat': 186, 'clv_against': 8, 'n': 213}
+V3, spreads under 20, edge 1.5+  both {'at_open': {'w': 160, 'l': 88, 'p': 0, 'pct': 64.5}, 'vs_close': {'w': 141, 'l': 106, 'p': 1, 'pct': 57.1}, 'clv_avg': 2.42, 'clv_beat': 217, 'clv_against': 18, 'n': 248}
+    2024-25 {'at_open': {'w': 80, 'l': 53, 'p': 0, 'pct': 60.2}, 'vs_close': {'w': 74, 'l': 58, 'p': 1, 'pct': 56.1}, 'clv_avg': 2.11, 'clv_beat': 113, 'clv_against': 13, 'n': 133}
+    2025-26 {'at_open': {'w': 80, 'l': 35, 'p': 0, 'pct': 69.6}, 'vs_close': {'w': 67, 'l': 48, 'p': 0, 'pct': 58.3}, 'clv_avg': 2.77, 'clv_beat': 104, 'clv_against': 5, 'n': 115}
+V3, spreads under 20, edge 2.0+  both {'at_open': {'w': 39, 'l': 14, 'p': 0, 'pct': 73.6}, 'vs_close': {'w': 30, 'l': 23, 'p': 0, 'pct': 56.6}, 'clv_avg': 4.78, 'clv_beat': 52, 'clv_against': 1, 'n': 53}
+    2024-25 {'at_open': {'w': 17, 'l': 8, 'p': 0, 'pct': 68.0}, 'vs_close': {'w': 13, 'l': 12, 'p': 0, 'pct': 52.0}, 'clv_avg': 4.7, 'clv_beat': 24, 'clv_against': 1, 'n': 25}
+    2025-26 {'at_open': {'w': 22, 'l': 6, 'p': 0, 'pct': 78.6}, 'vs_close': {'w': 17, 'l': 11, 'p': 0, 'pct': 60.7}, 'clv_avg': 4.86, 'clv_beat': 28, 'clv_against': 0, 'n': 28}
+V3 November 2026, under 20, edge 1.0+ {'at_open': {'w': 90, 'l': 74, 'p': 1, 'pct': 54.9}, 'vs_close': {'w': 85, 'l': 79, 'p': 1, 'pct': 51.8}, 'clv_avg': 1.18, 'clv_beat': 109, 'clv_against': 18, 'n': 165}
+V3 November 2026, under 20, edge 1.25+ {'at_open': {'w': 65, 'l': 51, 'p': 1, 'pct': 56.0}, 'vs_close': {'w': 60, 'l': 56, 'p': 1, 'pct': 51.7}, 'clv_avg': 1.38, 'clv_beat': 79, 'clv_against': 11, 'n': 117}
+V3 November 2026, under 20, edge 1.5+ {'at_open': {'w': 46, 'l': 30, 'p': 1, 'pct': 60.5}, 'vs_close': {'w': 40, 'l': 36, 'p': 1, 'pct': 52.6}, 'clv_avg': 1.61, 'clv_beat': 54, 'clv_against': 5, 'n': 77}
+Also tried without a clear gain: tree model, mixing in game results as the target, other half-lives, conference-game / big-spread / total interactions, efficiency ratings.

@@ -2448,6 +2448,50 @@
       "source": "https://www.si.com/college/pittsburgh/football/pitt-panthers-make-numerous-depth-chart-changes-fenway-bowl",
       "first_seen": "2026-12-20T16:45:09Z",
       "note": "Portal plan first reported Dec 20 (On3 via Heavy); SI Dec 22 Fenway Bowl depth chart says portal departures will not play"
+    },
+    {
+      "team": "Tulane",
+      "player": "Anthony Brown-Stephens",
+      "reason": "not with team (announced portal)",
+      "source": "https://www.abqjournal.com/sports/elevation-the-high-and-the-low-of-it/3186823",
+      "first_seen": "2026-12-20T00:07:00Z",
+      "note": "Portal announcement reported by ABQ Journal Dec 19; coach Will Hall said he is not with the team (Dec 23)"
+    },
+    {
+      "team": "Tulane",
+      "player": "Warren Roberts Jr.",
+      "reason": "transfer portal",
+      "source": "https://www.abqjournal.com/sports/elevation-the-high-and-the-low-of-it/3186823",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "Listed as portal entrant by Yahoo tracker Dec 14; coach Will Hall said he is not with the team (Dec 23)"
+    },
+    {
+      "team": "Illinois",
+      "player": "Nasir Rankin",
+      "reason": "transfer portal",
+      "source": "https://www.nbcchicago.com/news/local/illinois-stars-katin-houser-matthew-bailey-wont-play-in-dukes-mayo-bowl/4027607/",
+      "first_seen": "2026-12-10T02:06:00Z"
+    },
+    {
+      "team": "Illinois",
+      "player": "Zafir Stewart",
+      "reason": "transfer portal",
+      "source": "https://www.nbcchicago.com/news/local/illinois-stars-katin-houser-matthew-bailey-wont-play-in-dukes-mayo-bowl/4027607/",
+      "first_seen": "2026-12-10T02:06:00Z"
+    },
+    {
+      "team": "Illinois",
+      "player": "Kayden Bennett",
+      "reason": "transfer portal",
+      "source": "https://www.nbcchicago.com/news/local/illinois-stars-katin-houser-matthew-bailey-wont-play-in-dukes-mayo-bowl/4027607/",
+      "first_seen": "2026-12-10T02:06:00Z"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Sean FitzSimmons",
+      "reason": "graduating, not on bowl two-deep",
+      "source": "https://www.si.com/college/pittsburgh/football/pitt-panthers-make-numerous-depth-chart-changes-fenway-bowl",
+      "first_seen": "2026-12-22T19:03:33Z"
     }
   ]
 }

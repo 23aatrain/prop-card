@@ -484,7 +484,7 @@ def main(sp, op):
                    else 'No profitable analyst on it yet.')
                 + (f" Against: {', '.join(against)}." if against else '') + su_txt + f" {PAGE}")
         # NO DISCORD FOR THIS RULE (Aidan, Dec 23 2026: "Only send discord messages for our new model with 4+ and v2"): the only CBB spread picks
-        # sent are the both4 ones (spread_v2_watch). The bet is still saved in state "alerts", so the morning run logs and grades it as before.
+        # sent are AAtrain's model picks (rule aat in spread_v2_watch). The bet is still saved in state "alerts", so the morning run logs and grades it as before.
         if SPREAD_BET_DISCORD is False or post(hook, text):
             state['sent'][key] = {'units': units, 'day': today}
             state['alerts'].append(dict(day=today, at=now.isoformat(), date=m['date'], time=m.get('time'), away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
@@ -604,26 +604,28 @@ def totals_alerts(state, now, hook, today, board, tot_picks):
 
 
 SPREAD_BET_DISCORD = False   # current model's own spread bets: saved and graded, not sent (Dec 23 2026)
-SPREAD_CAP = 20   # both4 and cur4: opening spreads under 20 only (Aidan, Dec 23 2026: "I thought we only bet spreads of less the 20?")
-SPREAD_CUR_EDGE = 4.0   # the current model's edge at the opener, the same 4+ as the real bet rule
-DEC_BT = 'spreads under 20: 75-45 (62.5%) in 2024-25 and 2025-26 with stand-in ratings for the current model'
+SPREAD_CAP = 20         # opening spreads under 20 only (Aidan, Dec 23 2026: "I thought we only bet spreads of less the 20?")
+SPREAD_CUR_EDGE = 4.0   # the current model alone: points off the opener, the same 4+ as the old bet rule
+AAT_EDGE = 3.0          # AAtrain's model: the current model's points off the opener, on v3's side
+AAT_BT = 'backtest 149-97 (60.6%) in 2024-25 and 2025-26 with stand-in ratings for the team-ratings half; 13-5 at the opener Dec 1-22, 2026'
 
 
 def spread_v2_watch(state, now, board, ML=(), hook=''):
-    """CBB SPREAD TRACKERS, PAPER ONLY (Aidan, Dec 23 2026: "look to improve the spread bets and track it like you do for model V2", then "add the
-    v2 with 4+ ... track it in potential bets like you do for the others? Send picks in discord. Setup other spread trackers"). Four rules, each
-    pick saved once per rule in state "spread_v2" (field "rule") for tools/spreads/paper.py to log and grade:
-      both4  spread model v2 picks it (1+ point) and the current model is 4+ points off the opener on the same side, spread under 20. Sent to Discord.
-      both   v2 picks it and the current model is on the same side of the opener by any amount
-      v2     every v2 pick
+    """CBB SPREAD TRACKERS, PAPER ONLY (Aidan, Dec 23 2026). Four rules, each pick saved once per rule in state "spread_v2" (field "rule") for
+    tools/spreads/paper.py to log and grade. All are opening-line rules:
+      aat    AAtrain's model ("Can we call this AAtrain's model?"): spread model v3 expects 1+ point of movement toward a side AND the current
+             team-ratings model (model_lines.json) is 3+ points off the opener on that side, opening spread under 20. The only CBB spread picks
+             sent to Discord, and the list on Future edges.
+      v3     every v3 pick, spread under 20
+      v2     every pick of the older spread model v2, any spread
       cur4   the current model alone, 4+ off the opener, spread under 20, no November, TeamRankings line present
     A pick counts the first time its rule passes AND one of his books or Novig has the opener's number or better at a price better than -115
-    (the bettable-only rule of totals v2; Fanatics left out, its feed lags; Massachusetts teams Novig only). Real bets don't change."""
+    (the bettable-only rule of totals v2; Fanatics left out, its feed lags; Massachusetts teams Novig only)."""
     v = '?t=' + str(int(time.time()) // 60)
-    MS = get(RAW + 'cbb-data/model_spreads.json' + v); C = get(RAW + 'tools/spreads/v2_coef.json' + v)
+    MS = get(RAW + 'cbb-data/model_spreads.json' + v); C2 = get(RAW + 'tools/spreads/v2_coef.json' + v); C3 = get(RAW + 'tools/spreads/v3_coef.json' + v)
     state.setdefault('spread_v2', [])
     state['spread_v2'] = [a for a in state['spread_v2'] if a.get('day', '') >= (now - timedelta(days=21)).strftime('%Y-%m-%d')]
-    state['spread_v2'] = [a for a in state['spread_v2'] if not (a.get('rule') == 'both4' and abs(a['open_line']) >= SPREAD_CAP)]   # drops Idaho +21.5, logged before the cap
+    state['spread_v2'] = [a for a in state['spread_v2'] if a.get('rule', 'v2') in ('aat', 'v3', 'v2', 'cur4')]   # 'both' and 'both4' ended Dec 23 2026
     have = {a['key'] for a in state['spread_v2']}
     gid = lambda m: (m['date'], frozenset((norm(m['home']), norm(m['away']))))
     up = lambda m: bool(m.get('start')) and datetime.fromisoformat(m['start'].replace('Z', '+00:00')) > now
@@ -649,15 +651,17 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
         opened += 1; opn = -o30[0] if flip else o30[0]        # our home team's opening line
         cur = None if not cons else (-cons[0] if flip else cons[0])
         if cur is not None and abs(cur - opn) > 12: continue   # a feed error, not a line move
-        pr = v2_spread_pred(C, m['v2'], opn) if k in V else 0.0
-        if abs(pr) < float(MS.get('edge') or 1): pr = 0.0      # no v2 pick
+        need = float(MS.get('edge') or 1)                      # points of movement expected toward our home team; under the bar = no pick
+        p2, p3 = (v2_spread_pred(c_, m['v2'], opn) if k in V else 0.0 for c_ in (C2, C3))
+        if abs(p2) < need: p2 = 0.0
+        if abs(p3) < need or abs(opn) >= SPREAD_CAP: p3 = 0.0
         cl = None if c is None else -float(c['model_margin']) * (1 if norm(c['home']) == norm(m['home']) else -1)   # current model's line for our home team
         cd = None if cl is None else opn - cl                  # + = the current model likes our home team at the opener
         rules = []
-        if pr:
-            rules.append(('v2', pr > 0)); ag = None if cd is None else cd * (1 if pr > 0 else -1)
-            if ag is not None and ag > 0: rules.append(('both', pr > 0))
-            if ag is not None and ag >= SPREAD_CUR_EDGE and abs(opn) < SPREAD_CAP: rules.append(('both4', pr > 0))
+        if p2: rules.append(('v2', p2 > 0))
+        if p3:
+            rules.append(('v3', p3 > 0))
+            if cd is not None and cd * (1 if p3 > 0 else -1) >= AAT_EDGE and c.get('tv_line') is not None: rules.append(('aat', p3 > 0))
         if cd is not None and abs(cd) >= SPREAD_CUR_EDGE and abs(opn) < SPREAD_CAP and c.get('tv_line') is not None and k[0][5:7] != '11': rules.append(('cur4', cd > 0))
         for r, _ in rules: found[r] = found.get(r, 0) + 1
         gk = f"{m['date']}|{m['away']}|{m['home']}"; rk = lambda r: gk if r == 'v2' else gk + '|' + r
@@ -684,16 +688,16 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
             for r in [r for r, s in rules if s == side_home]:
                 x = dict(key=rk(r), rule=r, day=now.astimezone(ET).strftime('%Y-%m-%d'), at=now.isoformat(), date=m['date'], start=m['start'], away=m['away'], home=m['home'], neutral=bool(m.get('neutral')),
                          an_id=g['id'], an_side=an_side, side=side, line=b['line'], odds=b['odds'], book=b['book'], open_line=op_s, consensus=cur_s,
-                         model_line=round(op_s - abs(pr), 1) if r != 'cur4' else ca, edge=round(abs(pr) if r != 'cur4' else abs(cd), 2))
+                         model_line=ca if r == 'cur4' else round(op_s - abs(p2 if r == 'v2' else p3), 1), edge=round(abs(cd if r == 'cur4' else p2 if r == 'v2' else p3), 2))
                 if ca is not None: x['cur_line'] = ca; x['agree'] = int(op_s - ca > 0)
-                if r == 'both4':
+                if r == 'aat':
                     L = lambda z: 'PK' if z == 0 else f"{z:+g}"
                     tip = datetime.fromisoformat(m['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
-                    text = (f"**CBB spread, PAPER TEST (both models): {side} {L(b['line'])}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
-                            f"Opener {side} {L(op_s)}. Spread v2 expects a close near {L(x['model_line'])}. Current model {L(ca)}: {op_s - ca:.1f} pts off the opener.\n"
+                    text = (f"**AAtrain's model, CBB spread (paper test): {side} {L(b['line'])}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
+                            f"Opener {side} {L(op_s)}. v3 expects a close near {L(x['model_line'])}. Team ratings say {L(ca)}: {op_s - ca:.1f} pts off the opener.\n"
                             + 'Best now: ' + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in offs[:5]) + ('' if cur_s is None else f" · market {L(cur_s)}") + '.\n'
                             f"Tracked at {b['book']} {L(b['line'])} ({int(b['odds']):+d}). Counts only at {L(op_s)} or better at a price better than -115."
-                            + (' Massachusetts team: Novig only.' if ma else '') + f"\nNot a proven bet yet ({DEC_BT}).\n{PAGE}")
+                            + (' Massachusetts team: Novig only.' if ma else '') + f"\nNot a proven bet yet ({AAT_BT}).\n{PAGE}")
                     if not hook or not post(hook, text): continue   # tracked only once it was sent; tried again in 5 minutes
                     sent += 1
                 state['spread_v2'].append(x); have.add(x['key']); new += 1
@@ -702,8 +706,8 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
 
 
 def v2_spread_pred(C, m, opn):
-    """Points the home side is expected to gain by the close (same as predict() in tools/spreads/model.py)."""
-    x = [m['p_' + k] + opn for k in ('mkt', 'luck', 'pts', 'fast')] + [-opn] + [m[k] for k in C['features'][5:]]
+    """Points the home side is expected to gain by the close, v2 or v3 (same as predict() in tools/spreads/model.py)."""
+    x = [-opn if k == 'open' else m['p_' + k] + opn if 'p_' + k in m else m[k] for k in C['features']]
     return C['intercept'] + sum(c * (a - mu) / sd for c, a, mu, sd in zip(C['coef'], x, C['mu'], C['sd']))
 
 

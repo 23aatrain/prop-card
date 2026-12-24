@@ -1,6 +1,6 @@
 """Log and grade spread model v2's paper picks (Aidan, Dec 23 2026: "look to improve the spread bets and track it like you do for model V2").
-PAPER ONLY: no card entry, no change to his real spread bets. Four rules since the evening of Dec 23 2026 (field "rule": both4, both, v2, cur4;
-see spread_v2_watch); both4 picks also go to Discord. A game can be in several rules, so the rules' records are never added together.
+PAPER ONLY: no card entry, no change to his real spread bets. Four rules since the evening of Dec 23 2026 (field "rule": aat = AAtrain's model, v3, v2, cur4;
+see spread_v2_watch); aat picks also go to Discord. A game can be in several rules, so the rules' records are never added together.
 
 Like totals v2, only picks he could have bet are tracked: spread_v2_watch() in tools/cbb_bet_alerts.py (every 5 minutes) saves a pick once
 one of his books or Novig has the opener's number or better at a price better than -115. Graded at that number and price, sized to win
@@ -8,6 +8,9 @@ one of his books or Novig has the opener's number or better at a price better th
 usage: python3 tools/spreads/paper.py <state.json> <data dir with an_games.json.gz> <model_spreads.json> <cbb-data/paper_spreads.json>"""
 import gzip, json, os, sys
 from datetime import datetime, timezone
+
+
+RULES = ('aat', 'v3', 'v2', 'cur4')
 
 
 def units(d, odds):
@@ -30,7 +33,7 @@ def main(sp, dd, mp, pp):
         if b.get('cur_line') is None and CM.get(k) is not None:
             c = CM[k] if b['side'] == b['home'] else -CM[k]      # the current model's line for our side
             b['cur_line'] = round(c, 1); b['agree'] = int(b['open_line'] - c > 0)
-    bets = {k: b for k, b in bets.items() if not (b.get('rule') == 'both4' and abs(b['open_line']) >= 20)}   # under 20 only (Dec 23 2026)
+    bets = {k: b for k, b in bets.items() if b.get('rule', 'v2') in RULES}
     A = {g['id']: g for g in json.load(gzip.open(os.path.join(dd, 'an_games.json.gz'), 'rt'))}
     for b in bets.values():
         g = A.get(b['an_id'])
@@ -46,7 +49,7 @@ def main(sp, dd, mp, pp):
         return dict(w=n('result', 'W'), l=n('result', 'L'), p=n('result', 'P'), units=round(sum(b['units'] for b in G), 2), close_w=n('result_close', 'W'), close_l=n('result_close', 'L'),
                     clv_avg=round(sum(b['clv_pts'] for b in C) / len(C), 2) if C else None)
     new = dict(edge=M.get('edge', 1.0), season_check=M.get('season_check') or P.get('season_check'), bets=B,
-               records={r: dict(rec([b for b in G if b['rule'] == r]), open=sum(b['rule'] == r and not b['result'] for b in B)) for r in ('both4', 'both', 'v2', 'cur4')})
+               records={r: dict(rec([b for b in G if b['rule'] == r]), open=sum(b['rule'] == r and not b['result'] for b in B)) for r in RULES})
     if new != {k: v for k, v in P.items() if k != 'updated'}:
         json.dump(dict(new, updated=datetime.now(timezone.utc).isoformat()), open(pp, 'w'), indent=0)
     print('paper spreads', new['records'], 'season check', new['season_check'])

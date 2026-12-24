@@ -1,7 +1,7 @@
 // CBB spread trackers on Potential bets, paper only (Aidan, Dec 23 2026: "add the v2 with 4+ ... track it in potential bets like you do for the
 // others? Send picks in discord. Setup other spread trackers"). Four rules compared up top, then open picks, then each rule's own stats.
 // Logged and graded: cbb-data/paper_spreads.json (tools/spreads/paper.py). New picks show within minutes from the alert job's state
-// (cbb-alerts-data/state.json "spread_v2", written by spread_v2_watch in tools/cbb_bet_alerts.py). Future edges lists the both4 picks (same day).
+// (cbb-alerts-data/state.json "spread_v2", written by spread_v2_watch in tools/cbb_bet_alerts.py). Future edges lists the aat picks (AAtrain's model).
 (() => {
 const el = document.getElementById('spreadsv2'); if (!el) return;
 const css = document.createElement('style');
@@ -22,18 +22,18 @@ const tm = s => new Date(s).toLocaleString('en-US', { weekday: 'short', hour: 'n
 const get = async u => { const r = await fetch(u + '?t=' + Math.floor(Date.now() / 3e5), { cache: 'no-store' }); if (!r.ok) throw 0; return r.json(); };
 const game = b => `${e(b.away)} ${b.neutral ? 'vs' : '@'} ${e(b.home)}`;
 const RULES = [
- { k: 'both4', name: 'v2 + current model 4+', tag: 'Sent to Discord', bt: '62.5%', bn: '75-45', dk: s => s.split?.agree4,
-   sum: 'v2 picks it and the current model is 4+ points off the opener on the same side, spread under 20',
-   about: 'The strongest group when the two models were compared. The current model’s old lines weren’t saved, so the backtest uses similar ratings as a stand-in, and those ratings also feed v2. Several cutoffs were checked and this one looked best, so expect less than 62%. These are also the picks in Future edges at the top of the page: one pick, not two.' },
- { k: 'both', name: 'v2 + current model agree', bt: '58.8%', bn: '330-231', dk: s => s.split?.agree,
-   sum: 'v2 picks it and the current model is on the same side by any amount',
-   about: 'Tests whether simple agreement helps. In the backtest it didn’t: v2 went 161-114 (58.5%) when the stand-in ratings disagreed.' },
- { k: 'v2', name: 'All v2 picks', bt: '58.7%', bn: '491-345', dk: s => s, dis: true,
-   sum: 'v2 expects the opening spread to move 1+ point toward this side',
-   about: 'v2 predicts how far the opening spread will move, from past closing lines, results with shooting luck taken out, recent form, rest and home court. December on, both teams 8+ games. The blind backtest went 440-393 (52.8%) against the close, so the edge is mostly in getting the early number.' },
- { k: 'cur4', name: 'Current model 4+', bt: '57.4%', bn: '143-106', dk: s => s.split?.cur4,
-   sum: 'The current model alone, 4+ points off the opener, spread under 20',
-   about: 'The rule Future edges used until Dec 23 2026 (its opener half), kept here so v2 has something to beat. It isn’t your bet record: that’s on the CBB bet card and Bet history.' }];
+ { k: 'aat', name: 'AAtrain’s model', tag: 'Discord + Future edges', bt: '60.6%', bn: '149-97', dk: s => s.split?.v3m3,
+   sum: 'Team ratings are 3+ points off the opener and v3 expects the line to move 1+ point the same way, spread under 20',
+   about: 'Two models that have to agree. The team ratings (TeamRankings and Torvik, plus AAtrain’s own ratings from January) say the opener is wrong. v3 says the market is about to correct it. The team ratings’ old lines weren’t saved, so the backtest uses similar ratings as a stand-in. Several cutoffs were compared before picking 3+, so expect less than 60.6%.' },
+ { k: 'v3', name: 'All v3 picks', bt: '59.0%', bn: '621-432', dk: s => s.split?.['v3_1.0'],
+   sum: 'v3 expects the opening spread to move 1+ point toward this side, spread under 20',
+   about: 'v3 predicts how far the opening spread will move, from each team’s recent closing lines, which teams’ and conferences’ openers keep moving the same way, results with shooting luck taken out, recent form, rest and home court. December on, both teams 8+ games. The blind backtest went 551-494 (52.7%) against the close, so the edge is mostly in getting the early number. On November 2026, which it never saw, it went 90-74.' },
+ { k: 'v2', name: 'Old v2 picks', bt: '58.7%', bn: '491-345', dk: s => s, dis: true,
+   sum: 'The version before v3, any spread size',
+   about: 'Kept so v3 has something to beat. It uses the same idea without the opener history, and it isn’t limited to spreads under 20.' },
+ { k: 'cur4', name: 'Team ratings alone 4+', bt: '57.4%', bn: '143-106', dk: s => s.split?.cur4,
+   sum: 'The team ratings alone, 4+ points off the opener, spread under 20',
+   about: 'The rule Future edges used until Dec 23 2026 (its opener half), tracked for comparison. It isn’t your bet record: that’s on the CBB bet card and Bet history.' }];
 const ORDER = Object.fromEntries(RULES.map((r, i) => [r.k, i]));
 const shut = k => { try { return localStorage.getItem('pfold:' + location.pathname.split('/').pop() + ':sv-' + k) !== '1'; } catch (_) { return true; } };
 const row = b => ({ t: b.start, r: b.result || '', u: b.units, clv: b.clv_pts, live: Date.parse(b.start) <= Date.now(), alt: b.result_close ? { cl: { r: b.result_close, u: b.units_close } } : {}, game: game(b),
@@ -47,18 +47,18 @@ async function draw() {
   const head = '<h3 style="margin:22px 0 4px">Spread trackers (paper tracked)</h3>';
   if (!P) { if (!last) el.innerHTML = head + '<p class="mut">The picks couldn’t be loaded. Try again in a few minutes.</p>'; return; }
   const M = new Map(S.map(b => [b.key, b])); for (const b of P.bets || []) M.set(b.key, b);
-  const B = [...M.values()].map(b => ({ ...b, rule: b.rule || 'v2' })), now = Date.now(), K = P.season_check || {};
+  const B = [...M.values()].map(b => ({ ...b, rule: b.rule || 'v2' })).filter(b => b.rule in ORDER), now = Date.now(), K = P.season_check || {};
   const sig = JSON.stringify([B, K, B.filter(b => Date.parse(b.start) <= now).length]); if (sig === last) return; last = sig;
   const G = {}; for (const b of B) if (!b.result && Date.parse(b.start) > now) (G[[b.date, b.away, b.home, b.side].join('|')] ||= []).push(b);
   const open = Object.values(G).map(v => v.sort((a, b) => ORDER[a.rule] - ORDER[b.rule])).sort((a, b) => a[0].start.localeCompare(b[0].start) || ORDER[a[0].rule] - ORDER[b[0].rule]);
-  const card = v => { const b = v[0], q = v.find(x => x.rule !== 'cur4'), nums = [...new Set(v.map(x => `${L(x.line)} ${od(x.odds)} ${x.book}`))];
-    return `<div class="sv-c${b.rule === 'both4' ? ' top1' : ''}"><div class="sv-d">${tm(b.start)} ET</div><div class="sv-m">${game(b)}</div><div><b>${e(b.side)} ${L(b.line)} ${od(b.odds)}</b> <span class="mut">${e(b.book)}</span></div>`
-      + `<div class="sv-i">Opener ${L(b.open_line)}${q ? `, v2 expects ${L(q.model_line)}` : ''}${b.cur_line == null ? '' : `, current model ${L(b.cur_line)}`}.${nums.length > 1 ? ' Some trackers logged it at a different price.' : ''}</div><div class="sv-t">${v.map(x => `<span class="${x.rule === 'both4' ? 'b4' : ''}">${RULES[ORDER[x.rule]].name}</span>`).join('')}</div></div>`; };
+  const card = v => { const b = v[0], q = v.find(x => x.rule === 'aat' || x.rule === 'v3') || v.find(x => x.rule === 'v2'), nums = [...new Set(v.map(x => `${L(x.line)} ${od(x.odds)} ${x.book}`))];
+    return `<div class="sv-c${b.rule === 'aat' ? ' top1' : ''}"><div class="sv-d">${tm(b.start)} ET</div><div class="sv-m">${game(b)}</div><div><b>${e(b.side)} ${L(b.line)} ${od(b.odds)}</b> <span class="mut">${e(b.book)}</span></div>`
+      + `<div class="sv-i">Opener ${L(b.open_line)}${q ? `, ${q.rule === 'v2' ? 'v2' : 'v3'} expects ${L(q.model_line)}` : ''}${b.cur_line == null ? '' : `, team ratings ${L(b.cur_line)}`}.${nums.length > 1 ? ' Some trackers logged it at a different price.' : ''}</div><div class="sv-t">${v.map(x => `<span class="${x.rule === 'aat' ? 'b4' : ''}">${RULES[ORDER[x.rule]].name}</span>`).join('')}</div></div>`; };
   el.innerHTML = head + '<p class="mut no-fold">Four paper rules on opening spreads. A pick is tracked once one of your books or Novig has the opener’s number or better at a price better than −115, sized to win 1 unit. One game can be in several trackers, so don’t add the records together.</p>'
     + '<div class="sv-r">' + RULES.map(R => { const A = B.filter(b => b.rule === R.k), n = c => A.filter(b => b.result === c).length, w = n('W'), l = n('L'), u = A.reduce((s, b) => s + (b.result ? b.units || 0 : 0), 0), o = A.filter(b => !b.result).length, d = R.dk(K)?.at_open;
-      return `<div class="sv-c${R.k === 'both4' ? ' top1' : ''}"><div class="sv-n"><span>${R.name}</span>${R.tag ? `<small>${R.tag}</small>` : ''}</div><div class="sv-w">${R.sum}</div><div class="sv-g"><div><b>${R.bt}</b><span>Backtest<br>${R.bn}</span></div><div><b>${d ? `${d.w}-${d.l}` : '–'}</b><span>All openers<br>since Dec 1</span></div><div><b class="${u > 0 ? 'pos' : u < 0 ? 'neg' : ''}">${w}-${l}${n('P') ? '-' + n('P') : ''}</b><span>Live paper<br>${w + l ? `${u < 0 ? '−' : '+'}${Math.abs(u).toFixed(1)}u` : 'No results yet'}${o ? `, ${o} open` : ''}</span></div></div></div>`; }).join('') + '</div>'
+      return `<div class="sv-c${R.k === 'aat' ? ' top1' : ''}"><div class="sv-n"><span>${R.name}</span>${R.tag ? `<small>${R.tag}</small>` : ''}</div><div class="sv-w">${R.sum}</div><div class="sv-g"><div><b>${R.bt}</b><span>Backtest<br>${R.bn}</span></div><div><b>${d ? `${d.w}-${d.l}` : '–'}</b><span>All openers<br>since Dec 1</span></div><div><b class="${u > 0 ? 'pos' : u < 0 ? 'neg' : ''}">${w}-${l}${n('P') ? '-' + n('P') : ''}</b><span>Live paper<br>${w + l ? `${u < 0 ? '−' : '+'}${Math.abs(u).toFixed(1)}u` : 'No results yet'}${o ? `, ${o} open` : ''}</span></div></div></div>`; }).join('') + '</div>'
     + '<p class="sv-h">Open picks</p>' + (open.length ? `<div class="sv-p">${open.map(card).join('')}</div>` : '<p class="mut no-fold">No open picks at a bettable number right now.</p>')
-    + RULES.map(R => `<div class="sv-s${shut(R.k) ? ' pf-shut' : ''}" data-pfold="sv-${R.k}"><h3>${R.name}: results</h3><p class="mut">${R.about}</p>${paperStats(B.filter(b => b.rule === R.k).map(row), { main: 'At your books', alt: [['cl', 'Vs the close', 'Vs close']], groups: [...(R.dis ? [['dis', 'Current model disagrees']] : []), ['fav', 'Favorites'], ['dog', 'Underdogs']], cols: [['Edge', b => b.edge == null ? null : (+b.edge).toFixed(1)], ['Current model', b => b.cur == null ? null : L(b.cur)]], fin: 'Margin' })}</div>`).join('');
+    + RULES.map(R => `<div class="sv-s${shut(R.k) ? ' pf-shut' : ''}" data-pfold="sv-${R.k}"><h3>${R.name}: results</h3><p class="mut">${R.about}</p>${paperStats(B.filter(b => b.rule === R.k).map(row), { main: 'At your books', alt: [['cl', 'Vs the close', 'Vs close']], groups: [...(R.dis ? [['dis', 'Team ratings disagree']] : []), ['fav', 'Favorites'], ['dog', 'Underdogs']], cols: [['Edge', b => b.edge == null ? null : (+b.edge).toFixed(1)], ['Team ratings', b => b.cur == null ? null : L(b.cur)]], fin: 'Margin' })}</div>`).join('');
 }
 draw(); setInterval(draw, 3e5);
 })();

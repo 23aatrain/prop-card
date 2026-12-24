@@ -2465,6 +2465,54 @@
       "reason": "graduating, not on bowl two-deep",
       "source": "https://www.si.com/college/pittsburgh/football/pitt-panthers-make-numerous-depth-chart-changes-fenway-bowl",
       "first_seen": "2026-12-22T19:03:33Z"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Jacob Booth",
+      "reason": "transfer portal",
+      "source": "https://www.bythebelt.com/central-michigan-chippewas-vs-marshall-thundering-herd-football-game-preview-68-ventures-bowl-2026/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "all-MAC guard; By The Belt Dec 23: opting out of 68 Ventures Bowl; portal entry listed Dec 21 (cfbrosterwatch)"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Dasan Smith",
+      "reason": "transfer portal",
+      "source": "https://www.bythebelt.com/central-michigan-chippewas-vs-marshall-thundering-herd-football-game-preview-68-ventures-bowl-2026/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "rotation OL; By The Belt Dec 23: opting out; portal entry listed Dec 15 (cfbrosterwatch)"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Talon Smith",
+      "reason": "opt-out",
+      "source": "https://www.bythebelt.com/central-michigan-chippewas-vs-marshall-thundering-herd-football-game-preview-68-ventures-bowl-2026/",
+      "first_seen": "2026-12-06T12:00:00Z",
+      "note": "rotation OL; By The Belt Dec 23: opting out; off roster page since Dec 6 (cfbrosterwatch)"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Josiah Booker",
+      "reason": "opt-out",
+      "source": "https://www.bythebelt.com/central-michigan-chippewas-vs-marshall-thundering-herd-football-game-preview-68-ventures-bowl-2026/",
+      "first_seen": "2026-12-23T22:00:00Z",
+      "note": "WR; first report found: By The Belt Dec 23, opting out"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Daniel Gomez",
+      "reason": "transfer portal",
+      "source": "https://www.mittenfootball.com/notebook-expect-bowl-opt-outs-beamon-gets-1st-start-coaching-staffs-take-shape/",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "QB; announced plans to transfer (Mitten Football Dec 21); off roster page since Dec 11 (cfbrosterwatch); By The Belt Dec 23: among QBs down"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Gino Seets",
+      "reason": "unavailable",
+      "source": "https://www.bythebelt.com/central-michigan-chippewas-vs-marshall-thundering-herd-football-game-preview-68-ventures-bowl-2026/",
+      "first_seen": "2026-12-23T22:00:00Z",
+      "note": "QB; By The Belt Dec 23: among four CMU QBs down for the bowl, no reason given"
     }
   ]
 }

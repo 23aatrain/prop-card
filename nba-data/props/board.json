@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 9:51 PM ET",
+"updated": "Wed Dec 23, 10:51 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -460,7 +460,7 @@
 "home": "Los Angeles Lakers",
 "start": "2026-12-24T03:00:00.000Z",
 "tip_et": "Wed Dec 23, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Luka Doncic",
@@ -521,7 +521,7 @@
 "home": "Sacramento Kings",
 "start": "2026-12-24T03:00:00.000Z",
 "tip_et": "Wed Dec 23, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Cooper Flagg",
@@ -588,7 +588,7 @@
 "home": "LA Clippers",
 "start": "2026-12-24T03:30:00.000Z",
 "tip_et": "Wed Dec 23, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Brandin Podziemski",

@@ -10,7 +10,7 @@ Two more messages, neither called a bet (Aidan, Dec 23 2026, after Georgetown-UC
                   no backtest beyond the openers, which lost 4.1%.
   Fanatics only   once a game, in the LEAD window, when only Fanatics still passes. Its number went 84-80 (-4%) in the backtest.
 Sent games are kept in halves.json "alerts" (bets), "early" and "fan" so nothing posts twice.       python3 tools/cbb_1h_alerts.py --test"""
-import sys, os, math
+import sys, os, math, urllib.parse
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -37,6 +37,24 @@ def playable(M, g):
     return q | dict(ma=ma, fan=not [b for b in q['trig'] if b != SKIP]) if q['ok'] else None
 
 
+def offers(C, M, g, q):
+    """Every number that is still a bet at his books and Novig, best first (Aidan, Dec 23 2026: "give which book to bet it at similar to other messages")."""
+    import cbb_novig as V
+    f = floor_line(M, q); O = [] if q.get('ma') else [(*L['u'], n) for b, n in C.BOOKS.items() for L in [M.book_lines(C, g['mk'], b)] if L]
+    O += [(l, o, 'Novig') for l, o in g['mk'].get(V.KEY) or [] if abs(l - q['l']) <= V.NEAR]
+    O = sorted([o for o in O if o[0] >= f - 1e-9 and V.be(o[1]) <= V.be(M.MAXP) + 1e-9], key=lambda o: (o != (q['l'], q['od'], q['bk']), V.be(o[1]) - o[0] * V.PT)); seen = set(); out = []
+    for o in O:
+        if o[2] not in seen: seen.add(o[2]); out.append(o)
+    return out[:5]
+
+
+def add_link(C, g, q):
+    """Opens Potential bets with the add-to-card form filled in. Everything it needs is in the link, so it works even after the play stops passing."""
+    n = lambda t, full: (t or {}).get('location') or full
+    v = [C.iso(g['t']), n(g.get('ta'), g['a']), n(g.get('th'), g['h']), f"{q['l']:g}", str(q['od']), q['bk'], f"{q['fg']:g}", f"{100 * q['sh']:.1f}"]
+    return 'https://23aatrain.github.io/prop-card/cbb-bets.html#add1h=' + '~'.join(urllib.parse.quote(x, safe='') for x in v)
+
+
 def M_C():
     import cbb_halves as C
     return C
@@ -45,6 +63,7 @@ def M_C():
 def text(C, M, g, q, rec, kind='bet', now=None):
     n = lambda v: f'{v:g}'; od = f"{q['od']:+d}"; tip = g['t'].astimezone(C.ET).strftime('%I:%M %p').lstrip('0')
     f = floor_line(M, q); r = rec or {}; d = (g['t'].astimezone(C.ET).date() - now.astimezone(C.ET).date()).days if now else 0
+    from cbb_bet_alerts import risk
     if kind != 'bet':
         mid = M.middle(C, 'mv', g['mk']); fan = q['fan']
         head = 'Early look, not a bet yet' if kind == 'early' else 'Fanatics only, not a regular bet'
@@ -54,11 +73,12 @@ def text(C, M, g, q, rec, kind='bet', now=None):
         return (f"**{head}: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {'tomorrow ' if d == 1 else ''}{tip} ET\n" + '\n'.join(why)
                 + f"\nIt stops passing below {n(f)}." + ("\nMassachusetts team: Novig only." if q.get('ma') else ''))
     return (f"**CBB bet: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {tip} ET\n"
-            f"Take it at {n(f)} or higher, -130 or better. Size: {UNITS}.\n"
+            f"Best now: {' · '.join(f'{b} {n(l)} ({o:+d})' for l, o, b in offers(C, M, g, q))}.\n"
+            f"Risk {risk(.5, q['od']):.2f}u to win 0.5u at {q['bk']}'s {od}. Take it at {n(f)} or higher, -130 or better.\n"
             f"Why: the first half is priced at {100 * q['sh']:.1f}% of the {n(q['fg'])} total. Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%."
             + ("\nMassachusetts team: Novig only." if q.get('ma') else '')
             + ("\nCheck that Novig has enough available at that price." if q['bk'] == 'Novig' else '')
-            + f"\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}")
+            + f"\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
 
 
 def run(C, S, games, now, hook=None):
@@ -94,7 +114,7 @@ def test():
         with contextlib.redirect_stdout(f): n = C_run(C, S, G, now)
         return n, f.getvalue(), S
     C_run = lambda *a: run(*a, hook='dry')
-    ts = {'4620': bk(150, 73, -3)}; n, t, S = go(gm(ts)); assert n == 1 and 'Under 73 (-110) at theScore' in t and '72 or higher' in t and '$' not in t and 'tip 7:00 PM ET' in t
+    ts = {'4620': bk(150, 73, -3)}; n, t, S = go(gm(ts)); assert n == 1 and 'Under 73 (-110) at theScore' in t and '72 or higher' in t and 'Best now: theScore 73 (-110).' in t and 'Risk 0.55u to win 0.5u' in t and '#add1h=2026-12-24T00%3A00%3A00Z~UNC~Duke~73~-110~theScore~150~48.7>)' in t and '$' not in t and 'tip 7:00 PM ET' in t
     assert go(gm(ts), near, S)[0] == 0 and go(gm(ts), tip + timedelta(minutes=1))[0] == 0 and go(gm(ts, st='inprogress'))[0] == 0   # once; not early; not after tip
     fa = {'2988': bk(150, 73, -3), '69': bk(150, 71, -3)}; n, t, S = go(gm(fa), tip - timedelta(hours=3)); assert n == 1 and 'Early look, not a bet yet' in t and 'at Fanatics' in t and '84-80' in t and 'Middle of the books: 72' in t and 'below 72' in t
     assert go(gm(fa), tip - timedelta(hours=2), S)[0] == 0; n, t, _ = go(gm(fa), near, S); assert n == 1 and 'Fanatics only, not a regular bet' in t and 'CBB bet' not in t and go(gm(fa), near, S)[0] == 0
@@ -106,6 +126,7 @@ def test():
     EXTRAS = False                                                                                                           # what runs live: bets only
     assert go(gm(ts), tip - timedelta(hours=3))[0] == 0 and go(gm(fa), tip - timedelta(hours=3))[0] == 0 and go(gm(fa))[0] == 0
     n, t, _ = go(gm(ts)); assert n == 1 and '**CBB bet' in t
+    n, t, _ = go(gm({'4620': bk(150, 73, -3), '69': bk(150, 72, -3, -105), '75': bk(150, 71, -3), '49': bk(150, 73, -3, -150)})); assert 'Best now: theScore 73 (-110) · FanDuel 72 (-105).' in t, t   # below the cutoff or too expensive: left out
     print('cbb_1h_alerts: all checks passed')
 
 

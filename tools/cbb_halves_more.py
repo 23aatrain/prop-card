@@ -107,7 +107,7 @@ def track(C, S, games, now):
                     continue
                 q = pick(C, k, g['mk'])
                 if not q: G.pop(i, None); continue
-                x = G.setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), now=q)
+                x = G.setdefault(i, dict(h=g['h'], a=g['a'])); x.update(t=C.iso(g['t']), day=g['t'].astimezone(C.ET).date().isoformat(), now=q, hs=(g.get('th') or {}).get('location') or g['h'], **{'as': (g.get('ta') or {}).get('location') or g['a']})
                 m = middle(C, k, g['mk'])
                 if m is not None: x['cl'] = m
                 if q['ok']: x.pop('via', None); x.update({n: v for n, v in q.items() if n != 'ok' and v is not None})

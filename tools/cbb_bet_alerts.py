@@ -715,6 +715,22 @@ CARD_FEED = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSXQQk4TmSsldUFqSna
 CARD_PAGE = 'https://23aatrain.github.io/prop-card/cbb.html'
 
 
+def half_result(b, g, key, done, now, hook):
+    """How a first-half total on his card did, once the first half is over."""
+    from cbb_halves import half_points
+    pts = half_points(g.get('status'), g.get('boxscore') or {})
+    if pts is None: return 0
+    try: line = float(str(b.get('line') or ''))
+    except ValueError: return 0
+    d = (pts - line) * (-1 if re.search(r'under', (b.get('side') or '') + ' ' + b['bet'], re.I) else 1); T = {t['id']: t for t in g['teams']}
+    mu = re.search(r'risk\s+([\d.]+)\s*u\s+to\s+win\s+([\d.]+)\s*u', b.get('note') or '', re.I); rk, wn = (float(mu.group(1)), float(mu.group(2))) if mu else (1.1, 1.0)
+    text = (f"**1ST HALF OVER: {T[g['away_team_id']].get('location')} @ {T[g['home_team_id']].get('location')}, {pts} points**\n"
+            f"{'✅' if d > 0 else '❌' if d < 0 else '➖'} **{b['bet']}** ({' '.join(x for x in (b.get('book'), b.get('odds')) if x)}): **{'WON' if d > 0 else 'LOST' if d < 0 else 'PUSH'}**, "
+            f"{f'+{wn:.2f}u' if d > 0 else f'-{rk:.2f}u' if d < 0 else '0u'}. {CARD_PAGE}")
+    if post(hook, text): done[key] = now.strftime('%Y-%m-%d'); return 1
+    return 0
+
+
 def finals_alerts(state, now, hook):
     """Final scores for the bets on his CBB bet card (Aidan, Dec 1 2026: "turn on alerts for final scores through discord").
     Reads the card's published sheet; when a bet's game is final on Action Network's scoreboard, posts the score and how the bet did,
@@ -725,7 +741,7 @@ def finals_alerts(state, now, hook):
     hd = [c.strip() for c in rows[0]]
     bets = [dict(zip(hd, [c.strip() for c in r])) for r in rows[1:]]
     bets = [b for b in bets if b.get('bet') and not b.get('result') and (b.get('alerts') or '').lower() != 'off' and re.fullmatch(r'\d{8}', b.get('date') or '')
-            and (b.get('type') or '').lower() in ('spread', 'total', 'moneyline')]
+            and (b.get('type') or '').lower() in ('spread', 'total', 'moneyline', '1h total')]
     done = state.setdefault('finals', {})
     cut = (now - timedelta(days=10)).strftime('%Y%m%d')
     for k in [k for k in done if k[:8] < cut]: del done[k]
@@ -741,6 +757,10 @@ def finals_alerts(state, now, hook):
         for x in boards[b['date']]:
             T = {t['id']: t for t in x.get('teams') or []}; h, a = T.get(x.get('home_team_id')), T.get(x.get('away_team_id'))
             if h and a and ((team_is(h, b.get('home')) and team_is(a, b.get('away'))) or (team_is(h, b.get('away')) and team_is(a, b.get('home')))): g = x; break
+        if g and b['type'].lower() == '1h total':   # first-half total: graded at halftime (Dec 23 2026)
+            try: sent += half_result(b, g, key, done, now, hook)
+            except Exception as e: print('1H result failed', b.get('bet'), repr(e))
+            continue
         if g and g.get('status') == 'inprogress':
             try: sent += clutch_alert(b, g, key, state, now, hook)
             except Exception as e: print('clutch check failed', b.get('bet'), repr(e))

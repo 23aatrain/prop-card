@@ -20,6 +20,8 @@ css.textContent=`#halves .hv-r{display:grid;grid-template-columns:repeat(auto-fi
 #halves .hv-t span.ag{border-color:var(--good);color:var(--good)}#halves .hv-a{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;font-size:14px;color:var(--mut)}#halves .hv-a b{color:var(--ink);font-weight:600}
 #halves .hv-s{border-top:1px solid var(--line);padding-top:10px}#halves .hv-s>h3{margin:4px 0 8px;font-size:18px}
 #halves .pos{color:var(--good)}#halves .neg{color:var(--bad)}`;
+css.textContent+=`#halves .hv-f{display:grid;gap:8px;max-width:340px;margin-top:8px}#halves .hv-f label{font-size:13px;color:var(--mut);display:grid;gap:2px}#halves .hv-f div{display:flex;gap:8px;align-items:flex-end}#halves .hv-f div>label{flex:1 1 0;min-width:76px}#halves .hv-f input,#halves .hv-f select{min-height:40px;font-size:16px;width:100%;box-sizing:border-box;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+#halves .hv-b{min-height:40px;font-size:14px;margin-top:8px}`;
 document.head.append(css);
 const e=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ET='America/New_York',dtm=s=>new Date(s).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:ET}),tm=s=>new Date(s).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:ET});
@@ -46,23 +48,55 @@ const moved=G=>{const x=Object.values(G).map(mvd).filter(v=>v!=null);return x.le
 const stats=(R,A,now)=>{const s=R.k==='so'?-1:1;return paperStats(A.filter(g=>g.l!=null).map(g=>{const c=g.r&&g.cl!=null?g.cl:null,p=g.pts??g.h1;return{t:g.t,r:g.r||'',u:g.pl,clv:c==null?null:(g.l-c)*s,alt:{cl:c==null?null:paperGrade((c-p)*s)},live:Date.parse(g.t)<=now,game:`${e(g.a)} @ ${e(g.h)}`,pick:`<b>${R.bet.slice(3)} ${g.l}</b> ${od(g.od)} <span class="mut">${e(g.bk)}</span>`,close:c,fin:p,fg:g.fg,sh:g.sh,sp:size(g.sp),mt:g.mt,g:[g.sp==null?'':R.grp(Math.abs(g.sp)),g.ag===1?'ag':g.ag===0?'dis':'',R.k==='fn'?(g.still?'still':'gone'):''],mv:mvd(g)}}),
  {main:'At your books',alt:[['cl','Vs the close','Vs close']],groups:R.groups,fin:R.fin,cols:[['Spread',b=>b.sp],['Full game',b=>b.fg],['1H share',b=>pc(b.sh)],...(R.k==='so'?[]:R.k==='fn'?[['Line move',b=>b.mv==null?null:pm(b.mv)]]:[['Model total',b=>b.mt]])]})};
 const split=(G,v)=>{const x=Object.values(G).filter(g=>g.ag===v&&g.l!=null),n=c=>x.filter(g=>g.r===c).length,u=x.reduce((a,g)=>a+(g.r?g.pl||0:0),0),o=x.filter(g=>!g.r).length,d=x.length-o;return `${n('W')}-${n('L')}${n('P')?'-'+n('P'):''}`+(d?` (${sg(u)})`:'')+(o?`, ${o} open`:'')};
-let last='';
+let last='',lastS=null,FORM=null;
+// Add a moving-cutoff 1H Under to the CBB bet card (Aidan, Dec 23 2026: "give an option to add it to bet card"), from the button on a play or
+// the link in its Discord message (#add1h=start~away~home~line~odds~book~full game~1H share). Only on a device connected in the Line Shop.
+const LS=k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},conn=()=>LS('lineshop.cfbUrl')&&LS('lineshop.cfbKey');
+const BK=['FanDuel','BetMGM','Caesars','Fanatics','theScore Bet','Novig'],AK='cbb1h:added',added=k=>{try{return (JSON.parse(LS(AK)||'{}'))[k]||''}catch(_){return ''}};
+const fromHash=()=>{const m=/#add1h=(.+)$/.exec(location.hash);if(!m)return;try{const v=m[1].split('~').map(decodeURIComponent);if(v.length<8||isNaN(Date.parse(v[0])))return;FORM={link:1,t:v[0],a:v[1],h:v[2],line:v[3],odds:v[4],book:v[5]==='theScore'?'theScore Bet':v[5],fg:v[6],sh:v[7],u:'0.5'}}catch(_){}};
+const fkey=f=>f.t+'|'+f.a+'|'+f.h;
+const formHtml=f=>{const done=added(fkey(f)),st=Date.parse(f.t)<=Date.now();
+ return `<div class="hv-f">${done?`<span class="hv-i" style="margin:0">On your card: ${e(done)}</span>`:''}${st?'<span class="hv-i" style="margin:0">This game has started.</span>':''}
+ <label>Book<select data-f="book">${[...new Set([...BK,f.book])].map(b=>`<option${b===f.book?' selected':''}>${e(b)}</option>`).join('')}</select></label>
+ <div><label>1H Under<input data-f="line" inputmode="decimal" value="${e(f.line)}"></label><label>Odds<input data-f="odds" value="${e(f.odds)}"></label><label>To win<select data-f="u">${['0.5','1'].map(u=>`<option value="${u}"${u===f.u?' selected':''}>${u}u</option>`).join('')}</select></label></div>
+ <div><button type="button" class="hv-b" data-hv="save">Save to card</button><button type="button" class="hv-b" data-hv="cancel">Cancel</button></div>${f.msg?`<span class="hv-i" role="status" style="margin:0">${e(f.msg)}</span>`:''}</div>`};
+const linkBox=()=>FORM&&FORM.link?`<div class="hv-c top1" id="add1h" style="margin:0 0 18px"><div class="hv-d">${dtm(FORM.t)} ET</div><div class="hv-m">Add to bet card: ${e(FORM.a)} @ ${e(FORM.h)}</div>${conn()?formHtml(FORM):'<div class="hv-i">This browser isn’t connected to your card. Open the link in the browser you use for the Line Shop.</div>'}</div>`:'';
+const again=()=>{const s=lastS;last='';if(s)draw(s)};
+const addBtn=(i,m,g)=>{if(!conn()||Date.parse(m.t)<=Date.now())return '';const k=(m.t+'|'+(g.as||g.a)+'|'+(g.hs||g.h)),d=added(k);if(FORM&&!FORM.link&&FORM.i===i)return formHtml(FORM);return (d?`<div class="hv-i" style="margin:6px 0 0">On your card: ${e(d)}</div>`:'')+`<button type="button" class="hv-b" data-hv="open" data-i="${e(i)}">${d?'Add again':'Add to card'}</button>`};
+el.addEventListener('input',ev=>{const k=ev.target.dataset&&ev.target.dataset.f;if(k&&FORM)FORM[k]=ev.target.value});
+el.addEventListener('click',async ev=>{const b=ev.target.closest('button[data-hv]');if(!b)return;const w=b.dataset.hv;
+ if(w==='open'){const g=lastS?.mv?.games?.[b.dataset.i];if(!g)return;const q=g.now&&g.now.ok!==false&&g.now.l!=null?g.now:g;FORM={i:b.dataset.i,t:g.t,a:g.as||g.a,h:g.hs||g.h,line:String(q.l),odds:(q.od>0?'+':'')+q.od,book:q.bk==='theScore'?'theScore Bet':q.bk,fg:q.fg,sh:(100*q.sh).toFixed(1),u:'0.5'};again();return}
+ if(w==='cancel'){if(FORM&&FORM.link)history.replaceState(null,'',location.pathname+location.search);FORM=null;again();return}
+ const f=FORM;if(!f)return;const line=parseFloat(f.line),o=parseFloat(String(f.odds).replace('−','-')),u=+f.u||.5,say=m=>{f.msg=m;again()};
+ if(!(line>=40&&line<=110)||isNaN(o)||Math.abs(o)<100)return say('Enter the 1st half total (e.g. 72.5) and American odds (e.g. -110).');
+ b.disabled=true;b.textContent='Saving…';
+ const ds=new Intl.DateTimeFormat('en-CA',{timeZone:ET}).format(new Date(f.t)).replace(/-/g,''),os=(o>0?'+':'')+o,risk=u*(o<0?-o/100:100/o);
+ try{const v=await (await fetch(LS('lineshop.cfbUrl'))).json();if(!v||!v.cbb)throw new Error('update your Apps Script first');
+  const r=await fetch(LS('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:LS('lineshop.cfbKey'),date:ds,kickoff:tm(f.t),matchup:`${f.a} at ${f.h}`,away:f.a,home:f.h,bet:`1H Under ${line}`,type:'1H total',side:'Under',line:String(line),odds:os,book:f.book,note:`risk ${risk.toFixed(2)}u to win ${u.toFixed(2)}u`,
+   why:`1st half Under, moving cutoff. The first half was priced at ${f.sh}% of the ${f.fg} full-game total, too high for the spread. These went 267-169 (61.2%) in the backtest. Graded on first-half points only.`})}),j=await r.json();
+  if(!j.ok)throw new Error(j.error||'not added');
+  try{const m=JSON.parse(LS(AK)||'{}');m[fkey(f)]=`1H Under ${line} ${os} ${f.book}, ${u}u`;localStorage.setItem(AK,JSON.stringify(m))}catch(_){}
+  if(f.link){f.msg=j.duplicate?'Already on your card.':'Saved to your card.';again()}else{FORM=null;again()}
+ }catch(err){say('Not saved: '+err.message+'. Try again.')}});
 function draw(S){
+ lastS=S;
  const now=Date.now(),D={h48:S.games||{},mv:S.mv?.games||{},so:S.so?.games||{},fn:S.fn?.games||{}},rec={h48:S.rec,mv:S.mv?.rec,so:S.so?.rec,fn:S.fn?.rec};
  // one card a game: every rule's open play on it, with rules that share the same number on one line
- const M={};for(const R of RULES)for(const[i,g]of Object.entries(D[R.k]))if(!g.r&&Date.parse(g.t)>now-4*36e5){const m=M[i]||={t:g.t,h:g.h,a:g.a,v:[]};m.v.push([R,g])}
+ const M={};for(const R of RULES)for(const[i,g]of Object.entries(D[R.k]))if(!g.r&&Date.parse(g.t)>now-4*36e5){const m=M[i]||={i,t:g.t,h:g.h,a:g.a,v:[]};m.v.push([R,g])}
  const L=Object.values(M).sort((a,b)=>a.t.localeCompare(b.t)),sig=S.updated+'|'+L.filter(m=>Date.parse(m.t)<=now).length;if(sig===last)return;last=sig;
  const play=m=>{const lines={};for(const[R,g]of m.v){const n=g.now||{},ok=g.l!=null,key=[R.bet,ok?g.l:n.l,ok?g.od:n.od,ok?g.bk:n.bk,ok].join('|');(lines[key]||={R,g,n,ok,tags:[]}).tags.push(R)}
   const w=m.v[0][1],f=w.l!=null?w:(w.now||{}),mv=D.mv&&m.v.find(x=>x[0].k==='mv'),nm=mv&&(mv[1].nm??mv[1].now?.nm),md=m.v.map(x=>x[1]).find(g=>g.mt!=null),up=Date.parse(m.t)>now;
   return `<div class="hv-c"><div class="hv-d">${up?'':'Started '}${dtm(m.t)} ET</div><div class="hv-m">${e(m.a)} @ ${e(m.h)}</div><div class="hv-i">Spread ${size(w.sp??f.sp)}, total ${f.fg??'–'}. First half ${m.v[0][0].k==='fn'?'was':'is'} ${pc(f.sh)} of it${m.v[0][0].k==='fn'?' when it first passed':''}${nm==null?'':` (normal ${pc(nm)})`}.</div>${md?`<div class="hv-i">Model total ${md.mt}, ${md.ag===1?'likes the Under':md.ag===0?'likes the Over':'same as the line'}.</div>`:''}`
-  +Object.values(lines).map(x=>`<div class="hv-l">${x.ok?`<b>${x.R.bet} ${x.g.l} ${od(x.g.od)}</b> <span class="bk">${e(x.g.bk)}</span>${up&&x.n.l!=null&&(x.n.l!==x.g.l||x.n.od!==x.g.od||x.n.bk!==x.g.bk)?`<div class="hv-i" style="margin:2px 0 0">Best now ${x.n.l} ${od(x.n.od)} ${e(x.n.bk)}</div>`:''}`:`<b>${x.R.bet}</b> <span class="bk">too expensive: ${x.n.l} ${od(x.n.od)} ${e(x.n.bk)}</span>`}<div class="hv-t">${x.tags.map(R=>`<span class="${R.k==='mv'?'mv':''}">${R.name}</span>`).join('')}${x.tags.some(R=>R.k==='mv'||R.k==='h48')&&x.g.ag===1?'<span class="ag">Model agrees</span>':''}</div></div>`).join('')+'</div>'};
+  +Object.values(lines).map(x=>`<div class="hv-l">${x.ok?`<b>${x.R.bet} ${x.g.l} ${od(x.g.od)}</b> <span class="bk">${e(x.g.bk)}</span>${up&&x.n.l!=null&&(x.n.l!==x.g.l||x.n.od!==x.g.od||x.n.bk!==x.g.bk)?`<div class="hv-i" style="margin:2px 0 0">Best now ${x.n.l} ${od(x.n.od)} ${e(x.n.bk)}</div>`:''}`:`<b>${x.R.bet}</b> <span class="bk">too expensive: ${x.n.l} ${od(x.n.od)} ${e(x.n.bk)}</span>`}<div class="hv-t">${x.tags.map(R=>`<span class="${R.k==='mv'?'mv':''}">${R.name}</span>`).join('')}${x.tags.some(R=>R.k==='mv'||R.k==='h48')&&x.g.ag===1?'<span class="ag">Model agrees</span>':''}</div>${x.ok&&x.tags.some(R=>R.k==='mv')?addBtn(m.i,m,D.mv[m.i]):''}</div>`).join('')+'</div>'};
  const shut=k=>{try{return localStorage.getItem('pfold:'+location.pathname.split('/').pop()+':hv-'+k)!=='1'}catch(_){return true}};
  el.innerHTML='<h3 style="margin:22px 0 4px">1st and 2nd half totals (paper tracked)</h3>'
  +`<p class="mut no-fold">Four paper rules on first halves priced too high. FanDuel, BetMGM, Caesars, Fanatics or theScore has to start each play. 1H Unders then take the best number there or at Novig, −130 or better, sized to win 1 unit. Moving-cutoff plays go to Discord near tip when bettable. Backtests don’t include Novig.${S.err_nv?' <b class="neg">Novig’s prices couldn’t be read on the last check.</b>':''} First halves are graded at halftime.${S.updated?` Checked ${tm(S.updated)} ET.`:''}${S.err||S.err_more?' <b class="neg">The last check had a problem reading lines.</b>':''}</p>`
  +'<div class="hv-r">'+RULES.map(R=>{const r=rec[R.k]||{w:0,l:0,p:0,u:0},n=r.w+r.l,o=Object.values(D[R.k]).filter(g=>g.l!=null&&!g.r).length;return `<div class="hv-c${R.k==='mv'?' top1':''}"><div class="hv-n"><span>${R.name}</span>${R.tag?`<small>${R.tag}</small>`:''}</div><div class="hv-w">${R.sum}</div><div class="hv-g"><div><b>${R.bt}</b><span>Backtest<br>${R.bn}</span></div><div><b class="${r.u>0?'pos':r.u<0?'neg':''}">${r.w}-${r.l}${r.p?'-'+r.p:''}</b><span>Live paper record<br>${n?`${(100*r.w/n).toFixed(1)}%, ${sg(r.u)}`:'No results yet'}${o?`, ${o} open`:''}</span></div></div>${R.k==='so'?'':R.k==='fn'?`<div class="hv-a">Line move to tip <b>${moved(D.fn)}</b></div>`:`<div class="hv-a">Model agrees <b>${split(D[R.k],1)}</b><br>Model disagrees <b>${split(D[R.k],0)}</b></div>`}</div>`}).join('')+'</div>'
- +`<p class="hv-h">Plays today and tomorrow</p>`+(L.length?`<div class="hv-p">${L.map(play).join('')}</div>`:'<p class="mut no-fold">No plays in the games left today and tomorrow.</p>')
+ +`<p class="hv-h">Plays today and tomorrow</p>`+linkBox()+(L.length?`<div class="hv-p">${L.map(play).join('')}</div>`:'<p class="mut no-fold">No plays in the games left today and tomorrow.</p>')
  +RULES.map(R=>`<div class="hv-s${shut(R.k)?' pf-shut':''}" data-pfold="hv-${R.k}"><h3>${R.name}: results</h3><p class="mut">${R.about}</p>${stats(R,Object.values(D[R.k]),now)}<p class="mut no-fold">Close = the middle of the books’ last pregame ${R.k==='so'?'2nd':'1st'} half totals.</p></div>`).join('');
 }
-async function load(){try{const r=await fetch('https://raw.githubusercontent.com/23aatrain/prop-card/cbb-halves-data/halves.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;draw(await r.json())}catch(_){if(!last)el.innerHTML='<h3 style="margin:22px 0 4px">1st and 2nd half totals (paper tracked)</h3><p class="mut">The plays couldn’t be loaded. Try again in a few minutes.</p>'}}
-load();setInterval(load,3e5);
+async function load(){try{const r=await fetch('https://raw.githubusercontent.com/23aatrain/prop-card/cbb-halves-data/halves.json?t='+Math.floor(Date.now()/3e5),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(FORM&&last&&el.contains(document.activeElement)){lastS=j;return}   // don't redraw while he's typing in the add form
+draw(j)}catch(_){if(!last)el.innerHTML='<h3 style="margin:22px 0 4px">1st and 2nd half totals (paper tracked)</h3><p class="mut">The plays couldn’t be loaded. Try again in a few minutes.</p>'}}
+fromHash();addEventListener('hashchange',()=>{fromHash();again();document.getElementById('add1h')?.scrollIntoView({block:'center'})});
+load().then(()=>{if(FORM)setTimeout(()=>document.getElementById('add1h')?.scrollIntoView({block:'center'}),400)});setInterval(load,3e5);
 })();

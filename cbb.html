@@ -454,8 +454,11 @@ function gamesOf(b) {
   const out = []; parts.forEach(m => { const x = m.split(/\s+at\s+/i); const g = x.length === 2 ? gameFor({ away: x[0], home: x[1] }) : null; if (g && !out.includes(g)) out.push(g); });
   return out;
 }
+// a single first-half bet (type or bet starts with 1H, added from Potential bets or the Line Shop, Dec 23 2026) reads the first-half score only
+const oneHalf = b => /^\s*1h\b/i.test(b.type || '') ? Object.assign({}, b, { type: String(b.type).replace(/^\s*1h\s+/i, ''), bet: String(b.bet || '').replace(/^\s*1h\s+/i, '') }) : null;
 const isParlay = b => /parlay/i.test(b.type || '') || /^\s*parlay/i.test(b.bet || '');
 function liveResult(b, g) {
+  if (!isParlay(b)) { const x = oneHalf(b); if (x) { const v = periodView(g, '1H'); return v ? liveResult(x, v) : null; } }
   if (isParlay(b)) {
     const legs = parlayLegs(b); if (!legs.length || legs.some(l => !l)) return null;
     const r = legs.map(l => liveResult(l, periodView(l.g !== undefined ? l.g : g, l.period)));
@@ -506,6 +509,7 @@ function scoreBox(b, g, stOverride) {
   box.append(ft); return box;
 }
 function standing(b, g) {
+  const x1 = oneHalf(b); if (x1) { const v = periodView(g, '1H'); return v ? standing(x1, v) : null; }
   if (!g || g.state === 'pre') return null;
   const line = parseFloat(b.line), type = (b.type || '').toLowerCase();
   const sl = slotOf(b, g), sideIsHome = sl === 'home', sideIsAway = sl === 'away';

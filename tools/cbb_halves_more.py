@@ -44,6 +44,15 @@ def book_lines(C, mk, b):
     return dict(fg=fg[0], u=u, sp=sp, sh=u[0] / fg[0])
 
 
+AGREE = {'68': 'DraftKings', '79': 'bet365', '71': 'BetRivers'}       # count toward how many books pass, never a bet or a trigger
+
+
+def passing(C, mk):
+    """Every book, his or not, whose own lines pass the moving cutoff (Aidan, Dec 23 2026). Backtest of the Discord plays: one book 149-109
+    (57.8%), two or more 110-54 (67.1%); tools/research/cbb_1h_best_indicator.py."""
+    return [n for b, n in {**C.BOOKS, **AGREE}.items() for L in [book_lines(C, mk or {}, b)] if L and L['sp'] is not None and L['sh'] - normal(L['sp']) >= OVER - 1e-9]
+
+
 def pick(C, k, mk):
     q = []
     for b, name in C.BOOKS.items():
@@ -60,7 +69,7 @@ def pick(C, k, mk):
     s = 1 if k == 'mv' else -1                                  # Unders want the higher line, Overs the lower one, then the better price
     p = max([x for x in q if x['ok']] or q, key=lambda x: (s * x['l'], -C.cost(x['od'])))
     if k == 'so': return p
-    p = p | dict(trig=[x['bk'] for x in q])                      # every book whose own lines pass
+    p = p | dict(trig=[x['bk'] for x in q], ps=passing(C, mk))                      # every book whose own lines pass
     import cbb_novig
     return cbb_novig.better(p, mk)
 
@@ -181,6 +190,8 @@ def test():
     track(C, S, gm({'69': bk(150, 71, 79, -3)}), tip - timedelta(minutes=9)); assert not S['mv']['games'] and (F['1']['l'], F['1']['cl'], F['1']['still'], F['1']['now']['l']) == (73, 71, 0, 71)
     track(C, S, gm(f, 'inprogress', **(half | dict(total_home_firsthalf_points=37))), tip + timedelta(hours=1)) ; assert F['1']['pts'] == 70 and F['1']['r'] == 'W' and F['1']['cl'] == 71 and S['fn']['rec']['w'] == 1
     S = {}; track(C, S, gm({'69': bk(150, 73, 77, -3, u=-140)}), tip - timedelta(hours=20)); assert not S['fn']['games']           # first pass counts only at a playable price
+    z = {'69': bk(150, 73, 77, -3), '68': bk(150, 73, 77, -3), '79': bk(150, 70, 80, -3)}; assert pick(C, 'mv', z)['ps'] == ['FanDuel', 'DraftKings'] and pick(C, 'mv', z)['trig'] == ['FanDuel']
+    assert pick(C, 'mv', {'68': bk(150, 73, 77, -3)}) is None                                                             # an outside book never starts a play
     print('cbb_halves_more: all checks passed')
 
 

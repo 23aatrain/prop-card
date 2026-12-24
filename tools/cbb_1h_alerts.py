@@ -55,12 +55,19 @@ def add_link(C, g, q):
     return 'https://23aatrain.github.io/prop-card/cbb-bets.html#add1h=' + '~'.join(urllib.parse.quote(x, safe='') for x in v)
 
 
+def books_line(q, games):
+    """How many books pass, what that did in the backtest, and the live paper record of plays like it."""
+    P = q.get('ps') or q['trig']; many = len(P) > 1; D = [x for x in (games or {}).values() if x.get('r') and x.get('ps') and (len(x['ps']) > 1) == many]; c = lambda r: sum(x['r'] == r for x in D)
+    return (f"Books passing: {', '.join(P)} ({len(P)}). " + ('Plays with 2+ books went 110-54 (67.1%)' if many else 'Plays with only one book went 149-109 (57.8%)')
+            + f" in the backtest, {c('W')}-{c('L')} live on paper.")
+
+
 def M_C():
     import cbb_halves as C
     return C
 
 
-def text(C, M, g, q, rec, kind='bet', now=None):
+def text(C, M, g, q, rec, kind='bet', now=None, games=None):
     n = lambda v: f'{v:g}'; od = f"{q['od']:+d}"; tip = g['t'].astimezone(C.ET).strftime('%I:%M %p').lstrip('0')
     f = floor_line(M, q); r = rec or {}; d = (g['t'].astimezone(C.ET).date() - now.astimezone(C.ET).date()).days if now else 0
     from cbb_bet_alerts import risk
@@ -78,7 +85,7 @@ def text(C, M, g, q, rec, kind='bet', now=None):
             f"Why: the first half is priced at {100 * q['sh']:.1f}% of the {n(q['fg'])} total. Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%."
             + ("\nMassachusetts team: Novig only." if q.get('ma') else '')
             + ("\nCheck that Novig has enough available at that price." if q['bk'] == 'Novig' else '')
-            + f"\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
+            + f"\n{books_line(q, games)}\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
 
 
 def run(C, S, games, now, hook=None):
@@ -97,7 +104,7 @@ def run(C, S, games, now, hook=None):
         if not q: continue
         kind = 'early' if not near else 'fan' if q['fan'] else 'bet'; log = {'early': S['early'], 'fan': S['fan'], 'bet': A}[kind]
         if i in log or (kind != 'bet' and not EXTRAS): continue
-        if post(hook, text(C, M, g, q, (S.get('mv') or {}).get('rec'), kind, now)): log[i] = dict(t=C.iso(g['t']), at=C.iso(now), l=q['l'], od=q['od'], bk=q['bk']); n += 1
+        if post(hook, text(C, M, g, q, (S.get('mv') or {}).get('rec'), kind, now, (S.get('mv') or {}).get('games'))): log[i] = dict(t=C.iso(g['t']), at=C.iso(now), l=q['l'], od=q['od'], bk=q['bk']); n += 1
     return n
 
 
@@ -127,6 +134,10 @@ def test():
     assert go(gm(ts), tip - timedelta(hours=3))[0] == 0 and go(gm(fa), tip - timedelta(hours=3))[0] == 0 and go(gm(fa))[0] == 0
     n, t, _ = go(gm(ts)); assert n == 1 and '**CBB bet' in t
     n, t, _ = go(gm({'4620': bk(150, 73, -3), '69': bk(150, 72, -3, -105), '75': bk(150, 71, -3), '49': bk(150, 73, -3, -150)})); assert 'Best now: theScore 73 (-110) · FanDuel 72 (-105).' in t, t   # below the cutoff or too expensive: left out
+    n, t, _ = go(gm({'4620': bk(150, 73, -3), '69': bk(150, 70, -3)}))
+    assert 'Books passing: theScore (1). Plays with only one book went 149-109' in t, t
+    n, t, _ = go(gm({'4620': bk(150, 73, -3), '68': bk(150, 73, -3)}), near, {'mv': {'games': {'a': dict(r='W', ps=['x', 'y']), 'b': dict(r='L', ps=['x']), 'c': dict(r='L')}}})
+    assert 'Books passing: theScore, DraftKings (2). Plays with 2+ books went 110-54 (67.1%) in the backtest, 1-0 live on paper.' in t and 'DraftKings 73' not in t, t
     print('cbb_1h_alerts: all checks passed')
 
 

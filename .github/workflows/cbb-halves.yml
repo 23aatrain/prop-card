@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }   # a run can wait hours for its turn: use the code as it is when it starts
       - name: Log prices and results
         env:
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK_CBB || secrets.DISCORD_WEBHOOK }}   # moving-cutoff 1H Unders when bettable (Dec 23 2026)

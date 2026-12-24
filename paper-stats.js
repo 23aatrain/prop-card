@@ -26,6 +26,7 @@ const sg = (v, d) => { const s = Math.abs(v).toFixed(d); return (+s === 0 ? '' :
 const cl = v => v > 0.0001 ? 'gd' : v < -0.0001 ? 'bd' : '';
 const day = t => new Date(t).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 const dd = d => new Date(d + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+const tm = t => /T\d/.test(String(t)) ? new Date(t).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET' : '';   // game time (Aidan, Dec 23 2026)
 const nw = () => ({ w: 0, l: 0, p: 0, u: 0, n: 0, c: 0, b: 0 });
 const add = (s, r, u) => { if (r === 'W') s.w++; else if (r === 'L') s.l++; else if (r === 'P') s.p++; else return s; s.u += u || 0; return s; };
 const addB = (s, b) => { add(s, b.r, b.u); if (b.r && b.clv != null) { s.n++; s.c += b.clv; if (b.beat ?? b.clv > 0) s.b++; } return s; };
@@ -52,7 +53,7 @@ window.paperStats = (bets, o = {}) => {
   }
   const L = B.filter(b => b.r || b.live || b.skip).slice(0, 200), hasC = L.some(b => b.close != null), hasV = L.some(b => b.clv != null), A = alt.filter(([k]) => L.some(b => b.alt?.[k]?.r));
   if (o.table !== false && L.length) h += `<p class="ps-h no-fold">Every pick</p><div class="ps-w"><table><thead><tr><th>Date</th><th>Game</th><th>Pick</th>${(o.cols || []).map(c => `<th class="n">${c[0]}</th>`).join('')}${hasC ? '<th class="n">Close</th>' : ''}<th class="n">${o.fin || 'Final'}</th><th>Result</th>${A.map(a => `<th>${a[2] || a[1]}</th>`).join('')}${hasV ? '<th class="n">CLV</th>' : ''}<th class="n">Units</th></tr></thead><tbody>${L.map(b =>
-    `<tr><td>${dd(day(b.t))}</td><td>${b.game}</td><td>${b.pick}</td>${(o.cols || []).map(c => `<td class="n">${c[1](b) ?? '\u2013'}</td>`).join('')}${hasC ? `<td class="n">${b.close ?? '\u2013'}</td>` : ''}<td class="n">${b.fin ?? '\u2013'}</td><td>${b.r ? word(b.r) : `<span class="mt">${b.skip || 'open'}</span>`}</td>${A.map(a => `<td>${word(b.alt?.[a[0]]?.r)}</td>`).join('')}${hasV ? `<td class="n">${b.clv == null ? '\u2013' : sg(b.clv, b.clv % 1 && (b.clv * 10) % 1 ? 2 : 1)}</td>` : ''}<td class="n">${b.r ? sg(b.u || 0, 2) : ''}</td></tr>`).join('')}</tbody></table></div>`;
+    `<tr><td>${dd(day(b.t))}${tm(b.t) ? `<br><span class="mt">${tm(b.t)}</span>` : ''}</td><td>${b.game}</td><td>${b.pick}</td>${(o.cols || []).map(c => `<td class="n">${c[1](b) ?? '\u2013'}</td>`).join('')}${hasC ? `<td class="n">${b.close ?? '\u2013'}</td>` : ''}<td class="n">${b.fin ?? '\u2013'}</td><td>${b.r ? word(b.r) : `<span class="mt">${b.skip || 'open'}</span>`}</td>${A.map(a => `<td>${word(b.alt?.[a[0]]?.r)}</td>`).join('')}${hasV ? `<td class="n">${b.clv == null ? '\u2013' : sg(b.clv, b.clv % 1 && (b.clv * 10) % 1 ? 2 : 1)}</td>` : ''}<td class="n">${b.r ? sg(b.u || 0, 2) : ''}</td></tr>`).join('')}</tbody></table></div>`;
   return h + '</div>';
 };
 // Result of a line: d = points past it in the pick's favour; odds default to -110. Sized to win one unit: win +1, loss minus the risk.

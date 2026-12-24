@@ -7,7 +7,10 @@ point worse, 486-364 (57.2%) at the close.
 
 Every pick is logged once at the opener. Graded three ways: at the first number at one of his books within a point of the opener, seen after
 the pick was logged ('got'; no grade if there never was one), at the opener, and at the close. 1 unit each.
-usage: python3 tools/wcbb/track.py run <paper.json> wcbb-data/model.json  |  --test"""
+Spreads (Aidan, Dec 23 2026): the same log for the WCBB spread model (tools/wcbb/spreads.py), kept under "spreads" in the same file. Pick = the
+opening spread is under 20 and expected to move 0.75+ points; 'ag' marks picks the points-margin ratings also back by 3+. Playable only at the
+opener's number or better, -115 or better.
+usage: python3 tools/wcbb/track.py run <paper.json> wcbb-data/model.json wcbb-data/spreads.json  |  --test"""
 import json, os, sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -19,6 +22,8 @@ L = 'womens-college-basketball'
 OD = f'https://sports.core.api.espn.com/v2/sports/basketball/leagues/{L}/events/{{0}}/competitions/{{0}}/odds'
 SUM = f'https://site.api.espn.com/apis/site/v2/sports/basketball/{L}/scoreboard?dates={{}}&groups=50&limit=400'
 MINE = ('FanDuel', 'BetMGM', 'Caesars', 'Fanatics', 'Novig')
+SC = json.load(open(os.path.join(HERE, 'spread_coef.json'))); SP_EDGE, SP_AGREE, SP_CAP, SP_MAXP = .75, 3.0, 20, -115
+MASS = {'Boston College', 'Boston University', 'Harvard', 'Holy Cross', 'Massachusetts', 'UMass', 'UMass Lowell', 'Merrimack', 'Northeastern', 'Stonehill'}   # Novig only
 P = lambda s: datetime.fromisoformat(s.replace('Z', '+00:00'))
 
 
@@ -44,6 +49,17 @@ def espn_total(j):
     if not it: return None
     o = next((i for i in it if (i.get('provider') or {}).get('name') == 'DraftKings'), it[0])
     return dict(open=am(o, 'open', 'total'), close=am(o, 'close', 'total'), now=num(o.get('overUnder')), bk=(o.get('provider') or {}).get('name', ''))
+
+
+def home_spread(j):
+    """{'open','close','now','bk'}: the home side's spread, DraftKings first"""
+    it = [i for i in (j or {}).get('items') or [] if 'live' not in ((i.get('provider') or {}).get('name') or '').lower()]
+    if not it: return None
+    o = next((i for i in it if (i.get('provider') or {}).get('name') == 'DraftKings'), it[0]); h = o.get('homeTeamOdds') or {}
+    def g(k):
+        v = ((h.get(k) or {}).get('pointSpread') or {}); v = v.get('american') if isinstance(v, dict) else v
+        return 0. if str(v).upper() in ('EVEN', 'PK', 'PICK') else num(v)
+    return dict(open=g('open'), close=g('close'), now=num(o.get('spread')), bk=(o.get('provider') or {}).get('name', ''))
 
 
 def payout(od): return od / 100 if od > 0 else 100 / -od
@@ -98,12 +114,50 @@ def step(S, D, now, lines, offers, finals):
     return S
 
 
+def sp_predict(f, opn):
+    """points the home side should gain by the close, from home opening spread `opn` (tools/spreads/model.py predict)"""
+    v = lambda k: -opn if k == 'open' else f['p_' + k] + opn if 'p_' + k in f else f[k]
+    return SC['intercept'] + sum(c * (v(k) - mu) / sd for k, c, mu, sd in zip(SC['features'], SC['coef'], SC['mu'], SC['sd']))
+
+
+def sp_step(S, D, now, lines, offers, margins):
+    """one pass over spreads. lines: {id: home_spread}, offers: {id: [{'bk','sd': 'h'|'a','l','od'}]}, margins: {id: home minus away points}. Lines are the picked side's."""
+    K = S.setdefault('picks', {}); up = {g['id']: g for g in D.get('games') or []}; n = dict(ready=0, lined=0, wait=0)
+    for i, g in up.items():
+        if P(g['t']) <= now or not g['ok']: continue
+        o = lines.get(i); n['ready'] += 1
+        if not o or o['open'] is None: continue
+        n['lined'] += 1
+        if i in K or abs(o['open']) >= SP_CAP: continue
+        if not g['fresh']: n['wait'] += 1; continue
+        e = sp_predict(g['f'], o['open'])
+        if abs(e) < SP_EDGE: continue
+        s = 1 if e > 0 else -1; r = s * (g['f']['p_pts'] + o['open'])
+        K[i] = dict(id=i, t=g['t'], h=g['h'], a=g['a'], hn=g['hn'], an=g['an'], neu=g['neu'], s='h' if s > 0 else 'a', op=s * o['open'], e=round(abs(e), 2), rt=round(r, 1), ag=r >= SP_AGREE, at=now.isoformat(timespec='seconds'))
+    gr = lambda p, l, m: (lambda d: 'W' if d > 0 else 'L' if d < 0 else 'P')((m if p['s'] == 'h' else -m) + l)
+    for i, p in K.items():
+        if 'r_op' in p: continue
+        s = 1 if p['s'] == 'h' else -1; o = lines.get(i) or {}
+        if P(p['t']) > now:
+            if i in up: p['t'] = up[i]['t']
+            if o.get('now') is not None: p['last'] = s * o['now']
+            X = [x for x in offers.get(i) or [] if x['sd'] == p['s'] and x['l'] >= p['op'] and cost(x['od']) <= cost(SP_MAXP) + 1e-9 and (x['bk'] == 'Novig' or not {p['hn'], p['an']} & MASS)]
+            b = min(X, key=lambda x: cost(x['od']) - x['l'] * .03) if X else None; p['now'] = b
+            if b and 'got' not in p: p['got'] = b
+        elif i in margins:
+            m = margins[i]; c = s * o['close'] if o.get('close') is not None else p.get('last'); p['fin'] = m if s > 0 else -m; p['r_op'] = gr(p, p['op'], m); p.pop('now', None)
+            if c is not None: p['cl'] = c; p['r_cl'] = gr(p, c, m); p['clv'] = round(p['op'] - c, 1)
+            if p.get('got'): p['r'] = gr(p, p['got']['l'], m); p['u'] = units(p['r'], p['got']['od'])
+        elif now - P(p['t']) > timedelta(days=4): p['r_op'] = 'V'
+    S.update(updated=now.isoformat(timespec='seconds'), model=D.get('built'), n=n); return S
+
+
 def load_offers(D, now, err):
     """prices at his books: Action Network (FanDuel, BetMGM, Caesars, Fanatics) and Novig, through the Arb Finder's readers"""
     import arb_scan as A
     A.LEAGUES['ncaaw'] = ('NCAAWB', ''); A.LABEL['ncaaw'] = 'WCBB'; A.DAYS = 4
     G, e = A.load_an('ncaaw', now); err += e
-    if not G: err.append('sportsbook prices'); return {}
+    if not G: err.append('sportsbook prices'); return {}, {}
     for code in ('NCAAWB', 'NCAAW', 'WNCAAB', 'NCAAWBB'):
         A.LEAGUES['ncaaw'] = (code, '')
         try: ev = A.novig_list('ncaaw')
@@ -115,41 +169,46 @@ def load_offers(D, now, err):
                 except Exception as x: print('novig', gid, x)
             break
     else: print('no Novig WCBB list found')
-    out = {}
+    out, sps = {}, {}
     for g in D.get('games') or []:
         if P(g['t']) <= now: continue
         for q in G.values():
             if abs((q['st'] - P(g['t'])).total_seconds()) > 6 * 3600: continue
             if {NAMES.get(q['ta'].get('location')), NAMES.get(q['tb'].get('location'))} == {g['h'], g['a']}:
                 out[g['id']] = [dict(bk=o['bk'], sd='over' if o['sd'] == 'a' else 'under', l=o['ln'], od=o['am'] if 'am' in o else round(100 * (1 - o['c']) / o['c']) if o['c'] < .5 else round(-100 * o['c'] / (1 - o['c']))) for o in q['offers'] if o['mk'] == 'tot' and o['bk'] in MINE]
+                hs = 'a' if NAMES.get(q['ta'].get('location')) == g['h'] else 'b'
+                sps[g['id']] = [dict(bk=o['bk'], sd='h' if o['sd'] == hs else 'a', l=o['ln'], od=o['am'] if 'am' in o else round(100 * (1 - o['c']) / o['c']) if o['c'] < .5 else round(-100 * o['c'] / (1 - o['c']))) for o in q['offers'] if o['mk'] == 'sp' and o['bk'] in MINE]
                 break
     print('books:', len(G), 'games on the board,', len(out), 'matched,', sum(bool(v) for v in out.values()), 'with totals')
     if len(G) >= 10 and len(out) < .5 * min(len(G), sum(P(g['t']) > now for g in D['games'])): err.append('some sportsbook prices')
-    return out
+    return out, sps
 
 
-def run(path, model):
+def run(path, model, spreads=None):
     from arb_scan import get
     S, D, now, err = json.load(open(path)), json.load(open(model)), datetime.now(timezone.utc), []
-    K = S.get('picks') or {}; pend = [p for p in K.values() if 'r_op' not in p]
-    ids = {g['id'] for g in D['games'] if P(g['t']) > now and g['ok']} | {p['id'] for p in pend}
+    try: DS = json.load(open(spreads))
+    except Exception as e: print('no spread inputs', e); DS = {}
+    Q = S.setdefault('spreads', {}); K = S.get('picks') or {}; spend = [p for p in (Q.get('picks') or {}).values() if 'r_op' not in p]; pend = [p for p in K.values() if 'r_op' not in p]
+    ids = {g['id'] for g in D['games'] if P(g['t']) > now and g['ok']} | {p['id'] for p in pend + spend} | {g['id'] for g in DS.get('games') or [] if P(g['t']) > now and g['ok']}
     def one(i):
-        try: return i, espn_total(get(OD.format(i)))
-        except Exception as e: return i, None if getattr(e, 'code', 0) in (400, 404) else 'ERR'
+        try: j = get(OD.format(i)); return i, (espn_total(j), home_spread(j))
+        except Exception as e: return i, (None, None) if getattr(e, 'code', 0) in (400, 404) else 'ERR'
     with ThreadPoolExecutor(12) as ex: R = dict(ex.map(one, sorted(ids)))
     if any(v == 'ERR' for v in R.values()): err.append('some opening lines')
-    lines = {i: v for i, v in R.items() if v and v != 'ERR'}
-    try: offers = load_offers(D, now, err)
-    except Exception as e: print('offers failed', repr(e)); offers = {}; err.append('sportsbook prices')
-    finals = {}
-    for d in sorted({(P(p['t']) - timedelta(hours=5)).strftime('%Y%m%d') for p in pend if P(p['t']) <= now}):
+    lines, slines = ({i: v[k] for i, v in R.items() if v != 'ERR' and v[k]} for k in (0, 1))
+    try: offers, sps = load_offers(D, now, err)
+    except Exception as e: print('offers failed', repr(e)); offers, sps = {}, {}; err.append('sportsbook prices')
+    finals, margins = {}, {}
+    for d in sorted({(P(p['t']) - timedelta(hours=5)).strftime('%Y%m%d') for p in pend + spend if P(p['t']) <= now}):
         try:
             for e in get(SUM.format(d)).get('events') or []:
                 t = e['status']['type']
-                if t.get('completed') and str(t.get('name')).startswith('STATUS_FINAL'): finals[str(e['id'])] = sum(int(c['score']) for c in e['competitions'][0]['competitors'])
+                if t.get('completed') and str(t.get('name')).startswith('STATUS_FINAL'): 
+                    T = {c['homeAway']: int(c['score']) for c in e['competitions'][0]['competitors']}; finals[str(e['id'])] = sum(T.values()); margins[str(e['id'])] = T['home'] - T['away']
         except Exception as x: print('scores failed', d, x); err.append('scores')
-    step(S, D, now, lines, offers, finals); S['err'] = sorted(set(err)); json.dump(S, open(path, 'w'), separators=(',', ':'))
-    print('lines', len(lines), '| picks', len(S['picks']), '| open', sum('r_op' not in p for p in S['picks'].values()), '|', S['n'], S['rec'], S['err'])
+    step(S, D, now, lines, offers, finals); sp_step(Q, DS, now, slines, sps, margins); S['err'] = sorted(set(err)); json.dump(S, open(path, 'w'), separators=(',', ':'))
+    print('lines', len(lines), '| picks', len(S['picks']), '| open', sum('r_op' not in p for p in S['picks'].values()), '|', S['n'], S['rec'], S['err'], '| spreads', len(Q['picks']), Q['n'])
 
 
 def test():
@@ -167,8 +226,16 @@ def test():
     a, b = K['1'], K['2']; assert (a['r'], a['r_op'], a['r_cl'], a['clv']) == ('W', 'W', 'L', 2.5) and (b['r'], b['r_op'], b['cl'], b['clv']) == ('W', 'L', 130., 0.), (a, b)
     assert S['rec']['got']['w'] == 2 and S['rec']['op'] == dict(w=1, l=1, p=0, u=-.1), S['rec']
     n = len(K); step(S, D, now + timedelta(hours=17), lines, {}, {'1': 999}); assert len(K) == n and K['1']['fin'] == 131                        # never regraded, nothing logged after tip
+    fz = {k: 0. for k in SC['features'] if k != 'open' and k not in ('mk3', 'luck', 'pts', 'fast')}; g = lambda i, r, **k: dict(dict(id=i, t=t, h='1', a='2', hn='H', an='A', neu=False, ok=True, fresh=True, f=dict(fz, p_mk3=r, p_luck=r, p_pts=r, p_fast=r)), **k)
+    D = dict(built='x', games=[g('1', 14.), g('2', -14.), g('3', 3.), g('4', 60.), g('5', 14., an='Harvard')]); ln = lambda o, n, c=None: dict(open=o, now=n, close=c); L = {i: ln(-3., -3.) for i in '1235'} | {'4': ln(-24., -24.)}
+    of = lambda l, od, bk='FanDuel': [dict(bk=bk, sd='h', l=l, od=od), dict(bk=bk, sd='a', l=-l, od=od)]
+    S = sp_step({}, D, now, L, {'1': of(-3.5, -110) + of(-3., -120), '2': of(-3., -110), '5': of(-3., -110) + of(-3., -112, 'Novig')}, {}); K = S['picks']
+    assert set(K) == {'1', '2', '5'} and (K['1']['s'], K['1']['op'], K['2']['s'], K['2']['op']) == ('h', -3., 'a', 3.) and K['1']['ag'], K
+    assert 'got' not in K['1'] and K['2']['got']['l'] == 3. and K['5']['got']['bk'] == 'Novig', K
+    sp_step(S, D, now + timedelta(hours=16), {'1': ln(-3., -5., -5.), '2': ln(-3., -5., -5.)}, {}, {'1': 4, '2': 4})
+    a, b = K['1'], K['2']; assert (a['r_op'], a['r_cl'], a['clv'], a['fin']) == ('W', 'L', 2., 4) and (b['r'], b['r_cl'], b['clv'], b['cl'], b['fin']) == ('L', 'W', -2., 5., -4), (a, b)
     print('tracker self-check passed')
 
 
 if __name__ == '__main__':
-    test() if sys.argv[1] == '--test' else run(*sys.argv[2:4])
+    test() if sys.argv[1] == '--test' else run(*sys.argv[2:5])

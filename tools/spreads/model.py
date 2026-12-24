@@ -65,12 +65,16 @@ def predict(C, m, opn):
     return C['intercept'] + sum(c * (x - mu) / sd for c, x, mu, sd in zip(C['coef'], vec(m, opn, C['features']), C['mu'], C['sd']))
 
 
-def build(dd, gp):
+ENDS = {}   # season -> ratings at its end, filled by build()
+
+
+def build(dd, gp, prior=None):
+    """prior: ratings at the end of the season before the first one in the data (women's runs carry only two seasons)"""
     load = lambda n: json.load(gzip.open(os.path.join(dd, n + '.json.gz'), 'rt'))
     J = json.load(open(gp))['games']; A = {a['id']: a for a in load('an_games')}; E = {g['id']: g for g in load('espn_games')}
     try: U = load('upcoming')
     except Exception: U = []
-    rows, up, prev = [], [], {}
+    rows, up, prev = [], [], prior or {}
     for se in sorted({g['season'] for g in J}):
         G = [g for g in J if g['season'] == se]; last = se == max(g['season'] for g in J)
         ids = {E[g['id']][s]['id'] for g in G for s in ('home', 'away')}
@@ -123,7 +127,7 @@ def build(dd, gp):
                 hid, aid = u['home']['id'], u['away']['id']; r = feats(R, n, log, ix, hid, aid, u['neutral'], u['day']); r.update(moves(hid, aid))
                 up.append(dict(date=u['day'], start=u['utc'], home=u['home']['name'], away=u['away']['name'], neutral=u['neutral'],
                                ok=bool(u['day'][5:7] != '11' and r['gp'] >= MIN_GP), v2={k: round(float(x), 4) for k, x in r.items()}))
-        prev = {k: {t: float(R[k][i] - np.median(R[k][:n])) for t, i in ix.items()} for k in RATE}
+        prev = {k: {t: float(R[k][i] - np.median(R[k][:n])) for t, i in ix.items()} for k in RATE}; ENDS[se] = prev
     return rows, up
 
 

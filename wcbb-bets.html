@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WCBB Potential Bets</title>
-<!-- Women's college basketball totals, paper test (Aidan, Dec 17 2026). Data: paper.json on the wcbb-paper-data branch, written every half hour
+<!-- Women's college basketball totals and spreads (added Dec 23 2026), paper test (Aidan, Dec 17 2026). Data: paper.json on the wcbb-paper-data branch, written every half hour
      by .github/workflows/wcbb-paper.yml (tools/wcbb/track.py). Units only. -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="wcbb.css">
@@ -11,19 +11,29 @@
 </head><body><script src="site-nav.js"></script><script src="paper-stats.js"></script>
 <header class="band" style="padding-bottom:6px"><div class="wrap">
 <div class="eyebrow">Women's college basketball · paper test</div><h1>WCBB Potential Bets</h1>
-<p class="no-fold">Over/unders where the model is 2+ points off the opening total. <b>Paper only: these aren't bets yet.</b></p>
+<p class="no-fold">Over/unders where the model is 2+ points off the opening total, and spreads it expects to move. <b>Paper only: these aren't bets yet.</b></p>
 <p class="mut no-fold" id="st">Loading…</p></div></header>
 <section class="band" style="padding-top:0"><div class="wrap">
-<h2>Open picks</h2><div class="games" id="open"></div>
-<h2 style="margin-top:28px">Record</h2><div id="rec"></div>
+<h2>Totals: open picks</h2><div class="games" id="open"></div>
+<h2 style="margin-top:28px">Totals: record</h2><div id="rec"></div>
 <p class="mut no-fold">Each pick is sized to win 1 unit. Break-even at −110 is 52.4%. Review after about 100 graded picks.</p>
-<h2 style="margin-top:28px">How it works</h2>
+<h2 style="margin-top:36px">Spreads: open picks</h2>
+<p class="mut no-fold">Openers under 20 points that the spread model expects to move 0.75+ points toward the pick.</p><div class="games" id="sopen"></div>
+<h2 style="margin-top:28px">Spreads: record</h2><div id="srec"></div>
+<h3>How the spread model works</h3>
+<ul><li><b>The pick.</b> It's the men's spread model v3 refit on women's games. Ratings from past closing lines and final margins, shooting luck, rest and how each team's openers have moved predict where the opener is headed.</li>
+<li><b>Ratings agree.</b> The points-margin ratings also have the pick 3+ points better than the opener. These did best in the backtest.</li>
+<li><b>Your number.</b> The first price at FanDuel, BetMGM, Caesars, Fanatics or Novig at the opener's number or better, −115 or better. Massachusetts teams count at Novig only.</li></ul>
+<h3>Spread backtest</h3><div class="scroll" style="max-height:none;width:fit-content;max-width:100%"><table class="bt"><thead><tr><th>Picks</th><th class="r">At the opener</th><th class="r">At the close</th></tr></thead><tbody>
+<tr><td>All</td><td class="r">85-55 (60.7%)</td><td class="r">76-64 (54.3%)</td></tr><tr><td>Ratings agree</td><td class="r">38-18 (67.9%)</td><td class="r">36-20 (64.3%)</td></tr></tbody></table></div>
+<p class="mut no-fold" style="margin-top:10px">2024-25 to Dec 16, 2026, with each season tested on a model that never saw it. It's a small sample and several cutoffs were compared, so expect less.</p>
+<h2 style="margin-top:36px">How the totals model works</h2>
 <ul><li><b>The pick.</b> Pace, efficiency, 3-point and free-throw style, shooting luck, rest and recent totals predict where the opening total is off. It's the men's CBB totals model, refit on women's games.</li>
 <li><b>When it counts.</b> From early December, once both teams have played 8+ games and last night's results are in the model.</li>
 <li><b>Opener and close.</b> DraftKings' numbers from ESPN's free feed.</li>
 <li><b>Your books.</b> The first number seen at FanDuel, BetMGM, Caesars, Fanatics or Novig that's within a point of the opener, at −120 or better. If none shows up, that pick only counts in the opener and close records.</li>
 <li><b>Massachusetts teams.</b> Marked "Novig only".</li></ul>
-<h3>Backtest</h3><div class="scroll" style="max-height:none;width:fit-content;max-width:100%"><table class="bt"><thead><tr><th>Picks graded at</th><th class="r">W-L</th><th class="r">Won</th></tr></thead><tbody>
+<h3>Totals backtest</h3><div class="scroll" style="max-height:none;width:fit-content;max-width:100%"><table class="bt"><thead><tr><th>Picks graded at</th><th class="r">W-L</th><th class="r">Won</th></tr></thead><tbody>
 <tr><td>The opener</td><td class="r">506-344</td><td class="r">59.5%</td></tr><tr><td>A point worse than the opener</td><td class="r">489-361</td><td class="r">57.5%</td></tr><tr><td>The close</td><td class="r">486-364</td><td class="r">57.2%</td></tr></tbody></table></div>
 <p class="mut no-fold" style="margin-top:10px">2024-25 to Dec 16, 2026, each season predicted from earlier seasons only. Expect less going forward: this was the best of several ideas tested.</p>
 </div></section>
@@ -32,14 +42,26 @@ const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({
 const U='https://raw.githubusercontent.com/23aatrain/prop-card/wcbb-paper-data/paper.json?t=';
 const MA=['Boston College','Boston University','Harvard','Holy Cross','Massachusetts','UMass','UMass Lowell','Merrimack','Northeastern','Stonehill'];
 const f=x=>x==null?'–':(+x).toFixed(1),od=o=>o==null?'':(o>0?'+':'−')+Math.abs(o),ou=s=>s==='over'?'Over':'Under';
-const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const when=t=>new Date(t).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})+' ET';
 let LG={};const lg=t=>LG[t]?`<img class="lg" src="${E(LG[t])}" alt="" loading="lazy">`:'',nov=p=>MA.includes(p.hn)||MA.includes(p.an);
 function card(p){const g=p.got,n=p.now,live=new Date(p.t)<=new Date(),lim=p.s==='over'?p.op+1:p.op-1;
  return `<div class="pk"><div class="hd"><span>${lg(p.a)}${E(p.an)} ${p.neu?'vs':'@'} ${lg(p.h)}${E(p.hn)}</span></div><div class="row">${live?'Started '+when(p.t):when(p.t)}${nov(p)?' · <b>Novig only</b>':''}</div>
  <div class="bet">${ou(p.s)} ${f(g?g.l:p.op)} <small>${g?`${od(g.od)} at ${E(g.bk)}`:'opener'}</small></div>
  <div class="row">Opened <b>${f(p.op)}</b> · Model <b>${f(p.m)}</b> · ${f(p.e)} points off</div>
  <div class="row">Counts at <b>${f(lim)}</b> or ${p.s==='over'?'lower':'higher'}${live?'':n?` · Best now: <b>${f(n.l)}</b> ${od(n.od)} at ${E(n.bk)}`:' · No playable number at your books right now'}</div></div>`}
-function draw(S){const P=Object.values(S.picks||{}),O=P.filter(p=>!p.r_op).sort((a,b)=>a.t<b.t?-1:1),R=S.rec||{},n=S.n||{};
+const L=v=>v==null?'–':+v===0?'PK':(v>0?'+':'−')+Math.abs(v),sd=p=>p.s==='h'?p.hn:p.an;
+function scard(p){const g=p.got,n=p.now,live=new Date(p.t)<=new Date();
+ return `<div class="pk"><div class="hd"><span>${lg(p.a)}${E(p.an)} ${p.neu?'vs':'@'} ${lg(p.h)}${E(p.hn)}</span></div><div class="row">${live?'Started '+when(p.t):when(p.t)}${nov(p)?' · <b>Novig only</b>':''}</div>
+ <div class="bet">${E(sd(p))} ${L(g?g.l:p.op)} <small>${g?`${od(g.od)} at ${E(g.bk)}`:'opener'}</small></div>
+ <div class="row">Opened <b>${L(p.op)}</b> · Expected to move <b>${f(p.e)}</b> points${p.ag?' · <b>Ratings agree</b>':''}</div>
+ <div class="row">Counts at <b>${L(p.op)}</b> or better${live?'':n?` · Best now: <b>${L(n.l)}</b> ${od(n.od)} at ${E(n.bk)}`:' · No playable number at your books right now'}</div></div>`}
+function drawS(Q){const P=Object.values(Q.picks||{}),O=P.filter(p=>!p.r_op).sort((a,b)=>a.t<b.t?-1:1),alt=r=>r&&r!=='V'?{r,u:r==='W'?1:r==='L'?-1.1:0}:null;
+ $('sopen').innerHTML=O.map(scard).join('')||'<p class="mut no-fold">No open picks.</p>';
+ $('srec').innerHTML=paperStats(P.map(p=>{const dn=p.r_op&&p.r_op!=='V';return{t:p.t,r:p.r||'',u:p.u,clv:dn&&p.got&&p.cl!=null?p.got.l-p.cl:null,alt:{cl:alt(p.r_cl),op:alt(p.r_op)},g:[p.ag?'ag':'no',p.op<0?'fav':'dog'],live:new Date(p.t)<=new Date(),skip:p.r_op==='V'?'Void':dn&&!p.r?'No number':'',
+  game:`${E(p.an)} ${p.neu?'vs':'@'} ${E(p.hn)}`,pick:`<b>${E(sd(p))} ${L(p.got?p.got.l:p.op)}</b> <span class="mut">${p.got?`${od(p.got.od)} ${E(p.got.bk)}`:'opener'}</span>`,close:p.cl==null?null:L(p.cl),fin:p.fin==null?null:p.fin>0?'Won by '+p.fin:'Lost by '+-p.fin,e:p.e,op:p.op,ag:p.ag}}),
+  {main:'At your books',alt:[['cl','Vs the close','Vs close'],['op','At the opener','At opener']],groups:[['ag','Ratings agree'],['no','Other picks'],['fav','Favorites'],['dog','Underdogs']],fin:'Margin',cols:[['Expected move',b=>f(b.e)],['Opener',b=>L(b.op)],['Ratings agree',b=>b.ag?'Yes':'No']]});
+}
+function draw(S){drawS(S.spreads||{});const P=Object.values(S.picks||{}),O=P.filter(p=>!p.r_op).sort((a,b)=>a.t<b.t?-1:1),R=S.rec||{},n=S.n||{};
  const old=S.model&&(Date.now()-new Date(S.model))/36e5>30;
  $('st').innerHTML=S.updated?`Updated ${E(when(S.updated))}. ${n.lined||0} upcoming games have an opening total${n.wait?`; ${n.wait} of them wait until each team's earlier game is final`:''}.${S.err?.length?` <b class="down">Couldn't read: ${E(S.err.join(', '))}.</b>`:''}${old?' <b class="down">The model is over a day old.</b>':''}`:'The first check hasn’t run yet.';
  $('open').innerHTML=O.map(card).join('')||'<p class="mut no-fold">No open picks. They appear when an opening total is 2+ points off the model.</p>';

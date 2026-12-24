@@ -1,5 +1,5 @@
 // CBB spread trackers on Potential bets, paper only (Aidan, Dec 23 2026: "add the v2 with 4+ ... track it in potential bets like you do for the
-// others? Send picks in discord. Setup other spread trackers"). Four rules compared up top, then open picks, then each rule's own stats.
+// others? Send picks in discord. Setup other spread trackers"). The rules compared up top, then open picks, then each rule's own stats.
 // Logged and graded: cbb-data/paper_spreads.json (tools/spreads/paper.py). New picks show within minutes from the alert job's state
 // (cbb-alerts-data/state.json "spread_v2", written by spread_v2_watch in tools/cbb_bet_alerts.py). Future edges lists the aat picks (AAtrain's model).
 (() => {
@@ -25,12 +25,7 @@ const RULES = [
  { k: 'aat', name: 'AAtrain’s model', tag: 'Discord + Future edges', bt: '60.6%', bn: '149-97', dk: s => s.split?.v3m3,
    sum: 'Team ratings are 3+ points off the opener and v3 expects the line to move 1+ point the same way, spread under 20',
    about: 'Two models that have to agree. The team ratings (TeamRankings and Torvik, plus AAtrain’s own ratings from January) say the opener is wrong. v3 says the market is about to correct it. The team ratings’ old lines weren’t saved, so the backtest uses similar ratings as a stand-in. Several cutoffs were compared before picking 3+, so expect less than 60.6%.' },
- { k: 'v3', name: 'All v3 picks', bt: '59.0%', bn: '621-432', dk: s => s.split?.['v3_1.0'],
-   sum: 'v3 expects the opening spread to move 1+ point toward this side, spread under 20',
-   about: 'v3 predicts how far the opening spread will move, from each team’s recent closing lines, which teams’ and conferences’ openers keep moving the same way, results with shooting luck taken out, recent form, rest and home court. December on, both teams 8+ games. The blind backtest went 551-494 (52.7%) against the close, so the edge is mostly in getting the early number. On November 2026, which it never saw, it went 90-74.' },
- { k: 'v2', name: 'Old v2 picks', bt: '58.7%', bn: '491-345', dk: s => s, dis: true,
-   sum: 'The version before v3, any spread size',
-   about: 'Kept so v3 has something to beat. It uses the same idea without the opener history, and it isn’t limited to spreads under 20.' },
+ // the v3 and v2 lists were taken off the page (Aidan, Dec 23 2026); paper_spreads.json still grades them in the background
  { k: 'cur4', name: 'Team ratings alone 4+', bt: '57.4%', bn: '143-106', dk: s => s.split?.cur4,
    sum: 'The team ratings alone, 4+ points off the opener, spread under 20',
    about: 'The rule Future edges used until Dec 23 2026 (its opener half), tracked for comparison. It isn’t your bet record: that’s on the CBB bet card and Bet history.' }];
@@ -54,7 +49,7 @@ async function draw() {
   const card = v => { const b = v[0], q = v.find(x => x.rule === 'aat' || x.rule === 'v3') || v.find(x => x.rule === 'v2'), nums = [...new Set(v.map(x => `${L(x.line)} ${od(x.odds)} ${x.book}`))];
     return `<div class="sv-c${b.rule === 'aat' ? ' top1' : ''}"><div class="sv-d">${tm(b.start)} ET</div><div class="sv-m">${game(b)}</div><div><b>${e(b.side)} ${L(b.line)} ${od(b.odds)}</b> <span class="mut">${e(b.book)}</span></div>`
       + `<div class="sv-i">Opener ${L(b.open_line)}${q ? `, ${q.rule === 'v2' ? 'v2' : 'v3'} expects ${L(q.model_line)}` : ''}${b.cur_line == null ? '' : `, team ratings ${L(b.cur_line)}`}.${nums.length > 1 ? ' Some trackers logged it at a different price.' : ''}</div><div class="sv-t">${v.map(x => `<span class="${x.rule === 'aat' ? 'b4' : ''}">${RULES[ORDER[x.rule]].name}</span>`).join('')}</div></div>`; };
-  el.innerHTML = head + '<p class="mut no-fold">Four paper rules on opening spreads. A pick is tracked once one of your books or Novig has the opener’s number or better at a price better than −115, sized to win 1 unit. One game can be in several trackers, so don’t add the records together.</p>'
+  el.innerHTML = head + '<p class="mut no-fold">Two paper rules on opening spreads. A pick is tracked once one of your books or Novig has the opener’s number or better at a price better than −115, sized to win 1 unit. One game can be in both trackers, so don’t add the records together.</p>'
     + '<div class="sv-r">' + RULES.map(R => { const A = B.filter(b => b.rule === R.k), n = c => A.filter(b => b.result === c).length, w = n('W'), l = n('L'), u = A.reduce((s, b) => s + (b.result ? b.units || 0 : 0), 0), o = A.filter(b => !b.result).length, d = R.dk(K)?.at_open;
       return `<div class="sv-c${R.k === 'aat' ? ' top1' : ''}"><div class="sv-n"><span>${R.name}</span>${R.tag ? `<small>${R.tag}</small>` : ''}</div><div class="sv-w">${R.sum}</div><div class="sv-g"><div><b>${R.bt}</b><span>Backtest<br>${R.bn}</span></div><div><b>${d ? `${d.w}-${d.l}` : '–'}</b><span>All openers<br>since Dec 1</span></div><div><b class="${u > 0 ? 'pos' : u < 0 ? 'neg' : ''}">${w}-${l}${n('P') ? '-' + n('P') : ''}</b><span>Live paper<br>${w + l ? `${u < 0 ? '−' : '+'}${Math.abs(u).toFixed(1)}u` : 'No results yet'}${o ? `, ${o} open` : ''}</span></div></div></div>`; }).join('') + '</div>'
     + '<p class="sv-h">Open picks</p>' + (open.length ? `<div class="sv-p">${open.map(card).join('')}</div>` : '<p class="mut no-fold">No open picks at a bettable number right now.</p>')

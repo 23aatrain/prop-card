@@ -32,7 +32,7 @@ jobs:
           heads=$(git ls-remote --heads origin wcbb-paper-data)
           if [ -n "$heads" ]; then git fetch -q --depth 1 origin wcbb-paper-data; git show FETCH_HEAD:paper.json > /tmp/paper.json; else echo '{}' > /tmp/paper.json; fi
           python3 tools/wcbb/track.py --test
-          python3 tools/wcbb/track.py run /tmp/paper.json wcbb-data/model.json
+          python3 tools/wcbb/track.py run /tmp/paper.json wcbb-data/model.json wcbb-data/spreads.json
           python3 -c "import json;json.load(open('/tmp/paper.json'))"
           rm -rf /tmp/pub && mkdir /tmp/pub && cd /tmp/pub && git init -q -b wcbb-paper-data && cp /tmp/paper.json . && git add paper.json
           git -c user.name="wcbb-paper-bot" -c user.email="actions@users.noreply.github.com" commit -qm "WCBB paper totals $(date -u +%FT%TZ)"

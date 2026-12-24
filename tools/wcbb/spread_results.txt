@@ -1,0 +1,16 @@
+WCBB spread model w1 (Dec 23 2026). Men's spread model v3 refit on women's games: ridge on opener -> close move, spreads under 20, December on,
+both teams 8+ games. Lines: ESPN's feed (ESPN BET 2024-25, DraftKings 2025-26 and 2026-27). Moves over 12 points dropped as feed errors.
+Each season predicted by a model that never saw it (2024-25 from 2025-26 and the reverse; 2026-27, Dec 1-16, from both).
+
+0.75+ points   at the opener      vs the close     avg move
+  2024-25      42-27              38-31            +2.17
+  2025-26      26-19              23-22            +2.18
+  2026-27      17-9               15-11            +2.15
+  all          85-55 (60.7%)      76-64 (54.3%)    +2.17      a point worse than the opener: 83-57
+1+ points      37-17 (68.5%)      34-20 (63.0%)    +2.74
+0.75+ and points-margin ratings 3+ the same way: 38-18 (67.9%), close 36-20
+
+Trained on strictly earlier seasons only (2023-24 lines are poor: 61% never move): 0.75+ 69-53 (56.6%), close 64-58
+Second odds feed (Action Network, 2025-26 on), 0.75+: 40-26, close 38-28
+v2 (all spread sizes) and v3 without the under-20 cap: 53-58% at the opener, about 50% vs the close. Not used.
+Ratings alone 3+/4+ off the opener: 52-54%. Not used.

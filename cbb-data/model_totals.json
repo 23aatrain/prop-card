@@ -1,67 +1,6 @@
 {
-"updated": "2026-12-24T00:58:06.368445+00:00",
+"updated": "2026-12-24T01:37:45.217245+00:00",
 "bias": -0.31,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
-"games": [
-{
-"date": "2026-12-23",
-"start": "2026-12-24T01:00Z",
-"home": "Seton Hall",
-"away": "St. John's",
-"neutral": false,
-"total": 139.1,
-"poss": 70.1,
-"gp_home": 13,
-"gp_away": 13,
-"season_day": 52,
-"ok": true,
-"v2": {
-"p_poss": 70.1051,
-"raw_total": 139.3908,
-"pace_gap": 4.513,
-"dn": 52.0,
-"neu": 0.0,
-"gp_min": 13.0,
-"tp_sum": 0.6607,
-"otp_sum": 0.5812,
-"tpr_sum": 0.7848,
-"ftr_sum": 0.785,
-"luck3_h": 0.0167,
-"luck3_a": -0.0642,
-"res3": -9.1667,
-"res5": -24.1,
-"rest_min": 4.0
-}
-},
-{
-"date": "2026-12-23",
-"start": "2026-12-24T01:00Z",
-"home": "Arizona State",
-"away": "Idaho",
-"neutral": false,
-"total": 145.6,
-"poss": 66.6,
-"gp_home": 12,
-"gp_away": 13,
-"season_day": 52,
-"ok": true,
-"v2": {
-"p_poss": 66.5625,
-"raw_total": 145.8898,
-"pace_gap": 0.2005,
-"dn": 52.0,
-"neu": 0.0,
-"gp_min": 12.0,
-"tp_sum": 0.6586,
-"otp_sum": 0.6925,
-"tpr_sum": 0.9129,
-"ftr_sum": 0.644,
-"luck3_h": 0.0206,
-"luck3_a": 0.0664,
-"res3": 11.0,
-"res5": -5.5333,
-"rest_min": 3.0
-}
-}
-]
+"games": []
 }

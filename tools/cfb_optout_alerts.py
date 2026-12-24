@@ -204,12 +204,17 @@ def main(sin, sout):
         SJ = json.load(open(os.path.join(ROOT, 'cfb-data/sites.json')))
     except Exception as e:
         print('sites.json not read:', e); SJ = {}
+    try:
+        sys.path.insert(0, os.path.join(ROOT, 'tools')); import cfb_travel; travel = cfb_travel.edge   # distance edge at neutral sites
+    except Exception as e:
+        print('cfb_travel not loaded:', e); travel = lambda *a: {}
     st['sites'] = {}
     for r in upcoming:
         k = f"{r['away_team']}|{r['home_team']}"
         s = SJ.get('games', {}).get(k) or dict(venue=r.get('venue') or '', event=r.get('notes') or '', neutral=(r.get('neutral_site') or '').lower() == 'true')
         st['sites'][k] = dict(venue=s['venue'], city=s.get('city') or SJ.get('venues', {}).get(s['venue'], ''), event=s.get('event', ''),
-                              neutral=bool(s['neutral']), edge_team=None if s['neutral'] else r['home_team'], edge_pts=None)
+                              neutral=bool(s['neutral']), edge_team=None if s['neutral'] else r['home_team'], edge_pts=None,
+                              **(travel(s['venue'], r['away_team'], r['home_team']) if s['neutral'] else {}))
     # ---- edges
     for g in games:
         if g['ko'] <= now or g['open'] is None or g['cur'] is None: continue

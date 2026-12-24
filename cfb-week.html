@@ -153,9 +153,9 @@ const tm = n => `<span class="tm">${logo(n)}<span>${esc(n)}</span></span>`;
 const siteWhere = s => [s.venue, s.city].filter(Boolean).join(', ');
 const siteMini = m => { const s = m && m.site; if (!s) return '';
   const city = s.city || s.venue || '';
-  return `<div class="hint site-mini">${s.neutral ? 'Neutral' : `${esc(s.edge_team)} home${s.edge_pts != null ? ' +' + s.edge_pts : ''}`} · ${esc(city)}</div>`; };
+  return `<div class="hint site-mini">${s.near_pts ? `${esc(s.near_team)} +${s.near_pts}` : s.neutral ? 'Neutral' : `${esc(s.edge_team)} home${s.edge_pts != null ? ' +' + s.edge_pts : ''}`} · ${esc(city)}</div>`; };
 const siteNote = m => { const s = m && m.site; if (!s) return '';
-  return `<p class="hint" style="margin:0 0 8px"><b>Site:</b> ${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}. ${s.neutral ? 'Neutral site: <b>no home edge</b> in the model line.'
+  return `<p class="hint" style="margin:0 0 8px"><b>Site:</b> ${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}. ${s.near_pts ? `Neutral site, but ${esc(s.near_team)} is ${s.near_mi} miles away and the other team ${s.far_mi}: <b>+${s.near_pts} points to ${esc(s.near_team)}</b> in the model line.` : s.neutral ? 'Neutral site: <b>no home edge</b> in the model line.'
     : `<b>Home edge:</b> ${esc(s.edge_team)}${s.edge_pts != null ? ' +' + s.edge_pts + ' points' : ''} in the model line (its own field).`}</p>`; };
 const game = m => { const x = String(m||'').split(/ (at|vs\.?) /); return x.length === 3 ? `${tm(x[0])} <span class="hint">${esc(x[1])}</span> ${tm(x[2])}` : esc(m); };
 

@@ -1252,13 +1252,15 @@ const siteWhere = s => [s.venue, s.city].filter(Boolean).join(', ');
 function siteTag(m){
   const s = m && m.site; if (!s) return '';
   const city = (s.city || '').split(',')[0] || s.venue || '', full = `${siteWhere(s)}${s.event ? ' (' + s.event + ')' : ''}`;
+  if (s.near_pts) return `<span class="tag" title="${esc(full)}: ${esc(s.near_team)} is ${s.near_mi} miles away, the other team ${s.far_mi}; worth ${s.near_pts} points">${esc(city)} · ${esc(s.near_team)} +${s.near_pts}</span>`;   // Dec 23 2026: closer team's distance edge (tools/cfb_travel.py)
   return s.neutral ? `<span class="tag" title="${esc(full)}: neutral site, no home edge in the model line">Neutral · ${esc(city)}</span>`
     : `<span class="tag" title="${esc(full)}: ${esc(s.edge_team)}'s own field, its home edge is in the model line">${esc(s.edge_team)} home${s.edge_pts != null ? ' +' + s.edge_pts : ''} · ${esc(city)}</span>`;
 }
+const nearNote = s => `Neutral site, but ${esc(s.near_team)} is ${s.near_mi} miles away and the other team ${s.far_mi}: <b>+${s.near_pts} points to ${esc(s.near_team)}</b>`;
 function siteNote(m){
   const s = m && m.site; if (!s) return '';
   const where = `${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}`;
-  return `<p class="hint mt-foot"><b>Site:</b> ${where}. ${s.neutral ? 'Neutral site: <b>no home edge</b> in the model line.'
+  return `<p class="hint mt-foot"><b>Site:</b> ${where}. ${s.near_pts ? nearNote(s) + ' in the model line.' : s.neutral ? 'Neutral site: <b>no home edge</b> in the model line.'
     : `<b>Home edge:</b> ${esc(s.edge_team)}${s.edge_pts != null ? ' +' + s.edge_pts + ' points' : ''} in the model line (its own field).`}</p>`;
 }
 function optTag(g, m){
@@ -1297,7 +1299,7 @@ function bowlInfo(g, league){
 function bowlInfoPanel(g){
   const m = bowlInfo(g, 'ncaaf'); if (!m) return '';
   const s = m.site, x = optEntry(m) || {}, home = g.teams.find(t=>t.id===g.home_team_id), away = g.teams.find(t=>t.id===g.away_team_id);
-  const where = s && siteWhere(s) ? `<p class="hint mt-foot"><b>Site:</b> ${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}. ${s.neutral ? 'Neutral site.' : esc(s.edge_team) + '\u2019s own field.'}</p>` : '';
+  const where = s && siteWhere(s) ? `<p class="hint mt-foot"><b>Site:</b> ${esc(siteWhere(s))}${s.event ? ' (' + esc(s.event) + ')' : ''}. ${s.near_pts ? nearNote(s) + ' once it has a model line.' : s.neutral ? 'Neutral site.' : esc(s.edge_team) + '\u2019s own field.'}</p>` : '';
   const who = [[away, x.away], [home, x.home]].map(([t, e]) => { const n = optNames(e), p = e ? parseFloat(e.est_points) || 0 : 0;
     return n.length ? `${esc(t.display_name)}: ${esc(n.join(', '))} (${p.toFixed(1)} pts)` : ''; }).filter(Boolean).join('; ');
   const gone = [[away, x.away], [home, x.home]].map(([t, e]) => e && e.already_out && e.already_out !== 'nan' ? `${esc(t.display_name)}: ${esc(e.already_out)}` : '').filter(Boolean).join('; ');

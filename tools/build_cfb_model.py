@@ -54,6 +54,10 @@ try:
     HE = pd.read_csv(f'{REPO}/cfb-data/grades.csv').set_index('team').home_edge.to_dict()
 except Exception:
     HE = {}
+# Dec 23 2026 (Aidan): neutral-site games give the closer team a distance edge (tools/cfb_travel.py), added to model_home here,
+# from this run's raw line, so it is counted once. site gets near_team / near_pts / near_mi / far_mi.
+sys.path.insert(0, os.path.join(REPO, 'tools'))
+import cfb_travel
 SCHED = {}
 for f in sorted(glob.glob(f'{D}/sched_*.csv'))[-1:]:
     sc = pd.read_csv(f, low_memory=False)
@@ -68,8 +72,8 @@ for f in sorted(glob.glob(f'{D}/sched_*.csv'))[-1:]:
 
 def site_for(away, home, old_site):
     s = SITES.get('games', {}).get(f'{away}|{home}') or SCHED.get((away, home))
-    if not s:
-        return old_site
+    if not s:      # keep the old site, minus its distance edge (cfb_travel.apply adds it again)
+        return {k: v for k, v in old_site.items() if not k.startswith(('near_', 'far_'))} if old_site else old_site
     venue = s.get('venue', '')
     neutral = bool(s.get('neutral'))
     he = None if neutral else HE.get(home)
@@ -108,6 +112,7 @@ for r in L.itertuples():
                if r.matchup in B.index and 'qb_note' in B.columns and isinstance(B.loc[r.matchup, 'qb_note'], str) else [],
         site=site_for(r.away, r.home, o.get('site')),
     ))
+    cfb_travel.apply(games[-1])
 
 today = datetime.date.today().isoformat()
 args = sys.argv[3:]

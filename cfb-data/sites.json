@@ -32,7 +32,15 @@
   "AT&T Stadium": "Arlington, TX",
   "Rose Bowl": "Pasadena, CA",
   "Arizona Stadium": "Tucson, AZ",
-  "Simmons Bank Liberty Stadium": "Memphis, TN"
+  "Simmons Bank Liberty Stadium": "Memphis, TN",
+  "Ford Center At The Star": "Frisco, TX",
+  "University Stadium (NM)": "Albuquerque, NM",
+  "Clarence T.C. Ching Athletics Complex": "Honolulu, HI",
+  "Yankee Stadium": "Bronx, NY",
+  "Fenway Park": "Boston, MA",
+  "Bank of America Stadium": "Charlotte, NC",
+  "Hancock Whitney Stadium": "Mobile, AL",
+  "Mountain America Stadium": "Tempe, AZ"
  },
  "games": {
   "Kennesaw State|Tulsa": {"venue": "Cramton Bowl", "event": "Salute to Veterans Bowl", "neutral": true},

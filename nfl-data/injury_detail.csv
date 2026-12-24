@@ -171,9 +171,8 @@ SF,Mike Evans,WR,90,current,listedL,0.63,0.97,0.41,0.15
 SF,DeForest Buckner,DL,89,current,noneL,0.68,0.93,0.38,0.19
 TB,Tristan Wirfs,OL,94,current,roster_out,0.98,0.0,0.97,-0.87
 TB,Vita Vea,DL,92,current,roster_out,0.7,0.0,0.7,-0.59
-TB,Bucky Irving,RB,90,current,noneN,0.74,0.03,0.59,-0.44
-TB,Antoine Winfield Jr.,S,93,current,noneN,0.84,0.03,0.34,-0.27
 TB,Kenny Gainwell,RB,79,current,roster_out,0.38,0.0,0.24,-0.11
+TB,Antoine Winfield Jr.,S,93,current,listedN,0.84,0.77,0.34,0.26
 TEN,Cody Barton,LB,78,current,noneN,0.31,0.03,0.43,-0.19
 TEN,Wan'Dale Robinson,WR,82,current,roster_out,0.62,0.0,0.32,-0.18
 TEN,Alontae Taylor,CB,77,current,noneN,0.63,0.03,0.43,-0.17

@@ -218,15 +218,6 @@
       "note": "declared Dec 22 (per On3's Greg Barnes); no word on the Duke's Mayo Bowl; also has an arm injury and missed UNC's last game"
     },
     {
-      "team": "Illinois",
-      "player": "Will Holmes",
-      "pos": "EDGE",
-      "reason": "transfer portal reported",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-21T12:00:00Z",
-      "note": "trackers only (cfbrosterwatch: portal Dec 21; SBD: out per Bielema Dec 22); no dated report naming him found. Bielema Dec 22: portal entrants won't play"
-    },
-    {
       "team": "Tulane",
       "player": "Warren Roberts Jr.",
       "pos": "EDGE",
@@ -2382,8 +2373,8 @@
       "player": "Will Holmes",
       "reason": "transfer portal",
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-22T12:00:00Z",
-      "note": "DL; SportsBettingDime: Bielema confirmed Dec 22 that Clayton, Hansen and Will Holmes will miss the Duke's Mayo Bowl after announcing plans to transfer; earlier portal report not found"
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "DL; first portal report Dec 21 (cfbrosterwatch, per tracker); SportsBettingDime: Bielema confirmed Dec 22 that Clayton, Hansen and Will Holmes will miss the Duke's Mayo Bowl after announcing plans to transfer"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 23, 8:59 PM ET",
+"updated": "Wed Dec 23, 9:51 PM ET",
 "date": "2026-12-23",
 "games": [
 {
@@ -427,7 +427,7 @@
 "home": "Phoenix Suns",
 "start": "2026-12-24T02:00:00.000Z",
 "tip_et": "Wed Dec 23, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "P.Siakam",
@@ -513,7 +513,7 @@
 "model": null
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Dallas Mavericks @ Sacramento Kings",
@@ -580,7 +580,7 @@
 }
 }
 ],
-"other_picks": 5
+"other_picks": 6
 },
 {
 "game": "Golden State Warriors @ LA Clippers",

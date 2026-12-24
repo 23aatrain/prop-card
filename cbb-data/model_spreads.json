@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-23T23:53:22.308025+00:00",
+"updated": "2026-12-24T00:15:36.071197+00:00",
 "edge": 1.0,
 "season_check": {
 "games": 822,
@@ -77,21 +77,21 @@
 },
 "agree4": {
 "at_open": {
-"w": 12,
-"l": 5,
+"w": 4,
+"l": 2,
 "p": 0,
-"pct": 70.6
+"pct": 66.7
 },
 "vs_close": {
-"w": 8,
-"l": 9,
+"w": 3,
+"l": 3,
 "p": 0,
-"pct": 47.1
+"pct": 50.0
 },
-"clv_avg": 2.21,
-"clv_beat": 15,
+"clv_avg": 2.17,
+"clv_beat": 5,
 "clv_against": 0,
-"n": 17
+"n": 6
 },
 "disagree2": {
 "at_open": {
@@ -132,52 +132,6 @@
 }
 },
 "games": [
-{
-"date": "2026-12-23",
-"start": "2026-12-24T00:00Z",
-"home": "Marshall",
-"away": "WVU Tech",
-"neutral": false,
-"ok": false,
-"v2": {
-"p_mkt": 12.3093,
-"p_pts": 24.9529,
-"p_luck": 22.3969,
-"p_fast": 21.4967,
-"site": 1.0,
-"ats3": 2.5,
-"ats10": 2.5714,
-"last": 1.1014,
-"lk": 4.9335,
-"rest": -6.0,
-"g7": 2.0,
-"away_run": 0.0,
-"gp": 1.0
-}
-},
-{
-"date": "2026-12-23",
-"start": "2026-12-24T00:00Z",
-"home": "Dayton",
-"away": "SE Louisiana",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mkt": 17.1789,
-"p_pts": 12.0592,
-"p_luck": 10.5719,
-"p_fast": 12.6229,
-"site": 1.0,
-"ats3": 2.6667,
-"ats10": -0.5714,
-"last": 2.2159,
-"lk": -1.2488,
-"rest": 2.0,
-"g7": -1.0,
-"away_run": -3.0,
-"gp": 13.0
-}
-},
 {
 "date": "2026-12-23",
 "start": "2026-12-24T01:00Z",

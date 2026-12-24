@@ -1,38 +1,8 @@
 {
-"updated": "2026-12-23T23:52:38.306855+00:00",
+"updated": "2026-12-24T00:14:44.617593+00:00",
 "bias": -0.31,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-23",
-"start": "2026-12-24T00:00Z",
-"home": "Dayton",
-"away": "SE Louisiana",
-"neutral": false,
-"total": 143.8,
-"poss": 66.5,
-"gp_home": 13,
-"gp_away": 14,
-"season_day": 52,
-"ok": true,
-"v2": {
-"p_poss": 66.452,
-"raw_total": 144.097,
-"pace_gap": 0.1688,
-"dn": 52.0,
-"neu": 0.0,
-"gp_min": 13.0,
-"tp_sum": 0.6844,
-"otp_sum": 0.7004,
-"tpr_sum": 0.8551,
-"ftr_sum": 0.7169,
-"luck3_h": 0.0095,
-"luck3_a": 0.0302,
-"res3": 14.5,
-"res5": 16.3,
-"rest_min": 2.0
-}
-},
 {
 "date": "2026-12-23",
 "start": "2026-12-24T01:00Z",

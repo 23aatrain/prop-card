@@ -76,21 +76,21 @@
 },
 "agree4": {
 "at_open": {
-"w": 12,
-"l": 5,
+"w": 4,
+"l": 2,
 "p": 0,
-"pct": 70.6
+"pct": 66.7
 },
 "vs_close": {
-"w": 8,
-"l": 9,
+"w": 3,
+"l": 3,
 "p": 0,
-"pct": 47.1
+"pct": 50.0
 },
-"clv_avg": 2.21,
-"clv_beat": 15,
+"clv_avg": 2.17,
+"clv_beat": 5,
 "clv_against": 0,
-"n": 17
+"n": 6
 },
 "disagree2": {
 "at_open": {
@@ -178,30 +178,6 @@
 "cur_line": 17.0,
 "agree": 1,
 "result": ""
-},
-{
-"key": "2026-12-23|Idaho|Arizona State|both4",
-"rule": "both4",
-"day": "2026-12-23",
-"at": "2026-12-23T23:50:50.916095+00:00",
-"date": "2026-12-23",
-"start": "2026-12-24T01:00Z",
-"away": "Idaho",
-"home": "Arizona State",
-"neutral": false,
-"an_id": 298525,
-"an_side": "away",
-"side": "Idaho",
-"line": 21.5,
-"odds": -106,
-"book": "Novig",
-"open_line": 21.5,
-"consensus": 21.5,
-"model_line": 20.5,
-"edge": 1.0,
-"cur_line": 17.0,
-"agree": 1,
-"result": ""
 }
 ],
 "records": {
@@ -213,7 +189,7 @@
 "close_w": 0,
 "close_l": 0,
 "clv_avg": null,
-"open": 1
+"open": 0
 },
 "both": {
 "w": 0,
@@ -246,5 +222,5 @@
 "open": 0
 }
 },
-"updated": "2026-12-23T23:53:23.211440+00:00"
+"updated": "2026-12-24T00:15:37.195584+00:00"
 }

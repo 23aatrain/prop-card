@@ -27,7 +27,7 @@ that round's games only. The committee's seeding is unchanged.
 
 Lines and totals (added Dec 1 2026 at Aidan's request): if cfb-data/cfp_pairs.json (next to grades.csv; built by
 tools/build_cfp_pairs.py from the weekly model run) is there, every bracket game shows the betting model's own
-spread and over/under for that matchup (campus games with the host's home edge, later rounds neutral), and the
+spread and over/under for that matchup (campus games with the host's home edge, later rounds with the closer team's distance edge), and the
 conference title games show this week's listed line and total beside the model's. Win chances are unchanged.
 """
 import sys, json, collections, datetime, html, os
@@ -43,10 +43,26 @@ PR = json.load(open(PP)) if os.path.exists(PP) else None
 PI = {t: i for i, t in enumerate(PR['teams'])} if PR else {}
 def pget(key, a, b):
     return PR[key][PI[a]][PI[b]] if PR and a in PI and b in PI else None
-def mline(a, b, home=None):
+def mline(a, b, home=None, site=None):
     m = pget('home' if home == a else 'neutral', a, b)
     if m is None: return None
+    if home != a: m = round(m + near(a, b, site), 1)
     return f'{a if m >= 0 else b} -{abs(m):g}' if round(m, 1) != 0 else 'Pick'
+# Dec 23 2026 (Aidan): later rounds give the closer team its distance edge (tools/cfb_travel.py), in win chances and lines
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cfb_travel
+SITES = st.get('bracket_sites', {}) if st.get('bracket') else {}
+QS = lambda q: SITES.get('quarterfinal', {}).get(str(q))
+SS = lambda i: (SITES.get('semifinal') or [None, None])[i]
+TS = SITES.get('title')
+_NEAR = {}
+def near(a, b, site):   # points toward a
+    if not site: return 0.
+    k = (a, b, site)
+    if k not in _NEAR:
+        e = cfb_travel.edge(site, a, b)
+        _NEAR[k] = 0. if not e else e['near_pts'] if e['near_team'] == a else -e['near_pts']
+    return _NEAR[k]
 def mtot(a, b):
     return pget('total', a, b)
 def mkt(a, b):
@@ -56,8 +72,8 @@ gr = lambda t: GR.get(t, 35.0)
 ROUNDS = ['first round', 'quarterfinal', 'semifinal', 'title game']
 OUTR = [dict() for _ in ROUNDS]; ABS = []   # OUTR[k][team] = grade points missing in round k
 def grk(t, k=None): return gr(t) - (OUTR[k].get(t, 0.) if k is not None else 0.)
-def ph(h, a, neutral, k=None):
-    d = grk(h, k) - grk(a, k) + (0 if neutral else HE.get(h, 2.5)); return 0.5 * (1 + erf(d / SD / sqrt(2)))
+def ph(h, a, neutral, k=None, site=None):
+    d = grk(h, k) - grk(a, k) + (near(h, a, site) if neutral else HE.get(h, 2.5)); return 0.5 * (1 + erf(d / SD / sqrt(2)))
 s = pd.read_csv(SPATH, low_memory=False)
 AP = os.path.join(os.path.dirname(os.path.abspath(GPATH)), 'cfb_absences.json')
 ABS = [x for x in (json.load(open(AP)).get('absences', []) if os.path.exists(AP) else []) if x.get('team') and x.get('player')]
@@ -156,17 +172,17 @@ if os.path.exists(_RP):
 print('finished CFP games:', {' vs '.join(sorted(k)): v[0] for k, v in RES.items()})
 def playoff(seeds, rng, cnt):
     S = dict(enumerate(seeds, 1))
-    def pl(a, b, k, home=None):
+    def pl(a, b, k, home=None, site=None):
         r = RES.get(frozenset((a, b)))
         if r: return r[0]
-        return a if rng.random() < (ph(a, b, False, k) if home == a else ph(a, b, True, k)) else b
+        return a if rng.random() < (ph(a, b, False, k) if home == a else ph(a, b, True, k, site)) else b
     r1 = {q: pl(S[h], S[a], 0, S[h]) for h, a, q in R1}
-    qf = [(S[q], r1[q]) for q in (1, 4, 3, 2)]
-    for a, b in qf: cnt[a]['quarterfinal'] += 1; cnt[b]['quarterfinal'] += 1
-    wq = [pl(a, b, 1) for a, b in qf]
+    qf = [(S[q], r1[q], QS(q)) for q in (1, 4, 3, 2)]
+    for a, b, _s in qf: cnt[a]['quarterfinal'] += 1; cnt[b]['quarterfinal'] += 1
+    wq = [pl(a, b, 1, None, x) for a, b, x in qf]
     for t in wq: cnt[t]['semifinal'] += 1
-    f1, f2 = pl(wq[0], wq[1], 2), pl(wq[2], wq[3], 2); cnt[f1]['title game'] += 1; cnt[f2]['title game'] += 1
-    cnt[pl(f1, f2, 3)]['champion'] += 1
+    f1, f2 = pl(wq[0], wq[1], 2, None, SS(0)), pl(wq[2], wq[3], 2, None, SS(1)); cnt[f1]['title game'] += 1; cnt[f2]['title game'] += 1
+    cnt[pl(f1, f2, 3, None, TS)]['champion'] += 1
 rng = np.random.default_rng(7); N = 20000; cnt = collections.defaultdict(collections.Counter); ccgc = collections.Counter()
 fixed = st.get('bracket') or []
 for _ in range(N):
@@ -184,19 +200,20 @@ for _ in range(M): playoff(seeds, rng2, rc)
 run = {t: [100.0 if i < 4 else round(100 * rc[t]['quarterfinal'] / M, 1)] + [round(100 * rc[t][k] / M, 1) for k in ('semifinal', 'title game', 'champion')] for i, t in enumerate(seeds)}
 # ---- page
 E = lambda x: html.escape(str(x)); inv = {t: i + 1 for i, t in enumerate(seeds)}; S = dict(enumerate(seeds, 1))
-def P(a, b, home=None, k=None):
+def P(a, b, home=None, k=None, site=None):
     r = RES.get(frozenset((a, b)))
     if r: return 1.0 if r[0] == a else 0.0
-    return ph(a, b, False, k) if home == a else ph(a, b, True, k)
-fav = lambda a, b, home=None, k=None: a if P(a, b, home, k) >= .5 else b
+    return ph(a, b, False, k) if home == a else ph(a, b, True, k, site)
+fav = lambda a, b, home=None, k=None, site=None: a if P(a, b, home, k, site) >= .5 else b
 def tx(a, b, p):   # chip text: final score once the game is over, else the model's win chance
     r = RES.get(frozenset((a, b)))
     return (str(r[1][a]), str(r[1][b])) if r else (f"{p*100:.0f}%", f"{(1-p)*100:.0f}%")
 fin = lambda a, b: ' · <b>Final</b>' if frozenset((a, b)) in RES else ''
-def lnrow(a, b, home=None):
-    l, t = mline(a, b, home), mtot(a, b)
-    if l is None and t is None: return ''
-    return '<div class="ln">Model ' + ' · '.join(x for x in (E(l) if l else '', f'O/U {t:g}' if t is not None else '') if x) + '</div>'
+def lnrow(a, b, home=None, site=None):
+    l, t = mline(a, b, home, site), mtot(a, b); nr = near(a, b, site)
+    nt = f'<div class="ln">Closer to home: {E(a if nr > 0 else b)} +{abs(nr):g}</div>' if nr and frozenset((a, b)) not in RES else ''
+    if l is None and t is None: return nt
+    return '<div class="ln">Model ' + ' · '.join(x for x in (E(l) if l else '', f'O/U {t:g}' if t is not None else '') if x) + '</div>' + nt
 chip = lambda sd, t, p, w: f'<div class="tm{" w" if w else ""}"><span class="sd">{sd}</span><span class="nm">{E(t)}</span><span class="pc">{p}</span></div>'
 BG = st.get('bracket_games', {}) if fixed else {}
 cols = [[], [], [], []]; w1 = {}
@@ -205,14 +222,14 @@ for h, a, q in R1:
     cols[0].append(f'<div class="gm"><div class="gl">First round · at {E(th)}{(" · " + E(BG["first_round"][str(h)])) if BG.get("first_round", {}).get(str(h)) and not fin(th, ta) else ""}{fin(th, ta)}</div>{chip(h, th, tx(th, ta, p)[0], w == th)}{chip(a, ta, tx(th, ta, p)[1], w == ta)}{lnrow(th, ta, th)}</div>')
 wq = []
 for q in (1, 4, 3, 2):
-    a, b = S[q], w1[q]; p = P(a, b, None, 1); w = fav(a, b, None, 1); wq.append(w)
-    cols[1].append(f'<div class="gm"><div class="gl">{E(BG["quarterfinal"][str(q)]) if BG.get("quarterfinal", {}).get(str(q)) else "Quarterfinal"}{fin(a, b)}</div>{chip(q, a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b)}</div>')
+    a, b = S[q], w1[q]; p = P(a, b, None, 1, QS(q)); w = fav(a, b, None, 1, QS(q)); wq.append(w)
+    cols[1].append(f'<div class="gm"><div class="gl">{E(BG["quarterfinal"][str(q)]) if BG.get("quarterfinal", {}).get(str(q)) else "Quarterfinal"}{fin(a, b)}</div>{chip(q, a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b, None, QS(q))}</div>')
 ws = []
-for a, b in ((wq[0], wq[1]), (wq[2], wq[3])):
-    p = P(a, b, None, 2); w = fav(a, b, None, 2); ws.append(w)
-    cols[2].append(f'<div class="gm"><div class="gl">Semifinal{(" · " + E(BG["semifinal"])) if BG.get("semifinal") else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b)}</div>')
-a, b = ws; p = P(a, b, None, 3); ch = fav(a, b, None, 3)
-cols[3].append(f'<div class="gm fin"><div class="gl">Title game{(" · " + E(BG["title"])) if BG.get("title") else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], ch == a)}{chip(inv[b], b, tx(a, b, p)[1], ch == b)}{lnrow(a, b)}<div class="champ">{"National champion" if fin(a, b) else "Projected champion"}<br><b>{E(ch)}</b>{"" if fin(a, b) else f" · wins it all {run[ch][3]}%"}</div></div>')
+for i, (a, b) in enumerate(((wq[0], wq[1]), (wq[2], wq[3]))):
+    p = P(a, b, None, 2, SS(i)); w = fav(a, b, None, 2, SS(i)); sl = BG.get('semifinal'); sl = sl[i] if isinstance(sl, list) else sl; ws.append(w)
+    cols[2].append(f'<div class="gm"><div class="gl">Semifinal{(" · " + E(sl)) if sl else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], w == a)}{chip(inv[b], b, tx(a, b, p)[1], w == b)}{lnrow(a, b, None, SS(i))}</div>')
+a, b = ws; p = P(a, b, None, 3, TS); ch = fav(a, b, None, 3, TS)
+cols[3].append(f'<div class="gm fin"><div class="gl">Title game{(" · " + E(BG["title"])) if BG.get("title") else ""}{fin(a, b)}</div>{chip(inv[a], a, tx(a, b, p)[0], ch == a)}{chip(inv[b], b, tx(a, b, p)[1], ch == b)}{lnrow(a, b, None, TS)}<div class="champ">{"National champion" if fin(a, b) else "Projected champion"}<br><b>{E(ch)}</b>{"" if fin(a, b) else f" · wins it all {run[ch][3]}%"}</div></div>')
 bracket = '<div class="bk">' + ''.join(f'<div class="col">{"".join(c)}</div>' for c in cols) + '</div>'
 runrows = ''.join(f'<tr><td class="n">{i}</td><td>{E(t)}</td><td class="n">{gr(t)}</td>' + ''.join(f'<td class="n"><span class="bar" style="--v:{v}"></span><span class="v">{"bye" if (k == 0 and i <= 4) else f"{v:.1f}%"}</span></td>' for k, v in enumerate(run[t])) + '</tr>' for i, t in S.items())
 pc = lambda t, k: 100 * cnt[t][k] / N
@@ -252,7 +269,7 @@ else:
     page = _re.sub(r'<!--FIXED-->.*?<!--/FIXED-->', '', page, flags=_re.S)
     page = page.replace('<!--PRE-->', '').replace('<!--/PRE-->', '')
 for k, v in {'{{BRACKET}}': bracket, '{{RUNROWS}}': runrows, '{{FULLROWS}}': fullrows, '{{CCROWS}}': ccrows, '{{WKROWS}}': wkrows,
-             '{{RANKDATE}}': E(st.get('ranking_date', '')), '{{UPDATED}}': today, '{{LINESNOTE}}': (f'Lines and totals are your betting model\'s own numbers for each matchup from the {datetime.date.fromisoformat(PR["updated"]).strftime("%b. %-d")} run: campus first-round games include the host\'s home edge; the quarterfinals, semifinals and title game are neutral. Win chances come from the grade gap, so they can differ slightly from the line.' if PR else 'Model lines and totals are not available for this run.'), "{{ABSENCES}}": abs_rows(), '{{MODE}}': ''}.items():
+             '{{RANKDATE}}': E(st.get('ranking_date', '')), '{{UPDATED}}': today, '{{LINESNOTE}}': (f'Lines and totals are your betting model\'s own numbers for each matchup from the {datetime.date.fromisoformat(PR["updated"]).strftime("%b. %-d")} run: campus first-round games include the host\'s home edge; at the neutral sites after that, the closer team gets up to 3 points for distance. Win chances come from the grade gap, so they can differ slightly from the line.' if PR else 'Model lines and totals are not available for this run.'), "{{ABSENCES}}": abs_rows(), '{{MODE}}': ''}.items():
     page = page.replace(k, v)
 open(OUT, 'w').write(page)
 print('seeds:', seeds); print('champion odds:', {t: run[t][3] for t in seeds})

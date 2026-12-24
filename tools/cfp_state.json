@@ -139,8 +139,14 @@
   "Wisconsin"
  ],
  "pre_title_date": "Dec. 1",
+ "bracket_sites": {
+  "_about": "Stadiums after the first round, for the closer team's distance edge (Dec 23 2026; tools/cfb_travel.py, names as in cfb-data/travel.json). quarterfinal keyed by bye seed; semifinal = [seed 1/4 half, seed 2/3 half]. Update with next season's bracket; leave out a site and that game is plain neutral.",
+  "quarterfinal": {"1": "Mercedes-Benz Stadium", "2": "State Farm Stadium", "3": "AT&T Stadium", "4": "Rose Bowl"},
+  "semifinal": ["Hard Rock Stadium", "Caesars Superdome"],
+  "title": "Allegiant Stadium"
+ },
  "bracket_games": {
-  "_about": "Official game slots once the bracket is set (Dec 6 2026). first_round keyed by host seed; quarterfinal keyed by bye seed; semifinal = the two semi bowls (which side plays where not listed by NCAA.com).",
+  "_about": "Official game slots once the bracket is set (Dec 6 2026). first_round keyed by host seed; quarterfinal keyed by bye seed; semifinal = [seed 1/4 half, seed 2/3 half].",
   "first_round": {
    "8": "Fri, Dec. 18 \u00b7 8 p.m. \u00b7 ESPN",
    "6": "Sat, Dec. 19 \u00b7 noon \u00b7 ABC/ESPN",
@@ -153,7 +159,7 @@
    "3": "Cotton Bowl \u00b7 Jan. 1 \u00b7 noon",
    "4": "Rose Bowl \u00b7 Jan. 1 \u00b7 8 p.m."
   },
-  "semifinal": "Orange Bowl (Jan. 14) or Sugar Bowl (Jan. 15)",
+  "semifinal": ["Orange Bowl \u00b7 Jan. 14 \u00b7 7:30 p.m.", "Sugar Bowl \u00b7 Jan. 15 \u00b7 7:30 p.m."],
   "title": "Jan. 25 \u00b7 Allegiant Stadium, Las Vegas \u00b7 7:30 p.m. \u00b7 ABC"
  }
 }

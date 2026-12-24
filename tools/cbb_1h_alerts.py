@@ -3,6 +3,7 @@
 One message a game, sent in the last LEAD minutes before tip, because the backtest used the last pregame lines and openers lost. A play is
 sent when FanDuel, BetMGM, Caesars or theScore passes the moving cutoff on its own lines and the best number is -130 or better. Those
 went 267-169 (61.2%, +13.4%), 72-49 this season. Massachusetts teams only at Novig (Dec 1 2026). Units only, no dollars.
+BETS ONLY since Dec 23 2026 (Aidan: "Can you only send what is profitable and is a bet"): EXTRAS = False turns off the two messages below.
 Two more messages, neither called a bet (Aidan, Dec 23 2026, after Georgetown-UConn passed at Fanatics at 12:24 and was gone by 1:20:
 "Yes. Can do fanatics only too"):
   early look      once a game, the first time it passes at any of his books before the LEAD window, 8 AM to midnight ET. Early numbers have
@@ -14,6 +15,7 @@ from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
+EXTRAS = False   # early looks and Fanatics-only notices
 
 
 def floor_line(M, q):
@@ -74,12 +76,14 @@ def run(C, S, games, now, hook=None):
         q = playable(M, g)
         if not q: continue
         kind = 'early' if not near else 'fan' if q['fan'] else 'bet'; log = {'early': S['early'], 'fan': S['fan'], 'bet': A}[kind]
-        if i in log: continue
+        if i in log or (kind != 'bet' and not EXTRAS): continue
         if post(hook, text(C, M, g, q, (S.get('mv') or {}).get('rec'), kind, now)): log[i] = dict(t=C.iso(g['t']), at=C.iso(now), l=q['l'], od=q['od'], bk=q['bk']); n += 1
     return n
 
 
 def test():
+    global EXTRAS
+    EXTRAS = True
     import cbb_halves as C, cbb_halves_more as M, cbb_novig as V, io, contextlib
     from datetime import datetime, timezone
     def bk(fg, h1, sp, u=-110): return {'event': dict(total=[dict(side='over', value=fg, odds=-110, is_live=False)], spread=[dict(side='home', value=sp, is_live=False)]), 'firsthalf': dict(total=[dict(side='under', value=h1, odds=u, is_live=False)])}
@@ -99,6 +103,9 @@ def test():
     assert go(gm({'4620': bk(150, 73, -3, -140)}))[0] == 0 and go(gm({'4620': bk(150, 71, -3)}))[0] == 0                      # Fanatics alone; price; doesn't pass
     assert 'at Fanatics' in go(gm({'4620': bk(150, 73, -3), '2988': bk(150, 74, -3)}))[1]                                                                                        # its number is fine once another book passes
     assert go(gm(ts, 'Boston College'))[0] == 0; G = gm(ts, 'Boston College'); G[0]['mk'][V.KEY] = [(73.0, -112)]; n, t, _ = go(G); assert n == 1 and 'at Novig' in t and 'Novig only' in t
+    EXTRAS = False                                                                                                           # what runs live: bets only
+    assert go(gm(ts), tip - timedelta(hours=3))[0] == 0 and go(gm(fa), tip - timedelta(hours=3))[0] == 0 and go(gm(fa))[0] == 0
+    n, t, _ = go(gm(ts)); assert n == 1 and '**CBB bet' in t
     print('cbb_1h_alerts: all checks passed')
 
 

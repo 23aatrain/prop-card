@@ -16,7 +16,7 @@
    "total_grade": "B",
    "proj_away": 26.5,
    "proj_home": 22.6,
-   "weather": "55F, wind 5 mph",
+   "weather": "54F, wind 9 mph",
    "home_field": 1.9,
    "home_qb": "Bo Nix",
    "away_qb": "Josh Allen"
@@ -33,7 +33,7 @@
    "total_grade": "B",
    "proj_away": 18.8,
    "proj_home": 22.8,
-   "weather": "42F, wind 5 mph",
+   "weather": "43F, wind 8 mph",
    "home_field": 1.1,
    "home_qb": "Sam Darnold",
    "away_qb": "Matthew Stafford"
@@ -101,7 +101,7 @@
    "total_grade": "D",
    "proj_away": 23.5,
    "proj_home": 20.2,
-   "weather": "45F, wind 5 mph",
+   "weather": "44F, wind 5 mph",
    "home_field": 1.5,
    "home_qb": "Will Howard",
    "away_qb": "Bryce Young"
@@ -118,7 +118,7 @@
    "total_grade": "D",
    "proj_away": 19.4,
    "proj_home": 22.2,
-   "weather": "45F, wind 6 mph",
+   "weather": "45F, wind 5 mph",
    "home_field": 1.1,
    "home_qb": "Jacoby Brissett",
    "away_qb": "Shedeur Sanders"
@@ -152,7 +152,7 @@
    "total_grade": "D",
    "proj_away": 23.8,
    "proj_home": 18.5,
-   "weather": "75F, wind 6 mph",
+   "weather": "78F, wind 3 mph",
    "home_field": 2.3,
    "home_qb": "Kyle McCord",
    "away_qb": "Justin Herbert"
@@ -169,7 +169,7 @@
    "total_grade": "D",
    "proj_away": 21.6,
    "proj_home": 21.0,
-   "weather": "46F, wind 5 mph",
+   "weather": "46F, wind 4 mph",
    "home_field": 1.1,
    "home_qb": "Geno Smith",
    "away_qb": "Tommy DeVito"
@@ -182,11 +182,11 @@
    "model_home": 2.7,
    "tue_home": 3.0,
    "model_total": 47.0,
-   "tue_total": 47.5,
+   "tue_total": 46.5,
    "total_grade": "D",
    "proj_away": 24.9,
    "proj_home": 22.2,
-   "weather": "45F, wind 4 mph",
+   "weather": "44F, wind 3 mph",
    "home_field": 1.3,
    "home_qb": "Patrick Mahomes",
    "away_qb": "Brock Purdy"

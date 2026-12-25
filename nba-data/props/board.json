@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 8:52 AM ET",
+"updated": "Fri Dec 25, 9:45 AM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -67,7 +67,7 @@
 }
 }
 ],
-"other_picks": 6
+"other_picks": 7
 },
 {
 "game": "Miami Heat @ Boston Celtics",
@@ -106,6 +106,34 @@
 }
 },
 {
+"player": "Bam Adebayo",
+"team": "Miami Heat",
+"stat": "Threes",
+"side": "Over",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"rec": "212-147-3",
+"units": 31.7,
+"line": 1.5,
+"odds": 150.0,
+"posted": "9:18 AM"
+}
+],
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 1.5,
+"odds": 150.0,
+"model": {
+"proj": 1.2,
+"min": 34.4,
+"p": 0.3,
+"push": 0.0,
+"ev": -0.251
+}
+},
+{
 "player": "D.Mitchell",
 "team": "",
 "stat": "Points",
@@ -128,7 +156,7 @@
 "model": null
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Philadelphia 76ers @ Los Angeles Lakers",
@@ -222,7 +250,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 4
 },
 {
 "game": "Denver Nuggets @ Golden State Warriors",

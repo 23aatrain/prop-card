@@ -234,6 +234,8 @@ def main(histf, curf, prevf):
                 of = px.offers(G['id'], E['player'], E['stat'], E['side'])
                 if of is None: status = 'price feed down'
                 else:
+                    if of:   # an analyst may post a ladder of lines: use his pick closest to the line at the books
+                        mid = statistics.median([o['line'] for o in of]); ref = min(X, key=lambda x: (abs(x['line'] - mid), x['at'])); post = gr(ref['line'], ref['odds'])
                     of = [dict(o, g=gr(o['line'], o['odds'])) for o in of if o['odds'] >= LIMIT and abs(o['line'] - ref['line']) <= 1]
                     use = max(of, key=lambda o: o['g']['ev']) if of else None
                     status = 'no price' if not use else 'paper' if use['g']['ev'] > EVMIN else 'model disagrees'

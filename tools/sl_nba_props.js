@@ -1,7 +1,7 @@
 // Scheduled task helper ("SportsLine NBA props pull", Dec 25 2026): run on https://www.sportsline.com/nba/picks/experts/ while signed in.
 // Reads every pending NBA player-prop pick from SportsLine's own picks API (read-only) and posts analyst, player, line and price (no write-ups)
 // to Aidan's Apps Script, league "nbaprops", in his private "SportsLine picks (private)" sheet. tools/nba_props_paper.py reads them from there.
-// The task fills in __URL__ and __KEY__.
+// The task fills in the two placeholders below.
 (async () => {
   const URL = '__URL__', KEY = '__KEY__';
   const et = iso => { const d = new Date(iso); const f = o => d.toLocaleString('en-US', { timeZone: 'America/New_York', ...o });

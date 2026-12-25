@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 1:05 PM ET",
+"updated": "Fri Dec 25, 1:36 PM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -151,6 +151,66 @@
 "started": false,
 "props": [
 {
+"player": "Pelle Larsson",
+"team": "Miami Heat",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Zack Cimini",
+"src": "SportsLine",
+"rec": "147-149-0",
+"units": -18.8,
+"line": 10.5,
+"odds": 102.0,
+"posted": "11:11 AM"
+}
+],
+"line": 10.5,
+"odds": 106.0,
+"book": "FanDuel",
+"model": {
+"proj": 11.2,
+"min": 28.2,
+"p": 0.502,
+"push": 0.0,
+"ev": 0.034
+}
+},
+{
+"player": "Derrick White",
+"team": "Boston Celtics",
+"stat": "Reb+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 8.5,
+"odds": -130.0,
+"posted": "10:09 AM"
+}
+],
+"line": 8.5,
+"odds": -125.0,
+"book": "Fanatics",
+"model": {
+"proj": 9.1,
+"min": 32.3,
+"p": 0.516,
+"push": 0.0,
+"ev": -0.07
+}
+},
+{
 "player": "Davion Mitchell",
 "team": "Miami Heat",
 "stat": "Points",
@@ -230,14 +290,14 @@
 }
 ],
 "line": 1.5,
-"odds": 130.0,
+"odds": 135.0,
 "book": "BetMGM",
 "model": {
 "proj": 1.1,
 "min": 32.9,
 "p": 0.276,
 "push": 0.0,
-"ev": -0.365
+"ev": -0.351
 }
 },
 {
@@ -261,7 +321,7 @@
 ],
 "line": 2.5,
 "odds": 100.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 2.1,
 "min": 29.7,
@@ -282,13 +342,73 @@
 "started": false,
 "props": [
 {
+"player": "LeBron James",
+"team": "Philadelphia 76ers",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 1.5,
+"odds": -118.0,
+"posted": "10:21 PM"
+}
+],
+"line": 1.5,
+"odds": -146.0,
+"book": "FanDuel",
+"model": {
+"proj": 2.0,
+"min": 32.7,
+"p": 0.614,
+"push": 0.0,
+"ev": 0.035
+}
+},
+{
+"player": "LeBron James",
+"team": "Philadelphia 76ers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 18.5,
+"odds": -123.0,
+"posted": "5:35 PM"
+}
+],
+"line": 19.5,
+"odds": -111.0,
+"book": "FanDuel",
+"model": {
+"proj": 17.9,
+"min": 32.7,
+"p": 0.383,
+"push": 0.0,
+"ev": -0.272
+}
+},
+{
 "player": "Quentin Grimes",
 "team": "Los Angeles Lakers",
 "stat": "Points",
 "side": "Over",
-"n_experts": 3,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"n_experts": 4,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
 "name": "nbaWatts",
@@ -316,17 +436,26 @@
 "line": 24.5,
 "odds": 400.0,
 "posted": "5:57 AM"
+},
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 16.5,
+"odds": -143.0,
+"posted": "10:54 PM"
 }
 ],
-"line": 24.5,
-"odds": 400.0,
-"book": "",
+"line": 17.5,
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 12.4,
 "min": 27.9,
-"p": 0.05,
+"p": 0.207,
 "push": 0.0,
-"ev": -0.75
+"ev": -0.627
 }
 }
 ],
@@ -371,6 +500,36 @@
 }
 },
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Pts+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 16.5,
+"odds": -127.0,
+"posted": "2:41 PM"
+}
+],
+"line": 17.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 18.7,
+"min": 30.8,
+"p": 0.528,
+"push": 0.0,
+"ev": 0.009
+}
+},
+{
 "player": "Shai Gilgeous-Alexander",
 "team": "Oklahoma City Thunder",
 "stat": "Points",
@@ -390,14 +549,14 @@
 }
 ],
 "line": 31.5,
-"odds": -120.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 30.4,
 "min": 35.1,
 "p": 0.415,
 "push": 0.0,
-"ev": -0.239
+"ev": -0.233
 }
 }
 ],
@@ -446,6 +605,36 @@
 {
 "player": "Nikola Jokic",
 "team": "Denver Nuggets",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Adam Thompson",
+"src": "SportsLine",
+"rec": "57-54-0",
+"units": -5.7,
+"line": 8.5,
+"odds": -154.0,
+"posted": "10:31 AM"
+}
+],
+"line": 9.5,
+"odds": 110.0,
+"book": "Caesars",
+"model": {
+"proj": 8.8,
+"min": 33.3,
+"p": 0.354,
+"push": 0.0,
+"ev": -0.256
+}
+},
+{
+"player": "Nikola Jokic",
+"team": "Denver Nuggets",
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
@@ -463,14 +652,14 @@
 }
 ],
 "line": 24.5,
-"odds": -105.0,
-"book": "BetMGM",
+"odds": -102.0,
+"book": "FanDuel",
 "model": {
 "proj": 21.7,
 "min": 33.3,
 "p": 0.336,
 "push": 0.0,
-"ev": -0.344
+"ev": -0.335
 }
 }
 ],

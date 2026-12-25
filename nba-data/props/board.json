@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 10:41 AM ET",
+"updated": "Fri Dec 25, 11:42 AM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -93,9 +93,37 @@
 "push": 0.0,
 "ev": -0.054
 }
+},
+{
+"player": "Devin Vassell",
+"team": "San Antonio Spurs",
+"stat": "PRA",
+"side": "Under",
+"experts": [
+{
+"name": "Kyle Murray",
+"rec": "1486-1391-63",
+"units": 110.8,
+"line": 17.5,
+"odds": -102.0,
+"posted": "11:33 AM"
 }
 ],
-"other_picks": 9
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s chance is below the price\u2019s break-even.",
+"line": 17.5,
+"odds": -102.0,
+"model": {
+"proj": 18.7,
+"min": 32.2,
+"p": 0.47,
+"push": 0.0,
+"ev": -0.069
+}
+}
+],
+"other_picks": 10
 },
 {
 "game": "Miami Heat @ Boston Celtics",
@@ -334,7 +362,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 5
 },
 {
 "game": "Denver Nuggets @ Golden State Warriors",

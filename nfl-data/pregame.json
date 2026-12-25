@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T15:22-05:00",
- "updated_et": "Fri Dec 25, 3:22 PM ET",
- "note": "Team grades as of Fri Dec 25 2026, 3:15 PM ET, automatic: starting QB out. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Khalil Shakir receptions; Blake Corum rushing yards; NE / NYJ moneyline.",
+ "updated": "2026-12-25T17:22-05:00",
+ "updated_et": "Fri Dec 25, 5:22 PM ET",
+ "note": "Team grades as of Fri Dec 25 2026, 4:41 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Blake Corum rushing yards; NE / NYJ moneyline.",
  "games": [
   {
    "id": 291054,
@@ -1556,24 +1556,24 @@
     }
    ],
    "teaser": {
-    "spread_home": 3.5,
+    "spread_home": 4.5,
     "total": 38.5,
     "legs": [
      {
       "team": "LA",
-      "line": 3.5,
-      "teased": 9.5,
+      "line": 4.5,
+      "teased": 10.5,
       "kind": null,
       "profitable": false,
-      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "SEA",
-      "line": -3.5,
-      "teased": 2.5,
+      "line": -4.5,
+      "teased": 1.5,
       "kind": null,
       "profitable": false,
-      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -1646,18 +1646,39 @@
       "Brandon Anderson (Action Network)"
      ],
      "n_experts": 1,
-     "model_proj": 56.9,
-     "best": null,
-     "price_ok": false,
+     "model_proj": 57.0,
+     "best": {
+      "book": "Novig",
+      "line": 46.5,
+      "odds": -108,
+      "edge": 0.007,
+      "p": 0.526,
+      "stake": 54.0
+     },
+     "price_ok": true,
      "injury": "",
-     "status": "no price",
+     "status": "no edge",
      "why": [
       "Brandon Anderson: Hock, the Herald Angels Sing \u2014 Christmas Playground"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 46.5,
+       "odds": -108,
+       "edge": 0.007,
+       "p": 0.526,
+       "stake": 54.0
+      },
       "kalshi": null,
-      "book": null
+      "book": {
+       "book": "theScore Bet",
+       "line": 46.5,
+       "odds": -110,
+       "edge": 0.002,
+       "p": 0.526,
+       "stake": 55.0
+      }
      },
      "p_lines": [
       [
@@ -1666,7 +1687,7 @@
       ],
       [
        43.0,
-       0.5586
+       0.5611
       ],
       [
        43.5,
@@ -1674,7 +1695,7 @@
       ],
       [
        44.0,
-       0.5486
+       0.5511
       ],
       [
        44.5,
@@ -1698,47 +1719,47 @@
       ]
      ],
      "q": [
-      -5.13,
+      -5.14,
       0.0,
-      2.92,
-      8.2,
-      12.09,
-      15.04,
-      16.99,
-      19.8,
-      22.53,
-      24.64,
-      26.82,
-      29.21,
-      31.28,
-      33.35,
-      36.04,
-      38.04,
-      39.73,
-      41.55,
-      43.94,
-      46.61,
-      48.65,
-      50.81,
-      53.68,
-      56.14,
-      58.5,
-      60.54,
-      63.42,
-      66.06,
-      68.83,
-      71.98,
-      75.09,
-      79.51,
-      84.29,
-      88.64,
-      93.57,
-      99.8,
-      109.62,
-      114.3,
-      124.43,
-      140.03,
-      224.56
+      2.93,
+      8.21,
+      12.11,
+      15.07,
+      17.02,
+      19.84,
+      22.57,
+      24.68,
+      26.86,
+      29.26,
+      31.34,
+      33.41,
+      36.1,
+      38.11,
+      39.8,
+      41.63,
+      44.02,
+      46.69,
+      48.73,
+      50.9,
+      53.77,
+      56.24,
+      58.6,
+      60.65,
+      63.53,
+      66.18,
+      68.95,
+      72.11,
+      75.22,
+      79.65,
+      84.43,
+      88.8,
+      93.74,
+      99.98,
+      109.82,
+      114.5,
+      124.65,
+      140.27,
+      224.96
      ],
      "no_bt": true,
      "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
@@ -1764,7 +1785,13 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 69.5
+      "line": 69.5,
+      "type": "core_bet_type_530_1027_player_receiving_yards_milestones_70_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 70,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
      }
     }
    ],
@@ -1779,7 +1806,7 @@
      "play": "MIN u25.5",
      "odds": -108,
      "units": 1.25,
-     "record": "53-87-2",
+     "record": "55-91-2",
      "note": "",
      "grade": {
       "p": 0.5,
@@ -1843,7 +1870,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 1
+    "unpriced": 0
    }
   },
   {
@@ -1857,6 +1884,7 @@
    "other_props": [],
    "lines": [],
    "model_home": 7.4,
+   "qb_note": "ARI: Josh Johnson starts (Kedon Slovis out (ESPN: Out)); your team grade and spread use Josh Johnson (-0.1 pts for ARI)",
    "teaser": {
     "spread_home": 6.5,
     "total": 44.5,
@@ -1886,8 +1914,7 @@
     "stacks": [],
     "clash": [],
     "unpriced": 0
-   },
-   "qb_note": "ARI: Josh Johnson starts (Kedon Slovis out (ESPN: Out)); your team grade and spread use Josh Johnson (-0.1 pts for ARI)"
+   }
   },
   {
    "id": 291064,
@@ -2009,7 +2036,13 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 305184,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Will Howard",
+      "team": "PIT"
      }
     }
    ],
@@ -2024,7 +2057,7 @@
      "play": "PIT +138",
      "odds": 138,
      "units": 0.72,
-     "record": "31-30",
+     "record": "35-32-1",
      "note": "",
      "grade": {
       "p": 0.383,
@@ -2245,7 +2278,7 @@
    "model_home": -3.7,
    "teaser": {
     "spread_home": -3.0,
-    "total": 42.5,
+    "total": 41.5,
     "legs": [
      {
       "team": "TB",
@@ -2265,7 +2298,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -2334,7 +2367,7 @@
       "Action Pod NFL Picks (Action Network)"
      ],
      "n_experts": 1,
-     "model_proj": 4.8,
+     "model_proj": 4.9,
      "best": null,
      "price_ok": false,
      "injury": "",
@@ -2350,51 +2383,51 @@
      "p_lines": [
       [
        4.5,
-       0.4688
+       0.4838
       ]
      ],
      "q": [
       0.0,
       0.0,
-      1.04,
-      1.11,
-      1.18,
-      1.98,
-      2.08,
-      2.17,
-      2.27,
-      2.36,
-      2.42,
-      3.03,
-      3.15,
-      3.25,
-      3.35,
-      3.45,
-      3.54,
-      3.91,
-      4.04,
-      4.17,
-      4.31,
-      4.46,
-      4.64,
-      4.77,
-      4.94,
-      5.12,
-      5.33,
-      5.59,
-      5.8,
-      5.97,
-      6.15,
-      6.38,
-      6.7,
-      7.02,
-      7.28,
-      7.84,
-      8.18,
-      8.86,
-      9.45,
-      10.38,
-      16.27
+      1.07,
+      1.13,
+      1.2,
+      2.02,
+      2.12,
+      2.22,
+      2.32,
+      2.41,
+      2.47,
+      3.09,
+      3.22,
+      3.32,
+      3.42,
+      3.52,
+      3.62,
+      3.99,
+      4.13,
+      4.26,
+      4.4,
+      4.55,
+      4.74,
+      4.87,
+      5.04,
+      5.22,
+      5.44,
+      5.7,
+      5.92,
+      6.1,
+      6.28,
+      6.52,
+      6.84,
+      7.17,
+      7.43,
+      8.01,
+      8.35,
+      9.04,
+      9.65,
+      10.59,
+      16.61
      ]
     }
    ],
@@ -2435,7 +2468,7 @@
      "play": "KC +154",
      "odds": 154,
      "units": 0.65,
-     "record": "31-30",
+     "record": "35-32-1",
      "note": "",
      "grade": {
       "p": 0.404,
@@ -2489,6 +2522,107 @@
    "kick_et": "Sun Dec 27, 8:20 PM ET",
    "props": [
     {
+     "player": "Josh Cameron",
+     "team": "JAX",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 1.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 2.5,
+     "best": {
+      "book": "Novig",
+      "line": 1.5,
+      "odds": -104,
+      "edge": -0.163,
+      "p": 0.347,
+      "stake": 52.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Ana"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": -104,
+       "edge": -0.163,
+       "p": 0.347,
+       "stake": 52.0
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 1.5,
+       "odds": -112,
+       "edge": -0.182,
+       "p": 0.347,
+       "stake": 56.0
+      },
+      "book": {
+       "book": "FanDuel",
+       "line": 1.5,
+       "odds": -112,
+       "edge": -0.182,
+       "p": 0.347,
+       "stake": 56.0
+      }
+     },
+     "p_lines": [
+      [
+       1.5,
+       0.3466
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.91,
+      0.93,
+      0.95,
+      0.97,
+      0.99,
+      1.01,
+      1.03,
+      1.06,
+      1.08,
+      1.83,
+      1.86,
+      1.91,
+      1.96,
+      2.0,
+      2.04,
+      2.07,
+      2.11,
+      2.14,
+      2.73,
+      2.8,
+      2.87,
+      2.95,
+      3.02,
+      3.11,
+      3.19,
+      3.65,
+      3.75,
+      3.84,
+      3.99,
+      4.14,
+      4.33,
+      4.89,
+      5.29,
+      5.83,
+      6.52,
+      10.69
+     ]
+    },
+    {
      "player": "Brenton Strange",
      "team": "JAX",
      "stat": "receptions",
@@ -2500,21 +2634,28 @@
      "n_experts": 1,
      "model_proj": 3.0,
      "best": {
-      "book": "Kalshi",
+      "book": "theScore Bet",
       "line": 2.5,
-      "odds": -126,
-      "edge": -0.041,
+      "odds": 100,
+      "edge": 0.016,
       "p": 0.516,
-      "stake": 63.0
+      "stake": 50.0
      },
      "price_ok": true,
      "injury": "",
-     "status": "negative",
+     "status": "no edge",
      "why": [
       "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV "
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 2.5,
+       "odds": -120,
+       "edge": -0.029,
+       "p": 0.516,
+       "stake": 60.0
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 2.5,
@@ -2523,7 +2664,14 @@
        "p": 0.516,
        "stake": 63.0
       },
-      "book": null
+      "book": {
+       "book": "theScore Bet",
+       "line": 2.5,
+       "odds": 100,
+       "edge": 0.016,
+       "p": 0.516,
+       "stake": 50.0
+      }
      },
      "p_lines": [
       [
@@ -2576,93 +2724,6 @@
      ],
      "no_bt": true,
      "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
-    },
-    {
-     "player": "Josh Cameron",
-     "team": "JAX",
-     "stat": "receptions",
-     "side": "Under",
-     "expert_line": 1.5,
-     "experts": [
-      "Derek Carty (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 2.5,
-     "best": {
-      "book": "Kalshi",
-      "line": 1.5,
-      "odds": -107,
-      "edge": -0.17,
-      "p": 0.347,
-      "stake": 53.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Ana"
-     ],
-     "venues": {
-      "novig": null,
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 1.5,
-       "odds": -107,
-       "edge": -0.17,
-       "p": 0.347,
-       "stake": 53.5
-      },
-      "book": null
-     },
-     "p_lines": [
-      [
-       1.5,
-       0.3466
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.91,
-      0.93,
-      0.95,
-      0.97,
-      0.99,
-      1.01,
-      1.03,
-      1.06,
-      1.08,
-      1.83,
-      1.86,
-      1.91,
-      1.96,
-      2.0,
-      2.04,
-      2.07,
-      2.11,
-      2.14,
-      2.73,
-      2.8,
-      2.87,
-      2.95,
-      3.02,
-      3.11,
-      3.19,
-      3.65,
-      3.75,
-      3.84,
-      3.99,
-      4.14,
-      4.33,
-      4.89,
-      5.29,
-      5.83,
-      6.52,
-      10.69
-     ]
     }
    ],
    "other_props": [],

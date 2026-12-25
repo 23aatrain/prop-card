@@ -261,6 +261,15 @@
       "source": "https://www.si.com/college/southcarolina/south-carolina-football-roster-update-who-is-declaring-for-the-2027-nfl-draft-or-entering-the-transfer-portal-01m9x2sqpnyx",
       "first_seen": "2026-12-15T15:19:20Z",
       "note": "Beamer said Dec 15 he will enter the portal; no word on the Birmingham Bowl. Played one game this season"
+    },
+    {
+      "team": "Houston",
+      "player": "Conner Weigman",
+      "pos": "QB",
+      "reason": "shoulder injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "missed Houston's last two regular-season games (old news); Willie Fritz says he wants to play in the Alamo Bowl if healthy; status open"
     }
   ],
   "absences": [
@@ -2539,6 +2548,46 @@
       "source": "https://sportstalksc.com/usc/south-carolina-wont-face-east-carolinas-expected-starting-quarterback-in-the-birmingham-bowl/",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "QB, expected Birmingham Bowl starter; left the team Wed Dec 23 morning to enter the portal (Stephen Igoe/RotoWire Dec 23, BroBible Dec 23 20:21 UTC); coach Blake Harrell confirmed Dec 23, Mitch Griffis starts"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Victor Earl",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "LB; season-ending injury from the regular season (old news: not a regular or missed the last game), listed out for the 68 Ventures Bowl by SportsBettingDime; first_seen is the tracker's date, the injury itself is older"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Tommy McIntosh",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "WR; season-ending injury from the regular season (old news: not a regular or missed the last game), listed out for the 68 Ventures Bowl by SportsBettingDime; first_seen is the tracker's date, the injury itself is older"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "James Reinbold",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "DL; season-ending injury from the regular season (old news: not a regular or missed the last game), listed out for the 68 Ventures Bowl by SportsBettingDime; first_seen is the tracker's date, the injury itself is older"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Joey VanWetzinga",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "DL; season-ending injury from the regular season (old news: not a regular or missed the last game), listed out for the 68 Ventures Bowl by SportsBettingDime; first_seen is the tracker's date, the injury itself is older"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Hunter Zirkle",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "DL; season-ending injury from the regular season (old news: not a regular or missed the last game), listed out for the 68 Ventures Bowl by SportsBettingDime; first_seen is the tracker's date, the injury itself is older"
     }
   ]
 }

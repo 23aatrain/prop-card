@@ -63,15 +63,6 @@ GB,Carrington Valentine,CB,77,current,noneL,0.75,0.93,0.37,0.14
 GB,Zaire Franklin,LB,78,current,noneL,1.0,0.93,0.58,0.16
 GB,Kevin Zeitler,OL,79,current,noneL,0.68,0.93,0.25,0.19
 GB,Micah Parsons,DL,98,current,listedL,0.5,0.97,0.22,0.27
-HOU,Ed Ingram,OL,77,current,out,0.76,0.0,0.71,-0.3
-HOU,Tommy Togiai,DL,77,current,out,0.75,0.0,0.66,-0.28
-HOU,Henry To'oTo'o,LB,75,current,out,0.94,0.0,0.75,-0.27
-HOU,Azeez Al-Shaair,LB,83,current,roster_out,0.95,0.0,0.41,-0.24
-HOU,David Montgomery,RB,81,current,roster_out,0.47,0.0,0.25,-0.13
-HOU,Kayshon Boutte,WR,77,current,noneN,0.46,0.03,0.3,-0.12
-HOU,Marvin Harrison Jr.,WR,76,current,noneL,0.62,0.93,0.27,0.12
-HOU,Danielle Hunter,DL,90,current,listedL,0.78,0.97,0.53,0.18
-HOU,Braden Smith,OL,82,current,listedL,0.97,0.97,0.36,0.33
 IND,Sauce Gardner,CB,88,current,roster_out,0.74,0.0,0.57,-0.41
 IND,Grover Stewart,DL,83,current,roster_out,0.57,0.0,0.59,-0.34
 IND,CJ Allen,LB,73,current,roster_out,0.85,0.0,0.54,-0.17
@@ -134,25 +125,13 @@ NYG,Brian Burns,LB,88,current,roster_out,0.64,0.0,0.14,-0.1
 NYG,Micah McFadden,LB,76,current,noneL,1.0,0.93,0.64,0.11
 NYG,Ar'Darius Washington,S,77,current,noneL,0.99,0.93,0.66,0.11
 NYG,Paulson Adebo,CB,76,current,noneL,0.99,0.93,0.53,0.15
-NYG,Colton Hood,CB,75,current,noneL,0.65,0.93,0.16,0.17
+NYG,Colton Hood,CB,75,current,noneL,0.65,0.93,0.16,0.16
 NYJ,Dylan Parham,OL,79,current,listedL,0.77,0.97,0.53,0.1
 NYJ,Minkah Fitzpatrick,S,90,current,noneL,0.99,0.93,0.8,0.1
 NYJ,D'Angelo Ponds,CB,75,current,noneL,0.64,0.93,0.31,0.1
 NYJ,David Onyemata,DL,77,current,noneL,0.45,0.93,0.13,0.12
 NYJ,Omar Cooper Jr.,WR,76,current,noneL,0.73,0.93,0.33,0.14
 NYJ,Jordan Meredith,OL,73,current,noneL,0.94,0.93,0.4,0.14
-PHI,Zack Baun,LB,93,current,roster_out,0.87,0.0,0.47,-0.41
-PHI,Riq Woolen,CB,80,current,out,0.88,0.0,0.65,-0.33
-PHI,Saquon Barkley,RB,89,current,roster_out,0.37,0.0,0.38,-0.29
-PHI,Darius Cooper,WR,73,current,out,0.76,0.0,0.61,-0.19
-PHI,Jalen Carter,DL,86,current,qL,0.63,0.75,0.74,-0.18
-PHI,Jalyx Hunt,LB,76,current,roster_out,0.54,0.0,0.43,-0.17
-PHI,Jonathan Greenard,LB,82,current,roster_out,0.52,0.0,0.31,-0.17
-PHI,Lane Johnson,OL,97,launch or unrated,noneN,0.8,0.03,0.16,-0.14
-PHI,Dontayvion Wicks,WR,78,current,roster_out,0.82,0.0,0.24,-0.11
-PHI,Will Shipley,RB,74,current,out,0.51,0.0,0.3,-0.1
-PHI,Landon Dickerson,OL,81,current,listedL,0.94,0.97,0.71,0.11
-PHI,DeVonta Smith,WR,92,current,listedL,0.83,0.97,0.58,0.18
 PIT,Mason McCormick,OL,81,current,roster_out,0.84,0.0,0.52,-0.28
 PIT,Keeanu Benton,DL,77,current,roster_out,0.61,0.0,0.61,-0.26
 PIT,Asante Samuel Jr.,CB,75,current,noneL,0.11,0.93,0.51,-0.15

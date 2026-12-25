@@ -2649,6 +2649,38 @@
       "first_seen": "2026-10-23T12:00:00Z",
       "out_since": "2026-10-22",
       "note": "RB; lower-body injury vs App State Oct 22 (RotoWire Oct 23), missed JMU's last four games (old news); Field Level Media Dec 24: will be unavailable for the Fenway Bowl"
+    },
+    {
+      "team": "Virginia",
+      "player": "Landon Danley",
+      "reason": "injury",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; season-ending injury, confirmed out by Virginia (Sports Betting Dime, also Sportsbook Review Dec 23); missed the final regular-season game, so first_seen is the last game's date (first report date not found)"
+    },
+    {
+      "team": "James Madison",
+      "player": "KD Mosley",
+      "reason": "injury",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "TE; listed out, season-ending injury (Sportsbook Review tracker, Dec 23); missed the final regular-season game; first report date not found"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Jonathan Agumadu",
+      "reason": "injury",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; listed out, sidelined since Week 9 (Sportsbook Review tracker, Dec 23); first report date not found"
+    },
+    {
+      "team": "Duke",
+      "player": "Patrick Smith-Young",
+      "reason": "injury",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "S; listed out, season-ending injury (Sportsbook Review tracker, Dec 23); missed the final regular-season game; first report date not found"
     }
   ]
 }

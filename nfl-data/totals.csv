@@ -1,6 +1,6 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-16,2026-12-25,BUF @ DEN,49.3,52.5,Under,3.2,B,26.5,22.8,"53F, wind 7 mph",1.9
-16,2026-12-25,LA @ SEA,41.7,38.5,Over,3.2,B,18.8,22.8,"42F, wind 4 mph",1.1
+16,2026-12-25,BUF @ DEN,49.3,52.5,Under,3.2,B,26.5,22.8,"53F, wind 8 mph",1.9
+16,2026-12-25,LA @ SEA,41.7,38.5,Over,3.2,B,18.8,22.8,"42F, wind 5 mph",1.1
 16,2026-12-26,WAS @ MIN,44.5,42.5,Over,2.0,C,19.0,25.5,indoors,2.0
 16,2026-12-27,ARI @ NO,46.4,44.5,Over,1.9,C,19.5,27.0,indoors,2.0
 16,2026-12-27,TB @ ATL,44.3,42.5,Over,1.8,C,24.0,20.3,indoors,1.4
@@ -11,6 +11,6 @@ week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,we
 16,2026-12-27,JAX @ DAL,53.7,54.5,Under,0.8,D,28.7,25.0,indoors,2.0
 16,2026-12-26,CIN @ IND,54.2,53.5,Over,0.7,D,30.8,23.5,indoors,1.5
 16,2026-12-27,SF @ KC,47.1,47.5,Under,0.4,D,24.9,22.2,"45F, wind 3 mph",1.3
-16,2026-12-25,GB @ CHI,47.7,47.5,Over,0.2,D,22.3,25.4,"32F, wind 13 mph",1.1
 16,2026-12-27,CLE @ BAL,41.7,41.5,Over,0.2,D,19.4,22.3,"45F, wind 8 mph",1.1
+16,2026-12-25,GB @ CHI,47.6,47.5,Over,0.1,D,22.3,25.3,"32F, wind 14 mph",1.1
 16,2026-12-27,LAC @ MIA,42.4,42.5,Under,0.1,D,23.8,18.5,"77F, wind 7 mph",2.3

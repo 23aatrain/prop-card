@@ -1,9 +1,9 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-16,2026-12-24,HOU @ PHI,42.2,35.5,Over,6.7,A,24.3,17.9,"59F, wind 10 mph",1.7
-16,2026-12-25,BUF @ DEN,48.4,52.5,Under,4.1,B,25.7,22.6,"57F, wind 10 mph",1.9
+16,2026-12-24,HOU @ PHI,41.1,35.5,Over,5.6,A,24.2,16.9,"62F, wind 11 mph",1.7
+16,2026-12-25,BUF @ DEN,47.2,52.5,Under,5.3,A,25.2,22.0,"56F, wind 14 mph",1.9
 16,2026-12-25,LA @ SEA,41.5,38.5,Over,3.0,C,18.5,23.0,"41F, wind 6 mph",1.1
+16,2026-12-25,GB @ CHI,46.5,48.5,Under,2.0,C,21.5,25.0,"30F, wind 14 mph",1.1
 16,2026-12-27,ARI @ NO,46.5,44.5,Over,2.0,C,19.5,27.0,indoors,2.0
-16,2026-12-25,GB @ CHI,46.6,48.5,Under,1.9,C,21.6,25.0,"29F, wind 14 mph",1.1
 16,2026-12-27,TB @ ATL,44.3,42.5,Over,1.8,C,24.0,20.3,indoors,1.4
 16,2026-12-28,NYG @ DET,48.9,50.5,Under,1.6,C,20.9,28.0,indoors,1.5
 16,2026-12-26,WAS @ MIN,44.1,42.5,Over,1.6,C,19.1,25.0,indoors,2.0

@@ -38,7 +38,7 @@ jobs:
           while [ "$(date +%s)" -lt "$end" ]; do
             t0=$(date +%s)
             # pick up script changes and new absences pushed while this run is going
-            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_slow_books.py tools/arb_scan.py tools/cfb_optout_alerts.py cfb-data/cfb_absences.json
+            git fetch -q --depth=1 origin main && git checkout -q FETCH_HEAD -- tools/cfb_slow_books.py tools/arb_scan.py tools/cfb_optout_alerts.py cfb-data/cfb_absences.json cfb-data/cfb_coaches.json
             cp /tmp/slow.json /tmp/next.json
             if timeout 300 python3 tools/cfb_slow_books.py /tmp/next.json; then
               mv /tmp/next.json /tmp/slow.json

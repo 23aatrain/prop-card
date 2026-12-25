@@ -75,6 +75,15 @@ def line(markets, book, period, typ, side):
     return o[0].get('value') if o else None
 
 
+def coach_text(*teams):
+    """Coach news line for a Discord alert (Dec 24 2026, after UTSA/Traylor): who is gone and who coaches the bowl. '' if none."""
+    try: C = json.load(open(os.path.join(ROOT, 'cfb-data/cfb_coaches.json'))).get('coaches') or []
+    except Exception as e: print('cfb_coaches.json not read:', e); return ''
+    C = sorted((c for c in C if c.get('team') in teams), key=lambda c: c.get('role') != 'HC')
+    one = lambda c: f"{c['team']} {c['role']} {c['out']} {c.get('why', 'is gone')}" + (f" ({c['interim']} in the bowl)" if c.get('interim') else '') + (', since midseason' if c.get('since_midseason') else '')
+    return '**Coach news:** ' + '; '.join(map(one, C)) + '. Not in the points.' if C else ''
+
+
 def main(sin, sout):
     st = json.load(open(sin)) if os.path.exists(sin) else {}
     st.setdefault('alerts', []); st.setdefault('paper_1h', {}); st.setdefault('opens', {}); st.setdefault('open_at', {})
@@ -238,7 +247,8 @@ def main(sin, sout):
                 f"All reported after the line opened. Line moved {fmt(round(move, 1))} since the {fmt(g['open'])} open (home spread); about {abs(left):.1f} pts not priced yet. "
                 f"Bet {side} at {fmt(math.ceil(worst * 2) / 2)} or better, 1 unit.\n"
                 f"Small backtest: healthier side 19-6 at the open in 2024-25 bowls (13-12 at the close); speed is the edge. {PAGE}")
-        if post(hook, text):
+        ct = coach_text(hm, aw)
+        if post(hook, text + ('\n' + ct if ct else '')):
             st['alerts'].append(dict(key=g['key'], side=side, line=side_line, left=round(left, 1), est_home=eh, est_away=ea, at=now.isoformat(timespec='minutes')))
     # ---- closing lines (last pre-kickoff consensus), alert grading, CFP trend paper tracks
     st.setdefault('close', {}); st.setdefault('cfp_trends', {})
@@ -288,7 +298,7 @@ def main(sin, sout):
         kick = g['ko'].astimezone(ET).strftime('%a %-m/%-d %-I:%M %p ET')
         if post(hook, f"**CFP big favorite: {fav} {ln:g}** ({aw} at {hm}, {g['notes']}, {kick})\n"
                       f"Favorites of 7+ covered 16-9 in CFP games since 2014 and 8-3 in conference title games since 2022 (24-12); "
-                      f"big-game margins run about 1.5x the line. Small sample: 1 unit, at -{abs(g['cur']):g} or better (lower number). {PAGE}"):
+                      f"big-game margins run about 1.5x the line. Small sample: 1 unit, at -{abs(g['cur']):g} or better (lower number). {PAGE}" + (lambda c: '\n' + c if c else '')(coach_text(hm, aw))):
             st['bigfav_sent'].append(g['key'])
     st['updated'] = now.isoformat(timespec='minutes')
     json.dump(st, open(sout, 'w'), indent=1)

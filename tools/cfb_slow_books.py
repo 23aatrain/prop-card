@@ -126,7 +126,8 @@ def news_text(g, cur, opt):
         t = f'Since the open: {hm} {pts(op)} to {pts(h)}. Logged absences are worth about {abs(expl):.1f} pts' + (f' toward {hm if expl < 0 else aw}' if abs(expl) >= .05 else '') + (f' ({who})' if who else '') + '.'
         if abs(left) >= 3: t += f' **About {abs(left):.1f} pts unexplained: check the news.**'
         if unc: t += f' Unconfirmed: {", ".join(unc[:4])}' + (f' +{len(unc) - 4} more' if len(unc) > 4 else '') + '.'
-        return t
+        ct = O.coach_text(aw, hm) if hasattr(O, 'coach_text') else ''
+        return t + ('\n' + ct if ct else '')
     return 'No opener on file for this game.'
 
 

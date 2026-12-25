@@ -1,8 +1,8 @@
 {
-"updated": "2026-12-25T03:33:40.271068+00:00",
+"updated": "2026-12-25T09:06:12.938534+00:00",
 "edge": 1.0,
 "season_check": {
-"games": 830,
+"games": 829,
 "through": "2026-12-23",
 "at_open": {
 "w": 75,
@@ -315,5 +315,114 @@
 }
 }
 },
-"games": []
+"games": [
+{
+"date": "2026-12-27",
+"start": "2026-12-27T19:00Z",
+"home": "Duquesne",
+"away": "Cleary University",
+"neutral": false,
+"ok": false,
+"v2": {
+"p_mk3": 10.3875,
+"p_mkt": 11.2148,
+"p_pts": 22.9411,
+"p_luck": 24.7363,
+"p_fast": 15.905,
+"site": 1.0,
+"ats3": -12.1667,
+"ats10": -2.2857,
+"last": -0.692,
+"lk": -7.8278,
+"rest": -3.0,
+"g7": 1.0,
+"away_run": -1.0,
+"gp": 1.0,
+"mv5": 0.1875,
+"mv15": -0.1471,
+"mvc": -0.075
+}
+},
+{
+"date": "2026-12-27",
+"start": "2026-12-27T20:00Z",
+"home": "Saint Louis",
+"away": "Missouri Baptist",
+"neutral": false,
+"ok": false,
+"v2": {
+"p_mk3": 28.4735,
+"p_mkt": 28.0117,
+"p_pts": 35.8168,
+"p_luck": 30.6364,
+"p_fast": 29.2658,
+"site": 1.0,
+"ats3": -3.5,
+"ats10": -1.8214,
+"last": 2.4924,
+"lk": 21.8408,
+"rest": -3.0,
+"g7": 1.0,
+"away_run": -1.0,
+"gp": 1.0,
+"mv5": -0.625,
+"mv15": 0.0312,
+"mvc": -0.075
+}
+},
+{
+"date": "2026-12-27",
+"start": "2026-12-27T20:30Z",
+"home": "Sam Houston",
+"away": "Our Lady of the Lake",
+"neutral": false,
+"ok": false,
+"v2": {
+"p_mk3": 2.8948,
+"p_mkt": 3.7457,
+"p_pts": 25.7911,
+"p_luck": 21.1349,
+"p_fast": 20.2566,
+"site": 1.0,
+"ats3": 4.5,
+"ats10": 4.8571,
+"last": 2.9682,
+"lk": 9.0037,
+"rest": -2.0,
+"g7": 0.0,
+"away_run": 4.0,
+"gp": 1.0,
+"mv5": 0.0625,
+"mv15": -0.5312,
+"mvc": -0.175
+}
+},
+{
+"date": "2026-12-27",
+"start": "2026-12-27T21:00Z",
+"home": "George Mason",
+"away": "McDaniel",
+"neutral": false,
+"ok": false,
+"v2": {
+"p_mk3": 26.5722,
+"p_mkt": 26.5792,
+"p_pts": 32.4677,
+"p_luck": 31.7844,
+"p_fast": 26.8537,
+"site": 1.0,
+"ats3": -4.1667,
+"ats10": -0.0357,
+"last": 0.0624,
+"lk": 9.462,
+"rest": -5.0,
+"g7": 1.0,
+"away_run": -1.0,
+"gp": 1.0,
+"mv5": -0.1875,
+"mv15": 0.2222,
+"mvc": -0.075
+}
+}
+]
 }

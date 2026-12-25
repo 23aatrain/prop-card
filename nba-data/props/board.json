@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 2:06 PM ET",
+"updated": "Fri Dec 25, 2:17 PM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -171,7 +171,7 @@
 ],
 "line": 9.5,
 "odds": -125.0,
-"book": "Fanatics",
+"book": "FanDuel",
 "model": {
 "proj": 11.2,
 "min": 28.2,
@@ -391,14 +391,14 @@
 }
 ],
 "line": 19.5,
-"odds": -110.0,
-"book": "Fanatics",
+"odds": -113.0,
+"book": "Caesars",
 "model": {
 "proj": 17.9,
 "min": 32.7,
 "p": 0.383,
 "push": 0.0,
-"ev": -0.269
+"ev": -0.278
 }
 },
 {
@@ -489,14 +489,14 @@
 }
 ],
 "line": 9.5,
-"odds": -100.0,
-"book": "FanDuel",
+"odds": -104.0,
+"book": "Caesars",
 "model": {
 "proj": 10.5,
 "min": 27.5,
 "p": 0.529,
 "push": 0.0,
-"ev": 0.059
+"ev": 0.038
 }
 },
 {
@@ -549,14 +549,14 @@
 }
 ],
 "line": 31.5,
-"odds": -118.0,
+"odds": -114.0,
 "book": "FanDuel",
 "model": {
 "proj": 30.4,
 "min": 35.1,
 "p": 0.415,
 "push": 0.0,
-"ev": -0.233
+"ev": -0.22
 }
 }
 ],
@@ -652,14 +652,14 @@
 }
 ],
 "line": 24.5,
-"odds": -102.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "BetMGM",
 "model": {
 "proj": 21.7,
 "min": 33.3,
 "p": 0.336,
 "push": 0.0,
-"ev": -0.335
+"ev": -0.344
 }
 }
 ],

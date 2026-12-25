@@ -1,0 +1,38 @@
+name: Skeptic check (paper)
+# Aidan, Dec 25 2026: argue against every bet on every board and track whether the flagged ones do worse (tools/skeptic.py).
+# PAPER ONLY: changes no board, card or alert, and posts nothing. State: skeptic.json on the skeptic-data branch, read by skeptic.html.
+on:
+  schedule:
+    - cron: '9,29,49 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/skeptic.yml', 'tools/skeptic.py']
+permissions:
+  contents: write
+concurrency:
+  group: skeptic
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check every play and save
+        env:
+          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+        run: |
+          python3 tools/skeptic.py --test
+          # never start from an empty record: the branch exists, so a failed read stops the run
+          git fetch -q --depth 1 origin skeptic-data
+          git show FETCH_HEAD:skeptic.json > /tmp/skeptic.json
+          python3 -c "import json;assert json.load(open('/tmp/skeptic.json'))['plays']"
+          mkdir -p /tmp/data
+          for b in nba-halves-data nba-1h-data cbb-halves-data wcbb-paper-data; do
+            mkdir -p /tmp/data/$b; git fetch -q --depth 1 origin $b && git archive FETCH_HEAD | tar x -C /tmp/data/$b || echo "could not read $b"
+          done
+          python3 tools/skeptic.py /tmp/skeptic.json /tmp/data
+          mkdir /tmp/pub && cd /tmp/pub && git init -q -b skeptic-data && cp /tmp/skeptic.json . && git add skeptic.json
+          git -c user.name="skeptic-bot" -c user.email="actions@users.noreply.github.com" commit -qm "skeptic check $(date -u +%FT%TZ)"
+          git push -q --force "$REPO_URL" skeptic-data

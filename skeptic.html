@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skeptic Check</title>
+<script>if(location.pathname.indexOf('/prop-card/')!==0)location.replace('index.html')</script>
+<!-- Skeptic check PAPER TEST (Aidan, Dec 25 2026: "do it for all bets"). Data: skeptic.json on the skeptic-data branch, rebuilt about every
+     20 minutes by .github/workflows/skeptic.yml (tools/skeptic.py). Changes nothing on any board, card or alert. Main site only. -->
+<!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
+<script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
+<script data-goatcounter="https://23aatrain.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c0d1c;--card:#1a1b33;--ink:#f4f6fb;--mut:#9aa3b8;--line:#2c2e52;--or:#ff8a3d;--good:#3ddc84;--bad:#ff6b72;--hi:#ffd2b0;--edge:#3a3d6b}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f1f2f8;--card:#fff;--ink:#12132a;--mut:#565d74;--line:#d9dcea;--or:#c2410c;--good:#15803d;--bad:#c0262f;--hi:#9a3412;--edge:#c9cde0}}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;background:radial-gradient(120% 60% at 50% -10%,color-mix(in srgb,var(--or) 16%,var(--bg)) 0%,var(--bg) 55%) fixed,var(--bg)}
+.band{padding:clamp(20px,3.5vw,44px) max(14px,env(safe-area-inset-right,0px)) 20px max(14px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1072px;margin:0 auto}
+h1,h2,.num{font-family:"Bebas Neue","Barlow Condensed","Arial Narrow",Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+h1{font-size:clamp(44px,12vw,64px);line-height:.9;margin:4px 0 8px}
+h2{font-size:30px;line-height:1.1;margin:28px 0 6px}
+h3{font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin:14px 0 6px}
+p{margin:.3em 0 .9em;max-width:72ch}.mut{color:var(--mut);font-size:14px}
+.eyebrow{font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:99px;border:1px solid var(--edge);color:var(--mut)}
+.pill.paper{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}
+.kpis{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0}.kpis div{font-size:13px;color:var(--mut)}.kpis b{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;font-size:30px;display:block;line-height:1.05;color:var(--ink)}
+.game{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.game .hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.game .hd b{font-size:18px}
+.prop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.prop:first-of-type{border-top:0}
+.prop .who{font-weight:700}.prop .bet{font-size:15px}.prop .r{text-align:right;font-size:14px}
+.prop .ex{grid-column:1/-1;font-size:13px;color:var(--mut)}
+.prop.dim{opacity:.62}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;min-height:28px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:12px;color:var(--mut);font-weight:600}
+td.n,th.n{text-align:right}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.how{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:5;font:700 15px Barlow,system-ui,sans-serif;background:var(--or);color:#111;border:0;border-radius:99px;padding:11px 18px;min-height:44px;box-shadow:0 6px 20px #0007;cursor:pointer}
+dialog{max-width:640px;width:calc(100% - 28px);background:var(--card);color:var(--ink);border:1px solid var(--edge);border-radius:14px;padding:18px 20px}
+dialog::backdrop{background:#000a}
+dialog button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--edge);background:transparent;color:var(--ink);cursor:pointer}
+
+.v{display:inline-block;font:700 13px "Barlow Condensed",system-ui,sans-serif;letter-spacing:.08em;padding:2px 9px;border-radius:99px;border:1px solid currentColor;white-space:nowrap}
+.v.KEEP{color:var(--good)}.v.RECHECK{color:var(--or)}.v.DROP{color:var(--bad)}
+.prop .ex b{color:var(--ink)}td.wr{white-space:normal;min-width:150px}
+</style>
+</head><body><script src="site-nav.js"></script>
+<div class="band"><div class="wrap">
+  <div class="eyebrow">Tools · All sports · Paper test</div>
+  <h1>Skeptic Check</h1>
+  <p>Argues against every bet, then tracks whether the ones it flags really do worse. <b>Paper only:</b> no board, card or alert changes.</p>
+  <p class="mut" id="upd">Loading…</p>
+  <div id="ans"></div>
+
+  <h2>Open plays</h2>
+  <div id="open"></div>
+
+  <h2>Live record</h2>
+  <p class="mut">Scored on the verdict each play got when it was first seen.</p>
+  <div class="tw" id="live"></div>
+
+  <h2>Past plays</h2>
+  <p class="mut">Finished before the test began. Never mixed into the live record.</p>
+  <div class="tw" id="lb"></div>
+
+  <h2>By objection</h2>
+  <p class="mut">Live and past plays together. A play can have more than one.</p>
+  <div class="tw" id="why"></div>
+
+  <h2>Are the model's chances honest?</h2>
+  <p class="mut">Plays with a win chance attached. The two percentages should match.</p>
+  <div class="tw" id="cal"></div>
+
+  <h2>Your placed bets</h2>
+  <p class="mut">Checked the same way and kept separate, since most are also on a board above.</p>
+  <div class="tw" id="mine"></div>
+
+  <h2>How it works</h2>
+  <p class="mut"><b>DROP</b> means a hard objection: worse than -150 or past its worst playable price, no edge at the price, the line moved a point or more against it (or 3% in price), a player ruled out or doubtful, or the board stopped listing it.
+  <b>RECHECK</b> means a soft one: no price or an old one, an edge under 2%, a model far from the market (12%+ in win chance, 7+ points on a spread, 10+ on a total), a questionable player, a +300 or longer shot, one analyst with under 100 graded picks, another model or analyst on the other side, a parlay with no reason its legs are linked, or a placed bet with no edge or reason saved. <b>KEEP</b> means none of these.<br><br>
+  The limits were set before any results were scored. Each play keeps its first verdict and its last one before the start. Every play is sized to win 1 unit. Results come from each tracker's own grading. Past plays are missing some checks, such as injury news.<br><br>
+  A play that starts before the check has seen it isn't scored. CFB is covered through placed bets only, because the CFB model is information only in bowl season.</p>
+  <p style="height:40px"></p>
+</div></div>
+<script>
+const URL_ = 'https://raw.githubusercontent.com/23aatrain/prop-card/skeptic-data/skeptic.json';
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SP = {nfl:'NFL', cfb:'College FB', cbb:'College BB', wcbb:"Women's BB", nba:'NBA', nhl:'NHL', ufc:'UFC'}, V = ['KEEP', 'RECHECK', 'DROP'], BAR = 100;
+const when = t => new Date(t).toLocaleString('en-US', {weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) + ' ET';
+const od = o => o == null ? '' : ' ' + (o > 0 ? '+' : '') + Math.round(o), chip = v => `<span class="v ${v}">${v}</span>`;
+const tally = L => { const s = {w:0, l:0, p:0, u:0, o:0}; L.forEach(e => { e.r === 'W' ? s.w++ : e.r === 'L' ? s.l++ : e.r === 'P' ? s.p++ : e.r ? 0 : s.o++; s.u += e.u || 0; }); s.n = s.w + s.l; return s; };
+const rec = s => s.n ? `${s.w}-${s.l}${s.p ? '-' + s.p : ''}` : '–', pct = s => s.n ? (100 * s.w / s.n).toFixed(1) + '%' : '–';
+const un = s => s.n ? `<span class="${s.u > 0 ? 'good' : s.u < 0 ? 'bad' : ''}">${s.u > 0 ? '+' : s.u < 0 ? '−' : ''}${Math.abs(s.u).toFixed(2)}u</span>` : '–';
+const cells = s => `<td class="n">${rec(s)}</td><td class="n">${pct(s)}</td><td class="n">${un(s)}</td>`;
+const HD = f => `<thead><tr><th>${f}</th><th class="n">Record</th><th class="n">Win rate</th><th class="n">Units</th>`;
+const byV = (L, w) => `<table>${HD(w === 'last' ? 'Last verdict' : 'Verdict')}<th class="n">Open</th></tr></thead><tbody>${V.map(v => { const s = tally(L.filter(e => (e[w] || e.first)[0] === v)); return `<tr><td>${chip(v)}</td>${cells(s)}<td class="n">${s.o}</td></tr>`; }).join('')}</tbody></table>`;
+
+function draw(D) {
+  const P = Object.values(D.plays), now = Date.now(), B = P.filter(e => !e.mine), live = B.filter(e => !e.lb), old = B.filter(e => e.lb);
+  const mins = Math.round((now - new Date(D.updated)) / 6e4);
+  $('#upd').innerHTML = `Updated ${when(D.updated)}` + (mins > 180 ? ' <b class="bad">(running late)</b>' : '') + (D.errors && D.errors.length ? ` <b class="bad">Couldn't read: ${esc(D.errors.join('; '))}</b>` : '');
+  const F = tally(live.filter(e => e.first[0] !== 'KEEP')), K = tally(live.filter(e => e.first[0] === 'KEEP'));
+  const roi = s => s.n ? s.u / s.n : 0, gap = roi(K) - roi(F);
+  $('#ans').innerHTML = `<div class="kpis"><div><b>${rec(K)}</b>Kept, live</div><div><b>${rec(F)}</b>Flagged, live</div><div><b>${F.n}/${BAR}</b>Flagged plays graded</div></div><p><b>${F.n < BAR ? 'Too early to say.' : gap > .05 ? 'So far, flagged plays do worse.' : 'So far, flagging does not help.'}</b> ${F.n < BAR ? `The verdict comes at ${BAR} graded flagged plays.` : `Kept plays are ${Math.abs(gap).toFixed(2)}u a bet ${gap >= 0 ? 'better' : 'worse'}.`}</p>`;
+  const O = P.filter(e => !e.r && !e.lb && new Date(e.t) > now).sort((a, b) => a.t.localeCompare(b.t)), G = {};
+  O.forEach(e => (G[e.sport] ||= []).push(e));
+  $('#open').innerHTML = O.length ? Object.keys(SP).filter(k => G[k]).map(k => `<div class="game"><div class="hd"><b>${SP[k]}</b><span class="mut">${G[k].length} open</span></div>${G[k].map(e => {
+    const l = e.last || e.first, R = l[1].map(f => esc(f[2])).join('. ');
+    return `<div class="prop"><div><div class="who">${esc(e.pick)}${String(e.pick).endsWith(od(e.odds)) ? '' : od(e.odds)}</div><div class="mut">${esc(e.game)} · ${when(e.t)}</div></div><div class="r">${chip(l[0])}</div><div class="ex">${R ? `<b>${R}.</b> ` : ''}${esc(e.src)}${e.first[0] !== l[0] ? `. Was ${e.first[0]} at first` : ''}</div></div>`; }).join('')}</div>`).join('') : '<p class="mut no-fold">No open plays right now.</p>';
+  $('#live').innerHTML = byV(live, 'first'); $('#lb').innerHTML = byV(old, 'first'); $('#mine').innerHTML = byV(P.filter(e => e.mine), 'first');
+  const W = Object.entries(D.checks).map(([c, n]) => [n, ['first', 'last'].map(w => tally(B.filter(e => (e[w] || e.first)[1].some(f => f[0] === c))))]).filter(x => x[1].some(s => s.n || s.o));
+  $('#why').innerHTML = `<table><thead><tr><th>Objection</th><th class="n">When first seen</th><th class="n">Units</th><th class="n">By the start</th><th class="n">Units</th></tr></thead><tbody>${W.map(([n, [a, b]]) => `<tr><td class="wr">${esc(n)}</td><td class="n">${rec(a)}</td><td class="n">${un(a)}</td><td class="n">${rec(b)}</td><td class="n">${un(b)}</td></tr>`).join('')}</tbody></table>`;
+  const C = B.filter(e => e.p != null && (e.r === 'W' || e.r === 'L')), bins = [[0, .5, 'Under 50%'], [.5, .55, '50–55%'], [.55, .6, '55–60%'], [.6, .65, '60–65%'], [.65, 1.01, '65% and up']];
+  $('#cal').innerHTML = `<table><thead><tr><th>Model said</th><th class="n">Plays</th><th class="n">Average chance</th><th class="n">Really won</th></tr></thead><tbody>${bins.concat([[0, 1.01, 'All']]).map(([a, b, n]) => { const L = C.filter(e => e.p >= a && e.p < b), s = tally(L); return `<tr><td>${n}</td><td class="n">${L.length}</td><td class="n">${L.length ? (100 * L.reduce((x, e) => x + e.p, 0) / L.length).toFixed(1) + '%' : '–'}</td><td class="n">${pct(s)}</td></tr>`; }).join('')}</tbody></table>`;
+}
+const load = () => fetch(URL_ + '?t=' + Math.floor(Date.now() / 6e4), {cache:'no-store'}).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(draw).catch(() => { if ($('#upd').textContent === 'Loading…') $('#upd').textContent = "Couldn't load the check. Reload to try again."; });
+load(); setInterval(load, 3e5);
+</script>
+</body></html>

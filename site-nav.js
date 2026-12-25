@@ -60,6 +60,9 @@
       { href: 'games.html', label: "Atrain's Games", desc: "You're the Ref and Call the Play" },
       { href: 'games.html#history/', label: 'Past games', menu: false, desc: "Play any earlier day of You're the Ref or Call the Play" } ] }
   ];
+  // Skeptic check: a paper test, so it's listed on the main site only, never on the public or one-book copies (they copy this file).
+  if (location.pathname.indexOf('/prop-card/') === 0) SITE.forEach(function (s) { if (s.id === 'tools') s.pages.splice(3, 0,
+    { href: 'skeptic.html', label: 'Skeptic check', desc: 'Paper test: argues against every bet, then checks if the ones it flags do worse' }); });
   window.PROP_SITE = SITE;
   // Inside a frame (the Edge Sheet shown in ufc.html's Edge sheet tab): the parent page already has the menu.
   var framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; }

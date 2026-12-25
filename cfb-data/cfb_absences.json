@@ -306,6 +306,15 @@
       "source": "https://sports.yahoo.com/college-football/articles/gophers-football-ucf-speed-test-161500401.html",
       "first_seen": "2026-12-23T15:01:00Z",
       "note": "On3 Dec 23: Fleck named him among potential opt-outs; Pioneer Press Dec 25: Gophers 'likely won't have' him, preparing for the NFL; not confirmed"
+    },
+    {
+      "team": "Virginia",
+      "player": "Caleb Hardy",
+      "pos": "LB",
+      "reason": "hamstring, questionable",
+      "source": "https://sports.yahoo.com/college-football/articles/previewing-virginia-football-pinstripe-bowl-171018077.html",
+      "first_seen": "2026-12-25T17:10:00Z",
+      "note": "questionable for Pinstripe Bowl per SB Nation Dec 25"
     }
   ],
   "absences": [
@@ -2681,6 +2690,60 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "S; listed out, season-ending injury (Sportsbook Review tracker, Dec 23); missed the final regular-season game; first report date not found"
+    },
+    {
+      "team": "Virginia",
+      "player": "Myles Brown",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/previewing-virginia-football-pinstripe-bowl-171018077.html",
+      "first_seen": "2026-12-25T17:10:00Z",
+      "note": "LB; out after electing to have an earlier knee surgery (SB Nation via Yahoo, Dec 25)"
+    },
+    {
+      "team": "Virginia",
+      "player": "Noah Vaughn",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-07T22:00:01Z",
+      "note": "RB; transfer plans reported by Dec 7 (SI); out for bowl confirmed Dec 25"
+    },
+    {
+      "team": "Virginia",
+      "player": "Peyton Lewis",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-07T22:00:01Z",
+      "note": "RB; transfer plans reported by Dec 7 (SI); out for bowl confirmed Dec 25"
+    },
+    {
+      "team": "Virginia",
+      "player": "Keke Adams",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "DB; earliest report found Dec 25"
+    },
+    {
+      "team": "Virginia",
+      "player": "Jam Jackson",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "DB; earliest report found Dec 25"
+    },
+    {
+      "team": "Virginia",
+      "player": "Jalen McNair",
+      "reason": "out (reason not given)",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-25T12:00:00Z"
+    },
+    {
+      "team": "Virginia",
+      "player": "Ja'Maric Morris",
+      "reason": "out (reason not given)",
+      "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
+      "first_seen": "2026-12-25T12:00:00Z"
     }
   ]
 }

@@ -751,6 +751,10 @@ def main(boardf, anf, slf, s1, s2, bandsf, betsf, tiersf, nvf='novig_offers.json
         tf = os.path.join(os.path.dirname(os.path.abspath(betsf)), 'totals.csv')
         print(nfl_teaser.add_teasers(B, betsf, tf, AN.get('season'))[2], file=sys.stderr)
     except Exception as e: print(f'teaser check failed ({e})', file=sys.stderr)
+    try:   # Dec 24 2026 (Aidan: "can our pregame log check for correlated parlays"): tools/nfl_corr.py
+        import nfl_corr
+        print(nfl_corr.add_parlays(B), file=sys.stderr)
+    except Exception as e: print(f'correlated parlay check failed ({e})', file=sys.stderr)
     B['games'] = sorted(held + B.get('games', []), key=lambda g: (g.get('start', ''), g.get('game', '')))
     B['tiers'] = {k: v for k, v in T.items()}
     B['grades_note'] = ("Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. "

@@ -1,0 +1,933 @@
+{
+"built": "2026-12-24",
+"source": "nflverse 2018 to week 15 2026, regular season; walk-forward projected lines; [correlation of Over with Over, player-pair games, correlation in 2024-26]",
+"pairs": {
+"self|QB|pass_att|QB|pass_cmp": [
+0.625,
+4465,
+0.623
+],
+"self|QB|pass_att|QB|pass_int": [
+0.124,
+4465,
+0.115
+],
+"opp|QB|pass_att|QB|pass_tds": [
+0.119,
+4250,
+0.1
+],
+"self|QB|pass_att|QB|pass_tds": [
+0.103,
+4465,
+0.116
+],
+"self|QB|pass_att|QB|pass_yds": [
+0.449,
+4465,
+0.427
+],
+"same|QB|pass_att|RB|rec": [
+0.199,
+3319,
+0.207
+],
+"same|QB|pass_att|RB|rec_yds": [
+0.129,
+4187,
+0.124
+],
+"same|QB|pass_att|RB|rush_att": [
+-0.121,
+6588,
+-0.111
+],
+"same|QB|pass_att|RB|rush_yds": [
+-0.126,
+6588,
+-0.104
+],
+"same|QB|pass_att|TE|rec": [
+0.227,
+3434,
+0.28
+],
+"same|QB|pass_att|TE|rec_yds": [
+0.191,
+3434,
+0.215
+],
+"same|QB|pass_att|TEAM|cover": [
+-0.206,
+4353,
+-0.162
+],
+"opp|QB|pass_att|TEAM|cover": [
+0.206,
+4353,
+0.162
+],
+"opp|QB|pass_att|TEAM|team_total": [
+0.175,
+4419,
+0.154
+],
+"same|QB|pass_att|TEAM|win": [
+-0.199,
+4447,
+-0.177
+],
+"opp|QB|pass_att|TEAM|win": [
+0.198,
+4447,
+0.175
+],
+"same|QB|pass_att|WR|rec": [
+0.217,
+11339,
+0.208
+],
+"same|QB|pass_att|WR|rec_yds": [
+0.154,
+11339,
+0.143
+],
+"opp|QB|pass_cmp|QB|pass_tds": [
+0.103,
+4250,
+0.097
+],
+"self|QB|pass_cmp|QB|pass_tds": [
+0.176,
+4465,
+0.176
+],
+"self|QB|pass_cmp|QB|pass_yds": [
+0.55,
+4465,
+0.542
+],
+"same|QB|pass_cmp|RB|rec": [
+0.251,
+3319,
+0.254
+],
+"same|QB|pass_cmp|RB|rec_yds": [
+0.16,
+4187,
+0.162
+],
+"same|QB|pass_cmp|TE|rec": [
+0.263,
+3434,
+0.301
+],
+"same|QB|pass_cmp|TE|rec_yds": [
+0.2,
+3434,
+0.22
+],
+"same|QB|pass_cmp|TEAM|game_total": [
+0.139,
+4426,
+0.137
+],
+"opp|QB|pass_cmp|TEAM|team_total": [
+0.134,
+4419,
+0.129
+],
+"same|QB|pass_cmp|WR|rec": [
+0.254,
+11339,
+0.259
+],
+"same|QB|pass_cmp|WR|rec_yds": [
+0.192,
+11339,
+0.197
+],
+"same|QB|pass_int|TEAM|cover": [
+-0.237,
+4353,
+-0.222
+],
+"opp|QB|pass_int|TEAM|cover": [
+0.237,
+4353,
+0.222
+],
+"same|QB|pass_int|TEAM|team_total": [
+-0.159,
+4416,
+-0.158
+],
+"opp|QB|pass_int|TEAM|team_total": [
+0.138,
+4419,
+0.149
+],
+"same|QB|pass_int|TEAM|win": [
+-0.248,
+4447,
+-0.248
+],
+"opp|QB|pass_int|TEAM|win": [
+0.249,
+4447,
+0.252
+],
+"opp|QB|pass_tds|QB|pass_tds": [
+0.121,
+2125,
+0.087
+],
+"opp|QB|pass_tds|QB|pass_yds": [
+0.117,
+4250,
+0.111
+],
+"self|QB|pass_tds|QB|pass_yds": [
+0.303,
+4465,
+0.323
+],
+"same|QB|pass_tds|TE|td": [
+0.285,
+3434,
+0.273
+],
+"same|QB|pass_tds|TEAM|cover": [
+0.185,
+4353,
+0.189
+],
+"opp|QB|pass_tds|TEAM|cover": [
+-0.185,
+4353,
+-0.189
+],
+"same|QB|pass_tds|TEAM|game_total": [
+0.349,
+4426,
+0.338
+],
+"same|QB|pass_tds|TEAM|team_total": [
+0.399,
+4416,
+0.418
+],
+"opp|QB|pass_tds|TEAM|team_total": [
+0.123,
+4419,
+0.124
+],
+"same|QB|pass_tds|TEAM|win": [
+0.161,
+4447,
+0.169
+],
+"opp|QB|pass_tds|TEAM|win": [
+-0.162,
+4447,
+-0.173
+],
+"same|QB|pass_tds|WR|rec_yds": [
+0.129,
+11339,
+0.126
+],
+"same|QB|pass_tds|WR|td": [
+0.304,
+11339,
+0.324
+],
+"same|QB|pass_yds|RB|rec": [
+0.131,
+3319,
+0.141
+],
+"same|QB|pass_yds|RB|rec_yds": [
+0.141,
+4187,
+0.156
+],
+"same|QB|pass_yds|TE|rec": [
+0.194,
+3434,
+0.206
+],
+"same|QB|pass_yds|TE|rec_yds": [
+0.207,
+3434,
+0.223
+],
+"same|QB|pass_yds|TE|td": [
+0.117,
+3434,
+0.12
+],
+"same|QB|pass_yds|TEAM|game_total": [
+0.258,
+4426,
+0.243
+],
+"same|QB|pass_yds|TEAM|team_total": [
+0.234,
+4416,
+0.267
+],
+"opp|QB|pass_yds|TEAM|team_total": [
+0.127,
+4419,
+0.101
+],
+"same|QB|pass_yds|WR|rec": [
+0.221,
+11339,
+0.219
+],
+"same|QB|pass_yds|WR|rec_yds": [
+0.256,
+11339,
+0.253
+],
+"same|QB|pass_yds|WR|td": [
+0.14,
+11339,
+0.153
+],
+"self|RB|rec|RB|rec_yds": [
+0.577,
+3452,
+0.555
+],
+"same|RB|rec|RB|rush_att": [
+-0.104,
+2021,
+-0.127
+],
+"same|RB|rec|RB|rush_yds": [
+-0.109,
+2021,
+-0.123
+],
+"self|RB|rec_yds|RB|td": [
+0.105,
+4385,
+0.087
+],
+"opp|RB|rush_att|RB|rush_att": [
+-0.132,
+5123,
+-0.135
+],
+"opp|RB|rush_att|RB|rush_yds": [
+-0.103,
+10246,
+-0.127
+],
+"self|RB|rush_att|RB|rush_yds": [
+0.599,
+6936,
+0.567
+],
+"self|RB|rush_att|RB|td": [
+0.246,
+6936,
+0.251
+],
+"same|RB|rush_att|TEAM|cover": [
+0.23,
+6767,
+0.227
+],
+"opp|RB|rush_att|TEAM|cover": [
+-0.23,
+6767,
+-0.227
+],
+"same|RB|rush_att|TEAM|team_total": [
+0.154,
+6862,
+0.124
+],
+"opp|RB|rush_att|TEAM|team_total": [
+-0.129,
+6863,
+-0.133
+],
+"same|RB|rush_att|TEAM|win": [
+0.241,
+6908,
+0.221
+],
+"opp|RB|rush_att|TEAM|win": [
+-0.242,
+6908,
+-0.223
+],
+"self|RB|rush_yds|RB|td": [
+0.26,
+6936,
+0.279
+],
+"same|RB|rush_yds|TEAM|cover": [
+0.18,
+6767,
+0.216
+],
+"opp|RB|rush_yds|TEAM|cover": [
+-0.18,
+6767,
+-0.216
+],
+"same|RB|rush_yds|TEAM|team_total": [
+0.157,
+6862,
+0.186
+],
+"same|RB|rush_yds|TEAM|win": [
+0.187,
+6908,
+0.206
+],
+"opp|RB|rush_yds|TEAM|win": [
+-0.187,
+6908,
+-0.207
+],
+"same|RB|td|TEAM|cover": [
+0.194,
+6767,
+0.199
+],
+"opp|RB|td|TEAM|cover": [
+-0.194,
+6767,
+-0.199
+],
+"same|RB|td|TEAM|game_total": [
+0.16,
+6880,
+0.156
+],
+"same|RB|td|TEAM|team_total": [
+0.253,
+6862,
+0.246
+],
+"same|RB|td|TEAM|win": [
+0.172,
+6908,
+0.17
+],
+"opp|RB|td|TEAM|win": [
+-0.172,
+6908,
+-0.168
+],
+"self|TE|rec|TE|rec_yds": [
+0.638,
+3589,
+0.648
+],
+"self|TE|rec|TE|td": [
+0.231,
+3589,
+0.216
+],
+"self|TE|rec_yds|TE|td": [
+0.221,
+3589,
+0.229
+],
+"same|TE|td|TEAM|game_total": [
+0.162,
+3555,
+0.175
+],
+"same|TE|td|TEAM|team_total": [
+0.168,
+3550,
+0.197
+],
+"same|TEAM|game_total|WR|rec_yds": [
+0.109,
+11790,
+0.12
+],
+"same|TEAM|game_total|WR|td": [
+0.171,
+11790,
+0.149
+],
+"same|TEAM|team_total|WR|rec_yds": [
+0.107,
+11769,
+0.118
+],
+"same|TEAM|team_total|WR|td": [
+0.184,
+11769,
+0.192
+],
+"self|WR|rec|WR|rec_yds": [
+0.633,
+11897,
+0.636
+],
+"self|WR|rec|WR|td": [
+0.252,
+11897,
+0.254
+],
+"self|WR|rec_yds|WR|td": [
+0.279,
+11897,
+0.284
+]
+},
+"all": {
+"same|DEF|tkl|DEF|tkl": 0.034,
+"opp|DEF|tkl|DEF|tkl": -0.048,
+"same|DEF|tkl|QB|pass_att": -0.026,
+"opp|DEF|tkl|QB|pass_att": 0.061,
+"same|DEF|tkl|QB|pass_cmp": -0.037,
+"opp|DEF|tkl|QB|pass_cmp": 0.089,
+"same|DEF|tkl|QB|pass_int": 0.004,
+"opp|DEF|tkl|QB|pass_int": -0.02,
+"same|DEF|tkl|QB|pass_tds": 0.007,
+"opp|DEF|tkl|QB|pass_tds": 0.024,
+"same|DEF|tkl|QB|pass_yds": -0.007,
+"opp|DEF|tkl|QB|pass_yds": 0.059,
+"same|DEF|tkl|QB|rush_yds": -0.02,
+"opp|DEF|tkl|QB|rush_yds": 0.053,
+"same|DEF|tkl|RB|rec": -0.014,
+"opp|DEF|tkl|RB|rec": 0.051,
+"same|DEF|tkl|RB|rec_yds": -0.012,
+"opp|DEF|tkl|RB|rec_yds": 0.044,
+"same|DEF|tkl|RB|rush_att": -0.068,
+"opp|DEF|tkl|RB|rush_att": 0.087,
+"same|DEF|tkl|RB|rush_yds": -0.051,
+"opp|DEF|tkl|RB|rush_yds": 0.071,
+"same|DEF|tkl|RB|td": -0.017,
+"opp|DEF|tkl|RB|td": 0.03,
+"same|DEF|tkl|TE|rec": -0.009,
+"opp|DEF|tkl|TE|rec": 0.055,
+"same|DEF|tkl|TE|rec_yds": -0.003,
+"opp|DEF|tkl|TE|rec_yds": 0.042,
+"same|DEF|tkl|TE|td": 0.007,
+"opp|DEF|tkl|TE|td": 0.012,
+"same|DEF|tkl|TEAM|cover": -0.055,
+"opp|DEF|tkl|TEAM|cover": 0.055,
+"same|DEF|tkl|TEAM|game_total": 0.014,
+"same|DEF|tkl|TEAM|team_total": -0.03,
+"opp|DEF|tkl|TEAM|team_total": 0.059,
+"same|DEF|tkl|TEAM|win": -0.053,
+"opp|DEF|tkl|TEAM|win": 0.054,
+"same|DEF|tkl|WR|rec": -0.009,
+"opp|DEF|tkl|WR|rec": 0.031,
+"same|DEF|tkl|WR|rec_yds": 0.001,
+"opp|DEF|tkl|WR|rec_yds": 0.02,
+"same|DEF|tkl|WR|td": 0.011,
+"opp|DEF|tkl|WR|td": 0.009,
+"opp|QB|pass_att|QB|pass_att": -0.086,
+"opp|QB|pass_att|QB|pass_cmp": -0.081,
+"opp|QB|pass_att|QB|pass_int": -0.095,
+"opp|QB|pass_att|QB|pass_tds": 0.119,
+"opp|QB|pass_att|QB|pass_yds": 0.007,
+"opp|QB|pass_att|QB|rush_yds": -0.01,
+"same|QB|pass_att|RB|rec": 0.199,
+"opp|QB|pass_att|RB|rec": -0.062,
+"same|QB|pass_att|RB|rec_yds": 0.129,
+"opp|QB|pass_att|RB|rec_yds": -0.074,
+"same|QB|pass_att|RB|rush_att": -0.121,
+"opp|QB|pass_att|RB|rush_att": 0.025,
+"same|QB|pass_att|RB|rush_yds": -0.126,
+"opp|QB|pass_att|RB|rush_yds": 0.022,
+"same|QB|pass_att|RB|td": -0.08,
+"opp|QB|pass_att|RB|td": 0.064,
+"same|QB|pass_att|TE|rec": 0.227,
+"opp|QB|pass_att|TE|rec": -0.063,
+"same|QB|pass_att|TE|rec_yds": 0.191,
+"opp|QB|pass_att|TE|rec_yds": -0.033,
+"same|QB|pass_att|TE|td": 0.057,
+"opp|QB|pass_att|TE|td": 0.046,
+"same|QB|pass_att|TEAM|cover": -0.206,
+"opp|QB|pass_att|TEAM|cover": 0.206,
+"same|QB|pass_att|TEAM|game_total": 0.087,
+"same|QB|pass_att|TEAM|team_total": -0.037,
+"opp|QB|pass_att|TEAM|team_total": 0.175,
+"same|QB|pass_att|TEAM|win": -0.199,
+"opp|QB|pass_att|TEAM|win": 0.198,
+"same|QB|pass_att|WR|rec": 0.217,
+"opp|QB|pass_att|WR|rec": -0.018,
+"same|QB|pass_att|WR|rec_yds": 0.154,
+"opp|QB|pass_att|WR|rec_yds": 0.013,
+"same|QB|pass_att|WR|td": 0.036,
+"opp|QB|pass_att|WR|td": 0.06,
+"opp|QB|pass_cmp|QB|pass_cmp": -0.06,
+"opp|QB|pass_cmp|QB|pass_int": -0.092,
+"opp|QB|pass_cmp|QB|pass_tds": 0.103,
+"opp|QB|pass_cmp|QB|pass_yds": 0.001,
+"opp|QB|pass_cmp|QB|rush_yds": -0.023,
+"same|QB|pass_cmp|RB|rec": 0.251,
+"opp|QB|pass_cmp|RB|rec": -0.049,
+"same|QB|pass_cmp|RB|rec_yds": 0.16,
+"opp|QB|pass_cmp|RB|rec_yds": -0.039,
+"same|QB|pass_cmp|RB|rush_att": -0.088,
+"opp|QB|pass_cmp|RB|rush_att": -0.024,
+"same|QB|pass_cmp|RB|rush_yds": -0.099,
+"opp|QB|pass_cmp|RB|rush_yds": -0.006,
+"same|QB|pass_cmp|RB|td": -0.015,
+"opp|QB|pass_cmp|RB|td": 0.057,
+"same|QB|pass_cmp|TE|rec": 0.263,
+"opp|QB|pass_cmp|TE|rec": -0.033,
+"same|QB|pass_cmp|TE|rec_yds": 0.2,
+"opp|QB|pass_cmp|TE|rec_yds": -0.011,
+"same|QB|pass_cmp|TE|td": 0.08,
+"opp|QB|pass_cmp|TE|td": 0.046,
+"same|QB|pass_cmp|TEAM|cover": -0.072,
+"opp|QB|pass_cmp|TEAM|cover": 0.072,
+"same|QB|pass_cmp|TEAM|game_total": 0.139,
+"same|QB|pass_cmp|TEAM|team_total": 0.064,
+"opp|QB|pass_cmp|TEAM|team_total": 0.134,
+"same|QB|pass_cmp|TEAM|win": -0.064,
+"opp|QB|pass_cmp|TEAM|win": 0.064,
+"same|QB|pass_cmp|WR|rec": 0.254,
+"opp|QB|pass_cmp|WR|rec": -0.008,
+"same|QB|pass_cmp|WR|rec_yds": 0.192,
+"opp|QB|pass_cmp|WR|rec_yds": 0.014,
+"same|QB|pass_cmp|WR|td": 0.072,
+"opp|QB|pass_cmp|WR|td": 0.053,
+"opp|QB|pass_int|QB|pass_int": -0.084,
+"opp|QB|pass_int|QB|pass_tds": 0.026,
+"opp|QB|pass_int|QB|pass_yds": -0.067,
+"opp|QB|pass_int|QB|rush_yds": -0.018,
+"same|QB|pass_int|RB|rec": 0.031,
+"opp|QB|pass_int|RB|rec": -0.033,
+"same|QB|pass_int|RB|rec_yds": 0.029,
+"opp|QB|pass_int|RB|rec_yds": -0.03,
+"same|QB|pass_int|RB|rush_att": -0.054,
+"opp|QB|pass_int|RB|rush_att": 0.078,
+"same|QB|pass_int|RB|rush_yds": -0.021,
+"opp|QB|pass_int|RB|rush_yds": 0.063,
+"same|QB|pass_int|RB|td": -0.065,
+"opp|QB|pass_int|RB|td": 0.043,
+"same|QB|pass_int|TE|rec": 0.024,
+"opp|QB|pass_int|TE|rec": -0.041,
+"same|QB|pass_int|TE|rec_yds": -0.003,
+"opp|QB|pass_int|TE|rec_yds": -0.016,
+"same|QB|pass_int|TE|td": -0.034,
+"opp|QB|pass_int|TE|td": 0.009,
+"same|QB|pass_int|TEAM|cover": -0.237,
+"opp|QB|pass_int|TEAM|cover": 0.237,
+"same|QB|pass_int|TEAM|game_total": -0.01,
+"same|QB|pass_int|TEAM|team_total": -0.159,
+"opp|QB|pass_int|TEAM|team_total": 0.138,
+"same|QB|pass_int|TEAM|win": -0.248,
+"opp|QB|pass_int|TEAM|win": 0.249,
+"same|QB|pass_int|WR|rec": 0.006,
+"opp|QB|pass_int|WR|rec": -0.042,
+"same|QB|pass_int|WR|rec_yds": 0.004,
+"opp|QB|pass_int|WR|rec_yds": -0.029,
+"same|QB|pass_int|WR|td": -0.029,
+"opp|QB|pass_int|WR|td": 0.01,
+"opp|QB|pass_tds|QB|pass_tds": 0.121,
+"opp|QB|pass_tds|QB|pass_yds": 0.117,
+"opp|QB|pass_tds|QB|rush_yds": 0.004,
+"same|QB|pass_tds|RB|rec": 0.012,
+"opp|QB|pass_tds|RB|rec": 0.053,
+"same|QB|pass_tds|RB|rec_yds": 0.047,
+"opp|QB|pass_tds|RB|rec_yds": 0.054,
+"same|QB|pass_tds|RB|rush_att": -0.002,
+"opp|QB|pass_tds|RB|rush_att": -0.044,
+"same|QB|pass_tds|RB|rush_yds": 0.016,
+"opp|QB|pass_tds|RB|rush_yds": -0.012,
+"same|QB|pass_tds|RB|td": 0.003,
+"opp|QB|pass_tds|RB|td": 0.03,
+"same|QB|pass_tds|TE|rec": 0.069,
+"opp|QB|pass_tds|TE|rec": 0.081,
+"same|QB|pass_tds|TE|rec_yds": 0.082,
+"opp|QB|pass_tds|TE|rec_yds": 0.067,
+"same|QB|pass_tds|TE|td": 0.285,
+"opp|QB|pass_tds|TE|td": 0.092,
+"same|QB|pass_tds|TEAM|cover": 0.185,
+"opp|QB|pass_tds|TEAM|cover": -0.185,
+"same|QB|pass_tds|TEAM|game_total": 0.349,
+"same|QB|pass_tds|TEAM|team_total": 0.399,
+"opp|QB|pass_tds|TEAM|team_total": 0.123,
+"same|QB|pass_tds|TEAM|win": 0.161,
+"opp|QB|pass_tds|TEAM|win": -0.162,
+"same|QB|pass_tds|WR|rec": 0.096,
+"opp|QB|pass_tds|WR|rec": 0.049,
+"same|QB|pass_tds|WR|rec_yds": 0.129,
+"opp|QB|pass_tds|WR|rec_yds": 0.044,
+"same|QB|pass_tds|WR|td": 0.304,
+"opp|QB|pass_tds|WR|td": 0.047,
+"opp|QB|pass_yds|QB|pass_yds": 0.05,
+"opp|QB|pass_yds|QB|rush_yds": -0.027,
+"same|QB|pass_yds|RB|rec": 0.131,
+"opp|QB|pass_yds|RB|rec": -0.019,
+"same|QB|pass_yds|RB|rec_yds": 0.141,
+"opp|QB|pass_yds|RB|rec_yds": -0.012,
+"same|QB|pass_yds|RB|rush_att": -0.053,
+"opp|QB|pass_yds|RB|rush_att": -0.043,
+"same|QB|pass_yds|RB|rush_yds": -0.071,
+"opp|QB|pass_yds|RB|rush_yds": -0.018,
+"same|QB|pass_yds|RB|td": 0.04,
+"opp|QB|pass_yds|RB|td": 0.043,
+"same|QB|pass_yds|TE|rec": 0.194,
+"opp|QB|pass_yds|TE|rec": 0.007,
+"same|QB|pass_yds|TE|rec_yds": 0.207,
+"opp|QB|pass_yds|TE|rec_yds": 0.019,
+"same|QB|pass_yds|TE|td": 0.117,
+"opp|QB|pass_yds|TE|td": 0.04,
+"same|QB|pass_yds|TEAM|cover": 0.044,
+"opp|QB|pass_yds|TEAM|cover": -0.044,
+"same|QB|pass_yds|TEAM|game_total": 0.258,
+"same|QB|pass_yds|TEAM|team_total": 0.234,
+"opp|QB|pass_yds|TEAM|team_total": 0.127,
+"same|QB|pass_yds|TEAM|win": 0.029,
+"opp|QB|pass_yds|TEAM|win": -0.03,
+"same|QB|pass_yds|WR|rec": 0.221,
+"opp|QB|pass_yds|WR|rec": 0.024,
+"same|QB|pass_yds|WR|rec_yds": 0.256,
+"opp|QB|pass_yds|WR|rec_yds": 0.035,
+"same|QB|pass_yds|WR|td": 0.14,
+"opp|QB|pass_yds|WR|td": 0.061,
+"opp|QB|rush_yds|QB|rush_yds": -0.065,
+"same|QB|rush_yds|RB|rec": 0.007,
+"opp|QB|rush_yds|RB|rec": -0.013,
+"same|QB|rush_yds|RB|rec_yds": -0.035,
+"opp|QB|rush_yds|RB|rec_yds": -0.03,
+"same|QB|rush_yds|RB|rush_att": -0.007,
+"opp|QB|rush_yds|RB|rush_att": -0.019,
+"same|QB|rush_yds|RB|rush_yds": -0.021,
+"opp|QB|rush_yds|RB|rush_yds": 0.0,
+"same|QB|rush_yds|RB|td": -0.015,
+"opp|QB|rush_yds|RB|td": 0.021,
+"same|QB|rush_yds|TE|rec": 0.031,
+"opp|QB|rush_yds|TE|rec": 0.016,
+"same|QB|rush_yds|TE|rec_yds": 0.012,
+"opp|QB|rush_yds|TE|rec_yds": -0.026,
+"same|QB|rush_yds|TE|td": 0.01,
+"opp|QB|rush_yds|TE|td": -0.013,
+"same|QB|rush_yds|TEAM|cover": -0.004,
+"opp|QB|rush_yds|TEAM|cover": 0.004,
+"same|QB|rush_yds|TEAM|game_total": 0.002,
+"same|QB|rush_yds|TEAM|team_total": 0.016,
+"opp|QB|rush_yds|TEAM|team_total": -0.002,
+"same|QB|rush_yds|TEAM|win": -0.016,
+"opp|QB|rush_yds|TEAM|win": 0.017,
+"same|QB|rush_yds|WR|rec": -0.0,
+"opp|QB|rush_yds|WR|rec": -0.006,
+"same|QB|rush_yds|WR|rec_yds": 0.002,
+"opp|QB|rush_yds|WR|rec_yds": -0.016,
+"same|QB|rush_yds|WR|td": 0.008,
+"opp|QB|rush_yds|WR|td": 0.012,
+"opp|RB|rec|RB|rec": -0.03,
+"same|RB|rec|RB|rec_yds": -0.006,
+"opp|RB|rec|RB|rec_yds": -0.017,
+"same|RB|rec|RB|rush_att": -0.104,
+"opp|RB|rec|RB|rush_att": 0.007,
+"same|RB|rec|RB|rush_yds": -0.109,
+"opp|RB|rec|RB|rush_yds": 0.012,
+"same|RB|rec|RB|td": -0.026,
+"opp|RB|rec|RB|td": 0.012,
+"same|RB|rec|TE|rec": 0.041,
+"opp|RB|rec|TE|rec": -0.012,
+"same|RB|rec|TE|rec_yds": 0.049,
+"opp|RB|rec|TE|rec_yds": 0.008,
+"same|RB|rec|TE|td": -0.006,
+"opp|RB|rec|TE|td": 0.024,
+"same|RB|rec|TEAM|cover": -0.073,
+"opp|RB|rec|TEAM|cover": 0.073,
+"same|RB|rec|TEAM|game_total": 0.017,
+"same|RB|rec|TEAM|team_total": -0.018,
+"opp|RB|rec|TEAM|team_total": 0.061,
+"same|RB|rec|TEAM|win": -0.079,
+"opp|RB|rec|TEAM|win": 0.077,
+"same|RB|rec|WR|rec": -0.002,
+"opp|RB|rec|WR|rec": -0.018,
+"same|RB|rec|WR|rec_yds": 0.001,
+"opp|RB|rec|WR|rec_yds": 0.007,
+"same|RB|rec|WR|td": -0.019,
+"opp|RB|rec|WR|td": 0.016,
+"same|RB|rec_yds|RB|rec_yds": -0.01,
+"opp|RB|rec_yds|RB|rec_yds": -0.006,
+"same|RB|rec_yds|RB|rush_att": -0.075,
+"opp|RB|rec_yds|RB|rush_att": 0.006,
+"same|RB|rec_yds|RB|rush_yds": -0.084,
+"opp|RB|rec_yds|RB|rush_yds": 0.014,
+"same|RB|rec_yds|RB|td": -0.027,
+"opp|RB|rec_yds|RB|td": 0.029,
+"same|RB|rec_yds|TE|rec": 0.041,
+"opp|RB|rec_yds|TE|rec": 0.003,
+"same|RB|rec_yds|TE|rec_yds": 0.018,
+"opp|RB|rec_yds|TE|rec_yds": -0.015,
+"same|RB|rec_yds|TE|td": 0.005,
+"opp|RB|rec_yds|TE|td": 0.043,
+"same|RB|rec_yds|TEAM|cover": -0.046,
+"opp|RB|rec_yds|TEAM|cover": 0.046,
+"same|RB|rec_yds|TEAM|game_total": 0.035,
+"same|RB|rec_yds|TEAM|team_total": -0.003,
+"opp|RB|rec_yds|TEAM|team_total": 0.049,
+"same|RB|rec_yds|TEAM|win": -0.061,
+"opp|RB|rec_yds|TEAM|win": 0.061,
+"same|RB|rec_yds|WR|rec": -0.003,
+"opp|RB|rec_yds|WR|rec": -0.021,
+"same|RB|rec_yds|WR|rec_yds": -0.009,
+"opp|RB|rec_yds|WR|rec_yds": 0.003,
+"same|RB|rec_yds|WR|td": -0.021,
+"opp|RB|rec_yds|WR|td": 0.014,
+"same|RB|rush_att|RB|rush_att": -0.015,
+"opp|RB|rush_att|RB|rush_att": -0.132,
+"same|RB|rush_att|RB|rush_yds": -0.005,
+"opp|RB|rush_att|RB|rush_yds": -0.103,
+"same|RB|rush_att|RB|td": -0.023,
+"opp|RB|rush_att|RB|td": -0.058,
+"same|RB|rush_att|TE|rec": -0.041,
+"opp|RB|rush_att|TE|rec": 0.009,
+"same|RB|rush_att|TE|rec_yds": -0.028,
+"opp|RB|rush_att|TE|rec_yds": -0.002,
+"same|RB|rush_att|TE|td": -0.007,
+"opp|RB|rush_att|TE|td": -0.037,
+"same|RB|rush_att|TEAM|cover": 0.23,
+"opp|RB|rush_att|TEAM|cover": -0.23,
+"same|RB|rush_att|TEAM|game_total": 0.008,
+"same|RB|rush_att|TEAM|team_total": 0.154,
+"opp|RB|rush_att|TEAM|team_total": -0.129,
+"same|RB|rush_att|TEAM|win": 0.241,
+"opp|RB|rush_att|TEAM|win": -0.242,
+"same|RB|rush_att|WR|rec": -0.037,
+"opp|RB|rush_att|WR|rec": -0.002,
+"same|RB|rush_att|WR|rec_yds": -0.022,
+"opp|RB|rush_att|WR|rec_yds": -0.002,
+"same|RB|rush_att|WR|td": -0.002,
+"opp|RB|rush_att|WR|td": -0.017,
+"same|RB|rush_yds|RB|rush_yds": 0.015,
+"opp|RB|rush_yds|RB|rush_yds": -0.084,
+"same|RB|rush_yds|RB|td": -0.009,
+"opp|RB|rush_yds|RB|td": -0.043,
+"same|RB|rush_yds|TE|rec": -0.058,
+"opp|RB|rush_yds|TE|rec": 0.02,
+"same|RB|rush_yds|TE|rec_yds": -0.037,
+"opp|RB|rush_yds|TE|rec_yds": 0.008,
+"same|RB|rush_yds|TE|td": -0.017,
+"opp|RB|rush_yds|TE|td": -0.004,
+"same|RB|rush_yds|TEAM|cover": 0.18,
+"opp|RB|rush_yds|TEAM|cover": -0.18,
+"same|RB|rush_yds|TEAM|game_total": 0.044,
+"same|RB|rush_yds|TEAM|team_total": 0.157,
+"opp|RB|rush_yds|TEAM|team_total": -0.082,
+"same|RB|rush_yds|TEAM|win": 0.187,
+"opp|RB|rush_yds|TEAM|win": -0.187,
+"same|RB|rush_yds|WR|rec": -0.044,
+"opp|RB|rush_yds|WR|rec": 0.009,
+"same|RB|rush_yds|WR|rec_yds": -0.038,
+"opp|RB|rush_yds|WR|rec_yds": 0.005,
+"same|RB|rush_yds|WR|td": 0.005,
+"opp|RB|rush_yds|WR|td": -0.006,
+"same|RB|td|RB|td": -0.033,
+"opp|RB|td|RB|td": -0.025,
+"same|RB|td|TE|rec": -0.017,
+"opp|RB|td|TE|rec": 0.035,
+"same|RB|td|TE|rec_yds": 0.011,
+"opp|RB|td|TE|rec_yds": 0.032,
+"same|RB|td|TE|td": -0.034,
+"opp|RB|td|TE|td": 0.021,
+"same|RB|td|TEAM|cover": 0.194,
+"opp|RB|td|TEAM|cover": -0.194,
+"same|RB|td|TEAM|game_total": 0.16,
+"same|RB|td|TEAM|team_total": 0.253,
+"opp|RB|td|TEAM|team_total": -0.03,
+"same|RB|td|TEAM|win": 0.172,
+"opp|RB|td|TEAM|win": -0.172,
+"same|RB|td|WR|rec": 0.0,
+"opp|RB|td|WR|rec": 0.016,
+"same|RB|td|WR|rec_yds": 0.011,
+"opp|RB|td|WR|rec_yds": 0.009,
+"same|RB|td|WR|td": -0.041,
+"opp|RB|td|WR|td": 0.007,
+"opp|TE|rec|TE|rec": 0.003,
+"opp|TE|rec|TE|rec_yds": 0.001,
+"opp|TE|rec|TE|td": 0.053,
+"same|TE|rec|TEAM|cover": -0.056,
+"opp|TE|rec|TEAM|cover": 0.056,
+"same|TE|rec|TEAM|game_total": 0.069,
+"same|TE|rec|TEAM|team_total": 0.014,
+"opp|TE|rec|TEAM|team_total": 0.088,
+"same|TE|rec|TEAM|win": -0.065,
+"opp|TE|rec|TEAM|win": 0.064,
+"same|TE|rec|WR|rec": 0.015,
+"opp|TE|rec|WR|rec": 0.004,
+"same|TE|rec|WR|rec_yds": 0.005,
+"opp|TE|rec|WR|rec_yds": 0.017,
+"same|TE|rec|WR|td": 0.005,
+"opp|TE|rec|WR|td": 0.045,
+"opp|TE|rec_yds|TE|rec_yds": 0.004,
+"opp|TE|rec_yds|TE|td": 0.052,
+"same|TE|rec_yds|TEAM|cover": -0.013,
+"opp|TE|rec_yds|TEAM|cover": 0.013,
+"same|TE|rec_yds|TEAM|game_total": 0.092,
+"same|TE|rec_yds|TEAM|team_total": 0.061,
+"opp|TE|rec_yds|TEAM|team_total": 0.058,
+"same|TE|rec_yds|TEAM|win": -0.024,
+"opp|TE|rec_yds|TEAM|win": 0.023,
+"same|TE|rec_yds|WR|rec": 0.007,
+"opp|TE|rec_yds|WR|rec": 0.01,
+"same|TE|rec_yds|WR|rec_yds": -0.007,
+"opp|TE|rec_yds|WR|rec_yds": 0.018,
+"same|TE|rec_yds|WR|td": 0.006,
+"opp|TE|rec_yds|WR|td": 0.041,
+"opp|TE|td|TE|td": 0.052,
+"same|TE|td|TEAM|cover": 0.077,
+"opp|TE|td|TEAM|cover": -0.077,
+"same|TE|td|TEAM|game_total": 0.162,
+"same|TE|td|TEAM|team_total": 0.168,
+"opp|TE|td|TEAM|team_total": 0.058,
+"same|TE|td|TEAM|win": 0.064,
+"opp|TE|td|TEAM|win": -0.064,
+"same|TE|td|WR|rec": -0.013,
+"opp|TE|td|WR|rec": 0.012,
+"same|TE|td|WR|rec_yds": 0.011,
+"opp|TE|td|WR|rec_yds": 0.013,
+"same|TE|td|WR|td": -0.042,
+"opp|TE|td|WR|td": 0.027,
+"same|TEAM|cover|WR|rec": -0.015,
+"opp|TEAM|cover|WR|rec": 0.015,
+"same|TEAM|cover|WR|rec_yds": 0.027,
+"opp|TEAM|cover|WR|rec_yds": -0.027,
+"same|TEAM|cover|WR|td": 0.09,
+"opp|TEAM|cover|WR|td": -0.09,
+"same|TEAM|game_total|WR|rec": 0.076,
+"same|TEAM|game_total|WR|rec_yds": 0.109,
+"same|TEAM|game_total|WR|td": 0.171,
+"same|TEAM|team_total|WR|rec": 0.052,
+"opp|TEAM|team_total|WR|rec": 0.058,
+"same|TEAM|team_total|WR|rec_yds": 0.107,
+"opp|TEAM|team_total|WR|rec_yds": 0.057,
+"same|TEAM|team_total|WR|td": 0.184,
+"opp|TEAM|team_total|WR|td": 0.065,
+"same|TEAM|win|WR|rec": -0.015,
+"opp|TEAM|win|WR|rec": 0.015,
+"same|TEAM|win|WR|rec_yds": 0.026,
+"opp|TEAM|win|WR|rec_yds": -0.025,
+"same|TEAM|win|WR|td": 0.077,
+"opp|TEAM|win|WR|td": -0.077,
+"same|WR|rec|WR|rec": 0.018,
+"opp|WR|rec|WR|rec": 0.008,
+"same|WR|rec|WR|rec_yds": 0.005,
+"opp|WR|rec|WR|rec_yds": 0.01,
+"same|WR|rec|WR|td": 0.004,
+"opp|WR|rec|WR|td": 0.033,
+"same|WR|rec_yds|WR|rec_yds": -0.004,
+"opp|WR|rec_yds|WR|rec_yds": 0.022,
+"same|WR|rec_yds|WR|td": 0.008,
+"opp|WR|rec_yds|WR|td": 0.031,
+"same|WR|td|WR|td": -0.014,
+"opp|WR|td|WR|td": 0.024
+}
+}

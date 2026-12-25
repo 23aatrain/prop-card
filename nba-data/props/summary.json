@@ -1,90 +1,28 @@
 {
-"updated": "Fri Dec 25, 12:37 PM ET",
+"updated": "Fri Dec 25, 1:05 PM ET",
 "record": {
+"w": 0,
+"l": 0,
+"p": 0,
+"units": 0,
+"roi": null,
+"n": 0
+},
+"by_month": {},
+"by_stat": {},
+"by_src": {},
+"v1": {
 "w": 17,
 "l": 25,
 "p": 0,
 "units": -8.63,
 "roi": -19.6,
-"n": 42
+"n": 42,
+"open": 4
 },
-"by_month": {
-"2026-12": {
-"w": 17,
-"l": 25,
-"p": 0,
-"units": -8.63,
-"roi": -19.6,
-"n": 42
-}
-},
-"by_stat": {
-"Assists": {
-"w": 5,
-"l": 4,
-"p": 0,
-"units": 1.25,
-"roi": 14.3,
-"n": 9
-},
-"PRA": {
-"w": 2,
-"l": 0,
-"p": 0,
-"units": 2.0,
-"roi": 88.5,
-"n": 2
-},
-"Points": {
-"w": 6,
-"l": 8,
-"p": 0,
-"units": -2.48,
-"roi": -16.6,
-"n": 14
-},
-"Pts+Ast": {
-"w": 0,
-"l": 3,
-"p": 0,
-"units": -3.2,
-"roi": -100.0,
-"n": 3
-},
-"Reb+Ast": {
-"w": 2,
-"l": 0,
-"p": 0,
-"units": 2.0,
-"roi": 100.0,
-"n": 2
-},
-"Rebounds": {
-"w": 2,
-"l": 8,
-"p": 0,
-"units": -6.51,
-"roi": -58.4,
-"n": 10
-},
-"Steals": {
-"w": 0,
-"l": 1,
-"p": 0,
-"units": -0.85,
-"roi": -99.4,
-"n": 1
-},
-"Threes": {
-"w": 0,
-"l": 1,
-"p": 0,
-"units": -0.84,
-"roi": -100.0,
-"n": 1
-}
-},
-"open": 4,
+"sportsline": "connected, nothing pulled yet",
+"sl_today": 0,
+"open": 1,
 "voids": 0,
 "analysts": [
 {
@@ -284,5 +222,91 @@
 "units": 0.2
 }
 ],
-"analysts_rule": "Up in units on 50+ graded NBA prop picks (Action Network, 2023-24 on, 1 unit risked at the posted price)."
+"analysts_rule": "Up in units on 50+ graded NBA prop picks (Action Network, 2023-24 on, 1 unit risked at the posted price).",
+"sl_analysts": [
+{
+"name": "Matt Severance",
+"w": 205,
+"l": 112,
+"p": 0,
+"units": 51.3
+},
+{
+"name": "Alex Selesnick",
+"w": 630,
+"l": 494,
+"p": 0,
+"units": 22.3
+},
+{
+"name": "Tom Fornelli",
+"w": 27,
+"l": 23,
+"p": 0,
+"units": -1.0
+},
+{
+"name": "Larry Hartstein",
+"w": 286,
+"l": 243,
+"p": 0,
+"units": -3.4
+},
+{
+"name": "Adam Thompson",
+"w": 57,
+"l": 54,
+"p": 0,
+"units": -5.7
+},
+{
+"name": "Erik Kuselias",
+"w": 131,
+"l": 113,
+"p": 0,
+"units": -7.9
+},
+{
+"name": "Mackenzie Brooks",
+"w": 94,
+"l": 90,
+"p": 0,
+"units": -9.1
+},
+{
+"name": "Stephen Oh",
+"w": 63,
+"l": 72,
+"p": 0,
+"units": -11.8
+},
+{
+"name": "Zack Cimini",
+"w": 147,
+"l": 149,
+"p": 0,
+"units": -18.8
+},
+{
+"name": "Mike Barner",
+"w": 694,
+"l": 596,
+"p": 0,
+"units": -21.9
+},
+{
+"name": "Prop Bet Guy",
+"w": 527,
+"l": 481,
+"p": 0,
+"units": -23.1
+},
+{
+"name": "Jason La Canfora",
+"w": 117,
+"l": 136,
+"p": 0,
+"units": -34.3
+}
+]
 }

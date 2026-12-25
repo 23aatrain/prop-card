@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T17:22-05:00",
- "updated_et": "Fri Dec 25, 5:22 PM ET",
- "note": "Team grades as of Fri Dec 25 2026, 4:41 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Blake Corum rushing yards; NE / NYJ moneyline.",
+ "updated": "2026-12-25T18:42-05:00",
+ "updated_et": "Fri Dec 25, 6:42 PM ET",
+ "note": "Team grades as of Fri Dec 25 2026, 6:12 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Blake Corum rushing yards; NE / NYJ moneyline.",
  "games": [
   {
    "id": 291054,
@@ -1539,9 +1539,290 @@
    "home": "SEA",
    "start": "2026-12-26T01:15:00.000Z",
    "kick_et": "Fri Dec 25, 8:15 PM ET",
-   "props": [],
-   "other_props": [],
-   "lines": [],
+   "props": [
+    {
+     "player": "AJ Barner",
+     "team": "SEA",
+     "stat": "receiving yards",
+     "side": "Under",
+     "expert_line": 20.5,
+     "experts": [
+      "Sean Koerner\ud83d\udd2e (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 21.4,
+     "best": {
+      "book": "Novig",
+      "line": 19.5,
+      "odds": -111,
+      "edge": 0.06,
+      "p": 0.586,
+      "stake": 55.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "bet",
+     "why": [
+      "Sean Koerner\ud83d\udd2e: The Rams are a brutal matchup for TEs, having allowed the fewest receiving yards over expected to the position this season.\n\nPart of that is because they use dime personnel at the highest rate in the league, meaning AJ Barner is going to face a defensive back rather than a linebacker more often than usual.\n\nPlus, the Rams use press coverage at the highest rate in the league, and Bar"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 19.5,
+       "odds": -111,
+       "edge": 0.06,
+       "p": 0.586,
+       "stake": 55.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 19.5,
+       "odds": -121,
+       "edge": 0.039,
+       "p": 0.586,
+       "stake": 60.5
+      },
+      "book": {
+       "book": "theScore Bet",
+       "line": 19.5,
+       "odds": -115,
+       "edge": 0.051,
+       "p": 0.586,
+       "stake": 57.5
+      }
+     },
+     "p_lines": [
+      [
+       19.5,
+       0.586
+      ],
+      [
+       20.0,
+       0.596
+      ],
+      [
+       20.5,
+       0.606
+      ],
+      [
+       21.0,
+       0.6135
+      ],
+      [
+       21.5,
+       0.6234
+      ]
+     ],
+     "q": [
+      -7.96,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.17,
+      3.14,
+      4.31,
+      5.42,
+      6.06,
+      7.01,
+      8.28,
+      9.3,
+      10.47,
+      11.37,
+      12.53,
+      13.64,
+      15.05,
+      16.34,
+      17.26,
+      18.45,
+      20.18,
+      21.54,
+      23.05,
+      24.98,
+      27.14,
+      29.17,
+      31.05,
+      33.87,
+      36.51,
+      38.67,
+      42.26,
+      46.37,
+      50.81,
+      57.01,
+      64.47,
+      77.26,
+      126.03
+     ]
+    },
+    {
+     "player": "Colby Parkinson",
+     "team": "LA",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 3.5,
+     "experts": [
+      "Doug Ziefel (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 3.8,
+     "best": {
+      "book": "Novig",
+      "line": 3.5,
+      "odds": -125,
+      "edge": -0.114,
+      "p": 0.441,
+      "stake": 62.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 3.5,
+       "odds": -125,
+       "edge": -0.114,
+       "p": 0.441,
+       "stake": 62.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 3.5,
+       "odds": -131,
+       "edge": -0.126,
+       "p": 0.441,
+       "stake": 65.5
+      },
+      "book": {
+       "book": "Caesars",
+       "line": 3.5,
+       "odds": -136,
+       "edge": -0.135,
+       "p": 0.441,
+       "stake": 68.0
+      }
+     },
+     "p_lines": [
+      [
+       3.5,
+       0.4414
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      1.01,
+      1.05,
+      1.09,
+      1.13,
+      1.16,
+      1.97,
+      2.04,
+      2.08,
+      2.13,
+      2.18,
+      2.26,
+      2.31,
+      2.93,
+      3.02,
+      3.09,
+      3.17,
+      3.24,
+      3.31,
+      3.37,
+      3.45,
+      3.89,
+      4.0,
+      4.09,
+      4.2,
+      4.36,
+      4.53,
+      4.81,
+      5.04,
+      5.26,
+      5.45,
+      5.78,
+      6.07,
+      6.48,
+      6.78,
+      7.04,
+      7.76,
+      8.79,
+      13.48
+     ]
+    }
+   ],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Doug Ziefel",
+     "play": "S.Darnold u1.5 Pass TDs",
+     "odds": -130,
+     "note": "",
+     "grade": {
+      "p": 0.598,
+      "be": 0.565,
+      "edge": 0.033,
+      "odds": -130.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model: 1.78 passing TDs a game (weighted), expects 1.38 here after calibration. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Passing TDs",
+      "side": "Under",
+      "line": 1.5,
+      "type": "core_bet_type_11_passing_tds",
+      "pid": 82642,
+      "an_side": "under",
+      "an_value": 1.5,
+      "name": "Sam Darnold",
+      "team": "SEA"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Doug Ziefel",
+     "play": "M.Klare o7.5 Longest Reception",
+     "odds": -105,
+     "note": "",
+     "grade": {
+      "status": "no model",
+      "note": "No model for this market."
+     },
+     "bet": null
+    }
+   ],
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Mjaybrod",
+     "user": "Mjaybrxd",
+     "market": "teamtotal",
+     "side": "SEA under",
+     "value": 21.5,
+     "play": "SEA u21.5",
+     "odds": -108,
+     "units": 1,
+     "record": "19-8-1",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.519,
+      "edge": -0.019,
+      "odds": -108.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
    "model_home": 4.0,
    "split": [
     {
@@ -1556,24 +1837,24 @@
     }
    ],
    "teaser": {
-    "spread_home": 4.5,
+    "spread_home": 3.5,
     "total": 38.5,
     "legs": [
      {
       "team": "LA",
-      "line": 4.5,
-      "teased": 10.5,
+      "line": 3.5,
+      "teased": 9.5,
       "kind": null,
       "profitable": false,
-      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "SEA",
-      "line": -4.5,
-      "teased": 1.5,
+      "line": -3.5,
+      "teased": 2.5,
       "kind": null,
       "profitable": false,
-      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -1647,38 +1928,17 @@
      ],
      "n_experts": 1,
      "model_proj": 57.0,
-     "best": {
-      "book": "Novig",
-      "line": 46.5,
-      "odds": -108,
-      "edge": 0.007,
-      "p": 0.526,
-      "stake": 54.0
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "",
-     "status": "no edge",
+     "status": "no price",
      "why": [
       "Brandon Anderson: Hock, the Herald Angels Sing \u2014 Christmas Playground"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 46.5,
-       "odds": -108,
-       "edge": 0.007,
-       "p": 0.526,
-       "stake": 54.0
-      },
+      "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "theScore Bet",
-       "line": 46.5,
-       "odds": -110,
-       "edge": 0.002,
-       "p": 0.526,
-       "stake": 55.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1785,13 +2045,7 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 69.5,
-      "type": "core_bet_type_530_1027_player_receiving_yards_milestones_70_or_more",
-      "pid": 111902,
-      "an_side": "noside",
-      "an_value": 70,
-      "name": "T.J. Hockenson",
-      "team": "MIN"
+      "line": 69.5
      }
     }
    ],
@@ -1870,7 +2124,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 0
+    "unpriced": 1
    }
   },
   {
@@ -2036,13 +2290,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 305184,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Will Howard",
-      "team": "PIT"
+      "line": 0.5
      }
     }
    ],
@@ -2522,107 +2770,6 @@
    "kick_et": "Sun Dec 27, 8:20 PM ET",
    "props": [
     {
-     "player": "Josh Cameron",
-     "team": "JAX",
-     "stat": "receptions",
-     "side": "Under",
-     "expert_line": 1.5,
-     "experts": [
-      "Derek Carty (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 2.5,
-     "best": {
-      "book": "Novig",
-      "line": 1.5,
-      "odds": -104,
-      "edge": -0.163,
-      "p": 0.347,
-      "stake": 52.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Ana"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 1.5,
-       "odds": -104,
-       "edge": -0.163,
-       "p": 0.347,
-       "stake": 52.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 1.5,
-       "odds": -112,
-       "edge": -0.182,
-       "p": 0.347,
-       "stake": 56.0
-      },
-      "book": {
-       "book": "FanDuel",
-       "line": 1.5,
-       "odds": -112,
-       "edge": -0.182,
-       "p": 0.347,
-       "stake": 56.0
-      }
-     },
-     "p_lines": [
-      [
-       1.5,
-       0.3466
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.91,
-      0.93,
-      0.95,
-      0.97,
-      0.99,
-      1.01,
-      1.03,
-      1.06,
-      1.08,
-      1.83,
-      1.86,
-      1.91,
-      1.96,
-      2.0,
-      2.04,
-      2.07,
-      2.11,
-      2.14,
-      2.73,
-      2.8,
-      2.87,
-      2.95,
-      3.02,
-      3.11,
-      3.19,
-      3.65,
-      3.75,
-      3.84,
-      3.99,
-      4.14,
-      4.33,
-      4.89,
-      5.29,
-      5.83,
-      6.52,
-      10.69
-     ]
-    },
-    {
      "player": "Brenton Strange",
      "team": "JAX",
      "stat": "receptions",
@@ -2634,28 +2781,21 @@
      "n_experts": 1,
      "model_proj": 3.0,
      "best": {
-      "book": "theScore Bet",
+      "book": "Kalshi",
       "line": 2.5,
-      "odds": 100,
-      "edge": 0.016,
+      "odds": -126,
+      "edge": -0.041,
       "p": 0.516,
-      "stake": 50.0
+      "stake": 63.0
      },
      "price_ok": true,
      "injury": "",
-     "status": "no edge",
+     "status": "negative",
      "why": [
       "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV "
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 2.5,
-       "odds": -120,
-       "edge": -0.029,
-       "p": 0.516,
-       "stake": 60.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 2.5,
@@ -2664,14 +2804,7 @@
        "p": 0.516,
        "stake": 63.0
       },
-      "book": {
-       "book": "theScore Bet",
-       "line": 2.5,
-       "odds": 100,
-       "edge": 0.016,
-       "p": 0.516,
-       "stake": 50.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2724,6 +2857,93 @@
      ],
      "no_bt": true,
      "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
+     "player": "Josh Cameron",
+     "team": "JAX",
+     "stat": "receptions",
+     "side": "Under",
+     "expert_line": 1.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 2.5,
+     "best": {
+      "book": "Kalshi",
+      "line": 1.5,
+      "odds": -112,
+      "edge": -0.182,
+      "p": 0.347,
+      "stake": 56.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Ana"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 1.5,
+       "odds": -112,
+       "edge": -0.182,
+       "p": 0.347,
+       "stake": 56.0
+      },
+      "book": null
+     },
+     "p_lines": [
+      [
+       1.5,
+       0.3466
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.91,
+      0.93,
+      0.95,
+      0.97,
+      0.99,
+      1.01,
+      1.03,
+      1.06,
+      1.08,
+      1.83,
+      1.86,
+      1.91,
+      1.96,
+      2.0,
+      2.04,
+      2.07,
+      2.11,
+      2.14,
+      2.73,
+      2.8,
+      2.87,
+      2.95,
+      3.02,
+      3.11,
+      3.19,
+      3.65,
+      3.75,
+      3.84,
+      3.99,
+      4.14,
+      4.33,
+      4.89,
+      5.29,
+      5.83,
+      6.52,
+      10.69
+     ]
     }
    ],
    "other_props": [],

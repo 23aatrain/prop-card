@@ -7,7 +7,7 @@ record filter because it didn't help in the backtest; each play keeps its source
 
 Each run (.github/workflows/nba-props-paper.yml, about every 10 minutes):
   1. Action Network's public NBA picks feed (last 3 days and today) -> pick history (picks.csv.gz, nba-props-data branch) and analyst records.
-  2. SportsLine's pending NBA props from Aidan's private sheet (league "nbaprops", filled by a scheduled task in his browser) when SL_URL / SL_KEY
+  2. SportsLine's pending NBA props from Aidan's private sheet (league "nbaprops", filled by his "SportsLine picks for Line Shop" pulls) when SL_URL / SL_KEY
      are set. Only analyst, player, line and price are used; write-ups are never read or published.
   3. Live prices for each picked prop at his books (Action Network's market feed). The play is logged once, at the best EV open at that moment
      within 1 of the analyst's line, never at the analyst's old price. No price at his books, or the feed is down = not logged (tried again next run).

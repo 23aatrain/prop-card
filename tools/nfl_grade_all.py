@@ -217,6 +217,44 @@ def price_venues(B, AN, bands, nvf, kf=None):
 
 
 
+def injury_qb_notes(B, AN, ndir):
+    """Dec 24 2026 (Aidan: "check injuries and update lines ... Such as McKee at qb for phi"). (1) A player ESPN lists Out, Doubtful,
+    on IR or suspended gets status 'ruled out' on every prop (never counted as profitable). (2) A game whose team grade uses a
+    different QB than nflverse listed (nfl-data/qb_starters_used.csv, from the team grades run) gets a qb_note, and that team's
+    props a qb_change line. Player projections are not changed for a QB change: a Dec 24 2026 check (2024-2026, 2,874 games after
+    a QB change) found weighting earlier games by the new QB, or scaling by his passing, improved receiving-yard misses by under
+    1% (15.90 to 15.75 yards) and made the other games slightly worse."""
+    OUTS = {'out', 'doubtful', 'injured reserve', 'suspension', 'physically unable to perform'}
+    inj = {}
+    for r in AN.get('injuries', []) or []:
+        try: inj[(tm(r[0]), norm(r[1]))] = r[2]
+        except Exception: pass
+    qs = {}
+    try:
+        for r in csv.DictReader(open(os.path.join(ndir, 'qb_starters_used.csv'))):
+            if r.get('starter') and r['starter'] != r.get('listed') and str(r.get('week')) == str(AN.get('week')): qs[r['team']] = r
+    except Exception: pass
+    n_out = 0
+    for g in B.get('games', []):
+        teams = [tm(g['away']), tm(g['home'])]
+        notes = [f"{t}: {qs[t]['starter']} starts ({qs[t]['reason']}); your team grade and spread use {qs[t]['starter']} ({float(qs[t]['points']):+.1f} pts for {t})" for t in teams if t in qs]
+        if notes: g['qb_note'] = ' '.join(notes)
+        else: g.pop('qb_note', None)
+        for p in g.get('props', []):
+            t = tm(p.get('team') or ''); st = inj.get((t, norm(p.get('player', '')))) or next((v for (tt, n_), v in inj.items() if n_ == norm(p.get('player', '')) and tt in teams), None)
+            if st and str(st).lower() in OUTS:
+                p['status'] = 'ruled out'; p['injury'] = f'ESPN: {st}'; n_out += 1
+            if t in qs: p['qb_change'] = f"QB change: {qs[t]['starter']} starting for {t} (projection still uses all his recent games)"
+            else: p.pop('qb_change', None)
+        for o in g.get('other_props', []):
+            b = o.get('bet') or {}
+            st = inj.get((tm(b.get('team') or ''), norm(b.get('name') or ''))) if b.get('name') else None
+            if st and str(st).lower() in OUTS and o.get('grade'):
+                o['grade'].update(status='ruled out', note=f'ESPN lists him {st}. ' + (o['grade'].get('note') or '')); n_out += 1
+        g.get('props', []).sort(key=lambda p: p.get('status') == 'ruled out')
+    return n_out, len(qs)
+
+
 # ---------- tackles + assists Unders: 50/50 current projection + snap-share projection (Nov 26 2026 backtest) ----------
 TKL_BANDS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'nfl-data', 'tkl_under_bands.json')
 def _ew(vals, seas, cur, hl, lw, n):
@@ -733,6 +771,10 @@ def main(boardf, anf, slf, s1, s2, bandsf, betsf, tiersf, nvf='novig_offers.json
             try: o['bet'] = bet_fields(o, AN, teams, mk)
             except Exception as e: o['bet'] = None
             n['props'] += 1; n['profitable'] += o['grade'].get('status') == 'profitable'
+    try:
+        no, nq = injury_qb_notes(B, AN, os.path.dirname(os.path.abspath(betsf)))
+        print(f'injuries: {no} props on players ESPN lists out; {nq} teams with a new starting QB', file=sys.stderr)
+    except Exception as e: print(f'injury check failed ({e})', file=sys.stderr)
     try:   # Nov 26 2026: log every analyst's prop pick (before any filter) so the Tuesday run can keep the prop records current
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import nfl_prop_log
         print(f'logged {nfl_prop_log.log_picks(AN, sl, held + B.get("games", []))} new analyst prop picks to nfl-data/expert_props_log.csv', file=sys.stderr)

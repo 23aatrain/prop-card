@@ -194,6 +194,82 @@ a['inj_h']=[IJ.get((i,h),np.nan) for i,h in zip(a.game_id,a.home_team)];a['inj_a
 a['d_inj']=a.inj_h-a.inj_a;a['d_rest']=(a.home_rest-a.away_rest).clip(-7,7)
 C=['d_nf','ctx','d_rest','d_inj'];CN=['d_nf','ctx','d_rest']
 
+# ---- This week's starting QBs (Dec 24 2026, Aidan: "check injuries and update lines ... Such as McKee at qb for phi",
+# "Update team grades too"). nflverse/nfelo can keep listing a QB who is hurt (Joe Milton III for PHI on Dec 24, a day after
+# he went on IR, so the grade used his value, not Tanner McKee's). For each team's next game: if ESPN's injury list has the
+# listed QB Out, Doubtful or on IR, or nflverse's newest roster has him on IR / PUP / cut, the starter is the QB who most
+# recently started for that team and isn't out himself. nfl-data/qb_starters.csv (season,week,team,qb,note; nfl_auto.py
+# copies it here) sets a starter by hand and wins over both. The new starter counts at the median of nfelo's QB adjustment
+# in his last 4 starts for this team (no starts: the league's 10th percentile this season, a typical backup), in place of
+# the listed QB's. Past games are untouched (they use the QB who really started), so the backtest is unchanged.
+# Writes nfl_qb_starters.csv. Test switch: NFL_LISTED_QB=1 keeps the listed QBs.
+QOUT={'out','doubtful','injured reserve','suspension','physically unable to perform'}
+QIRS={'RES','PUP','NON','SUS','EXE','CUT','RET','TRD','TRC','TRT'}
+EFR={'WSH':'WAS','LAR':'LA','JAC':'JAX'}
+EQ={}
+if get('https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries','espn_injuries_dl.json',check=False) and os.path.getsize('espn_injuries_dl.json')>100:os.replace('espn_injuries_dl.json','espn_injuries.json')
+if os.path.exists('espn_injuries.json'):   # downloaded now, or passed in by nfl_auto.py (NFL_ESPN_INJ) when ESPN can't be reached
+    try:
+        for t_ in json.load(open('espn_injuries.json')).get('injuries',[]):
+            for i_ in t_.get('injuries',[]):
+                at_=i_.get('athlete',{});tb_=(at_.get('team') or {}).get('abbreviation','')
+                if ((at_.get('position') or {}).get('abbreviation'))!='QB':continue
+                EQ[(FR.get(EFR.get(tb_,tb_),EFR.get(tb_,tb_)),nm(at_.get('displayName','')))]=str(i_.get('status',''))
+    except Exception as e:print('ESPN injuries unreadable:',e)
+else:print('ESPN injuries not downloaded: listed QBs kept unless the roster file or qb_starters.csv says otherwise')
+HS={}
+if os.path.exists('qb_starters.csv'):
+    for r_ in pd.read_csv('qb_starters.csv',dtype=str).fillna('').itertuples():
+        if r_.season.strip()==str(SEASON):HS[(int(r_.week),r_.team.strip())]=(r_.qb.strip(),r_.note.strip())
+_rws=rw[rw.season==SEASON];_rlw=int(_rws.week.max()) if len(_rws) else 0
+RSG={(r_.team,r_.gsis_id):r_.status for r_ in _rws[_rws.week==_rlw].itertuples()}
+def qb_out(t_,name_,gid_):
+    s_=EQ.get((t_,nm(name_)),'')
+    if s_.lower() in QOUT:return f'ESPN: {s_}'
+    rs_=RSG.get((t_,gid_)) if isinstance(gid_,str) else None
+    if rs_ in QIRS:return f'roster: {rs_}'
+    return ''
+nfi=n.drop_duplicates('gk').set_index('gk')
+QA=collections.defaultdict(list)   # (team, qb name) -> nfelo QB adjustment in each start, oldest first
+for r_ in a[a.result.notna()&(a.season>=SEASON-1)].itertuples():
+    if r_.gk not in nfi.index:continue
+    x_=nfi.loc[r_.gk]
+    if isinstance(r_.home_qb_name,str):QA[(r_.home_team,r_.home_qb_name)].append((r_.date,float(x_.home_538_qb_adj),r_.home_qb_id))
+    if isinstance(r_.away_qb_name,str):QA[(r_.away_team,r_.away_qb_name)].append((r_.date,float(x_.away_538_qb_adj),r_.away_qb_id))
+_cs=a[(a.season==SEASON)&a.result.notna()].gk;_cv=pd.concat([nfi.reindex(_cs).home_538_qb_adj,nfi.reindex(_cs).away_538_qb_adj]).dropna()
+QLOW=float(np.percentile(_cv,10)) if len(_cv) else -80.
+def qb_value(t_,q_):
+    v_=[x[1] for x in sorted(QA.get((t_,q_),[])) if pd.notna(x[1])][-4:]
+    return (float(np.median(v_)),len(v_)) if v_ else (QLOW,0)
+QBD={};QROWS=[];QST={}
+_up=a[(a.season==SEASON)&a.result.isna()]
+_wk=int(_up.week.min()) if len(_up) else 0
+for i_ in _up[_up.week==_wk].index:
+    r_=a.loc[i_]
+    if r_.gk not in nfi.index:continue
+    for sd_,t_ in (('home',r_.home_team),('away',r_.away_team)):
+        lq_=r_[f'{sd_}_qb_name'];lid_=r_[f'{sd_}_qb_id'];lq_=lq_ if isinstance(lq_,str) else ''
+        why_='';nq_=lq_
+        if (_wk,t_) in HS:
+            nq_,why_=HS[(_wk,t_)][0],'set by hand'+(': '+HS[(_wk,t_)][1] if HS[(_wk,t_)][1] else '')
+        elif lq_:
+            o_=qb_out(t_,lq_,lid_)
+            if o_:
+                c_=sorted(((max(x[0] for x in v),q,v[-1][2]) for (tt,q),v in QA.items() if tt==t_ and q!=lq_),reverse=True)
+                c_=[q for d_,q,gi_ in c_ if not qb_out(t_,q,gi_) and (RSG.get((t_,gi_)) is not None or not RSG)]
+                if c_:nq_,why_=c_[0],f'{lq_} out ({o_})'
+                else:why_=f'{lq_} out ({o_}) but no other QB has started for {t_}: listed QB kept'
+        if nq_==lq_ or os.environ.get('NFL_LISTED_QB')=='1':
+            if why_:QROWS.append(dict(week=_wk,team=t_,listed=lq_,starter=lq_,reason=why_,listed_adj='',starter_adj='',starts=0,points=0.))
+            continue
+        old_=float(nfi.loc[r_.gk,f'{sd_}_538_qb_adj']);new_,ns_=qb_value(t_,nq_);dl_=new_-old_
+        a.at[i_,'d_nf']=r_.d_nf+(dl_ if sd_=='home' else -dl_)/25;a.at[i_,f'{sd_}_qb_name']=nq_
+        QBD[t_]=QBD.get(t_,0.)+dl_
+        QST[t_]=nq_
+        QROWS.append(dict(week=_wk,team=t_,listed=lq_,starter=nq_,reason=why_,listed_adj=round(old_,1),starter_adj=round(new_,1),starts=ns_,points=dl_/25))
+        n.loc[n.gk==r_.gk,f'{sd_}_538_qb_adj']=new_   # the over/under model's QB input too (qb_sum, below)
+print('starting QBs:','; '.join(f"{x['team']} {x['starter']} for {x['listed']} ({x['reason']})" if x['starter']!=x['listed'] else f"{x['team']}: {x['reason']}" for x in QROWS) or 'every listed QB is starting')
+
 # ---- Over/under inputs ----
 # Scoring ratings: each team's offense and defense in points vs league average, updated after every game (4% of the miss),
 # pulled 40% back to average each new season; the league scoring level moves 1% of each miss. Nothing from the betting market.
@@ -310,7 +386,7 @@ teams=sorted(set(a[a.season==SEASON].home_team));nfm=sn.loc[teams,'nfelo'].mean(
 rows=[]
 for t in teams:
     s=sn.loc[t];v=IW.get(t,mi);v=mi if pd.isna(v) else v
-    rows.append(dict(team=t,qb=lastqb.get(t,''),team_rating=co['d_nf']*(s.nfelo_base-basem)/25,qb_adj=co['d_nf']*(s.qb_adj-(nfm-basem))/25,
+    rows.append(dict(team=t,qb=QST.get(t,lastqb.get(t,'')),team_rating=co['d_nf']*(s.nfelo_base-basem)/25,qb_adj=co['d_nf']*(s.qb_adj+QBD.get(t,0.)-(nfm-basem))/25,
       injuries=co['d_inj']*(v-mi),rated_week=int(s.week)))
 G=pd.DataFrame(rows);G['grade']=(50+G.team_rating+G.qb_adj+G.injuries).round(1)
 rr=a[(a.season==SEASON)&a.result.notna()]
@@ -321,6 +397,8 @@ G['record']=G.team.map(wl);G=G.sort_values('grade',ascending=False).reset_index(
 for k in['team_rating','qb_adj','injuries']:G[k]=G[k].round(1)
 G['note']=np.where(G.rated_week<wk,'Bye: nfelo rating from before last game','')
 G[['rank','team','grade','record','qb','team_rating','qb_adj','injuries','note']].to_csv('nfl_grades.csv',index=False)
+QS=pd.DataFrame(QROWS,columns=['week','team','listed','starter','reason','listed_adj','starter_adj','starts','points']);QS['points']=(co['d_nf']*QS.points.astype(float)).round(2)
+QS.to_csv('nfl_qb_starters.csv',index=False)   # this week's starter changes (points = change in the team's grade and its spreads)
 # this week's players behind each team's injury number (points = model points for or against the team)
 nmap=plall.dropna(subset=['pfr_id']).drop_duplicates('pfr_id').set_index('pfr_id').display_name
 D=PP[PP.game_id.isin(set(nx.game_id))&PP.pid.notna()].copy();D['player']=D.pid.map(nmap);D['points']=(co['d_inj']*D.pts).round(2)

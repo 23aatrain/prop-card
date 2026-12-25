@@ -101,6 +101,15 @@ for r in left.sort_values('week').itertuples():   # each team's next game: its p
     for t, q, qn in ((r.home_team, r.home_qb_id, r.home_qb_name), (r.away_team, r.away_qb_id, r.away_qb_name)):
         nxt.setdefault(t, (q, qn, int(r.week)))
 
+# Dec 24 2026: this week's starter as the team grades now set it (nfl_weekly.py's nfl_qb_starters.csv: listed QB out, so his
+# backup starts). The starter's value moves the same way the grade did.
+QDL = {}
+try:
+    for r in pd.read_csv(os.path.join(WD, 'nfl_qb_starters.csv')).itertuples():
+        if r.starter != r.listed and r.team in nxt:
+            ids = [x[0] for x in TG[r.team] if x[2] == r.starter]
+            nxt[r.team] = (ids[-1] if ids else 'name:' + r.starter, r.starter, nxt[r.team][2]); QDL[r.team] = float(r.starter_adj) - float(r.listed_adj)
+except Exception as e: print('no starter changes file:', e)
 teams = sorted(set(left.home_team) | set(left.away_team)); out = []; prow = []
 for t in teams:
     d = np.zeros(H + 1)
@@ -121,7 +130,7 @@ for t in teams:
             grp = 'gone' if rs in GONE else 'ir' if rs in IRS else 'out' if st in ('Out', 'Doubtful') else 'q' if st == 'Questionable' else 'idle'
             sw = stw if grp in ('out', 'q') else rsw                      # the week his status is from
             mb = mbucket(min(sum(w < sw for w in missed), 6)); off = max(wk - sw, 0)
-            adj0 = float(sn.loc[t, 'qb_adj']) if t in sn.index else prev[-1][1]
+            adj0 = float(sn.loc[t, 'qb_adj']) if t in sn.index else prev[-1][1] + QDL.get(t, 0.)
             full = W_NF * (regadj - adj0) / 25; floor = ir_floor(t, reg, rsw) if grp == 'ir' else 0
             status = STATUS[grp]
             if cut or early == 'out': qs = [0.] * (H + 1); status = 'Released' if cut else 'Out for season'; floor = 0

@@ -19,7 +19,8 @@ BU = 'https://github.com/nflverse/nflverse-data/releases/download/'
 OUT = {'grades': 'nfl_grades.csv', 'bets': 'nfl_bets.csv', 'bet_log': 'nfl_bet_log.csv', 'tiers': 'nfl_tiers.csv', 'seasons': 'nfl_seasons.csv',
        'summary': 'nfl_summary.csv', 'inputs': 'nfl_inputs.csv', 'totals': 'nfl_totals.csv', 'total_tiers': 'nfl_total_tiers.csv',
        'total_summary': 'nfl_total_summary.csv', 'hfa': 'nfl_hfa.csv', 'hfa_seasons': 'nfl_hfa_seasons.csv',
-       'injury_detail': 'nfl_injury_detail.csv'}   # Nov 25 2026 (Aidan): this week's players behind each team's injury number
+       'injury_detail': 'nfl_injury_detail.csv',   # Nov 25 2026 (Aidan): this week's players behind each team's injury number
+       'qb_starters_used': 'nfl_qb_starters.csv'}   # Dec 24 2026 (Aidan): this week's starting QB changes the grades use
 
 
 def season(now):
@@ -103,6 +104,36 @@ def load():
         return {}
 
 
+def qb_watch(now):
+    """Dec 24 2026 (Aidan: "check injuries and update lines ... McKee at qb for phi"): which of the next 8 days' listed starting QBs
+    ESPN has Out, Doubtful or on IR, plus nfl-data/qb_starters.csv, as one string. A change triggers a run ('starting QB out').
+    '' if a download fails, so a hiccup never triggers a run."""
+    import csv, urllib.request, hashlib, unicodedata, re
+    nm = lambda x: re.sub(r'\s+', ' ', re.sub(r'\b(jr|sr|ii|iii|iv|v)\b', '', re.sub(r"[.'`,-]", '', unicodedata.normalize('NFKD', str(x)).encode('ascii', 'ignore').decode().lower()))).strip()
+    try:
+        g = list(csv.DictReader(urllib.request.urlopen(GAMES, timeout=30).read().decode('utf-8').splitlines()))
+    except Exception:
+        return ''
+    try:
+        inj = json.loads(urllib.request.urlopen('https://site.api.espn.com/apis/site/v2/sports/football/nfl/injuries', timeout=30).read())
+    except Exception:
+        try: inj = json.load(open(os.environ['NFL_ESPN_INJ']))   # saved copy (ESPN blocked here)
+        except Exception: return ''
+    fx = {'WSH': 'WAS', 'LAR': 'LA', 'JAC': 'JAX'}
+    out = {}
+    for t in inj.get('injuries', []):
+        for i in t.get('injuries', []):
+            a = i.get('athlete', {})
+            if (a.get('position') or {}).get('abbreviation') == 'QB' and str(i.get('status', '')).lower() in ('out', 'doubtful', 'injured reserve', 'suspension', 'physically unable to perform'):
+                tb = (a.get('team') or {}).get('abbreviation', ''); out[(fx.get(tb, tb), nm(a.get('displayName', '')))] = i.get('status')
+    lo, hi = now.strftime('%Y-%m-%d'), (now + datetime.timedelta(days=8)).strftime('%Y-%m-%d')
+    hit = sorted({f"{r[s + '_team']}:{r[s + '_qb_name']}:{out[(r[s + '_team'], nm(r[s + '_qb_name']))]}" for r in g if lo <= r['gameday'] <= hi and r['result'] == ''
+                  for s in ('home', 'away') if (r[s + '_team'], nm(r[s + '_qb_name'])) in out})
+    hs = os.path.join(ND, 'qb_starters.csv')
+    h = hashlib.sha256(open(hs, 'rb').read()).hexdigest()[:12] if os.path.exists(hs) else ''
+    return ';'.join(hit) + '|' + h
+
+
 def decide(now, sig, st):
     why = []
     names = {'injuries': 'injury report', 'rosters': 'roster file', 'madden': 'Madden ratings'}
@@ -112,6 +143,9 @@ def decide(now, sig, st):
     lines = market_lines(now)
     if lines and lines != st.get('lines'):
         why.append('line move')
+    qw = qb_watch(now)
+    if qw and qw != st.get('qb_watch'):
+        why.append('starting QB out')
     if st.get('day') != now.strftime('%Y-%m-%d') and now.hour >= 9:
         why.append('daily refresh')
     # weather: an outdoor game still has no forecast (retry every 2 hours), or it's a game day and the forecast is 3+ hours old
@@ -169,6 +203,8 @@ def main():
     shutil.copy(os.path.join(ND, 'madden', 'launch.csv'), os.path.join(wd, 'madden_launch.csv'))
     shutil.copy(os.path.join(ND, 'madden', 'current.csv'), os.path.join(wd, 'madden_current.csv'))
     shutil.copy(os.path.join(ND, 'bet_log.csv'), os.path.join(wd, 'nfl_bet_log.csv'))
+    if os.environ.get('NFL_ESPN_INJ') and os.path.exists(os.environ['NFL_ESPN_INJ']): shutil.copy(os.environ['NFL_ESPN_INJ'], os.path.join(wd, 'espn_injuries.json'))   # ESPN injury list saved elsewhere (the pre-game board's browser read)
+    if os.path.exists(os.path.join(ND, 'qb_starters.csv')): shutil.copy(os.path.join(ND, 'qb_starters.csv'), os.path.join(wd, 'qb_starters.csv'))   # hand-set starting QBs
     n_ov = merge_overrides(os.path.join(wd, 'status_overrides.csv'))   # hand-set player statuses (confirmed playing / ruled out)
     print('hand-set statuses in effect:', n_ov)
     env = dict(os.environ, TZ='America/New_York', NFL_NO_NEW_BETS='1')
@@ -178,6 +214,8 @@ def main():
         if sig[k]: new[k] = sig[k]
     ml = market_lines(now)
     if ml: new['lines'] = ml
+    qw = qb_watch(now)
+    if qw: new['qb_watch'] = qw
     if r.returncode:
         tail = (r.stdout + r.stderr)[-1500:]
         if 'No games left this season' in tail:

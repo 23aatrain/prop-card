@@ -193,7 +193,7 @@ def main():
     sig = signature(now); st = load(); why = decide(now, sig, st)
     if mode == 'check':
         if os.environ.get('NFL_FORCE') == '1': why = why or ['run by hand']
-        print('run=' + ('true' if why else 'false'), '|', ', '.join(why) or 'nothing new', '|', sig)
+        print('run=' + ('true' if why else 'false'), '|', ', '.join(why) or 'nothing new', '|', sig, '| qb_watch=' + qb_watch(now))
         if os.environ.get('GITHUB_OUTPUT'):
             open(os.environ['GITHUB_OUTPUT'], 'a').write('run=' + ('true' if why else 'false') + '\n')
         return

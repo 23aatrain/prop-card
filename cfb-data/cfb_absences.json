@@ -200,15 +200,6 @@
       "note": "247Sports (Chris Hummer) reported Dec 3 he plans to enter the portal; ABQ Journal Dec 19: Will Hall left the door open (case-by-case), no word on the New Mexico Bowl"
     },
     {
-      "team": "North Carolina",
-      "player": "Jelani Thurman",
-      "pos": "TE",
-      "reason": "declared for NFL draft",
-      "source": "https://www.cbssports.com/fantasy/football/news/jelani-thurman-declares-for-2027-nfl-draft/",
-      "first_seen": "2026-12-22T12:00:00Z",
-      "note": "declared Dec 22 (per On3's Greg Barnes); no word on the Duke's Mayo Bowl; also has an arm injury and missed UNC's last game"
-    },
-    {
       "team": "UTSA",
       "player": "A'Marion Breland",
       "pos": "OT",
@@ -2744,6 +2735,70 @@
       "reason": "out (reason not given)",
       "source": "https://sports.yahoo.com/college-football/articles/watch-virginia-vs-northwestern-notes-120006287.html",
       "first_seen": "2026-12-25T12:00:00Z"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Jelani Thurman",
+      "reason": "draft opt-out",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "TE; declared Dec 22; listed as NFL departure for the Duke's Mayo Bowl by Writing Illini Dec 24; missed UNC's last game (arm)"
+    },
+    {
+      "team": "Illinois",
+      "player": "Nelsyn Wheeler",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "RB; earliest report found Dec 24"
+    },
+    {
+      "team": "Illinois",
+      "player": "Alex Perry",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "WR; earliest report found Dec 24"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Charleston French",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "RB; earliest report found Dec 24"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Dujuan Davis",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "OL; OL, starter status unknown (not a box-score regular); earliest report found Dec 24"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Jamarrion Gordon",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "S; earliest report found Dec 24"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Tyler Houser",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "LB; earliest report found Dec 24"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Zavion Griffin-Haynes",
+      "reason": "transfer portal",
+      "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
+      "first_seen": "2026-12-24T12:07:45Z",
+      "note": "EDGE; earliest report found Dec 24"
     }
   ]
 }

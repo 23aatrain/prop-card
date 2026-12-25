@@ -39,6 +39,6 @@ jobs:
           git -c user.name="nfl-grades-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NFL grades auto refresh $(TZ=America/New_York date '+%a %b %-d %-I:%M %p ET')"
           for i in 1 2 3; do
             if git push -q origin HEAD:main; then exit 0; fi
-            git pull -q --rebase origin main
+            git -c user.name="nfl-grades-bot" -c user.email="actions@users.noreply.github.com" pull -q --rebase origin main
           done
           exit 1

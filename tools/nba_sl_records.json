@@ -1,0 +1,230 @@
+{
+"through": "2026-12-23",
+"source": "SportsLine NBA player-prop picks Feb 2023 on, 1 unit risked at the posted price; totals per analyst only",
+"experts": {
+"adam thompson": {
+"name": "Adam Thompson",
+"w": 57,
+"l": 54,
+"p": 0,
+"u": -5.7
+},
+"alex selesnick": {
+"name": "Alex Selesnick",
+"w": 630,
+"l": 494,
+"p": 0,
+"u": 22.3
+},
+"allan bell": {
+"name": "Allan Bell",
+"w": 12,
+"l": 19,
+"p": 0,
+"u": -5.5
+},
+"bob konarski": {
+"name": "Bob Konarski",
+"w": 25,
+"l": 24,
+"p": 0,
+"u": -2.4
+},
+"brad botkin": {
+"name": "Brad Botkin",
+"w": 19,
+"l": 29,
+"p": 0,
+"u": -13.4
+},
+"brad thomas": {
+"name": "Brad Thomas",
+"w": 20,
+"l": 16,
+"p": 0,
+"u": 0.8
+},
+"bruce marshall": {
+"name": "Bruce Marshall",
+"w": 0,
+"l": 1,
+"p": 0,
+"u": -1.0
+},
+"david bearman": {
+"name": "David Bearman",
+"w": 25,
+"l": 17,
+"p": 0,
+"u": 2.7
+},
+"eric cohen": {
+"name": "Eric Cohen",
+"w": 15,
+"l": 11,
+"p": 0,
+"u": 2.0
+},
+"erik kuselias": {
+"name": "Erik Kuselias",
+"w": 131,
+"l": 113,
+"p": 0,
+"u": -7.9
+},
+"grace remington": {
+"name": "Grace Remington",
+"w": 3,
+"l": 2,
+"p": 0,
+"u": 0.6
+},
+"jaime mazauskas": {
+"name": "Jaime Mazauskas",
+"w": 11,
+"l": 17,
+"p": 0,
+"u": -7.2
+},
+"jake fetner": {
+"name": "Jake Fetner",
+"w": 3,
+"l": 4,
+"p": 0,
+"u": -1.7
+},
+"jason la canfora": {
+"name": "Jason La Canfora",
+"w": 117,
+"l": 136,
+"p": 0,
+"u": -34.3
+},
+"jason spector": {
+"name": "Jason Spector",
+"w": 17,
+"l": 20,
+"p": 0,
+"u": -6.0
+},
+"jeff hochman": {
+"name": "Jeff Hochman",
+"w": 6,
+"l": 4,
+"p": 0,
+"u": 1.1
+},
+"jimmie kaylor": {
+"name": "Jimmie Kaylor",
+"w": 11,
+"l": 15,
+"p": 0,
+"u": -6.8
+},
+"josh nagel": {
+"name": "Josh Nagel",
+"w": 0,
+"l": 2,
+"p": 0,
+"u": -2.0
+},
+"larry hartstein": {
+"name": "Larry Hartstein",
+"w": 286,
+"l": 243,
+"p": 0,
+"u": -3.4
+},
+"mackenzie brooks": {
+"name": "Mackenzie Brooks",
+"w": 94,
+"l": 90,
+"p": 0,
+"u": -9.1
+},
+"matt severance": {
+"name": "Matt Severance",
+"w": 205,
+"l": 112,
+"p": 0,
+"u": 51.3
+},
+"max gorenstein": {
+"name": "Max Gorenstein",
+"w": 5,
+"l": 8,
+"p": 0,
+"u": -3.9
+},
+"micah roberts": {
+"name": "Micah Roberts",
+"w": 5,
+"l": 11,
+"p": 0,
+"u": -6.9
+},
+"mike barner": {
+"name": "Mike Barner",
+"w": 694,
+"l": 596,
+"p": 0,
+"u": -21.9
+},
+"mike mcclure": {
+"name": "Mike McClure",
+"w": 2,
+"l": 2,
+"p": 0,
+"u": -0.4
+},
+"prop bet guy": {
+"name": "Prop Bet Guy",
+"w": 527,
+"l": 481,
+"p": 0,
+"u": -23.1
+},
+"sia nejad": {
+"name": "Sia Nejad",
+"w": 0,
+"l": 2,
+"p": 0,
+"u": -2.0
+},
+"stephen oh": {
+"name": "Stephen Oh",
+"w": 63,
+"l": 72,
+"p": 0,
+"u": -11.8
+},
+"thomas casale": {
+"name": "Thomas Casale",
+"w": 6,
+"l": 4,
+"p": 0,
+"u": 1.1
+},
+"tim doyle": {
+"name": "Tim Doyle",
+"w": 1,
+"l": 2,
+"p": 0,
+"u": -1.1
+},
+"tom fornelli": {
+"name": "Tom Fornelli",
+"w": 27,
+"l": 23,
+"p": 0,
+"u": -1.0
+},
+"zack cimini": {
+"name": "Zack Cimini",
+"w": 147,
+"l": 149,
+"p": 0,
+"u": -18.8
+}
+}
+}

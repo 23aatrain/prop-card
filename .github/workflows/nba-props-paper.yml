@@ -1,15 +1,16 @@
 name: NBA props paper board
-# Aidan, Dec 20 2026: "resume the test but only use it as paper", set up like NFL (pre-game board, profitable analysts only, early board,
-# nightly grading). tools/nba_props_paper.py: profitable Action Network analysts' NBA props + model EV > 0 + -150 or better = paper play.
+# Version 2 (Aidan, Dec 25 2026: "Combine all into the same paper test new and improved"). tools/nba_props_paper.py: one paper test from
+# profitable Action Network analysts and SportsLine analysts, model v2 EV above 10% at a live price at his books, no PRA, -150 or better.
 # PAPER ONLY: no alerts, no bets. Writes nba-data/props/ (read by nba-props.html); the pick history lives on the nba-props-data branch.
+# Like cbb-alerts.yml, each run stays alive for almost 6 hours and checks about every 10 minutes, so plays are logged soon after they're
+# posted; the hourly schedule queues the next run.
 on:
   schedule:
-    - cron: '7,37 13-23 * 10,11,12,1,2,3,4,5,6 *'   # 8 AM - 6:37 PM ET (EST): morning grading, then early posts as they appear
-    - cron: '7,37 0-4 * 10,11,12,1,2,3,4,5,6 *'     # 7 PM - 11:37 PM ET: updates to tip for late games
+    - cron: '7 * * 10,11,12,1,2,3,4,5,6 *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['tools/nba_props_paper.py', 'tools/nba_props_model.py', '.github/workflows/nba-props-paper.yml']
+    paths: ['.github/workflows/nba-props-paper.yml']
 permissions:
   contents: write
 concurrency:
@@ -18,29 +19,53 @@ concurrency:
 jobs:
   board:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pandas pyarrow
-      - name: Build board
-        run: |
-          Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
-          if [ "$M" -ge 9 ]; then S=$((Y+1)); else S=$Y; fi
-          B=https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/player_box/parquet
-          curl -sfL -o /tmp/pb.parquet "$B/player_box_${S}.parquet" || echo "current box scores missing"
-          curl -sfL -o /tmp/pb0.parquet "$B/player_box_$((S-1)).parquet"
-          if git fetch -q --depth 1 origin nba-props-data; then git show FETCH_HEAD:picks.csv.gz > /tmp/hist.csv.gz
-          else git fetch -q --depth 1 origin nba-props-bt && git show FETCH_HEAD:picks.csv.gz > /tmp/hist.csv.gz; fi
-          python3 tools/nba_props_paper.py /tmp/hist.csv.gz /tmp/pb.parquet /tmp/pb0.parquet
-      - name: Save pick history
-        run: |
-          mkdir /tmp/pub && cp /tmp/hist.csv.gz /tmp/pub/picks.csv.gz && cd /tmp/pub && git init -q -b nba-props-data && git add .
-          git -c user.name="nba-props-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA props pick history $(date -u +%FT%H:%MZ)"
-          git push -q --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" nba-props-data
-      - name: Commit board
+      - name: Check picks and prices every 10 min for ~5h45m
+        env:
+          SL_URL: ${{ secrets.SL_URL }}
+          SL_KEY: ${{ secrets.SL_KEY }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "nba-props-bot"; git config user.email "actions@users.noreply.github.com"
-          git add nba-data/props/board.json nba-data/props/summary.json nba-data/props/paper.csv
-          git diff --cached --quiet && exit 0
-          git commit -qm "NBA props paper board $(TZ=America/New_York date '+%b %-d %-I:%M %p') ET"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+          B=https://raw.githubusercontent.com/sportsdataverse/hoopR-nba-data/main/nba/player_box/parquet
+          boxes() {
+            Y=$(TZ=America/New_York date +%Y); M=$(TZ=America/New_York date +%-m)
+            if [ "$M" -ge 9 ]; then S=$((Y+1)); else S=$Y; fi
+            curl -sfL --retry 3 -o /tmp/n.parquet "$B/player_box_${S}.parquet" && mv /tmp/n.parquet /tmp/pb.parquet || echo "current box scores missing"
+            [ -f /tmp/pb0.parquet ] || curl -sfL --retry 3 -o /tmp/pb0.parquet "$B/player_box_$((S-1)).parquet"
+          }
+          save_hist() {
+            rm -rf /tmp/pub && mkdir /tmp/pub && cp /tmp/hist.csv.gz /tmp/pub/picks.csv.gz && cd /tmp/pub && git init -q -b nba-props-data && git add .
+            git -c user.name="nba-props-bot" -c user.email="actions@users.noreply.github.com" commit -qm "NBA props pick history $(date -u +%FT%H:%MZ)"
+            git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" nba-props-data || echo "history save failed"
+            cd "$GITHUB_WORKSPACE"
+          }
+          git fetch -q --depth 1 origin nba-props-data && git show FETCH_HEAD:picks.csv.gz > /tmp/hist.csv.gz
+          end=$((SECONDS + 345*60)); last_box=-99999; last_hist=-99999; last_push=-99999
+          while [ $SECONDS -lt $end ]; do
+            # newest scripts and log each time round
+            git fetch -q --depth=1 origin main && git reset -q --hard FETCH_HEAD || true
+            if [ $((SECONDS - last_box)) -gt 3500 ]; then boxes; last_box=$SECONDS; fi
+            if python3 tools/nba_props_paper.py /tmp/hist.csv.gz /tmp/pb.parquet /tmp/pb0.parquet; then
+              if [ $((SECONDS - last_hist)) -gt 7000 ]; then save_hist; last_hist=$SECONDS; fi
+              # a changed log goes up at once; a board that only moved a little waits up to 30 minutes
+              if ! git diff --quiet -- nba-data/props/paper.csv || [ $((SECONDS - last_push)) -gt 1700 ]; then
+                rm -rf /tmp/out && cp -r nba-data/props /tmp/out
+                for i in 1 2 3 4; do
+                  git add nba-data/props/board.json nba-data/props/summary.json nba-data/props/paper.csv
+                  git diff --cached --quiet && break
+                  git commit -qm "NBA props paper board $(TZ=America/New_York date '+%b %-d %-I:%M %p') ET"
+                  if git push -q origin HEAD:main; then last_push=$SECONDS; break; fi
+                  sleep 4; git fetch -q --depth=1 origin main; git reset -q --hard FETCH_HEAD
+                  cp /tmp/out/board.json /tmp/out/summary.json /tmp/out/paper.csv nba-data/props/
+                done
+              fi
+            else
+              echo "check failed at $(date -u +%T); trying again next loop"
+            fi
+            sleep 600
+          done
+          save_hist

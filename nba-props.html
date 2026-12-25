@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NBA Props Paper Test</title>
-<!-- NBA props PAPER board (Aidan, Dec 20 2026: "resume the test but only use it as paper", set up like the NFL pre-game board).
-     Data: nba-data/props/board.json, summary.json, backtest.json and paper.csv, rebuilt every 30 minutes by
+<!-- NBA props PAPER board (Aidan, Dec 20 2026: "resume the test but only use it as paper", set up like the NFL pre-game board;
+     version 2, Dec 25 2026: "Combine all into the same paper test new and improved" - Action Network + SportsLine, live prices).
+     Data: nba-data/props/board.json, summary.json, backtest.json and paper.csv, rebuilt about every 10 minutes by
      .github/workflows/nba-props-paper.yml (tools/nba_props_paper.py). Paper only: nothing here is a bet, and there are no alerts. -->
 <!-- GoatCounter visit stats. Open any page with ?me once to stop counting your own visits on that browser (?notme to undo). -->
 <script>try{var q=location.search;if(/[?&]me(=|&|$)/.test(q))localStorage.setItem("skipgc","t");if(/[?&]notme(=|&|$)/.test(q))localStorage.removeItem("skipgc")}catch(e){}</script>
@@ -50,7 +51,7 @@ dialog button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:
 <div class="band"><div class="wrap">
   <div class="eyebrow">NBA · Player props · Paper test</div>
   <h1>NBA Props Board</h1>
-  <p>Props from analysts who are up on their NBA prop record, checked against the model. <b>Paper only:</b> plays are logged and graded here to see whether the backtest holds up live. Nothing on this page is a bet.</p>
+  <p>Action Network and SportsLine analysts' player props, run through one model and priced live at your books. <b>Paper only:</b> plays are logged and graded here to see whether the backtest holds up live. Nothing on this page is a bet.</p>
   <p class="mut" id="upd">Loading…</p>
   <div class="kpis" id="kpis"></div>
 
@@ -71,11 +72,12 @@ dialog button{font:600 15px Barlow,system-ui,sans-serif;min-height:44px;padding:
 <button class="how" type="button" onclick="document.getElementById('how').showModal()">How this works</button>
 <dialog id="how">
   <h2 style="margin-top:0">How this works</h2>
-  <p><b>Where picks come from.</b> Every 30 minutes from late morning to late night, the board reads Action Network's public NBA picks and keeps the player props from analysts who are up in units on 50 or more graded NBA prop picks. Early posts show up as soon as they're posted, and the board keeps updating until tip.</p>
-  <p><b>The model.</b> It projects each player from his games before today: his per-minute rate over his last 25 games (recent games count more) times his average minutes over his last 5. It turns that into a chance to go over or under the analyst's line using last season's real spread of misses, then works out the expected value (EV) at the analyst's price.</p>
-  <p><b>Paper play</b> = a profitable analyst's pick, priced -150 or better, where the model's EV is above 0. Each prop is logged once, at the first price that qualified, and never changed after that. Each is sized to win 1 unit. Plays are graded from the next morning's box scores. If a player doesn't play, the play is void.</p>
-  <p><b>Backtest.</b> Same rule, walk-forward, on 2024-25 through Dec 19 2026: about +4% a pick (3,200-2,747 in the table below; 3,283-2,830, +3.9%, rerun with the live board's own code), up in every season. Picks from the same analysts that the model disagreed with made about +1%.</p>
-  <p><b>Caveats.</b> Results are at the analyst's posted price, and your price may be worse. The model's chances run high (props it gave 60-70% won about 56%), so read EV as a yes/no filter, not a size. PRA props lost in the backtest (-5.6% on 729) and are kept in for now. SportsLine NBA prop picks aren't included because their history can't be read in bulk, so no SportsLine analyst can be shown to be profitable. Units only, never dollars.</p>
+  <p><b>One test, two sources.</b> Every 10 minutes or so the board reads Action Network's public NBA picks and keeps player props from analysts who are up in units on 50 or more graded NBA props. SportsLine props from every analyst are added when they're pulled, a few times a day. SportsLine has no record filter because it didn't help in the backtest: the model does the sorting. The record is shown together and by source.</p>
+  <p><b>The model.</b> It projects each player from his games before today: his per-minute rate over his last 25 games, adjusted for what tonight's opponent allows, times expected minutes (recent and longer-run minutes, rest, home or away). It turns that into a chance to go over or under the line using last season's real spread of misses, then works out the expected value (EV).</p>
+  <p><b>Paper play</b> = a pick from either source where the model's EV is above 10% at a price open right then at one of your books (FanDuel, BetMGM, Caesars, Fanatics or theScore Bet), within 1 of the analyst's line and -150 or better. PRA props are left out because they lost in the backtest. Each prop is logged once, at that live price, and never changed after that. Each is sized to win 1 unit. If a player doesn't play, the play is void.</p>
+  <p><b>Line moved.</b> The board keeps saving each play's last line at your books until tip. Beating that line regularly is an earlier sign of a real edge than wins and losses.</p>
+  <p><b>What changed on Dec 25 2026.</b> The first version (Dec 20-25) used only Action Network, a simpler projection, any EV above 0, and the analyst's posted price even when it was hours old. Its record is kept separately below.</p>
+  <p><b>Caveats.</b> The backtest uses the analyst's posted price, and the rule was picked after seeing those results, so expect less than it shows. SportsLine's part is small and not proven. The model's chances run high, so read EV as a yes/no filter, not a size. Units only, never dollars.</p>
   <form method="dialog"><button>Close</button></form>
 </dialog>
 <script>
@@ -85,7 +87,7 @@ const pc=x=>x==null?'—':(x*100).toFixed(0)+'%';
 const u=x=>(x>0?'+':'')+Number(x).toFixed(2)+'u';
 const rcd=r=>r&&r.n?`${r.w}-${r.l}${r.p?'-'+r.p:''}`:'0-0';
 const T=s=>String(s||'').replace(/^(Los Angeles|LA|Oklahoma City|San Antonio|Golden State|New Orleans|New York|Portland Trail)\s+/,'').split(' ').slice(-1)[0];
-const STAT={'paper':'Paper play','over limit':'Over -150','model disagrees':'Model disagrees','no model':'No model'};
+const STAT={'paper':'Paper play','model disagrees':'Not enough edge','no price':'No price','price feed down':'Waiting for price','closed':'Started','left out':'Left out','no model':'No model'};
 async function J(p){const r=await fetch(p+'?t='+Math.floor(Date.now()/6e4),{cache:'no-store'});if(!r.ok)throw p;return p.endsWith('.csv')?r.text():r.json()}
 function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');return L.map(l=>{const v=[];let c='',q=false;for(const ch of l){if(ch=='"')q=!q;else if(ch==','&&!q){v.push(c);c=''}else c+=ch}v.push(c);return Object.fromEntries(h.map((k,i)=>[k,v[i]]))})}
 (async()=>{
@@ -94,7 +96,7 @@ function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');ret
     document.getElementById('upd').textContent='The board hasn\u2019t run yet. It fills in on the first run of the day.';
     try{BT=await J('nba-data/props/backtest.json')}catch(_){} }
   try{L=csv(await J('nba-data/props/paper.csv'))}catch(e){}
-  if(S){document.getElementById('upd').textContent='Updated '+S.updated+' · refreshes about every 30 minutes';
+  if(S){document.getElementById('upd').textContent='Updated '+S.updated+' · checks about every 10 minutes · SportsLine: '+(S.sportsline||'not connected');
     const R=S.record;document.getElementById('kpis').innerHTML=
      `<div><b>${rcd(R)}</b>Paper record</div><div><b class="${R.units>=0?'good':'bad'}">${R.n?u(R.units):'—'}</b>Units</div><div><b>${R.roi==null?'—':(R.roi>0?'+':'')+R.roi+'%'}</b>ROI</div><div><b>${S.open}</b>Open plays</div>`}
   // board
@@ -103,34 +105,36 @@ function csv(t){const L=t.trim().split(/\r?\n/);const h=L.shift().split(',');ret
     bd.innerHTML=B.games.map(g=>{
       const pp=g.props.filter(p=>p.status=='paper'),rest=g.props.filter(p=>p.status!='paper');
       const row=p=>{const m=p.model;return `<div class="prop${p.status=='paper'?'':' dim'}"><div><div class="who">${esc(p.player)} <span class="mut">${esc(T(p.team))}</span></div>
-        <div class="bet">${esc(p.side)} ${p.line} ${esc(p.stat)} <span class="mut">at ${od(p.odds)}</span></div></div>
+        <div class="bet">${esc(p.side)} ${p.line} ${esc(p.stat)} <span class="mut">${od(p.odds)}${p.book?' at '+esc(p.book):''}</span></div></div>
         <div class="r"><span class="pill ${p.status=='paper'?'paper':''}">${STAT[p.status]}</span><br>${m?`proj ${m.proj} · ${pc(m.p)} · EV ${(m.ev*100).toFixed(0)}%`:''}</div>
-        <div class="ex">${p.experts.map(e=>`${esc(e.name)} (${e.rec}, ${e.units>0?'+':''}${e.units}u${e.posted?', posted '+e.posted:''})`).join(' · ')}${p.why?' · '+esc(p.why):''}</div></div>`};
+        <div class="ex">${p.experts.map(e=>`${esc(e.name)} (${e.src=='SportsLine'?'SportsLine':'Action Network'}, ${esc(e.rec)}${e.units==null?'':`, ${e.units>0?'+':''}${e.units}u`}; ${e.line} ${od(e.odds)}${e.posted?' at '+e.posted:''})`).join(' · ')+(p.logged?' · logged '+esc(p.logged):'')}${p.why?' · '+esc(p.why):''}</div></div>`};
       return `<div class="game"><div class="hd"><b>${esc(T(g.away))} @ ${esc(T(g.home))}</b><span class="mut">${esc(g.tip_et)}${g.started?' · started, frozen':''}</span></div>
         ${pp.length?pp.map(row).join(''):'<p class="mut" style="margin:8px 0">No paper plays in this game yet.</p>'}
-        ${rest.length?`<details><summary>${rest.length} other profitable-analyst prop${rest.length>1?'s':''}</summary>${rest.map(row).join('')}</details>`:''}
-        ${g.other_picks?`<p class="mut" style="margin:6px 0 0">${g.other_picks} more prop pick${g.other_picks>1?'s':''} from analysts who aren\u2019t up on their record (not shown).</p>`:''}</div>`}).join('');
-  } else if(B) bd.innerHTML='<p class="mut">No NBA props posted by profitable analysts yet today. Early posts show up here as soon as they\u2019re made.</p>';
+        ${rest.length?`<details><summary>${rest.length} other pick${rest.length>1?'s':''}</summary>${rest.map(row).join('')}</details>`:''}
+        ${g.other_picks?`<p class="mut" style="margin:6px 0 0">${g.other_picks} more Action Network prop pick${g.other_picks>1?'s':''} from analysts who aren\u2019t up on their record (not shown).</p>`:''}</div>`}).join('');
+  } else if(B) bd.innerHTML='<p class="mut">No NBA props posted yet today. Early posts show up here as soon as they\u2019re made.</p>';
   // record
   const rc=document.getElementById('rec');
+  const A=L;L=A.filter(r=>r.rule==='v2');
   const g=L.filter(r=>r.result).reverse();
-  // same stats block as CBB's tracked totals (Dec 22 2026); no closing prop lines in the free feed, so no CLV here
+  // same stats block as CBB's tracked totals (Dec 22 2026); CLV = line at his books just before tip vs the line logged
   const FL=L.filter(r=>r.result!=='Void'&&r.start);
-  let h=FL.length?paperStats(FL.map(r=>({t:r.start,r:(r.result||'')[0]||'',u:+r.units,g:[r.side]})),{main:'At the posted price',groups:[['Over','Overs'],['Under','Unders']],tiles:[[String(L.filter(r=>r.result==='Void').length),'Void (didn\u2019t play)']],table:false}):'';
+  let h=FL.length?paperStats(FL.map(r=>{const c=r.close_line===''||r.close_line==null?null:(r.side=='Over'?1:-1)*(r.close_line-r.line),q=o=>o>0?100/(+o+100):-o/(100-o);
+    return {t:r.start,r:(r.result||'')[0]||'',u:+r.units,...(c==null?{}:{clv:c,beat:c>0||(c===0&&q(+r.close_odds)>q(+r.odds))}),g:[r.side,...(r.src||'').split(' + ')]}}),{main:'At the live price',clv:'Avg line move our way',groups:[['Action Network','Action Network'],['SportsLine','SportsLine'],['Over','Overs'],['Under','Unders']],tiles:[[String(L.filter(r=>r.result==='Void').length),'Void (didn\u2019t play)']],table:false}):'';
   if(S&&Object.keys(S.by_month).length){h+='<h3>By month</h3><div class="tw"><table><tr><th>Month</th><th class="n">Record</th><th class="n">Units</th><th class="n">ROI</th></tr>'+
     Object.entries(S.by_month).map(([m,r])=>`<tr><td>${m}</td><td class="n">${rcd(r)}</td><td class="n ${r.units>=0?'good':'bad'}">${u(r.units)}</td><td class="n">${r.roi}%</td></tr>`).join('')+'</table></div>'}
   const open=L.filter(r=>!r.result);
-  if(open.length) h+='<h3>Open</h3><div class="tw"><table><tr><th>Date</th><th>Player</th><th>Play</th><th class="n">Price</th><th>Analysts</th><th>Logged</th></tr>'+open.map(r=>`<tr><td>${r.date.slice(5)}</td><td>${esc(r.player)} <span class="mut">${esc(T(r.team))}</span></td><td>${esc(r.side)} ${r.line} ${esc(r.stat)}</td><td class="n">${od(r.odds)}</td><td>${esc(r.experts)}</td><td>${esc(r.logged)}</td></tr>`).join('')+'</table></div>';
+  if(open.length) h+='<h3>Open</h3><div class="tw"><table><tr><th>Date</th><th>Player</th><th>Play</th><th class="n">Price</th><th>Book</th><th>Analysts</th><th>Logged</th></tr>'+open.map(r=>`<tr><td>${r.date.slice(5)}</td><td>${esc(r.player)} <span class="mut">${esc(T(r.team))}</span></td><td>${esc(r.side)} ${r.line} ${esc(r.stat)}</td><td class="n">${od(r.odds)}</td><td>${esc(r.book)}</td><td>${esc(r.experts)} <span class="mut">${esc(r.src)}</span></td><td>${esc(r.logged)}</td></tr>`).join('')+'</table></div>';
   if(g.length) h+='<h3>Graded</h3><div class="tw"><table><tr><th>Date</th><th>Player</th><th>Play</th><th class="n">Price</th><th class="n">Actual</th><th>Result</th><th class="n">Units</th></tr>'+g.slice(0,200).map(r=>`<tr><td>${r.date.slice(5)}</td><td>${esc(r.player)} <span class="mut">${esc(T(r.team))}</span></td><td>${esc(r.side)} ${r.line} ${esc(r.stat)}</td><td class="n">${od(r.odds)}</td><td class="n">${esc(r.actual)}</td><td class="${r.result=='Win'?'good':r.result=='Loss'?'bad':''}">${r.result}</td><td class="n">${u(r.units)}</td></tr>`).join('')+'</table></div>';
-  rc.innerHTML=h||'<p class="mut">No paper plays graded yet. The test started Dec 20 2026.</p>';
+  const V=S&&S.v1;if(V&&V.n)h+=`<p class="mut">First version of this test (Dec 20-25, Action Network only, posted prices): ${rcd(V)}, ${u(V.units)}${V.open?`, ${V.open} still open`:''}. Not counted above.</p>`;
+  rc.innerHTML=(FL.length||open.length||g.length?'':'<p class="mut">No plays logged yet under the new rule, which started Dec 25 2026.</p>')+h;
   // backtest
   if(BT){const tb=(rows,lab)=>'<div class="tw"><table><tr><th>'+lab+'</th><th class="n">Record</th><th class="n">Picks</th><th class="n">Units</th><th class="n">Per pick</th></tr>'+rows.map(([k,r])=>`<tr><td>${esc(k)}</td><td class="n">${r.w}-${r.l}</td><td class="n">${r.n.toLocaleString()}</td><td class="n ${r.units>=0?'good':'bad'}">${r.units>0?'+':''}${r.units}u</td><td class="n">${r.roi>0?'+':''}${r.roi}%</td></tr>`).join('')+'</table></div>';
     document.getElementById('bt').innerHTML=`<p class="mut">${esc(BT.source)}</p>`+tb(BT.rows.map(r=>[r.label,r]),'Which picks')+
      '<h3>Paper rule by season</h3>'+tb(Object.entries(BT.by_season),'Season')+'<h3>Paper rule by stat</h3>'+tb(Object.entries(BT.by_stat),'Stat')+
-     '<h3>Paper rule by when it was posted</h3>'+tb(Object.entries(BT.by_posted),'Posted')+
-     '<p class="mut">Unlike NFL, early NBA posts weren\u2019t better: picks posted 12+ hours before tip made less than later ones, probably because injury news comes late in the NBA. The board still shows early posts as soon as they appear.</p>'}
+     '<h3>Paper rule by when it was posted</h3>'+tb(Object.entries(BT.by_posted),'Posted')}
   if(S){document.getElementById('anrule').textContent=S.analysts_rule+' The list updates every run.';
-    document.getElementById('an').innerHTML='<table><tr><th>Analyst</th><th class="n">Record</th><th class="n">Units</th></tr>'+S.analysts.map(a=>`<tr><td>${esc(a.name)}</td><td class="n">${a.w}-${a.l}-${a.p}</td><td class="n good">+${a.units}u</td></tr>`).join('')+'</table>'}
+    document.getElementById('an').innerHTML='<table><tr><th>Analyst</th><th class="n">Record</th><th class="n">Units</th></tr>'+S.analysts.map(a=>`<tr><td>${esc(a.name)}</td><td class="n">${a.w}-${a.l}-${a.p}</td><td class="n good">+${a.units}u</td></tr>`).join('')+'</table>'+(S.sl_analysts?'<h3>SportsLine analysts (all count; record shown for information)</h3><table><tr><th>Analyst</th><th class="n">Record</th><th class="n">Units</th></tr>'+S.sl_analysts.map(a=>`<tr><td>${esc(a.name)}</td><td class="n">${a.w}-${a.l}-${a.p}</td><td class="n ${a.units>=0?'good':'bad'}">${a.units>0?'+':''}${a.units}u</td></tr>`).join('')+'</table>':'')}
 })();
 </script>
 </body></html>

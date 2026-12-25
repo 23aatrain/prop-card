@@ -167,7 +167,22 @@
    "pl": -1.29,
    "dk_close": 5.5,
    "dk_close_odds": 120.0
+  },
+  {
+   "gid": "2026020613",
+   "t": "2026-12-27T23:00:00+00:00",
+   "h": "CBJ",
+   "a": "EDM",
+   "both": false,
+   "u": 1.0,
+   "logged": "2026-12-25T00:07:16+00:00",
+   "line": 5.5,
+   "odds": 105.0,
+   "bk": "Kalshi",
+   "upd": "2026-12-25T00:07:16+00:00",
+   "dk_open": null,
+   "dk_open_odds": null
   }
  ],
- "updated": "Thu Dec 24, 5:33 PM ET"
+ "updated": "Thu Dec 24, 7:07 PM ET"
 }

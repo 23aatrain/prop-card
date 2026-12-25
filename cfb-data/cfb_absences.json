@@ -306,6 +306,15 @@
       "source": "https://sports.yahoo.com/college-football/articles/previewing-virginia-football-pinstripe-bowl-171018077.html",
       "first_seen": "2026-12-25T17:10:00Z",
       "note": "questionable for Pinstripe Bowl per SB Nation Dec 25"
+    },
+    {
+      "team": "James Madison",
+      "player": "Braeden Wisloski",
+      "pos": "WR",
+      "reason": "undisclosed injury, questionable",
+      "source": "https://www.covers.com/ncaaf/james-madison-vs-pitt-prediction-picks-odds-dec-26-2026",
+      "first_seen": "2026-12-25T14:00:00Z",
+      "note": "Covers Dec 25: questionable for Fenway Bowl; hasn't played since Week 11"
     }
   ],
   "absences": [
@@ -2799,6 +2808,14 @@
       "source": "https://writingillini.com/illinois-football-vs-north-carolina-list-of-transfer-portal-departures-opt-outs-for-duke-s-mayo-bowl",
       "first_seen": "2026-12-24T12:07:45Z",
       "note": "EDGE; earliest report found Dec 24"
+    },
+    {
+      "team": "James Madison",
+      "player": "Gannon Weathersby",
+      "reason": "transfer portal",
+      "source": "https://www.covers.com/ncaaf/james-madison-vs-pitt-prediction-picks-odds-dec-26-2026",
+      "first_seen": "2026-12-25T14:00:00Z",
+      "note": "LB; earliest report found Covers Dec 25 (updated 9 AM ET); missed JMU's last game"
     }
   ]
 }

@@ -1,6 +1,6 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-16,2026-12-25,BUF @ DEN,49.1,53.5,Under,4.4,B,26.5,22.6,"56F, wind 2 mph",1.9
-16,2026-12-25,LA @ SEA,41.6,38.5,Over,3.1,B,18.8,22.8,"42F, wind 4 mph",1.1
+16,2026-12-25,BUF @ DEN,49.1,53.5,Under,4.4,B,26.5,22.6,"55F, wind 5 mph",1.9
+16,2026-12-25,LA @ SEA,41.6,38.5,Over,3.1,B,18.8,22.8,"42F, wind 5 mph",1.1
 16,2026-12-27,TB @ ATL,44.2,41.5,Over,2.7,C,23.9,20.3,indoors,1.4
 16,2026-12-26,WAS @ MIN,44.4,42.5,Over,1.9,C,19.0,25.4,indoors,2.0
 16,2026-12-27,JAX @ DAL,53.6,55.5,Under,1.9,C,28.6,25.0,indoors,2.0

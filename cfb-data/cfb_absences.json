@@ -279,6 +279,15 @@
       "source": "https://si.com/college/unc/tar-heels-biggest-questions-facing-defense-before-duke-mayo-bowl",
       "first_seen": "2026-12-23T14:00:02Z",
       "note": "SI All Tar Heels Dec 23: 'It would be surprising to see Abou Jaoude play, so he is an obvious opt-out' (writer's expectation, not announced); missed UNC's last two games"
+    },
+    {
+      "team": "Duke",
+      "player": "David Anderson",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://www.si.com/college/duke/blue-devils-football-transfer-portal-tracker-who-in-out",
+      "first_seen": "2026-11-30T12:00:02Z",
+      "note": "only Duke portal departure on SI Blue Devils tracker (published Nov 30, updated Dec 17; entry date unknown, so first_seen is the page's publish time); also listed in portal by Yahoo and SBR trackers; no word on the Holiday Bowl"
     }
   ],
   "absences": [

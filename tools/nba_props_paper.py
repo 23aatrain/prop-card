@@ -215,6 +215,15 @@ def main(histf, curf, prevf):
         add(G, name, name, p['stat'], p['side'],
             dict(name=p['expert'], src='SportsLine', rec=f"{v['w']}-{v['l']}-{v['p']}" if v else 'no record', units=v['u'] if v else None, line=p['line'], odds=p['odds'],
                  posted=p['made'].strftime('%-I:%M %p') if p['made'] else '', at=p['made'].isoformat() if p['made'] else ''))
+    # SportsLine's pull only holds upcoming games, so once a game starts keep the picks the last board showed for it
+    try: prev = json.load(open(os.path.join(OUT, 'board.json')))
+    except (OSError, ValueError): prev = {}
+    tup = {v: k for k, v in NM.NAME.items()}
+    for g in prev.get('games') or [] if prev.get('date') == str(today) else []:
+        G = next((x for x in games.values() if x['started'] and (x['away'], x['home']) == (g['away'], g['home'])), None)
+        for q in g['props'] if G else []:
+            for x in q['experts']:
+                if x.get('src') == 'SportsLine' and tup.get(q['stat']): add(G, q['player'], q['player'], tup[q['stat']], q['side'], dict(x, at=''))
     WHY = {'no model': 'No model for this prop (too few games, player not matched, or a market the model doesn\u2019t cover).',
            'left out': 'PRA props are left out: they lost in the backtest.', 'no price': 'Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.',
            'price feed down': 'Live prices couldn\u2019t be read this run. Tried again next run.', 'model disagrees': 'The model\u2019s EV is 10% or less at the best price open now.',

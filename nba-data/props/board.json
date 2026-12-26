@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 3:12 PM ET",
+"updated": "Sat Dec 26, 3:32 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -145,7 +145,7 @@
 "home": "Atlanta Hawks",
 "start": "2026-12-26T20:30:00.000Z",
 "tip_et": "Sat Dec 26, 3:30 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 2
 },
@@ -258,14 +258,14 @@
 }
 ],
 "line": 5.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -120.0,
+"book": "Fanatics",
 "model": {
 "proj": 5.1,
 "min": 29.6,
 "p": 0.382,
 "push": 0.0,
-"ev": -0.287
+"ev": -0.3
 }
 }
 ],
@@ -331,14 +331,14 @@
 }
 ],
 "line": 13.5,
-"odds": -118.0,
+"odds": -114.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.107
+"ev": -0.093
 }
 },
 {
@@ -361,14 +361,14 @@
 }
 ],
 "line": 14.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -135.0,
+"book": "BetMGM",
 "model": {
 "proj": 13.4,
 "min": 26.8,
 "p": 0.395,
 "push": 0.0,
-"ev": -0.289
+"ev": -0.312
 }
 },
 {

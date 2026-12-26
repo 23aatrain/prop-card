@@ -1,0 +1,16 @@
+{
+ "requested_at": "2026-12-26T18:45:00.000Z",
+ "id": "ncaaf-jmu-unc-parlay",
+ "sport": "ncaaf",
+ "page": "cfb.html",
+ "player": "",
+ "bet": "Parlay: James Madison ML + Illinois at North Carolina Under 46.5",
+ "odds": "+145",
+ "book": "Novig",
+ "size": "1.00u to win 1.45u",
+ "game": "James Madison at Pittsburgh + Illinois at North Carolina · Sat, Dec 26 · 2:00 PM ET",
+ "legs": ["James Madison ML (vs Pittsburgh)", "Illinois at North Carolina Under 46.5"],
+ "status": "open",
+ "result": "Pending",
+ "why": ""
+}

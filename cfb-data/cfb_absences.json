@@ -450,6 +450,15 @@
       "source": "https://sports.yahoo.com/college-football/articles/smu-faces-sun-bowl-roster-130004035.html",
       "first_seen": "2026-11-22T12:00:00Z",
       "note": "starting QB; hurt both ankles vs Notre Dame (Nov 21) but played SMU's last game; On3 Dec 10 and Yahoo/Roundtable Dec 21: back at practice, wants to play, Lashlee not guaranteeing it; Ty Hawkins starts if he sits"
+    },
+    {
+      "team": "James Madison",
+      "player": "LaRon Dues",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "listed 'Transfer portal' only on the Covers tracker (updated Dec 25 9:08 AM ET; no row date or source, so first_seen is an upper bound); Boston Globe Dec 24: anyone in the portal 'will not suit up' for JMU; played_last False (missed JMU's last game)"
     }
   ],
   "absences": [

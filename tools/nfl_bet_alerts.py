@@ -3,7 +3,8 @@
 
 Reads nfl-data/pregame.json (written by the NFL props pre-game check before each window) and posts each play that the board's
 "Profitable only" view counts, once, before kickoff:
-  - player props marked "bet" or "profitable" (analysts up on that prop type, priced -150 or better, backtested markets only)
+  - player props marked "bet" or "profitable" (analysts up on that prop type, or any analyst for rushing and tackle Unders
+    since Dec 25 2026; priced -150 or better, backtested markets only)
   - game lines (spread / moneyline) and other props whose grade has a positive edge; never game totals or team totals (not bet,
     Nov 26 2026), never anytime TD, never over the -150 limit.
   - Aidan, Dec 12 2026: only plays with a positive backtested edge are sent. Anything the board marks "No backtested edge"
@@ -192,6 +193,7 @@ def plays(g, live=None):
         if b.get('edge') is not None: txt += f", edge {b['edge'] * 100:.1f}%"
         if p.get('model_proj') is not None: txt += f", model {p['model_proj']:g}"
         if ex: txt += f". Analysts: {ex}"
+        if p.get('any_analyst'): txt += ' (any-analyst rule: not on the profitable list)'
         out.append((f"prop|{p['player']}|{p.get('stat')}|{p.get('side')}", txt))
     seen = set()
     for l in g.get('lines') or []:

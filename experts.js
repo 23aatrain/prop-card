@@ -86,7 +86,9 @@ window.propStatKey = st => { const s = String(st || '').toLowerCase().replace(/[
     [/interception|\bint\b/, 'int'], [/touchdown|\btds?\b/, 'td']];
   for (const [re, k] of R) if (re.test(s)) return k;
   return null; };
-window.expertPropStatOk = (stat, src, name, user) => {
+window.expertPropStatOk = (stat, src, name, user, side) => {
+  // Dec 25 2026 (Aidan): rushing yards and tackles + assists Unders count from any analyst (pass side to use it)
+  if (/^under$/i.test(side || '') && ['rushyds', 'tkl'].includes(window.propStatKey(stat))) return true;
   const PS = ((window.EXPERTS || {}).bytype || {}).propstat; if (!PS) return window.expertPropOk(src, name);
   let n = String(name || ''); const m = /\s*\((Action Network|SportsLine)\)\s*$/.exec(n);
   if (m) { src = src || m[1]; n = n.slice(0, m.index); }

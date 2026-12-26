@@ -576,6 +576,12 @@ def drop_ml_split(B):
     return dropped
 
 
+# Dec 25 2026 (Aidan: "Just add rushing and tackles under from any analyst"): these two count from ANY analyst, not only the profitable
+# list. Backtest 2023 - 2026 wk 14, model edge > 0, -150 or better, no split: with a listed analyst 162-112, +11.0% a bet (all five
+# Under markets); rushing and tackle Unders with no listed analyst 140-82, +18.3%, up every season. The other markets keep the list.
+ANY_ANALYST = {('rushing yards', 'Under'), ('tackles + assists', 'Under')}
+
+
 def filter_board(B, E):
     if not E: return 0
     dropped = 0
@@ -583,6 +589,10 @@ def filter_board(B, E):
         keep = []
         for p in g.get('props', []):
             ex = [x for x in (p.get('experts') or []) if expert_prop_stat_ok(E, p.get('stat'), '', x)]   # by prop type (Nov 27 2026)
+            if (p.get('stat'), p.get('side')) in ANY_ANALYST and p.get('experts'):   # any analyst; tagged when none is on the profitable list
+                p.pop('any_analyst', None)
+                if not ex: p['any_analyst'] = True
+                ex = list(p['experts'])
             if not ex: dropped += 1; continue
             if len(ex) < len(p.get('experts') or []):
                 names = {re.sub(r'\s*\((Action Network|SportsLine)\)\s*$', '', x) for x in ex}
@@ -596,7 +606,7 @@ def filter_board(B, E):
             g[key] = [o for o in g.get(key, []) if ok(o)]
             dropped += before - len(g[key])
     B['experts_note'] = ('Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks' + (f", through {E['nflprop']['through']}" if E.get('nflprop') else '') +
-                         '). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts '
+                         '); rushing yards Unders and tackles + assists Unders count from any analyst. Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts '
                          '(no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json "bytype".')
     return dropped
 

@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 10:36 AM ET",
+"updated": "Sat Dec 26, 10:46 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -75,7 +75,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Charlotte Hornets @ Atlanta Hawks",
@@ -124,19 +124,19 @@
 "posted": "8:25 AM"
 }
 ],
-"line": 21.5,
-"odds": -105.0,
-"book": "Caesars",
+"line": 22.5,
+"odds": -125.0,
+"book": "theScore Bet",
 "model": {
 "proj": 22.5,
 "min": 33.8,
-"p": 0.497,
+"p": 0.544,
 "push": 0.0,
-"ev": -0.029
+"ev": -0.021
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Toronto Raptors @ Orlando Magic",
@@ -263,7 +263,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 0
+"other_picks": 2
 },
 {
 "game": "Memphis Grizzlies @ LA Clippers",
@@ -293,14 +293,14 @@
 }
 ],
 "line": 4.5,
-"odds": -105.0,
-"book": "theScore Bet",
+"odds": -106.0,
+"book": "FanDuel",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.183
+"ev": -0.187
 }
 },
 {

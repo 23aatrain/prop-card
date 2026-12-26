@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 9:25 AM ET",
+"updated": "Sat Dec 26, 9:45 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -166,14 +166,14 @@
 }
 ],
 "line": 5.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -110.0,
+"book": "BetMGM",
 "model": {
 "proj": 5.1,
 "min": 29.6,
 "p": 0.382,
 "push": 0.0,
-"ev": -0.255
+"ev": -0.271
 }
 }
 ],
@@ -220,7 +220,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Phoenix Suns @ Dallas Mavericks",
@@ -293,14 +293,14 @@
 }
 ],
 "line": 4.5,
-"odds": -110.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.201
+"ev": -0.183
 }
 },
 {

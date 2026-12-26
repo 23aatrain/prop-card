@@ -119,15 +119,6 @@
       "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl; CBS/Field Level Media Dec 22: status 'in limbo', coach hedged; Stanford notebook Dec 20: 'unlikely' to play; KLCC Dec 22: coach confirmed he is practicing, declined to say if he starts"
     },
     {
-      "team": "Minnesota",
-      "player": "Greg Johnson",
-      "pos": "IOL",
-      "reason": "declared for NFL draft",
-      "source": "https://www.on3.com/sites/gophers-nation/news/greg-johnson-declares-2027-nfl-draft/",
-      "first_seen": "2026-12-12T19:44:27Z",
-      "note": "All-American IOL declared Dec 12; On3: did not announce whether he plays the Cactus Bowl; one tracker (Top Tier) says Dec 19 announcement but no dated source found"
-    },
-    {
       "team": "Nebraska",
       "player": "Riley Van Poppel",
       "pos": "DL",
@@ -2825,6 +2816,22 @@
       "source": "https://www.covers.com/ncaaf/james-madison-vs-pitt-prediction-picks-odds-dec-26-2026",
       "first_seen": "2026-12-25T14:00:00Z",
       "note": "LB; earliest report found Covers Dec 25 (updated 9 AM ET); missed JMU's last game"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Greg Johnson",
+      "reason": "draft opt-out",
+      "source": "https://www.covers.com/ncaaf/minnesota-vs-ucf-prediction-picks-odds-dec-26-2026",
+      "first_seen": "2026-12-12T19:44:27Z",
+      "note": "starting center (All-American IOL); declared for the draft Dec 12 (On3); Covers Cactus Bowl injury report (updated Dec 25) lists him Out (opt-out)"
+    },
+    {
+      "team": "UCF",
+      "player": "Tackett Curtis",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/minnesota-vs-ucf-prediction-picks-odds-dec-26-2026",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB, foot; Covers Cactus Bowl injury report (updated Dec 25) lists him Out. He missed UCF's last regular-season game (Nov 28), so old news; exact injury date not found, first_seen set to that game day"
     }
   ]
 }

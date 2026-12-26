@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 12:59 PM ET",
+"updated": "Sat Dec 26, 1:09 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Washington Wizards",
 "start": "2026-12-26T18:00:00.000Z",
 "tip_et": "Sat Dec 26, 1:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Toumani Camara",
@@ -105,6 +105,36 @@
 },
 "logged": "Dec 26 12:07 AM",
 "src": "Action Network"
+},
+{
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1404-1377-85",
+"units": 135.2,
+"line": 13.5,
+"odds": -105.0,
+"posted": "12:57 PM"
+}
+],
+"line": 13.5,
+"odds": -105.0,
+"book": "",
+"model": {
+"proj": 14.9,
+"min": 35.1,
+"p": 0.537,
+"push": 0.0,
+"ev": 0.049
+}
 }
 ],
 "other_picks": 4
@@ -158,7 +188,7 @@
 ],
 "line": 21.5,
 "odds": -105.0,
-"book": "Fanatics",
+"book": "theScore Bet",
 "model": {
 "proj": 22.5,
 "min": 33.8,
@@ -301,14 +331,14 @@
 }
 ],
 "line": 13.5,
-"odds": -118.0,
-"book": "FanDuel",
+"odds": -115.0,
+"book": "Fanatics",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.107
+"ev": -0.096
 }
 },
 {

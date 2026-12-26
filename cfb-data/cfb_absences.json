@@ -3422,6 +3422,24 @@
       "first_seen": "2026-09-24T12:00:00Z",
       "out_since": "2026-09-24",
       "note": "offensive lineman (right guard per SBD), described as rotational, not a starter, by Roundtable Sep 24; plantar fasciitis, out since September (old news); SBD tracker (updated Dec 26): Frost ruled him out for the season"
+    },
+    {
+      "team": "Duke",
+      "player": "Elliott Schaper",
+      "reason": "injury",
+      "source": "https://www.si.com/college/duke/blue-devils-how-recent-football-key-injuries-impact-2026-season",
+      "first_seen": "2026-10-12T12:00:00Z",
+      "out_since": "2026-10-12",
+      "note": "linebacker, lower-leg injury in practice; ruled out for the rest of the season mid-October (old news); Ball Durham Dec 26: long-term injuries, 'will still be out' for the Holiday Bowl"
+    },
+    {
+      "team": "Duke",
+      "player": "Cosme Salas",
+      "reason": "injury",
+      "source": "https://www.si.com/college/duke/blue-devils-how-recent-football-key-injuries-impact-2026-season",
+      "first_seen": "2026-10-12T12:00:00Z",
+      "out_since": "2026-10-12",
+      "note": "starting kicker; ruled out for the rest of the season mid-October (old news); Ball Durham Dec 26: long-term injuries, 'will still be out' for the Holiday Bowl"
     }
   ]
 }

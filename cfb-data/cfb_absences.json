@@ -278,7 +278,7 @@
       "reason": "expected NFL draft opt-out",
       "source": "https://sports.yahoo.com/college-football/articles/gophers-football-ucf-speed-test-161500401.html",
       "first_seen": "2026-12-23T15:01:00Z",
-      "note": "On3 Dec 23: Fleck named him among potential opt-outs; Pioneer Press Dec 25: Gophers 'likely won't have' him, preparing for the NFL; not confirmed"
+      "note": "On3 Dec 23: Fleck named him among potential opt-outs; Pioneer Press Dec 25: Gophers 'likely won't have' him, preparing for the NFL; not confirmed; Daytona Beach News-Journal Dec 26: roster 'potentially depleted by NFL draft opt-outs — including ... defensive lineman Anthony Smith'"
     },
     {
       "team": "Virginia",
@@ -405,6 +405,15 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBR (Dec 22-23): unlikely to play Birmingham Bowl; first_seen approximate"
+    },
+    {
+      "team": "North Carolina",
+      "player": "Billy Edwards Jr.",
+      "pos": "QB",
+      "reason": "injury",
+      "source": "https://www.thesportsleader.com/2026/12/24/changes-abound-for-north-carolina-illinois-ahead-of-dukes-mayo-bowl/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "Field Level Media Dec 24: 'The Tar Heels will go with freshman quarterback Travis Burgess... He took over after Billy Edwards Jr. was injured'; CBS Dec 26: Burgess expected to handle QB duties. Burgess started UNC's final weeks (old news); injury date not found, first_seen approximate; no explicit bowl ruling on Edwards"
     }
   ],
   "absences": [

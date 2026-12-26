@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 5:34 PM ET",
+"updated": "Sat Dec 26, 6:05 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -165,7 +165,7 @@
 "home": "Brooklyn Nets",
 "start": "2026-12-26T23:00:00.000Z",
 "tip_et": "Sat Dec 26, 6:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Zion Williamson",
@@ -173,8 +173,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -186,15 +186,15 @@
 "posted": "8:25 AM"
 }
 ],
-"line": 21.5,
-"odds": 100.0,
-"book": "BetMGM",
+"line": 22.5,
+"odds": -115.0,
+"book": "",
 "model": {
 "proj": 22.5,
 "min": 33.8,
-"p": 0.497,
+"p": 0.544,
 "push": 0.0,
-"ev": -0.005
+"ev": 0.016
 }
 },
 {
@@ -203,8 +203,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -217,14 +217,14 @@
 }
 ],
 "line": 21.5,
-"odds": -125.0,
-"book": "BetMGM",
+"odds": -116.0,
+"book": "",
 "model": {
 "proj": 21.8,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.147
+"ev": -0.118
 }
 }
 ],
@@ -258,14 +258,14 @@
 }
 ],
 "line": 5.5,
-"odds": -120.0,
+"odds": -135.0,
 "book": "Fanatics",
 "model": {
 "proj": 5.1,
 "min": 29.6,
 "p": 0.382,
 "push": 0.0,
-"ev": -0.3
+"ev": -0.336
 }
 }
 ],
@@ -496,14 +496,14 @@
 }
 ],
 "line": 6.5,
-"odds": -146.0,
+"odds": -138.0,
 "book": "FanDuel",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.125
+"ev": -0.105
 }
 },
 {
@@ -525,15 +525,15 @@
 "posted": "8:58 AM"
 }
 ],
-"line": 19.5,
-"odds": 100.0,
-"book": "Fanatics",
+"line": 18.5,
+"odds": -125.0,
+"book": "FanDuel",
 "model": {
 "proj": 17.0,
 "min": 26.8,
-"p": 0.344,
+"p": 0.389,
 "push": 0.0,
-"ev": -0.312
+"ev": -0.299
 }
 }
 ],

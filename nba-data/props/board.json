@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 12:39 PM ET",
+"updated": "Sat Dec 26, 12:49 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -107,7 +107,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Charlotte Hornets @ Atlanta Hawks",
@@ -239,7 +239,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Detroit Pistons @ Chicago Bulls",
@@ -301,14 +301,14 @@
 }
 ],
 "line": 13.5,
-"odds": -115.0,
+"odds": -120.0,
 "book": "Fanatics",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.096
+"ev": -0.114
 }
 },
 {
@@ -342,7 +342,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Phoenix Suns @ Dallas Mavericks",
@@ -404,14 +404,14 @@
 }
 ],
 "line": 6.5,
-"odds": -150.0,
+"odds": -140.0,
 "book": "Fanatics",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.135
+"ev": -0.11
 }
 },
 {
@@ -434,14 +434,14 @@
 }
 ],
 "line": 19.5,
-"odds": -110.0,
+"odds": -105.0,
 "book": "Fanatics",
 "model": {
 "proj": 17.0,
 "min": 26.8,
 "p": 0.344,
 "push": 0.0,
-"ev": -0.343
+"ev": -0.328
 }
 }
 ],

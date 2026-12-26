@@ -1,4 +1,13 @@
 key,week,date,bet,type,stake,to_win,result,pl,notes
+feed-20261223-parlay-louisiana-ml-air-force-ml--112,16,Dec 23 2:00 PM,Parlay: Louisiana ML + Air Force ML,Parlay (multi-game),112,100,Win,100,Novig · Louisiana at Jacksonville State + UTSA at Air Force
+feed-20261219-over-44-5--115,16,Dec 19 7:30 PM,Over 44.5 (Texas Tech at Miami),Total,10,8.7,Win,8.7,TheScore · Texas Tech at Miami (FL)
+feed-20261219-over-46-5-115,16,Dec 19 7:30 PM,Over 46.5 (Texas Tech at Miami),Total,50,57.5,Win,57.5,Novig · Texas Tech at Miami
+feed-20261219-tennessee-ml-183,16,Dec 19 12:00 PM,Tennessee ML,Moneyline,50,91.5,Loss,-50,Novig · Iowa at Tennessee
+feed-20261219-parlay-1h-under-21-5-tennessee-ml-125,16,Dec 19,Parlay: 1H Under 21.5 + Tennessee ML,Parlay,50,62.5,Loss,-50,Iowa at Tennessee
+feed-20261219-1h-texas-9-5--115,16,Dec 19 3:30 PM,1H Texas -9.5,1H Spread,62,53.91,Win,53.91,Novig · Boise State at Texas
+feed-20261218-indiana-ml-151,16,Dec 18,Indiana ML,Moneyline,49,73.99,Loss,-49,Indiana at BYU
+feed-20261218-parlay-indiana-ml-indiana-tt-over-20-5-203,16,Dec 18 8:00 PM,Parlay: Indiana ML + Indiana TT Over 20.5,Parlay,30,60.9,Loss,-30,Fanatics · Indiana at BYU
+feed-20261215-kennesaw-state-7--108,16,Dec 15 5:30 PM,Kennesaw State +7,Spread,54,50,Win,50,Caesars · Kennesaw State at Tulsa
 p127,15,Dec 12 3:00 PM,Navy ML vs Army,Moneyline,61,50,Loss,-61,"Novig, odds -122. Army-Navy (neutral site). Final: Army 27, Navy 24"
 p128,15,Dec 12 3:00 PM,Over 36.5 (Navy vs Army),Total,58.5,50,Win,50,"Novig, odds -117. Army-Navy (neutral site). Final: Army 27, Navy 24 (51 points)"
 p123,14,Dec 4 9:00 PM,Parlay: New Mexico ML + New Mexico team total Over 23.5,Parlay,114,100,Win,100,"Novig, odds -114. Final: New Mexico 30, North Dakota State 27 (both legs hit)"

@@ -1,13 +1,13 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
-16,2026-12-27,NE @ NYJ,-0.6,3.0,NE,3.0,3.6,B,Geno Smith,Tommy DeVito
-16,2026-12-27,TEN @ LV,0.1,3.0,TEN,3.0,2.9,C,Fernando Mendoza,Cam Ward
-16,2026-12-26,CIN @ IND,-7.4,-8.5,IND,8.5,1.1,D,Anthony Richardson,Joe Burrow
+16,2026-12-27,NE @ NYJ,-0.7,3.0,NE,3.0,3.7,B,Geno Smith,Tommy DeVito
+16,2026-12-27,TEN @ LV,-0.4,3.0,TEN,3.0,3.4,B,Fernando Mendoza,Cam Ward
+16,2026-12-26,CIN @ IND,-7.1,-8.5,IND,8.5,1.4,D,Anthony Richardson,Joe Burrow
+16,2026-12-27,SF @ KC,-1.2,-2.5,KC,2.5,1.3,D,Patrick Mahomes,Brock Purdy
 16,2026-12-28,NYG @ DET,7.0,6.0,DET,-6.0,1.0,D,Jared Goff,J.J. McCarthy
-16,2026-12-27,ARI @ NO,7.4,6.5,NO,-6.5,0.9,D,Spencer Rattler,Josh Johnson
-16,2026-12-27,CAR @ PIT,-3.3,-2.5,CAR,-2.5,0.8,D,Will Howard,Bryce Young
-16,2026-12-27,LAC @ MIA,-5.3,-4.5,LAC,-4.5,0.8,D,Kyle McCord,Justin Herbert
-16,2026-12-27,TB @ ATL,-3.7,-3.0,TB,-3.0,0.7,D,Daniel Jones,Baker Mayfield
+16,2026-12-27,TB @ ATL,-4.0,-3.0,TB,-3.0,1.0,D,Daniel Jones,Baker Mayfield
 16,2026-12-26,WAS @ MIN,6.4,7.0,WAS,7.0,0.6,D,Kirk Cousins,Jayden Daniels
-16,2026-12-27,JAX @ DAL,-3.7,-3.5,JAX,-3.5,0.2,D,Dak Prescott,Trevor Lawrence
-16,2026-12-27,SF @ KC,-2.7,-2.5,SF,-2.5,0.2,D,Patrick Mahomes,Brock Purdy
-16,2026-12-27,CLE @ BAL,2.9,3.0,CLE,3.0,0.1,D,Jacoby Brissett,Shedeur Sanders
+16,2026-12-27,ARI @ NO,7.0,6.5,NO,-6.5,0.5,D,Spencer Rattler,Josh Johnson
+16,2026-12-27,CAR @ PIT,-3.0,-2.5,CAR,-2.5,0.5,D,Will Howard,Bryce Young
+16,2026-12-27,CLE @ BAL,2.6,3.0,CLE,3.0,0.4,D,Jacoby Brissett,Shedeur Sanders
+16,2026-12-27,LAC @ MIA,-4.9,-4.5,LAC,-4.5,0.4,D,Kyle McCord,Justin Herbert
+16,2026-12-27,JAX @ DAL,-3.6,-3.5,JAX,-3.5,0.1,D,Dak Prescott,Trevor Lawrence

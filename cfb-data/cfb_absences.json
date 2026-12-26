@@ -441,6 +441,15 @@
       "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "missed final three regular-season games (old news); no bowl status"
+    },
+    {
+      "team": "SMU",
+      "player": "Kevin Jennings",
+      "pos": "QB",
+      "reason": "ankle injuries, status uncertain",
+      "source": "https://sports.yahoo.com/college-football/articles/smu-faces-sun-bowl-roster-130004035.html",
+      "first_seen": "2026-11-22T12:00:00Z",
+      "note": "starting QB; hurt both ankles vs Notre Dame (Nov 21) but played SMU's last game; On3 Dec 10 and Yahoo/Roundtable Dec 21: back at practice, wants to play, Lashlee not guaranteeing it; Ty Hawkins starts if he sits"
     }
   ],
   "absences": [
@@ -3071,6 +3080,54 @@
       "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "QB; Pioneer Press Dec 23: not on Minnesota's bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Owen Lansu",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/minnesota-owen-lansu-third-quarterback-transfer-portal/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "freshman QB; portal plan first reported Dec 15 (247Sports via Heavy); On3 Dec 23: not in the Cactus Bowl QB room"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Michael Merdinger",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/minnesota-owen-lansu-third-quarterback-transfer-portal/",
+      "first_seen": "2026-12-01T12:00:00Z",
+      "note": "QB; plans to leave per Heavy Dec 15 (reported between Nov 30 and Dec 15, exact date unknown, first_seen set early); On3 Dec 23: not in the Cactus Bowl QB room"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Grant Washington",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Samuel Madu",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "DB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Andrew Marshall",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "LB; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Jakob Lutz",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "LS; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
     }
   ]
 }

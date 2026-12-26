@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 12:29 PM ET",
+"updated": "Sat Dec 26, 12:39 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -404,14 +404,14 @@
 }
 ],
 "line": 6.5,
-"odds": -140.0,
+"odds": -150.0,
 "book": "Fanatics",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.11
+"ev": -0.135
 }
 },
 {

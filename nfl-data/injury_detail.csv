@@ -45,7 +45,7 @@ DET,Brian Branch,CB,91,current,noneL,0.99,0.93,0.67,0.2
 DET,Kerby Joseph,S,88,current,noneL,0.83,0.93,0.36,0.3
 IND,Sauce Gardner,CB,88,current,roster_out,0.74,0.0,0.57,-0.41
 IND,Grover Stewart,DL,83,current,roster_out,0.57,0.0,0.59,-0.34
-IND,Justin Walley,CB,76,current,out,0.79,0.0,0.6,-0.23
+IND,Justin Walley,CB,76,current,out,0.79,0.0,0.6,-0.24
 IND,CJ Allen,LB,73,current,roster_out,0.85,0.0,0.54,-0.17
 IND,Akeem Davis-Gaither,LB,75,current,roster_out,0.87,0.0,0.4,-0.14
 IND,Cam Taylor-Britt,CB,80,current,noneL,0.66,0.93,0.29,0.16
@@ -65,14 +65,6 @@ KC,Josh Downs,WR,81,current,noneL,0.43,0.93,0.18,0.11
 KC,Rashee Rice,WR,86,current,listedL,0.75,0.97,0.54,0.12
 KC,Mansoor Delane,CB,84,current,noneL,0.88,0.93,0.62,0.12
 KC,Kenneth Walker III,RB,96,current,noneL,0.72,0.93,0.53,0.13
-LA,Puka Nacua,WR,98,current,roster_out,0.91,0.0,0.41,-0.41
-LA,Warren McClendon Jr.,OL,73,current,roster_out,0.99,0.0,0.88,-0.27
-LA,Davante Adams,WR,91,current,roster_out,0.81,0.0,0.27,-0.22
-LA,Jaylen Watson,CB,81,current,roster_out,0.91,0.0,0.32,-0.17
-LA,Omar Speights,LB,78,current,out,0.3,0.0,0.33,-0.15
-LA,Blake Corum,RB,86,current,noneL,0.68,0.93,0.45,0.12
-LA,Myles Garrett,LB,99,current,qL,0.62,0.75,0.32,0.15
-LA,Trent McDuffie,CB,97,current,noneL,1.0,0.93,0.71,0.22
 LAC,Cole Strange,OL,71,current,noneN,0.92,0.03,0.7,-0.17
 LAC,Rashawn Slater,OL,91,current,roster_out,0.96,0.0,0.18,-0.15
 LAC,Travis Burke,OL,71,current,noneN,0.99,0.03,0.51,-0.12
@@ -104,8 +96,8 @@ NYG,Devin Singletary,RB,75,current,noneN,0.36,0.03,0.28,-0.1
 NYG,Brian Burns,LB,88,current,roster_out,0.64,0.0,0.14,-0.1
 NYG,Micah McFadden,LB,76,current,noneL,1.0,0.93,0.64,0.11
 NYG,Ar'Darius Washington,S,77,current,noneL,0.99,0.93,0.66,0.11
-NYG,Colton Hood,CB,75,current,noneL,0.65,0.93,0.16,0.16
 NYG,Paulson Adebo,CB,76,current,listedL,0.99,0.97,0.53,0.17
+NYG,Colton Hood,CB,75,current,noneL,0.65,0.93,0.16,0.17
 NYJ,Dylan Parham,OL,79,current,listedL,0.77,0.97,0.53,0.1
 NYJ,Minkah Fitzpatrick,S,90,current,noneL,0.99,0.93,0.8,0.1
 NYJ,D'Angelo Ponds,CB,75,current,noneL,0.64,0.93,0.31,0.1
@@ -116,12 +108,6 @@ PIT,Mason McCormick,OL,81,current,roster_out,0.84,0.0,0.52,-0.28
 PIT,Keeanu Benton,DL,77,current,roster_out,0.61,0.0,0.61,-0.26
 PIT,Asante Samuel Jr.,CB,75,current,noneL,0.11,0.93,0.51,-0.15
 PIT,Daylen Everette,CB,74,current,noneL,1.0,0.93,0.6,0.11
-SEA,Josh Jobe,CB,78,current,out,0.86,0.0,0.91,-0.41
-SEA,Zach Charbonnet,RB,84,current,out,0.59,0.0,0.35,-0.22
-SEA,Josh Jones,OL,73,current,noneN,1.0,0.03,0.5,-0.15
-SEA,Anthony Bradford,OL,72,current,roster_out,0.92,0.0,0.38,-0.11
-SEA,Charles Cross,OL,84,current,noneL,1.0,0.93,0.76,0.1
-SEA,Quenton Nelson,OL,95,current,listedL,0.96,0.97,0.32,0.56
 SF,Colton McKivitz,OL,86,current,roster_out,0.82,0.0,0.59,-0.4
 SF,Malik Mustapha,S,78,current,roster_out,0.58,0.0,0.5,-0.22
 SF,Dre Greenlaw,LB,85,current,listedL,0.8,0.97,0.63,0.1

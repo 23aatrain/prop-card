@@ -459,6 +459,51 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-25T14:08:00Z",
       "note": "listed 'Transfer portal' only on the Covers tracker (updated Dec 25 9:08 AM ET; no row date or source, so first_seen is an upper bound); Boston Globe Dec 24: anyone in the portal 'will not suit up' for JMU; played_last False (missed JMU's last game)"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Xavier White",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "Covers tracker (updated Dec 25) lists 'Injured' with no date or source; missed CMU's last game (old news); first_seen approximate"
+    },
+    {
+      "team": "Central Michigan",
+      "player": "Dontae Robinson",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "Covers tracker only (updated Dec 25 9:08 AM ET, no row date or source; first_seen is an upper bound); not a box-score regular"
+    },
+    {
+      "team": "Marshall",
+      "player": "Parker Brault",
+      "pos": "IOL",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-25T14:08:00Z",
+      "note": "interior offensive lineman, starter status unknown; Covers tracker only (updated Dec 25, no row date or source; first_seen is an upper bound)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Theorin Randle",
+      "pos": "IOL",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/ucf-football-meets-minnesota-cactus-100248012.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "interior lineman; Daytona Beach News-Journal Dec 26: 'sidelined for the stretch run' (old news), no Cactus Bowl ruling; played_last False"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Riley Sunram",
+      "pos": "IOL",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/ucf-football-meets-minnesota-cactus-100248012.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "interior lineman; Daytona Beach News-Journal Dec 26: 'sidelined for the stretch run' (old news), no Cactus Bowl ruling"
     }
   ],
   "absences": [
@@ -3137,6 +3182,14 @@
       "source": "https://www.on3.com/sites/gophers-nation/news/minnesota-quarterback-room-cactus-bowl-ucf/",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "LS; On3 Dec 23: announced portal plans, not on Cactus Bowl roster (first portal report may be earlier)"
+    },
+    {
+      "team": "UCF",
+      "player": "Tyler Gibson",
+      "reason": "injury",
+      "source": "https://winnersandwhiners.com/free-picks/college-football/cactus-bowl-minnesota-vs-ucf-picks-prediction-odds-and-line-movement-for-saturday-december-26-2026",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "offensive lineman (OL), starter status unknown; Winners and Whiners Dec 21: 'out for the season with an injury' (old news; injury date not found, first_seen approximate, before the bowl line)"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 11:37 AM ET",
+"updated": "Sat Dec 26, 11:47 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -10,6 +10,38 @@
 "tip_et": "Sat Dec 26, 1:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 2.5,
+"odds": -148.0,
+"posted": "11:36 AM"
+}
+],
+"line": 2.5,
+"odds": -145.0,
+"book": "theScore Bet",
+"model": {
+"proj": 3.4,
+"min": 35.1,
+"p": 0.699,
+"push": 0.0,
+"ev": 0.181
+},
+"logged": "Dec 26 11:47 AM",
+"src": "SportsLine"
+},
 {
 "player": "Kyshawn George",
 "team": "Washington Wizards",
@@ -134,6 +166,36 @@
 "push": 0.0,
 "ev": -0.029
 }
+},
+{
+"player": "Julius Randle",
+"team": "Brooklyn Nets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 21.5,
+"odds": -116.0,
+"posted": "11:02 AM"
+}
+],
+"line": 21.5,
+"odds": -125.0,
+"book": "BetMGM",
+"model": {
+"proj": 21.8,
+"min": 33.1,
+"p": 0.474,
+"push": 0.0,
+"ev": -0.147
+}
 }
 ],
 "other_picks": 4
@@ -166,14 +228,14 @@
 }
 ],
 "line": 5.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "BetMGM",
 "model": {
 "proj": 5.1,
 "min": 29.6,
 "p": 0.382,
 "push": 0.0,
-"ev": -0.265
+"ev": -0.255
 }
 }
 ],
@@ -218,6 +280,36 @@
 },
 "logged": "Dec 26 8:34 AM",
 "src": "Action Network"
+},
+{
+"player": "Ausar Thompson",
+"team": "Detroit Pistons",
+"stat": "Reb+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 13.5,
+"odds": -128.0,
+"posted": "10:52 AM"
+}
+],
+"line": 13.5,
+"odds": -115.0,
+"book": "Fanatics",
+"model": {
+"proj": 13.8,
+"min": 28.9,
+"p": 0.483,
+"push": 0.0,
+"ev": -0.096
+}
 },
 {
 "player": "Isaiah Joe",
@@ -291,6 +383,66 @@
 },
 "logged": "Dec 26 12:38 AM",
 "src": "Action Network"
+},
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 6.5,
+"odds": -150.0,
+"posted": "10:57 AM"
+}
+],
+"line": 6.5,
+"odds": -140.0,
+"book": "Fanatics",
+"model": {
+"proj": 7.0,
+"min": 35.5,
+"p": 0.519,
+"push": 0.0,
+"ev": -0.11
+}
+},
+{
+"player": "Morez Johnson Jr.",
+"team": "Dallas Mavericks",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 18.5,
+"odds": -127.0,
+"posted": "8:58 AM"
+}
+],
+"line": 19.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 17.0,
+"min": 26.8,
+"p": 0.344,
+"push": 0.0,
+"ev": -0.328
+}
 }
 ],
 "other_picks": 2
@@ -323,14 +475,14 @@
 }
 ],
 "line": 4.5,
-"odds": -105.0,
-"book": "theScore Bet",
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.183
+"ev": -0.201
 }
 },
 {

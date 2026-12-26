@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 12:07 AM ET",
+"updated": "Sat Dec 26, 12:38 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -102,7 +102,40 @@
 "start": "2026-12-27T01:00:00.000Z",
 "tip_et": "Sat Dec 26, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Dejounte Murray",
+"team": "Phoenix Suns",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "638-593-26",
+"units": 85.2,
+"line": 4.5,
+"odds": 102.0,
+"posted": "12:29 AM"
+}
+],
+"line": 4.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 3.6,
+"min": 26.4,
+"p": 0.717,
+"push": 0.0,
+"ev": 0.399
+},
+"logged": "Dec 26 12:38 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {

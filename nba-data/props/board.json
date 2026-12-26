@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 11:17 AM ET",
+"updated": "Sat Dec 26, 11:27 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -218,6 +218,36 @@
 },
 "logged": "Dec 26 8:34 AM",
 "src": "Action Network"
+},
+{
+"player": "Isaiah Joe",
+"team": "Detroit Pistons",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1404-1377-85",
+"units": 135.2,
+"line": 14.5,
+"odds": -101.0,
+"posted": "11:17 AM"
+}
+],
+"line": 14.5,
+"odds": -125.0,
+"book": "Fanatics",
+"model": {
+"proj": 13.4,
+"min": 26.8,
+"p": 0.395,
+"push": 0.0,
+"ev": -0.289
+}
 }
 ],
 "other_picks": 1
@@ -293,14 +323,14 @@
 }
 ],
 "line": 4.5,
-"odds": -110.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.201
+"ev": -0.183
 }
 },
 {

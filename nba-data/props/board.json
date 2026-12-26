@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 11:27 AM ET",
+"updated": "Sat Dec 26, 11:37 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -124,15 +124,15 @@
 "posted": "8:25 AM"
 }
 ],
-"line": 22.5,
-"odds": -125.0,
-"book": "theScore Bet",
+"line": 21.5,
+"odds": -105.0,
+"book": "Caesars",
 "model": {
 "proj": 22.5,
 "min": 33.8,
-"p": 0.544,
+"p": 0.497,
 "push": 0.0,
-"ev": -0.021
+"ev": -0.029
 }
 }
 ],
@@ -239,14 +239,14 @@
 }
 ],
 "line": 14.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -135.0,
+"book": "BetMGM",
 "model": {
 "proj": 13.4,
 "min": 26.8,
 "p": 0.395,
 "push": 0.0,
-"ev": -0.289
+"ev": -0.312
 }
 }
 ],

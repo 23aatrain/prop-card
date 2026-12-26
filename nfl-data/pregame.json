@@ -1,1872 +1,8 @@
 {
- "updated": "2026-12-25T18:42-05:00",
- "updated_et": "Fri Dec 25, 6:42 PM ET",
- "note": "Team grades as of Fri Dec 25 2026, 6:12 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Blake Corum rushing yards; NE / NYJ moneyline.",
+ "updated": "2026-12-26T15:26-05:00",
+ "updated_et": "Sat Dec 26, 3:26 PM ET",
+ "note": "Team grades as of Sat Dec 26 2026, 3:06 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Anthony Richardson rushing yards; NE / NYJ moneyline.",
  "games": [
-  {
-   "id": 291054,
-   "game": "GB @ CHI",
-   "away": "GB",
-   "home": "CHI",
-   "start": "2026-12-25T18:00:00.000Z",
-   "kick_et": "Fri Dec 25, 1:00 PM ET",
-   "props": [
-    {
-     "player": "Chris Brooks",
-     "team": "GB",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 10.5,
-     "experts": [
-      "Collin Whitchurch (Action Network)",
-      "Sean Koerner\ud83d\udd2e (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 13.7,
-     "best": {
-      "book": "BetMGM",
-      "line": 10.5,
-      "odds": -120,
-      "edge": -0.094,
-      "p": 0.451,
-      "stake": 60.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Sean Koerner\ud83d\udd2e: I already covered a handful of reasons why I like Brooks\u2019 upside here in my pick note for the 40/1 longshot to lead all RBs in receiving yards on the Christmas slate, but there\u2019s another angle worth highlighting.\n\nBrooks has faced the toughest schedule for RB receiving yards among 63 qualified backs this season, including facing the Vikings, the most brutal matchup in the league for"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 10.5,
-       "odds": -120,
-       "edge": -0.094,
-       "p": 0.451,
-       "stake": 60.0
-      },
-      "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 10.5,
-       "odds": -120,
-       "edge": -0.094,
-       "p": 0.451,
-       "stake": 60.0
-      }
-     },
-     "p_lines": [
-      [
-       10.0,
-       0.4613
-      ],
-      [
-       10.5,
-       0.4514
-      ],
-      [
-       11.0,
-       0.4389
-      ]
-     ],
-     "q": [
-      -6.09,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.11,
-      2.81,
-      4.0,
-      4.87,
-      5.8,
-      6.7,
-      8.02,
-      8.88,
-      9.57,
-      10.57,
-      11.7,
-      12.97,
-      14.61,
-      16.14,
-      17.42,
-      18.6,
-      20.05,
-      22.1,
-      24.18,
-      26.43,
-      28.88,
-      32.49,
-      35.75,
-      40.45,
-      45.55,
-      54.97,
-      68.25,
-      142.11
-     ]
-    },
-    {
-     "player": "Josh Jacobs",
-     "team": "GB",
-     "stat": "rush attempts",
-     "side": "Over",
-     "expert_line": 15.5,
-     "experts": [
-      "Sia Nejad (SportsLine)"
-     ],
-     "n_experts": 1,
-     "model_proj": 14.0,
-     "best": {
-      "book": "BetMGM",
-      "line": 15.5,
-      "odds": -120,
-      "edge": -0.206,
-      "p": 0.339,
-      "stake": 60.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [
-      "Sia Nejad: Josh Jacobs is averaging 20 rush attempts since returning from his finger injury three weeks ago and I don't see much reason for that to slow down. Jacobs hasn't been particularly efficient, but there's no one behind him to steal significant carries. His recent heavy workload on a relatively short week is also a non-issue for me as he'll only be playing in his 7th game this season. Nota"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 15.5,
-       "odds": -130,
-       "edge": -0.226,
-       "p": 0.339,
-       "stake": 65.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 15.5,
-       "odds": -137,
-       "edge": -0.239,
-       "p": 0.339,
-       "stake": 68.5
-      },
-      "book": {
-       "book": "BetMGM",
-       "line": 15.5,
-       "odds": -120,
-       "edge": -0.206,
-       "p": 0.339,
-       "stake": 60.0
-      }
-     },
-     "p_lines": [
-      [
-       15.0,
-       0.3741
-      ],
-      [
-       15.5,
-       0.3392
-      ],
-      [
-       16.0,
-       0.3017
-      ]
-     ],
-     "q": [
-      0.96,
-      4.74,
-      5.47,
-      6.57,
-      7.19,
-      7.86,
-      8.42,
-      8.95,
-      9.39,
-      9.78,
-      10.1,
-      10.47,
-      10.81,
-      11.16,
-      11.45,
-      11.72,
-      12.03,
-      12.37,
-      12.8,
-      13.1,
-      13.42,
-      13.63,
-      14.0,
-      14.31,
-      14.61,
-      15.0,
-      15.34,
-      15.74,
-      16.0,
-      16.26,
-      16.61,
-      17.02,
-      17.47,
-      17.95,
-      18.45,
-      19.16,
-      19.91,
-      20.74,
-      21.93,
-      23.59,
-      30.02
-     ]
-    }
-   ],
-   "other_props": [
-    {
-     "src": "Action Network",
-     "expert": "Sean Koerner\ud83d\udd2e",
-     "play": "Most Receiving Yards on Christmas Day (by a RB): Chris Brooks +4000",
-     "odds": 4000,
-     "note": "You can find this under Christmas Specials at DK > Most Receiving Yards > Most Receiving Yards on Christmas Day (Running Backs).\n\nRJ Harvey should be the clear favorite in this market, and I\u2019m actually showing slight value on him at +230. But I LOVE the value we\u2019re getting on Chris Brooks at 40/1, as I have him priced closer to 20/1.\n\nThe Packers could find themselves in a rare trailing game scrip",
-     "grade": {
-      "status": "no model",
-      "note": "No model for this market."
-     },
-     "bet": null
-    },
-    {
-     "src": "Action Network",
-     "expert": "Sandy Plashkes",
-     "play": "M.Golden Anytime TD Scorer Yes",
-     "odds": 135,
-     "note": "",
-     "grade": {
-      "p": 0.34,
-      "be": 0.426,
-      "edge": -0.086,
-      "odds": 135.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.57 rush + rec TDs a game (weighted), opponent factor 1.00; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 304969,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Matthew Golden",
-      "team": "GB"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Nick Giffen",
-     "play": "S.Williams Anytime TD Scorer Yes",
-     "odds": 500,
-     "note": "",
-     "grade": {
-      "p": 0.14,
-      "be": 0.167,
-      "edge": -0.027,
-      "odds": 500.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.09 rush + rec TDs a game (weighted), opponent factor 1.00; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 305065,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Savion Williams",
-      "team": "GB"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Nick Giffen",
-     "play": "Z.Thomas Anytime TD Scorer Yes",
-     "odds": 1100,
-     "note": "",
-     "grade": {
-      "p": 0.164,
-      "be": 0.083,
-      "edge": 0.081,
-      "odds": 1100.0,
-      "status": "no edge",
-      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.13 rush + rec TDs a game (weighted), opponent factor 1.11; calibrated on 2025-2026.",
-      "model": null,
-      "td_bt": true
-     },
-     "bet": {
-      "stat": "Anytime TD",
-      "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 334022,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Zavion Thomas",
-      "team": "CHI"
-     }
-    },
-    {
-     "src": "SportsLine",
-     "expert": "Sia Nejad",
-     "play": "Jordan Love Over 1.5 -119",
-     "odds": -119,
-     "note": "Anything -140 or better is a play for me as Jordan Love should get to multiple touchdown passes against a depleted Bears defense. Love has done this in 11 of 14 games. The primary concern in this game is the wind and wind gusts, but they shouldn't be high enough to sidetrack the pass game (as of now, sustained winds should be in the 20 mph range with gusts short of 30 mph). With all factors consid",
-     "grade": {
-      "p": 0.506,
-      "be": 0.543,
-      "edge": -0.037,
-      "odds": -119.0,
-      "status": "negative",
-      "note": "Model: 2.07 passing TDs a game (weighted), expects 1.70 here after calibration. At the expert's price; not backtested against prices.",
-      "model": null
-     },
-     "bet": {
-      "stat": "Passing TDs",
-      "side": "Over",
-      "line": 1.5,
-      "name": "Jordan Love",
-      "team": "GB",
-      "pid": 146731,
-      "type": "core_bet_type_11_passing_tds",
-      "an_side": "over",
-      "an_value": 1.5
-     }
-    }
-   ],
-   "lines": [
-    {
-     "src": "Action Network",
-     "expert": "Anthony Dabbundo",
-     "user": "AnthonyDabbundo",
-     "market": "teamtotal",
-     "side": "GB over",
-     "value": 22.5,
-     "play": "GB o22.5",
-     "odds": -110,
-     "units": 1.1,
-     "record": "28-24-1",
-     "note": "",
-     "grade": {
-      "p": 0.5,
-      "be": 0.524,
-      "edge": -0.024,
-      "odds": -110.0,
-      "status": "negative",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
-      "model": null
-     }
-    }
-   ],
-   "model_home": 3.0,
-   "teaser": {
-    "spread_home": 3.5,
-    "total": 47.5,
-    "legs": [
-     {
-      "team": "GB",
-      "line": 3.5,
-      "teased": 9.5,
-      "kind": null,
-      "profitable": false,
-      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
-     },
-     {
-      "team": "CHI",
-      "line": -3.5,
-      "teased": 2.5,
-      "kind": null,
-      "profitable": false,
-      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
-     }
-    ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 47.5 (49 or under, where teasers do best)."
-   },
-   "parlays": {
-    "pairs": [],
-    "stacks": [],
-    "clash": [],
-    "unpriced": 0
-   }
-  },
-  {
-   "id": 291055,
-   "game": "BUF @ DEN",
-   "away": "BUF",
-   "home": "DEN",
-   "start": "2026-12-25T21:30:00.000Z",
-   "kick_et": "Fri Dec 25, 4:30 PM ET",
-   "props": [
-    {
-     "player": "Jonah Coleman",
-     "team": "DEN",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 51.5,
-     "experts": [
-      "Sean Koerner\ud83d\udd2e (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 47.7,
-     "best": {
-      "book": "Novig",
-      "line": 49.5,
-      "odds": -106,
-      "edge": 0.079,
-      "p": 0.594,
-      "stake": 53.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "bet",
-     "why": [
-      "Sean Koerner\ud83d\udd2e: Talked about this on the Flex earlier in the week, so hopefully you grabbed it before the line dropped 7 yards since then.\n\nRJ Harvey has been eating into his usage, and a potential trailing game script against Buffalo would only lower his rushing floor even more.\n\nThe Bills are right around league average in run defense, but they\u2019ll still be a tougher test than he\u2019s faced over the "
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 49.5,
-       "odds": -106,
-       "edge": 0.079,
-       "p": 0.594,
-       "stake": 53.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 49.5,
-       "odds": -116,
-       "edge": 0.056,
-       "p": 0.594,
-       "stake": 58.0
-      },
-      "book": {
-       "book": "BetMGM",
-       "line": 49.5,
-       "odds": -120,
-       "edge": 0.048,
-       "p": 0.594,
-       "stake": 60.0
-      }
-     },
-     "p_lines": [
-      [
-       49.0,
-       0.586
-      ],
-      [
-       49.5,
-       0.5935
-      ],
-      [
-       50.0,
-       0.601
-      ],
-      [
-       50.5,
-       0.606
-      ],
-      [
-       51.0,
-       0.6135
-      ],
-      [
-       51.5,
-       0.616
-      ],
-      [
-       52.0,
-       0.6234
-      ],
-      [
-       52.5,
-       0.6284
-      ],
-      [
-       53.0,
-       0.6334
-      ],
-      [
-       53.5,
-       0.6409
-      ],
-      [
-       54.0,
-       0.6459
-      ]
-     ],
-     "q": [
-      -5.26,
-      2.3,
-      5.52,
-      9.31,
-      11.99,
-      13.91,
-      15.59,
-      17.11,
-      19.67,
-      21.81,
-      23.64,
-      25.44,
-      26.57,
-      28.28,
-      29.88,
-      32.98,
-      34.71,
-      36.08,
-      37.2,
-      38.93,
-      41.11,
-      43.69,
-      46.11,
-      48.28,
-      49.98,
-      52.23,
-      54.26,
-      56.22,
-      58.99,
-      61.72,
-      63.84,
-      67.81,
-      70.86,
-      75.28,
-      79.85,
-      85.86,
-      92.17,
-      98.71,
-      109.87,
-      123.21,
-      198.09
-     ]
-    },
-    {
-     "player": "James Cook",
-     "team": "BUF",
-     "stat": "rushing yards",
-     "side": "Over",
-     "expert_line": 92.5,
-     "experts": [
-      "RoyalsProps (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 103.9,
-     "best": {
-      "book": "Novig",
-      "line": 92.5,
-      "odds": -108,
-      "edge": -0.05,
-      "p": 0.469,
-      "stake": 54.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 92.5,
-       "odds": -108,
-       "edge": -0.05,
-       "p": 0.469,
-       "stake": 54.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 89.5,
-       "odds": -126,
-       "edge": -0.061,
-       "p": 0.496,
-       "stake": 63.0
-      },
-      "book": {
-       "book": "FanDuel",
-       "line": 92.5,
-       "odds": -113,
-       "edge": -0.062,
-       "p": 0.469,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       88.0,
-       0.5062
-      ],
-      [
-       88.5,
-       0.4988
-      ],
-      [
-       89.0,
-       0.4988
-      ],
-      [
-       89.5,
-       0.4963
-      ],
-      [
-       90.0,
-       0.4888
-      ],
-      [
-       90.5,
-       0.4863
-      ],
-      [
-       91.0,
-       0.4813
-      ],
-      [
-       91.5,
-       0.4788
-      ],
-      [
-       92.0,
-       0.4738
-      ],
-      [
-       92.5,
-       0.4688
-      ],
-      [
-       93.0,
-       0.4638
-      ],
-      [
-       93.5,
-       0.4589
-      ],
-      [
-       94.0,
-       0.4564
-      ],
-      [
-       94.5,
-       0.4514
-      ],
-      [
-       95.0,
-       0.4489
-      ],
-      [
-       95.5,
-       0.4439
-      ],
-      [
-       96.0,
-       0.4414
-      ],
-      [
-       96.5,
-       0.4389
-      ],
-      [
-       97.0,
-       0.4364
-      ]
-     ],
-     "q": [
-      -2.17,
-      14.88,
-      24.28,
-      30.08,
-      34.9,
-      39.7,
-      46.03,
-      49.71,
-      51.99,
-      55.61,
-      58.36,
-      61.79,
-      63.93,
-      66.75,
-      68.92,
-      73.14,
-      75.55,
-      79.07,
-      82.25,
-      85.25,
-      88.41,
-      91.92,
-      94.93,
-      98.0,
-      101.81,
-      106.92,
-      110.91,
-      114.44,
-      118.87,
-      123.57,
-      127.54,
-      132.06,
-      137.09,
-      140.79,
-      146.38,
-      151.71,
-      161.88,
-      176.33,
-      192.49,
-      222.57,
-      307.25
-     ]
-    },
-    {
-     "player": "Jaylen Waddle",
-     "team": "DEN",
-     "stat": "receptions",
-     "side": "Over",
-     "expert_line": 3.5,
-     "experts": [
-      "Doug Ziefel (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 3.6,
-     "best": {
-      "book": "Novig",
-      "line": 3.5,
-      "odds": -107,
-      "edge": -0.078,
-      "p": 0.439,
-      "stake": 53.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 3.5,
-       "odds": -107,
-       "edge": -0.078,
-       "p": 0.439,
-       "stake": 53.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 3.5,
-       "odds": -116,
-       "edge": -0.098,
-       "p": 0.439,
-       "stake": 58.0
-      },
-      "book": {
-       "book": "BetMGM",
-       "line": 3.5,
-       "odds": -115,
-       "edge": -0.096,
-       "p": 0.439,
-       "stake": 57.5
-      }
-     },
-     "p_lines": [
-      [
-       3.5,
-       0.4389
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.0,
-      0.96,
-      1.0,
-      1.03,
-      1.07,
-      1.1,
-      1.87,
-      1.93,
-      1.97,
-      2.01,
-      2.07,
-      2.14,
-      2.19,
-      2.77,
-      2.87,
-      2.92,
-      3.01,
-      3.07,
-      3.14,
-      3.2,
-      3.27,
-      3.68,
-      3.79,
-      3.87,
-      3.98,
-      4.13,
-      4.3,
-      4.56,
-      4.77,
-      4.98,
-      5.17,
-      5.47,
-      5.75,
-      6.14,
-      6.42,
-      6.67,
-      7.35,
-      8.32,
-      12.77
-     ]
-    },
-    {
-     "player": "Pat Bryant",
-     "team": "DEN",
-     "stat": "receiving yards",
-     "side": "Over",
-     "expert_line": 55.5,
-     "experts": [
-      "Alex Hinton (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 57.6,
-     "best": {
-      "book": "BetMGM",
-      "line": 57.5,
-      "odds": -140,
-      "edge": -0.164,
-      "p": 0.419,
-      "stake": 70.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 56.5,
-       "odds": -147,
-       "edge": -0.166,
-       "p": 0.429,
-       "stake": 73.5
-      },
-      "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 57.5,
-       "odds": -140,
-       "edge": -0.164,
-       "p": 0.419,
-       "stake": 70.0
-      }
-     },
-     "p_lines": [
-      [
-       53.0,
-       0.4564
-      ],
-      [
-       53.5,
-       0.4564
-      ],
-      [
-       54.0,
-       0.4514
-      ],
-      [
-       54.5,
-       0.4464
-      ],
-      [
-       55.0,
-       0.4389
-      ],
-      [
-       55.5,
-       0.4339
-      ],
-      [
-       56.0,
-       0.4314
-      ],
-      [
-       56.5,
-       0.4289
-      ],
-      [
-       57.0,
-       0.4239
-      ],
-      [
-       57.5,
-       0.419
-      ],
-      [
-       58.0,
-       0.4115
-      ]
-     ],
-     "q": [
-      -5.19,
-      0.0,
-      2.96,
-      8.3,
-      12.24,
-      15.22,
-      17.2,
-      20.04,
-      22.8,
-      24.94,
-      27.15,
-      29.57,
-      31.67,
-      33.76,
-      36.48,
-      38.51,
-      40.22,
-      42.07,
-      44.48,
-      47.19,
-      49.25,
-      51.43,
-      54.34,
-      56.83,
-      59.22,
-      61.29,
-      64.2,
-      66.87,
-      69.68,
-      72.87,
-      76.01,
-      80.49,
-      85.32,
-      89.74,
-      94.72,
-      101.03,
-      110.97,
-      115.7,
-      125.96,
-      141.75,
-      227.32
-     ]
-    },
-    {
-     "player": "Josh Allen",
-     "team": "BUF",
-     "stat": "passing yards",
-     "side": "Under",
-     "expert_line": 243.5,
-     "experts": [
-      "Doug Ziefel (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 234.0,
-     "best": {
-      "book": "Novig",
-      "line": 236.5,
-      "odds": -100,
-      "edge": 0.026,
-      "p": 0.526,
-      "stake": 50.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "no edge",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 236.5,
-       "odds": -100,
-       "edge": 0.026,
-       "p": 0.526,
-       "stake": 50.0
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 249.5,
-       "odds": -148,
-       "edge": -0.013,
-       "p": 0.584,
-       "stake": 74.0
-      },
-      "book": {
-       "book": "Caesars",
-       "line": 237.5,
-       "odds": -113,
-       "edge": 0.003,
-       "p": 0.534,
-       "stake": 56.5
-      }
-     },
-     "p_lines": [
-      [
-       231.5,
-       0.5062
-      ],
-      [
-       232.0,
-       0.5062
-      ],
-      [
-       232.5,
-       0.5062
-      ],
-      [
-       233.0,
-       0.5062
-      ],
-      [
-       233.5,
-       0.5087
-      ],
-      [
-       234.0,
-       0.5112
-      ],
-      [
-       234.5,
-       0.5137
-      ],
-      [
-       235.0,
-       0.5187
-      ],
-      [
-       235.5,
-       0.5212
-      ],
-      [
-       236.0,
-       0.5212
-      ],
-      [
-       236.5,
-       0.5262
-      ],
-      [
-       237.0,
-       0.5312
-      ],
-      [
-       237.5,
-       0.5337
-      ],
-      [
-       238.0,
-       0.5436
-      ],
-      [
-       238.5,
-       0.5436
-      ],
-      [
-       239.0,
-       0.5436
-      ],
-      [
-       239.5,
-       0.5461
-      ],
-      [
-       240.0,
-       0.5461
-      ],
-      [
-       240.5,
-       0.5461
-      ],
-      [
-       241.0,
-       0.5486
-      ],
-      [
-       241.5,
-       0.5561
-      ],
-      [
-       242.0,
-       0.5586
-      ],
-      [
-       242.5,
-       0.5586
-      ],
-      [
-       243.0,
-       0.5611
-      ],
-      [
-       243.5,
-       0.5611
-      ],
-      [
-       244.0,
-       0.5636
-      ],
-      [
-       244.5,
-       0.5686
-      ],
-      [
-       245.0,
-       0.5711
-      ],
-      [
-       245.5,
-       0.5711
-      ],
-      [
-       246.0,
-       0.5736
-      ],
-      [
-       246.5,
-       0.5761
-      ],
-      [
-       247.0,
-       0.5786
-      ],
-      [
-       247.5,
-       0.5786
-      ],
-      [
-       248.0,
-       0.581
-      ],
-      [
-       248.5,
-       0.581
-      ],
-      [
-       249.0,
-       0.5835
-      ],
-      [
-       249.5,
-       0.5835
-      ],
-      [
-       250.0,
-       0.586
-      ],
-      [
-       250.5,
-       0.596
-      ],
-      [
-       251.0,
-       0.5985
-      ],
-      [
-       251.5,
-       0.601
-      ],
-      [
-       252.0,
-       0.606
-      ],
-      [
-       252.5,
-       0.6135
-      ],
-      [
-       253.0,
-       0.6185
-      ],
-      [
-       253.5,
-       0.6209
-      ],
-      [
-       254.0,
-       0.6234
-      ],
-      [
-       254.5,
-       0.6284
-      ],
-      [
-       255.0,
-       0.6309
-      ],
-      [
-       255.5,
-       0.6359
-      ]
-     ],
-     "q": [
-      0.0,
-      60.72,
-      100.85,
-      118.01,
-      136.12,
-      144.19,
-      149.71,
-      154.46,
-      159.73,
-      169.23,
-      177.89,
-      186.45,
-      195.44,
-      196.86,
-      200.82,
-      207.79,
-      215.35,
-      219.28,
-      223.35,
-      226.04,
-      229.55,
-      236.46,
-      241.04,
-      246.45,
-      251.13,
-      254.36,
-      255.69,
-      262.64,
-      267.81,
-      272.68,
-      275.75,
-      278.86,
-      288.1,
-      293.04,
-      303.87,
-      306.82,
-      314.4,
-      325.47,
-      341.2,
-      370.33,
-      470.08
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
-    },
-    {
-     "player": "RJ Harvey",
-     "team": "DEN",
-     "stat": "receptions",
-     "side": "Over",
-     "expert_line": 3.5,
-     "experts": [
-      "Action Pod NFL Picks (Action Network)",
-      "Brandon Anderson (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 5.1,
-     "best": null,
-     "price_ok": false,
-     "injury": "",
-     "status": "no price",
-     "why": [
-      "Brandon Anderson: O Harvey Night \u2014 Christmas Playground",
-      "Action Pod NFL Picks: @wheatonbrando https://youtu.be/NUOXUERoS8c?is=_5hKMaksmPfMThnu"
-     ],
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": null
-     },
-     "p_lines": [
-      [
-       3.5,
-       0.6758
-      ]
-     ],
-     "q": [
-      0.0,
-      0.87,
-      1.03,
-      1.72,
-      1.93,
-      2.04,
-      2.37,
-      2.6,
-      2.8,
-      2.92,
-      3.01,
-      3.14,
-      3.34,
-      3.52,
-      3.66,
-      3.78,
-      3.93,
-      4.03,
-      4.12,
-      4.28,
-      4.42,
-      4.59,
-      4.74,
-      4.87,
-      5.03,
-      5.12,
-      5.31,
-      5.52,
-      5.73,
-      5.89,
-      6.04,
-      6.18,
-      6.36,
-      6.68,
-      6.99,
-      7.24,
-      7.7,
-      8.16,
-      8.76,
-      9.7,
-      13.91
-     ]
-    },
-    {
-     "player": "Cole Bishop",
-     "team": "BUF",
-     "stat": "tackles + assists",
-     "side": "Under",
-     "expert_line": 5.5,
-     "experts": [
-      "Allan Lem (Action Network)",
-      "Sean Koerner\ud83d\udd2e (Action Network)"
-     ],
-     "n_experts": 2,
-     "model_proj": 5.7,
-     "best": null,
-     "price_ok": false,
-     "injury": "",
-     "status": "no price",
-     "why": [
-      "Sean Koerner\ud83d\udd2e: Cole Bishop has cleared this number just once in the 6 games since the Bills traded for Amani Hooker, who made his team debut in Week 10. Bishop actually had 5 straight games with exactly 5 tackles, which illustrates just how important getting this number is, especially since he does have a pretty high floor.\n\nPart of that has been due to Bishop playing deep at a higher rate with Ho",
-      "Allan Lem: Tailing @The_Oddsmaker"
-     ],
-     "model_proj_old": 5.7,
-     "model_proj_snap": 5.69,
-     "band_key": "tkl_u_DB",
-     "tkl_note": "blend: current 5.7, snap share 5.7 (0.093 a snap x 98% x 63 snaps)",
-     "venues": {
-      "novig": null,
-      "kalshi": null,
-      "book": null
-     },
-     "p_lines": [
-      [
-       5.5,
-       0.5536
-      ]
-     ],
-     "q": [
-      0.0,
-      0.95,
-      1.01,
-      1.88,
-      1.97,
-      2.05,
-      2.1,
-      2.88,
-      2.97,
-      3.06,
-      3.15,
-      3.79,
-      3.88,
-      3.98,
-      4.07,
-      4.14,
-      4.22,
-      4.74,
-      4.87,
-      4.98,
-      5.07,
-      5.17,
-      5.26,
-      5.72,
-      5.89,
-      6.05,
-      6.18,
-      6.31,
-      6.66,
-      6.85,
-      7.04,
-      7.22,
-      7.5,
-      7.82,
-      8.12,
-      8.44,
-      8.96,
-      9.36,
-      10.29,
-      11.36,
-      17.08
-     ]
-    }
-   ],
-   "other_props": [
-    {
-     "src": "Action Network",
-     "expert": "Brandon Anderson",
-     "play": "R.Harvey 6+ Receptions Yes",
-     "odds": 292,
-     "note": "O Harvey Night \u2014 Christmas Playground",
-     "grade": {
-      "status": "no model",
-      "note": "No model for this market."
-     },
-     "bet": null
-    },
-    {
-     "src": "Action Network",
-     "expert": "Brandon Anderson",
-     "play": "R.Harvey 50+ Receiving Yards Yes",
-     "odds": 286,
-     "note": "O Harvey Night \u2014 Christmas Playground",
-     "grade": {
-      "p": 0.342,
-      "be": 0.259,
-      "edge": 0.083,
-      "odds": 286.0,
-      "status": "no edge",
-      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 43.9. At the expert's price; not backtested against prices.",
-      "model": null,
-      "no_bt": true
-     },
-     "bet": {
-      "stat": "Receiving Yards",
-      "side": "Over",
-      "line": 49.5,
-      "type": "core_bet_type_530_1025_player_receiving_yards_milestones_50_or_more",
-      "pid": 305038,
-      "an_side": "noside",
-      "an_value": 50,
-      "name": "RJ Harvey",
-      "team": "DEN"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Brandon Anderson",
-     "play": "P.Bryant 75+ Receiving Yards Yes",
-     "odds": 290,
-     "note": "What Child Is This? \u2014 Christmas Playground",
-     "grade": {
-      "p": 0.267,
-      "be": 0.256,
-      "edge": 0.01,
-      "odds": 290.0,
-      "status": "no edge",
-      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 57.6. At the expert's price; not backtested against prices.",
-      "model": null,
-      "no_bt": true
-     },
-     "bet": {
-      "stat": "Receiving Yards",
-      "side": "Over",
-      "line": 74.5,
-      "type": "core_bet_type_530_1075_player_receiving_yards_milestones_75_or_more",
-      "pid": 305052,
-      "an_side": "noside",
-      "an_value": 75,
-      "name": "Pat Bryant",
-      "team": "DEN"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Action Pod NFL Picks",
-     "play": "R.Harvey 6+ Receptions Yes",
-     "odds": 292,
-     "note": "@wheatonbrando https://youtu.be/NUOXUERoS8c?is=_5hKMaksmPfMThnu",
-     "grade": {
-      "status": "no model",
-      "note": "No model for this market."
-     },
-     "bet": null
-    }
-   ],
-   "lines": [],
-   "model_home": -3.9,
-   "split": [
-    {
-     "player": "Khalil Shakir",
-     "stat": "receptions",
-     "over": [
-      "Doug Ziefel (Action Network)",
-      "Prop Bet Guy (SportsLine)"
-     ],
-     "under": [
-      "Derek Carty (Action Network)"
-     ]
-    }
-   ],
-   "teaser": {
-    "spread_home": -3.0,
-    "total": 53.5,
-    "legs": [
-     {
-      "team": "BUF",
-      "line": -3.0,
-      "teased": 3.0,
-      "kind": null,
-      "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
-     },
-     {
-      "team": "DEN",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
-     }
-    ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 53.5 (over 49: in higher-scoring games 6 points is worth a little less)."
-   },
-   "parlays": {
-    "pairs": [],
-    "stacks": [],
-    "clash": [],
-    "unpriced": 2
-   }
-  },
-  {
-   "id": 291056,
-   "game": "LA @ SEA",
-   "away": "LA",
-   "home": "SEA",
-   "start": "2026-12-26T01:15:00.000Z",
-   "kick_et": "Fri Dec 25, 8:15 PM ET",
-   "props": [
-    {
-     "player": "AJ Barner",
-     "team": "SEA",
-     "stat": "receiving yards",
-     "side": "Under",
-     "expert_line": 20.5,
-     "experts": [
-      "Sean Koerner\ud83d\udd2e (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 21.4,
-     "best": {
-      "book": "Novig",
-      "line": 19.5,
-      "odds": -111,
-      "edge": 0.06,
-      "p": 0.586,
-      "stake": 55.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "bet",
-     "why": [
-      "Sean Koerner\ud83d\udd2e: The Rams are a brutal matchup for TEs, having allowed the fewest receiving yards over expected to the position this season.\n\nPart of that is because they use dime personnel at the highest rate in the league, meaning AJ Barner is going to face a defensive back rather than a linebacker more often than usual.\n\nPlus, the Rams use press coverage at the highest rate in the league, and Bar"
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 19.5,
-       "odds": -111,
-       "edge": 0.06,
-       "p": 0.586,
-       "stake": 55.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 19.5,
-       "odds": -121,
-       "edge": 0.039,
-       "p": 0.586,
-       "stake": 60.5
-      },
-      "book": {
-       "book": "theScore Bet",
-       "line": 19.5,
-       "odds": -115,
-       "edge": 0.051,
-       "p": 0.586,
-       "stake": 57.5
-      }
-     },
-     "p_lines": [
-      [
-       19.5,
-       0.586
-      ],
-      [
-       20.0,
-       0.596
-      ],
-      [
-       20.5,
-       0.606
-      ],
-      [
-       21.0,
-       0.6135
-      ],
-      [
-       21.5,
-       0.6234
-      ]
-     ],
-     "q": [
-      -7.96,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      1.17,
-      3.14,
-      4.31,
-      5.42,
-      6.06,
-      7.01,
-      8.28,
-      9.3,
-      10.47,
-      11.37,
-      12.53,
-      13.64,
-      15.05,
-      16.34,
-      17.26,
-      18.45,
-      20.18,
-      21.54,
-      23.05,
-      24.98,
-      27.14,
-      29.17,
-      31.05,
-      33.87,
-      36.51,
-      38.67,
-      42.26,
-      46.37,
-      50.81,
-      57.01,
-      64.47,
-      77.26,
-      126.03
-     ]
-    },
-    {
-     "player": "Colby Parkinson",
-     "team": "LA",
-     "stat": "receptions",
-     "side": "Over",
-     "expert_line": 3.5,
-     "experts": [
-      "Doug Ziefel (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 3.8,
-     "best": {
-      "book": "Novig",
-      "line": 3.5,
-      "odds": -125,
-      "edge": -0.114,
-      "p": 0.441,
-      "stake": 62.5
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "negative",
-     "why": [],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 3.5,
-       "odds": -125,
-       "edge": -0.114,
-       "p": 0.441,
-       "stake": 62.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 3.5,
-       "odds": -131,
-       "edge": -0.126,
-       "p": 0.441,
-       "stake": 65.5
-      },
-      "book": {
-       "book": "Caesars",
-       "line": 3.5,
-       "odds": -136,
-       "edge": -0.135,
-       "p": 0.441,
-       "stake": 68.0
-      }
-     },
-     "p_lines": [
-      [
-       3.5,
-       0.4414
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.0,
-      1.01,
-      1.05,
-      1.09,
-      1.13,
-      1.16,
-      1.97,
-      2.04,
-      2.08,
-      2.13,
-      2.18,
-      2.26,
-      2.31,
-      2.93,
-      3.02,
-      3.09,
-      3.17,
-      3.24,
-      3.31,
-      3.37,
-      3.45,
-      3.89,
-      4.0,
-      4.09,
-      4.2,
-      4.36,
-      4.53,
-      4.81,
-      5.04,
-      5.26,
-      5.45,
-      5.78,
-      6.07,
-      6.48,
-      6.78,
-      7.04,
-      7.76,
-      8.79,
-      13.48
-     ]
-    }
-   ],
-   "other_props": [
-    {
-     "src": "Action Network",
-     "expert": "Doug Ziefel",
-     "play": "S.Darnold u1.5 Pass TDs",
-     "odds": -130,
-     "note": "",
-     "grade": {
-      "p": 0.598,
-      "be": 0.565,
-      "edge": 0.033,
-      "odds": -130.0,
-      "status": "no edge",
-      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model: 1.78 passing TDs a game (weighted), expects 1.38 here after calibration. At the expert's price; not backtested against prices.",
-      "model": null,
-      "no_bt": true
-     },
-     "bet": {
-      "stat": "Passing TDs",
-      "side": "Under",
-      "line": 1.5,
-      "type": "core_bet_type_11_passing_tds",
-      "pid": 82642,
-      "an_side": "under",
-      "an_value": 1.5,
-      "name": "Sam Darnold",
-      "team": "SEA"
-     }
-    },
-    {
-     "src": "Action Network",
-     "expert": "Doug Ziefel",
-     "play": "M.Klare o7.5 Longest Reception",
-     "odds": -105,
-     "note": "",
-     "grade": {
-      "status": "no model",
-      "note": "No model for this market."
-     },
-     "bet": null
-    }
-   ],
-   "lines": [
-    {
-     "src": "Action Network",
-     "expert": "Mjaybrod",
-     "user": "Mjaybrxd",
-     "market": "teamtotal",
-     "side": "SEA under",
-     "value": 21.5,
-     "play": "SEA u21.5",
-     "odds": -108,
-     "units": 1,
-     "record": "19-8-1",
-     "note": "",
-     "grade": {
-      "p": 0.5,
-      "be": 0.519,
-      "edge": -0.019,
-      "odds": -108.0,
-      "status": "negative",
-      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
-      "model": null
-     }
-    }
-   ],
-   "model_home": 4.0,
-   "split": [
-    {
-     "player": "Blake Corum",
-     "stat": "rushing yards",
-     "over": [
-      "Micah Roberts (SportsLine)"
-     ],
-     "under": [
-      "R.J. White (SportsLine)"
-     ]
-    }
-   ],
-   "teaser": {
-    "spread_home": 3.5,
-    "total": 38.5,
-    "legs": [
-     {
-      "team": "LA",
-      "line": 3.5,
-      "teased": 9.5,
-      "kind": null,
-      "profitable": false,
-      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
-     },
-     {
-      "team": "SEA",
-      "line": -3.5,
-      "teased": 2.5,
-      "kind": null,
-      "profitable": false,
-      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
-     }
-    ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 38.5 (49 or under, where teasers do best)."
-   },
-   "parlays": {
-    "pairs": [],
-    "stacks": [],
-    "clash": [],
-    "unpriced": 0
-   }
-  },
   {
    "id": 291060,
    "game": "CIN @ IND",
@@ -1874,29 +10,91 @@
    "home": "IND",
    "start": "2026-12-26T21:30:00.000Z",
    "kick_et": "Sat Dec 26, 4:30 PM ET",
-   "props": [],
+   "props": [
+    {
+     "player": "Dax Hill",
+     "team": "",
+     "stat": "tackles + assists",
+     "side": "Under",
+     "expert_line": 4.5,
+     "experts": [
+      "Allan Lem (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": null,
+     "best": null,
+     "price_ok": false,
+     "injury": "",
+     "status": "no price",
+     "why": [
+      "Sean Koerner🔮: Daxton Hill has stayed under this number 61% of the time this season, and he’s coming off a game where he was benched midgame after getting cooked by Tetairoa McMillan.\n\nI’m assuming Hill plays 100% of the snaps here, but there’s still some risk of another in-game benching.\n\nFortunately for him, this is a much easier matchup from a coverage standpoint. The Colts under ARich have bee",
+      "Allan Lem: Tailing @The_Oddsmaker"
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": null,
+      "book": null
+     }
+    }
+   ],
    "other_props": [],
-   "lines": [],
-   "model_home": -7.4,
+   "lines": [
+    {
+     "src": "Action Network",
+     "expert": "Wags Wins",
+     "user": "wagsischasing",
+     "market": "teamtotal",
+     "side": "CIN over",
+     "value": 30.5,
+     "play": "CIN o30.5",
+     "odds": -120,
+     "units": 2.4,
+     "record": "7-8",
+     "note": "",
+     "grade": {
+      "p": 0.5,
+      "be": 0.545,
+      "edge": -0.045,
+      "odds": -120.0,
+      "status": "negative",
+      "note": "No model here beats the closing total (tested 2021-2026: 45-48% when it disagreed), so this is a coin flip at the posted price.",
+      "model": null
+     }
+    }
+   ],
+   "model_home": -7.1,
+   "split": [
+    {
+     "player": "Anthony Richardson",
+     "stat": "rushing yards",
+     "over": [
+      "Prop Bet Guy (SportsLine)"
+     ],
+     "under": [
+      "Greg Matherne (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
-    "spread_home": -8.5,
+    "spread_home": -9.5,
     "total": 53.5,
     "legs": [
      {
       "team": "CIN",
-      "line": -8.5,
-      "teased": -2.5,
-      "kind": "fav",
+      "line": -9.5,
+      "teased": -3.5,
+      "kind": null,
       "profitable": false,
-      "note": "Favorite leg -8.5 to -2.5 crosses the 3 and the 7. Since 2021: 81-35 (69.8%); this season: 11-6 (64.7%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg. Favorite legs have lost money since 2021, so this is not a bet."
+      "note": "-9.5 to -3.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "IND",
-      "line": 8.5,
-      "teased": 14.5,
+      "line": 9.5,
+      "teased": 15.5,
       "kind": null,
       "profitable": false,
-      "note": "+8.5 to +14.5 crosses neither key number: not a classic teaser leg."
+      "note": "+9.5 to +15.5 crosses neither key number: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -1906,7 +104,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 0
+    "unpriced": 1
    }
   },
   {
@@ -1933,7 +131,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Brandon Anderson: Hock, the Herald Angels Sing \u2014 Christmas Playground"
+      "Brandon Anderson: Hock, the Herald Angels Sing — Christmas Playground"
      ],
      "venues": {
       "novig": null,
@@ -2031,14 +229,14 @@
      "expert": "Brandon Anderson",
      "play": "T.Hockenson 70+ Receiving Yards Yes",
      "odds": 296,
-     "note": "Hock, the Herald Angels Sing \u2014 Christmas Playground",
+     "note": "Hock, the Herald Angels Sing — Christmas Playground",
      "grade": {
-      "p": 0.294,
+      "p": 0.297,
       "be": 0.253,
-      "edge": 0.042,
+      "edge": 0.044,
       "odds": 296.0,
       "status": "no edge",
-      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 57.0. At the expert's price; not backtested against prices.",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 57.2. At the expert's price; not backtested against prices.",
       "model": null,
       "no_bt": true
      },
@@ -2098,7 +296,7 @@
    "model_home": 6.4,
    "teaser": {
     "spread_home": 7.0,
-    "total": 42.5,
+    "total": 41.5,
     "legs": [
      {
       "team": "WAS",
@@ -2118,7 +316,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 42.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -2137,11 +335,11 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 7.4,
+   "model_home": 7.0,
    "qb_note": "ARI: Josh Johnson starts (Kedon Slovis out (ESPN: Out)); your team grade and spread use Josh Johnson (-0.1 pts for ARI)",
    "teaser": {
     "spread_home": 6.5,
-    "total": 44.5,
+    "total": 45.5,
     "legs": [
      {
       "team": "ARI",
@@ -2161,7 +359,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 44.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 45.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -2308,17 +506,17 @@
      "record": "35-32-1",
      "note": "",
      "grade": {
-      "p": 0.383,
+      "p": 0.393,
       "be": 0.42,
-      "edge": -0.037,
+      "edge": -0.027,
       "odds": 138.0,
       "status": "negative",
-      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has CAR by 3.3, so this side wins about 38% of the time (spread turned into a win chance).",
-      "model": -3.3
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has CAR by 3.0, so this side wins about 39% of the time (spread turned into a win chance).",
+      "model": -3.0
      }
     }
    ],
-   "model_home": -3.3,
+   "model_home": -3.0,
    "teaser": {
     "spread_home": -3.0,
     "total": 42.5,
@@ -2360,7 +558,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 2.9,
+   "model_home": 2.6,
    "teaser": {
     "spread_home": 3.0,
     "total": 41.5,
@@ -2402,7 +600,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -5.3,
+   "model_home": -4.9,
    "teaser": {
     "spread_home": -4.5,
     "total": 42.5,
@@ -2450,8 +648,8 @@
      "user": "",
      "market": "spread",
      "side": "NE",
-     "value": 3.0,
-     "play": "NE +3",
+     "value": 2.5,
+     "play": "NE +2.5",
      "odds": -110,
      "units": 1,
      "record": "",
@@ -2462,14 +660,14 @@
       "edge": 0.029,
       "odds": -110.0,
       "status": "profitable",
-      "note": "Your team model has this side by 3.6 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
-      "model": -0.6
+      "note": "Your team model has this side by 3.2 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -0.7
      },
      "model_pick": true,
      "tier": "B"
     }
    ],
-   "model_home": -0.6,
+   "model_home": -0.7,
    "split": [
     {
      "player": "NE / NYJ",
@@ -2483,28 +681,28 @@
     }
    ],
    "teaser": {
-    "spread_home": 3.0,
-    "total": 41.5,
+    "spread_home": 2.5,
+    "total": 40.5,
     "legs": [
      {
       "team": "NE",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 37-8 (82.2%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
      },
      {
       "team": "NYJ",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -2.5,
+      "teased": 3.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+    "teaserable": true,
+    "note": "Teaser leg: NE +8.5. Total 40.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -2523,26 +721,26 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -3.7,
+   "model_home": -4.0,
    "teaser": {
-    "spread_home": -3.0,
+    "spread_home": -3.5,
     "total": 41.5,
     "legs": [
      {
       "team": "TB",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -3.5,
+      "teased": 2.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
      },
      {
       "team": "ATL",
-      "line": 3.0,
-      "teased": 9.0,
+      "line": 3.5,
+      "teased": 9.5,
       "kind": null,
       "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -2564,8 +762,33 @@
    "kick_et": "Sun Dec 27, 4:05 PM ET",
    "props": [],
    "other_props": [],
-   "lines": [],
-   "model_home": 0.1,
+   "lines": [
+    {
+     "src": "Team model",
+     "expert": "Your team model",
+     "user": "",
+     "market": "spread",
+     "side": "TEN",
+     "value": 3.0,
+     "play": "TEN +3",
+     "odds": -110,
+     "units": 1,
+     "record": "",
+     "note": "",
+     "grade": {
+      "p": 0.553,
+      "be": 0.524,
+      "edge": 0.029,
+      "odds": -110.0,
+      "status": "profitable",
+      "note": "Your team model has this side by 3.4 points (grade B: its side covered 55.3% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
+      "model": -0.4
+     },
+     "model_pick": true,
+     "tier": "B"
+    }
+   ],
+   "model_home": -0.4,
    "teaser": {
     "spread_home": 3.0,
     "total": 51.5,
@@ -2719,40 +942,40 @@
      "record": "35-32-1",
      "note": "",
      "grade": {
-      "p": 0.404,
+      "p": 0.457,
       "be": 0.394,
-      "edge": 0.01,
+      "edge": 0.063,
       "odds": 154.0,
       "status": "profitable",
-      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has SF by 2.7, so this side wins about 40% of the time (spread turned into a win chance).",
-      "model": -2.7
+      "note": "Model lean (backtest 2016-26: betting the model's moneyline side at closing prices returned +1.2% over 1,392 bets, about break-even; the model is a bit overconfident): your team model has SF by 1.2, so this side wins about 46% of the time (spread turned into a win chance).",
+      "model": -1.2
      }
     }
    ],
-   "model_home": -2.7,
+   "model_home": -1.2,
    "teaser": {
-    "spread_home": -3.0,
-    "total": 47.5,
+    "spread_home": -2.5,
+    "total": 46.5,
     "legs": [
      {
       "team": "SF",
-      "line": -3.0,
-      "teased": 3.0,
+      "line": -2.5,
+      "teased": 3.5,
       "kind": null,
       "profitable": false,
-      "note": "-3 to +3 crosses the 3, not both: not a classic teaser leg."
+      "note": "-2.5 to +3.5 crosses the 3, not both: not a classic teaser leg."
      },
      {
       "team": "KC",
-      "line": 3.0,
-      "teased": 9.0,
-      "kind": null,
-      "profitable": false,
-      "note": "+3 to +9 crosses the 3 and the 7, not both: not a classic teaser leg."
+      "line": 2.5,
+      "teased": 8.5,
+      "kind": "dog",
+      "profitable": true,
+      "note": "Underdog leg +2.5 to +8.5 crosses the 3 and the 7. Since 2021: 209-61 (77.4%); this season: 37-8 (82.2%). Break-even for a 2-team 6-point teaser at -120 is 73.9% a leg."
      }
     ],
-    "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 47.5 (49 or under, where teasers do best)."
+    "teaserable": true,
+    "note": "Teaser leg: KC +8.5. Total 46.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -2783,26 +1006,26 @@
      "best": {
       "book": "Kalshi",
       "line": 2.5,
-      "odds": -126,
-      "edge": -0.041,
+      "odds": -121,
+      "edge": -0.031,
       "p": 0.516,
-      "stake": 63.0
+      "stake": 60.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV "
+      "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV "
      ],
      "venues": {
       "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 2.5,
-       "odds": -126,
-       "edge": -0.041,
+       "odds": -121,
+       "edge": -0.031,
        "p": 0.516,
-       "stake": 63.0
+       "stake": 60.5
       },
       "book": null
      },
@@ -2872,26 +1095,26 @@
      "best": {
       "book": "Kalshi",
       "line": 1.5,
-      "odds": -112,
-      "edge": -0.182,
+      "odds": -107,
+      "edge": -0.17,
       "p": 0.347,
-      "stake": 56.0
+      "stake": 53.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Ana"
+      "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Ana"
      ],
      "venues": {
       "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 1.5,
-       "odds": -112,
-       "edge": -0.182,
+       "odds": -107,
+       "edge": -0.17,
        "p": 0.347,
-       "stake": 56.0
+       "stake": 53.5
       },
       "book": null
      },
@@ -2948,7 +1171,7 @@
    ],
    "other_props": [],
    "lines": [],
-   "model_home": -3.7,
+   "model_home": -3.6,
    "teaser": {
     "spread_home": -3.5,
     "total": 55.5,
@@ -3026,7 +1249,7 @@
  "season": 2026,
  "week": 16,
  "venues_note": "Novig and Kalshi prices are their asks when the board was built (Kalshi includes its fee; Novig charges none before kickoff). A place shows \"no price\" when it has nothing at -150 or better at the expert's line (within 5% of it).",
- "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-15). Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
+ "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-15); rushing yards Unders and tackles + assists Unders count from any analyst. Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "teaser_records": {
   "dog": {
    "season": "37-8 (82.2%)",
@@ -3042,7 +1265,7 @@
   "A": 0.535,
   "B": 0.5529999999999999,
   "C": 0.541,
-  "D": 0.496
+  "D": 0.49700000000000005
  },
  "grades_note": "Spreads: your weekly team model's backtested cover rates. Moneylines: your team model's spread turned into a win chance (not backtested). Totals and team totals: no model beats the closing number, so they're a coin flip at the price. Other props: TD and milestone models calibrated on 2025-2026, at the expert's price; not backtested against prices. Player props are only shown at prices of -150 or better."
 }

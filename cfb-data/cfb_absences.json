@@ -2991,6 +2991,86 @@
       "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
       "first_seen": "2026-09-30T12:00:00Z",
       "note": "OL (starter status not reported), out for 2026 after injury vs Colorado (Roundtable Sep 30); old news"
+    },
+    {
+      "team": "Marshall",
+      "player": "Khalil Wilkins",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/marshall-bowl-opt-outs",
+      "first_seen": "2026-11-18T12:00:00Z",
+      "note": "QB ruled out for the season on the Sun Belt availability report in November (RotoWire); old news"
+    },
+    {
+      "team": "Marshall",
+      "player": "Sam Krebs",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/marshall-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "kickoff specialist; WV MetroNews Dec 23: announced transfer, punter handles kickoffs in bowl"
+    },
+    {
+      "team": "James Madison",
+      "player": "Arrion Concepcion",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "WR; Daily News-Record Dec 19: off the roster, left the team (first report may be earlier)"
+    },
+    {
+      "team": "James Madison",
+      "player": "Kylan Billiot",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "WR; Daily News-Record Dec 19: off the roster, left the team (first report may be earlier)"
+    },
+    {
+      "team": "James Madison",
+      "player": "JaKobe Campbell",
+      "reason": "left team",
+      "source": "https://www.koogaprops.com/college-football/james-madison-bowl-opt-outs",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "OL, not a starter per reports; Daily News-Record Dec 19: no longer with the program"
+    },
+    {
+      "team": "Illinois",
+      "player": "Ca'Lil Valentine",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/illinois-bowl-opt-outs",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "RB; RotoWire Dec 24: out for the rest of 2026, undisclosed injury (injury date unknown, likely earlier)"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Jacob Simpson",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "TE; Gophers Nation Dec 23: plans to transfer, not on bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Zahir Rainer",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "DB; Gophers Nation Dec 23: plans to transfer, not on bowl roster"
+    },
+    {
+      "team": "Minnesota",
+      "player": "A.J. Turner",
+      "reason": "not on bowl roster",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; Gophers Nation Dec 23: not on bowl game notes roster, no reason given"
+    },
+    {
+      "team": "Minnesota",
+      "player": "Dylan Wittke",
+      "reason": "not on bowl roster",
+      "source": "https://www.koogaprops.com/college-football/minnesota-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "QB; Pioneer Press Dec 23: not on Minnesota's bowl roster"
     }
   ]
 }

@@ -173,15 +173,6 @@
       "note": "portal news Dec 17 (tracker); Express-News Dec 20 and SB Nation Dec 22: headed to portal, may still play; no bowl ruling"
     },
     {
-      "team": "Minnesota",
-      "player": "John Nestor",
-      "pos": "CB",
-      "reason": "declared for NFL draft",
-      "source": "https://www.on3.com/sites/gophers-nation/news/john-nestor-declares-2027-nfl-draft/",
-      "first_seen": "2026-12-10T18:35:01Z",
-      "note": "declared Dec 10; On3: did not say whether he will opt out of the Cactus Bowl; Daily Gopher (via Top Tier tracker) called him unlikely to play"
-    },
-    {
       "team": "Tulane",
       "player": "Kadin Semonza",
       "pos": "QB",
@@ -315,6 +306,51 @@
       "source": "https://247sports.com/college/north-carolina/article/whos-playing-whos-out-for-unc-vs-illinois-mayo-bowl-what-we-know-right-now-294204963/",
       "first_seen": "2026-12-22T12:00:00Z",
       "note": "freshman DT, not a box-score regular; 247Sports (undated, refers to Tuesday Dec 22 availability) says he announced portal entry, bowl status 'up in the air'; no earlier dated report found"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "Damon Ferguson Jr.",
+      "pos": "RB",
+      "reason": "injury, questionable",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-fenway-bowl-preview-james-074411388.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "missed the regular-season finale (old news); SB Nation Dec 26: backfield availability 'remains a question'; RotoWire Dec 25: questionable"
+    },
+    {
+      "team": "Pittsburgh",
+      "player": "La'Vell Wright",
+      "pos": "RB",
+      "reason": "injury, questionable",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-fenway-bowl-preview-james-074411388.html",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "hasn't played since Week 11 per Covers (old news); RotoWire Dec 25: questionable"
+    },
+    {
+      "team": "Marshall",
+      "player": "Adrian Norton",
+      "pos": "WR",
+      "reason": "undisclosed injury, questionable",
+      "source": "https://www.rotowire.com/cfootball/headlines/adrian-norton-injury-dnp-in-regular-season-finale-242831",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "missed Marshall's finale (old news); RotoWire Dec 9: uncertain for the 68 Ventures Bowl"
+    },
+    {
+      "team": "UCF",
+      "player": "Waden Charles",
+      "pos": "WR",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/pair-starting-ucf-defenders-ruled-180418061.html",
+      "first_seen": "2026-11-26T18:04:00Z",
+      "note": "ruled out for the Colorado finale Nov 26 (old news); Covers lists him out; no bowl-specific report"
+    },
+    {
+      "team": "UCF",
+      "player": "Demari Henderson",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/pair-starting-ucf-defenders-ruled-180418061.html",
+      "first_seen": "2026-11-01T12:00:00Z",
+      "note": "missed five straight games through the finale (old news; first_seen approximate, early); Covers lists him out; no bowl-specific report"
     }
   ],
   "absences": [
@@ -2832,6 +2868,14 @@
       "source": "https://www.covers.com/ncaaf/minnesota-vs-ucf-prediction-picks-odds-dec-26-2026",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "LB, foot; Covers Cactus Bowl injury report (updated Dec 25) lists him Out. He missed UCF's last regular-season game (Nov 28), so old news; exact injury date not found, first_seen set to that game day"
+    },
+    {
+      "team": "Minnesota",
+      "player": "John Nestor",
+      "reason": "draft opt-out",
+      "source": "https://kickoffstatus.com/games/2026-12-26-minnesota-at-ucf/",
+      "first_seen": "2026-12-10T18:35:01Z",
+      "note": "declared Dec 10 (On3); Star Tribune Dec 24 (via Kickoff Status) reports him out for the Cactus Bowl; missed Minnesota's last game"
     }
   ]
 }

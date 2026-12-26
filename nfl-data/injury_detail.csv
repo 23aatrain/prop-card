@@ -14,12 +14,6 @@ BAL,Nnamdi Madubuike,DL,91,current,noneL,0.66,0.93,0.48,0.1
 BAL,Olaivavega Ioane,OL,78,current,listedL,0.88,0.97,0.61,0.11
 BAL,Cam Jurgens,OL,75,current,noneL,1.0,0.93,0.63,0.11
 BAL,Jaylinn Hawkins,S,77,current,listedL,0.74,0.97,0.39,0.14
-BUF,Greg Rousseau,LB,93,current,qN,0.63,0.53,0.56,-0.2
-BUF,Maxwell Hairston,CB,74,current,noneN,0.57,0.03,0.48,-0.16
-BUF,Dee Alford,CB,76,current,roster_out,0.39,0.0,0.33,-0.13
-BUF,Ed Oliver,DL,82,current,listedL,0.71,0.97,0.47,0.12
-BUF,Tre'Davious White,CB,74,launch or unrated,noneL,0.64,0.93,0.1,0.17
-BUF,Amani Hooker,S,83,current,noneL,1.0,0.93,0.48,0.26
 CAR,Nick Scott,S,75,current,noneL,0.15,0.93,0.51,-0.14
 CAR,Jaycee Horn,CB,87,current,roster_out,0.86,0.0,0.18,-0.12
 CAR,Jaelan Phillips,LB,83,current,noneL,0.79,0.93,0.56,0.1
@@ -36,10 +30,6 @@ DAL,P.J. Locke,S,74,current,noneL,0.5,0.93,0.17,0.1
 DAL,Cobie Durant,CB,79,current,listedL,0.77,0.97,0.52,0.11
 DAL,Jalen Thompson,S,84,current,noneL,0.74,0.93,0.35,0.21
 DAL,Joey Porter Jr.,CB,87,current,noneL,0.89,0.93,0.51,0.22
-DEN,Alex Singleton,LB,87,current,out,0.78,0.0,0.91,-0.64
-DEN,Jonathon Cooper,LB,84,current,out,0.52,0.0,0.33,-0.21
-DEN,Mike McGlinchey,OL,82,current,qL,0.79,0.75,0.92,-0.18
-DEN,Talanoa Hufanga,S,89,current,noneL,0.91,0.93,0.69,0.12
 DET,Penei Sewell,OL,98,current,roster_out,0.75,0.0,0.72,-0.72
 DET,Aidan Hutchinson,DL,94,current,roster_out,0.71,0.0,0.46,-0.41
 DET,Chuck Clark,S,79,current,noneN,0.73,0.03,0.63,-0.29

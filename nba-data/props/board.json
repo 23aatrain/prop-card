@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 3:02 PM ET",
+"updated": "Sat Dec 26, 3:12 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -157,7 +157,7 @@
 "tip_et": "Sat Dec 26, 5:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "New Orleans Pelicans @ Brooklyn Nets",
@@ -228,7 +228,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 5
 },
 {
 "game": "Toronto Raptors @ Orlando Magic",
@@ -442,6 +442,38 @@
 "ev": 0.399
 },
 "logged": "Dec 26 12:38 AM",
+"src": "Action Network"
+},
+{
+"player": "Santi Aldama",
+"team": "Dallas Mavericks",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1393-63",
+"units": 111.3,
+"line": 11.5,
+"odds": -102.0,
+"posted": "3:02 PM"
+}
+],
+"line": 11.5,
+"odds": -102.0,
+"book": "FanDuel",
+"model": {
+"proj": 10.2,
+"min": 21.0,
+"p": 0.617,
+"push": 0.0,
+"ev": 0.223
+},
+"logged": "Dec 26 3:12 PM",
 "src": "Action Network"
 },
 {

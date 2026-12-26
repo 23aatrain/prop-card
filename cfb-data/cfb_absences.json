@@ -351,6 +351,60 @@
       "source": "https://sports.yahoo.com/college-football/articles/pair-starting-ucf-defenders-ruled-180418061.html",
       "first_seen": "2026-11-01T12:00:00Z",
       "note": "missed five straight games through the finale (old news; first_seen approximate, early); Covers lists him out; no bowl-specific report"
+    },
+    {
+      "team": "Penn State",
+      "player": "Chase Sowell",
+      "pos": "WR",
+      "reason": "ankle injury, game-time decision",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR Dec 22: GTD (ankle); played Penn State's last game; first_seen approximate (before bowl line)"
+    },
+    {
+      "team": "Penn State",
+      "player": "Carson Hansen",
+      "pos": "RB",
+      "reason": "injury, game-time decision",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR Dec 22: GTD, practicing as of Dec 15; missed Penn State's last game (old news)"
+    },
+    {
+      "team": "Duke",
+      "player": "Tyshon Reed",
+      "pos": "EDGE",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR (Dec 22-23) questionable; Covers lists out; no dated report; played Duke's last game; first_seen approximate"
+    },
+    {
+      "team": "Ohio",
+      "player": "Nick Poulos",
+      "pos": "QB",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "starting QB; exited the regular-season finale; SBR: starter TBD with Levi Davis for Arizona Bowl"
+    },
+    {
+      "team": "Ohio",
+      "player": "Kendall Bannister",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "SBR lists transfer portal; Ozark Edge: plans to enter portal, questionable; no bowl ruling found"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Nitro Tuggle",
+      "pos": "WR",
+      "reason": "shoulder injury, unlikely to play",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR (Dec 22-23): unlikely to play Birmingham Bowl; first_seen approximate"
     }
   ],
   "absences": [

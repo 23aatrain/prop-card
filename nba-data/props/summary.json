@@ -1,28 +1,63 @@
 {
-"updated": "Sat Dec 26, 7:24 AM ET",
+"updated": "Sat Dec 26, 7:34 AM ET",
 "record": {
 "w": 0,
-"l": 0,
+"l": 2,
 "p": 0,
-"units": 0,
-"roi": null,
-"n": 0
+"units": -2.05,
+"roi": -99.9,
+"n": 2
 },
-"by_month": {},
-"by_stat": {},
-"by_src": {},
-"v1": {
-"w": 17,
-"l": 25,
+"by_month": {
+"2026-12": {
+"w": 0,
+"l": 2,
 "p": 0,
-"units": -8.63,
-"roi": -19.6,
-"n": 42,
-"open": 4
+"units": -2.05,
+"roi": -99.9,
+"n": 2
+}
+},
+"by_stat": {
+"Assists": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.1,
+"roi": -100.0,
+"n": 1
+},
+"Rebounds": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -0.95,
+"roi": -99.8,
+"n": 1
+}
+},
+"by_src": {
+"Action Network": {
+"w": 0,
+"l": 2,
+"p": 0,
+"units": -2.05,
+"roi": -99.9,
+"n": 2
+}
+},
+"v1": {
+"w": 18,
+"l": 28,
+"p": 0,
+"units": -10.56,
+"roi": -22.0,
+"n": 46,
+"open": 0
 },
 "sportsline": "last pull Dec 25, 8:00 PM ET",
 "sl_today": 0,
-"open": 4,
+"open": 2,
 "voids": 0,
 "analysts": [
 {

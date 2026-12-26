@@ -13,16 +13,16 @@
   var SITE = [
     { id: 'nfl', label: 'NFL', icon: '\ud83c\udfc8', pages: [
       { href: 'nfl.html', label: 'Bet card', desc: 'Live player props, pre-game board and past weeks' },
+      { href: 'nfl-grades.html#week', label: 'This week', desc: "This week's spreads and over/unders, with line movement" },
       { href: 'nfl-grades.html', label: 'Team grades', desc: 'Model grades, spreads and injuries' },
       { href: 'nfl-sim.html', label: 'Playoff sim', desc: 'Playoff odds from the model' },
-      { href: 'nfl-grades.html#week', label: 'This week', desc: "This week's spreads and over/unders, with line movement" },
       { href: 'nfl-history.html', label: 'Bet history', desc: 'Your graded NFL bets by week' },
       { href: 'draft.html', label: 'Mock draft', desc: 'Our 2027 first-round mock with write-ups, updated weekly' } ] },
     { id: 'cfb', label: 'College FB', icon: '\ud83c\udfdf\ufe0f', pages: [
       { href: 'cfb.html', label: 'Bet card', desc: "This week's CFB bets, live" },
+      { href: 'cfb-week.html', label: 'This week', desc: "This week's spreads and over/unders" },
       { href: 'cfb-grades.html', label: 'Team grades', desc: 'All FBS teams graded 1-100' },
       { href: 'cfp-sim.html', label: 'CFP sim', desc: 'Playoff bracket odds' },
-      { href: 'cfb-week.html', label: 'This week', desc: "This week's spreads and over/unders" },
       { href: 'cfb-history.html', label: 'Bet history', desc: 'Your graded CFB bets by week' } ] },
     { id: 'cbb', label: 'College BB', icon: '\ud83c\udfc0', pages: [
       { href: 'cbb.html', label: 'Bet card', desc: 'Live CBB bets' },

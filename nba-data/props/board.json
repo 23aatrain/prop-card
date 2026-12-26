@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 7:53 PM ET",
+"updated": "Fri Dec 25, 8:03 PM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -368,16 +368,46 @@
 "home": "Minnesota Timberwolves",
 "start": "2026-12-26T01:00:00.000Z",
 "tip_et": "Fri Dec 25, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
+{
+"player": "Trey Lyles",
+"team": "Minnesota Timberwolves",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1486-1391-63",
+"units": 110.8,
+"line": 6.5,
+"odds": -130.0,
+"posted": "7:54 PM"
+}
+],
+"line": 6.5,
+"odds": -130.0,
+"book": "",
+"model": {
+"proj": 5.0,
+"min": 21.4,
+"p": 0.75,
+"push": 0.0,
+"ev": 0.327
+}
+},
 {
 "player": "Kenrich Williams",
 "team": "Oklahoma City Thunder",
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "nbaWatts",
@@ -390,14 +420,14 @@
 }
 ],
 "line": 9.5,
-"odds": 102.0,
-"book": "FanDuel",
+"odds": 111.0,
+"book": "",
 "model": {
 "proj": 10.5,
 "min": 27.5,
 "p": 0.529,
 "push": 0.0,
-"ev": 0.069
+"ev": 0.117
 }
 },
 {
@@ -406,8 +436,8 @@
 "stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -419,15 +449,15 @@
 "posted": "2:41 PM"
 }
 ],
-"line": 17.5,
-"odds": -115.0,
-"book": "Fanatics",
+"line": 16.5,
+"odds": -127.0,
+"book": "",
 "model": {
 "proj": 18.7,
 "min": 30.8,
-"p": 0.528,
+"p": 0.58,
 "push": 0.0,
-"ev": -0.012
+"ev": 0.036
 }
 },
 {
@@ -436,8 +466,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Sandy Plashkes",
@@ -450,14 +480,44 @@
 }
 ],
 "line": 31.5,
-"odds": -125.0,
-"book": "BetMGM",
+"odds": -114.0,
+"book": "",
 "model": {
 "proj": 30.4,
 "min": 35.1,
 "p": 0.415,
 "push": 0.0,
-"ev": -0.252
+"ev": -0.22
+}
+},
+{
+"player": "Aday Mara",
+"team": "Oklahoma City Thunder",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1486-1391-63",
+"units": 110.8,
+"line": 23.5,
+"odds": -102.0,
+"posted": "7:52 PM"
+}
+],
+"line": 23.5,
+"odds": -102.0,
+"book": "",
+"model": {
+"proj": 24.6,
+"min": 27.5,
+"p": 0.483,
+"push": 0.0,
+"ev": -0.044
 }
 }
 ],
@@ -502,6 +562,68 @@
 },
 "logged": "Dec 25 1:05 PM",
 "src": "Action Network"
+},
+{
+"player": "Jamal Murray",
+"team": "Denver Nuggets",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1486-1391-63",
+"units": 110.8,
+"line": 6.5,
+"odds": -103.0,
+"posted": "7:55 PM"
+}
+],
+"line": 6.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 5.6,
+"min": 32.9,
+"p": 0.694,
+"push": 0.0,
+"ev": 0.324
+},
+"logged": "Dec 25 8:03 PM",
+"src": "Action Network"
+},
+{
+"player": "Draymond Green",
+"team": "Golden State Warriors",
+"stat": "Reb+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1486-1391-63",
+"units": 110.8,
+"line": 11.5,
+"odds": -125.0,
+"posted": "7:55 PM"
+}
+],
+"line": 11.5,
+"odds": -125.0,
+"book": "BetMGM",
+"model": {
+"proj": 11.3,
+"min": 27.6,
+"p": 0.564,
+"push": 0.0,
+"ev": 0.015
+}
 },
 {
 "player": "Nikola Jokic",
@@ -553,14 +675,14 @@
 }
 ],
 "line": 24.5,
-"odds": -102.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 21.7,
 "min": 33.3,
 "p": 0.336,
 "push": 0.0,
-"ev": -0.335
+"ev": -0.353
 }
 }
 ],

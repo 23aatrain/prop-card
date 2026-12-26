@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 12:48 AM ET",
+"updated": "Sat Dec 26, 1:18 AM ET",
 "record": {
 "w": 0,
 "l": 0,
@@ -41,10 +41,10 @@
 },
 {
 "name": "Kyle Murray",
-"w": 1488,
-"l": 1392,
+"w": 1489,
+"l": 1393,
 "p": 63,
-"units": 111.5
+"units": 111.3
 },
 {
 "name": "Topper",
@@ -161,9 +161,9 @@
 {
 "name": "Sandy Plashkes",
 "w": 344,
-"l": 293,
+"l": 294,
 "p": 30,
-"units": 8.9
+"units": 7.9
 },
 {
 "name": "The Degenerate",
@@ -188,10 +188,10 @@
 },
 {
 "name": "Buckets Podcast",
-"w": 446,
+"w": 447,
 "l": 451,
 "p": 27,
-"units": 2.3
+"units": 3.4
 },
 {
 "name": "MoneyLineWixted",
@@ -206,13 +206,6 @@
 "l": 54,
 "p": 2,
 "units": 1.1
-},
-{
-"name": "nbaWatts",
-"w": 339,
-"l": 353,
-"p": 6,
-"units": 0.5
 },
 {
 "name": "Wright BrosBet",

@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 10:25 PM ET",
+"updated": "Fri Dec 25, 10:56 PM ET",
 "date": "2026-12-25",
 "games": [
 {
@@ -529,7 +529,7 @@
 "home": "Golden State Warriors",
 "start": "2026-12-26T03:30:00.000Z",
 "tip_et": "Fri Dec 25, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Nikola Jokic",
@@ -601,8 +601,8 @@
 "stat": "Reb+Ast",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -616,7 +616,7 @@
 ],
 "line": 11.5,
 "odds": -125.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 11.3,
 "min": 27.6,
@@ -631,8 +631,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Adam Thompson",
@@ -645,14 +645,14 @@
 }
 ],
 "line": 8.5,
-"odds": -140.0,
-"book": "theScore Bet",
+"odds": -154.0,
+"book": "",
 "model": {
 "proj": 8.8,
 "min": 33.3,
 "p": 0.476,
 "push": 0.0,
-"ev": -0.184
+"ev": -0.215
 }
 },
 {
@@ -661,8 +661,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Sandy Plashkes",
@@ -676,7 +676,7 @@
 ],
 "line": 24.5,
 "odds": -105.0,
-"book": "Fanatics",
+"book": "",
 "model": {
 "proj": 21.7,
 "min": 33.3,

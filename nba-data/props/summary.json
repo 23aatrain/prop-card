@@ -1,5 +1,5 @@
 {
-"updated": "Fri Dec 25, 11:57 PM ET",
+"updated": "Sat Dec 26, 12:07 AM ET",
 "record": {
 "w": 0,
 "l": 0,
@@ -21,16 +21,16 @@
 "open": 4
 },
 "sportsline": "last pull Dec 25, 8:00 PM ET",
-"sl_today": 1,
-"open": 2,
+"sl_today": 0,
+"open": 3,
 "voids": 0,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1402,
+"w": 1404,
 "l": 1377,
 "p": 85,
-"units": 133.3
+"units": 135.2
 },
 {
 "name": "The Propfessor",
@@ -41,10 +41,10 @@
 },
 {
 "name": "Kyle Murray",
-"w": 1486,
-"l": 1391,
+"w": 1488,
+"l": 1392,
 "p": 63,
-"units": 110.8
+"units": 111.5
 },
 {
 "name": "Topper",
@@ -112,9 +112,9 @@
 {
 "name": "Prop Bomb \ud83c\udfdd",
 "w": 212,
-"l": 147,
+"l": 148,
 "p": 3,
-"units": 31.7
+"units": 30.7
 },
 {
 "name": "PvB Bets",
@@ -126,9 +126,9 @@
 {
 "name": "Collin Whitchurch",
 "w": 439,
-"l": 366,
+"l": 367,
 "p": 13,
-"units": 25.7
+"units": 24.7
 },
 {
 "name": "MJC",
@@ -160,10 +160,10 @@
 },
 {
 "name": "Sandy Plashkes",
-"w": 341,
-"l": 292,
+"w": 344,
+"l": 293,
 "p": 30,
-"units": 7.2
+"units": 8.9
 },
 {
 "name": "The Degenerate",
@@ -187,11 +187,11 @@
 "units": 3.7
 },
 {
-"name": "nbaWatts",
-"w": 337,
-"l": 349,
-"p": 6,
-"units": 2.7
+"name": "Buckets Podcast",
+"w": 446,
+"l": 451,
+"p": 27,
+"units": 2.3
 },
 {
 "name": "MoneyLineWixted",
@@ -206,6 +206,13 @@
 "l": 54,
 "p": 2,
 "units": 1.1
+},
+{
+"name": "nbaWatts",
+"w": 339,
+"l": 353,
+"p": 6,
+"units": 0.5
 },
 {
 "name": "Wright BrosBet",

@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 10:57 AM ET",
+"updated": "Sat Dec 26, 11:17 AM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -293,14 +293,14 @@
 }
 ],
 "line": 4.5,
-"odds": -106.0,
+"odds": -110.0,
 "book": "FanDuel",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.187
+"ev": -0.201
 }
 },
 {
@@ -323,14 +323,14 @@
 }
 ],
 "line": 14.5,
-"odds": -120.0,
+"odds": -125.0,
 "book": "BetMGM",
 "model": {
 "proj": 12.1,
 "min": 24.1,
 "p": 0.323,
 "push": 0.0,
-"ev": -0.408
+"ev": -0.418
 }
 }
 ],

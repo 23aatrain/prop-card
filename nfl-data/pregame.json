@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-26T17:18-05:00",
- "updated_et": "Sat Dec 26, 5:18 PM ET",
- "note": "Team grades as of Sat Dec 26 2026, 4:18 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): NE / NYJ moneyline.",
+ "updated": "2026-12-26T18:47-05:00",
+ "updated_et": "Sat Dec 26, 6:47 PM ET",
+ "note": "Team grades as of Sat Dec 26 2026, 4:18 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Jayden Daniels rushing yards; NE / NYJ moneyline.",
  "games": [
   {
    "id": 291060,
@@ -125,23 +125,44 @@
       "Brandon Anderson (Action Network)"
      ],
      "n_experts": 1,
-     "model_proj": 57.0,
-     "best": null,
-     "price_ok": false,
+     "model_proj": 57.2,
+     "best": {
+      "book": "Novig",
+      "line": 46.5,
+      "odds": -130,
+      "edge": -0.037,
+      "p": 0.529,
+      "stake": 65.0
+     },
+     "price_ok": true,
      "injury": "",
-     "status": "no price",
+     "status": "negative",
      "why": [
       "Brandon Anderson: Hock, the Herald Angels Sing — Christmas Playground"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 46.5,
+       "odds": -130,
+       "edge": -0.037,
+       "p": 0.529,
+       "stake": 65.0
+      },
       "kalshi": null,
-      "book": null
+      "book": {
+       "book": "BetMGM",
+       "line": 45.5,
+       "odds": -150,
+       "edge": -0.061,
+       "p": 0.539,
+       "stake": 75.0
+      }
      },
      "p_lines": [
       [
        42.5,
-       0.5661
+       0.5686
       ],
       [
        43.0,
@@ -161,66 +182,345 @@
       ],
       [
        45.0,
-       0.5411
+       0.5436
       ],
       [
        45.5,
-       0.5362
+       0.5387
       ],
       [
        46.0,
-       0.5312
+       0.5337
       ],
       [
        46.5,
-       0.5262
+       0.5287
       ]
      ],
      "q": [
-      -5.14,
+      -5.15,
       0.0,
-      2.93,
-      8.21,
-      12.11,
-      15.07,
-      17.02,
-      19.84,
-      22.57,
-      24.68,
-      26.86,
-      29.26,
-      31.34,
-      33.41,
-      36.1,
-      38.11,
-      39.8,
-      41.63,
-      44.02,
-      46.69,
-      48.73,
-      50.9,
-      53.77,
-      56.24,
-      58.6,
-      60.65,
-      63.53,
-      66.18,
-      68.95,
-      72.11,
-      75.22,
-      79.65,
-      84.43,
-      88.8,
-      93.74,
-      99.98,
-      109.82,
-      114.5,
-      124.65,
-      140.27,
-      224.96
+      2.94,
+      8.24,
+      12.16,
+      15.12,
+      17.08,
+      19.91,
+      22.65,
+      24.77,
+      26.96,
+      29.36,
+      31.45,
+      33.52,
+      36.23,
+      38.24,
+      39.94,
+      41.77,
+      44.17,
+      46.86,
+      48.91,
+      51.07,
+      53.96,
+      56.43,
+      58.81,
+      60.86,
+      63.75,
+      66.41,
+      69.19,
+      72.36,
+      75.49,
+      79.93,
+      84.73,
+      89.11,
+      94.07,
+      100.33,
+      110.2,
+      114.9,
+      125.08,
+      140.76,
+      225.75
+     ]
+    },
+    {
+     "player": "Justin Jefferson",
+     "team": "MIN",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 99.5,
+     "experts": [
+      "Charlie DiSturco (Action Network)"
      ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+     "n_experts": 1,
+     "model_proj": 80.6,
+     "best": {
+      "book": "Novig",
+      "line": 99.5,
+      "odds": 174,
+      "edge": -0.103,
+      "p": 0.262,
+      "stake": 28.74
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 99.5,
+       "odds": 174,
+       "edge": -0.103,
+       "p": 0.262,
+       "stake": 28.74
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 99.5,
+       "odds": 173,
+       "edge": -0.104,
+       "p": 0.262,
+       "stake": 28.9
+      },
+      "book": null
+     },
+     "p_lines": [
+      [
+       95.0,
+       0.2918
+      ],
+      [
+       95.5,
+       0.2868
+      ],
+      [
+       96.0,
+       0.2818
+      ],
+      [
+       96.5,
+       0.2793
+      ],
+      [
+       97.0,
+       0.2768
+      ],
+      [
+       97.5,
+       0.2718
+      ],
+      [
+       98.0,
+       0.2668
+      ],
+      [
+       98.5,
+       0.2643
+      ],
+      [
+       99.0,
+       0.2618
+      ],
+      [
+       99.5,
+       0.2618
+      ],
+      [
+       100.0,
+       0.2569
+      ],
+      [
+       100.5,
+       0.2544
+      ],
+      [
+       101.0,
+       0.2519
+      ],
+      [
+       101.5,
+       0.2469
+      ],
+      [
+       102.0,
+       0.2444
+      ],
+      [
+       102.5,
+       0.2419
+      ],
+      [
+       103.0,
+       0.2394
+      ],
+      [
+       103.5,
+       0.2369
+      ],
+      [
+       104.0,
+       0.2344
+      ]
+     ],
+     "q": [
+      -4.97,
+      6.42,
+      11.86,
+      17.83,
+      21.43,
+      25.86,
+      29.54,
+      33.21,
+      35.53,
+      38.23,
+      41.11,
+      43.62,
+      46.3,
+      49.05,
+      50.89,
+      53.08,
+      55.68,
+      58.28,
+      60.97,
+      64.55,
+      66.54,
+      68.45,
+      70.95,
+      73.47,
+      78.0,
+      81.17,
+      85.0,
+      89.39,
+      93.34,
+      97.16,
+      101.06,
+      105.21,
+      110.37,
+      113.84,
+      118.38,
+      123.95,
+      132.02,
+      141.49,
+      156.66,
+      179.67,
+      296.54
+     ]
+    },
+    {
+     "player": "Chig Okonkwo",
+     "team": "WAS",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 29.5,
+     "experts": [
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 26.6,
+     "best": {
+      "book": "Novig",
+      "line": 29.5,
+      "odds": -125,
+      "edge": -0.221,
+      "p": 0.334,
+      "stake": 62.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Sean Koerner🔮: While this is a brutal matchup for the Commanders’ passing offense, the market is already factoring that in, with Jayden Daniels’ passing yards prop all the way down to 187. I think part of that is also due to his in-game injury risk.\n\nBut within that reduced overall passing volume, I think this could actually be a good buy low spot on Chig Okonkwo, who’s been held under this number"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 29.5,
+       "odds": -125,
+       "edge": -0.221,
+       "p": 0.334,
+       "stake": 62.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 29.5,
+       "odds": -131,
+       "edge": -0.233,
+       "p": 0.334,
+       "stake": 65.5
+      },
+      "book": {
+       "book": "BetMGM",
+       "line": 29.5,
+       "odds": -135,
+       "edge": -0.24,
+       "p": 0.334,
+       "stake": 67.5
+      }
+     },
+     "p_lines": [
+      [
+       28.5,
+       0.3416
+      ],
+      [
+       29.0,
+       0.3392
+      ],
+      [
+       29.5,
+       0.3342
+      ],
+      [
+       30.0,
+       0.3292
+      ],
+      [
+       30.5,
+       0.3192
+      ]
+     ],
+     "q": [
+      -5.88,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.9,
+      3.4,
+      4.76,
+      5.79,
+      7.07,
+      8.19,
+      9.1,
+      10.33,
+      11.21,
+      12.38,
+      14.0,
+      15.1,
+      16.3,
+      17.72,
+      18.96,
+      20.22,
+      21.83,
+      23.81,
+      26.17,
+      27.79,
+      30.16,
+      31.99,
+      34.07,
+      36.14,
+      38.61,
+      41.83,
+      46.06,
+      49.24,
+      53.57,
+      57.86,
+      63.53,
+      70.68,
+      88.59,
+      160.25
+     ]
     }
    ],
    "other_props": [
@@ -243,7 +543,13 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 69.5
+      "line": 69.5,
+      "type": "core_bet_type_530_1027_player_receiving_yards_milestones_70_or_more",
+      "pid": 111902,
+      "an_side": "noside",
+      "an_value": 70,
+      "name": "T.J. Hockenson",
+      "team": "MIN"
      }
     }
    ],
@@ -258,7 +564,7 @@
      "play": "MIN u25.5",
      "odds": -108,
      "units": 1.25,
-     "record": "55-91-2",
+     "record": "60-93-2",
      "note": "",
      "grade": {
       "p": 0.5,
@@ -294,6 +600,18 @@
     }
    ],
    "model_home": 6.4,
+   "split": [
+    {
+     "player": "Jayden Daniels",
+     "stat": "rushing yards",
+     "over": [
+      "Micah Roberts (SportsLine)"
+     ],
+     "under": [
+      "R.J. White (SportsLine)"
+     ]
+    }
+   ],
    "teaser": {
     "spread_home": 7.0,
     "total": 41.5,
@@ -322,7 +640,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 1
+    "unpriced": 0
    }
   },
   {
@@ -345,12 +663,12 @@
      "n_experts": 1,
      "model_proj": 48.1,
      "best": {
-      "book": "Novig",
-      "line": 30.5,
-      "odds": -106,
-      "edge": 0.134,
-      "p": 0.648,
-      "stake": 53.0
+      "book": "Kalshi",
+      "line": 29.5,
+      "odds": -121,
+      "edge": 0.111,
+      "p": 0.658,
+      "stake": 60.5
      },
      "price_ok": true,
      "injury": "",
@@ -359,14 +677,7 @@
       "Sia Nejad: Audric Estime isn't getting the volume that he probably deserves, but in what is likely to be a positive game script, I expect the volume to be there.  Estime has been great when given the opportunity lately and I think we're more likely to see a game script like we saw against the Packers, where the Saints really leaned into the run. The Arizona rush defense is nothing to be afraid of "
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 30.5,
-       "odds": -106,
-       "edge": 0.134,
-       "p": 0.648,
-       "stake": 53.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 29.5,
@@ -375,14 +686,7 @@
        "p": 0.658,
        "stake": 60.5
       },
-      "book": {
-       "book": "Fanatics",
-       "line": 30.5,
-       "odds": -110,
-       "edge": 0.125,
-       "p": 0.648,
-       "stake": 55.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -531,12 +835,12 @@
      "n_experts": 1,
      "model_proj": 3.1,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 4.5,
-      "odds": -138,
-      "edge": 0.203,
+      "odds": -142,
+      "edge": 0.196,
       "p": 0.783,
-      "stake": 69.0
+      "stake": 71.0
      },
      "price_ok": true,
      "injury": "",
@@ -545,14 +849,7 @@
       "Sean Koerner🔮: Last week, I bravely took Bryce Young Over 3.5 rushing yards after he refused to scramble a single time over a 4 game stretch. But he was facing a Bengals defense that has allowed the highest scramble rate over expected this season, which was enough to bait him into a 9 yard scramble (and that was it).\n\nNow he faces a Steelers defense that has allowed the 3rd fewest QB rushing yards"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 4.5,
-       "odds": -138,
-       "edge": 0.203,
-       "p": 0.783,
-       "stake": 69.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 4.5,
@@ -703,13 +1000,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 305184,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Will Howard",
-      "team": "PIT"
+      "line": 0.5
      }
     },
     {
@@ -749,13 +1040,7 @@
      "bet": {
       "stat": "Anytime TD",
       "side": "Over",
-      "line": 0.5,
-      "type": "core_bet_type_62_anytime_touchdown_scorer",
-      "pid": 305184,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Will Howard",
-      "team": "PIT"
+      "line": 0.5
      }
     },
     {
@@ -881,12 +1166,12 @@
      "n_experts": 1,
      "model_proj": 74.7,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 119.5,
-      "odds": 545,
-      "edge": -0.045,
+      "odds": 529,
+      "edge": -0.049,
       "p": 0.11,
-      "stake": 9.17
+      "stake": 9.45
      },
      "price_ok": true,
      "injury": "",
@@ -896,14 +1181,7 @@
       "Brandon Anderson: Zay Ride — Playground Week 16"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 119.5,
-       "odds": 545,
-       "edge": -0.045,
-       "p": 0.11,
-       "stake": 9.17
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 119.5,
@@ -1063,29 +1341,15 @@
      ],
      "n_experts": 1,
      "model_proj": 40.6,
-     "best": {
-      "book": "Novig",
-      "line": 36.5,
-      "odds": -141,
-      "edge": -0.129,
-      "p": 0.456,
-      "stake": 70.5
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "",
-     "status": "negative",
+     "status": "no price",
      "why": [
       "Sean Koerner🔮: With the Ravens now eliminated from playoff contention, I think we’re about to see them give their rookies an extended look in Lane, Sarratt, Hiber and Cuevas. And I think Lane could be the biggest beneficiary of that youth movement.\n\nWith Rashod Bateman now on the commissioner’s list and Lane coming off a season high 81% routes run rate, I think he could push into the 85-90% range "
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 36.5,
-       "odds": -141,
-       "edge": -0.129,
-       "p": 0.456,
-       "stake": 70.5
-      },
+      "novig": null,
       "kalshi": null,
       "book": null
      },
@@ -1183,13 +1447,7 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 79.5,
-      "type": "core_bet_type_530_1028_player_receiving_yards_milestones_80_or_more",
-      "pid": 334013,
-      "an_side": "noside",
-      "an_value": 80,
-      "name": "Ja'Kobi Lane",
-      "team": "BAL"
+      "line": 79.5
      }
     },
     {
@@ -1210,13 +1468,7 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 59.5,
-      "type": "core_bet_type_530_1026_player_receiving_yards_milestones_60_or_more",
-      "pid": 334013,
-      "an_side": "noside",
-      "an_value": 60,
-      "name": "Ja'Kobi Lane",
-      "team": "BAL"
+      "line": 59.5
      }
     },
     {
@@ -1237,13 +1489,7 @@
      "bet": {
       "stat": "Receiving Yards",
       "side": "Over",
-      "line": 99.5,
-      "type": "core_bet_type_530_1030_player_receiving_yards_milestones_100_or_more",
-      "pid": 241838,
-      "an_side": "noside",
-      "an_value": 0,
-      "name": "Zay Flowers",
-      "team": "BAL"
+      "line": 99.5
      }
     }
    ],
@@ -1277,7 +1523,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 0
+    "unpriced": 1
    }
   },
   {
@@ -1510,38 +1756,17 @@
      ],
      "n_experts": 1,
      "model_proj": 35.3,
-     "best": {
-      "book": "BetMGM",
-      "line": 27.5,
-      "odds": -125,
-      "edge": -0.074,
-      "p": 0.481,
-      "stake": 62.5
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "",
-     "status": "negative",
+     "status": "no price",
      "why": [
       "Sean Koerner🔮: Like I mentioned last week, Cade Otton’s usage plummets when Tampa Bay plays with the lead. He has the 5th biggest drop in usage among 227 qualified pass catchers in those game scripts.\n\nThe Bucs are 3 point favorites against a Daniel Jones led Falcons team missing both Bijan Robinson and Drake London. And while I think Baker Mayfield has been awful this year, Tampa Bay should still"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 27.5,
-       "odds": -125,
-       "edge": -0.074,
-       "p": 0.481,
-       "stake": 62.5
-      },
+      "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "BetMGM",
-       "line": 27.5,
-       "odds": -125,
-       "edge": -0.074,
-       "p": 0.481,
-       "stake": 62.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1641,7 +1866,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 0
+    "unpriced": 1
    }
   },
   {
@@ -1731,12 +1956,12 @@
      "n_experts": 1,
      "model_proj": 75.3,
      "best": {
-      "book": "FanDuel",
-      "line": 80.5,
-      "odds": -113,
-      "edge": 0.12,
-      "p": 0.651,
-      "stake": 56.5
+      "book": "Kalshi",
+      "line": 79.5,
+      "odds": -126,
+      "edge": 0.083,
+      "p": 0.641,
+      "stake": 63.0
      },
      "price_ok": true,
      "injury": "",
@@ -1745,14 +1970,7 @@
       "R.J. White: Walker is fresh off his biggest rushing performance since Week 6, racking up a season-high 25 carries in a game the Chiefs led for almost the entire second half. I'm not so sure they'll be able to follow the same gameplan against the best team in the league when the 49ers come to town. San Francisco has allowed the fewest rushing yards and attempts in the league, giving up an average o"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 81.5,
-       "odds": -122,
-       "edge": 0.111,
-       "p": 0.661,
-       "stake": 61.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 79.5,
@@ -1761,14 +1979,7 @@
        "p": 0.641,
        "stake": 63.0
       },
-      "book": {
-       "book": "FanDuel",
-       "line": 80.5,
-       "odds": -113,
-       "edge": 0.12,
-       "p": 0.651,
-       "stake": 56.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2066,18 +2277,18 @@
     "clash": [
      {
       "legs": [
-       "Kenneth Walker III (KC) Under 80.5 rushing yards",
+       "Kenneth Walker III (KC) Under 79.5 rushing yards",
        "KC to win"
       ],
       "odds": [
-       -113,
+       -126,
        154.0
       ],
       "books": [
-       "FanDuel",
+       "Kalshi",
        null
       ],
-      "p": 0.254,
+      "p": 0.249,
       "proven": true,
       "corr": -0.19,
       "games": 6908
@@ -2095,6 +2306,95 @@
    "kick_et": "Sun Dec 27, 8:20 PM ET",
    "props": [
     {
+     "player": "Brenton Strange",
+     "team": "JAX",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 2.5,
+     "experts": [
+      "Derek Carty (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 3.0,
+     "best": {
+      "book": "Kalshi",
+      "line": 2.5,
+      "odds": -121,
+      "edge": -0.031,
+      "p": 0.516,
+      "stake": 60.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV "
+     ],
+     "venues": {
+      "novig": null,
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 2.5,
+       "odds": -121,
+       "edge": -0.031,
+       "p": 0.516,
+       "stake": 60.5
+      },
+      "book": null
+     },
+     "p_lines": [
+      [
+       2.5,
+       0.5162
+      ]
+     ],
+     "q": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.93,
+      0.96,
+      0.98,
+      1.0,
+      1.02,
+      1.05,
+      1.08,
+      1.85,
+      1.9,
+      1.93,
+      1.96,
+      2.01,
+      2.04,
+      2.09,
+      2.13,
+      2.17,
+      2.79,
+      2.86,
+      2.92,
+      3.02,
+      3.09,
+      3.15,
+      3.2,
+      3.27,
+      3.78,
+      3.92,
+      4.08,
+      4.22,
+      4.35,
+      4.73,
+      4.98,
+      5.24,
+      5.54,
+      5.95,
+      6.52,
+      7.54,
+      15.52
+     ],
+     "no_bt": true,
+     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+    },
+    {
      "player": "Josh Cameron",
      "team": "JAX",
      "stat": "receptions",
@@ -2106,12 +2406,12 @@
      "n_experts": 1,
      "model_proj": 2.5,
      "best": {
-      "book": "Novig",
+      "book": "Kalshi",
       "line": 1.5,
-      "odds": -102,
-      "edge": -0.158,
+      "odds": -107,
+      "edge": -0.17,
       "p": 0.347,
-      "stake": 51.0
+      "stake": 53.5
      },
      "price_ok": true,
      "injury": "",
@@ -2120,14 +2420,7 @@
       "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Ana"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 1.5,
-       "odds": -102,
-       "edge": -0.158,
-       "p": 0.347,
-       "stake": 51.0
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 1.5,
@@ -2136,14 +2429,7 @@
        "p": 0.347,
        "stake": 53.5
       },
-      "book": {
-       "book": "theScore Bet",
-       "line": 1.5,
-       "odds": -110,
-       "edge": -0.177,
-       "p": 0.347,
-       "stake": 55.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -2222,14 +2508,7 @@
       "Brandon Anderson: Behold the Lamb — Playground Week 16"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 179.5,
-       "odds": 1076,
-       "edge": -0.01,
-       "p": 0.075,
-       "stake": 4.65
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 179.5,
@@ -2425,109 +2704,6 @@
       226.7,
       374.17
      ]
-    },
-    {
-     "player": "Brenton Strange",
-     "team": "JAX",
-     "stat": "receptions",
-     "side": "Over",
-     "expert_line": 2.5,
-     "experts": [
-      "Derek Carty (Action Network)"
-     ],
-     "n_experts": 1,
-     "model_proj": 3.0,
-     "best": {
-      "book": "theScore Bet",
-      "line": 2.5,
-      "odds": 100,
-      "edge": 0.016,
-      "p": 0.516,
-      "stake": 50.0
-     },
-     "price_ok": true,
-     "injury": "",
-     "status": "no edge",
-     "why": [
-      "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV "
-     ],
-     "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 2.5,
-       "odds": -113,
-       "edge": -0.014,
-       "p": 0.516,
-       "stake": 56.5
-      },
-      "kalshi": {
-       "book": "Kalshi",
-       "line": 2.5,
-       "odds": -121,
-       "edge": -0.031,
-       "p": 0.516,
-       "stake": 60.5
-      },
-      "book": {
-       "book": "theScore Bet",
-       "line": 2.5,
-       "odds": 100,
-       "edge": 0.016,
-       "p": 0.516,
-       "stake": 50.0
-      }
-     },
-     "p_lines": [
-      [
-       2.5,
-       0.5162
-      ]
-     ],
-     "q": [
-      0.0,
-      0.0,
-      0.0,
-      0.0,
-      0.93,
-      0.96,
-      0.98,
-      1.0,
-      1.02,
-      1.05,
-      1.08,
-      1.85,
-      1.9,
-      1.93,
-      1.96,
-      2.01,
-      2.04,
-      2.09,
-      2.13,
-      2.17,
-      2.79,
-      2.86,
-      2.92,
-      3.02,
-      3.09,
-      3.15,
-      3.2,
-      3.27,
-      3.78,
-      3.92,
-      4.08,
-      4.22,
-      4.35,
-      4.73,
-      4.98,
-      5.24,
-      5.54,
-      5.95,
-      6.52,
-      7.54,
-      15.52
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
     }
    ],
    "other_props": [
@@ -2538,25 +2714,10 @@
      "odds": -143,
      "note": "This one is expensive and I'd still be willing to play it in the -150 range as this game is projected for 55 points and should see plenty of scoring from both sides. The Cowboys offense remains elite and faces an elite Jaguar rush defense.  That means most of the production from Dallas will be through the air.  Dak Prescott is projected for 260+ and I think most of the Dallas points come via his a",
      "grade": {
-      "p": 0.436,
-      "be": 0.588,
-      "edge": -0.152,
-      "odds": -143.0,
-      "status": "negative",
-      "note": "Model: 1.88 passing TDs a game (weighted), expects 1.48 here after calibration. At the expert's price; not backtested against prices.",
-      "model": null
+      "status": "no model",
+      "note": "No model for this market."
      },
-     "bet": {
-      "stat": "Passing TDs",
-      "side": "Over",
-      "line": 1.5,
-      "name": "Dak Prescott",
-      "team": "DAL",
-      "pid": 5108,
-      "type": "core_bet_type_11_passing_tds",
-      "an_side": "over",
-      "an_value": 1.5
-     }
+     "bet": null
     }
    ],
    "lines": [],

@@ -414,6 +414,33 @@
       "source": "https://www.thesportsleader.com/2026/12/24/changes-abound-for-north-carolina-illinois-ahead-of-dukes-mayo-bowl/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "Field Level Media Dec 24: 'The Tar Heels will go with freshman quarterback Travis Burgess... He took over after Billy Edwards Jr. was injured'; CBS Dec 26: Burgess expected to handle QB duties. Burgess started UNC's final weeks (old news); injury date not found, first_seen approximate; no explicit bowl ruling on Edwards"
+    },
+    {
+      "team": "Virginia",
+      "player": "Drake Metcalf",
+      "pos": "C",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-12-18T12:00:00Z",
+      "note": "projected starting center (SI Dec 18); hurt late in season, no bowl status given"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Josh Fussell",
+      "pos": "CB",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "sidelined since Week 4 (old news); SBR tracker Dec 23: no bowl status"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Migo Jackson",
+      "pos": "DL",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "missed final three regular-season games (old news); no bowl status"
     }
   ],
   "absences": [
@@ -2939,6 +2966,31 @@
       "source": "https://kickoffstatus.com/games/2026-12-26-minnesota-at-ucf/",
       "first_seen": "2026-12-10T18:35:01Z",
       "note": "declared Dec 10 (On3); Star Tribune Dec 24 (via Kickoff Status) reports him out for the Cactus Bowl; missed Minnesota's last game"
+    },
+    {
+      "team": "Virginia",
+      "player": "Rico Flores Jr.",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-10-27T12:00:00Z",
+      "out_since": "2026-10-27",
+      "note": "knee surgery, season over per Tony Elliott (Jerry Ratcliffe Oct 27); old news"
+    },
+    {
+      "team": "Virginia",
+      "player": "Jason Hammond",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/virginia-bowl-opt-outs",
+      "first_seen": "2026-10-15T12:00:00Z",
+      "note": "DT, season-ending injury per SI Oct 15; old news"
+    },
+    {
+      "team": "Northwestern",
+      "player": "Ezomo Oratokhai",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/northwestern-bowl-opt-outs",
+      "first_seen": "2026-09-30T12:00:00Z",
+      "note": "OL (starter status not reported), out for 2026 after injury vs Colorado (Roundtable Sep 30); old news"
     }
   ]
 }

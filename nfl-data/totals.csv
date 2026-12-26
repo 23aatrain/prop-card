@@ -8,6 +8,6 @@ week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,we
 16,2026-12-27,ARI @ NO,46.7,45.5,Over,1.2,D,19.8,26.9,indoors,2.0
 16,2026-12-27,TEN @ LV,50.4,51.5,Under,1.1,D,25.4,25.0,indoors,1.5
 16,2026-12-27,CAR @ PIT,43.5,42.5,Over,1.0,D,23.2,20.3,"47F, wind 6 mph",1.5
-16,2026-12-26,CIN @ IND,53.9,54.5,Under,0.6,D,30.5,23.4,indoors,1.5
+16,2026-12-26,CIN @ IND,53.9,53.5,Over,0.4,D,30.5,23.4,indoors,1.5
 16,2026-12-27,LAC @ MIA,42.3,42.5,Under,0.2,D,23.6,18.7,"80F, wind 5 mph",2.3
 16,2026-12-27,SF @ KC,46.3,46.5,Under,0.2,D,23.7,22.5,"45F, wind 2 mph",1.3

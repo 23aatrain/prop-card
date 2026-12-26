@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 2:00 PM ET",
+"updated": "Sat Dec 26, 2:31 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -186,15 +186,15 @@
 "posted": "8:25 AM"
 }
 ],
-"line": 21.5,
-"odds": -105.0,
-"book": "Fanatics",
+"line": 22.5,
+"odds": -125.0,
+"book": "theScore Bet",
 "model": {
 "proj": 22.5,
 "min": 33.8,
-"p": 0.497,
+"p": 0.544,
 "push": 0.0,
-"ev": -0.029
+"ev": -0.021
 }
 },
 {
@@ -464,14 +464,14 @@
 }
 ],
 "line": 6.5,
-"odds": -150.0,
+"odds": -140.0,
 "book": "Fanatics",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.135
+"ev": -0.11
 }
 },
 {
@@ -520,10 +520,19 @@
 "team": "LA Clippers",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1404-1377-85",
+"units": 135.2,
+"line": 4.5,
+"odds": -105.0,
+"posted": "1:59 PM"
+},
 {
 "name": "Jim Turvey",
 "src": "Action Network",
@@ -536,7 +545,7 @@
 ],
 "line": 4.5,
 "odds": -110.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 4.3,
 "min": 20.3,

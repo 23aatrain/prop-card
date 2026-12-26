@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 4:54 PM ET",
+"updated": "Sat Dec 26, 5:04 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -155,7 +155,7 @@
 "home": "Utah Jazz",
 "start": "2026-12-26T22:00:00.000Z",
 "tip_et": "Sat Dec 26, 5:00 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 3
 },
@@ -217,14 +217,14 @@
 }
 ],
 "line": 21.5,
-"odds": -120.0,
+"odds": -125.0,
 "book": "BetMGM",
 "model": {
 "proj": 21.8,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.132
+"ev": -0.147
 }
 }
 ],

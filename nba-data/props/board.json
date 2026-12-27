@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 8:52 AM ET",
+"updated": "Sun Dec 27, 9:02 AM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -88,10 +88,19 @@
 "team": "Miami Heat",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 10.5,
+"odds": -114.0,
+"posted": "8:57 AM"
+},
 {
 "name": "Kyle Murray",
 "src": "Action Network",
@@ -196,7 +205,40 @@
 "start": "2026-12-28T00:00:00.000Z",
 "tip_et": "Sun Dec 27, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Dyson Daniels",
+"team": "Atlanta Hawks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 7.5,
+"odds": -130.0,
+"posted": "8:59 AM"
+}
+],
+"line": 7.5,
+"odds": -130.0,
+"book": "FanDuel",
+"model": {
+"proj": 9.2,
+"min": 33.2,
+"p": 0.66,
+"push": 0.0,
+"ev": 0.168
+},
+"logged": "Dec 27 9:02 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -312,7 +354,38 @@
 "start": "2026-12-28T02:00:00.000Z",
 "tip_et": "Sun Dec 27, 9:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Baba Miller",
+"team": "LA Clippers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 5.5,
+"odds": -124.0,
+"posted": "8:54 AM"
+}
+],
+"line": 5.5,
+"odds": -125.0,
+"book": "Fanatics",
+"model": {
+"proj": 5.2,
+"min": 22.0,
+"p": 0.412,
+"push": 0.0,
+"ev": -0.259
+}
+}
+],
 "other_picks": 0
 }
 ]

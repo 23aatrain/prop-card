@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 1:38 PM ET",
+"updated": "Sun Dec 27, 1:59 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -113,7 +113,7 @@
 ],
 "line": 10.5,
 "odds": -130.0,
-"book": "FanDuel",
+"book": "theScore Bet",
 "model": {
 "proj": 10.9,
 "min": 29.2,
@@ -407,7 +407,38 @@
 "start": "2026-12-28T02:00:00.000Z",
 "tip_et": "Sun Dec 27, 9:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Cedric Coward",
+"team": "Memphis Grizzlies",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1407-1378-85",
+"units": 137.1,
+"line": 25.5,
+"odds": -126.0,
+"posted": "1:51 PM"
+}
+],
+"line": 26.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 26.2,
+"min": 29.1,
+"p": 0.453,
+"push": 0.0,
+"ev": -0.115
+}
+}
+],
 "other_picks": 0
 },
 {

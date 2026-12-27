@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 9:12 AM ET",
+"updated": "Sun Dec 27, 9:23 AM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -321,7 +321,40 @@
 "start": "2026-12-28T01:00:00.000Z",
 "tip_et": "Sun Dec 27, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Nikola Jokic",
+"team": "Denver Nuggets",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 25.5,
+"odds": -110.0,
+"posted": "9:11 AM"
+}
+],
+"line": 25.5,
+"odds": -110.0,
+"book": "theScore Bet",
+"model": {
+"proj": 21.3,
+"min": 33.1,
+"p": 0.716,
+"push": 0.0,
+"ev": 0.366
+},
+"logged": "Dec 27 9:23 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -405,14 +438,14 @@
 }
 ],
 "line": 5.5,
-"odds": -125.0,
+"odds": -135.0,
 "book": "Fanatics",
 "model": {
 "proj": 5.2,
 "min": 22.0,
 "p": 0.412,
 "push": 0.0,
-"ev": -0.259
+"ev": -0.284
 }
 }
 ],

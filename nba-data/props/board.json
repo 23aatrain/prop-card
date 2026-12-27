@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 4:52 PM ET",
+"updated": "Sun Dec 27, 5:02 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -112,14 +112,14 @@
 }
 ],
 "line": 10.5,
-"odds": -130.0,
-"book": "theScore Bet",
+"odds": -128.0,
+"book": "FanDuel",
 "model": {
 "proj": 10.9,
 "min": 29.2,
 "p": 0.497,
 "push": 0.0,
-"ev": -0.121
+"ev": -0.115
 }
 }
 ],
@@ -217,6 +217,38 @@
 "src": "Action Network"
 },
 {
+"player": "Brayden Burries",
+"team": "Milwaukee Bucks",
+"stat": "Reb+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 7.5,
+"odds": -138.0,
+"posted": "2:56 PM"
+}
+],
+"line": 8.5,
+"odds": 105.0,
+"book": "Fanatics",
+"model": {
+"proj": 9.7,
+"min": 30.5,
+"p": 0.58,
+"push": 0.0,
+"ev": 0.19
+},
+"logged": "Dec 27 5:02 PM",
+"src": "SportsLine"
+},
+{
 "player": "Anthony Black",
 "team": "Orlando Magic",
 "stat": "Points",
@@ -236,14 +268,14 @@
 }
 ],
 "line": 13.5,
-"odds": -125.0,
-"book": "theScore Bet",
+"odds": -128.0,
+"book": "FanDuel",
 "model": {
 "proj": 13.5,
 "min": 31.8,
 "p": 0.456,
 "push": 0.0,
-"ev": -0.18
+"ev": -0.188
 }
 }
 ],
@@ -288,6 +320,36 @@
 },
 "logged": "Dec 27 3:30 PM",
 "src": "Action Network"
+},
+{
+"player": "Darius Acuff Jr.",
+"team": "Sacramento Kings",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 25.5,
+"odds": -108.0,
+"posted": "3:09 PM"
+}
+],
+"line": 25.5,
+"odds": -111.0,
+"book": "FanDuel",
+"model": {
+"proj": 23.8,
+"min": 34.7,
+"p": 0.385,
+"push": 0.0,
+"ev": -0.269
+}
 }
 ],
 "other_picks": 6
@@ -340,6 +402,36 @@
 },
 "logged": "Dec 27 9:02 AM",
 "src": "Action Network"
+},
+{
+"player": "Onyeka Okongwu",
+"team": "Atlanta Hawks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 15.5,
+"odds": -120.0,
+"posted": "4:10 PM"
+}
+],
+"line": 15.5,
+"odds": -125.0,
+"book": "theScore Bet",
+"model": {
+"proj": 16.2,
+"min": 31.0,
+"p": 0.497,
+"push": 0.0,
+"ev": -0.106
+}
 }
 ],
 "other_picks": 0

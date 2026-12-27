@@ -693,6 +693,78 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); not at full strength as of Dec 15"
+    },
+    {
+      "team": "SMU",
+      "player": "Jahkai Lang",
+      "pos": "DE",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:04Z",
+      "note": "Roundtable Dec 21 lists him among SMU portal departures; \"individual bowl absences haven't all been confirmed\"; Kooga Props: questionable. Portal plan likely reported before Dec 21"
+    },
+    {
+      "team": "SMU",
+      "player": "Jaylen Moses",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:04Z",
+      "note": "Roundtable Dec 21 lists him among SMU portal departures; \"individual bowl absences haven't all been confirmed\"; Kooga Props: questionable. Portal plan likely reported before Dec 21"
+    },
+    {
+      "team": "SMU",
+      "player": "Zadian Gentry",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:04Z",
+      "note": "Roundtable Dec 21 lists him among SMU portal departures; \"individual bowl absences haven't all been confirmed\"; Kooga Props: questionable. Portal plan likely reported before Dec 21"
+    },
+    {
+      "team": "SMU",
+      "player": "Daylon Singleton",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:04Z",
+      "note": "Roundtable Dec 21 lists him among SMU portal departures; \"individual bowl absences haven't all been confirmed\"; Kooga Props: questionable. Portal plan likely reported before Dec 21"
+    },
+    {
+      "team": "USC",
+      "player": "Ta'Mere Robinson",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
+    },
+    {
+      "team": "USC",
+      "player": "Braeden Jones",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
+    },
+    {
+      "team": "USC",
+      "player": "Elijah Vaikona",
+      "pos": "OL",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
+    },
+    {
+      "team": "USC",
+      "player": "Romero Ison",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
     }
   ],
   "absences": [
@@ -3457,6 +3529,99 @@
       "first_seen": "2026-11-21T20:30:00Z",
       "out_since": "2026-11-21",
       "note": "RB hurt vs Rutgers (Nov 21; first_seen set to that kickoff, approximate); missed the finale (old news); SI Dec 24: 'likely will not play' the Music City Bowl"
+    },
+    {
+      "team": "USC",
+      "player": "Ryon Sayeri",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-10T00:49:24Z",
+      "note": "K; portal plan first seen Roundtable Dec 10; EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Floyd Boucard",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-10T00:49:24Z",
+      "note": "DL; portal plan first seen Roundtable Dec 10; EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Isaiah Rubin",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-10T00:49:24Z",
+      "note": "backup S; portal plan first seen Roundtable Dec 10; on Kooga Props portal list; EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Zacharyus Williams",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-12T11:30:00Z",
+      "note": "WR/PR; portal plan first seen EssentiallySports Dec 12 (Hayes Fawcett post, time unknown); EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Cash Jacobsen",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-12T11:30:00Z",
+      "note": "OL, backup (not a starter per regulars list); portal plan first seen EssentiallySports Dec 12; on Kooga Props portal list; EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Jamaal Jarrett",
+      "reason": "transfer portal",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "DT; earliest report found is the Dec 23 article (portal plan likely reported earlier); EssentiallySports Dec 23 (citing Riley via Shotgun Spratling): USC without at least 17 players in the Las Vegas Bowl, incl. 14 portal entrants"
+    },
+    {
+      "team": "USC",
+      "player": "Elbert Hill IV",
+      "reason": "injury",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-11-16T12:00:00Z",
+      "out_since": "2026-11-15",
+      "note": "CB, broken foot; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
+    },
+    {
+      "team": "USC",
+      "player": "Trestin Castro",
+      "reason": "injury",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-11-16T12:00:00Z",
+      "out_since": "2026-11-15",
+      "note": "S, torn ACL; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
+    },
+    {
+      "team": "USC",
+      "player": "Kilian O'Connor",
+      "reason": "injury",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-11-16T12:00:00Z",
+      "out_since": "2026-11-15",
+      "note": "OL, not a starter in the regulars list; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
+    },
+    {
+      "team": "USC",
+      "player": "Corey Simms",
+      "reason": "injury",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-11-16T12:00:00Z",
+      "out_since": "2026-11-15",
+      "note": "WR; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
+    },
+    {
+      "team": "USC",
+      "player": "Terrell Anderson",
+      "reason": "injury",
+      "source": "https://www.essentiallysports.com/ncaa-college-football-news-lincoln-riley-announces-mass-exodus-and-injury-crisis-at-usc-as-seventeen-players-out-for-bowl-game/",
+      "first_seen": "2026-11-16T12:00:00Z",
+      "out_since": "2026-11-15",
+      "note": "WR; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 7:07 PM ET",
+"updated": "Sat Dec 26, 7:17 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -331,14 +331,14 @@
 }
 ],
 "line": 13.5,
-"odds": -118.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.107
+"ev": -0.096
 }
 },
 {
@@ -496,14 +496,14 @@
 }
 ],
 "line": 6.5,
-"odds": -138.0,
+"odds": -136.0,
 "book": "FanDuel",
 "model": {
 "proj": 7.0,
 "min": 35.5,
 "p": 0.519,
 "push": 0.0,
-"ev": -0.105
+"ev": -0.099
 }
 },
 {
@@ -525,15 +525,45 @@
 "posted": "8:58 AM"
 }
 ],
-"line": 18.5,
-"odds": -125.0,
+"line": 19.5,
+"odds": -100.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.0,
 "min": 26.8,
-"p": 0.389,
+"p": 0.344,
 "push": 0.0,
-"ev": -0.299
+"ev": -0.312
+}
+},
+{
+"player": "Collin Gillespie",
+"team": "Phoenix Suns",
+"stat": "Pts+Reb",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1404-1377-85",
+"units": 135.2,
+"line": 13.5,
+"odds": -100.0,
+"posted": "7:11 PM"
+}
+],
+"line": 13.5,
+"odds": -100.0,
+"book": "",
+"model": {
+"proj": 14.2,
+"min": 26.0,
+"p": 0.497,
+"push": 0.0,
+"ev": -0.006
 }
 }
 ],

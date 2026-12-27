@@ -756,6 +756,60 @@
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
       "first_seen": "2026-12-23T11:00:00Z",
       "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
+    },
+    {
+      "team": "LSU",
+      "player": "Jhase Thomas",
+      "pos": "S",
+      "reason": "plans to enter transfer portal",
+      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
+      "first_seen": "2026-12-24T18:25:00Z",
+      "note": "starting S; told On3 Dec 24 he will enter the portal; no word on the Liberty Bowl; missed the finale"
+    },
+    {
+      "team": "LSU",
+      "player": "Harlem Berry",
+      "pos": "RB",
+      "reason": "transfer portal reported",
+      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "WAFB Dec 24 lists him entering the portal; bowl status not reported (first report date may be earlier)"
+    },
+    {
+      "team": "LSU",
+      "player": "Landen Clark",
+      "pos": "QB",
+      "reason": "transfer portal reported",
+      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "WAFB Dec 24 lists him entering the portal; bowl status not reported (first report date may be earlier)"
+    },
+    {
+      "team": "LSU",
+      "player": "Solomon Thomas",
+      "pos": "OL",
+      "reason": "transfer portal reported",
+      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "OL; WAFB Dec 24 lists him entering the portal; starter status unknown; bowl status not reported"
+    },
+    {
+      "team": "LSU",
+      "player": "TJ Dottery",
+      "pos": "LB",
+      "reason": "declared for NFL Draft",
+      "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "tracker says declared Dec 25; bowl status unknown"
+    },
+    {
+      "team": "Missouri",
+      "player": "Robert Woodyard Jr.",
+      "pos": "LB",
+      "reason": "declared for NFL Draft",
+      "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "tracker says declared Christmas Day; bowl status unknown"
     }
   ],
   "absences": [

@@ -999,6 +999,33 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "SBD lists questionable, no date"
+    },
+    {
+      "team": "Penn State",
+      "player": "Zion Tracy",
+      "pos": "S",
+      "reason": "injury, status uncertain",
+      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "SI Dec 24: Penn State 'could be without' him; missed the last two regular-season games (old news)"
+    },
+    {
+      "team": "Penn State",
+      "player": "Brett Eskildsen",
+      "pos": "WR",
+      "reason": "injury, status uncertain",
+      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SI Dec 24: did not play at Maryland, 'could return'; missed Penn State's last game (old news); first_seen approximate"
+    },
+    {
+      "team": "Penn State",
+      "player": "Ibn McDaniels",
+      "pos": "CB",
+      "reason": "injury, status unknown",
+      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
+      "first_seen": "2026-11-28T20:30:00Z",
+      "note": "SI Dec 24: hurt against Maryland (Nov 28 finale), 'his status is unknown'"
     }
   ],
   "absences": [

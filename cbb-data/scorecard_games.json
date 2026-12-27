@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-26T12:13:28+00:00",
+"updated": "2026-12-27T12:14:07+00:00",
 "games": [
 {
 "key": "2026-11-30|Montana|Arizona State",
@@ -12259,6 +12259,149 @@
 "margin": 2.0,
 "open": -1.5,
 "close": -4.5
+},
+{
+"key": "2026-12-28|Incarnate Word|Arizona",
+"date": "2026-12-28",
+"away": "Incarnate Word",
+"home": "Arizona",
+"neutral": false,
+"model": -36.89,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Stetson|Central Arkansas",
+"date": "2026-12-28",
+"away": "Stetson",
+"home": "Central Arkansas",
+"neutral": false,
+"model": -13.24,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Gardner-Webb|Kentucky",
+"date": "2026-12-28",
+"away": "Gardner-Webb",
+"home": "Kentucky",
+"neutral": false,
+"model": -31.43,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Washington State|LSU",
+"date": "2026-12-28",
+"away": "Washington State",
+"home": "LSU",
+"neutral": false,
+"model": -21.93,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Campbell|Mississippi State",
+"date": "2026-12-28",
+"away": "Campbell",
+"home": "Mississippi State",
+"neutral": false,
+"model": -16.75,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|UL Monroe|Oklahoma",
+"date": "2026-12-28",
+"away": "UL Monroe",
+"home": "Oklahoma",
+"neutral": false,
+"model": -25.52,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Charleston Southern|Old Dominion",
+"date": "2026-12-28",
+"away": "Charleston Southern",
+"home": "Old Dominion",
+"neutral": false,
+"model": -12.74,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Jackson State|Ole Miss",
+"date": "2026-12-28",
+"away": "Jackson State",
+"home": "Ole Miss",
+"neutral": false,
+"model": -32.2,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|West Florida|Tarleton State",
+"date": "2026-12-28",
+"away": "West Florida",
+"home": "Tarleton State",
+"neutral": false,
+"model": -10.76,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Mississippi Valley State|Texas Tech",
+"date": "2026-12-28",
+"away": "Mississippi Valley State",
+"home": "Texas Tech",
+"neutral": false,
+"model": -34.22,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2026-12-28|Cornell|Washington",
+"date": "2026-12-28",
+"away": "Cornell",
+"home": "Washington",
+"neutral": false,
+"model": -12.92,
+"torvik": true,
+"taken": "2026-12-26T11:49:19-05:00",
+"margin": null,
+"open": null,
+"close": null
 }
 ]
 }

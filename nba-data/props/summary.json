@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 12:54 AM ET",
+"updated": "Sun Dec 27, 1:25 AM ET",
 "record": {
 "w": 0,
 "l": 2,
@@ -62,10 +62,10 @@
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1406,
+"w": 1407,
 "l": 1378,
 "p": 85,
-"units": 136.1
+"units": 137.1
 },
 {
 "name": "The Propfessor",
@@ -90,8 +90,8 @@
 },
 {
 "name": "Jim Turvey",
-"w": 639,
-"l": 597,
+"w": 640,
+"l": 598,
 "p": 27,
 "units": 82.2
 },

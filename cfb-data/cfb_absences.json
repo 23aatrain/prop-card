@@ -828,6 +828,69 @@
       "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
       "first_seen": "2026-12-21T13:00:00Z",
       "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable"
+    },
+    {
+      "team": "Duke",
+      "player": "Kyon Loud",
+      "pos": "CB",
+      "reason": "listed out (undisclosed)",
+      "source": "https://www.covers.com/ncaaf/duke-vs-arizona-prediction-picks-odds-dec-28-2026",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "Covers (updated Dec 27) lists out, no dated source; missed Duke's last regular-season game"
+    },
+    {
+      "team": "Army",
+      "player": "Carson Smith",
+      "pos": "RB",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "KOOGA tracker: questionable (TechSideline Dec 22); missed Army's last game"
+    },
+    {
+      "team": "Army",
+      "player": "Paolo Gennarelli",
+      "pos": "RG",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "KOOGA tracker: questionable (Dec 22); OL, starter status unknown"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Marcellous Hawkins Jr.",
+      "pos": "RB",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "KOOGA tracker: questionable (Dec 17); missed VT's last game"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Justin Terry",
+      "pos": "LT",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "KOOGA tracker: questionable (Dec 17); OL, likely starting LT"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Montavious Cunningham",
+      "pos": "RG",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
+      "first_seen": "2026-12-17T12:00:00Z",
+      "note": "KOOGA tracker: questionable (Dec 17); OL, starter status unknown"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Luke Reynolds",
+      "pos": "TE",
+      "reason": "possible soft opt-out",
+      "source": "https://www.asforfootball.com/2026/12/26/army-football-preview-the-military-bowl/",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "As For Football Dec 26: 'potential soft opt-out'; no confirmation"
     }
   ],
   "absences": [

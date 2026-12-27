@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 10:00 PM ET",
+"updated": "Sat Dec 26, 10:30 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -575,7 +575,7 @@
 "home": "LA Clippers",
 "start": "2026-12-27T03:30:00.000Z",
 "tip_et": "Sat Dec 26, 10:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Baba Miller",
@@ -583,8 +583,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -606,14 +606,14 @@
 }
 ],
 "line": 4.5,
-"odds": -120.0,
-"book": "BetMGM",
+"odds": -105.0,
+"book": "",
 "model": {
 "proj": 4.3,
 "min": 20.3,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.233
+"ev": -0.183
 }
 },
 {
@@ -622,8 +622,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -636,14 +636,14 @@
 }
 ],
 "line": 14.5,
-"odds": -140.0,
-"book": "BetMGM",
+"odds": -125.0,
+"book": "",
 "model": {
 "proj": 12.1,
 "min": 24.1,
 "p": 0.323,
 "push": 0.0,
-"ev": -0.446
+"ev": -0.418
 }
 }
 ],

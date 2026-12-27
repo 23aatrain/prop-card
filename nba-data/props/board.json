@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 5:33 PM ET",
+"updated": "Sun Dec 27, 5:44 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -113,13 +113,43 @@
 ],
 "line": 10.5,
 "odds": -130.0,
-"book": "FanDuel",
+"book": "theScore Bet",
 "model": {
 "proj": 10.9,
 "min": 29.2,
 "p": 0.497,
 "push": 0.0,
 "ev": -0.121
+}
+},
+{
+"player": "Brandon Miller",
+"team": "Charlotte Hornets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "361-310-14",
+"units": 4.0,
+"line": 24.5,
+"odds": -105.0,
+"posted": "5:36 PM"
+}
+],
+"line": 24.5,
+"odds": -100.0,
+"book": "FanDuel",
+"model": {
+"proj": 20.5,
+"min": 33.3,
+"p": 0.285,
+"push": 0.0,
+"ev": -0.429
 }
 }
 ],
@@ -161,6 +191,36 @@
 "p": 0.549,
 "push": 0.0,
 "ev": 0.035
+}
+},
+{
+"player": "Mikel Brown Jr.",
+"team": "Brooklyn Nets",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "361-310-14",
+"units": 4.0,
+"line": 14.5,
+"odds": -125.0,
+"posted": "5:37 PM"
+}
+],
+"line": 14.5,
+"odds": -128.0,
+"book": "Caesars",
+"model": {
+"proj": 17.6,
+"min": 31.0,
+"p": 0.373,
+"push": 0.0,
+"ev": -0.336
 }
 }
 ],
@@ -269,7 +329,7 @@
 ],
 "line": 13.5,
 "odds": -125.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 13.5,
 "min": 31.8,
@@ -322,6 +382,36 @@
 "src": "Action Network"
 },
 {
+"player": "Keyonte George",
+"team": "Utah Jazz",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "361-310-14",
+"units": 4.0,
+"line": 20.5,
+"odds": -104.0,
+"posted": "5:38 PM"
+}
+],
+"line": 20.5,
+"odds": -102.0,
+"book": "FanDuel",
+"model": {
+"proj": 20.1,
+"min": 34.8,
+"p": 0.438,
+"push": 0.0,
+"ev": -0.132
+}
+},
+{
 "player": "Darius Acuff Jr.",
 "team": "Sacramento Kings",
 "stat": "Points",
@@ -341,14 +431,14 @@
 }
 ],
 "line": 25.5,
-"odds": -113.0,
+"odds": -111.0,
 "book": "FanDuel",
 "model": {
 "proj": 23.8,
 "min": 34.7,
 "p": 0.385,
 "push": 0.0,
-"ev": -0.275
+"ev": -0.269
 }
 }
 ],

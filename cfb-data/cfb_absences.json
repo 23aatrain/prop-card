@@ -810,6 +810,24 @@
       "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
       "first_seen": "2026-12-25T12:00:00Z",
       "note": "tracker says declared Christmas Day; bowl status unknown"
+    },
+    {
+      "team": "SMU",
+      "player": "P.J. Williams",
+      "pos": "OL",
+      "reason": "mentioned in bowl opt-out reports",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:00Z",
+      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown"
+    },
+    {
+      "team": "SMU",
+      "player": "Randy Pittman",
+      "pos": "TE",
+      "reason": "mentioned in bowl opt-out reports",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:00Z",
+      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable"
     }
   ],
   "absences": [
@@ -3691,6 +3709,14 @@
       "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
       "first_seen": "2026-12-14T19:22:00Z",
       "note": "RB, 138 snaps; Yahoo bowl news tracker Dec 14 lists him under Louisiana Tech opt-outs for the First Responder Bowl (no earlier report found)"
+    },
+    {
+      "team": "SMU",
+      "player": "Theo Melin Öhrström",
+      "reason": "draft opt-out",
+      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
+      "first_seen": "2026-12-21T13:00:00Z",
+      "note": "TE; Lashlee confirmed he skips the Sun Bowl for Senior Bowl/NFL draft prep (Roundtable Dec 21, earliest dated report found; also on SBD tracker)"
     }
   ]
 }

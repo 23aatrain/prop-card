@@ -3440,6 +3440,23 @@
       "first_seen": "2026-10-12T12:00:00Z",
       "out_since": "2026-10-12",
       "note": "starting kicker; ruled out for the rest of the season mid-October (old news); Ball Durham Dec 26: long-term injuries, 'will still be out' for the Holiday Bowl"
+    },
+    {
+      "team": "Missouri",
+      "player": "Malae Fonoti",
+      "reason": "injury",
+      "source": "https://clutchpoints.com/ncaa-football/missouri-football-news-tigers-lose-rb-entire-season-after-suffering-non-contact-acl-injury",
+      "first_seen": "2026-09-08T17:40:27Z",
+      "out_since": "2026-09-06",
+      "note": "RB; non-contact ACL vs Arkansas-Pine Bluff, Drinkwitz: out for the season (old news); out_since approximate (game weekend before Sep 8)"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Evan Boyd",
+      "reason": "injury",
+      "source": "https://www.rotowire.com/cfootball/player/evan-boyd-43458",
+      "first_seen": "2026-09-15T12:00:00Z",
+      "note": "WR; RotoWire Sep 15 (via Des Moines Register): out for the remainder of the 2026 season (old news)"
     }
   ]
 }

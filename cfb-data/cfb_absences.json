@@ -3683,6 +3683,14 @@
       "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/shane-beamer-addresses-birmingham-bowl-absences-of-mazeo-bennett-anthony-addison/",
       "first_seen": "2026-12-19T12:00:00Z",
       "note": "EDGE; Beamer confirmed Dec 26 he won't play; On3 refers to 'reports last week' about Addison that couldn't be found, so first_seen is set conservatively to Dec 19 (exact first report unknown)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Lolo Mataele",
+      "reason": "opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "RB, 138 snaps; Yahoo bowl news tracker Dec 14 lists him under Louisiana Tech opt-outs for the First Responder Bowl (no earlier report found)"
     }
   ]
 }

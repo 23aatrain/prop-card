@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 9:54 AM ET",
+"updated": "Sun Dec 27, 10:14 AM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -205,14 +205,14 @@
 }
 ],
 "line": 14.5,
-"odds": -110.0,
+"odds": -115.0,
 "book": "Fanatics",
 "model": {
 "proj": 13.5,
 "min": 31.8,
 "p": 0.4,
 "push": 0.0,
-"ev": -0.236
+"ev": -0.252
 }
 }
 ],
@@ -312,7 +312,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Indiana Pacers @ Denver Nuggets",

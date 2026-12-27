@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 6:14 PM ET",
+"updated": "Sun Dec 27, 6:24 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -524,7 +524,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 3
 },
 {
 "game": "Portland Trail Blazers @ Detroit Pistons",
@@ -586,18 +586,18 @@
 }
 ],
 "line": 28.5,
-"odds": -110.0,
+"odds": -105.0,
 "book": "theScore Bet",
 "model": {
 "proj": 29.2,
 "min": 35.4,
 "p": 0.505,
 "push": 0.0,
-"ev": -0.035
+"ev": -0.013
 }
 }
 ],
-"other_picks": 3
+"other_picks": 5
 },
 {
 "game": "Indiana Pacers @ Denver Nuggets",
@@ -743,14 +743,14 @@
 }
 ],
 "line": 2.5,
-"odds": 140.0,
+"odds": 142.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.4,
 "min": 30.3,
 "p": 0.274,
 "push": 0.0,
-"ev": -0.343
+"ev": -0.337
 }
 }
 ],

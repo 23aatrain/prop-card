@@ -1,0 +1,16 @@
+{
+ "up": {},
+ "final": {},
+ "post_seen": {},
+ "dead": {},
+ "fouls": {},
+ "foul_seen_post": {},
+ "rounds": {},
+ "debug": {
+  "bets": [],
+  "fights": [],
+  "matched": [],
+  "on_deck": []
+ },
+ "updated": "2026-12-27T23:50:12.408925+00:00"
+}

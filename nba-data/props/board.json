@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 4:32 PM ET",
+"updated": "Sun Dec 27, 4:42 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -305,10 +305,19 @@
 "team": "Atlanta Hawks",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "paper",
 "why": "",
 "experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1407-1378-85",
+"units": 137.1,
+"line": 7.5,
+"odds": -132.0,
+"posted": "4:34 PM"
+},
 {
 "name": "Jim Turvey",
 "src": "Action Network",
@@ -376,7 +385,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Indiana Pacers @ Denver Nuggets",

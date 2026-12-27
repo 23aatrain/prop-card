@@ -33,7 +33,7 @@
    "total_grade": "D",
    "proj_away": 23.5,
    "proj_home": 20.0,
-   "weather": "47F, wind 4 mph",
+   "weather": "47F, wind 5 mph",
    "home_field": 1.5,
    "home_qb": "Will Howard",
    "away_qb": "Bryce Young"
@@ -50,7 +50,7 @@
    "total_grade": "C",
    "proj_away": 20.5,
    "proj_home": 22.7,
-   "weather": "46F, wind 2 mph",
+   "weather": "44F, wind 1 mph",
    "home_field": 1.1,
    "home_qb": "Jacoby Brissett",
    "away_qb": "Shedeur Sanders"
@@ -61,7 +61,7 @@
    "date": "2026-12-27",
    "grade": "D",
    "model_home": 3.6,
-   "tue_home": 3.5,
+   "tue_home": 3.0,
    "model_total": 53.5,
    "tue_total": 54.5,
    "total_grade": "D",
@@ -84,7 +84,7 @@
    "total_grade": "D",
    "proj_away": 23.6,
    "proj_home": 18.7,
-   "weather": "81F, wind 6 mph",
+   "weather": "81F, wind 8 mph",
    "home_field": 2.3,
    "home_qb": "Kyle McCord",
    "away_qb": "Justin Herbert"
@@ -101,7 +101,7 @@
    "total_grade": "C",
    "proj_away": 21.5,
    "proj_home": 20.8,
-   "weather": "48F, wind 2 mph",
+   "weather": "47F, wind 3 mph",
    "home_field": 1.1,
    "home_qb": "Geno Smith",
    "away_qb": "Tommy DeVito"

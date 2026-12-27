@@ -17,7 +17,7 @@
 "clv_n": 21,
 "clv_avg": 0.36,
 "clv_beat": 11,
-"open": 0
+"open": 1
 },
 "bets": [
 {
@@ -815,11 +815,37 @@
 "close": 158.5,
 "clv_pts": -5.0,
 "units_won": -1.05
+},
+{
+"key": "2026-12-28|Stetson|Central Arkansas",
+"date": "2026-12-28",
+"start": "2026-12-29T00:30:00.000Z",
+"away": "Stetson",
+"home": "Central Arkansas",
+"neutral": false,
+"side": "Over",
+"line": 156.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 156.5,
+"model_total": 159.7,
+"edge": 3.2,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-27T14:55:52.960044+00:00",
+"an_id": 298537,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-23T09:08:15.751371+00:00"
+"updated": "2026-12-27T22:20:54.710521+00:00"
 }

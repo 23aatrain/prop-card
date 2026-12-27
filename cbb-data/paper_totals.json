@@ -13,7 +13,7 @@
 "p": 1,
 "units": 4.2
 },
-"open": 0,
+"open": 1,
 "clv_n": 43,
 "clv_avg": 1.16,
 "clv_beat": 29,
@@ -1006,7 +1006,31 @@
 "result": "Loss",
 "result_close": "Loss",
 "clv_pts": -5.0
+},
+{
+"key": "2026-12-28|Stetson|Central Arkansas",
+"date": "2026-12-28",
+"start": "2026-12-29T00:30:00.000Z",
+"away": "Stetson",
+"home": "Central Arkansas",
+"neutral": false,
+"an_id": 298537,
+"side": "Over",
+"line": 156.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 156.5,
+"model_total": 159.7,
+"edge": 3.2,
+"model": "v2",
+"alert_at": "2026-12-27T14:55:52.960044+00:00",
+"logged": "2026-12-27T22:20:54.873734+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-23T09:08:16.137142+00:00"
+"updated": "2026-12-27T22:20:54.873734+00:00"
 }

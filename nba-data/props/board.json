@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 1:18 PM ET",
+"updated": "Sun Dec 27, 1:28 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 5.5,
-"odds": -130.0,
+"odds": -132.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.4,
 "min": 28.2,
 "p": 0.572,
 "push": 0.0,
-"ev": 0.013
+"ev": 0.006
 }
 }
 ],
@@ -113,7 +113,7 @@
 ],
 "line": 10.5,
 "odds": -130.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 10.9,
 "min": 29.2,

@@ -1,6 +1,6 @@
 {
-"updated": "2026-12-26T22:19:32.348896+00:00",
-"bias": -0.33,
+"updated": "2026-12-27T03:34:09.759000+00:00",
+"bias": -0.75,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
 {
@@ -9,7 +9,7 @@
 "home": "South Carolina Upstate",
 "away": "Virginia Lynchburg",
 "neutral": false,
-"total": 172.2,
+"total": 171.7,
 "poss": 79.3,
 "gp_home": 15,
 "gp_away": 12,
@@ -39,7 +39,7 @@
 "home": "Old Dominion",
 "away": "Charleston Southern",
 "neutral": false,
-"total": 145.0,
+"total": 144.6,
 "poss": 67.0,
 "gp_home": 14,
 "gp_away": 15,
@@ -69,7 +69,7 @@
 "home": "Ole Miss",
 "away": "Jackson State",
 "neutral": false,
-"total": 142.7,
+"total": 142.3,
 "poss": 70.1,
 "gp_home": 13,
 "gp_away": 13,
@@ -89,7 +89,7 @@
 "luck3_h": -0.0032,
 "luck3_a": 0.0138,
 "res3": -1.0,
-"res5": -5.7,
+"res5": -6.9,
 "rest_min": 6.0
 }
 },
@@ -99,7 +99,7 @@
 "home": "Kentucky",
 "away": "Gardner-Webb",
 "neutral": false,
-"total": 148.3,
+"total": 147.9,
 "poss": 67.3,
 "gp_home": 13,
 "gp_away": 14,
@@ -129,7 +129,7 @@
 "home": "Texas Tech",
 "away": "Mississippi Valley State",
 "neutral": false,
-"total": 129.7,
+"total": 129.3,
 "poss": 65.2,
 "gp_home": 12,
 "gp_away": 12,
@@ -149,7 +149,7 @@
 "luck3_h": -0.0537,
 "luck3_a": -0.071,
 "res3": -35.8333,
-"res5": -35.8,
+"res5": -36.0,
 "rest_min": 6.0
 }
 },
@@ -159,7 +159,7 @@
 "home": "Central Arkansas",
 "away": "Stetson",
 "neutral": false,
-"total": 158.7,
+"total": 158.3,
 "poss": 70.4,
 "gp_home": 14,
 "gp_away": 14,
@@ -189,7 +189,7 @@
 "home": "Mississippi State",
 "away": "Campbell",
 "neutral": false,
-"total": 152.7,
+"total": 152.3,
 "poss": 68.3,
 "gp_home": 13,
 "gp_away": 13,
@@ -209,7 +209,7 @@
 "luck3_h": 0.0117,
 "luck3_a": -0.031,
 "res3": -1.75,
-"res5": 5.8,
+"res5": 6.125,
 "rest_min": 9.0
 }
 },
@@ -219,7 +219,7 @@
 "home": "LSU",
 "away": "Washington State",
 "neutral": false,
-"total": 154.7,
+"total": 154.3,
 "poss": 69.8,
 "gp_home": 13,
 "gp_away": 15,
@@ -239,7 +239,7 @@
 "luck3_h": 0.1574,
 "luck3_a": -0.075,
 "res3": -5.5,
-"res5": 9.0,
+"res5": -2.8333,
 "rest_min": 6.0
 }
 },
@@ -249,7 +249,7 @@
 "home": "Tarleton State",
 "away": "West Florida",
 "neutral": false,
-"total": 143.2,
+"total": 142.8,
 "poss": 67.9,
 "gp_home": 14,
 "gp_away": 15,
@@ -279,7 +279,7 @@
 "home": "Oklahoma",
 "away": "UL Monroe",
 "neutral": false,
-"total": 144.9,
+"total": 144.5,
 "poss": 67.4,
 "gp_home": 13,
 "gp_away": 14,
@@ -299,7 +299,7 @@
 "luck3_h": 0.1017,
 "luck3_a": 0.037,
 "res3": -1.6667,
-"res5": -4.0,
+"res5": -5.125,
 "rest_min": 6.0
 }
 },
@@ -309,7 +309,7 @@
 "home": "Arizona",
 "away": "Incarnate Word",
 "neutral": false,
-"total": 151.9,
+"total": 151.5,
 "poss": 71.5,
 "gp_home": 13,
 "gp_away": 14,
@@ -329,7 +329,7 @@
 "luck3_h": 0.0421,
 "luck3_a": -0.0062,
 "res3": 0.6667,
-"res5": -10.9,
+"res5": -11.7,
 "rest_min": 7.0
 }
 },
@@ -339,7 +339,7 @@
 "home": "Washington",
 "away": "Cornell",
 "neutral": false,
-"total": 158.0,
+"total": 157.6,
 "poss": 71.0,
 "gp_home": 13,
 "gp_away": 13,

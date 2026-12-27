@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 1:55 AM ET",
+"updated": "Sun Dec 27, 2:05 AM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -9,7 +9,38 @@
 "start": "2026-12-27T20:30:00.000Z",
 "tip_et": "Sun Dec 27, 3:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Fred VanVleet",
+"team": "Houston Rockets",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 5.5,
+"odds": -119.0,
+"posted": "1:59 AM"
+}
+],
+"line": 5.5,
+"odds": -120.0,
+"book": "theScore Bet",
+"model": {
+"proj": 5.4,
+"min": 28.2,
+"p": 0.573,
+"push": 0.0,
+"ev": 0.05
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -19,7 +50,70 @@
 "start": "2026-12-27T23:00:00.000Z",
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Dennis Schroder",
+"team": "Charlotte Hornets",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 12.5,
+"odds": -105.0,
+"posted": "1:58 AM"
+}
+],
+"line": 12.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 7.0,
+"min": 20.9,
+"p": 0.861,
+"push": 0.0,
+"ev": 0.68
+},
+"logged": "Dec 27 2:05 AM",
+"src": "Action Network"
+},
+{
+"player": "Giannis Antetokounmpo",
+"team": "Miami Heat",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 10.5,
+"odds": -120.0,
+"posted": "1:59 AM"
+}
+],
+"line": 10.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 11.0,
+"min": 29.2,
+"p": 0.505,
+"push": 0.0,
+"ev": -0.074
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -49,7 +143,40 @@
 "start": "2026-12-27T23:00:00.000Z",
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Tyler Herro",
+"team": "Milwaukee Bucks",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 22.5,
+"odds": -105.0,
+"posted": "1:58 AM"
+}
+],
+"line": 22.5,
+"odds": -115.0,
+"book": "Fanatics",
+"model": {
+"proj": 18.2,
+"min": 28.9,
+"p": 0.733,
+"push": 0.0,
+"ev": 0.371
+},
+"logged": "Dec 27 2:05 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -79,7 +206,40 @@
 "start": "2026-12-28T00:00:00.000Z",
 "tip_et": "Sun Dec 27, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Ausar Thompson",
+"team": "Detroit Pistons",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 5.5,
+"odds": 105.0,
+"posted": "1:59 AM"
+}
+],
+"line": 5.5,
+"odds": -115.0,
+"book": "Fanatics",
+"model": {
+"proj": 5.3,
+"min": 28.6,
+"p": 0.6,
+"push": 0.0,
+"ev": 0.121
+},
+"logged": "Dec 27 2:05 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -99,7 +259,40 @@
 "start": "2026-12-28T01:30:00.000Z",
 "tip_et": "Sun Dec 27, 8:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Draymond Green",
+"team": "Golden State Warriors",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1489-1394-63",
+"units": 110.3,
+"line": 5.5,
+"odds": 110.0,
+"posted": "1:58 AM"
+}
+],
+"line": 5.5,
+"odds": 108.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.4,
+"min": 25.7,
+"p": 0.581,
+"push": 0.0,
+"ev": 0.208
+},
+"logged": "Dec 27 2:05 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {

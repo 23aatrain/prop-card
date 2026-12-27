@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 5:13 PM ET",
+"updated": "Sun Dec 27, 5:23 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -123,7 +123,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Brooklyn Nets @ New York Knicks",
@@ -164,7 +164,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 5
 },
 {
 "game": "Washington Wizards @ Cleveland Cavaliers",
@@ -174,7 +174,7 @@
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 3
 },
 {
 "game": "Milwaukee Bucks @ Orlando Magic",
@@ -424,7 +424,7 @@
 ],
 "line": 15.5,
 "odds": -125.0,
-"book": "FanDuel",
+"book": "theScore Bet",
 "model": {
 "proj": 16.2,
 "min": 31.0,

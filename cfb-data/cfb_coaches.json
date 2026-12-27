@@ -195,6 +195,16 @@
       "first_seen": "2026-09-27",
       "since_midseason": true,
       "source": "https://chicago.suntimes.com/college-sports/2026/09/27/illinois-defensive-coordinator-bobby-hauck-out-after-4-games"
+    },
+    {
+      "team": "Memphis",
+      "role": "DC",
+      "out": "Lance Guidry",
+      "why": "let go after the regular season",
+      "interim": "",
+      "first_seen": "2026-12-10",
+      "since_midseason": false,
+      "source": "https://sports.yahoo.com/college-football/articles/memphis-hire-jacksonville-states-brian-171801857.html"
     }
   ],
   "hc_checked": {

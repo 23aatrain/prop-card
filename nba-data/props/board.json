@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 9:02 AM ET",
+"updated": "Sun Dec 27, 9:12 AM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -112,14 +112,14 @@
 }
 ],
 "line": 10.5,
-"odds": -120.0,
-"book": "FanDuel",
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 10.9,
 "min": 29.2,
 "p": 0.497,
 "push": 0.0,
-"ev": -0.089
+"ev": -0.106
 }
 }
 ],
@@ -133,7 +133,7 @@
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Washington Wizards @ Cleveland Cavaliers",
@@ -184,6 +184,36 @@
 },
 "logged": "Dec 27 2:05 AM",
 "src": "Action Network"
+},
+{
+"player": "Anthony Black",
+"team": "Orlando Magic",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 14.5,
+"odds": 104.0,
+"posted": "9:08 AM"
+}
+],
+"line": 13.5,
+"odds": -125.0,
+"book": "theScore Bet",
+"model": {
+"proj": 13.5,
+"min": 31.8,
+"p": 0.456,
+"push": 0.0,
+"ev": -0.18
+}
 }
 ],
 "other_picks": 0

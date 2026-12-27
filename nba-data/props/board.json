@@ -1,652 +1,125 @@
 {
-"updated": "Sat Dec 26, 11:54 PM ET",
-"date": "2026-12-26",
+"updated": "Sun Dec 27, 12:24 AM ET",
+"date": "2026-12-27",
 "games": [
 {
-"game": "Portland Trail Blazers @ Washington Wizards",
-"away": "Portland Trail Blazers",
-"home": "Washington Wizards",
-"start": "2026-12-26T18:00:00.000Z",
-"tip_et": "Sat Dec 26, 1:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Toumani Camara",
-"team": "Portland Trail Blazers",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 2.5,
-"odds": -148.0,
-"posted": "11:36 AM"
-}
-],
-"line": 2.5,
-"odds": -145.0,
-"book": "theScore Bet",
-"model": {
-"proj": 3.4,
-"min": 35.1,
-"p": 0.699,
-"push": 0.0,
-"ev": 0.181
-},
-"logged": "Dec 26 11:47 AM",
-"src": "SportsLine"
+"game": "Oklahoma City Thunder @ Houston Rockets",
+"away": "Oklahoma City Thunder",
+"home": "Houston Rockets",
+"start": "2026-12-27T20:30:00.000Z",
+"tip_et": "Sun Dec 27, 3:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Kyshawn George",
-"team": "Washington Wizards",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 14.5,
-"odds": -112.0,
-"posted": "8:48 AM"
-}
-],
-"line": 14.5,
-"odds": -120.0,
-"book": "Fanatics",
-"model": {
-"proj": 17.4,
-"min": 33.7,
-"p": 0.618,
-"push": 0.0,
-"ev": 0.132
-},
-"logged": "Dec 26 8:55 AM",
-"src": "Action Network"
-},
-{
-"player": "Ja Morant",
-"team": "Portland Trail Blazers",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 20.5,
-"odds": -125.0,
-"posted": "11:52 PM"
-}
-],
-"line": 19.5,
-"odds": -109.0,
-"book": "Caesars",
-"model": {
-"proj": 18.7,
-"min": 30.0,
-"p": 0.583,
-"push": 0.0,
-"ev": 0.118
-},
-"logged": "Dec 26 12:07 AM",
-"src": "Action Network"
-},
-{
-"player": "Toumani Camara",
-"team": "Portland Trail Blazers",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1404-1377-85",
-"units": 135.2,
-"line": 13.5,
-"odds": -105.0,
-"posted": "12:57 PM"
-}
-],
-"line": 13.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 14.9,
-"min": 35.1,
-"p": 0.537,
-"push": 0.0,
-"ev": 0.049
-}
-}
-],
-"other_picks": 4
-},
-{
-"game": "Charlotte Hornets @ Atlanta Hawks",
+"game": "Charlotte Hornets @ Miami Heat",
 "away": "Charlotte Hornets",
-"home": "Atlanta Hawks",
-"start": "2026-12-26T20:30:00.000Z",
-"tip_et": "Sat Dec 26, 3:30 PM ET",
-"started": true,
+"home": "Miami Heat",
+"start": "2026-12-27T23:00:00.000Z",
+"tip_et": "Sun Dec 27, 6:00 PM ET",
+"started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 0
 },
 {
-"game": "Indiana Pacers @ Utah Jazz",
-"away": "Indiana Pacers",
-"home": "Utah Jazz",
-"start": "2026-12-26T22:00:00.000Z",
-"tip_et": "Sat Dec 26, 5:00 PM ET",
-"started": true,
+"game": "Brooklyn Nets @ New York Knicks",
+"away": "Brooklyn Nets",
+"home": "New York Knicks",
+"start": "2026-12-27T23:00:00.000Z",
+"tip_et": "Sun Dec 27, 6:00 PM ET",
+"started": false,
 "props": [],
-"other_picks": 3
+"other_picks": 0
 },
 {
-"game": "New Orleans Pelicans @ Brooklyn Nets",
-"away": "New Orleans Pelicans",
-"home": "Brooklyn Nets",
-"start": "2026-12-26T23:00:00.000Z",
-"tip_et": "Sat Dec 26, 6:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Zion Williamson",
-"team": "New Orleans Pelicans",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 22.5,
-"odds": -115.0,
-"posted": "8:25 AM"
-}
-],
-"line": 22.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 22.5,
-"min": 33.8,
-"p": 0.544,
-"push": 0.0,
-"ev": 0.016
-}
+"game": "Washington Wizards @ Cleveland Cavaliers",
+"away": "Washington Wizards",
+"home": "Cleveland Cavaliers",
+"start": "2026-12-27T23:00:00.000Z",
+"tip_et": "Sun Dec 27, 6:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Julius Randle",
-"team": "Brooklyn Nets",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 21.5,
-"odds": -116.0,
-"posted": "11:02 AM"
-}
-],
-"line": 21.5,
-"odds": -116.0,
-"book": "",
-"model": {
-"proj": 21.8,
-"min": 33.1,
-"p": 0.474,
-"push": 0.0,
-"ev": -0.118
-}
-}
-],
-"other_picks": 5
-},
-{
-"game": "Toronto Raptors @ Orlando Magic",
-"away": "Toronto Raptors",
+"game": "Milwaukee Bucks @ Orlando Magic",
+"away": "Milwaukee Bucks",
 "home": "Orlando Magic",
-"start": "2026-12-27T00:00:00.000Z",
-"tip_et": "Sat Dec 26, 7:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Jalen Suggs",
-"team": "Orlando Magic",
-"stat": "Assists",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 5.5,
-"odds": 113.0,
-"posted": "8:43 AM"
-}
-],
-"line": 5.5,
-"odds": 113.0,
-"book": "",
-"model": {
-"proj": 5.1,
-"min": 29.6,
-"p": 0.382,
-"push": 0.0,
-"ev": -0.187
-}
-}
-],
-"other_picks": 2
+"start": "2026-12-27T23:00:00.000Z",
+"tip_et": "Sun Dec 27, 6:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"game": "Detroit Pistons @ Chicago Bulls",
-"away": "Detroit Pistons",
-"home": "Chicago Bulls",
-"start": "2026-12-27T01:00:00.000Z",
-"tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Josh Giddey",
-"team": "Chicago Bulls",
-"stat": "Pts+Ast",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 20.5,
-"odds": -112.0,
-"posted": "8:23 AM"
-}
-],
-"line": 19.5,
-"odds": -102.0,
-"book": "FanDuel",
-"model": {
-"proj": 18.7,
-"min": 27.8,
-"p": 0.577,
-"push": 0.0,
-"ev": 0.143
-},
-"logged": "Dec 26 8:34 AM",
-"src": "Action Network"
+"game": "Utah Jazz @ Sacramento Kings",
+"away": "Utah Jazz",
+"home": "Sacramento Kings",
+"start": "2026-12-27T23:00:00.000Z",
+"tip_et": "Sun Dec 27, 6:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Ausar Thompson",
-"team": "Detroit Pistons",
-"stat": "Reb+Ast",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 13.5,
-"odds": -128.0,
-"posted": "10:52 AM"
-}
-],
-"line": 13.5,
-"odds": -128.0,
-"book": "",
-"model": {
-"proj": 13.8,
-"min": 28.9,
-"p": 0.483,
-"push": 0.0,
-"ev": -0.139
-}
+"game": "Atlanta Hawks @ San Antonio Spurs",
+"away": "Atlanta Hawks",
+"home": "San Antonio Spurs",
+"start": "2026-12-28T00:00:00.000Z",
+"tip_et": "Sun Dec 27, 7:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Isaiah Joe",
-"team": "Detroit Pistons",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1404-1377-85",
-"units": 135.2,
-"line": 14.5,
-"odds": -101.0,
-"posted": "11:17 AM"
-}
-],
-"line": 14.5,
-"odds": -101.0,
-"book": "",
-"model": {
-"proj": 13.4,
-"min": 26.8,
-"p": 0.395,
-"push": 0.0,
-"ev": -0.214
-}
+"game": "Portland Trail Blazers @ Detroit Pistons",
+"away": "Portland Trail Blazers",
+"home": "Detroit Pistons",
+"start": "2026-12-28T00:00:00.000Z",
+"tip_et": "Sun Dec 27, 7:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Norman Powell",
-"team": "Chicago Bulls",
-"stat": "PRA",
-"side": "Under",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 26.5,
-"odds": -118.0,
-"posted": "1:02 PM"
-}
-],
-"line": 26.5,
-"odds": -118.0,
-"book": "",
-"model": {
-"proj": 25.1,
-"min": 28.4,
-"p": 0.587,
-"push": 0.0,
-"ev": 0.084
-}
-}
-],
-"other_picks": 2
+"game": "Indiana Pacers @ Denver Nuggets",
+"away": "Indiana Pacers",
+"home": "Denver Nuggets",
+"start": "2026-12-28T01:00:00.000Z",
+"tip_et": "Sun Dec 27, 8:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"game": "Phoenix Suns @ Dallas Mavericks",
-"away": "Phoenix Suns",
-"home": "Dallas Mavericks",
-"start": "2026-12-27T01:00:00.000Z",
-"tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Dejounte Murray",
-"team": "Phoenix Suns",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 4.5,
-"odds": 102.0,
-"posted": "12:29 AM"
-}
-],
-"line": 4.5,
-"odds": -105.0,
-"book": "Fanatics",
-"model": {
-"proj": 3.6,
-"min": 26.4,
-"p": 0.717,
-"push": 0.0,
-"ev": 0.399
-},
-"logged": "Dec 26 12:38 AM",
-"src": "Action Network"
+"game": "Minnesota Timberwolves @ Golden State Warriors",
+"away": "Minnesota Timberwolves",
+"home": "Golden State Warriors",
+"start": "2026-12-28T01:30:00.000Z",
+"tip_et": "Sun Dec 27, 8:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Santi Aldama",
-"team": "Dallas Mavericks",
-"stat": "Pts+Ast",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1489-1393-63",
-"units": 111.3,
-"line": 11.5,
-"odds": -102.0,
-"posted": "3:02 PM"
-}
-],
-"line": 11.5,
-"odds": -102.0,
-"book": "FanDuel",
-"model": {
-"proj": 10.2,
-"min": 21.0,
-"p": 0.617,
-"push": 0.0,
-"ev": 0.223
-},
-"logged": "Dec 26 3:12 PM",
-"src": "Action Network"
-},
-{
-"player": "Collin Gillespie",
-"team": "Phoenix Suns",
-"stat": "Pts+Reb",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1404-1377-85",
-"units": 135.2,
-"line": 13.5,
-"odds": -100.0,
-"posted": "7:11 PM"
-}
-],
-"line": 13.5,
-"odds": -100.0,
-"book": "",
-"model": {
-"proj": 14.2,
-"min": 26.0,
-"p": 0.497,
-"push": 0.0,
-"ev": -0.006
-}
-},
-{
-"player": "Cooper Flagg",
-"team": "Dallas Mavericks",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 6.5,
-"odds": -150.0,
-"posted": "10:57 AM"
-}
-],
-"line": 6.5,
-"odds": -150.0,
-"book": "",
-"model": {
-"proj": 7.0,
-"min": 35.5,
-"p": 0.519,
-"push": 0.0,
-"ev": -0.135
-}
-},
-{
-"player": "Morez Johnson Jr.",
-"team": "Dallas Mavericks",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 18.5,
-"odds": -127.0,
-"posted": "8:58 AM"
-}
-],
-"line": 18.5,
-"odds": -127.0,
-"book": "",
-"model": {
-"proj": 17.0,
-"min": 26.8,
-"p": 0.389,
-"push": 0.0,
-"ev": -0.304
-}
-}
-],
-"other_picks": 3
-},
-{
-"game": "Memphis Grizzlies @ LA Clippers",
+"game": "Memphis Grizzlies @ Los Angeles Lakers",
 "away": "Memphis Grizzlies",
+"home": "Los Angeles Lakers",
+"start": "2026-12-28T02:00:00.000Z",
+"tip_et": "Sun Dec 27, 9:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Philadelphia 76ers @ LA Clippers",
+"away": "Philadelphia 76ers",
 "home": "LA Clippers",
-"start": "2026-12-27T03:30:00.000Z",
-"tip_et": "Sat Dec 26, 10:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "Baba Miller",
-"team": "LA Clippers",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1404-1377-85",
-"units": 135.2,
-"line": 4.5,
-"odds": -105.0,
-"posted": "1:59 PM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 4.5,
-"odds": 100.0,
-"posted": "8:45 AM"
-}
-],
-"line": 4.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 4.3,
-"min": 20.3,
-"p": 0.418,
-"push": 0.0,
-"ev": -0.183
-}
-},
-{
-"player": "Keaton Wagler",
-"team": "LA Clippers",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "638-593-26",
-"units": 85.2,
-"line": 14.5,
-"odds": -125.0,
-"posted": "8:26 AM"
-}
-],
-"line": 14.5,
-"odds": -125.0,
-"book": "",
-"model": {
-"proj": 12.1,
-"min": 24.1,
-"p": 0.323,
-"push": 0.0,
-"ev": -0.418
-}
-}
-],
+"start": "2026-12-28T02:00:00.000Z",
+"tip_et": "Sun Dec 27, 9:00 PM ET",
+"started": false,
+"props": [],
 "other_picks": 0
 }
 ]

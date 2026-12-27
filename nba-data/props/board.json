@@ -1,5 +1,5 @@
 {
-"updated": "Sat Dec 26, 7:58 PM ET",
+"updated": "Sat Dec 26, 8:28 PM ET",
 "date": "2026-12-26",
 "games": [
 {
@@ -277,7 +277,7 @@
 "home": "Chicago Bulls",
 "start": "2026-12-27T01:00:00.000Z",
 "tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Josh Giddey",
@@ -317,8 +317,8 @@
 "stat": "Reb+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -331,14 +331,14 @@
 }
 ],
 "line": 13.5,
-"odds": -115.0,
-"book": "FanDuel",
+"odds": -128.0,
+"book": "",
 "model": {
 "proj": 13.8,
 "min": 28.9,
 "p": 0.483,
 "push": 0.0,
-"ev": -0.096
+"ev": -0.139
 }
 },
 {
@@ -347,8 +347,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -361,14 +361,14 @@
 }
 ],
 "line": 14.5,
-"odds": -135.0,
-"book": "BetMGM",
+"odds": -101.0,
+"book": "",
 "model": {
 "proj": 13.4,
 "min": 26.8,
 "p": 0.395,
 "push": 0.0,
-"ev": -0.312
+"ev": -0.214
 }
 },
 {
@@ -410,7 +410,7 @@
 "home": "Dallas Mavericks",
 "start": "2026-12-27T01:00:00.000Z",
 "tip_et": "Sat Dec 26, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Dejounte Murray",
@@ -477,73 +477,13 @@
 "src": "Action Network"
 },
 {
-"player": "Cooper Flagg",
-"team": "Dallas Mavericks",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 6.5,
-"odds": -150.0,
-"posted": "10:57 AM"
-}
-],
-"line": 6.5,
-"odds": -140.0,
-"book": "theScore Bet",
-"model": {
-"proj": 7.0,
-"min": 35.5,
-"p": 0.519,
-"push": 0.0,
-"ev": -0.11
-}
-},
-{
-"player": "Morez Johnson Jr.",
-"team": "Dallas Mavericks",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 18.5,
-"odds": -127.0,
-"posted": "8:58 AM"
-}
-],
-"line": 18.5,
-"odds": -115.0,
-"book": "Fanatics",
-"model": {
-"proj": 17.0,
-"min": 26.8,
-"p": 0.389,
-"push": 0.0,
-"ev": -0.272
-}
-},
-{
 "player": "Collin Gillespie",
 "team": "Phoenix Suns",
 "stat": "Pts+Reb",
 "side": "Under",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -564,6 +504,66 @@
 "p": 0.497,
 "push": 0.0,
 "ev": -0.006
+}
+},
+{
+"player": "Cooper Flagg",
+"team": "Dallas Mavericks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 6.5,
+"odds": -150.0,
+"posted": "10:57 AM"
+}
+],
+"line": 6.5,
+"odds": -150.0,
+"book": "",
+"model": {
+"proj": 7.0,
+"min": 35.5,
+"p": 0.519,
+"push": 0.0,
+"ev": -0.135
+}
+},
+{
+"player": "Morez Johnson Jr.",
+"team": "Dallas Mavericks",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 18.5,
+"odds": -127.0,
+"posted": "8:58 AM"
+}
+],
+"line": 18.5,
+"odds": -127.0,
+"book": "",
+"model": {
+"proj": 17.0,
+"min": 26.8,
+"p": 0.389,
+"push": 0.0,
+"ev": -0.304
 }
 }
 ],

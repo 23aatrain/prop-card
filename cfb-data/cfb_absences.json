@@ -542,15 +542,6 @@
       "note": "offensive tackle, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
     },
     {
-      "team": "Oklahoma State",
-      "player": "Caleb Hawkins",
-      "pos": "RB",
-      "reason": "hand injury, status uncertain",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); coach said Dec 2 he expected him to be OK"
-    },
-    {
       "team": "Clemson",
       "player": "Tyler Brown",
       "pos": "WR",
@@ -3622,6 +3613,22 @@
       "first_seen": "2026-11-16T12:00:00Z",
       "out_since": "2026-11-15",
       "note": "WR; EssentiallySports Dec 23: expected to miss the Las Vegas Bowl, out since mid-November (old news; injury dates approximate, first report not found)"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Mazeo Bennett",
+      "reason": "not with team (opted out)",
+      "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/shane-beamer-addresses-birmingham-bowl-absences-of-mazeo-bennett-anthony-addison/",
+      "first_seen": "2026-12-26T17:18:54Z",
+      "note": "starting WR; first reported by GamecockCentral (On3) Dec 26 17:18 UTC as not with team in Birmingham; Beamer confirmed Dec 26 he won't play (told Beamer Dec 25); reported NIL/contract dispute"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Anthony Addison",
+      "reason": "not with team (opted out)",
+      "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/shane-beamer-addresses-birmingham-bowl-absences-of-mazeo-bennett-anthony-addison/",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "EDGE; Beamer confirmed Dec 26 he won't play; On3 refers to 'reports last week' about Addison that couldn't be found, so first_seen is set conservatively to Dec 19 (exact first report unknown)"
     }
   ]
 }

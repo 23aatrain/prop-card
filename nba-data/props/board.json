@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 2:19 PM ET",
+"updated": "Sun Dec 27, 2:29 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -226,7 +226,7 @@
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 6
 },
 {
 "game": "Atlanta Hawks @ San Antonio Spurs",
@@ -428,14 +428,14 @@
 }
 ],
 "line": 26.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -106.0,
+"book": "FanDuel",
 "model": {
 "proj": 26.2,
 "min": 29.1,
 "p": 0.453,
 "push": 0.0,
-"ev": -0.115
+"ev": -0.119
 }
 }
 ],

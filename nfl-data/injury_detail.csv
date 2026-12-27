@@ -3,11 +3,11 @@ ARI,Hjalte Froholdt,OL,84,current,roster_out,1.0,0.0,0.83,-0.51
 ARI,Michael Wilson,WR,83,current,roster_out,0.86,0.0,0.5,-0.29
 ARI,Paris Johnson Jr.,OL,87,current,roster_out,1.0,0.0,0.23,-0.16
 ARI,Andrew Wingard,S,77,current,roster_out,1.0,0.0,0.36,-0.15
+ARI,Jon Gaines II,OL,70,current,noneL,0.89,0.93,0.31,0.11
 ARI,Jeremiyah Love,RB,81,current,listedN,0.44,0.77,0.13,0.11
 ARI,Starling Thomas V,CB,73,current,noneL,0.47,0.93,0.05,0.12
-ARI,Jon Gaines II,OL,70,current,noneL,0.89,0.93,0.31,0.12
 ATL,Bijan Robinson,RB,97,current,out,0.74,0.0,0.74,-0.73
-ATL,Drake London,WR,93,current,out,0.75,0.0,0.82,-0.72
+ATL,Drake London,WR,93,current,out,0.75,0.0,0.82,-0.71
 ATL,Divine Deablo,LB,77,current,roster_out,0.61,0.0,0.38,-0.16
 ATL,A.J. Terrell,CB,88,current,noneL,0.91,0.93,0.7,0.11
 BAL,Nate Wiggins,CB,84,current,out,0.86,0.0,0.75,-0.46
@@ -89,9 +89,6 @@ MIA,Chris Johnson,CB,77,current,roster_out,0.98,0.0,0.73,-0.31
 MIA,Zach Sieler,DL,83,current,roster_out,0.77,0.0,0.38,-0.22
 MIA,Malik Washington,WR,73,current,roster_out,0.64,0.0,0.52,-0.16
 MIA,Jonah Savaiinaea,OL,68,current,out,0.89,0.0,0.91,-0.15
-MIN,Andrew Van Ginkel,LB,85,current,roster_out,0.62,0.0,0.59,-0.38
-MIN,Kyle Van Noy,LB,80,current,out,0.48,0.0,0.4,-0.2
-MIN,Jauan Jennings,WR,81,launch or unrated,noneN,0.63,0.03,0.32,-0.16
 NE,A.J. Brown,WR,86,current,roster_out,0.64,0.0,0.15,-0.1
 NE,Romeo Doubs,WR,79,current,noneL,0.61,0.93,0.32,0.12
 NE,Alijah Vera-Tucker,OL,83,current,noneL,0.98,0.93,0.6,0.18
@@ -106,8 +103,8 @@ NYG,Greg Newsome II,CB,80,current,roster_out,0.66,0.0,0.42,-0.21
 NYG,Tremaine Edmunds,LB,80,current,roster_out,1.0,0.0,0.3,-0.15
 NYG,Devin Singletary,RB,75,current,noneN,0.36,0.03,0.28,-0.1
 NYG,Brian Burns,LB,88,current,roster_out,0.64,0.0,0.14,-0.1
+NYG,Micah McFadden,LB,76,current,noneL,1.0,0.93,0.64,0.11
 NYG,Ar'Darius Washington,S,77,current,noneL,0.99,0.93,0.66,0.11
-NYG,Micah McFadden,LB,76,current,noneL,1.0,0.93,0.64,0.12
 NYG,Paulson Adebo,CB,76,current,listedL,0.99,0.97,0.53,0.17
 NYG,Colton Hood,CB,75,current,noneL,0.65,0.93,0.16,0.17
 NYJ,Minkah Fitzpatrick,S,90,current,noneL,0.99,0.93,0.8,0.1
@@ -142,9 +139,3 @@ TEN,Chimere Dike,WR,74,current,roster_out,0.87,0.0,0.35,-0.12
 TEN,Cedric Gray,LB,81,current,noneL,1.0,0.93,0.73,0.11
 TEN,Tony Adams,S,75,current,noneL,0.88,0.93,0.52,0.11
 TEN,Peter Skoronski,OL,84,current,noneL,0.94,0.93,0.57,0.19
-WAS,Quan Martin,S,77,current,out,0.46,0.0,0.57,-0.24
-WAS,Treylon Burks,WR,75,current,out,0.74,0.0,0.56,-0.21
-WAS,Daron Payne,DL,84,current,roster_out,0.78,0.0,0.26,-0.16
-WAS,Charles Omenihu,DL,76,current,out,0.63,0.0,0.38,-0.15
-WAS,Terry McLaurin,WR,88,current,roster_out,0.53,0.0,0.17,-0.13
-WAS,Amik Robertson,CB,81,current,listedL,0.93,0.97,0.66,0.13

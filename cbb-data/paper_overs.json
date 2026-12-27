@@ -1120,12 +1120,127 @@
    "close": 167.5,
    "final": 181.0,
    "result": "Win"
+  },
+  {
+   "key": "2026-12-29|Long Island University|Florida",
+   "date": "2026-12-29",
+   "start": "2026-12-29T18:00:00-05:00",
+   "away": "Long Island University",
+   "home": "Florida",
+   "miss_val": 0.644,
+   "away_out": [
+    "Jahki Howard",
+    "Daquan Davis",
+    "Vasean Allette",
+    "Justin Johnson"
+   ],
+   "home_out": [
+    "Boogie Fland"
+   ],
+   "model_total": 152.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-29|Syracuse|Florida State",
+   "date": "2026-12-29",
+   "start": "2026-12-29T18:00:00-05:00",
+   "away": "Syracuse",
+   "home": "Florida State",
+   "miss_val": 0.542,
+   "away_out": [
+    "Sadiq White Jr.",
+    "Gavin Doty"
+   ],
+   "home_out": [
+    "Anthony Robinson II",
+    "Shon Abaev"
+   ],
+   "model_total": 160.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-29|Chicago State|Northwestern",
+   "date": "2026-12-29",
+   "start": "2026-12-29T20:00:00-05:00",
+   "away": "Chicago State",
+   "home": "Northwestern",
+   "miss_val": 0.511,
+   "away_out": [
+    "Mike Price",
+    "Kameron Foman"
+   ],
+   "home_out": [
+    "Jake West"
+   ],
+   "model_total": 136.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-29|Morgan State|Auburn",
+   "date": "2026-12-29",
+   "start": "2026-12-29T20:30:00-05:00",
+   "away": "Morgan State",
+   "home": "Auburn",
+   "miss_val": 0.306,
+   "away_out": [
+    "Ibrahima Traore",
+    "John Awoke"
+   ],
+   "home_out": [
+    "Kevin Overton"
+   ],
+   "model_total": 150.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-29|South Dakota State|Nevada",
+   "date": "2026-12-29",
+   "start": "2026-12-29T22:00:00-05:00",
+   "away": "South Dakota State",
+   "home": "Nevada",
+   "miss_val": 0.4,
+   "away_out": [
+    "Kalen Garry",
+    "Joe Sayler",
+    "Alec Squires"
+   ],
+   "home_out": [],
+   "model_total": 155.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-29|Yale|San Francisco",
+   "date": "2026-12-29",
+   "start": "2026-12-29T22:00:00-05:00",
+   "away": "Yale",
+   "home": "San Francisco",
+   "miss_val": 0.42,
+   "away_out": [],
+   "home_out": [
+    "Ndewedo Newbury",
+    "Ben Oosterbaan",
+    "Gustav Knudsen"
+   ],
+   "model_total": 130.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 32,
   "l": 29,
   "p": 0,
-  "open": 0
+  "open": 6
  }
 }

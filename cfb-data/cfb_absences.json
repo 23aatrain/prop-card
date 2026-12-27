@@ -891,6 +891,33 @@
       "source": "https://www.asforfootball.com/2026/12/26/army-football-preview-the-military-bowl/",
       "first_seen": "2026-12-26T12:00:00Z",
       "note": "As For Football Dec 26: 'potential soft opt-out'; no confirmation"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Tory Blaylock",
+      "pos": "RB",
+      "reason": "plans to enter transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/oklahoma-sooners-citrus-bowl-opt-210142822.html",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Roundtable via Yahoo Dec 24: expected absence (portal plan, window opens Jan 4), not confirmed; Ozark Edge lists portal 12/15; Venables won't address individual decisions"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Jaleel Johnson",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "Ozark Edge tracker (updated Dec 26) lists portal; no date or bowl ruling found; first_seen is the tracker date"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "DJ Jackson Jr.",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "Ozark Edge tracker (updated Dec 26) lists portal; no date or bowl ruling found; first_seen is the tracker date"
     }
   ],
   "absences": [

@@ -1,31 +1,47 @@
 {
-"updated": "Sun Dec 27, 7:31 AM ET",
+"updated": "Sun Dec 27, 7:51 AM ET",
 "record": {
-"w": 0,
-"l": 2,
+"w": 1,
+"l": 6,
 "p": 0,
-"units": -2.05,
-"roi": -99.9,
-"n": 2
+"units": -5.63,
+"roi": -73.3,
+"n": 7
 },
 "by_month": {
 "2026-12": {
-"w": 0,
-"l": 2,
+"w": 1,
+"l": 6,
 "p": 0,
-"units": -2.05,
-"roi": -99.9,
-"n": 2
+"units": -5.63,
+"roi": -73.3,
+"n": 7
 }
 },
 "by_stat": {
 "Assists": {
+"w": 1,
+"l": 1,
+"p": 0,
+"units": -0.1,
+"roi": -4.7,
+"n": 2
+},
+"Points": {
 "w": 0,
 "l": 1,
 "p": 0,
-"units": -1.1,
+"units": -1.09,
 "roi": -100.0,
 "n": 1
+},
+"Pts+Ast": {
+"w": 0,
+"l": 2,
+"p": 0,
+"units": -2.04,
+"roi": -100.0,
+"n": 2
 },
 "Rebounds": {
 "w": 0,
@@ -34,16 +50,32 @@
 "units": -0.95,
 "roi": -99.8,
 "n": 1
+},
+"Threes": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.45,
+"roi": -100.0,
+"n": 1
 }
 },
 "by_src": {
 "Action Network": {
-"w": 0,
-"l": 2,
+"w": 1,
+"l": 5,
 "p": 0,
-"units": -2.05,
-"roi": -99.9,
-"n": 2
+"units": -4.18,
+"roi": -67.1,
+"n": 6
+},
+"SportsLine": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.45,
+"roi": -100.0,
+"n": 1
 }
 },
 "v1": {
@@ -57,8 +89,8 @@
 },
 "sportsline": "connected, nothing pulled yet",
 "sl_today": 0,
-"open": 10,
-"voids": 0,
+"open": 4,
+"voids": 1,
 "analysts": [
 {
 "name": "Joe Dellera",

@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-27T15:21-05:00",
- "updated_et": "Sun Dec 27, 3:21 PM ET",
- "note": "Team grades as of Sun Dec 27 2026, 1:46 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): SF / KC moneyline.",
+ "updated": "2026-12-27T18:47-05:00",
+ "updated_et": "Sun Dec 27, 6:47 PM ET",
+ "note": "Team grades as of Sun Dec 27 2026, 5:19 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
    "id": 291062,
@@ -3075,12 +3075,12 @@
      "n_experts": 1,
      "model_proj": 3.0,
      "best": {
-      "book": "Kalshi",
+      "book": "BetMGM",
       "line": 2.5,
-      "odds": -131,
-      "edge": -0.051,
+      "odds": -125,
+      "edge": -0.039,
       "p": 0.516,
-      "stake": 65.5
+      "stake": 62.5
      },
      "price_ok": true,
      "injury": "",
@@ -3089,16 +3089,30 @@
       "Derek Carty: There may be some value on the receptions prop for Brenton Strange. THE BLITZ is projecting him to record 3.66 receptions, and the oddsmakers are implying 2.67. The model believes there is a 66% chance he records at least 2.5 receptions, so there is value on the over at +110. This play is good down to at least -135.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV "
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 2.5,
+       "odds": -130,
+       "edge": -0.049,
+       "p": 0.516,
+       "stake": 65.0
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 2.5,
-       "odds": -131,
-       "edge": -0.051,
+       "odds": -137,
+       "edge": -0.062,
        "p": 0.516,
-       "stake": 65.5
+       "stake": 68.5
       },
-      "book": null
+      "book": {
+       "book": "BetMGM",
+       "line": 2.5,
+       "odds": -125,
+       "edge": -0.039,
+       "p": 0.516,
+       "stake": 62.5
+      }
      },
      "p_lines": [
       [
@@ -3148,9 +3162,7 @@
       6.52,
       7.54,
       15.52
-     ],
-     "no_bt": true,
-     "bt_note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable."
+     ]
     },
     {
      "player": "Josh Cameron",
@@ -3164,12 +3176,12 @@
      "n_experts": 1,
      "model_proj": 2.5,
      "best": {
-      "book": "Kalshi",
+      "book": "Novig",
       "line": 1.5,
-      "odds": -103,
-      "edge": -0.161,
+      "odds": -100,
+      "edge": -0.153,
       "p": 0.347,
-      "stake": 51.5
+      "stake": 50.0
      },
      "price_ok": true,
      "injury": "",
@@ -3178,7 +3190,14 @@
       "Derek Carty: There is a value opportunity on Josh Cameron's receptions prop. THE BLITZ is projecting him to record 1.55 receptions, while sportsbooks imply 2.15.  The model believes there is a 59% chance he records fewer than 1.5 receptions, so there is some value on the under at +145. This play is good down to at least -106.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Ana"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 1.5,
+       "odds": -100,
+       "edge": -0.153,
+       "p": 0.347,
+       "stake": 50.0
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 1.5,
@@ -3187,7 +3206,14 @@
        "p": 0.347,
        "stake": 51.5
       },
-      "book": null
+      "book": {
+       "book": "theScore Bet",
+       "line": 1.5,
+       "odds": -110,
+       "edge": -0.177,
+       "p": 0.347,
+       "stake": 55.0
+      }
      },
      "p_lines": [
       [
@@ -3246,10 +3272,11 @@
      "side": "Over",
      "expert_line": 179.5,
      "experts": [
-      "Brandon Anderson (Action Network)"
+      "Brandon Anderson (Action Network)",
+      "RoyalsProps (Action Network)"
      ],
-     "n_experts": 1,
-     "model_proj": 101.7,
+     "n_experts": 2,
+     "model_proj": 102.0,
      "best": {
       "book": "Kalshi",
       "line": 179.5,
@@ -3266,7 +3293,14 @@
       "Brandon Anderson: Behold the Lamb — Playground Week 16"
      ],
      "venues": {
-      "novig": null,
+      "novig": {
+       "book": "Novig",
+       "line": 179.5,
+       "odds": 1233,
+       "edge": -0.0,
+       "p": 0.075,
+       "stake": 4.06
+      },
       "kalshi": {
        "book": "Kalshi",
        "line": 179.5,
@@ -3296,11 +3330,11 @@
       ],
       [
        173.0,
-       0.0873
+       0.0898
       ],
       [
        173.5,
-       0.0848
+       0.0873
       ],
       [
        174.0,
@@ -3308,7 +3342,7 @@
       ],
       [
        174.5,
-       0.0823
+       0.0848
       ],
       [
        175.0,
@@ -3316,11 +3350,11 @@
       ],
       [
        175.5,
-       0.0798
+       0.0823
       ],
       [
        176.0,
-       0.0798
+       0.0823
       ],
       [
        176.5,
@@ -3332,7 +3366,7 @@
       ],
       [
        177.5,
-       0.0773
+       0.0798
       ],
       [
        178.0,
@@ -3344,7 +3378,7 @@
       ],
       [
        179.0,
-       0.0748
+       0.0773
       ],
       [
        179.5,
@@ -3356,7 +3390,7 @@
       ],
       [
        180.5,
-       0.0723
+       0.0748
       ],
       [
        181.0,
@@ -3368,7 +3402,7 @@
       ],
       [
        182.0,
-       0.0698
+       0.0723
       ],
       [
        182.5,
@@ -3384,11 +3418,11 @@
       ],
       [
        184.0,
-       0.0673
+       0.0698
       ],
       [
        184.5,
-       0.0648
+       0.0673
       ],
       [
        185.0,
@@ -3400,7 +3434,7 @@
       ],
       [
        186.0,
-       0.0623
+       0.0648
       ],
       [
        186.5,
@@ -3420,51 +3454,135 @@
       ]
      ],
      "q": [
-      -6.27,
-      8.1,
-      14.96,
-      22.5,
-      27.04,
-      32.64,
-      37.27,
-      41.9,
-      44.83,
-      48.24,
-      51.87,
-      55.04,
-      58.42,
-      61.89,
-      64.21,
-      66.98,
-      70.25,
-      73.54,
-      76.93,
-      81.45,
-      83.95,
-      86.36,
-      89.53,
-      92.71,
-      98.42,
-      102.42,
-      107.25,
-      112.79,
-      117.78,
-      122.6,
-      127.51,
-      132.75,
-      139.26,
-      143.64,
-      149.37,
-      156.39,
-      166.58,
-      178.52,
-      197.67,
-      226.7,
-      374.17
+      -6.29,
+      8.12,
+      15.0,
+      22.56,
+      27.12,
+      32.73,
+      37.38,
+      42.02,
+      44.96,
+      48.38,
+      52.02,
+      55.2,
+      58.59,
+      62.08,
+      64.4,
+      67.18,
+      70.46,
+      73.76,
+      77.15,
+      81.69,
+      84.2,
+      86.62,
+      89.79,
+      92.98,
+      98.71,
+      102.72,
+      107.57,
+      113.12,
+      118.13,
+      122.96,
+      127.89,
+      133.14,
+      139.67,
+      144.06,
+      149.81,
+      156.86,
+      167.08,
+      179.05,
+      198.26,
+      227.37,
+      375.28
      ]
     }
    ],
    "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "B.Strange Anytime TD Scorer Yes",
+     "odds": 333,
+     "note": "@GDAWG5000 https://www.youtube.com/live/LA9exeIQ_DQ?is=Q8qkxWS_IOYu2sN-",
+     "grade": {
+      "p": 0.166,
+      "be": 0.231,
+      "edge": -0.065,
+      "odds": 333.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.15 rush + rec TDs a game (weighted), opponent factor 0.99; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 241942,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Brenton Strange",
+      "team": "JAX"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "P.Washington Anytime TD Scorer Yes",
+     "odds": 115,
+     "note": "@The_Oddsmaker https://www.youtube.com/live/LA9exeIQ_DQ?is=Q8qkxWS_IOYu2sN-",
+     "grade": {
+      "p": 0.362,
+      "be": 0.465,
+      "edge": -0.103,
+      "odds": 115.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.48 rush + rec TDs a game (weighted), opponent factor 1.33; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 242168,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Parker Washington",
+      "team": "JAX"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Action Network Live!",
+     "play": "R.Flournoy Anytime TD Scorer Yes",
+     "odds": 340,
+     "note": "@gneiffer07 https://www.youtube.com/live/LA9exeIQ_DQ?is=Q8qkxWS_IOYu2sN-",
+     "grade": {
+      "p": 0.196,
+      "be": 0.227,
+      "edge": -0.031,
+      "odds": 340.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.26 rush + rec TDs a game (weighted), opponent factor 0.84; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 277346,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Ryan Flournoy",
+      "team": "DAL"
+     }
+    },
     {
      "src": "SportsLine",
      "expert": "Sia Nejad",
@@ -3472,10 +3590,25 @@
      "odds": -143,
      "note": "This one is expensive and I'd still be willing to play it in the -150 range as this game is projected for 55 points and should see plenty of scoring from both sides. The Cowboys offense remains elite and faces an elite Jaguar rush defense.  That means most of the production from Dallas will be through the air.  Dak Prescott is projected for 260+ and I think most of the Dallas points come via his a",
      "grade": {
-      "status": "no model",
-      "note": "No model for this market."
+      "p": 0.438,
+      "be": 0.588,
+      "edge": -0.151,
+      "odds": -143.0,
+      "status": "negative",
+      "note": "Model: 1.88 passing TDs a game (weighted), expects 1.49 here after calibration. At the expert's price; not backtested against prices.",
+      "model": null
      },
-     "bet": null
+     "bet": {
+      "stat": "Passing TDs",
+      "side": "Over",
+      "line": 1.5,
+      "name": "Dak Prescott",
+      "team": "DAL",
+      "pid": 5108,
+      "type": "core_bet_type_11_passing_tds",
+      "an_side": "over",
+      "an_value": 1.5
+     }
     }
    ],
    "lines": [],
@@ -3560,18 +3693,18 @@
  "experts_note": "Player props: Action Network analysts up on their own record for that prop type (50+ picks), SportsLine analysts up on their NFL prop record (50+ picks, through 2026-wk10 + logged board picks to 2026-12-15); rushing yards Unders and tackles + assists Unders count from any analyst. Moneylines and team totals: analysts up on their own NFL game-line record (50+ picks). Spreads and totals: no analysts (no analyst list beat the vig in the Nov 27 2026 per-bet-type backtest). See experts.json \"bytype\".",
  "teaser_records": {
   "dog": {
-   "season": "37-8 (82.2%)",
+   "season": "37-9 (80.4%)",
    "since2021": "209-61 (77.4%)"
   },
   "fav": {
-   "season": "11-6 (64.7%)",
+   "season": "12-6 (66.7%)",
    "since2021": "81-35 (69.8%)"
   }
  },
- "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 37-8 (82.2%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 11-6 (64.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
+ "teaser_note": "Teaser check: 6-point legs. Underdogs +1.5 to +2.5 since 2021 209-61 (77.4%), this season 37-9 (80.4%); favorites -7.5 to -8.5 since 2021 81-35 (69.8%), this season 12-6 (66.7%). Break-even 73.9% a leg (2-team at -120). Spreads are nflverse's when your team grades last ran; check the current line before you bet.",
  "tiers": {
   "A": 0.535,
-  "B": 0.5529999999999999,
+  "B": 0.551,
   "C": 0.54,
   "D": 0.49700000000000005
  },

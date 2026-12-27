@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 3:20 PM ET",
+"updated": "Sun Dec 27, 3:30 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Houston Rockets",
 "start": "2026-12-27T20:30:00.000Z",
 "tip_et": "Sun Dec 27, 3:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Fred VanVleet",
@@ -16,8 +16,8 @@
 "stat": "Assists",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -30,14 +30,14 @@
 }
 ],
 "line": 5.5,
-"odds": -139.0,
-"book": "Caesars",
+"odds": -119.0,
+"book": "",
 "model": {
 "proj": 5.4,
 "min": 28.2,
 "p": 0.572,
 "push": 0.0,
-"ev": -0.016
+"ev": 0.054
 }
 }
 ],
@@ -256,7 +256,40 @@
 "start": "2026-12-27T23:00:00.000Z",
 "tip_et": "Sun Dec 27, 6:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jaxson Hayes",
+"team": "Utah Jazz",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "640-598-27",
+"units": 82.2,
+"line": 14.5,
+"odds": -103.0,
+"posted": "3:19 PM"
+}
+],
+"line": 14.5,
+"odds": -108.0,
+"book": "FanDuel",
+"model": {
+"proj": 17.4,
+"min": 23.8,
+"p": 0.616,
+"push": 0.0,
+"ev": 0.186
+},
+"logged": "Dec 27 3:30 PM",
+"src": "Action Network"
+}
+],
 "other_picks": 6
 },
 {

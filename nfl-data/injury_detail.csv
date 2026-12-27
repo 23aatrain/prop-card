@@ -1,17 +1,4 @@
 team,player,grp,madden,madden_source,status,snap_share,chance_to_play,already_in_results,points
-BAL,Nate Wiggins,CB,84,current,out,0.86,0.0,0.75,-0.46
-BAL,Trey Hendrickson,LB,87,current,roster_out,0.66,0.0,0.4,-0.28
-BAL,Rashod Bateman,WR,77,current,roster_out,0.78,0.0,0.64,-0.27
-BAL,Mike Green,LB,78,current,roster_out,0.63,0.0,0.58,-0.26
-BAL,Kyle Hamilton,S,91,current,qL,0.98,0.75,0.94,-0.17
-BAL,Jaylinn Hawkins,S,77,current,out,0.74,0.0,0.39,-0.16
-BAL,Marlon Humphrey,CB,83,current,qL,0.69,0.75,0.7,-0.11
-BAL,Nnamdi Madubuike,DL,91,current,noneL,0.66,0.93,0.48,0.1
-BAL,T.J. Tampa,CB,73,current,noneL,0.67,0.93,0.3,0.1
-BAL,Olaivavega Ioane,OL,78,current,listedL,0.88,0.97,0.61,0.11
-BAL,Cam Jurgens,OL,75,current,noneL,1.0,0.93,0.63,0.11
-CLE,Carson Schwesinger,LB,86,current,roster_out,0.93,0.0,0.77,-0.52
-CLE,Tyson Campbell,CB,80,current,out,0.89,0.0,0.85,-0.43
 DAL,DaRon Bland,CB,76,current,roster_out,0.76,0.0,0.55,-0.21
 DAL,Jake Ferguson,TE,77,current,roster_out,0.57,0.0,0.32,-0.13
 DAL,Tyler Smith,OL,89,current,noneL,1.0,0.93,0.8,0.1

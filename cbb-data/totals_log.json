@@ -17,7 +17,7 @@
 "clv_n": 21,
 "clv_avg": 0.36,
 "clv_beat": 11,
-"open": 1
+"open": 2
 },
 "bets": [
 {
@@ -817,6 +817,32 @@
 "units_won": -1.05
 },
 {
+"key": "2026-12-28|Charleston Southern|Old Dominion",
+"date": "2026-12-28",
+"start": "2026-12-28T22:00:00.000Z",
+"away": "Charleston Southern",
+"home": "Old Dominion",
+"neutral": false,
+"side": "Over",
+"line": 144.5,
+"odds": -110,
+"book": "FanDuel",
+"open_total": 144.5,
+"model_total": 147.6,
+"edge": 3.1,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2026-12-28T09:29:52.691308+00:00",
+"an_id": 298531,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
 "key": "2026-12-28|Stetson|Central Arkansas",
 "date": "2026-12-28",
 "start": "2026-12-29T00:30:00.000Z",
@@ -847,5 +873,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-27T22:20:54.710521+00:00"
+"updated": "2026-12-28T17:31:22.400730+00:00"
 }

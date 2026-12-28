@@ -181,7 +181,13 @@
    "bk": "Novig",
    "upd": "2026-12-27T20:35:33+00:00",
    "dk_open": 6.5,
-   "dk_open_odds": -135.0
+   "dk_open_odds": -135.0,
+   "score": "4-3",
+   "final": 7,
+   "res": "L",
+   "pl": -0.826,
+   "dk_close": 6.5,
+   "dk_close_odds": -135.0
   },
   {
    "gid": "2026020615",
@@ -196,7 +202,13 @@
    "bk": "Novig",
    "upd": "2026-12-27T20:35:33+00:00",
    "dk_open": 5.5,
-   "dk_open_odds": 105.0
+   "dk_open_odds": 105.0,
+   "score": "2-3",
+   "final": 5,
+   "res": "W",
+   "pl": 1.0,
+   "dk_close": 5.5,
+   "dk_close_odds": -130.0
   },
   {
    "gid": "2026020616",
@@ -211,7 +223,13 @@
    "bk": "BetMGM",
    "upd": "2026-12-27T20:35:33+00:00",
    "dk_open": 6.5,
-   "dk_open_odds": -102.0
+   "dk_open_odds": -102.0,
+   "score": "4-1",
+   "final": 5,
+   "res": "W",
+   "pl": 1.0,
+   "dk_close": 6.5,
+   "dk_close_odds": 105.0
   },
   {
    "gid": "2026020617",
@@ -226,7 +244,13 @@
    "bk": "BetMGM",
    "upd": "2026-12-27T20:35:33+00:00",
    "dk_open": 5.5,
-   "dk_open_odds": 110.0
+   "dk_open_odds": 110.0,
+   "score": "1-2",
+   "final": 3,
+   "res": "W",
+   "pl": 1.0,
+   "dk_close": 5.5,
+   "dk_close_odds": -105.0
   },
   {
    "gid": "2026020628",
@@ -237,12 +261,12 @@
    "u": 1.0,
    "logged": "2026-12-27T09:50:28+00:00",
    "line": 5.5,
-   "odds": 101.0,
-   "bk": "Kalshi",
-   "upd": "2026-12-28T00:02:39+00:00",
+   "odds": 107.0,
+   "bk": "Novig",
+   "upd": "2026-12-28T10:12:52+00:00",
    "dk_open": null,
    "dk_open_odds": null
   }
  ],
- "updated": "Sun Dec 27, 7:02 PM ET"
+ "updated": "Mon Dec 28, 5:12 AM ET"
 }

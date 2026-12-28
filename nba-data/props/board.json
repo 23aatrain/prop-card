@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 5:15 PM ET",
+"updated": "Mon Dec 28, 5:26 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -193,7 +193,7 @@
 }
 }
 ],
-"other_picks": 6
+"other_picks": 7
 },
 {
 "game": "Cleveland Cavaliers @ Boston Celtics",
@@ -287,14 +287,14 @@
 }
 ],
 "line": 2.5,
-"odds": 145.0,
-"book": "BetMGM",
+"odds": 135.0,
+"book": "theScore Bet",
 "model": {
 "proj": 2.5,
 "min": 23.5,
 "p": 0.439,
 "push": 0.0,
-"ev": 0.075
+"ev": 0.031
 }
 },
 {
@@ -347,14 +347,14 @@
 }
 ],
 "line": 18.5,
-"odds": -106.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 18.5,
 "min": 31.2,
 "p": 0.456,
 "push": 0.0,
-"ev": -0.113
+"ev": -0.121
 }
 }
 ],
@@ -485,7 +485,7 @@
 ],
 "line": 6.5,
 "odds": -125.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 7.4,
 "min": 33.4,
@@ -514,14 +514,14 @@
 }
 ],
 "line": 17.5,
-"odds": -115.0,
-"book": "theScore Bet",
+"odds": -113.0,
+"book": "FanDuel",
 "model": {
 "proj": 17.9,
 "min": 34.5,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.109
+"ev": -0.102
 }
 },
 {
@@ -544,14 +544,14 @@
 }
 ],
 "line": 5.5,
-"odds": 126.0,
-"book": "FanDuel",
+"odds": 125.0,
+"book": "BetMGM",
 "model": {
 "proj": 4.9,
 "min": 33.4,
 "p": 0.338,
 "push": 0.0,
-"ev": -0.237
+"ev": -0.24
 }
 },
 {
@@ -585,7 +585,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Minnesota Timberwolves @ Denver Nuggets",
@@ -601,8 +601,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "paper",
+"why": "",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -614,16 +614,18 @@
 "posted": "3:31 PM"
 }
 ],
-"line": 11.5,
-"odds": -105.0,
-"book": "Fanatics",
+"line": 10.5,
+"odds": -120.0,
+"book": "BetMGM",
 "model": {
 "proj": 12.8,
 "min": 21.3,
-"p": 0.541,
+"p": 0.605,
 "push": 0.0,
-"ev": 0.057
-}
+"ev": 0.109
+},
+"logged": "Dec 28 5:26 PM",
+"src": "Action Network"
 },
 {
 "player": "Rudy Gobert",
@@ -646,7 +648,7 @@
 ],
 "line": 10.5,
 "odds": -135.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 11.4,
 "min": 34.2,

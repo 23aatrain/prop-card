@@ -3,15 +3,6 @@
   "unconfirmed": [
     {
       "team": "Louisiana Tech",
-      "player": "Blake Baker",
-      "pos": "QB",
-      "reason": "plans to enter transfer portal",
-      "source": "https://www.espn.com/college-football/story/_/id/50762202/louisiana-tech-qb-blake-baker-entering-transfer-portal",
-      "first_seen": "2026-12-12T19:01:00Z",
-      "note": "starting QB; agent said Dec 12 he plans to enter the portal. No report found saying he will miss the First Responder Bowl (Jan 2, before the portal window opens)"
-    },
-    {
-      "team": "Louisiana Tech",
       "player": "Roy Brackins",
       "pos": "C",
       "reason": "transfer portal reported",
@@ -86,15 +77,6 @@
       "team": "Louisiana Tech",
       "player": "Janard Lockhardt",
       "pos": "CB",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
-      "team": "Louisiana Tech",
-      "player": "Trey Kukuk",
-      "pos": "QB",
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
@@ -1567,7 +1549,7 @@
       "reason": "transfer portal",
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-01T22:15:00Z",
-      "note": "portal plan first reported Dec 1 (https://heavy.com/sports/college-football/memphis-tigers-qb-marcus-stokes-transfer-decision/); no report yet that he will miss the bowl"
+      "note": "portal plan first reported Dec 1 (https://heavy.com/sports/college-football/memphis-tigers-qb-marcus-stokes-transfer-decision/); Memphis release Dec 28 (https://gotigersgo.com/news/2026/12/28/football-memphis-travels-to-dallas-for-servpro-first-responder-bowl-against-louisiana-tech): Air Noland will make his first collegiate start in the First Responder Bowl"
     },
     {
       "team": "Miami (OH)",
@@ -4428,6 +4410,22 @@
       "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
       "first_seen": "2026-12-26T22:37:00Z",
       "note": "starting DL, set to enter the portal; not expected to play in the Alamo Bowl (San Antonio Express-News, Dec 26)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Blake Baker",
+      "reason": "transfer portal",
+      "source": "https://www.vegasodds.com/ncaaf/picks/first-responder-bowl/",
+      "first_seen": "2026-12-12T19:01:00Z",
+      "note": "starting QB; portal plan first reported Dec 12 (ESPN); VegasOdds (Dec 21) and The Game Haus (Dec 18, upd. Dec 23) say Baker and Kukuk are in the portal and aren't expected to play the First Responder Bowl; Jackson Bradley expected to start"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Trey Kukuk",
+      "reason": "transfer portal",
+      "source": "https://www.vegasodds.com/ncaaf/picks/first-responder-bowl/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "backup QB; portal plan first reported Dec 12 (ESPN); VegasOdds (Dec 21) and The Game Haus (Dec 18, upd. Dec 23) say Baker and Kukuk are in the portal and aren't expected to play the First Responder Bowl; Jackson Bradley expected to start"
     }
   ]
 }

@@ -236,15 +236,6 @@
       "note": "Beamer said Dec 15 he will enter the portal; no word on the Birmingham Bowl. Played one game this season"
     },
     {
-      "team": "Houston",
-      "player": "Conner Weigman",
-      "pos": "QB",
-      "reason": "shoulder injury",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-21T12:00:00Z",
-      "note": "missed Houston's last two regular-season games (old news); Willie Fritz says he wants to play in the Alamo Bowl if healthy; status open"
-    },
-    {
       "team": "North Carolina",
       "player": "Melkart Abou Jaoude",
       "pos": "EDGE",
@@ -944,7 +935,7 @@
       "reason": "injury",
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-12-18T12:00:00Z",
-      "note": "questionable on SBR tracker; missed regular-season finale (old injury)"
+      "note": "questionable on SBR tracker; missed regular-season finale (old injury); KOOGA Dec 27 removed him, citing Oregon On SI Dec 26 (he said he's feeling great, appears set to play) - not yet confirmed"
     },
     {
       "team": "Duke",
@@ -1152,6 +1143,69 @@
       "source": "https://cfbrosterwatch.com/opt-outs",
       "first_seen": "2026-12-24T12:00:00Z",
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-24; no word on the bowl; offensive lineman, starter status unknown (not a stats regular)"
+    },
+    {
+      "team": "Duke",
+      "player": "Landan Callahan",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "Roster Watch: entered the portal Dec 23; no word on the Holiday Bowl"
+    },
+    {
+      "team": "Arizona",
+      "player": "Wesley Yarbrough",
+      "pos": "RB",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Arizona",
+      "player": "Matai Tagoa'i",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Arizona",
+      "player": "Victory Johnson",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-09T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Arizona",
+      "player": "Kason Brown",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Arizona",
+      "player": "Coleman Patmon",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Arizona",
+      "player": "Swayde Griffin",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
     }
   ],
   "absences": [
@@ -4075,6 +4129,47 @@
       "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
       "first_seen": "2026-12-24T12:00:00Z",
       "note": "LB; portal entry Dec 24 (CFB Roster Watch); Top Tier tracker Dec 26: transferring and not with the team for the Birmingham Bowl; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "Jadan Baugh",
+      "reason": "draft opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/four-florida-football-players-miss-223530185.html",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "starting RB; Sumrall Dec 27: out for the ReliaQuest Bowl, expected to declare (first reported by WCJB's Olivia Eisenhauer on X Dec 27, no time; Gainesville Sun 22:35 UTC)"
+    },
+    {
+      "team": "Florida",
+      "player": "Bailey Stockton",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/four-florida-football-players-miss-223530185.html",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "WR; played all 12 games through ailments; Sumrall Dec 27: having surgery, out for the bowl (no earlier injury report found)"
+    },
+    {
+      "team": "Florida",
+      "player": "Evan Chieca",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/four-florida-football-players-miss-223530185.html",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "TE; surgery, out per Sumrall Dec 27; had missed the Oklahoma and Kentucky games"
+    },
+    {
+      "team": "Florida",
+      "player": "Jaden Robinson",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/four-florida-football-players-miss-223530185.html",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "ILB; surgery, out per Sumrall Dec 27; missed Florida's last game"
+    },
+    {
+      "team": "Houston",
+      "player": "Conner Weigman",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/weigman-alamo-bowl-henderson-start-075828873.html",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "out_since": "2026-11-13",
+      "note": "starting QB; throwing-shoulder injury Nov 13 vs Colorado, missed the last two regular-season games (old news, approximate first_seen); OC Shawn Bell confirmed Dec 27 he won't play the Alamo Bowl, Keisean Henderson starts"
     }
   ]
 }

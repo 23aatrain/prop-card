@@ -11,6 +11,7 @@ sys.path.insert(0, __import__('os').path.dirname(__file__))
 import numpy as np, pandas as pd
 import nba_model as M
 import nba_inj as NI
+txt = lambda v: '' if v is None or v != v else str(v)   # missing text comes through as NaN
 
 TB, TB0, SCH, PB, OUT = sys.argv[1:6]
 INJ = sys.argv[6] if len(sys.argv) > 6 else None   # nba-data/injuries/latest.json (tools/nba_injuries.py)
@@ -274,8 +275,8 @@ def rotation(t):
         if not set(x.game_id) & recent_ids and tg[tg.athlete_id == aid].game_id.isin(recent_ids).sum() == 0: continue
         last = tg[(tg.athlete_id == aid)].sort_values('dt').iloc[-1]
         n = len(x)
-        rows.append(dict(id=str(aid), n=x.athlete_display_name.iloc[-1], pos=x.athlete_position_abbreviation.iloc[-1] or '', j=str(x.athlete_jersey.iloc[-1] or ''),
-                         hs=x.athlete_headshot_href.iloc[-1] or '', gp=n, gs=int(x.starter.fillna(False).astype(bool).sum()),
+        rows.append(dict(id=str(aid), n=x.athlete_display_name.iloc[-1], pos=txt(x.athlete_position_abbreviation.iloc[-1]), j=txt(x.athlete_jersey.iloc[-1]),
+                         hs=txt(x.athlete_headshot_href.iloc[-1]), gp=n, gs=int(x.starter.fillna(False).astype(bool).sum()),
                          l5s=int(x.sort_values('dt').tail(5).starter.fillna(False).astype(bool).sum()),   # starts in his own last 5 games (injured starters stay starters)
                          mpg=round(x.minutes.mean(), 1), ppg=round(x.points.mean(), 1), rpg=round(x.rebounds.mean(), 1), apg=round(x.assists.mean(), 1),
                          spg=round(x.steals.mean(), 1), bpg=round(x.blocks.mean(), 1),
@@ -339,5 +340,9 @@ for t in TEAMS:
     prof[t] = dict(miss=dict(s=round(float(MISS[t][0]), 3), who=MISS[t][1][:6]) if t in MISS else None, stats=stats, res=res, next=nxt, rot=rotation(t), inj=injl,
                    sos=[None if sos_p is None else round(float(sos_p), 1), None if sos_rest is None else round(float(sos_rest), 1)],
                    vs_model=[sum(1 for r in ats if r['mg'] + 0 > r['ml']), sum(1 for r in ats if r['mg'] < r['ml'])])
-json.dump(dict(updated=meta['updated'], prof=prof), open(f'{OUT}/profiles.json', 'w'), separators=(',', ':'))
+def clean(o):   # NaN isn't valid JSON: one player without a headshot blanked the NBA player grades page (Dec 28 2026)
+    if isinstance(o, dict): return {k: clean(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)): return [clean(v) for v in o]
+    return None if isinstance(o, float) and not math.isfinite(o) else o
+json.dump(dict(updated=meta['updated'], prof=clean(prof)), open(f'{OUT}/profiles.json', 'w'), allow_nan=False, separators=(',', ':'))
 print(f"NBA grades: {len(teams_out)} teams, {len(games)} upcoming games, home court {meta['hca']} pts, top {teams_out[0]['t']} {teams_out[0]['g']} -> {OUT}")

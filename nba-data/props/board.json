@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 4:55 PM ET",
+"updated": "Mon Dec 28, 5:05 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -130,6 +130,36 @@
 "p": 0.512,
 "push": 0.0,
 "ev": -0.043
+}
+},
+{
+"player": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 19.5,
+"odds": -120.0,
+"posted": "4:11 PM"
+}
+],
+"line": 19.5,
+"odds": -120.0,
+"book": "BetMGM",
+"model": {
+"proj": 17.2,
+"min": 31.1,
+"p": 0.347,
+"push": 0.0,
+"ev": -0.364
 }
 },
 {
@@ -435,6 +465,36 @@
 "src": "Action Network"
 },
 {
+"player": "Yaxel Lendeborg",
+"team": "Golden State Warriors",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 6.5,
+"odds": -135.0,
+"posted": "4:12 PM"
+}
+],
+"line": 6.5,
+"odds": -122.0,
+"book": "FanDuel",
+"model": {
+"proj": 7.4,
+"min": 33.4,
+"p": 0.573,
+"push": 0.0,
+"ev": 0.042
+}
+},
+{
 "player": "Brandin Podziemski",
 "team": "Golden State Warriors",
 "stat": "Points",
@@ -454,14 +514,14 @@
 }
 ],
 "line": 17.5,
-"odds": -118.0,
-"book": "FanDuel",
+"odds": -115.0,
+"book": "theScore Bet",
 "model": {
 "proj": 17.9,
 "min": 34.5,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.12
+"ev": -0.109
 }
 },
 {
@@ -484,14 +544,14 @@
 }
 ],
 "line": 5.5,
-"odds": 125.0,
-"book": "BetMGM",
+"odds": 126.0,
+"book": "FanDuel",
 "model": {
 "proj": 4.9,
 "min": 33.4,
 "p": 0.338,
 "push": 0.0,
-"ev": -0.24
+"ev": -0.237
 }
 },
 {
@@ -555,14 +615,44 @@
 }
 ],
 "line": 11.5,
-"odds": 100.0,
+"odds": -105.0,
 "book": "Fanatics",
 "model": {
 "proj": 12.8,
 "min": 21.3,
 "p": 0.541,
 "push": 0.0,
-"ev": 0.083
+"ev": 0.057
+}
+},
+{
+"player": "Rudy Gobert",
+"team": "Minnesota Timberwolves",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 10.5,
+"odds": -135.0,
+"posted": "4:04 PM"
+}
+],
+"line": 10.5,
+"odds": -135.0,
+"book": "BetMGM",
+"model": {
+"proj": 11.4,
+"min": 34.2,
+"p": 0.54,
+"push": 0.0,
+"ev": -0.06
 }
 },
 {
@@ -584,15 +674,15 @@
 "posted": "10:30 AM"
 }
 ],
-"line": 19.5,
-"odds": -132.0,
+"line": 20.5,
+"odds": -100.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.3,
 "min": 33.0,
-"p": 0.307,
+"p": 0.249,
 "push": 0.0,
-"ev": -0.46
+"ev": -0.502
 }
 },
 {

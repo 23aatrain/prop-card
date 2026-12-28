@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 5:26 PM ET",
+"updated": "Mon Dec 28, 5:36 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -268,6 +268,36 @@
 "src": "Action Network"
 },
 {
+"player": "Paul George",
+"team": "Boston Celtics",
+"stat": "Pts+Reb",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1493-1396-63",
+"units": 112.0,
+"line": 23.5,
+"odds": -110.0,
+"posted": "5:25 PM"
+}
+],
+"line": 23.5,
+"odds": -110.0,
+"book": "BetMGM",
+"model": {
+"proj": 23.1,
+"min": 31.2,
+"p": 0.554,
+"push": 0.0,
+"ev": 0.058
+}
+},
+{
 "player": "Neemias Queta",
 "team": "Boston Celtics",
 "stat": "Assists",
@@ -484,14 +514,14 @@
 }
 ],
 "line": 6.5,
-"odds": -125.0,
-"book": "FanDuel",
+"odds": -120.0,
+"book": "theScore Bet",
 "model": {
 "proj": 7.4,
 "min": 33.4,
 "p": 0.573,
 "push": 0.0,
-"ev": 0.031
+"ev": 0.05
 }
 },
 {
@@ -544,14 +574,14 @@
 }
 ],
 "line": 5.5,
-"odds": 125.0,
-"book": "BetMGM",
+"odds": 126.0,
+"book": "FanDuel",
 "model": {
 "proj": 4.9,
 "min": 33.4,
 "p": 0.338,
 "push": 0.0,
-"ev": -0.24
+"ev": -0.237
 }
 },
 {
@@ -596,14 +626,55 @@
 "started": false,
 "props": [
 {
-"player": "Julian Strawther",
+"player": "Nikola Jokic",
 "team": "Denver Nuggets",
-"stat": "Points",
-"side": "Over",
+"stat": "Reb+Ast",
+"side": "Under",
 "n_experts": 1,
 "status": "paper",
 "why": "",
 "experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1493-1396-63",
+"units": 112.0,
+"line": 20.5,
+"odds": -119.0,
+"posted": "5:25 PM"
+}
+],
+"line": 19.5,
+"odds": -100.0,
+"book": "FanDuel",
+"model": {
+"proj": 17.3,
+"min": 33.0,
+"p": 0.693,
+"push": 0.0,
+"ev": 0.386
+},
+"logged": "Dec 28 5:36 PM",
+"src": "Action Network"
+},
+{
+"player": "Julian Strawther",
+"team": "Denver Nuggets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1493-1396-63",
+"units": 112.0,
+"line": 10.5,
+"odds": -120.0,
+"posted": "5:25 PM"
+},
 {
 "name": "RoyalsProps",
 "src": "Action Network",
@@ -676,15 +747,15 @@
 "posted": "10:30 AM"
 }
 ],
-"line": 20.5,
-"odds": -100.0,
+"line": 19.5,
+"odds": -132.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.3,
 "min": 33.0,
-"p": 0.249,
+"p": 0.307,
 "push": 0.0,
-"ev": -0.502
+"ev": -0.46
 }
 },
 {

@@ -1260,6 +1260,78 @@
       "source": "https://heavy.com/sports/college-football/oregon-ducks/oregon-suddenly-loses-another-wr-to-transfer-portal-ahead-of-alamo-bowl/",
       "first_seen": "2026-12-28T12:00:00Z",
       "note": "portal plan reported Dec 28 (Heavy 15:17 UTC citing an earlier post; time unknown, so 12:00 UTC used); no word on the Alamo Bowl; not a regular"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Isaac Terrell",
+      "pos": "DE",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-sizable-hole-fill-191822640.html",
+      "first_seen": "2026-12-14T12:00:00Z",
+      "note": "announced Dec 14 he will enter the portal (Des Moines Register tracker); no word on the Liberty Bowl"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Zaimir Hawk",
+      "pos": "DT",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-football-transfer-tracker-170759046.html",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "announced intent to transfer Dec 11 (Des Moines Register tracker); no word on the Liberty Bowl"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Braden Smith",
+      "pos": "C",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-football-transfer-tracker-170759046.html",
+      "first_seen": "2026-12-09T12:00:00Z",
+      "note": "OL (center), starter status unknown; announced intent to transfer Dec 9; no word on the Liberty Bowl"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jeremiah Newcombe",
+      "pos": "DB",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable' for the Citrus Bowl; not confirmed; first portal report date unknown (SBR tracker Dec 16)"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Trent Wilson",
+      "pos": "DT",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Xavier Robinson",
+      "pos": "RB",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Connor Howes",
+      "pos": "RT",
+      "reason": "transfer portal",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "note": "OL (right tackle), starter status unknown; SBR tracker lists portal, KOOGA (Dec 27) says left the team; no dated report found"
+    },
+    {
+      "team": "Oregon",
+      "player": "Tony Cumberland",
+      "pos": "DT",
+      "reason": "injury",
+      "source": "https://www.si.com/college/oregon/football/oregon-ducks-coach-updates-injury-status-defensive-lineman-tony-cumberland-car-crash",
+      "first_seen": "2026-04-04T21:30:00Z",
+      "note": "KOOGA (Dec 27) lists out (injury); only dated report is April 2026 car accident (old news); not a regular"
     }
   ],
   "absences": [

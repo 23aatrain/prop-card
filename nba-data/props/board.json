@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 8:57 PM ET",
+"updated": "Sun Dec 27, 9:28 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -691,7 +691,7 @@
 "home": "Los Angeles Lakers",
 "start": "2026-12-28T02:00:00.000Z",
 "tip_et": "Sun Dec 27, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Cedric Coward",
@@ -699,8 +699,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -713,14 +713,14 @@
 }
 ],
 "line": 25.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -126.0,
+"book": "",
 "model": {
 "proj": 26.2,
 "min": 29.1,
 "p": 0.496,
 "push": 0.0,
-"ev": -0.073
+"ev": -0.111
 }
 },
 {
@@ -729,8 +729,8 @@
 "stat": "Blocks",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -743,14 +743,14 @@
 }
 ],
 "line": 2.5,
-"odds": 128.0,
-"book": "FanDuel",
+"odds": 145.0,
+"book": "",
 "model": {
 "proj": 2.4,
 "min": 30.3,
 "p": 0.274,
 "push": 0.0,
-"ev": -0.376
+"ev": -0.329
 }
 }
 ],
@@ -762,7 +762,7 @@
 "home": "LA Clippers",
 "start": "2026-12-28T02:00:00.000Z",
 "tip_et": "Sun Dec 27, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Baba Miller",
@@ -770,8 +770,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -784,14 +784,14 @@
 }
 ],
 "line": 5.5,
-"odds": -140.0,
-"book": "Fanatics",
+"odds": -124.0,
+"book": "",
 "model": {
 "proj": 5.2,
 "min": 22.0,
 "p": 0.412,
 "push": 0.0,
-"ev": -0.295
+"ev": -0.257
 }
 }
 ],

@@ -4143,14 +4143,6 @@
       "note": "RB, 138 snaps; Yahoo bowl news tracker Dec 14 lists him under Louisiana Tech opt-outs for the First Responder Bowl (no earlier report found)"
     },
     {
-      "team": "SMU",
-      "player": "Theo Melin Öhrström",
-      "reason": "draft opt-out",
-      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
-      "first_seen": "2026-12-21T13:00:00Z",
-      "note": "TE; Lashlee confirmed he skips the Sun Bowl for Senior Bowl/NFL draft prep (Roundtable Dec 21, earliest dated report found; also on SBD tracker)"
-    },
-    {
       "team": "Duke",
       "player": "Walker Eget",
       "reason": "injury (finger surgery)",
@@ -4321,6 +4313,33 @@
       "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "interior offensive lineman, starter status unknown (not a stats regular); portal entry Dec 21; not on the bowl roster released Dec 23"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Jaquez White",
+      "reason": "suspension (first half only)",
+      "source": "https://www.foxcarolina.com/2026/12/04/acc-suspends-football-players-clemson-virginia-virginia-tech-half-each-fighting/",
+      "first_seen": "2026-12-04T01:51:00Z",
+      "out_since": "2026-12-03",
+      "note": "CB; ACC suspended him for the FIRST HALF of his next game (the bowl) for fighting in the Nov 28 game (AP, Dec 3 ET); expected to play the second half"
+    },
+    {
+      "team": "Clemson",
+      "player": "London Merritt",
+      "reason": "suspension (first half only)",
+      "source": "https://www.foxcarolina.com/2026/12/04/acc-suspends-football-players-clemson-virginia-virginia-tech-half-each-fighting/",
+      "first_seen": "2026-12-04T01:51:00Z",
+      "out_since": "2026-12-03",
+      "note": "DE; ACC suspended him for the FIRST HALF of his next game (the bowl) for fighting in the Nov 28 game (AP, Dec 3 ET); expected to play the second half"
+    },
+    {
+      "team": "Clemson",
+      "player": "Kourtney Kelly",
+      "reason": "suspension (first half only)",
+      "source": "https://www.foxcarolina.com/2026/12/04/acc-suspends-football-players-clemson-virginia-virginia-tech-half-each-fighting/",
+      "first_seen": "2026-12-04T01:51:00Z",
+      "out_since": "2026-12-03",
+      "note": "DT; ACC suspended him for the FIRST HALF of his next game (the bowl) for fighting in the Nov 28 game (AP, Dec 3 ET); expected to play the second half"
     }
   ]
 }

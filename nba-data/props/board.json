@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 8:36 AM ET",
+"updated": "Mon Dec 28, 9:07 AM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -19,7 +19,40 @@
 "start": "2026-12-29T01:00:00.000Z",
 "tip_et": "Mon Dec 28, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jarrett Allen",
+"team": "Cleveland Cavaliers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "644-599-28",
+"units": 84.8,
+"line": 10.5,
+"odds": -105.0,
+"posted": "9:00 AM"
+}
+],
+"line": 10.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 12.8,
+"min": 29.2,
+"p": 0.604,
+"push": 0.0,
+"ev": 0.18
+},
+"logged": "Dec 28 9:07 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 1
 },
 {
@@ -50,14 +83,44 @@
 }
 ],
 "line": 5.5,
-"odds": 120.0,
+"odds": 114.0,
 "book": "FanDuel",
 "model": {
 "proj": 4.9,
 "min": 33.4,
 "p": 0.338,
 "push": 0.0,
-"ev": -0.257
+"ev": -0.278
+}
+},
+{
+"player": "Charles Bassey",
+"team": "Golden State Warriors",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "644-599-28",
+"units": 84.8,
+"line": 11.5,
+"odds": 285.0,
+"posted": "9:03 AM"
+}
+],
+"line": 11.5,
+"odds": 285.0,
+"book": "",
+"model": {
+"proj": 5.5,
+"min": 15.6,
+"p": 0.033,
+"push": 0.0,
+"ev": -0.874
 }
 }
 ],

@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 7:36 AM ET",
+"updated": "Mon Dec 28, 8:06 AM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -54,10 +54,10 @@
 "book": "FanDuel",
 "model": {
 "proj": 4.9,
-"min": 32.8,
-"p": 0.337,
+"min": 33.4,
+"p": 0.338,
 "push": 0.0,
-"ev": -0.265
+"ev": -0.264
 }
 }
 ],

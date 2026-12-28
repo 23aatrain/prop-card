@@ -1,39 +1,39 @@
 {
-"updated": "Mon Dec 28, 7:36 AM ET",
+"updated": "Mon Dec 28, 8:06 AM ET",
 "record": {
-"w": 1,
-"l": 6,
+"w": 5,
+"l": 10,
 "p": 0,
-"units": -5.63,
-"roi": -73.3,
-"n": 7
+"units": -5.86,
+"roi": -35.8,
+"n": 15
 },
 "by_month": {
 "2026-12": {
-"w": 1,
-"l": 6,
+"w": 5,
+"l": 10,
 "p": 0,
-"units": -5.63,
-"roi": -73.3,
-"n": 7
+"units": -5.86,
+"roi": -35.8,
+"n": 15
 }
 },
 "by_stat": {
 "Assists": {
-"w": 1,
-"l": 1,
+"w": 2,
+"l": 2,
 "p": 0,
-"units": -0.1,
-"roi": -4.7,
-"n": 2
+"units": -0.25,
+"roi": -5.9,
+"n": 4
 },
 "Points": {
-"w": 0,
-"l": 1,
+"w": 2,
+"l": 2,
 "p": 0,
-"units": -1.09,
-"roi": -100.0,
-"n": 1
+"units": -0.14,
+"roi": -3.2,
+"n": 4
 },
 "Pts+Ast": {
 "w": 0,
@@ -43,13 +43,29 @@
 "roi": -100.0,
 "n": 2
 },
-"Rebounds": {
+"Pts+Reb": {
+"w": 0,
+"l": 1,
+"p": 0,
+"units": -1.08,
+"roi": -100.0,
+"n": 1
+},
+"Reb+Ast": {
 "w": 0,
 "l": 1,
 "p": 0,
 "units": -0.95,
 "roi": -99.8,
 "n": 1
+},
+"Rebounds": {
+"w": 1,
+"l": 1,
+"p": 0,
+"units": 0.05,
+"roi": 2.2,
+"n": 2
 },
 "Threes": {
 "w": 0,
@@ -62,20 +78,20 @@
 },
 "by_src": {
 "Action Network": {
-"w": 1,
-"l": 5,
+"w": 5,
+"l": 8,
 "p": 0,
-"units": -4.18,
-"roi": -67.1,
-"n": 6
+"units": -3.46,
+"roi": -24.7,
+"n": 13
 },
 "SportsLine": {
 "w": 0,
-"l": 1,
+"l": 2,
 "p": 0,
-"units": -1.45,
-"roi": -100.0,
-"n": 1
+"units": -2.4,
+"roi": -99.9,
+"n": 2
 }
 },
 "v1": {
@@ -89,7 +105,7 @@
 },
 "sportsline": "connected, nothing pulled yet",
 "sl_today": 0,
-"open": 8,
+"open": 0,
 "voids": 1,
 "analysts": [
 {

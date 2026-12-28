@@ -1235,12 +1235,103 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-30|Toledo|Michigan",
+   "date": "2026-12-30",
+   "start": "2026-12-30T12:00:00-05:00",
+   "away": "Toledo",
+   "home": "Michigan",
+   "miss_val": 0.397,
+   "away_out": [],
+   "home_out": [
+    "J.P. Estrella",
+    "Moustapha Thiam"
+   ],
+   "model_total": 163.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-30|USC|Purdue",
+   "date": "2026-12-30",
+   "start": "2026-12-30T18:00:00-05:00",
+   "away": "USC",
+   "home": "Purdue",
+   "miss_val": 0.443,
+   "away_out": [
+    "Rodney Rice",
+    "Alijah Arenas"
+   ],
+   "home_out": [
+    "Luke Ertel"
+   ],
+   "model_total": 148.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-30|The Citadel|UNC Greensboro",
+   "date": "2026-12-30",
+   "start": "2026-12-30T19:00:00-05:00",
+   "away": "The Citadel",
+   "home": "UNC Greensboro",
+   "miss_val": 0.34,
+   "away_out": [
+    "Keynan Davis"
+   ],
+   "home_out": [
+    "Braxton Stacker",
+    "Zavier Fitch"
+   ],
+   "model_total": 144.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-30|Duke|Georgia Tech",
+   "date": "2026-12-30",
+   "start": "2026-12-30T19:30:00-05:00",
+   "away": "Duke",
+   "home": "Georgia Tech",
+   "miss_val": 0.351,
+   "away_out": [
+    "Patrick Ngongba II"
+   ],
+   "home_out": [
+    "Colby Garland"
+   ],
+   "model_total": 153.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-30|VCU|St. Bonaventure",
+   "date": "2026-12-30",
+   "start": "2026-12-30T20:00:00-05:00",
+   "away": "VCU",
+   "home": "St. Bonaventure",
+   "miss_val": 0.333,
+   "away_out": [
+    "Brandon Jennings"
+   ],
+   "home_out": [
+    "Benjamin Bill"
+   ],
+   "model_total": 149.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 32,
   "l": 29,
   "p": 0,
-  "open": 6
+  "open": 11
  }
 }

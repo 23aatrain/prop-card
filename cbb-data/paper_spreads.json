@@ -464,6 +464,30 @@
 "cur_line": -25.5,
 "agree": 1,
 "result": ""
+},
+{
+"key": "2026-12-29|Illinois State|Evansville|v3",
+"rule": "v3",
+"day": "2026-12-28",
+"at": "2026-12-28T20:38:09.282231+00:00",
+"date": "2026-12-29",
+"start": "2026-12-30T01:00Z",
+"away": "Illinois State",
+"home": "Evansville",
+"neutral": false,
+"an_id": 301842,
+"an_side": "away",
+"side": "Illinois State",
+"line": -6.5,
+"odds": -102,
+"book": "FanDuel",
+"open_line": -6.5,
+"consensus": -6.5,
+"model_line": -7.5,
+"edge": 1.02,
+"cur_line": -4.7,
+"agree": 0,
+"result": ""
 }
 ],
 "records": {
@@ -485,7 +509,7 @@
 "close_w": 0,
 "close_l": 0,
 "clv_avg": null,
-"open": 1
+"open": 2
 },
 "v2": {
 "w": 1,
@@ -508,5 +532,5 @@
 "open": 0
 }
 },
-"updated": "2026-12-27T09:02:25.397285+00:00"
+"updated": "2026-12-28T22:28:40.131261+00:00"
 }

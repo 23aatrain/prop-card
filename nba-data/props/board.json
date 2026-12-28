@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 7:46 PM ET",
+"updated": "Sun Dec 27, 8:06 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -605,7 +605,7 @@
 "home": "Denver Nuggets",
 "start": "2026-12-28T01:00:00.000Z",
 "tip_et": "Sun Dec 27, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Nikola Jokic",
@@ -743,14 +743,14 @@
 }
 ],
 "line": 2.5,
-"odds": 124.0,
+"odds": 120.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.4,
 "min": 30.3,
 "p": 0.274,
 "push": 0.0,
-"ev": -0.387
+"ev": -0.398
 }
 }
 ],

@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 4:45 PM ET",
+"updated": "Mon Dec 28, 4:55 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -62,14 +62,14 @@
 }
 ],
 "line": 5.5,
-"odds": 124.0,
+"odds": 122.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 25.9,
 "p": 0.483,
 "push": 0.0,
-"ev": 0.082
+"ev": 0.072
 }
 },
 {
@@ -92,14 +92,14 @@
 }
 ],
 "line": 12.5,
-"odds": -114.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "theScore Bet",
 "model": {
 "proj": 14.1,
 "min": 24.3,
 "p": 0.558,
 "push": 0.0,
-"ev": 0.047
+"ev": 0.065
 }
 },
 {
@@ -287,14 +287,14 @@
 }
 ],
 "line": 23.5,
-"odds": -115.0,
+"odds": -110.0,
 "book": "theScore Bet",
 "model": {
 "proj": 23.6,
 "min": 33.2,
 "p": 0.472,
 "push": 0.0,
-"ev": -0.118
+"ev": -0.1
 }
 },
 {
@@ -400,6 +400,38 @@
 "ev": 0.144
 },
 "logged": "Dec 28 4:45 PM",
+"src": "Action Network"
+},
+{
+"player": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1579-1490-74",
+"units": 86.9,
+"line": 22.5,
+"odds": -108.0,
+"posted": "4:48 PM"
+}
+],
+"line": 22.5,
+"odds": -108.0,
+"book": "FanDuel",
+"model": {
+"proj": 21.7,
+"min": 34.5,
+"p": 0.572,
+"push": 0.0,
+"ev": 0.102
+},
+"logged": "Dec 28 4:55 PM",
 "src": "Action Network"
 },
 {

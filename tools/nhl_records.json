@@ -1,8 +1,8 @@
 {
-"through": "2026-12-21",
+"through": "2026-12-28",
 "league": "nhl",
 "min_picks": 50,
-"picks": 10530,
+"picks": 10586,
 "days_missed": 0,
 "rule": "Walk-forward: analysts up in units on 50+ graded NHL picks before the day of the pick. Shown on the Line Shop only for bet types where those picks made 3%+ (100+ picks).",
 "passed": false,
@@ -93,72 +93,72 @@
 "roi_all": 2.36
 },
 "2026-27|all": {
-"n_ok": 682,
-"roi_ok": -6.6,
-"n_all": 1243,
-"roi_all": -2.45
+"n_ok": 717,
+"roi_ok": -8.35,
+"n_all": 1299,
+"roi_all": -4.04
 },
 "2026-27|moneyline": {
-"n_ok": 390,
-"roi_ok": -8.21,
-"n_all": 705,
-"roi_all": -5.81
+"n_ok": 412,
+"roi_ok": -9.89,
+"n_all": 734,
+"roi_all": -7.32
 },
 "2026-27|spread": {
-"n_ok": 61,
-"roi_ok": -15.83,
-"n_all": 142,
-"roi_all": 5.28
+"n_ok": 65,
+"roi_ok": -21.01,
+"n_all": 150,
+"roi_all": -0.34
 },
 "2026-27|teamtotal": {
 "n_ok": 9,
 "roi_ok": -60.85,
-"n_all": 13,
-"roi_all": -57.8
+"n_all": 14,
+"roi_all": -60.82
 },
 "2026-27|total": {
-"n_ok": 222,
-"roi_ok": 0.97,
-"n_all": 383,
-"roi_all": 2.74
+"n_ok": 231,
+"roi_ok": 0.0,
+"n_all": 401,
+"roi_all": 2.54
 },
 "all|all": {
-"n_ok": 5932,
-"roi_ok": -0.7,
-"n_all": 10530,
-"roi_all": 0.46
+"n_ok": 5967,
+"roi_ok": -0.94,
+"n_all": 10586,
+"roi_all": 0.25
 },
 "all|moneyline": {
-"n_ok": 3574,
-"roi_ok": 0.42,
-"n_all": 6372,
-"roi_all": 1.27
+"n_ok": 3596,
+"roi_ok": 0.18,
+"n_all": 6401,
+"roi_all": 1.06
 },
 "all|spread": {
-"n_ok": 576,
-"roi_ok": 1.76,
-"n_all": 1140,
-"roi_all": 4.09
+"n_ok": 580,
+"roi_ok": 1.05,
+"n_all": 1148,
+"roi_all": 3.37
 },
 "all|teamtotal": {
 "n_ok": 57,
 "roi_ok": -11.0,
-"n_all": 88,
-"roi_all": -11.78
+"n_all": 89,
+"roi_all": -12.77
 },
 "all|total": {
-"n_ok": 1725,
-"roi_ok": -3.49,
-"n_all": 2930,
-"roi_all": -2.35
+"n_ok": 1734,
+"roi_ok": -3.6,
+"n_all": 2948,
+"roi_all": -2.34
 }
 },
 "an": {
 "Nick Martin": [
-922,
-956,
-28,
--7.43
+924,
+961,
+29,
+-10.66
 ],
 "Colby Marchio": [
 12,
@@ -191,10 +191,10 @@
 -1.62
 ],
 "Scott Rickenbach": [
-476,
-439,
+478,
+441,
 14,
--7.22
+-7.47
 ],
 "Steak Friend": [
 19,
@@ -215,10 +215,10 @@
 -1.74
 ],
 "The Degenerates": [
-435,
-408,
+439,
+413,
 19,
-15.7
+14.31
 ],
 "The Degenerate": [
 230,
@@ -239,10 +239,10 @@
 -6.54
 ],
 "Brian Bitler": [
-262,
-282,
+263,
+285,
 1,
-1.57
+-0.45
 ],
 "Cam Is Money": [
 35,
@@ -317,10 +317,10 @@
 2.72
 ],
 "Picks Office": [
-337,
+338,
 331,
 11,
-5.5
+6.33
 ],
 "💰🦡 Jake": [
 0,
@@ -371,10 +371,10 @@
 17.56
 ],
 "Austin Pendergrass": [
-172,
-117,
+173,
+125,
 0,
-6.32
+-1.11
 ],
 "JB Bets": [
 7,
@@ -406,11 +406,11 @@
 1,
 7.24
 ],
-"Wags Wins": [
+"Wags 🐳": [
+327,
 326,
-323,
-10,
-23.65
+11,
+21.71
 ],
 "Matt Moore": [
 1,
@@ -455,10 +455,10 @@
 5.24
 ],
 "Player Prop Savant": [
-6,
+7,
 6,
 0,
--0.61
+0.1
 ],
 "Bet Labs": [
 11,
@@ -516,9 +516,9 @@
 ],
 "tonysartori99": [
 44,
-50,
+52,
 0,
--7.56
+-9.56
 ],
 "Alex Hinton": [
 5,
@@ -533,10 +533,10 @@
 -6.71
 ],
 "Nick Griffith": [
-127,
-121,
+129,
+126,
 0,
-2.4
+-0.52
 ],
 "Roger Goodell": [
 1,
@@ -546,9 +546,9 @@
 ],
 "Dana Forden": [
 4,
-6,
+7,
 0,
--3.4
+-4.4
 ],
 "Kendra Middleton": [
 1,
@@ -557,10 +557,10 @@
 0.74
 ],
 "Stefano Fusaro": [
-5,
-9,
+7,
+12,
 0,
--4.59
+-6.0
 ],
 "Frank Ammirante": [
 15,
@@ -624,7 +624,7 @@
 "gamblersdream": "Gamblers Dream",
 "mattychucks": "Matt DiLeo",
 "theotherbabs": "Babs .",
-"wagsischasing": "Wags Wins",
+"wagsischasing": "Wags 🐳",
 "hpbasketball": "Matt Moore",
 "630sports": "Andrew A",
 "moneylinewixted": "MoneyLineWixted",

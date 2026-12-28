@@ -1,13 +1,12 @@
 {
-"through": "2026-12-21",
+"through": "2026-12-28",
 "league": "nba",
 "min_picks": 50,
-"picks": 20586,
+"picks": 20879,
 "days_missed": 0,
 "rule": "Walk-forward: analysts up in units on 50+ graded NBA picks before the day of the pick. Shown on the Line Shop only for bet types where those picks made 3%+ (100+ picks).",
 "passed": true,
 "types": [
-"moneyline",
 "teamtotal"
 ],
 "backtest": {
@@ -102,84 +101,84 @@
 "roi_all": -0.22
 },
 "2026-27|all": {
-"n_ok": 880,
-"roi_ok": 5.39,
-"n_all": 1830,
-"roi_all": 3.93
+"n_ok": 1091,
+"roi_ok": 5.18,
+"n_all": 2123,
+"roi_all": 3.91
 },
 "2026-27|moneyline": {
-"n_ok": 101,
-"roi_ok": 11.12,
-"n_all": 213,
-"roi_all": 3.5
+"n_ok": 127,
+"roi_ok": 5.05,
+"n_all": 250,
+"roi_all": 0.38
 },
 "2026-27|spread": {
-"n_ok": 413,
-"roi_ok": 8.48,
-"n_all": 976,
-"roi_all": 5.65
+"n_ok": 494,
+"roi_ok": 10.22,
+"n_all": 1103,
+"roi_all": 6.91
 },
 "2026-27|teamtotal": {
-"n_ok": 70,
-"roi_ok": 11.94,
-"n_all": 78,
-"roi_all": 11.5
+"n_ok": 104,
+"roi_ok": 5.71,
+"n_all": 116,
+"roi_all": 7.08
 },
 "2026-27|total": {
-"n_ok": 296,
-"roi_ok": -2.43,
-"n_all": 563,
-"roi_all": 0.06
+"n_ok": 366,
+"roi_ok": -1.73,
+"n_all": 654,
+"roi_all": -0.38
 },
 "all|all": {
-"n_ok": 7826,
-"roi_ok": 0.83,
-"n_all": 20586,
-"roi_all": 0.23
+"n_ok": 8037,
+"roi_ok": 0.93,
+"n_all": 20879,
+"roi_all": 0.28
 },
 "all|moneyline": {
-"n_ok": 1353,
-"roi_ok": 3.03,
-"n_all": 2972,
-"roi_all": 2.01
+"n_ok": 1379,
+"roi_ok": 2.63,
+"n_all": 3009,
+"roi_all": 1.77
 },
 "all|spread": {
-"n_ok": 4331,
-"roi_ok": 0.18,
-"n_all": 11599,
-"roi_all": 0.49
+"n_ok": 4412,
+"roi_ok": 0.53,
+"n_all": 11726,
+"roi_all": 0.67
 },
 "all|teamtotal": {
-"n_ok": 181,
-"roi_ok": 13.33,
-"n_all": 456,
-"roi_all": 3.74
+"n_ok": 215,
+"roi_ok": 10.1,
+"n_all": 494,
+"roi_all": 3.3
 },
 "all|total": {
-"n_ok": 1961,
-"roi_ok": -0.4,
-"n_all": 5559,
-"roi_all": -1.56
+"n_ok": 2031,
+"roi_ok": -0.35,
+"n_all": 5650,
+"roi_all": -1.58
 }
 },
 "an": {
 "Joe Dellera": [
 136,
-153,
+154,
 4,
--10.9
+-11.9
 ],
 "Jim Turvey": [
-234,
-264,
+235,
+265,
 5,
--27.01
+-27.14
 ],
 "nbaWatts": [
-1147,
-1080,
-28,
-63.86
+1186,
+1118,
+29,
+61.39
 ],
 "Collin Whitchurch": [
 94,
@@ -188,10 +187,10 @@
 -13.26
 ],
 "Buckets Podcast": [
-368,
-365,
+377,
+373,
 1,
-10.65
+10.76
 ],
 "Colby Marchio": [
 26,
@@ -212,22 +211,22 @@
 3.89
 ],
 "Matt Moore": [
-946,
-1019,
+959,
+1026,
 19,
--109.54
+-104.75
 ],
 "Mjaybrod": [
-473,
-392,
+478,
+400,
 10,
-54.2
+50.88
 ],
 "Scott Rickenbach": [
-386,
+388,
 395,
 1,
--38.92
+-37.12
 ],
 "Steak Friend": [
 754,
@@ -242,22 +241,22 @@
 62.51
 ],
 "YBK Picks.com": [
+235,
 232,
-230,
 5,
--9.05
+-8.19
 ],
 "Kevin Thomas": [
-34,
-32,
+36,
+36,
 2,
--1.05
+-3.82
 ],
 "Brian Bitler": [
-538,
-503,
+546,
+514,
 12,
--1.01
+-4.01
 ],
 "Cam Is Money": [
 61,
@@ -333,9 +332,9 @@
 ],
 "Anthony Dabbundo": [
 37,
-29,
+30,
 0,
-4.05
+3.05
 ],
 "Dale Tanhardt": [
 5,
@@ -350,10 +349,10 @@
 -0.13
 ],
 "Ryan Minion": [
-117,
-102,
+123,
+106,
 0,
-16.17
+18.03
 ],
 "Kyle Murray": [
 39,
@@ -386,16 +385,16 @@
 6.48
 ],
 "The Pick Don": [
-89,
+90,
 71,
 1,
-10.44
+11.39
 ],
 "Picks Office": [
-884,
-760,
+913,
+782,
 11,
-46.8
+51.38
 ],
 "VegasIsMyBitch": [
 83,
@@ -452,10 +451,10 @@
 1.71
 ],
 "Sean Zerillo": [
-32,
-15,
+34,
+16,
 0,
-14.02
+14.84
 ],
 "Doug Ziefel": [
 39,
@@ -524,16 +523,16 @@
 1.21
 ],
 "Sandy Plashkes": [
-100,
-97,
+102,
+99,
 2,
--4.19
+-4.38
 ],
-"Wags Wins": [
-290,
-259,
+"Wags 🐳": [
+304,
+265,
 2,
-4.44
+10.73
 ],
 "Andrew A": [
 5,
@@ -543,9 +542,9 @@
 ],
 "Player Prop Savant": [
 61,
-58,
+59,
 1,
--3.01
+-4.01
 ],
 "PvB Bets": [
 2,
@@ -572,10 +571,10 @@
 12.55
 ],
 "Brandon Kravitz": [
-440,
-434,
+447,
+439,
 6,
-0.66
+2.35
 ],
 "Roger Goodell": [
 13,
@@ -584,10 +583,10 @@
 -11.8
 ],
 "Bet Labs": [
-123,
-92,
+127,
+96,
 1,
-21.56
+21.98
 ],
 "DeadPresPicks": [
 42,
@@ -680,10 +679,10 @@
 -0.52
 ],
 "Sam": [
-14,
-12,
+20,
+17,
 0,
-0.76
+1.01
 ],
 "Charlie DiSturco": [
 1,
@@ -698,10 +697,10 @@
 -0.36
 ],
 "Doug Kezirian": [
-1,
-4,
+6,
+7,
 0,
--3.11
+-1.53
 ]
 },
 "an_users": {
@@ -766,7 +765,7 @@
 "lcsports": "Lock & Cash",
 "newgen": "New Owner",
 "sandyplashkes": "Sandy Plashkes",
-"wagsischasing": "Wags Wins",
+"wagsischasing": "Wags 🐳",
 "630sports": "Andrew A",
 "playerpropsavant": "Player Prop Savant",
 "pvb_bets": "PvB Bets",

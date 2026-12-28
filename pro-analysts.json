@@ -1,9 +1,8 @@
 {
  "nba": {
-  "through": "2026-12-21",
+  "through": "2026-12-28",
   "passed": true,
   "types": [
-   "moneyline",
    "teamtotal"
   ],
   "users": {
@@ -21,6 +20,7 @@
    "thepickdon": 1,
    "picksoffice": 1,
    "vegasismybitch": 1,
+   "zerillo": 1,
    "dziefel7": 1,
    "newgen": 1,
    "wagsischasing": 1,
@@ -29,34 +29,34 @@
    "bet_labs": 1,
    "nickgriffith": 1
   },
-  "roi_ok": 0.83,
-  "n_ok": 7826,
-  "roi_all": 0.23,
-  "n_all": 20586,
+  "roi_ok": 0.93,
+  "n_ok": 8037,
+  "roi_all": 0.28,
+  "n_all": 20879,
   "by_type": {
    "spread": {
-    "n_ok": 4331,
-    "roi_ok": 0.18,
-    "n_all": 11599,
-    "roi_all": 0.49
+    "n_ok": 4412,
+    "roi_ok": 0.53,
+    "n_all": 11726,
+    "roi_all": 0.67
    },
    "total": {
-    "n_ok": 1961,
-    "roi_ok": -0.4,
-    "n_all": 5559,
-    "roi_all": -1.56
+    "n_ok": 2031,
+    "roi_ok": -0.35,
+    "n_all": 5650,
+    "roi_all": -1.58
    },
    "moneyline": {
-    "n_ok": 1353,
-    "roi_ok": 3.03,
-    "n_all": 2972,
-    "roi_all": 2.01
+    "n_ok": 1379,
+    "roi_ok": 2.63,
+    "n_all": 3009,
+    "roi_all": 1.77
    },
    "teamtotal": {
-    "n_ok": 181,
-    "roi_ok": 13.33,
-    "n_all": 456,
-    "roi_all": 3.74
+    "n_ok": 215,
+    "roi_ok": 10.1,
+    "n_all": 494,
+    "roi_all": 3.3
    }
   },
   "by_season": {
@@ -79,46 +79,46 @@
     "roi_all": 0.76
    },
    "2026-27": {
-    "n_ok": 880,
-    "roi_ok": 5.39,
-    "n_all": 1830,
-    "roi_all": 3.93
+    "n_ok": 1091,
+    "roi_ok": 5.18,
+    "n_all": 2123,
+    "roi_all": 3.91
    }
   }
  },
  "nhl": {
-  "through": "2026-12-21",
+  "through": "2026-12-28",
   "passed": false,
   "types": [],
   "users": {},
-  "roi_ok": -0.7,
-  "n_ok": 5932,
-  "roi_all": 0.46,
-  "n_all": 10530,
+  "roi_ok": -0.94,
+  "n_ok": 5967,
+  "roi_all": 0.25,
+  "n_all": 10586,
   "by_type": {
    "spread": {
-    "n_ok": 576,
-    "roi_ok": 1.76,
-    "n_all": 1140,
-    "roi_all": 4.09
+    "n_ok": 580,
+    "roi_ok": 1.05,
+    "n_all": 1148,
+    "roi_all": 3.37
    },
    "total": {
-    "n_ok": 1725,
-    "roi_ok": -3.49,
-    "n_all": 2930,
-    "roi_all": -2.35
+    "n_ok": 1734,
+    "roi_ok": -3.6,
+    "n_all": 2948,
+    "roi_all": -2.34
    },
    "moneyline": {
-    "n_ok": 3574,
-    "roi_ok": 0.42,
-    "n_all": 6372,
-    "roi_all": 1.27
+    "n_ok": 3596,
+    "roi_ok": 0.18,
+    "n_all": 6401,
+    "roi_all": 1.06
    },
    "teamtotal": {
     "n_ok": 57,
     "roi_ok": -11.0,
-    "n_all": 88,
-    "roi_all": -11.78
+    "n_all": 89,
+    "roi_all": -12.77
    }
   },
   "by_season": {
@@ -141,10 +141,10 @@
     "roi_all": 1.9
    },
    "2026-27": {
-    "n_ok": 682,
-    "roi_ok": -6.6,
-    "n_all": 1243,
-    "roi_all": -2.45
+    "n_ok": 717,
+    "roi_ok": -8.35,
+    "n_all": 1299,
+    "roi_all": -4.04
    }
   }
  }

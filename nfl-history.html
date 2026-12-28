@@ -152,7 +152,7 @@ const PUB = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFDjXnJ_DHrTGWyx9-
 const HISTORY_URL = PUB + "?gid=1001&single=true&output=csv";
 // Dec 11 2026 (Aidan): bets graded mid-week (e.g. Thursday night's, graded Friday morning) count right away. They stay on the
 // Props tab (this week's card) until the Tuesday run moves them to Props History; until then they are added here from the
-// Props tab, skipping any already in history, with units worked out from the stake (1 unit = $100) and the odds.
+// Props tab, skipping any already in history, with units worked out from the stake and the odds.
 const FEED_URL = PUB + "?gid=0&single=true&output=csv";
 const betKeyH = r => [r.date, r.player, r.side, r.line, r.stat].map(x => String(x || '').trim().toLowerCase()).join('|');
 function fromFeed(feed, hist){

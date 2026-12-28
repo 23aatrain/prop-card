@@ -5,23 +5,6 @@
  "league_home_edge": 1.69,
  "games": [
   {
-   "away": "JAX",
-   "home": "DAL",
-   "date": "2026-12-27",
-   "grade": "D",
-   "model_home": 3.6,
-   "tue_home": 3.0,
-   "model_total": 53.3,
-   "tue_total": 57.5,
-   "total_grade": "B",
-   "proj_away": 28.5,
-   "proj_home": 24.9,
-   "weather": "indoors",
-   "home_field": 2.0,
-   "home_qb": "Dak Prescott",
-   "away_qb": "Trevor Lawrence"
-  },
-  {
    "away": "NYG",
    "home": "DET",
    "date": "2026-12-28",

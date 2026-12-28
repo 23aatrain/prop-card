@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 12:20 PM ET",
+"updated": "Mon Dec 28, 12:30 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -10,6 +10,38 @@
 "tip_et": "Mon Dec 28, 7:30 PM ET",
 "started": false,
 "props": [
+{
+"player": "Saddiq Bey",
+"team": "New Orleans Pelicans",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1411-1379-85",
+"units": 140.2,
+"line": 10.5,
+"odds": -114.0,
+"posted": "10:44 AM"
+}
+],
+"line": 10.5,
+"odds": -115.0,
+"book": "BetMGM",
+"model": {
+"proj": 12.6,
+"min": 27.2,
+"p": 0.59,
+"push": 0.0,
+"ev": 0.102
+},
+"logged": "Dec 28 12:30 PM",
+"src": "Action Network"
+},
 {
 "player": "Jamal Shead",
 "team": "Toronto Raptors",
@@ -30,14 +62,14 @@
 }
 ],
 "line": 12.5,
-"odds": -106.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
 "proj": 14.1,
 "min": 24.3,
 "p": 0.558,
 "push": 0.0,
-"ev": 0.084
+"ev": 0.089
 }
 },
 {
@@ -61,43 +93,13 @@
 ],
 "line": 5.5,
 "odds": 120.0,
-"book": "FanDuel",
+"book": "theScore Bet",
 "model": {
 "proj": 5.7,
 "min": 25.9,
 "p": 0.483,
 "push": 0.0,
 "ev": 0.062
-}
-},
-{
-"player": "Saddiq Bey",
-"team": "New Orleans Pelicans",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1411-1379-85",
-"units": 140.2,
-"line": 10.5,
-"odds": -114.0,
-"posted": "10:44 AM"
-}
-],
-"line": 10.5,
-"odds": -125.0,
-"book": "Fanatics",
-"model": {
-"proj": 12.6,
-"min": 27.2,
-"p": 0.59,
-"push": 0.0,
-"ev": 0.061
 }
 },
 {
@@ -120,14 +122,14 @@
 }
 ],
 "line": 2.5,
-"odds": -125.0,
+"odds": -135.0,
 "book": "Fanatics",
 "model": {
 "proj": 2.3,
 "min": 31.1,
 "p": 0.335,
 "push": 0.0,
-"ev": -0.398
+"ev": -0.418
 }
 }
 ],
@@ -223,14 +225,14 @@
 }
 ],
 "line": 18.5,
-"odds": -118.0,
-"book": "Caesars",
+"odds": -115.0,
+"book": "Fanatics",
 "model": {
 "proj": 18.5,
 "min": 31.2,
 "p": 0.456,
 "push": 0.0,
-"ev": -0.157
+"ev": -0.147
 }
 }
 ],
@@ -264,14 +266,14 @@
 }
 ],
 "line": 16.5,
-"odds": -120.0,
-"book": "BetMGM",
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 17.9,
 "min": 34.5,
 "p": 0.532,
 "push": 0.0,
-"ev": -0.026
+"ev": -0.043
 }
 },
 {

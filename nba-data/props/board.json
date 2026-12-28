@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 8:27 PM ET",
+"updated": "Sun Dec 27, 8:57 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -648,7 +648,7 @@
 "home": "Golden State Warriors",
 "start": "2026-12-28T01:30:00.000Z",
 "tip_et": "Sun Dec 27, 8:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Draymond Green",
@@ -713,14 +713,14 @@
 }
 ],
 "line": 25.5,
-"odds": -120.0,
-"book": "theScore Bet",
+"odds": -115.0,
+"book": "Fanatics",
 "model": {
 "proj": 26.2,
 "min": 29.1,
 "p": 0.496,
 "push": 0.0,
-"ev": -0.091
+"ev": -0.073
 }
 },
 {
@@ -743,18 +743,18 @@
 }
 ],
 "line": 2.5,
-"odds": 124.0,
+"odds": 128.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.4,
 "min": 30.3,
 "p": 0.274,
 "push": 0.0,
-"ev": -0.387
+"ev": -0.376
 }
 }
 ],
-"other_picks": 0
+"other_picks": 4
 },
 {
 "game": "Philadelphia 76ers @ LA Clippers",

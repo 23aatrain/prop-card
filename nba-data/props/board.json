@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 10:28 AM ET",
+"updated": "Mon Dec 28, 10:58 AM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -9,7 +9,98 @@
 "start": "2026-12-29T00:30:00.000Z",
 "tip_et": "Mon Dec 28, 7:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Saddiq Bey",
+"team": "New Orleans Pelicans",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1411-1379-85",
+"units": 140.2,
+"line": 10.5,
+"odds": -114.0,
+"posted": "10:44 AM"
+}
+],
+"line": 10.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.6,
+"min": 27.2,
+"p": 0.59,
+"push": 0.0,
+"ev": 0.081
+}
+},
+{
+"player": "Jamal Shead",
+"team": "Toronto Raptors",
+"stat": "Pts+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "447-451-27",
+"units": 3.4,
+"line": 12.5,
+"odds": -104.0,
+"posted": "10:35 AM"
+}
+],
+"line": 12.5,
+"odds": -108.0,
+"book": "FanDuel",
+"model": {
+"proj": 14.1,
+"min": 24.3,
+"p": 0.558,
+"push": 0.0,
+"ev": 0.075
+}
+},
+{
+"player": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "447-451-27",
+"units": 3.4,
+"line": 2.5,
+"odds": -135.0,
+"posted": "10:35 AM"
+}
+],
+"line": 2.5,
+"odds": -125.0,
+"book": "Fanatics",
+"model": {
+"proj": 2.3,
+"min": 31.1,
+"p": 0.335,
+"push": 0.0,
+"ev": -0.398
+}
+}
+],
 "other_picks": 2
 },
 {
@@ -51,6 +142,36 @@
 },
 "logged": "Dec 28 9:07 AM",
 "src": "Action Network"
+},
+{
+"player": "Neemias Queta",
+"team": "Boston Celtics",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "447-451-27",
+"units": 3.4,
+"line": 2.5,
+"odds": 154.0,
+"posted": "10:35 AM"
+}
+],
+"line": 2.5,
+"odds": 135.0,
+"book": "theScore Bet",
+"model": {
+"proj": 2.5,
+"min": 23.5,
+"p": 0.439,
+"push": 0.0,
+"ev": 0.031
+}
 }
 ],
 "other_picks": 1
@@ -133,7 +254,62 @@
 "start": "2026-12-29T03:30:00.000Z",
 "tip_et": "Mon Dec 28, 10:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Nikola Jokic",
+"team": "Denver Nuggets",
+"stat": "Reb+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1411-1379-85",
+"units": 140.2,
+"line": 19.5,
+"odds": -100.0,
+"posted": "10:30 AM"
+}
+],
+"line": 19.5,
+"odds": -115.0,
+"book": "BetMGM",
+"model": {
+"proj": 17.3,
+"min": 33.0,
+"p": 0.307,
+"push": 0.0,
+"ev": -0.426
+}
+},
+{
+"player": "N.Jokic",
+"team": "",
+"stat": "Triple-Double",
+"side": "Yes",
+"n_experts": 1,
+"status": "no model",
+"why": "No model for this prop (too few games, player not matched, or a market the model doesn\u2019t cover).",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1411-1379-85",
+"units": 140.2,
+"line": 0.0,
+"odds": 250.0,
+"posted": "10:30 AM"
+}
+],
+"line": 0.0,
+"odds": 250.0,
+"book": "",
+"model": null
+}
+],
 "other_picks": 0
 }
 ]

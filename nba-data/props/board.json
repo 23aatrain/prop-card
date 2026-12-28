@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 11:49 AM ET",
+"updated": "Mon Dec 28, 12:20 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 12.5,
-"odds": -108.0,
+"odds": -106.0,
 "book": "FanDuel",
 "model": {
 "proj": 14.1,
 "min": 24.3,
 "p": 0.558,
 "push": 0.0,
-"ev": 0.075
+"ev": 0.084
 }
 },
 {
@@ -61,7 +61,7 @@
 ],
 "line": 5.5,
 "odds": 120.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 25.9,
@@ -131,7 +131,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Cleveland Cavaliers @ Boston Celtics",
@@ -202,6 +202,36 @@
 "push": 0.0,
 "ev": 0.031
 }
+},
+{
+"player": "Paul George",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "477-429-14",
+"units": 0.4,
+"line": 17.5,
+"odds": -125.0,
+"posted": "12:14 PM"
+}
+],
+"line": 18.5,
+"odds": -118.0,
+"book": "Caesars",
+"model": {
+"proj": 18.5,
+"min": 31.2,
+"p": 0.456,
+"push": 0.0,
+"ev": -0.157
+}
 }
 ],
 "other_picks": 1
@@ -264,14 +294,14 @@
 }
 ],
 "line": 5.5,
-"odds": 118.0,
-"book": "FanDuel",
+"odds": 125.0,
+"book": "BetMGM",
 "model": {
 "proj": 4.9,
 "min": 33.4,
 "p": 0.338,
 "push": 0.0,
-"ev": -0.264
+"ev": -0.24
 }
 },
 {

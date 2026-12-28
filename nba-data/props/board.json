@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 1:31 PM ET",
+"updated": "Mon Dec 28, 2:01 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -206,6 +206,36 @@
 }
 },
 {
+"player": "Evan Mobley",
+"team": "Cleveland Cavaliers",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1411-1379-85",
+"units": 140.2,
+"line": 23.5,
+"odds": -105.0,
+"posted": "12:45 PM"
+}
+],
+"line": 23.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 23.6,
+"min": 33.2,
+"p": 0.472,
+"push": 0.0,
+"ev": -0.136
+}
+},
+{
 "player": "Paul George",
 "team": "Boston Celtics",
 "stat": "Points",
@@ -233,36 +263,6 @@
 "p": 0.456,
 "push": 0.0,
 "ev": -0.147
-}
-},
-{
-"player": "Evan Mobley",
-"team": "Cleveland Cavaliers",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1411-1379-85",
-"units": 140.2,
-"line": 23.5,
-"odds": -105.0,
-"posted": "12:45 PM"
-}
-],
-"line": 23.5,
-"odds": -125.0,
-"book": "Fanatics",
-"model": {
-"proj": 23.6,
-"min": 33.2,
-"p": 0.472,
-"push": 0.0,
-"ev": -0.151
 }
 }
 ],

@@ -1100,15 +1100,6 @@
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-24; no word on the bowl; offensive lineman, starter status unknown (not a stats regular)"
     },
     {
-      "team": "Oklahoma State",
-      "player": "Jakobe Sanders",
-      "pos": "IOL",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-21T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-21; no word on the bowl; offensive lineman, starter status unknown (not a stats regular)"
-    },
-    {
       "team": "Memphis",
       "player": "Xavier Allen",
       "pos": "OT",
@@ -1242,6 +1233,24 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
+    },
+    {
+      "team": "Oregon",
+      "player": "Dillon Gresham",
+      "pos": "WR",
+      "reason": "plans to enter transfer portal",
+      "source": "https://www.koogaprops.com/college-football/oregon-bowl-opt-outs",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "Oregon Ducks On SI Dec 25 (via Kooga): plans to enter the portal, bowl status not reported"
+    },
+    {
+      "team": "Oregon",
+      "player": "Jack Ressler",
+      "pos": "WR",
+      "reason": "plans to enter transfer portal",
+      "source": "https://www.koogaprops.com/college-football/oregon-bowl-opt-outs",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "Oregon Ducks On SI Dec 25 (via Kooga): plans to enter the portal, bowl status not reported"
     }
   ],
   "absences": [
@@ -4206,6 +4215,103 @@
       "first_seen": "2026-11-14T12:00:00Z",
       "out_since": "2026-11-13",
       "note": "starting QB; throwing-shoulder injury Nov 13 vs Colorado, missed the last two regular-season games (old news, approximate first_seen); OC Shawn Bell confirmed Dec 27 he won't play the Alamo Bowl, Keisean Henderson starts"
+    },
+    {
+      "team": "Duke",
+      "player": "Cole Allen",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/articles/duke-football-miami-game-preview-123300719.html",
+      "first_seen": "2026-11-12T12:00:00Z",
+      "note": "offensive lineman; out for the season after surgery for an injury in the NC State game (SB Nation Nov 12, old news); starter status before the injury unknown"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Rashod Bradley",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/oklahomastate/football/oklahoma-state-rashod-bradley-transfer-portal-thinning-defensive-line",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "DE; announced Dec 24 he is transferring and won't be available for the bowl; did not play a game this season"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Javen Hall",
+      "reason": "not on bowl roster",
+      "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; not on the bowl roster released Dec 23, no reason given; not a box-score regular"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Jeremy Cook Jr.",
+      "reason": "not on bowl roster",
+      "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "S; not on the bowl roster released Dec 23, no reason given; not a box-score regular"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Tre Page III",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "RB; expected to enter the portal, not on the bowl roster released Dec 23; not a box-score regular"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Lachie Pozzobon",
+      "reason": "out (reason not given)",
+      "source": "https://pokesreport.com/s/9794/oklahoma-state-without-punter-lachie-pozzobon-for-pop-tarts-bowl",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "starting punter; missing from the Dec 23 bowl depth chart (Roundtable Dec 24); special teams coordinator Svoboda confirmed Dec 26 he will miss the bowl"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Jayden Gibson",
+      "reason": "injury",
+      "source": "https://www.foxcarolina.com/2026/08/16/pair-gamecock-receivers-set-miss-2026-season/",
+      "first_seen": "2026-08-16T12:00:00Z",
+      "note": "WR; out for the season with a lower-body injury from an August practice (old news)"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Jayden Sellers",
+      "reason": "injury",
+      "source": "https://www.foxcarolina.com/2026/08/16/pair-gamecock-receivers-set-miss-2026-season/",
+      "first_seen": "2026-08-16T12:00:00Z",
+      "note": "WR; out for the season with a lower-body injury from an August practice (old news)"
+    },
+    {
+      "team": "Clemson",
+      "player": "Polo Anderson",
+      "reason": "injury",
+      "source": "https://www.foxcarolina.com/2026/08/16/former-dorman-standout-clemson-safety-miss-freshman-season-with-injury/",
+      "first_seen": "2026-08-16T12:00:00Z",
+      "note": "freshman S; torn ACL in August practice, out for the season (old news)"
+    },
+    {
+      "team": "Clemson",
+      "player": "David Eziomume",
+      "reason": "injury",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "RB; season-ending injury per SBR tracker Dec 23; no box score since Sep 5 (old news; first_seen approximate, before the bowl line)"
+    },
+    {
+      "team": "East Carolina",
+      "player": "David Coleman Jr.",
+      "reason": "injury",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-01T12:00:00Z",
+      "out_since": "2026-10-31",
+      "note": "freshman DB; fractured fibula vs Temple Oct 31, out for the season (old news)"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Jakobe Sanders",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "interior offensive lineman, starter status unknown (not a stats regular); portal entry Dec 21; not on the bowl roster released Dec 23"
     }
   ]
 }

@@ -1206,6 +1206,42 @@
       "source": "https://cfbrosterwatch.com/gameday/duke-vs-arizona",
       "first_seen": "2026-12-19T12:00:00Z",
       "note": "Roster Watch portal list; not a regular; Tucson Dec 26: no Arizona opt-outs expected"
+    },
+    {
+      "team": "Virginia Tech",
+      "player": "Thomas Williams",
+      "pos": "CB",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR tracker (updated Dec 23) questionable; missed final 2 regular-season games (old injury, not a regular); first_seen approximate"
+    },
+    {
+      "team": "Duke",
+      "player": "Kavon Simmons",
+      "pos": "WR",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR tracker (updated Dec 23) questionable; missed final 4 regular-season games (old injury, not a regular); first_seen approximate"
+    },
+    {
+      "team": "Duke",
+      "player": "Terry Walker III",
+      "pos": "QB",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games; backup QB behind Dan Mahan with Eget out (old injury, not a regular); first_seen approximate"
+    },
+    {
+      "team": "Arizona",
+      "player": "Keytrin Harris",
+      "pos": "DL",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
     }
   ],
   "absences": [

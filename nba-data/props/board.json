@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 11:29 AM ET",
+"updated": "Mon Dec 28, 11:49 AM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -41,6 +41,36 @@
 }
 },
 {
+"player": "Allen Graves",
+"team": "Toronto Raptors",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 5.5,
+"odds": 118.0,
+"posted": "10:50 AM"
+}
+],
+"line": 5.5,
+"odds": 120.0,
+"book": "theScore Bet",
+"model": {
+"proj": 5.7,
+"min": 25.9,
+"p": 0.483,
+"push": 0.0,
+"ev": 0.062
+}
+},
+{
 "player": "Saddiq Bey",
 "team": "New Orleans Pelicans",
 "stat": "Points",
@@ -59,15 +89,15 @@
 "posted": "10:44 AM"
 }
 ],
-"line": 11.5,
-"odds": 104.0,
-"book": "FanDuel",
+"line": 10.5,
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 12.6,
 "min": 27.2,
-"p": 0.525,
+"p": 0.59,
 "push": 0.0,
-"ev": 0.071
+"ev": 0.061
 }
 },
 {
@@ -184,6 +214,36 @@
 "tip_et": "Mon Dec 28, 9:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brad Thomas",
+"src": "SportsLine",
+"rec": "20-16-0",
+"units": 0.8,
+"line": 16.5,
+"odds": -120.0,
+"posted": "10:55 AM"
+}
+],
+"line": 16.5,
+"odds": -120.0,
+"book": "BetMGM",
+"model": {
+"proj": 17.9,
+"min": 34.5,
+"p": 0.532,
+"push": 0.0,
+"ev": -0.026
+}
+},
 {
 "player": "Yaxel Lendeborg",
 "team": "Golden State Warriors",

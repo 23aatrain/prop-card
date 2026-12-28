@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 11:40 PM ET",
+"updated": "Mon Dec 28, 12:10 AM ET",
 "record": {
 "w": 1,
 "l": 6,
@@ -94,10 +94,10 @@
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1407,
-"l": 1378,
+"w": 1411,
+"l": 1379,
 "p": 85,
-"units": 137.1
+"units": 140.2
 },
 {
 "name": "The Propfessor",
@@ -108,10 +108,10 @@
 },
 {
 "name": "Kyle Murray",
-"w": 1489,
-"l": 1394,
+"w": 1493,
+"l": 1396,
 "p": 63,
-"units": 110.3
+"units": 112.0
 },
 {
 "name": "Topper",
@@ -122,10 +122,10 @@
 },
 {
 "name": "Jim Turvey",
-"w": 640,
-"l": 598,
-"p": 27,
-"units": 82.2
+"w": 644,
+"l": 599,
+"p": 28,
+"units": 84.8
 },
 {
 "name": "Cam Is Money",
@@ -233,18 +233,18 @@
 "units": 7.9
 },
 {
+"name": "Brian Condon",
+"w": 364,
+"l": 310,
+"p": 14,
+"units": 6.7
+},
+{
 "name": "The Degenerate",
 "w": 54,
 "l": 61,
 "p": 1,
 "units": 4.5
-},
-{
-"name": "Brian Condon",
-"w": 361,
-"l": 310,
-"p": 14,
-"units": 4.0
 },
 {
 "name": "Lines at Lunch",
@@ -280,6 +280,13 @@
 "l": 27,
 "p": 1,
 "units": 0.5
+},
+{
+"name": "RoyalsProps",
+"w": 477,
+"l": 429,
+"p": 14,
+"units": 0.4
 },
 {
 "name": "Grant Neiffer",

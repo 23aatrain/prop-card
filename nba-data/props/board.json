@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 4:14 PM ET",
+"updated": "Mon Dec 28, 4:34 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -92,14 +92,14 @@
 }
 ],
 "line": 5.5,
-"odds": 120.0,
+"odds": 124.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 25.9,
 "p": 0.483,
 "push": 0.0,
-"ev": 0.062
+"ev": 0.082
 }
 },
 {
@@ -257,14 +257,14 @@
 }
 ],
 "line": 2.5,
-"odds": 150.0,
+"odds": 145.0,
 "book": "BetMGM",
 "model": {
 "proj": 2.5,
 "min": 23.5,
 "p": 0.439,
 "push": 0.0,
-"ev": 0.096
+"ev": 0.075
 }
 },
 {
@@ -287,14 +287,14 @@
 }
 ],
 "line": 23.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": -117.0,
+"book": "Caesars",
 "model": {
 "proj": 23.6,
 "min": 33.2,
 "p": 0.472,
 "push": 0.0,
-"ev": -0.136
+"ev": -0.125
 }
 },
 {
@@ -390,14 +390,14 @@
 }
 ],
 "line": 17.5,
-"odds": -118.0,
-"book": "FanDuel",
+"odds": -115.0,
+"book": "theScore Bet",
 "model": {
 "proj": 17.9,
 "min": 34.5,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.12
+"ev": -0.109
 }
 },
 {
@@ -461,7 +461,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "Minnesota Timberwolves @ Denver Nuggets",
@@ -491,14 +491,14 @@
 }
 ],
 "line": 11.5,
-"odds": -100.0,
+"odds": -102.0,
 "book": "FanDuel",
 "model": {
 "proj": 12.8,
 "min": 21.3,
 "p": 0.541,
 "push": 0.0,
-"ev": 0.083
+"ev": 0.072
 }
 },
 {

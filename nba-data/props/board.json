@@ -1,5 +1,5 @@
 {
-"updated": "Sun Dec 27, 7:05 PM ET",
+"updated": "Sun Dec 27, 7:15 PM ET",
 "date": "2026-12-27",
 "games": [
 {
@@ -712,15 +712,15 @@
 "posted": "1:51 PM"
 }
 ],
-"line": 26.5,
-"odds": -110.0,
-"book": "Caesars",
+"line": 25.5,
+"odds": -118.0,
+"book": "FanDuel",
 "model": {
 "proj": 26.2,
 "min": 29.1,
-"p": 0.453,
+"p": 0.496,
 "push": 0.0,
-"ev": -0.134
+"ev": -0.084
 }
 },
 {

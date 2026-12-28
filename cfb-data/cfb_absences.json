@@ -848,15 +848,6 @@
       "note": "KOOGA tracker: questionable (TechSideline Dec 22); missed Army's last game"
     },
     {
-      "team": "Army",
-      "player": "Paolo Gennarelli",
-      "pos": "RG",
-      "reason": "questionable",
-      "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
-      "first_seen": "2026-12-22T12:00:00Z",
-      "note": "KOOGA tracker: questionable (Dec 22); OL, starter status unknown"
-    },
-    {
       "team": "Virginia Tech",
       "player": "Marcellous Hawkins Jr.",
       "pos": "RB",
@@ -882,15 +873,6 @@
       "source": "https://www.koogaprops.com/college-football/military-bowl-opt-outs",
       "first_seen": "2026-12-17T12:00:00Z",
       "note": "KOOGA tracker: questionable (Dec 17); OL, starter status unknown"
-    },
-    {
-      "team": "Virginia Tech",
-      "player": "Luke Reynolds",
-      "pos": "TE",
-      "reason": "possible soft opt-out",
-      "source": "https://www.asforfootball.com/2026/12/26/army-football-preview-the-military-bowl/",
-      "first_seen": "2026-12-26T12:00:00Z",
-      "note": "As For Football Dec 26: 'potential soft opt-out'; no confirmation"
     },
     {
       "team": "Oklahoma",
@@ -3923,6 +3905,24 @@
       "source": "https://www.espn.com/college-football/story/_/id/50892953/sources-duke-qb-walker-eget-finger-holiday-bowl",
       "first_seen": "2026-12-27T18:38:00Z",
       "note": "Starting QB; hurt throwing-hand finger Oct 23 vs Virginia but played all 12 games; ESPN/Thamel Dec 27 (Sunday afternoon): having surgery, out for the Holiday Bowl; Dan Mahan to make first career start. Earliest timed report found: Yahoo/Fayetteville Observer 18:38 UTC."
+    },
+    {
+      "team": "Army",
+      "player": "Paolo Gennarelli",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/army-football-no-major-lineup-020429134.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "out_since": "2026-11-28",
+      "note": "starting right guard (OL, starter); Times Herald-Record Dec 28 02:04 UTC: Army expected to play without him, not on the traveling roster; missed the Rice and Navy games (old news, first_seen approximate)"
+    },
+    {
+      "team": "Army",
+      "player": "Stephen Nnadozie",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/army-football-no-major-lineup-020429134.html",
+      "first_seen": "2026-12-12T12:00:00Z",
+      "out_since": "2026-12-12",
+      "note": "starting safety (article spells him Nnandozie); Times Herald-Record Dec 28: Army expected to play without him; sat out the Navy game (old news); on the traveling roster"
     }
   ]
 }

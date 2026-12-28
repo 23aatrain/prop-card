@@ -903,15 +903,6 @@
     },
     {
       "team": "Oklahoma State",
-      "player": "Tate Romney",
-      "pos": "LB",
-      "reason": "injury",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-12-18T12:00:00Z",
-      "note": "questionable on SBR tracker; missed the last 4 regular-season games (old injury)"
-    },
-    {
-      "team": "Oklahoma State",
       "player": "Louie Canepa",
       "pos": "C",
       "reason": "transfer portal reported",

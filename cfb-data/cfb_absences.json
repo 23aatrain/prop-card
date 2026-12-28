@@ -1332,6 +1332,15 @@
       "source": "https://www.si.com/college/oregon/football/oregon-ducks-coach-updates-injury-status-defensive-lineman-tony-cumberland-car-crash",
       "first_seen": "2026-04-04T21:30:00Z",
       "note": "KOOGA (Dec 27) lists out (injury); only dated report is April 2026 car accident (old news); not a regular"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Dexter Foster",
+      "pos": "LB",
+      "reason": "injury, questionable",
+      "source": "https://www.on3.com/teams/nebraska-cornhuskers/news/with-key-linebackers-out-rhule-emphasizes-prove-it-time-for-reserves/",
+      "first_seen": "2026-12-27T20:59:00Z",
+      "note": "On3 Dec 27: questionable; Husker Corner Dec 27: still injured, status uncertain; played Nebraska's last game"
     }
   ],
   "absences": [
@@ -4412,6 +4421,14 @@
       "first_seen": "2026-12-04T01:51:00Z",
       "out_since": "2026-12-03",
       "note": "DT; ACC suspended him for the FIRST HALF of his next game (the bowl) for fighting in the Nov 28 game (AP, Dec 3 ET); expected to play the second half"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Vincent Shavers Jr.",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/teams/nebraska-cornhuskers/news/with-key-linebackers-out-rhule-emphasizes-prove-it-time-for-reserves/",
+      "first_seen": "2026-12-27T19:22:00Z",
+      "note": "starting LB; not with the team in Tampa (Husker Corner Dec 27 19:22 UTC, expected portal entry); On3 Dec 27 and Cornhuskers Wire Dec 28: out for the ReliaQuest Bowl"
     }
   ]
 }

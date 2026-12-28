@@ -1251,6 +1251,15 @@
       "source": "https://www.koogaprops.com/college-football/oregon-bowl-opt-outs",
       "first_seen": "2026-12-25T12:00:00Z",
       "note": "Oregon Ducks On SI Dec 25 (via Kooga): plans to enter the portal, bowl status not reported"
+    },
+    {
+      "team": "Oregon",
+      "player": "Iverson Hooks",
+      "pos": "WR",
+      "reason": "plans to enter transfer portal",
+      "source": "https://heavy.com/sports/college-football/oregon-ducks/oregon-suddenly-loses-another-wr-to-transfer-portal-ahead-of-alamo-bowl/",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "portal plan reported Dec 28 (Heavy 15:17 UTC citing an earlier post; time unknown, so 12:00 UTC used); no word on the Alamo Bowl; not a regular"
     }
   ],
   "absences": [

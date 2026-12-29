@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 7:58 PM ET",
+"updated": "Mon Dec 28, 8:09 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -201,7 +201,7 @@
 "home": "Boston Celtics",
 "start": "2026-12-29T01:00:00.000Z",
 "tip_et": "Mon Dec 28, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Jarrett Allen",
@@ -273,8 +273,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Buckets Podcast",
@@ -287,14 +287,14 @@
 }
 ],
 "line": 2.5,
-"odds": 145.0,
-"book": "BetMGM",
+"odds": 154.0,
+"book": "",
 "model": {
 "proj": 2.5,
 "min": 23.5,
 "p": 0.439,
 "push": 0.0,
-"ev": 0.075
+"ev": 0.114
 }
 },
 {
@@ -303,8 +303,8 @@
 "stat": "Pts+Reb",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -318,7 +318,7 @@
 ],
 "line": 23.5,
 "odds": -110.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 23.1,
 "min": 31.2,
@@ -333,8 +333,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brian Condon",
@@ -347,44 +347,14 @@
 }
 ],
 "line": 14.5,
-"odds": -113.0,
-"book": "FanDuel",
+"odds": -117.0,
+"book": "",
 "model": {
 "proj": 15.3,
 "min": 31.1,
 "p": 0.499,
 "push": 0.0,
-"ev": -0.06
-}
-},
-{
-"player": "Paul George",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "RoyalsProps",
-"src": "Action Network",
-"rec": "477-429-14",
-"units": 0.4,
-"line": 17.5,
-"odds": -125.0,
-"posted": "12:14 PM"
-}
-],
-"line": 17.5,
-"odds": -130.0,
-"book": "FanDuel",
-"model": {
-"proj": 18.5,
-"min": 31.2,
-"p": 0.507,
-"push": 0.0,
-"ev": -0.102
+"ev": -0.075
 }
 },
 {
@@ -393,8 +363,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -407,14 +377,44 @@
 }
 ],
 "line": 23.5,
-"odds": -115.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "",
 "model": {
 "proj": 23.6,
 "min": 33.2,
 "p": 0.472,
 "push": 0.0,
-"ev": -0.118
+"ev": -0.079
+}
+},
+{
+"player": "Paul George",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "477-429-14",
+"units": 0.4,
+"line": 17.5,
+"odds": -125.0,
+"posted": "12:14 PM"
+}
+],
+"line": 17.5,
+"odds": -125.0,
+"book": "",
+"model": {
+"proj": 18.5,
+"min": 31.2,
+"p": 0.507,
+"push": 0.0,
+"ev": -0.087
 }
 }
 ],

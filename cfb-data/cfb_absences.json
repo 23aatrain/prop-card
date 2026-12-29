@@ -560,15 +560,6 @@
       "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
     },
     {
-      "team": "Oregon",
-      "player": "A.J. Pugliano",
-      "pos": "TE",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-13T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
       "team": "Louisville",
       "player": "Naeer Jackson",
       "pos": "OT",
@@ -1206,24 +1197,6 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
-    },
-    {
-      "team": "Oregon",
-      "player": "Dillon Gresham",
-      "pos": "WR",
-      "reason": "plans to enter transfer portal",
-      "source": "https://www.koogaprops.com/college-football/oregon-bowl-opt-outs",
-      "first_seen": "2026-12-25T12:00:00Z",
-      "note": "Oregon Ducks On SI Dec 25 (via Kooga): plans to enter the portal, bowl status not reported"
-    },
-    {
-      "team": "Oregon",
-      "player": "Jack Ressler",
-      "pos": "WR",
-      "reason": "plans to enter transfer portal",
-      "source": "https://www.koogaprops.com/college-football/oregon-bowl-opt-outs",
-      "first_seen": "2026-12-25T12:00:00Z",
-      "note": "Oregon Ducks On SI Dec 25 (via Kooga): plans to enter the portal, bowl status not reported"
     },
     {
       "team": "Oregon",
@@ -4488,6 +4461,30 @@
       "source": "https://heavy.com/sports/college-football/clemson-tigers/why-is-this-true-freshman-leaving-clemson-right-before-kickoff-against-oklahoma-state/",
       "first_seen": "2026-12-28T14:50:50Z",
       "note": "true freshman nickel DB; Heavy Dec 28: will not play the Pop-Tarts Bowl, plans to enter the portal (SI Dec 24 had him projected to start at nickel)"
+    },
+    {
+      "team": "Oregon",
+      "player": "A.J. Pugliano",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oregon/football/whos-in-whos-out-oregon-ducks-injuries-may-sideline-starters-for-alamo-bowl",
+      "first_seen": "2026-12-09T12:00:00Z",
+      "note": "first portal report Dec 9 (On3 via Ducks Wire); Roundtable Dec 26: will not be in the lineup vs Houston; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Dillon Gresham",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oregon/football/whos-in-whos-out-oregon-ducks-injuries-may-sideline-starters-for-alamo-bowl",
+      "first_seen": "2026-12-23T20:11:00Z",
+      "note": "portal report Dec 23 (Heavy, citing On3); Roundtable Dec 26: will not be in the lineup vs Houston; reportedly out all season with a neck injury; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Jack Ressler",
+      "reason": "transfer portal",
+      "source": "https://roundtable.io/sports/ncaa/oregon/football/whos-in-whos-out-oregon-ducks-injuries-may-sideline-starters-for-alamo-bowl",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "first portal report Dec 15 (On3 via Ducks Wire); Roundtable Dec 26: will not be in the lineup vs Houston; not a regular"
     }
   ]
 }

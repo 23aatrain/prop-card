@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 11:34 AM ET",
+"updated": "Tue Dec 29, 12:04 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -9,7 +9,38 @@
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Ivica Zubac",
+"team": "Indiana Pacers",
+"stat": "Blocks",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "645-600-28",
+"units": 86.6,
+"line": 0.5,
+"odds": 140.0,
+"posted": "11:56 AM"
+}
+],
+"line": 0.5,
+"odds": 140.0,
+"book": "",
+"model": {
+"proj": 0.3,
+"min": 27.8,
+"p": 0.74,
+"push": 0.0,
+"ev": 0.775
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -164,14 +195,14 @@
 }
 ],
 "line": 8.5,
-"odds": -120.0,
-"book": "BetMGM",
+"odds": -122.0,
+"book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.042
+"ev": -0.05
 }
 },
 {
@@ -245,14 +276,14 @@
 }
 ],
 "line": 20.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -120.0,
+"book": "FanDuel",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.15
+"ev": -0.167
 }
 }
 ],

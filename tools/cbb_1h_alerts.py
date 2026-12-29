@@ -11,16 +11,39 @@ Two more messages, neither called a bet (Aidan, Dec 23 2026, after Georgetown-UC
   Fanatics only   once a game, in the LEAD window, when only Fanatics still passes. Its number went 84-80 (-4%) in the backtest.
 Flat 48% too since Dec 29 2026 (Aidan: "Also turn on flat 48 betting"): when the moving cutoff has no bet on a game but FanDuel, BetMGM, Caesars
 or theScore prices its first half at 48%+ of its own total, that Under is sent, marked "flat 48% only". One bet a game either way. The plays
-this adds went only 252-212 (54.3%, +1.1%) in the backtest and the message says so; plays both rules like went 188-125 (60.1%, +11.3%).
+this adds went only 243-215 (53.1%, -1.3%) in the backtest without stale-looking lines (252-212, +1.1% with them) and the message says so; plays both rules like went 188-125 (60.1%, +11.3%).
 FLAT = False turns it off.
+Stale lines (Aidan, Dec 29 2026: "Make sure the lines aren't stale"): the feed is taken to have no line age, so fresh() drops a book that sits alone
+away from the rest, before anything is judged: 1H total OFF1+ points over the middle of 3+ other books with none within a point of it, or full-game
+total OFFG+ away on the same terms. Novig is a live exchange price and isn't dropped. Messages give the time the lines were read.
+Backtest with those lines out: moving cutoff 250-162 (60.7%, +12.5%), from 267-169.
 Sent games are kept in halves.json "alerts" (bets), "early" and "fan" so nothing posts twice.       python3 tools/cbb_1h_alerts.py --test"""
-import sys, os, math, urllib.parse
+import sys, os, math, statistics, urllib.parse
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
 EXTRAS = False   # early looks and Fanatics-only notices
 FLAT = True      # flat 48% plays the moving cutoff doesn't send
+
+
+OFF1, OFFG = 1.5, 3.0
+
+
+def alone(v, o, off, up=False):
+    """True when v is off+ points from the middle of 3+ other books and no other book is within a point of it."""
+    if len(o) < 3 or min(abs(v - x) for x in o) <= 1: return False
+    d = v - statistics.median(o)
+    return (d if up else abs(d)) >= off - 1e-9
+
+
+def fresh(C, M, mk):
+    """(markets without books that look stale, names dropped)."""
+    L = {b: x for b in C.CLOSERS for x in [M.book_lines(C, mk or {}, b)] if x}; out = []
+    for b, x in L.items():
+        o = [y for c, y in L.items() if c != b]
+        if alone(x['u'][0], [y['u'][0] for y in o], OFF1, True) or alone(x['fg'], [y['fg'] for y in o], OFFG): out.append(b)
+    return {k: v for k, v in (mk or {}).items() if k not in out}, [C.BOOKS.get(b, b) for b in out]
 
 
 def floor_line(M, q):
@@ -79,7 +102,7 @@ def add_link(C, g, q):
 
 def books_line(q, games):
     """How many books pass, what that did in the backtest, and the live paper record of plays like it."""
-    if q.get('flat'): return f"Books passing: {', '.join(q['trig'])} ({len(q['trig'])}). The moving cutoff doesn't like this one. Plays like it went 252-212 (54.3%, +1.1%) in the backtest, close to break-even."
+    if q.get('flat'): return f"Books passing: {', '.join(q['trig'])} ({len(q['trig'])}). The moving cutoff doesn't like this one. Plays like it went 243-215 (53.1%, -1.3%) in the backtest, about break-even."
     P = q.get('ps') or q['trig']; many = len(P) > 1; D = [x for x in (games or {}).values() if x.get('r') and x.get('ps') and (len(x['ps']) > 1) == many]; c = lambda r: sum(x['r'] == r for x in D)
     return (f"Books passing: {', '.join(P)} ({len(P)}). " + ('Plays with 2+ books went 110-54 (67.1%)' if many else 'Plays with only one book went 149-109 (57.8%)')
             + f" in the backtest, {c('W')}-{c('L')} live on paper.")
@@ -109,6 +132,7 @@ def text(C, M, g, q, rec, kind='bet', now=None, games=None):
             + ('The flat rule plays 48% or more.' if q.get('flat') else f"Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%.")
             + ("\nMassachusetts team: Novig only." if q.get('ma') else '')
             + ("\nCheck that Novig has enough available at that price." if q['bk'] == 'Novig' else '')
+            + (f"\nLines read {now.astimezone(C.ET).strftime('%I:%M %p').lstrip('0')} ET. Check the number is still up before betting." if now else '')
             + f"\n{books_line(q, games)}\n{'Flat 48%' if q.get('flat') else 'Moving cutoff'} paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
 
 
@@ -124,7 +148,9 @@ def run(C, S, games, now, hook=None):
         if i in A or g['status'] not in ('scheduled', 'time-tbd') or left <= timedelta(0): continue
         near = left <= timedelta(minutes=LEAD)
         if not near and (i in S['early'] or now.astimezone(C.ET).hour < 8): continue
-        q = playable(M, g)
+        mk, old = fresh(C, M, g['mk'])
+        if old: print('looks stale, ignored:', ', '.join(old), g['a'], '@', g['h'])
+        g = g | dict(mk=mk); q = playable(M, g)
         if FLAT and near and (not q or q['fan']): q = playable(M, g, True) or q          # moving cutoff first; one bet a game
         if not q: continue
         kind = 'early' if not near else 'fan' if q['fan'] else 'bet'; log = {'early': S['early'], 'fan': S['fan'], 'bet': A}[kind]
@@ -164,11 +190,16 @@ def test():
     n, t, _ = go(gm({'4620': bk(150, 73, -3), '68': bk(150, 73, -3)}), near, {'mv': {'games': {'a': dict(r='W', ps=['x', 'y']), 'b': dict(r='L', ps=['x']), 'c': dict(r='L')}}})
     assert 'Books passing: theScore, DraftKings (2). Plays with 2+ books went 110-54 (67.1%) in the backtest, 1-0 live on paper.' in t and 'DraftKings 73' not in t, t
     # flat 48% (Dec 29 2026): 73.5/150.5 = 48.8% passes flat at a 25-point spread but not the moving cutoff (49.0%)
-    fl = {'4620': bk(150.5, 73.5, -25)}; n, t, S = go(gm(fl)); assert n == 1 and '**CBB bet (flat 48% only): 1st half Under 73.5 (-110) at theScore**' in t and 'Take it at 72.5 or higher' in t and '252-212' in t and '~flat>)' in t and 'Flat 48% paper record' in t, t
+    fl = {'4620': bk(150.5, 73.5, -25)}; n, t, S = go(gm(fl)); assert n == 1 and '**CBB bet (flat 48% only): 1st half Under 73.5 (-110) at theScore**' in t and 'Take it at 72.5 or higher' in t and '243-215' in t and '~flat>)' in t and 'Flat 48% paper record' in t, t
     assert S['alerts']['1']['flat'] == 1 and go(gm(fl), near, S)[0] == 0 and go(gm(fl), tip - timedelta(hours=3))[0] == 0
     assert go(gm({'2988': bk(150.5, 73.5, -25)}))[0] == 0 and go(gm({'4620': bk(150.5, 73.5, -25, -140)}))[0] == 0      # Fanatics alone; price
     assert 'flat' not in go(gm(ts))[1] and go(gm(fl, 'Boston College'))[0] == 0                                         # moving cutoff wins; Massachusetts only at Novig
     n, t, _ = go(gm(fl | {'69': bk(151.5, 74, -25)})); assert n == 1 and 'Under 74 (-110) at FanDuel' in t, t
+    # stale: theScore alone at 74.5 with three others at 71.5 is ignored; two books at 74.5, or only two others, count as real
+    o3 = {b: bk(153.5, 71.5, -10.5) for b in ('69', '68', '79')}; st = {'4620': bk(153.5, 74.5, -10.5)}
+    n, t, _ = go(gm(st | o3)); assert n == 0 and 'looks stale, ignored: theScore' in t, t
+    assert go(gm(st | o3 | {'75': bk(153.5, 74.5, -10.5)}))[0] == 1 and go(gm(st | {b: o3[b] for b in ('69', '68')}))[0] == 1
+    assert go(gm({'4620': bk(149, 71.5, -10.5)} | o3))[0] == 0 and 'Lines read 6:30 PM ET' in go(gm(ts))[1]               # old full-game total
     FLAT = False; assert go(gm(fl))[0] == 0; FLAT = True
     print('cbb_1h_alerts: all checks passed')
 

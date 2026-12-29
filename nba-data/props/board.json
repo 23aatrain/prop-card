@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 3:19 PM ET",
+"updated": "Tue Dec 29, 3:29 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -71,14 +71,14 @@
 }
 ],
 "line": 5.5,
-"odds": -110.0,
+"odds": -120.0,
 "book": "Fanatics",
 "model": {
 "proj": 5.0,
 "min": 21.7,
 "p": 0.381,
 "push": 0.0,
-"ev": -0.273
+"ev": -0.302
 }
 },
 {
@@ -152,6 +152,38 @@
 "ev": 0.181
 },
 "logged": "Dec 29 10:01 AM",
+"src": "Action Network"
+},
+{
+"player": "Dennis Schroder",
+"team": "Charlotte Hornets",
+"stat": "Reb+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 7.5,
+"odds": -120.0,
+"posted": "3:21 PM"
+}
+],
+"line": 7.5,
+"odds": -104.0,
+"book": "FanDuel",
+"model": {
+"proj": 7.2,
+"min": 26.7,
+"p": 0.58,
+"push": 0.0,
+"ev": 0.138
+},
+"logged": "Dec 29 3:29 PM",
 "src": "Action Network"
 },
 {
@@ -341,36 +373,6 @@
 "src": "Action Network"
 },
 {
-"player": "Ousmane Dieng",
-"team": "Milwaukee Bucks",
-"stat": "Assists",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1497-1398-63",
-"units": 113.5,
-"line": 3.5,
-"odds": -106.0,
-"posted": "2:59 PM"
-}
-],
-"line": 3.5,
-"odds": -106.0,
-"book": "FanDuel",
-"model": {
-"proj": 4.0,
-"min": 21.8,
-"p": 0.539,
-"push": 0.0,
-"ev": 0.048
-}
-},
-{
 "player": "Ryan Rollins",
 "team": "Milwaukee Bucks",
 "stat": "Points",
@@ -440,6 +442,36 @@
 }
 },
 {
+"player": "Ousmane Dieng",
+"team": "Milwaukee Bucks",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 3.5,
+"odds": -106.0,
+"posted": "2:59 PM"
+}
+],
+"line": 3.5,
+"odds": -110.0,
+"book": "BetMGM",
+"model": {
+"proj": 4.0,
+"min": 21.8,
+"p": 0.539,
+"push": 0.0,
+"ev": 0.029
+}
+},
+{
 "player": "Alex Caruso",
 "team": "Oklahoma City Thunder",
 "stat": "Points",
@@ -459,14 +491,14 @@
 }
 ],
 "line": 8.5,
-"odds": -122.0,
+"odds": -125.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.05
+"ev": -0.06
 }
 },
 {
@@ -614,6 +646,36 @@
 }
 },
 {
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 15.5,
+"odds": -112.0,
+"posted": "3:21 PM"
+}
+],
+"line": 14.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 17.3,
+"min": 35.5,
+"p": 0.384,
+"push": 0.0,
+"ev": -0.251
+}
+},
+{
 "player": "Mikel Brown Jr.",
 "team": "Brooklyn Nets",
 "stat": "PRA",
@@ -655,6 +717,36 @@
 "started": false,
 "props": [
 {
+"player": "VJ Edgecombe",
+"team": "Philadelphia 76ers",
+"stat": "Steals",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 1.5,
+"odds": 102.0,
+"posted": "3:21 PM"
+}
+],
+"line": 1.5,
+"odds": -118.0,
+"book": "FanDuel",
+"model": {
+"proj": 1.7,
+"min": 33.2,
+"p": 0.542,
+"push": 0.0,
+"ev": 0.002
+}
+},
+{
 "player": "Darius Acuff Jr.",
 "team": "Sacramento Kings",
 "stat": "Pts+Ast",
@@ -687,36 +779,6 @@
 {
 "player": "Tyrese Maxey",
 "team": "Philadelphia 76ers",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 23.5,
-"odds": -127.0,
-"posted": "8:37 AM"
-}
-],
-"line": 24.5,
-"odds": -145.0,
-"book": "theScore Bet",
-"model": {
-"proj": 24.4,
-"min": 34.6,
-"p": 0.454,
-"push": 0.0,
-"ev": -0.233
-}
-},
-{
-"player": "Tyrese Maxey",
-"team": "Philadelphia 76ers",
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
@@ -742,6 +804,36 @@
 "p": 0.276,
 "push": 0.0,
 "ev": -0.473
+}
+},
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 23.5,
+"odds": -127.0,
+"posted": "8:37 AM"
+}
+],
+"line": 23.5,
+"odds": -127.0,
+"book": "",
+"model": {
+"proj": 24.4,
+"min": 34.6,
+"p": 0.499,
+"push": 0.0,
+"ev": -0.109
 }
 }
 ],

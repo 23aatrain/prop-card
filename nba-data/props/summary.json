@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 3:19 PM ET",
+"updated": "Tue Dec 29, 3:29 PM ET",
 "record": {
 "w": 11,
 "l": 13,
@@ -105,7 +105,7 @@
 },
 "sportsline": "last pull Dec 29, 2:00 PM ET",
 "sl_today": 6,
-"open": 5,
+"open": 6,
 "voids": 1,
 "analysts": [
 {
@@ -131,8 +131,8 @@
 },
 {
 "name": "Topper",
-"w": 1582,
-"l": 1490,
+"w": 1583,
+"l": 1491,
 "p": 74,
 "units": 89.8
 },

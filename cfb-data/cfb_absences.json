@@ -1272,15 +1272,6 @@
     },
     {
       "team": "Oregon",
-      "player": "Aaron Flowers",
-      "pos": "S",
-      "reason": "injury",
-      "source": "https://www.si.com/college/oregon/football/oregon-ducks-face-key-injury-questions-before-alamo-bowl",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
-    },
-    {
-      "team": "Oregon",
       "player": "Brayden Platt",
       "pos": "LB",
       "reason": "injury",
@@ -1305,6 +1296,24 @@
       "source": "https://www.toptierstate.net/articles/princewill-umanmielen-lsu-nfl-draft",
       "first_seen": "2026-12-28T21:29:00Z",
       "note": "declared Dec 28 (The Advocate 3:29 pm CT); no word on the Liberty Bowl as of Dec 28"
+    },
+    {
+      "team": "SMU",
+      "player": "Woo Spencer",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-29T08:47:00Z",
+      "note": "KOOGA added Dec 29 12:47 AM PT as transfer portal; bowl status not confirmed by a dated report"
+    },
+    {
+      "team": "SMU",
+      "player": "Kevin Allen",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-29T08:47:00Z",
+      "note": "KOOGA added Dec 29 12:47 AM PT as transfer portal; bowl status not confirmed by a dated report"
     }
   ],
   "absences": [
@@ -4651,6 +4660,14 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
       "first_seen": "2026-12-29T19:47:32Z",
       "note": "DE; Athlon (Dec 29) rules him out; injury date not reported; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Aaron Flowers",
+      "reason": "injury",
+      "source": "https://bytewire.news/oregon-ducks-injury-report-whos-alamo-bowl/",
+      "first_seen": "2026-10-14T12:00:00Z",
+      "note": "S; out after shoulder surgery (Lanning, Oct 14; old news); KOOGA moved him to out for the Alamo Bowl Dec 29; not a regular"
     }
   ]
 }

@@ -1208,33 +1208,6 @@
       "note": "portal plan reported Dec 28 (Heavy 15:17 UTC citing an earlier post; time unknown, so 12:00 UTC used); no word on the Alamo Bowl; not a regular"
     },
     {
-      "team": "Iowa State",
-      "player": "Isaac Terrell",
-      "pos": "DE",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-sizable-hole-fill-191822640.html",
-      "first_seen": "2026-12-14T12:00:00Z",
-      "note": "announced Dec 14 he will enter the portal (Des Moines Register tracker); no word on the Liberty Bowl"
-    },
-    {
-      "team": "Iowa State",
-      "player": "Zaimir Hawk",
-      "pos": "DT",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-football-transfer-tracker-170759046.html",
-      "first_seen": "2026-12-11T12:00:00Z",
-      "note": "announced intent to transfer Dec 11 (Des Moines Register tracker); no word on the Liberty Bowl"
-    },
-    {
-      "team": "Iowa State",
-      "player": "Braden Smith",
-      "pos": "C",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/iowa-state-football-transfer-tracker-170759046.html",
-      "first_seen": "2026-12-09T12:00:00Z",
-      "note": "OL (center), starter status unknown; announced intent to transfer Dec 9; no word on the Liberty Bowl"
-    },
-    {
       "team": "Oklahoma",
       "player": "Jeremiah Newcombe",
       "pos": "DB",
@@ -1260,15 +1233,6 @@
       "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
       "first_seen": "2026-12-16T20:10:00Z",
       "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
-    },
-    {
-      "team": "Ole Miss",
-      "player": "Connor Howes",
-      "pos": "RT",
-      "reason": "transfer portal",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-12-16T20:10:00Z",
-      "note": "OL (right tackle), starter status unknown; SBR tracker lists portal, KOOGA (Dec 27) says left the team; no dated report found"
     },
     {
       "team": "Oregon",
@@ -1314,15 +1278,6 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-28T18:57:00Z",
       "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
-    },
-    {
-      "team": "Kentucky",
-      "player": "Jacob Kauwe",
-      "pos": "K",
-      "reason": "transfer portal reported",
-      "source": "https://sports.yahoo.com/college-football/articles/music-city-bowl-opt-outs-175555068.html",
-      "first_seen": "2026-12-17T17:55:00Z",
-      "note": "Tennessean Dec 17: will enter the portal; Kooga Props Dec 28 lists him questionable, no word on the bowl"
     },
     {
       "team": "Kentucky",
@@ -4485,6 +4440,64 @@
       "source": "https://roundtable.io/sports/ncaa/oregon/football/whos-in-whos-out-oregon-ducks-injuries-may-sideline-starters-for-alamo-bowl",
       "first_seen": "2026-12-15T12:00:00Z",
       "note": "first portal report Dec 15 (On3 via Ducks Wire); Roundtable Dec 26: will not be in the lineup vs Houston; not a regular"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Isaac Terrell",
+      "reason": "transfer portal",
+      "source": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "first_seen": "2026-12-14T12:00:00Z",
+      "note": "Action Network bowl tracker Dec 26 (via Kooga Props Dec 28): Iowa State portal players will not be with the team for the bowl; portal intent announced Dec 14"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Zaimir Hawk",
+      "reason": "transfer portal",
+      "source": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "Action Network bowl tracker Dec 26 (via Kooga Props Dec 28): Iowa State portal players will not be with the team for the bowl; portal intent announced Dec 11"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Braden Smith",
+      "reason": "transfer portal",
+      "source": "https://www.actionnetwork.com/ncaaf/2026-college-football-bowl-news-tracker-opt-outs-transfer-portal-injuries-coaching-changes-updates",
+      "first_seen": "2026-12-09T12:00:00Z",
+      "note": "C, starter status unknown; Action Network bowl tracker Dec 26 (via Kooga Props Dec 28): Iowa State portal players will not be with the team for the bowl; portal intent announced Dec 9; not a regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Connor Howes",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/olemiss/football/storylines-to-follow-for-las-vegas-bowl-between-ole-miss-usc",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "note": "RT, starter; Ole Miss Rebels On SI Dec 27: transferring and won't play vs USC (Tommy Kinsler IV in line to replace him); first portal listing Dec 16 (SBR tracker)"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Jacob Kauwe",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/opt-outs-common-bowls-stein-120100578.html",
+      "first_seen": "2026-12-17T17:55:00Z",
+      "note": "backup K; Lexington Herald-Leader Dec 28: opted out of the bowl and removed from roster; portal plan first reported Dec 17 (Tennessean); not a regular"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Jaden Smith",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/articles/stein-confirms-jaden-smith-tore-002725210.html",
+      "first_seen": "2026-11-11T12:00:00Z",
+      "out_since": "2026-10-03",
+      "note": "CB; torn ACL in the win at South Carolina (Oct 3), out for the season (A Sea of Blue confirmation, Nov 11); old news; not a regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Hayden Hansen",
+      "reason": "injury",
+      "source": "https://nfldraftdiamonds.com/2026/12/hayden-hansen/",
+      "first_seen": "2026-11-29T12:00:00Z",
+      "out_since": "2026-11-28",
+      "note": "TE; knee injury at Missouri, called it his last college game (NFL Draft Diamonds, Dec 15); missed nothing before, old news"
     }
   ]
 }

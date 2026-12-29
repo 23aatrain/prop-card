@@ -662,6 +662,126 @@
 "cur_line": 14.8,
 "agree": 1,
 "result": ""
+},
+{
+"key": "2026-12-30|Chattanooga|Western Carolina|aat",
+"rule": "aat",
+"day": "2026-12-29",
+"at": "2026-12-29T20:10:31.109214+00:00",
+"date": "2026-12-30",
+"start": "2026-12-30T18:00Z",
+"away": "Chattanooga",
+"home": "Western Carolina",
+"neutral": false,
+"an_id": 298602,
+"an_side": "home",
+"side": "Western Carolina",
+"line": -2.5,
+"odds": -110,
+"book": "FanDuel",
+"open_line": -2.5,
+"consensus": -2.5,
+"model_line": -3.5,
+"edge": 1.03,
+"cur_line": -6.2,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-30|Chattanooga|Western Carolina|v3",
+"rule": "v3",
+"day": "2026-12-29",
+"at": "2026-12-29T20:10:31.109214+00:00",
+"date": "2026-12-30",
+"start": "2026-12-30T18:00Z",
+"away": "Chattanooga",
+"home": "Western Carolina",
+"neutral": false,
+"an_id": 298602,
+"an_side": "home",
+"side": "Western Carolina",
+"line": -2.5,
+"odds": -110,
+"book": "FanDuel",
+"open_line": -2.5,
+"consensus": -2.5,
+"model_line": -3.5,
+"edge": 1.03,
+"cur_line": -6.2,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-30|Boston University|Loyola Maryland|cur4",
+"rule": "cur4",
+"day": "2026-12-29",
+"at": "2026-12-29T21:08:16.225764+00:00",
+"date": "2026-12-30",
+"start": "2026-12-30T19:00Z",
+"away": "Boston University",
+"home": "Loyola Maryland",
+"neutral": false,
+"an_id": 298589,
+"an_side": "home",
+"side": "Loyola Maryland",
+"line": 11.5,
+"odds": -106,
+"book": "Novig",
+"open_line": 11.5,
+"consensus": 11.0,
+"model_line": 7.2,
+"edge": 4.35,
+"cur_line": 7.2,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-30|Colorado State|Wisconsin",
+"rule": "v2",
+"day": "2026-12-29",
+"at": "2026-12-29T21:13:32.088517+00:00",
+"date": "2026-12-30",
+"start": "2026-12-31T01:00Z",
+"away": "Colorado State",
+"home": "Wisconsin",
+"neutral": false,
+"an_id": 298581,
+"an_side": "home",
+"side": "Wisconsin",
+"line": -9.5,
+"odds": -110,
+"book": "FanDuel",
+"open_line": -9.5,
+"consensus": -9.5,
+"model_line": -11.1,
+"edge": 1.61,
+"cur_line": -10.0,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-30|Colorado State|Wisconsin|v3",
+"rule": "v3",
+"day": "2026-12-29",
+"at": "2026-12-29T21:13:32.088517+00:00",
+"date": "2026-12-30",
+"start": "2026-12-31T01:00Z",
+"away": "Colorado State",
+"home": "Wisconsin",
+"neutral": false,
+"an_id": 298581,
+"an_side": "home",
+"side": "Wisconsin",
+"line": -9.5,
+"odds": -110,
+"book": "FanDuel",
+"open_line": -9.5,
+"consensus": -9.5,
+"model_line": -10.8,
+"edge": 1.3,
+"cur_line": -10.0,
+"agree": 1,
+"result": ""
 }
 ],
 "records": {
@@ -673,7 +793,7 @@
 "close_w": 1,
 "close_l": 0,
 "clv_avg": 5.0,
-"open": 2
+"open": 3
 },
 "v3": {
 "w": 1,
@@ -683,7 +803,7 @@
 "close_w": 1,
 "close_l": 0,
 "clv_avg": 5.0,
-"open": 3
+"open": 5
 },
 "v2": {
 "w": 3,
@@ -693,7 +813,7 @@
 "close_w": 3,
 "close_l": 1,
 "clv_avg": 2.0,
-"open": 2
+"open": 3
 },
 "cur4": {
 "w": 0,
@@ -703,8 +823,8 @@
 "close_w": 0,
 "close_l": 0,
 "clv_avg": null,
-"open": 0
+"open": 1
 }
 },
-"updated": "2026-12-29T09:15:01.892278+00:00"
+"updated": "2026-12-29T21:50:11.978581+00:00"
 }

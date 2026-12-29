@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 11,
-"l": 10,
+"w": 12,
+"l": 11,
 "p": 0,
-"units": 0.27,
-"clv_n": 21,
-"clv_avg": 0.36,
-"clv_beat": 11,
-"open": 2
+"units": 0.17,
+"clv_n": 23,
+"clv_avg": 0.41,
+"clv_beat": 12,
+"open": 0
 },
 "bets": [
 {
@@ -836,11 +836,11 @@
 "at": "2026-12-28T09:29:52.691308+00:00",
 "an_id": 298531,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 167,
+"result": "Win",
+"close": 146.5,
+"clv_pts": 2.0,
+"units_won": 1
 },
 {
 "key": "2026-12-28|Stetson|Central Arkansas",
@@ -862,16 +862,16 @@
 "at": "2026-12-27T14:55:52.960044+00:00",
 "an_id": 298537,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 156,
+"result": "Loss",
+"close": 156.5,
+"clv_pts": 0.0,
+"units_won": -1.1
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-28T17:31:22.400730+00:00"
+"updated": "2026-12-29T09:15:01.427105+00:00"
 }

@@ -1,78 +1,78 @@
 {
 "edge": 1.0,
 "season_check": {
-"games": 829,
-"through": "2026-12-23",
+"games": 840,
+"through": "2026-12-28",
 "at_open": {
-"w": 75,
-"l": 66,
+"w": 77,
+"l": 67,
 "p": 0,
-"pct": 53.2
+"pct": 53.5
 },
 "vs_close": {
-"w": 64,
-"l": 77,
+"w": 66,
+"l": 78,
 "p": 0,
-"pct": 45.4
+"pct": 45.8
 },
-"clv_avg": 1.2,
-"clv_beat": 98,
+"clv_avg": 1.23,
+"clv_beat": 101,
 "clv_against": 19,
-"n": 141,
+"n": 144,
 "split": {
 "agree": {
 "at_open": {
-"w": 54,
-"l": 43,
+"w": 55,
+"l": 44,
 "p": 0,
-"pct": 55.7
+"pct": 55.6
 },
 "vs_close": {
-"w": 45,
-"l": 52,
+"w": 46,
+"l": 53,
 "p": 0,
-"pct": 46.4
+"pct": 46.5
 },
-"clv_avg": 1.56,
-"clv_beat": 75,
+"clv_avg": 1.61,
+"clv_beat": 77,
 "clv_against": 7,
-"n": 97
+"n": 99
 },
 "disagree": {
 "at_open": {
-"w": 19,
+"w": 20,
 "l": 22,
 "p": 0,
-"pct": 46.3
+"pct": 47.6
 },
 "vs_close": {
-"w": 17,
+"w": 18,
 "l": 24,
 "p": 0,
-"pct": 41.5
+"pct": 42.9
 },
-"clv_avg": 0.43,
-"clv_beat": 22,
+"clv_avg": 0.44,
+"clv_beat": 23,
 "clv_against": 11,
-"n": 41
+"n": 42
 },
 "agree2": {
 "at_open": {
-"w": 28,
+"w": 29,
 "l": 17,
 "p": 0,
-"pct": 62.2
+"pct": 63.0
 },
 "vs_close": {
-"w": 20,
+"w": 21,
 "l": 25,
 "p": 0,
-"pct": 44.4
+"pct": 45.7
 },
-"clv_avg": 1.79,
-"clv_beat": 36,
+"clv_avg": 1.86,
+"clv_beat": 37,
 "clv_against": 1,
-"n": 45
+"n": 46
 },
 "agree4": {
 "at_open": {
@@ -94,75 +94,75 @@
 },
 "disagree2": {
 "at_open": {
-"w": 5,
+"w": 6,
 "l": 8,
 "p": 0,
-"pct": 38.5
+"pct": 42.9
 },
 "vs_close": {
-"w": 4,
+"w": 5,
 "l": 9,
 "p": 0,
-"pct": 30.8
+"pct": 35.7
 },
-"clv_avg": -0.19,
-"clv_beat": 6,
+"clv_avg": -0.11,
+"clv_beat": 7,
 "clv_against": 5,
-"n": 13
+"n": 14
 },
 "v3_1.0": {
 "at_open": {
-"w": 64,
+"w": 65,
 "l": 58,
 "p": 0,
-"pct": 52.5
+"pct": 52.8
 },
 "vs_close": {
-"w": 60,
+"w": 61,
 "l": 62,
 "p": 0,
-"pct": 49.2
+"pct": 49.6
 },
-"clv_avg": 1.28,
-"clv_beat": 84,
+"clv_avg": 1.31,
+"clv_beat": 85,
 "clv_against": 10,
-"n": 122
+"n": 123
 },
 "v2u20_1.0": {
 "at_open": {
-"w": 55,
+"w": 56,
 "l": 50,
 "p": 0,
-"pct": 52.4
+"pct": 52.8
 },
 "vs_close": {
-"w": 51,
+"w": 52,
 "l": 54,
 "p": 0,
-"pct": 48.6
+"pct": 49.1
 },
-"clv_avg": 0.99,
-"clv_beat": 70,
+"clv_avg": 1.03,
+"clv_beat": 71,
 "clv_against": 14,
-"n": 105
+"n": 106
 },
 "v3_1.25": {
 "at_open": {
-"w": 37,
+"w": 38,
 "l": 28,
 "p": 0,
-"pct": 56.9
+"pct": 57.6
 },
 "vs_close": {
-"w": 35,
+"w": 36,
 "l": 30,
 "p": 0,
-"pct": 53.8
+"pct": 54.5
 },
-"clv_avg": 1.59,
-"clv_beat": 51,
+"clv_avg": 1.64,
+"clv_beat": 52,
 "clv_against": 4,
-"n": 65
+"n": 66
 },
 "v2u20_1.25": {
 "at_open": {
@@ -220,57 +220,57 @@
 },
 "v3m0": {
 "at_open": {
-"w": 50,
+"w": 51,
 "l": 38,
 "p": 0,
-"pct": 56.8
+"pct": 57.3
 },
 "vs_close": {
-"w": 47,
+"w": 48,
 "l": 41,
 "p": 0,
-"pct": 53.4
+"pct": 53.9
 },
-"clv_avg": 1.42,
-"clv_beat": 65,
+"clv_avg": 1.46,
+"clv_beat": 66,
 "clv_against": 6,
-"n": 88
+"n": 89
 },
 "v3m2": {
 "at_open": {
-"w": 26,
+"w": 27,
 "l": 13,
 "p": 0,
-"pct": 66.7
+"pct": 67.5
 },
 "vs_close": {
-"w": 24,
+"w": 25,
 "l": 15,
 "p": 0,
-"pct": 61.5
+"pct": 62.5
 },
-"clv_avg": 1.56,
-"clv_beat": 28,
+"clv_avg": 1.65,
+"clv_beat": 29,
 "clv_against": 2,
-"n": 39
+"n": 40
 },
 "v3m3": {
 "at_open": {
-"w": 13,
+"w": 14,
 "l": 6,
 "p": 0,
-"pct": 68.4
+"pct": 70.0
 },
 "vs_close": {
-"w": 11,
+"w": 12,
 "l": 8,
 "p": 0,
-"pct": 57.9
+"pct": 60.0
 },
-"clv_avg": 1.79,
-"clv_beat": 16,
+"clv_avg": 1.95,
+"clv_beat": 17,
 "clv_against": 1,
-"n": 19
+"n": 20
 },
 "v3m4": {
 "at_open": {
@@ -291,8 +291,8 @@
 "n": 9
 },
 "r_move": {
-"v2": 0.418,
-"v3": 0.478
+"v2": 0.421,
+"v3": 0.481
 },
 "cur4": {
 "at_open": {
@@ -367,7 +367,13 @@
 "edge": 1.14,
 "cur_line": 12.7,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -1,
+"units": 1.0,
+"close": 11.5,
+"clv_pts": 5.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-28|Charleston Southern|Old Dominion|aat",
@@ -391,7 +397,13 @@
 "edge": 1.44,
 "cur_line": 12.7,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -1,
+"units": 1.0,
+"close": 11.5,
+"clv_pts": 5.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-28|Charleston Southern|Old Dominion|v3",
@@ -415,7 +427,13 @@
 "edge": 1.44,
 "cur_line": 12.7,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -1,
+"units": 1.0,
+"close": 11.5,
+"clv_pts": 5.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-28|Mississippi Valley State|Texas Tech",
@@ -439,7 +457,13 @@
 "edge": 2.06,
 "cur_line": -34.2,
 "agree": 0,
-"result": ""
+"result": "W",
+"margin": 38,
+"units": 1.0,
+"close": -37.5,
+"clv_pts": 1.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-28|UL Monroe|Oklahoma",
@@ -463,7 +487,13 @@
 "edge": 1.14,
 "cur_line": -25.5,
 "agree": 1,
-"result": ""
+"result": "L",
+"margin": 9,
+"units": -1.1,
+"close": -27.5,
+"clv_pts": 3.0,
+"result_close": "L",
+"units_close": -1.1
 },
 {
 "key": "2026-12-29|Northwestern State|Stephen F. Austin",
@@ -636,34 +666,34 @@
 ],
 "records": {
 "aat": {
-"w": 0,
-"l": 0,
-"p": 0,
-"units": 0,
-"close_w": 0,
-"close_l": 0,
-"clv_avg": null,
-"open": 3
-},
-"v3": {
-"w": 0,
-"l": 0,
-"p": 0,
-"units": 0,
-"close_w": 0,
-"close_l": 0,
-"clv_avg": null,
-"open": 4
-},
-"v2": {
 "w": 1,
 "l": 0,
 "p": 0,
 "units": 1.0,
 "close_w": 1,
 "close_l": 0,
-"clv_avg": -1.0,
-"open": 5
+"clv_avg": 5.0,
+"open": 2
+},
+"v3": {
+"w": 1,
+"l": 0,
+"p": 0,
+"units": 1.0,
+"close_w": 1,
+"close_l": 0,
+"clv_avg": 5.0,
+"open": 3
+},
+"v2": {
+"w": 3,
+"l": 1,
+"p": 0,
+"units": 1.9,
+"close_w": 3,
+"close_l": 1,
+"clv_avg": 2.0,
+"open": 2
 },
 "cur4": {
 "w": 0,
@@ -676,5 +706,5 @@
 "open": 0
 }
 },
-"updated": "2026-12-29T04:53:16.628492+00:00"
+"updated": "2026-12-29T09:15:01.892278+00:00"
 }

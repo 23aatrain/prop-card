@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Tracked only when one of your books had the opener's number or better at a price better than -115 (the Discord alert), at that number and price. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 26,
-"l": 17,
+"w": 27,
+"l": 18,
 "p": 0,
-"units": 7.3
+"units": 7.2
 },
 "vs_close": {
-"w": 24,
-"l": 18,
+"w": 25,
+"l": 19,
 "p": 1,
-"units": 4.2
+"units": 4.1
 },
-"open": 2,
-"clv_n": 43,
+"open": 0,
+"clv_n": 45,
 "clv_avg": 1.16,
-"clv_beat": 29,
+"clv_beat": 30,
 "overs": {
-"w": 23,
-"l": 15,
+"w": 24,
+"l": 16,
 "p": 0,
-"units": 6.5
+"units": 6.4
 },
 "unders": {
 "w": 3,
@@ -1025,11 +1025,11 @@
 "model": "v2",
 "alert_at": "2026-12-28T09:29:52.691308+00:00",
 "logged": "2026-12-28T17:31:22.546328+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 167,
+"close": 146.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-28|Stetson|Central Arkansas",
@@ -1049,12 +1049,12 @@
 "model": "v2",
 "alert_at": "2026-12-27T14:55:52.960044+00:00",
 "logged": "2026-12-27T22:20:54.873734+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 156,
+"close": 156.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 0.0
 }
 ],
-"updated": "2026-12-28T17:31:22.546328+00:00"
+"updated": "2026-12-29T09:15:01.583663+00:00"
 }

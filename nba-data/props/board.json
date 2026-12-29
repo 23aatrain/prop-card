@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 1:16 PM ET",
+"updated": "Tue Dec 29, 1:37 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -176,6 +176,38 @@
 "started": false,
 "props": [
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Austin Pendergrass",
+"src": "Action Network",
+"rec": "144-140-8",
+"units": 21.1,
+"line": 2.5,
+"odds": -156.0,
+"posted": "1:31 PM"
+}
+],
+"line": 2.5,
+"odds": -150.0,
+"book": "Fanatics",
+"model": {
+"proj": 3.3,
+"min": 31.5,
+"p": 0.679,
+"push": 0.0,
+"ev": 0.132
+},
+"logged": "Dec 29 1:37 PM",
+"src": "Action Network"
+},
+{
 "player": "Ryan Rollins",
 "team": "Milwaukee Bucks",
 "stat": "Points",
@@ -234,14 +266,14 @@
 }
 ],
 "line": 18.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -106.0,
+"book": "FanDuel",
 "model": {
 "proj": 20.0,
 "min": 31.5,
 "p": 0.532,
 "push": 0.0,
-"ev": 0.039
+"ev": 0.034
 }
 },
 {
@@ -265,7 +297,7 @@
 ],
 "line": 8.5,
 "odds": -125.0,
-"book": "Fanatics",
+"book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
@@ -305,7 +337,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 4
 },
 {
 "game": "Miami Heat @ Dallas Mavericks",
@@ -346,7 +378,7 @@
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Brooklyn Nets @ Portland Trail Blazers",
@@ -376,18 +408,18 @@
 }
 ],
 "line": 20.5,
-"odds": -112.0,
+"odds": -110.0,
 "book": "FanDuel",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.14
+"ev": -0.132
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Philadelphia 76ers @ Sacramento Kings",
@@ -417,14 +449,14 @@
 }
 ],
 "line": 24.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -145.0,
+"book": "theScore Bet",
 "model": {
 "proj": 24.4,
 "min": 34.6,
 "p": 0.454,
 "push": 0.0,
-"ev": -0.151
+"ev": -0.233
 }
 },
 {
@@ -447,14 +479,14 @@
 }
 ],
 "line": 2.5,
-"odds": 100.0,
+"odds": -105.0,
 "book": "Fanatics",
 "model": {
 "proj": 2.0,
 "min": 34.6,
 "p": 0.276,
 "push": 0.0,
-"ev": -0.448
+"ev": -0.461
 }
 }
 ],

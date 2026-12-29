@@ -506,24 +506,6 @@
       "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); left early in the South Carolina finale"
     },
     {
-      "team": "Clemson",
-      "player": "T.J. Moore",
-      "pos": "WR",
-      "reason": "concussion, status uncertain",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); missed the South Carolina finale (old news)"
-    },
-    {
-      "team": "Clemson",
-      "player": "Christopher Vizzina",
-      "pos": "QB",
-      "reason": "concussion; transfer portal reported",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); BCA lists portal reported Dec 11; has not opted out"
-    },
-    {
       "team": "Louisville",
       "player": "Naeer Jackson",
       "pos": "OT",
@@ -1260,15 +1242,6 @@
       "source": "https://www.koogaprops.com/college-football/kentucky-bowl-opt-outs",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "starting RT; missed the regular-season finale (Nov 28), no bowl status given (Kooga Props Dec 28)"
-    },
-    {
-      "team": "Oklahoma State",
-      "player": "Tate Romney",
-      "pos": "LB",
-      "reason": "injury",
-      "source": "https://bvmsports.com/2026/11/07/oklahoma-state-injury-report-johnson-romney-out-vs-kansas-state/",
-      "first_seen": "2026-11-07T12:00:00Z",
-      "note": "out since Kansas State (Nov 7); Covers (Dec 28) lists injured, but SI Pop-Tarts depth chart (Dec 23) has him as MIKE starter; bowl status unclear"
     },
     {
       "team": "Oklahoma State",
@@ -4638,6 +4611,46 @@
       "source": "https://www.toptierstate.net/articles/luke-wafle-usc-transfer-portal",
       "first_seen": "2026-12-28T21:39:00Z",
       "note": "DE/edge; portal plan first reported by ESPN's Pete Thamel Dec 28 3:39 pm CT; The Athletic (Feldman) and On3: did not travel to Las Vegas for the bowl"
+    },
+    {
+      "team": "Clemson",
+      "player": "Christopher Vizzina",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
+      "first_seen": "2026-11-20T12:00:00Z",
+      "note": "QB; concussion, out since before the Duke game (Nov 20 availability report, old news); Athlon final injury report (Dec 29) rules him out for the Pop-Tarts Bowl; plans to enter portal"
+    },
+    {
+      "team": "Clemson",
+      "player": "Cole Tucker",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
+      "first_seen": "2026-11-20T12:00:00Z",
+      "note": "WR; Athlon (Dec 29) rules him out; likely the 'Cole Turner' on the Nov 20 Duke availability report (old news); not a regular"
+    },
+    {
+      "team": "Clemson",
+      "player": "Adam Guthrie",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
+      "first_seen": "2026-12-29T19:47:32Z",
+      "note": "OL, starter status not reported (not one of the starters named by FLM/SI); Athlon final injury report (Dec 29) rules him out; injury date not reported, first_seen is the earliest dated report found; not a regular"
+    },
+    {
+      "team": "Clemson",
+      "player": "Misun Kelley",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
+      "first_seen": "2026-12-29T19:47:32Z",
+      "note": "DB; Athlon (Dec 29) rules him out; injury date not reported; not a regular"
+    },
+    {
+      "team": "Clemson",
+      "player": "Armon Mason",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-oklahoma-state-clemson-pop-tarts-bowl-will-drew-mestemaker-t-j-moore-play",
+      "first_seen": "2026-12-29T19:47:32Z",
+      "note": "DE; Athlon (Dec 29) rules him out; injury date not reported; not a regular"
     }
   ]
 }

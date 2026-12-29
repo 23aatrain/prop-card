@@ -9,6 +9,10 @@ Two more messages, neither called a bet (Aidan, Dec 23 2026, after Georgetown-UC
   early look      once a game, the first time it passes at any of his books before the LEAD window, 8 AM to midnight ET. Early numbers have
                   no backtest beyond the openers, which lost 4.1%.
   Fanatics only   once a game, in the LEAD window, when only Fanatics still passes. Its number went 84-80 (-4%) in the backtest.
+Flat 48% too since Dec 29 2026 (Aidan: "Also turn on flat 48 betting"): when the moving cutoff has no bet on a game but FanDuel, BetMGM, Caesars
+or theScore prices its first half at 48%+ of its own total, that Under is sent, marked "flat 48% only". One bet a game either way. The plays
+this adds went only 252-212 (54.3%, +1.1%) in the backtest and the message says so; plays both rules like went 188-125 (60.1%, +11.3%).
+FLAT = False turns it off.
 Sent games are kept in halves.json "alerts" (bets), "early" and "fan" so nothing posts twice.       python3 tools/cbb_1h_alerts.py --test"""
 import sys, os, math, urllib.parse
 from datetime import timedelta
@@ -16,18 +20,35 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
 EXTRAS = False   # early looks and Fanatics-only notices
+FLAT = True      # flat 48% plays the moving cutoff doesn't send
 
 
 def floor_line(M, q):
     """Lowest 1H number that still passes against the play's full-game total and spread (or the pick itself, when Novig's price made a lower one better)."""
+    if q.get('flat'): return min(math.ceil(round(M.SHARE * q['fg'] * 2, 6)) / 2, q['l'])
     n = math.ceil(round((M.normal(q['sp']) + M.OVER) * q['fg'] * 2, 6)) / 2
     return min(n, q['l'])
 
 
-def playable(M, g):
+def flat_pick(M, g):
+    """Flat 48% play, or None. A book besides Fanatics has to pass at a playable price; the bet goes on the best number at any of his books or Novig."""
+    import cbb_novig as V
+    C = M_C(); ok = lambda o: C.cost(o) <= C.cost(M.MAXP) + 1e-9
+    Q = [(n, L) for b, n in C.BOOKS.items() for L in [M.book_lines(C, g['mk'], b)] if L and L['sh'] >= M.SHARE - 1e-9 and ok(L['u'][1])]
+    if not [n for n, _ in Q if n != SKIP]: return None
+    v = lambda l, o: l * V.PT - V.be(o)
+    n, L = max(Q, key=lambda x: (x[1]['u'][0], -C.cost(x[1]['u'][1])))
+    q = dict(l=L['u'][0], od=L['u'][1], bk=n, by=n, fg=L['fg'], sh=L['sh'], sp=L['sp'], ok=True, trig=[x for x, _ in Q], flat=True)
+    O = [(*B['u'], x) for b, x in C.BOOKS.items() for B in [M.book_lines(C, g['mk'], b)] if B and abs(B['u'][0] - q['l']) <= V.NEAR and ok(B['u'][1])]
+    l, o, x = max(O, key=lambda y: v(y[0], y[1]))
+    if v(l, o) > v(q['l'], q['od']) + 1e-9: q |= dict(l=l, od=o, bk=x)
+    return V.better(q, g['mk'])
+
+
+def playable(M, g, flat=False):
     import cbb_novig as V
     from cbb_bet_alerts import is_ma
-    q = M.pick(M_C(), 'mv', g['mk'])
+    q = flat_pick(M, g) if flat else M.pick(M_C(), 'mv', g['mk'])
     if not q: return None
     ma = is_ma(*(t.get(k) for t in (g.get('th') or {}, g.get('ta') or {}) for k in ('location', 'full_name', 'short_name')))
     if ma and q['bk'] != 'Novig':
@@ -52,11 +73,13 @@ def add_link(C, g, q):
     """Opens Potential bets with the add-to-card form filled in. Everything it needs is in the link, so it works even after the play stops passing."""
     n = lambda t, full: (t or {}).get('location') or full
     v = [C.iso(g['t']), n(g.get('ta'), g['a']), n(g.get('th'), g['h']), f"{q['l']:g}", str(q['od']), q['bk'], f"{q['fg']:g}", f"{100 * q['sh']:.1f}"]
+    if q.get('flat'): v.append('flat')
     return 'https://23aatrain.github.io/prop-card/cbb-bets.html#add1h=' + '~'.join(urllib.parse.quote(x, safe='') for x in v)
 
 
 def books_line(q, games):
     """How many books pass, what that did in the backtest, and the live paper record of plays like it."""
+    if q.get('flat'): return f"Books passing: {', '.join(q['trig'])} ({len(q['trig'])}). The moving cutoff doesn't like this one. Plays like it went 252-212 (54.3%, +1.1%) in the backtest, close to break-even."
     P = q.get('ps') or q['trig']; many = len(P) > 1; D = [x for x in (games or {}).values() if x.get('r') and x.get('ps') and (len(x['ps']) > 1) == many]; c = lambda r: sum(x['r'] == r for x in D)
     return (f"Books passing: {', '.join(P)} ({len(P)}). " + ('Plays with 2+ books went 110-54 (67.1%)' if many else 'Plays with only one book went 149-109 (57.8%)')
             + f" in the backtest, {c('W')}-{c('L')} live on paper.")
@@ -79,13 +102,14 @@ def text(C, M, g, q, rec, kind='bet', now=None, games=None):
         if fan: why.append("Fanatics' number lost about 4% in the backtest (84-80).")
         return (f"**{head}: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {'tomorrow ' if d == 1 else ''}{tip} ET\n" + '\n'.join(why)
                 + f"\nIt stops passing below {n(f)}." + ("\nMassachusetts team: Novig only." if q.get('ma') else ''))
-    return (f"**CBB bet: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {tip} ET\n"
+    return (f"**CBB bet{' (flat 48% only)' if q.get('flat') else ''}: 1st half Under {n(q['l'])} ({od}) at {q['bk']}**\n{g['a']} @ {g['h']}, tip {tip} ET\n"
             f"Best now: {' · '.join(f'{b} {n(l)} ({o:+d})' for l, o, b in offers(C, M, g, q))}.\n"
             f"Risk {risk(.5, q['od']):.2f}u to win 0.5u at {q['bk']}'s {od}. Take it at {n(f)} or higher, -130 or better.\n"
-            f"Why: {q.get('by') or q['trig'][0]} prices the first half at {100 * q['sh']:.1f}% of its {n(q['fg'])} total. Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%."
+            f"Why: {q.get('by') or q['trig'][0]} prices the first half at {100 * q['sh']:.1f}% of its {n(q['fg'])} total. "
+            + ('The flat rule plays 48% or more.' if q.get('flat') else f"Normal for a {n(abs(q['sp']))}-point spread is {100 * M.normal(q['sp']):.1f}%.")
             + ("\nMassachusetts team: Novig only." if q.get('ma') else '')
             + ("\nCheck that Novig has enough available at that price." if q['bk'] == 'Novig' else '')
-            + f"\n{books_line(q, games)}\nMoving cutoff paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
+            + f"\n{books_line(q, games)}\n{'Flat 48%' if q.get('flat') else 'Moving cutoff'} paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
 
 
 def run(C, S, games, now, hook=None):
@@ -101,15 +125,16 @@ def run(C, S, games, now, hook=None):
         near = left <= timedelta(minutes=LEAD)
         if not near and (i in S['early'] or now.astimezone(C.ET).hour < 8): continue
         q = playable(M, g)
+        if FLAT and near and (not q or q['fan']): q = playable(M, g, True) or q          # moving cutoff first; one bet a game
         if not q: continue
         kind = 'early' if not near else 'fan' if q['fan'] else 'bet'; log = {'early': S['early'], 'fan': S['fan'], 'bet': A}[kind]
         if i in log or (kind != 'bet' and not EXTRAS): continue
-        if post(hook, text(C, M, g, q, (S.get('mv') or {}).get('rec'), kind, now, (S.get('mv') or {}).get('games'))): log[i] = dict(t=C.iso(g['t']), at=C.iso(now), l=q['l'], od=q['od'], bk=q['bk']); n += 1
+        if post(hook, text(C, M, g, q, S.get('rec') if q.get('flat') else (S.get('mv') or {}).get('rec'), kind, now, (S.get('mv') or {}).get('games'))): log[i] = dict(t=C.iso(g['t']), at=C.iso(now), l=q['l'], od=q['od'], bk=q['bk'], **(dict(flat=1) if q.get('flat') else {})); n += 1
     return n
 
 
 def test():
-    global EXTRAS
+    global EXTRAS, FLAT
     EXTRAS = True
     import cbb_halves as C, cbb_halves_more as M, cbb_novig as V, io, contextlib
     from datetime import datetime, timezone
@@ -138,6 +163,13 @@ def test():
     assert 'Books passing: theScore (1). Plays with only one book went 149-109' in t, t
     n, t, _ = go(gm({'4620': bk(150, 73, -3), '68': bk(150, 73, -3)}), near, {'mv': {'games': {'a': dict(r='W', ps=['x', 'y']), 'b': dict(r='L', ps=['x']), 'c': dict(r='L')}}})
     assert 'Books passing: theScore, DraftKings (2). Plays with 2+ books went 110-54 (67.1%) in the backtest, 1-0 live on paper.' in t and 'DraftKings 73' not in t, t
+    # flat 48% (Dec 29 2026): 73.5/150.5 = 48.8% passes flat at a 25-point spread but not the moving cutoff (49.0%)
+    fl = {'4620': bk(150.5, 73.5, -25)}; n, t, S = go(gm(fl)); assert n == 1 and '**CBB bet (flat 48% only): 1st half Under 73.5 (-110) at theScore**' in t and 'Take it at 72.5 or higher' in t and '252-212' in t and '~flat>)' in t and 'Flat 48% paper record' in t, t
+    assert S['alerts']['1']['flat'] == 1 and go(gm(fl), near, S)[0] == 0 and go(gm(fl), tip - timedelta(hours=3))[0] == 0
+    assert go(gm({'2988': bk(150.5, 73.5, -25)}))[0] == 0 and go(gm({'4620': bk(150.5, 73.5, -25, -140)}))[0] == 0      # Fanatics alone; price
+    assert 'flat' not in go(gm(ts))[1] and go(gm(fl, 'Boston College'))[0] == 0                                         # moving cutoff wins; Massachusetts only at Novig
+    n, t, _ = go(gm(fl | {'69': bk(151.5, 74, -25)})); assert n == 1 and 'Under 74 (-110) at FanDuel' in t, t
+    FLAT = False; assert go(gm(fl))[0] == 0; FLAT = True
     print('cbb_1h_alerts: all checks passed')
 
 

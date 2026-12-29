@@ -1314,6 +1314,33 @@
       "source": "https://www.on3.com/teams/nebraska-cornhuskers/news/with-key-linebackers-out-rhule-emphasizes-prove-it-time-for-reserves/",
       "first_seen": "2026-12-27T20:59:00Z",
       "note": "On3 Dec 27: questionable; Husker Corner Dec 27: still injured, status uncertain; played Nebraska's last game"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Will Echoles",
+      "pos": "DT",
+      "reason": "injury (awaiting medical clearance)",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-28T18:57:00Z",
+      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Edwin Joseph",
+      "pos": "DB",
+      "reason": "injury (awaiting medical clearance)",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-28T18:57:00Z",
+      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Keaton Thomas",
+      "pos": "LB",
+      "reason": "injury (awaiting medical clearance)",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-28T18:57:00Z",
+      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
     }
   ],
   "absences": [
@@ -4426,6 +4453,14 @@
       "source": "https://www.vegasodds.com/ncaaf/picks/first-responder-bowl/",
       "first_seen": "2026-12-15T12:00:00Z",
       "note": "backup QB; portal plan first reported Dec 12 (ESPN); VegasOdds (Dec 21) and The Game Haus (Dec 18, upd. Dec 23) say Baker and Kukuk are in the portal and aren't expected to play the First Responder Bowl; Jackson Bradley expected to start"
+    },
+    {
+      "team": "Clemson",
+      "player": "Marcell Gipson Jr.",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/clemson-tigers/why-is-this-true-freshman-leaving-clemson-right-before-kickoff-against-oklahoma-state/",
+      "first_seen": "2026-12-28T14:50:50Z",
+      "note": "true freshman nickel DB; Heavy Dec 28: will not play the Pop-Tarts Bowl, plans to enter the portal (SI Dec 24 had him projected to start at nickel)"
     }
   ]
 }

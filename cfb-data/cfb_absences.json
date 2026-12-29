@@ -524,15 +524,6 @@
       "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); BCA lists portal reported Dec 11; has not opted out"
     },
     {
-      "team": "Houston",
-      "player": "Kenzy West",
-      "pos": "CB",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-13T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
       "team": "Louisville",
       "player": "Naeer Jackson",
       "pos": "OT",
@@ -1332,6 +1323,15 @@
       "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
       "first_seen": "2026-12-26T12:00:00Z",
       "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
+    },
+    {
+      "team": "LSU",
+      "player": "Princewill Umanmielen",
+      "pos": "EDGE",
+      "reason": "declared for NFL draft",
+      "source": "https://www.toptierstate.net/articles/princewill-umanmielen-lsu-nfl-draft",
+      "first_seen": "2026-12-28T21:29:00Z",
+      "note": "declared Dec 28 (The Advocate 3:29 pm CT); no word on the Liberty Bowl as of Dec 28"
     }
   ],
   "absences": [
@@ -4622,6 +4622,22 @@
       "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-football-fairey-chevrolet-birmingham-ecu-2026/",
       "first_seen": "2026-12-24T12:45:00Z",
       "note": "K (Houston transfer); On3 (Dec 24): remains ineligible; not a regular"
+    },
+    {
+      "team": "Houston",
+      "player": "Kenzy West",
+      "reason": "transfer portal",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/oregon-opt-outs-houston-opt-outs-alamo-bowl-college-football/93409263007/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "CB; portal plan first listed Dec 13 (Blue Chip tracker); USA Today Dec 29 16:17 UTC: won't play in the Alamo Bowl"
+    },
+    {
+      "team": "USC",
+      "player": "Luke Wafle",
+      "reason": "transfer portal",
+      "source": "https://www.toptierstate.net/articles/luke-wafle-usc-transfer-portal",
+      "first_seen": "2026-12-28T21:39:00Z",
+      "note": "DE/edge; portal plan first reported by ESPN's Pete Thamel Dec 28 3:39 pm CT; The Athletic (Feldman) and On3: did not travel to Las Vegas for the bowl"
     }
   ]
 }

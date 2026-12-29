@@ -1,2 +1,17 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-16,2026-12-28,NYG @ DET,48.8,50.5,Under,1.7,C,20.5,28.4,indoors,1.5
+17,2027-01-03,DEN @ NE,42.6,38.5,Over,4.1,B,21.0,21.6,"28F, wind 8 mph",2.2
+17,2027-01-03,LV @ ARI,50.6,46.5,Over,4.1,B,26.9,23.7,indoors,1.7
+17,2027-01-03,IND @ CLE,44.4,40.5,Over,3.9,B,19.5,24.9,"40F, wind 7 mph",1.9
+17,2027-01-03,PIT @ TEN,41.0,37.5,Over,3.5,B,22.7,18.2,"60F, wind 4 mph",1.3
+17,2027-01-03,BUF @ MIA,46.8,43.5,Over,3.3,B,32.2,14.5,"75F, wind 11 mph",1.1
+17,2027-01-03,DET @ CHI,47.3,50.5,Under,3.2,B,22.0,25.3,"41F, wind 11 mph",1.6
+17,2027-01-03,LA @ TB,43.2,40.5,Over,2.7,C,23.7,19.4,"72F, wind 4 mph",2.3
+17,2027-01-03,MIN @ NYJ,39.9,37.5,Over,2.4,C,19.6,20.3,"42F, wind 10 mph",1.7
+17,2026-12-31,BAL @ CIN,49.5,51.5,Under,2.0,C,21.9,27.6,"34F, wind 5 mph",1.5
+17,2027-01-03,NO @ ATL,46.4,44.5,Over,1.9,C,24.4,22.0,indoors,1.3
+17,2027-01-04,HOU @ GB,40.9,42.5,Under,1.6,C,18.7,22.2,"33F, wind 17 mph",1.9
+17,2027-01-02,WAS @ JAX,44.1,45.5,Under,1.4,D,17.8,26.2,"66F, wind 4 mph",1.5
+17,2027-01-03,NYG @ DAL,52.6,53.5,Under,0.9,D,25.4,27.2,indoors,1.0
+17,2027-01-03,PHI @ SF,40.7,41.5,Under,0.8,D,13.3,27.4,"52F, wind 13 mph",2.1
+17,2027-01-02,KC @ LAC,43.0,43.5,Under,0.5,D,25.9,17.1,indoors,1.3
+17,2027-01-03,SEA @ CAR,45.7,45.5,Over,0.2,D,25.5,20.3,"59F, wind 4 mph",2.3

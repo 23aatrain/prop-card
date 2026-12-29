@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 6:24 PM ET",
+"updated": "Tue Dec 29, 6:34 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -309,14 +309,14 @@
 }
 ],
 "line": 6.5,
-"odds": -120.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 6.8,
 "min": 23.3,
 "p": 0.492,
 "push": 0.0,
-"ev": -0.098
+"ev": -0.091
 }
 },
 {
@@ -340,7 +340,7 @@
 ],
 "line": 13.5,
 "odds": -115.0,
-"book": "FanDuel",
+"book": "BetMGM",
 "model": {
 "proj": 13.7,
 "min": 33.1,
@@ -380,7 +380,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Chicago Bulls @ Atlanta Hawks",
@@ -411,7 +411,7 @@
 ],
 "line": 17.5,
 "odds": -105.0,
-"book": "Fanatics",
+"book": "theScore Bet",
 "model": {
 "proj": 16.6,
 "min": 29.7,
@@ -431,7 +431,7 @@
 "tip_et": "Tue Dec 29, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Milwaukee Bucks @ Oklahoma City Thunder",
@@ -664,15 +664,15 @@
 "posted": "5:48 PM"
 }
 ],
-"line": 7.5,
-"odds": -135.0,
-"book": "Fanatics",
+"line": 6.5,
+"odds": 100.0,
+"book": "Caesars",
 "model": {
 "proj": 7.1,
 "min": 17.2,
-"p": 0.575,
+"p": 0.497,
 "push": 0.0,
-"ev": 0.001
+"ev": -0.005
 }
 },
 {
@@ -899,7 +899,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Philadelphia 76ers @ Sacramento Kings",
@@ -937,36 +937,6 @@
 "p": 0.542,
 "push": 0.0,
 "ev": 0.045
-}
-},
-{
-"player": "Precious Achiuwa",
-"team": "Sacramento Kings",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1413-1382-85",
-"units": 139.0,
-"line": 1.5,
-"odds": -135.0,
-"posted": "5:43 PM"
-}
-],
-"line": 1.5,
-"odds": -150.0,
-"book": "theScore Bet",
-"model": {
-"proj": 1.4,
-"min": 29.3,
-"p": 0.579,
-"push": 0.0,
-"ev": -0.035
 }
 },
 {
@@ -1027,6 +997,36 @@
 "p": 0.276,
 "push": 0.0,
 "ev": -0.484
+}
+},
+{
+"player": "Precious Achiuwa",
+"team": "Sacramento Kings",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 1.5,
+"odds": -135.0,
+"posted": "5:43 PM"
+}
+],
+"line": 1.5,
+"odds": -135.0,
+"book": "",
+"model": {
+"proj": 1.4,
+"min": 29.3,
+"p": 0.579,
+"push": 0.0,
+"ev": 0.008
 }
 },
 {
@@ -1101,6 +1101,36 @@
 },
 "logged": "Dec 29 4:31 PM",
 "src": "Action Network"
+},
+{
+"player": "Fred VanVleet",
+"team": "Houston Rockets",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Adam Thompson",
+"src": "SportsLine",
+"rec": "57-54-0",
+"units": -5.7,
+"line": 4.5,
+"odds": -147.0,
+"posted": "5:03 PM"
+}
+],
+"line": 5.5,
+"odds": 124.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.5,
+"min": 29.2,
+"p": 0.43,
+"push": 0.0,
+"ev": -0.037
+}
 },
 {
 "player": "Amen Thompson",

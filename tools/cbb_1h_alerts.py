@@ -12,7 +12,7 @@ Two more messages, neither called a bet (Aidan, Dec 23 2026, after Georgetown-UC
 Flat 48% too since Dec 29 2026 (Aidan: "Also turn on flat 48 betting"): when the moving cutoff has no bet on a game but FanDuel, BetMGM, Caesars
 or theScore prices its first half at 48%+ of its own total, that Under is sent, marked "flat 48% only". One bet a game either way. The plays
 this adds went only 243-215 (53.1%, -1.3%) in the backtest without stale-looking lines (252-212, +1.1% with them) and the message says so; plays both rules like went 188-125 (60.1%, +11.3%).
-FLAT = False turns it off.
+FLAT = False turns it off, and it has been off since that evening.
 Stale lines (Aidan, Dec 29 2026: "Make sure the lines aren't stale"): the feed is taken to have no line age, so fresh() drops a book that sits alone
 away from the rest, before anything is judged: 1H total OFF1+ points over the middle of 3+ other books with none within a point of it, or full-game
 total OFFG+ away on the same terms. Novig is a live exchange price and isn't dropped. Messages give the time the lines were read.
@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
 EXTRAS = False   # early looks and Fanatics-only notices
-FLAT = True      # flat 48% plays the moving cutoff doesn't send
+FLAT = False     # flat 48% plays the moving cutoff doesn't send: off since the evening of Dec 29 2026 (-1.3% without stale-looking lines)
 
 
 OFF1, OFFG = 1.5, 3.0
@@ -161,7 +161,7 @@ def run(C, S, games, now, hook=None):
 
 def test():
     global EXTRAS, FLAT
-    EXTRAS = True
+    EXTRAS = FLAT = True
     import cbb_halves as C, cbb_halves_more as M, cbb_novig as V, io, contextlib
     from datetime import datetime, timezone
     def bk(fg, h1, sp, u=-110): return {'event': dict(total=[dict(side='over', value=fg, odds=-110, is_live=False)], spread=[dict(side='home', value=sp, is_live=False)]), 'firsthalf': dict(total=[dict(side='under', value=h1, odds=u, is_live=False)])}

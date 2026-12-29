@@ -436,10 +436,12 @@ function periodView(g, per) {
   if (!g || !per) return g;
   const n = 1;   // college basketball plays halves: the first half is period 1
   if (g.state === 'pre') return g;
-  const done = g.state === 'post' || g.per > n;
-  if (!g.home.ls.length && !g.away.ls.length) return null;
-  const sum = ls => ls.slice(0, n).reduce((a, x) => a + x, 0);
-  return Object.assign({}, g, { state: done ? 'post' : 'in', home: Object.assign({}, g.home, { score: sum(g.home.ls) }), away: Object.assign({}, g.away, { score: sum(g.away.ls) }) });
+  // Dec 29 2026 (Aidan: "grade first half bets at halftime"): done at the break itself, not when the 2nd half starts
+  const brk = g.per === n && /^(half|end of (the )?1st|0:00|0\.0\b)/i.test(String(g.detail || '').trim());
+  const done = g.state === 'post' || g.per > n || brk, whole = g.state === 'in' && g.per === n;
+  if (!whole && !g.home.ls.length && !g.away.ls.length) return null;
+  const pts = t => whole ? t.score : t.ls.slice(0, n).reduce((a, x) => a + x, 0);   // until the 2nd half starts the game score is the first-half score
+  return Object.assign({}, g, { state: done ? 'post' : 'in', home: Object.assign({}, g.home, { score: pts(g.home) }), away: Object.assign({}, g.away, { score: pts(g.away) }) });
 }
 // Nov 27 2026: on a multi-game parlay (no single away/home), find each leg's own game from its team, so it grades and shows its logo.
 function legGame(b, l) {
@@ -455,7 +457,8 @@ function gamesOf(b) {
   return out;
 }
 // a single first-half bet (type or bet starts with 1H, added from Potential bets or the Line Shop, Dec 23 2026) reads the first-half score only
-const oneHalf = b => /^\s*1h\b/i.test(b.type || '') ? Object.assign({}, b, { type: String(b.type).replace(/^\s*1h\s+/i, ''), bet: String(b.bet || '').replace(/^\s*1h\s+/i, '') }) : null;
+const H1_RE = /^\s*(1h|1st half|first half)\b\s*/i;
+const oneHalf = b => H1_RE.test(b.type || '') || H1_RE.test(b.bet || '') ? Object.assign({}, b, { type: String(b.type || '').replace(H1_RE, ''), bet: String(b.bet || '').replace(H1_RE, '') }) : null;
 const isParlay = b => /parlay/i.test(b.type || '') || /^\s*parlay/i.test(b.bet || '');
 function liveResult(b, g) {
   if (!isParlay(b)) { const x = oneHalf(b); if (x) { const v = periodView(g, '1H'); return v ? liveResult(x, v) : null; } }

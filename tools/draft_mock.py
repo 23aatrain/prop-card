@@ -11,7 +11,8 @@ How the mock is made (same method as the Claude tracker page, backtested on the 
      is within 4 spots of the best player left; otherwise the best player left. The 4-spot window tested best on the
      2025 and 2026 drafts (average miss 5.8 picks vs 6.7 for the plain board).
 Write-ups come from draft-data/writeups.json (written by the weekly Claude run); a player without one gets a short
-data-only line. Kalshi No. 1 pick prices come from draft-data/kalshi_log.csv when tools/draft_kalshi.py has run.
+data-only line. Our own NFL player comps are in draft-data/comps.json, which draft.html reads directly; the printout
+marks any first-rounder without one. Kalshi No. 1 pick prices come from draft-data/kalshi_log.csv when tools/draft_kalshi.py has run.
 
 Usage: python3 tools/draft_mock.py            (run from the repo root)"""
 import csv, json, os, re, statistics as st
@@ -165,9 +166,11 @@ def main():
     with open(os.path.join(D, 'mock.json'), 'w') as f:
         json.dump(out, f, indent=1)
     print('mock.json: %d picks, board %d players, %d mocks, sim %s' % (len(picks), len(bd), len(mocks), sim_updated))
+    comps = load('comps.json', {'players': {}})['players']
     for p in picks:
-        print('%2d %-18s %-24s %-5s %s%s' % (p['pick'], p['team'] + ('*' if p['via'] else ''), p['player'], p['pos'],
-                                            'fit' if p['fit'] else 'BPA', '' if p['writeup_date'] else '  (no write-up)'))
+        print('%2d %-18s %-24s %-5s %s%s%s' % (p['pick'], p['team'] + ('*' if p['via'] else ''), p['player'], p['pos'],
+                                            'fit' if p['fit'] else 'BPA', '' if p['writeup_date'] else '  (no write-up)',
+                                            '' if norm(p['player']) in comps else '  (no comp: add one to comps.json)'))
 
 
 if __name__ == '__main__':

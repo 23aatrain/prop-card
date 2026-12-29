@@ -68,6 +68,11 @@ a{color:var(--turf)}
 .pk .pmeta{font-size:13px;color:var(--mute)}
 .pk .pos{display:inline-block;font:700 11px var(--body);letter-spacing:.06em;padding:1px 6px;border-radius:4px;background:var(--turf);color:#fff;margin-right:6px;vertical-align:1px}
 .pk p{margin:0;font-size:14.5px}
+.pk .comp{border-left:3px solid var(--gold);padding-left:12px}
+.pk .comp b{display:block;font:700 18px/1.2 var(--disp);letter-spacing:.02em}
+.pk .comp b span{color:var(--gold)}
+.pk .comp p{font-size:14px}
+.pk .comp small{color:var(--mute);font-size:12.5px}
 .pk .stats{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--mute)}
 .pk .stats span{border:1px solid var(--line);border-radius:6px;padding:1px 7px}
 .pk .stats .fit{border-color:var(--turf);color:var(--turf);font-weight:600}
@@ -95,6 +100,7 @@ a{color:var(--turf)}
 <section>
  <h2>How it works</h2>
  <p class="note">Consensus: every player in the first round of any mock below, ranked by his average pick. Draft order: from the NFL playoff sim; the 18 teams with the lowest playoff chance pick 1–18 by projected wins, the rest pick 19–32 by Super Bowl chance, and traded picks go to their new owners. Needs: each team takes the best player on the board who fills one of its needs, if he is within 4 spots of the best player left; otherwise it takes the best player left. That 4-spot window tested best on the 2025 and 2026 drafts, missing real draft slots by 5.8 picks on average against 6.7 for the plain consensus. About a quarter of real first-rounders weren't in any December mock in those years, and the quarterback slots were the least reliable. Updated every week.</p>
+ <p class="note">Our comps: our own picks, based on each player's size, listed strengths and weaknesses, and NFL draft measurements. They describe playing style, not how good a career he'll have.</p>
  <p class="note" id="src"></p>
 </section>
 
@@ -105,7 +111,10 @@ a{color:var(--turf)}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const fmtDate=s=>{if(!s)return '';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-US',{month:'short',day:'numeric'})};
-let data=null,pos='All';
+let data=null,pos='All',comps={};
+// same name key as norm() in tools/draft_mock.py
+const nameKey=s=>String(s).toLowerCase().replace(/[.']/g,'').replace(/\b(iv|iii|ii|jr|sr)\b/g,'').replace('gregory','greg').replace(/\s+/g,' ').trim();
+const compBox=n=>{const c=comps[nameKey(n)];return c?`<div class="comp"><b><span>Our comp:</span> ${esc(c.comp)}</b><p>${esc(c.why)}</p>${c.size?`<small>${esc(c.size)} lb now · ${esc(c.comp)} was ${esc(c.comp_size)} lb at the draft</small>`:''}</div>`:''};
 function card(p){
  const rng=p.best===p.worst?'No. '+p.best:'Nos. '+p.best+'–'+p.worst;
  return `<article class="pk" data-pos="${esc(p.pos)}">
@@ -115,6 +124,7 @@ function card(p){
   <div class="pl">${p.school_logo?`<img class="slogo" src="${esc(p.school_logo)}" alt="${esc(p.school)} logo" loading="lazy">`:'<span></span>'}
    <span><span class="pname">${esc(p.player)}</span><br><span class="pmeta"><span class="pos">${esc(p.pos)}</span>${esc(p.school)}</span></span></div>
   <p>${esc(p.writeup)}</p>
+  ${compBox(p.player)}
   <div class="stats"><span class="${p.fit?'fit':''}">${p.fit?'Fills a need':'Best available'}</span><span>Consensus avg ${Number(p.avg).toFixed(1)}</span><span>In ${p.in_mocks} of ${data.mocks.length} mocks, ${rng}</span>${p.kalshi_no1?`<span class="k">Kalshi No. 1 pick: ${p.kalshi_no1}%</span>`:''}</div>
  </article>`;
 }
@@ -123,8 +133,9 @@ function draw(){
  $('picks').innerHTML=list.map(card).join('')||'<p class="note">No picks at this position.</p>';
  for(const b of $('filters').children)b.setAttribute('aria-pressed',b.dataset.p===pos);
 }
-fetch('draft-data/mock.json?v='+Date.now()).then(r=>r.json()).then(d=>{
- data=d;
+Promise.all([fetch('draft-data/mock.json?v='+Date.now()).then(r=>r.json()),
+ fetch('draft-data/comps.json?v='+Date.now()).then(r=>r.json()).catch(()=>({players:{}}))]).then(([d,c])=>{
+ data=d;comps=c.players||{};
  $('sub').textContent=`Updated ${fmtDate(d.built)}. Built from ${d.mocks.length} expert mocks, team needs and the draft order from our NFL playoff sim (${d.sim_updated}).`;
  $('top3').innerHTML=d.picks.slice(0,3).map(p=>`<div class="hero"><span class="no">${p.pick}</span><b>${esc(p.player)}</b><span>${esc(p.pos)} · ${esc(p.school)}</span><span><img src="${esc(p.team_logo)}" alt="">${esc(p.team)}${p.via?' (via '+esc(p.via)+')':''}</span></div>`).join('');
  const P=['All',...new Set(d.picks.map(p=>p.pos))];
@@ -132,8 +143,8 @@ fetch('draft-data/mock.json?v='+Date.now()).then(r=>r.json()).then(d=>{
  $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pos=b.dataset.p;try{sessionStorage.setItem('draftPos',pos)}catch(_){}draw()});
  try{const s=sessionStorage.getItem('draftPos');if(s&&P.includes(s))pos=s}catch(_){}
  draw();
- $('bh').innerHTML='<th class="n">#</th><th>Player</th><th>Pos</th><th>School</th><th class="n">Avg</th>'+d.mocks.map(m=>`<th class="n" title="${esc(m.name)}">${esc(m.key)}</th>`).join('');
- $('bb').innerHTML=d.board.map(o=>`<tr><td class="n">${o.rank}</td><td>${esc(o.player)}</td><td>${esc(o.pos)}</td><td>${esc(o.school)}</td><td class="n">${Number(o.avg).toFixed(1)}</td>${d.mocks.map(m=>`<td class="n">${o.by_mock[m.key]??'–'}</td>`).join('')}</tr>`).join('');
+ $('bh').innerHTML='<th class="n">#</th><th>Player</th><th>Pos</th><th>School</th><th>Our comp</th><th class="n">Avg</th>'+d.mocks.map(m=>`<th class="n" title="${esc(m.name)}">${esc(m.key)}</th>`).join('');
+ $('bb').innerHTML=d.board.map(o=>`<tr><td class="n">${o.rank}</td><td>${esc(o.player)}</td><td>${esc(o.pos)}</td><td>${esc(o.school)}</td><td>${esc(comps[nameKey(o.player)]?.comp||'')}</td><td class="n">${Number(o.avg).toFixed(1)}</td>${d.mocks.map(m=>`<td class="n">${o.by_mock[m.key]??'–'}</td>`).join('')}</tr>`).join('');
  $('tb').innerHTML=d.traded.map(t=>{const p=d.picks.find(x=>x.via===t.from);return `<tr><td>${p?'No. '+p.pick:''}</td><td>${esc(t.from)}</td><td>${esc(t.to)}</td><td>${esc(t.deal)}</td></tr>`}).join('');
  const src=$('src');src.textContent='Mocks: ';
  d.mocks.forEach((m,i)=>{const a=document.createElement('a');a.href=m.url;a.textContent=`${m.key} = ${m.name} (${fmtDate(m.date)})`;src.append(a);if(i<d.mocks.length-1)src.append(' · ')});

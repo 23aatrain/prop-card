@@ -1,0 +1,406 @@
+{
+ "updated": "2026-12-28",
+ "note": "Our own NFL player comps for draft.html, shown under each pick. Style and size matches written by us, not copied from other sites (known published comps were avoided). size = listed college height and weight; comp_size = the NFL player's draft measurements (nflverse combine data). Keys are the norm() names from tools/draft_mock.py. Add an entry when a new player joins the first round.",
+ "players": {
+  "drew mestemaker": {
+   "name": "Drew Mestemaker",
+   "size": "6-4, 211",
+   "comp": "Jordan Love",
+   "comp_size": "6-4, 224",
+   "why": "Big arm, easy movement and a frame to build on, with field vision and decisions still catching up. Love came out just as raw and needed time to sit and learn.",
+   "date": "2026-12-28"
+  },
+  "jeremiah smith": {
+   "name": "Jeremiah Smith",
+   "size": "6-3, 223",
+   "comp": "Andre Johnson",
+   "comp_size": "6-2, 230",
+   "why": "Too big for corners and too fast for safeties, with hands to match. Johnson had the same mix and was an outside No. 1 from his first season.",
+   "date": "2026-12-28"
+  },
+  "colin simmons": {
+   "name": "Colin Simmons",
+   "size": "6-3, 245",
+   "comp": "Will Anderson Jr.",
+   "comp_size": "6-4, 253",
+   "why": "Wins with a fast first step and effort that never drops, not with size. Anderson faced the same \"needs more weight\" question and rushed well anyway.",
+   "date": "2026-12-28"
+  },
+  "jordan seaton": {
+   "name": "Jordan Seaton",
+   "size": "6-5, 311",
+   "comp": "Charles Cross",
+   "comp_size": "6-5, 307",
+   "why": "A light-footed left tackle who is ahead as a pass blocker and behind in the run game. That was Cross's exact report coming out.",
+   "date": "2026-12-28"
+  },
+  "leonard moore": {
+   "name": "Leonard Moore",
+   "size": "6-2, 197",
+   "comp": "Marshon Lattimore",
+   "comp_size": "6-0, 193",
+   "why": "Size, speed and smooth man coverage at the top of the class, with injuries as the only real worry. Lattimore had the same tools and the same question.",
+   "date": "2026-12-28"
+  },
+  "cj carr": {
+   "name": "C.J. Carr",
+   "size": "6-3, 205",
+   "comp": "Brock Purdy",
+   "comp_size": "6-1, 212",
+   "why": "Throws early and on time, moves enough to extend a play, and wins with his head more than his frame.",
+   "date": "2026-12-28"
+  },
+  "charlie becker": {
+   "name": "Charlie Becker",
+   "size": "6-4, 207",
+   "comp": "Tee Higgins",
+   "comp_size": "6-4, 216",
+   "why": "A long outside target who wins downfield with body control and strong hands more than sharp routes.",
+   "date": "2026-12-28"
+  },
+  "dylan stewart": {
+   "name": "Dylan Stewart",
+   "size": "6-5, 245",
+   "comp": "Danielle Hunter",
+   "comp_size": "6-5, 252",
+   "why": "Length, bend and burst that are ahead of his college numbers. Hunter was also drafted on traits, and the sacks came later.",
+   "date": "2026-12-28"
+  },
+  "ellis robinson": {
+   "name": "Ellis Robinson",
+   "size": "6-0, 180",
+   "comp": "Nate Wiggins",
+   "comp_size": "6-1, 173",
+   "why": "A smooth cover corner whose thin frame is the only real knock. Wiggins went in the first round with the same report.",
+   "date": "2026-12-28"
+  },
+  "ashton hampton": {
+   "name": "Ashton Hampton",
+   "size": "6-3, 204",
+   "comp": "Carlton Davis",
+   "comp_size": "6-1, 203",
+   "why": "A big, physical press corner who can crowd receivers at the line and still turn and run.",
+   "date": "2026-12-28"
+  },
+  "jackson harris": {
+   "name": "Jackson Harris",
+   "size": "6-2, 202",
+   "comp": "Davante Adams",
+   "comp_size": "6-1, 212",
+   "why": "Gets open with releases and quick feet, then adds yards after the catch and scores near the goal line. He doesn't need elite speed to do it.",
+   "date": "2026-12-28"
+  },
+  "xavier gilliam": {
+   "name": "Xavier Gilliam",
+   "size": "6-2, 305",
+   "comp": "Grady Jarrett",
+   "comp_size": "6-1, 304",
+   "why": "A compact tackle who beats guards off the snap, then has the strength to finish.",
+   "date": "2026-12-28"
+  },
+  "chris cole": {
+   "name": "Chris Cole",
+   "size": "6-3, 235",
+   "comp": "Zack Baun",
+   "comp_size": "6-2, 238",
+   "why": "A blitzer with range who barely started before breaking out in a bigger role. Baun's career turned the same way once he moved inside.",
+   "date": "2026-12-28"
+  },
+  "will echoles": {
+   "name": "Will Echoles",
+   "size": "6-3, 315",
+   "comp": "Javon Hargrave",
+   "comp_size": "6-1, 309",
+   "why": "A nose tackle who wins with quickness, so he can stay on the field on passing downs.",
+   "date": "2026-12-28"
+  },
+  "boubacar traore": {
+   "name": "Boubacar Traore",
+   "size": "6-5, 253",
+   "comp": "Josh Sweat",
+   "comp_size": "6-4, 251",
+   "why": "Long and explosive, with a frame that still needs bulk. Sweat grew into a double-digit sack season.",
+   "date": "2026-12-28"
+  },
+  "zereoue williams": {
+   "name": "Zereoue Williams",
+   "size": "6-8, 305",
+   "comp": "Brian O'Neill",
+   "comp_size": "6-7, 297",
+   "why": "A tall, light tackle with a basketball background who mirrors rushers well and needs more power in the run game. O'Neill played high school basketball too.",
+   "date": "2026-12-28"
+  },
+  "darian mensah": {
+   "name": "Darian Mensah",
+   "size": "6-3, 205",
+   "comp": "Mac Jones",
+   "comp_size": "6-2, 217",
+   "why": "Accurate and calm in the pocket, without much arm or running to bail him out. He'll need a good supporting cast.",
+   "date": "2026-12-28"
+  },
+  "kelley jones": {
+   "name": "Kelley Jones",
+   "size": "6-4, 195",
+   "comp": "Richard Sherman",
+   "comp_size": "6-3, 195",
+   "why": "Rare length for a corner, tough against the run, and better pressing or playing zone than chasing quick receivers. Same height and weight range as Sherman.",
+   "date": "2026-12-28"
+  },
+  "nick marsh": {
+   "name": "Nick Marsh",
+   "size": "6-3, 203",
+   "comp": "Adonai Mitchell",
+   "comp_size": "6-2, 205",
+   "why": "Size and deep speed that jump out, with drops and loose routes holding him back.",
+   "date": "2026-12-28"
+  },
+  "jadan baugh": {
+   "name": "Jadan Baugh",
+   "size": "6-1, 228",
+   "comp": "Nick Chubb",
+   "comp_size": "5-11, 227",
+   "why": "Runs through first contact, keeps his balance and still has the burst to break a long one.",
+   "date": "2026-12-28"
+  },
+  "jamari johnson": {
+   "name": "Jamari Johnson",
+   "size": "6-5, 257",
+   "comp": "Dallas Goedert",
+   "comp_size": "6-5, 256",
+   "why": "Can line up in-line, block and still threaten the seam. Nearly the same size as Goedert.",
+   "date": "2026-12-28"
+  },
+  "greg johnson": {
+   "name": "Greg Johnson",
+   "size": "6-6, 325",
+   "comp": "Landon Dickerson",
+   "comp_size": "6-6, 333",
+   "why": "A huge interior lineman who can play guard or center. Dickerson had the same flexibility in college.",
+   "date": "2026-12-28"
+  },
+  "kj bolden": {
+   "name": "K.J. Bolden",
+   "size": "6-0, 195",
+   "comp": "Jessie Bates",
+   "comp_size": "6-2, 195",
+   "why": "Range and ball skills in deep coverage from a slim frame, plus real willingness to tackle.",
+   "date": "2026-12-28"
+  },
+  "reed harris": {
+   "name": "Reed Harris",
+   "size": "6-4, 220",
+   "comp": "Courtland Sutton",
+   "comp_size": "6-3, 218",
+   "why": "Strong, fast enough and at his best on contested catches and in the red zone.",
+   "date": "2026-12-28"
+  },
+  "austin simmons": {
+   "name": "Austin Simmons",
+   "size": "6-4, 220",
+   "comp": "Sam Darnold",
+   "comp_size": "6-3, 221",
+   "why": "A power arm who needed a change of team before it clicked. Darnold throws right-handed; Simmons is a lefty.",
+   "date": "2026-12-28"
+  },
+  "kj duff": {
+   "name": "K.J. Duff",
+   "size": "6-6, 225",
+   "comp": "Drake London",
+   "comp_size": "6-4, 219",
+   "why": "Wins jump balls in traffic without much separation. London had the same knock before the draft.",
+   "date": "2026-12-28"
+  },
+  "yhonzae pierre": {
+   "name": "Yhonzae Pierre",
+   "size": "6-3, 251",
+   "comp": "Alex Highsmith",
+   "comp_size": "6-3, 248",
+   "why": "A medium-sized edge who mixes speed with real physicality and plays the run too.",
+   "date": "2026-12-28"
+  },
+  "trevor lauck": {
+   "name": "Trevor Lauck",
+   "size": "6-5, 314",
+   "comp": "Joe Thuney",
+   "comp_size": "6-5, 304",
+   "why": "A clean, technical college left tackle who may end up inside. Thuney made that move and became one of the best guards in the league.",
+   "date": "2026-12-28"
+  },
+  "treydez green": {
+   "name": "Trey'Dez Green",
+   "size": "6-6, 238",
+   "comp": "Mike Gesicki",
+   "comp_size": "6-5, 247",
+   "why": "A basketball athlete who is really a giant receiver. Gesicki is the floor if the blocking never comes; Green's ceiling is higher.",
+   "date": "2026-12-28"
+  },
+  "aj holmes": {
+   "name": "A.J. Holmes Jr.",
+   "size": "6-2, 305",
+   "comp": "Larry Ogunjobi",
+   "comp_size": "6-3, 305",
+   "why": "A slightly undersized tackle who gets by on get-off and power.",
+   "date": "2026-12-28"
+  },
+  "dante moore": {
+   "name": "Dante Moore",
+   "size": "6-3, 206",
+   "comp": "Geno Smith",
+   "comp_size": "6-2, 218",
+   "why": "A precise passer whose ball placement is the selling point. Smith shows how far accuracy can carry a QB in the right offense.",
+   "date": "2026-12-28"
+  },
+  "emmanuel oyebadejo": {
+   "name": "Emmanuel Oyebadejo",
+   "size": "6-6, 299",
+   "comp": "Arik Armstead",
+   "comp_size": "6-7, 292",
+   "why": "Very tall, very athletic and still learning the game. Armstead also took a few years to turn tools into production.",
+   "date": "2026-12-28"
+  },
+  "kade pieper": {
+   "name": "Kade Pieper",
+   "size": "6-3, 298",
+   "comp": "Creed Humphrey",
+   "comp_size": "6-4, 302",
+   "why": "A center who wins with balance and hand placement instead of bulk.",
+   "date": "2026-12-28"
+  },
+  "anthonie knapp": {
+   "name": "Anthonie Knapp",
+   "size": "6-5, 304",
+   "comp": "Peter Skoronski",
+   "comp_size": "6-4, 313",
+   "why": "A college left tackle whose best NFL spot looks to be guard.",
+   "date": "2026-12-28"
+  },
+  "david stone": {
+   "name": "David Stone",
+   "size": "6-3, 312",
+   "comp": "Christian Barmore",
+   "comp_size": "6-4, 310",
+   "why": "An interior rusher with the size and movement skills to play several spots on the line.",
+   "date": "2026-12-28"
+  },
+  "kyngstonn viliamu-asa": {
+   "name": "Kyngstonn Viliamu-Asa",
+   "size": "6-3, 231",
+   "comp": "Ernest Jones",
+   "comp_size": "6-1, 230",
+   "why": "A downhill linebacker who looks for contact and sets the tone against the run.",
+   "date": "2026-12-28"
+  },
+  "devan thompkins": {
+   "name": "Devan Thompkins",
+   "size": "6-5, 300",
+   "comp": "Leonard Williams",
+   "comp_size": "6-5, 302",
+   "why": "Powerful and agile enough to play inside or out. Same height and nearly the same weight as Williams.",
+   "date": "2026-12-28"
+  },
+  "trevor goosby": {
+   "name": "Trevor Goosby",
+   "size": "6-7, 312",
+   "comp": "Kolton Miller",
+   "comp_size": "6-9, 309",
+   "why": "A very tall left tackle who handles speed well and needs more push in the run game.",
+   "date": "2026-12-28"
+  },
+  "ty benefield": {
+   "name": "Ty Benefield",
+   "size": "6-2, 208",
+   "comp": "Jaquan Brisker",
+   "comp_size": "6-1, 199",
+   "why": "A sturdy safety suited to playing near the line and covering tight ends.",
+   "date": "2026-12-28"
+  },
+  "jelani mcdonald": {
+   "name": "Jelani McDonald",
+   "size": "6-2, 199",
+   "comp": "Kamren Curl",
+   "comp_size": "6-1, 206",
+   "why": "A long safety who makes plays against both the run and the pass and can move around the formation.",
+   "date": "2026-12-28"
+  },
+  "cam coleman": {
+   "name": "Cam Coleman",
+   "size": "6-3, 204",
+   "comp": "George Pickens",
+   "comp_size": "6-3, 195",
+   "why": "Can catch almost anything, but his focus comes and goes.",
+   "date": "2026-12-28"
+  },
+  "ryan coleman-williams": {
+   "name": "Ryan Coleman-Williams",
+   "size": "",
+   "comp": "Jordan Addison",
+   "comp_size": "5-11, 173",
+   "why": "Wins with speed and sharp routes and has to prove a slight frame can hold up.",
+   "date": "2026-12-28"
+  },
+  "lance heard": {
+   "name": "Lance Heard",
+   "size": "6-6, 325",
+   "comp": "Morgan Moses",
+   "comp_size": "6-6, 314",
+   "why": "A big, powerful tackle who can play either side and isn't a dancer.",
+   "date": "2026-12-28"
+  },
+  "luke talich": {
+   "name": "Luke Talich",
+   "size": "",
+   "comp": "Jeremy Chinn",
+   "comp_size": "6-3, 221",
+   "why": "A safety and linebacker hybrid who is best near the ball.",
+   "date": "2026-12-28"
+  },
+  "amauri washington": {
+   "name": "A'Mauri Washington",
+   "size": "6-3, 330",
+   "comp": "D.J. Reader",
+   "comp_size": "6-3, 327",
+   "why": "A true anchor in the middle who moves better than his weight suggests. Same height and within 3 pounds.",
+   "date": "2026-12-28"
+  },
+  "lanorris sellers": {
+   "name": "LaNorris Sellers",
+   "size": "",
+   "comp": "Anthony Richardson",
+   "comp_size": "6-4, 244",
+   "why": "Rare power and speed at quarterback, with passing that comes and goes.",
+   "date": "2026-12-28"
+  },
+  "zabien brown": {
+   "name": "Zabien Brown",
+   "size": "6-0, 189",
+   "comp": "Jaylon Johnson",
+   "comp_size": "6-0, 193",
+   "why": "A steady outside corner with average size and speed who wins with technique.",
+   "date": "2026-12-28"
+  },
+  "will heldt": {
+   "name": "Will Heldt",
+   "size": "6-6, 260",
+   "comp": "George Karlaftis",
+   "comp_size": "6-4, 266",
+   "why": "A long, relentless edge who plays the run and wears tackles down.",
+   "date": "2026-12-28"
+  },
+  "jordan ross": {
+   "name": "Jordan Ross",
+   "size": "6-5, 254",
+   "comp": "Odafe Oweh",
+   "comp_size": "6-5, 257",
+   "why": "An edge with first-round traits whose production hasn't caught up yet.",
+   "date": "2026-12-28"
+  },
+  "arch manning": {
+   "name": "Arch Manning",
+   "size": "6-4, 219",
+   "comp": "Ryan Tannehill",
+   "comp_size": "6-4, 221",
+   "why": "A big, athletic passer who may need more time than his name suggests.",
+   "date": "2026-12-28"
+  }
+ }
+}

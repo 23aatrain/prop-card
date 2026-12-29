@@ -1296,6 +1296,15 @@
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
       "first_seen": "2026-12-29T08:47:00Z",
       "note": "KOOGA added Dec 29 12:47 AM PT as transfer portal; bowl status not confirmed by a dated report"
+    },
+    {
+      "team": "Auburn",
+      "player": "Gavin Jenkins",
+      "pos": "CB",
+      "reason": "injury",
+      "source": "https://bytewire.news/auburn-enters-gator-bowl-injured-players-transfer-announcements-ahead/",
+      "first_seen": "2026-12-28T16:34:00Z",
+      "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found"
     }
   ],
   "absences": [

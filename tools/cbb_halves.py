@@ -204,12 +204,11 @@ if __name__ == '__main__':
     games = list({g['id']: g for g in games}.values())
     try:
         import cbb_novig
-        fn = (S.get('fn') or {}).get('games') or {}
-        print('novig first-half prices on', cbb_novig.attach(sys.modules[__name__], games, lambda g: g['id'] in fn or best_under(g['mk']) or M.pick(sys.modules[__name__], 'mv', g['mk']), now), 'plays'); S.pop('err_nv', None)
+        print('novig first-half prices on', cbb_novig.attach(sys.modules[__name__], games, lambda g: best_under(g['mk']) or M.pick(sys.modules[__name__], 'mv', g['mk']), now), 'plays'); S.pop('err_nv', None)
     except Exception as e: S['err_nv'] = f'{type(e).__name__}: {e}'[:160]; print('novig', S['err_nv'])
-    wait = step(S, games, now)
+    wait = step(S, games, now); S.pop('fn', None)                     # First number test dropped (Aidan, Dec 28 2026)
     try:
-        w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'], 'first number', S['fn']['rec'])
+        w = M.track(sys.modules[__name__], S, games, now); S.pop('err_more', None); print('moving cutoff', S['mv']['rec'], '2H overs', S['so']['rec'])
         wait = min(x for x in (wait, w) if x) if wait or w else 0
         import cbb_1h_alerts
         print('discord', cbb_1h_alerts.run(sys.modules[__name__], S, games, now), 'sent')

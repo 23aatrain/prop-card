@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 10:32 AM ET",
+"updated": "Tue Dec 29, 11:03 AM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -164,14 +164,14 @@
 }
 ],
 "line": 8.5,
-"odds": -110.0,
+"odds": -120.0,
 "book": "BetMGM",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.003
+"ev": -0.042
 }
 },
 {

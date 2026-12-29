@@ -209,15 +209,6 @@
       "note": "announced Tue Dec 22 he will enter the draft (CBS/RotoWire 2:30 pm ET); no word on the Music City Bowl; Covers tracker lists him as an opt-out with no dated source"
     },
     {
-      "team": "South Carolina",
-      "player": "Zahbari Sandy",
-      "pos": "S",
-      "reason": "transfer portal reported",
-      "source": "https://www.si.com/college/southcarolina/south-carolina-football-roster-update-who-is-declaring-for-the-2027-nfl-draft-or-entering-the-transfer-portal-01m9x2sqpnyx",
-      "first_seen": "2026-12-15T15:19:20Z",
-      "note": "Beamer said Dec 15 he will enter the portal; no word on the Birmingham Bowl. Played one game this season"
-    },
-    {
       "team": "North Carolina",
       "player": "Melkart Abou Jaoude",
       "pos": "EDGE",
@@ -504,15 +495,6 @@
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
       "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
-      "team": "East Carolina",
-      "player": "Cayman Reynolds",
-      "pos": "OT",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-13T12:00:00Z",
-      "note": "offensive tackle, starter status unknown; listed as reported, not confirmed; bowl status unknown (one tracker)"
     },
     {
       "team": "Clemson",
@@ -1323,6 +1305,42 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-10-10T12:00:00Z",
       "note": "Covers (Dec 28): injured, has not played since Week 6; not a regular; first_seen approximate (first missed game)"
+    },
+    {
+      "team": "Oregon",
+      "player": "Jordon Davison",
+      "pos": "RB",
+      "reason": "injury, questionable",
+      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists questionable; SI Dec 25: played vs Washington after missing three games, trending positive"
+    },
+    {
+      "team": "Oregon",
+      "player": "Aaron Flowers",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.si.com/college/oregon/football/oregon-ducks-face-key-injury-questions-before-alamo-bowl",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Brayden Platt",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.si.com/college/oregon/football/oregon-ducks-face-key-injury-questions-before-alamo-bowl",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Matthew Johnson",
+      "pos": "DL",
+      "reason": "injury, doubtful",
+      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
     }
   ],
   "absences": [
@@ -4533,6 +4551,22 @@
       "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
       "first_seen": "2026-12-23T22:50:00Z",
       "note": "TE, injured and expected back next season (SI Dec 23 depth-chart story); not a regular; earliest injury report not found"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Zahbari Sandy",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/birmingham-bowl-opt-outs-whos-144254225.html",
+      "first_seen": "2026-12-15T15:19:20Z",
+      "note": "S; Beamer said Dec 15 he will enter the portal; USA TODAY Birmingham Bowl opt-out list (Dec 29 14:42 UTC) lists him as opted out (transfer portal); played one game this season"
+    },
+    {
+      "team": "East Carolina",
+      "player": "Cayman Reynolds",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/birmingham-bowl-opt-outs-whos-144254225.html",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "offensive tackle, starter status unknown; portal reported ~Dec 13 (Blue Chip Analytics); USA TODAY Birmingham Bowl opt-out list (Dec 29 14:42 UTC) lists him as opted out (transfer portal)"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 4:31 PM ET",
+"updated": "Tue Dec 29, 4:42 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -403,45 +403,6 @@
 "src": "Action Network"
 },
 {
-"player": "Jared McCain",
-"team": "Oklahoma City Thunder",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 17.5,
-"odds": -102.0,
-"posted": "8:30 AM"
-},
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 17.5,
-"odds": -102.0,
-"posted": "7:37 AM"
-}
-],
-"line": 18.5,
-"odds": -104.0,
-"book": "FanDuel",
-"model": {
-"proj": 20.0,
-"min": 31.5,
-"p": 0.532,
-"push": 0.0,
-"ev": 0.044
-}
-},
-{
 "player": "Ryan Rollins",
 "team": "Milwaukee Bucks",
 "stat": "Points",
@@ -472,6 +433,45 @@
 }
 },
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 17.5,
+"odds": -102.0,
+"posted": "8:30 AM"
+},
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 17.5,
+"odds": -102.0,
+"posted": "7:37 AM"
+}
+],
+"line": 18.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 20.0,
+"min": 31.5,
+"p": 0.532,
+"push": 0.0,
+"ev": 0.039
+}
+},
+{
 "player": "Ousmane Dieng",
 "team": "Milwaukee Bucks",
 "stat": "Assists",
@@ -492,7 +492,7 @@
 ],
 "line": 3.5,
 "odds": -125.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 4.0,
 "min": 21.8,
@@ -796,14 +796,14 @@
 }
 ],
 "line": 31.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
 "proj": 31.8,
 "min": 35.4,
 "p": 0.476,
 "push": 0.0,
-"ev": -0.083
+"ev": -0.07
 }
 },
 {
@@ -827,7 +827,7 @@
 ],
 "line": 2.5,
 "odds": -115.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 2.0,
 "min": 34.6,

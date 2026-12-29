@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 1:57 PM ET",
+"updated": "Tue Dec 29, 2:07 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -430,6 +430,36 @@
 "started": false,
 "props": [
 {
+"player": "Darius Acuff Jr.",
+"team": "Sacramento Kings",
+"stat": "Pts+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 30.5,
+"odds": -114.0,
+"posted": "2:04 PM"
+}
+],
+"line": 30.5,
+"odds": -125.0,
+"book": "Fanatics",
+"model": {
+"proj": 31.8,
+"min": 35.4,
+"p": 0.517,
+"push": 0.0,
+"ev": -0.07
+}
+},
+{
 "player": "Tyrese Maxey",
 "team": "Philadelphia 76ers",
 "stat": "Points",
@@ -449,14 +479,14 @@
 }
 ],
 "line": 24.5,
-"odds": -145.0,
+"odds": -150.0,
 "book": "theScore Bet",
 "model": {
 "proj": 24.4,
 "min": 34.6,
 "p": 0.454,
 "push": 0.0,
-"ev": -0.233
+"ev": -0.244
 }
 },
 {
@@ -520,14 +550,14 @@
 }
 ],
 "line": 10.5,
-"odds": -125.0,
+"odds": -135.0,
 "book": "Fanatics",
 "model": {
 "proj": 10.6,
 "min": 30.4,
 "p": 0.461,
 "push": 0.0,
-"ev": -0.17
+"ev": -0.197
 }
 }
 ],

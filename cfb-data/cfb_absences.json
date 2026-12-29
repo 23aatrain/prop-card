@@ -728,7 +728,7 @@
       "reason": "mentioned in bowl opt-out reports",
       "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
       "first_seen": "2026-12-21T13:00:00Z",
-      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown"
+      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown; KOOGA latest changes Dec 29 12:47 AM PT lists him 'opted out' (no underlying dated report found yet)"
     },
     {
       "team": "SMU",
@@ -1181,15 +1181,6 @@
       "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
     },
     {
-      "team": "Oregon",
-      "player": "Tony Cumberland",
-      "pos": "DT",
-      "reason": "injury",
-      "source": "https://www.si.com/college/oregon/football/oregon-ducks-coach-updates-injury-status-defensive-lineman-tony-cumberland-car-crash",
-      "first_seen": "2026-04-04T21:30:00Z",
-      "note": "KOOGA (Dec 27) lists out (injury); only dated report is April 2026 car accident (old news); not a regular"
-    },
-    {
       "team": "Nebraska",
       "player": "Dexter Foster",
       "pos": "LB",
@@ -1305,6 +1296,15 @@
       "source": "https://bytewire.news/auburn-enters-gator-bowl-injured-players-transfer-announcements-ahead/",
       "first_seen": "2026-12-28T16:34:00Z",
       "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Aaron Wolford",
+      "pos": "OL",
+      "reason": "injury, questionable",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "OL, starter status unknown; Athlon final injury report Dec 29 4 PM ET: questionable, no reason given"
     }
   ],
   "absences": [
@@ -4723,6 +4723,15 @@
       "source": "https://www.nationofblue.com/kentucky-starting-qb-kenny-minchey-will-not-play-in-music-city-bowl/",
       "first_seen": "2026-12-29T12:00:00Z",
       "note": "starting QB; Larry Vaught (Vaughts' Views, X post Dec 29, time unknown; Nation of Blue 18:29 UTC) says he confirmed Minchey will not play the Music City Bowl and expects a transfer; KSR/On3 sources Dec 29: expected to enter the portal; Will Stein Dec 29 presser: 'cleared to play, so we'll see', no starter named; Matt Ponatoski took first-team reps (On3). Recheck: remove if he plays"
+    },
+    {
+      "team": "Oregon",
+      "player": "Tony Cumberland",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
+      "first_seen": "2026-04-04T21:30:00Z",
+      "out_since": "2026-04-04",
+      "note": "DT, not a regular; out since April 2026 car accident (SI); KOOGA Alamo page (updated Dec 29) lists Out (injury); old news"
     }
   ]
 }

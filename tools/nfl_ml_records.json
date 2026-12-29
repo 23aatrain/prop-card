@@ -1,5 +1,5 @@
 {
-"through": "2026-11-27 + logged board picks to 2026-12-15",
+"through": "2026-11-27 + logged board picks to 2026-12-27",
 "an": {
 "Joe Dellera": [
 10,
@@ -9,9 +9,9 @@
 ],
 "Ryan Minion": [
 134,
-88,
+90,
 0,
-32.66
+30.66
 ],
 "The Degenerates": [
 11,
@@ -39,9 +39,9 @@
 ],
 "Brandon Anderson": [
 41,
-69,
+71,
 0,
-13.87
+11.87
 ],
 "Kenny Ducey": [
 33,
@@ -57,9 +57,9 @@
 ],
 "Doug Ziefel": [
 72,
-64,
+65,
 0,
-3.53
+2.53
 ],
 "Greg Waddell": [
 5,
@@ -81,15 +81,15 @@
 ],
 "Action Pod NFL Picks": [
 25,
-29,
-0,
-20.57
+34,
+1,
+15.57
 ],
 "Vegas Refund": [
-37,
+39,
 29,
 0,
-1.74
+3.34
 ],
 "Jim Turvey": [
 11,
@@ -176,10 +176,10 @@
 -0.73
 ],
 "Stuck 🚨": [
-23,
+24,
 14,
 0,
-4.37
+5.17
 ],
 "Action Island": [
 2,
@@ -242,16 +242,16 @@
 -5
 ],
 "Scott Rickenbach": [
-47,
+48,
 30,
 0,
-9.0
+9.57
 ],
 "Kyle Murray": [
-6,
-4,
+7,
+5,
 0,
-2.22
+2.76
 ],
 "Convince Me": [
 1,
@@ -315,9 +315,9 @@
 ],
 "Mike McNamara": [
 47,
-63,
+66,
 0,
--10.46
+-13.46
 ],
 "JB Bets": [
 9,
@@ -458,10 +458,10 @@
 14.08
 ],
 "John Feltman": [
-11,
+13,
 10,
 0,
--1.25
+0.26
 ],
 "DeadPresPicks": [
 5,
@@ -518,10 +518,10 @@
 0.87
 ],
 "Kendra Middleton": [
-1,
+2,
 1,
 0,
--0.2
+2.19
 ],
 "Grant Neiffer": [
 0,
@@ -582,14 +582,26 @@
 2,
 0,
 -2
+],
+"Alex Hinton": [
+0,
+0,
+1,
+0.0
+],
+"Sam": [
+0,
+1,
+0,
+-1.0
 ]
 },
 "sl": {
 "Matt Severance": [
-160,
-81,
+161,
+82,
 0,
-20.55
+20.23
 ],
 "Micah Roberts": [
 22,
@@ -616,16 +628,16 @@
 0.53
 ],
 "David Bearman": [
-1,
+2,
 1,
 0,
--0.17
+0.41
 ],
 "R.J. White": [
 11,
-18,
+19,
 0,
--9.12
+-10.12
 ],
 "Bob Konarski": [
 10,
@@ -640,10 +652,10 @@
 -1.75
 ],
 "Todd Fuhrman": [
-6,
+7,
 7,
 0,
--1.97
+-1.23
 ],
 "Josh Nagel": [
 33,
@@ -905,6 +917,8 @@
 "dougkezirian": "Doug Kezirian",
 "rotosurgeon": "Kev Mahserejian",
 "ybk": "YBK Picks.com",
-"actionnetworklive": "Action Network Live!"
+"actionnetworklive": "Action Network Live!",
+"alhinton_23": "Alex Hinton",
+"themodelmansam": "Sam"
 }
 }

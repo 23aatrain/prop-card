@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 11:32 PM ET",
+"updated": "Tue Dec 29, 12:02 AM ET",
 "record": {
 "w": 5,
 "l": 10,
@@ -104,16 +104,23 @@
 "open": 0
 },
 "sportsline": "last pull Dec 28, 8:01 PM ET",
-"sl_today": 3,
+"sl_today": 0,
 "open": 9,
 "voids": 1,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1411,
-"l": 1379,
+"w": 1413,
+"l": 1380,
 "p": 85,
-"units": 140.2
+"units": 141.0
+},
+{
+"name": "Kyle Murray",
+"w": 1496,
+"l": 1397,
+"p": 63,
+"units": 113.6
 },
 {
 "name": "The Propfessor",
@@ -121,13 +128,6 @@
 "l": 265,
 "p": 4,
 "units": 112.7
-},
-{
-"name": "Kyle Murray",
-"w": 1493,
-"l": 1396,
-"p": 63,
-"units": 112.0
 },
 {
 "name": "Topper",
@@ -138,10 +138,10 @@
 },
 {
 "name": "Jim Turvey",
-"w": 644,
-"l": 599,
+"w": 645,
+"l": 600,
 "p": 28,
-"units": 84.8
+"units": 86.6
 },
 {
 "name": "Cam Is Money",
@@ -242,18 +242,18 @@
 "units": 12.5
 },
 {
+"name": "Brian Condon",
+"w": 366,
+"l": 310,
+"p": 14,
+"units": 8.5
+},
+{
 "name": "Sandy Plashkes",
 "w": 344,
 "l": 294,
 "p": 30,
 "units": 7.9
-},
-{
-"name": "Brian Condon",
-"w": 364,
-"l": 310,
-"p": 14,
-"units": 6.7
 },
 {
 "name": "The Degenerate",
@@ -271,10 +271,10 @@
 },
 {
 "name": "Buckets Podcast",
-"w": 447,
-"l": 451,
+"w": 448,
+"l": 453,
 "p": 27,
-"units": 3.4
+"units": 2.1
 },
 {
 "name": "MoneyLineWixted",
@@ -282,6 +282,13 @@
 "l": 31,
 "p": 4,
 "units": 1.3
+},
+{
+"name": "RoyalsProps",
+"w": 478,
+"l": 429,
+"p": 14,
+"units": 1.2
 },
 {
 "name": "Calvin Wetzel",
@@ -296,13 +303,6 @@
 "l": 27,
 "p": 1,
 "units": 0.5
-},
-{
-"name": "RoyalsProps",
-"w": 477,
-"l": 429,
-"p": 14,
-"units": 0.4
 },
 {
 "name": "Grant Neiffer",

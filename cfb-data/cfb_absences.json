@@ -507,15 +507,6 @@
     },
     {
       "team": "Clemson",
-      "player": "Donovan Starr",
-      "pos": "CB",
-      "reason": "ankle, status uncertain",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); missed the finale (old news)"
-    },
-    {
-      "team": "Clemson",
       "player": "T.J. Moore",
       "pos": "WR",
       "reason": "concussion, status uncertain",
@@ -4567,6 +4558,70 @@
       "source": "https://sports.yahoo.com/college-football/articles/birmingham-bowl-opt-outs-whos-144254225.html",
       "first_seen": "2026-12-13T12:00:00Z",
       "note": "offensive tackle, starter status unknown; portal reported ~Dec 13 (Blue Chip Analytics); USA TODAY Birmingham Bowl opt-out list (Dec 29 14:42 UTC) lists him as opted out (transfer portal)"
+    },
+    {
+      "team": "Clemson",
+      "player": "Donovan Starr",
+      "reason": "injury",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/clemson-opt-outs-oklahoma-state-opt-outs-pop-tarts-bowl-college-football/93408617007/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "CB; ankle; USA Today (Dec 29) lists him out (injury) for the Pop-Tarts Bowl; missed the regular-season finale (old news)"
+    },
+    {
+      "team": "Clemson",
+      "player": "Vic Burley",
+      "reason": "injury",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/clemson-opt-outs-oklahoma-state-opt-outs-pop-tarts-bowl-college-football/93408617007/",
+      "first_seen": "2026-12-29T15:04:00Z",
+      "note": "DT; USA Today (Dec 29) lists him out (injury) for the Pop-Tarts Bowl; injury date not reported, first_seen is the earliest dated report found; not a regular"
+    },
+    {
+      "team": "Clemson",
+      "player": "Shavar Young Jr.",
+      "reason": "injury",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/clemson-opt-outs-oklahoma-state-opt-outs-pop-tarts-bowl-college-football/93408617007/",
+      "first_seen": "2026-12-29T15:04:00Z",
+      "note": "CB; USA Today (Dec 29) lists him out (injury) for the Pop-Tarts Bowl; injury date not reported, first_seen is the earliest dated report found; not a regular"
+    },
+    {
+      "team": "Clemson",
+      "player": "Mason Wade",
+      "reason": "injury",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/clemson-opt-outs-oklahoma-state-opt-outs-pop-tarts-bowl-college-football/93408617007/",
+      "first_seen": "2026-12-29T15:04:00Z",
+      "note": "offensive lineman, not known to be a starter; USA Today (Dec 29) lists him out (injury); injury date not reported, first_seen is the earliest dated report found"
+    },
+    {
+      "team": "Clemson",
+      "player": "Braden Wilmes",
+      "reason": "injury",
+      "source": "https://www.usatoday.com/story/sports/ncaaf/2026/12/29/clemson-opt-outs-oklahoma-state-opt-outs-pop-tarts-bowl-college-football/93408617007/",
+      "first_seen": "2026-12-29T15:04:00Z",
+      "note": "offensive lineman, not known to be a starter; USA Today (Dec 29) lists him out (injury); injury date not reported, first_seen is the earliest dated report found"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Josiah Thompson",
+      "reason": "injury",
+      "source": "https://africa.espn.com/college-football/story/_/id/48091326/south-carolina-loses-left-tackle-josiah-thompson-season",
+      "first_seen": "2026-03-03T18:59:13Z",
+      "note": "offensive lineman (LT); was the starting LT in 2024-25 but out for the 2026 season after surgery (announced Mar 3); On3 (Dec 24) lists him out for the year"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Jackson Repp",
+      "reason": "injury",
+      "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-football-fairey-chevrolet-birmingham-ecu-2026/",
+      "first_seen": "2026-12-24T12:45:00Z",
+      "note": "WR; On3 (Dec 24) lists him out for the year, reason not given; earlier date not found; not a regular"
+    },
+    {
+      "team": "South Carolina",
+      "player": "Ethan Sanchez",
+      "reason": "ineligible",
+      "source": "https://www.on3.com/teams/south-carolina-gamecocks/news/south-carolina-football-fairey-chevrolet-birmingham-ecu-2026/",
+      "first_seen": "2026-12-24T12:45:00Z",
+      "note": "K (Houston transfer); On3 (Dec 24): remains ineligible; not a regular"
     }
   ]
 }

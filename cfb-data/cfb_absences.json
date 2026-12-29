@@ -1296,6 +1296,33 @@
       "source": "https://www.koogaprops.com/college-football/kentucky-bowl-opt-outs",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "starting RT; missed the regular-season finale (Nov 28), no bowl status given (Kooga Props Dec 28)"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Tate Romney",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://bvmsports.com/2026/11/07/oklahoma-state-injury-report-johnson-romney-out-vs-kansas-state/",
+      "first_seen": "2026-11-07T12:00:00Z",
+      "note": "out since Kansas State (Nov 7); Covers (Dec 28) lists injured, but SI Pop-Tarts depth chart (Dec 23) has him as MIKE starter; bowl status unclear"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Evan Jackson",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "Covers (Dec 28): injured, has not played since Week 12; SI depth chart (Dec 23) lists him as backup; bowl status unclear"
+    },
+    {
+      "team": "East Carolina",
+      "player": "DeMarius Hines",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-10-10T12:00:00Z",
+      "note": "Covers (Dec 28): injured, has not played since Week 6; not a regular; first_seen approximate (first missed game)"
     }
   ],
   "absences": [
@@ -4498,6 +4525,14 @@
       "first_seen": "2026-11-29T12:00:00Z",
       "out_since": "2026-11-28",
       "note": "TE; knee injury at Missouri, called it his last college game (NFL Draft Diamonds, Dec 15); missed nothing before, old news"
+    },
+    {
+      "team": "Oklahoma State",
+      "player": "Carson Kolb",
+      "reason": "injury",
+      "source": "https://www.si.com/college/oklahomastate/football/what-changed-what-didn-t-oklahoma-state-s-pop-tarts-bowl-depth-chart-roster",
+      "first_seen": "2026-12-23T22:50:00Z",
+      "note": "TE, injured and expected back next season (SI Dec 23 depth-chart story); not a regular; earliest injury report not found"
     }
   ]
 }

@@ -1271,24 +1271,6 @@
       "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists questionable; SI Dec 25: played vs Washington after missing three games, trending positive"
     },
     {
-      "team": "Oregon",
-      "player": "Brayden Platt",
-      "pos": "LB",
-      "reason": "injury",
-      "source": "https://www.si.com/college/oregon/football/oregon-ducks-face-key-injury-questions-before-alamo-bowl",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
-    },
-    {
-      "team": "Oregon",
-      "player": "Matthew Johnson",
-      "pos": "DL",
-      "reason": "injury, doubtful",
-      "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
-      "first_seen": "2026-12-26T12:00:00Z",
-      "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
-    },
-    {
       "team": "LSU",
       "player": "Princewill Umanmielen",
       "pos": "EDGE",
@@ -4668,6 +4650,62 @@
       "source": "https://bytewire.news/oregon-ducks-injury-report-whos-alamo-bowl/",
       "first_seen": "2026-10-14T12:00:00Z",
       "note": "S; out after shoulder surgery (Lanning, Oct 14; old news); KOOGA moved him to out for the Alamo Bowl Dec 29; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Brayden Platt",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; Athlon final Alamo Bowl injury report (Dec 29 4:00 PM ET): ruled out; SI Dec 25: expected to be ruled out, based on the Nov 28 Washington injury report (old news); KOOGA lists doubtful; not a regular"
+    },
+    {
+      "team": "Oregon",
+      "player": "Matthew Johnson",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "DL; Athlon final Alamo Bowl injury report (Dec 29 4:00 PM ET): ruled out; KOOGA (Dec 28, citing Register-Guard Dec 26) lists doubtful; not a regular"
+    },
+    {
+      "team": "Houston",
+      "player": "Harvey Broussard III",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "WR; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Muizz Tounkara",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "WR; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Jamaal Shaw",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "DB; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "John Hebert",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "RB; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Houston",
+      "player": "Carmello Brooks",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
+      "first_seen": "2026-12-29T21:00:00Z",
+      "note": "DL; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
     }
   ]
 }

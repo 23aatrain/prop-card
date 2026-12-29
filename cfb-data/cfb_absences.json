@@ -4706,6 +4706,14 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
       "first_seen": "2026-12-29T21:00:00Z",
       "note": "DL; ruled out on Athlon's final Alamo Bowl injury report (Dec 29 4:00 PM ET); not a regular (no 2026 box-score role), likely a longer-term injury, so first_seen is only the earliest report found"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Kenny Minchey",
+      "reason": "reported not playing (expected transfer)",
+      "source": "https://www.nationofblue.com/kentucky-starting-qb-kenny-minchey-will-not-play-in-music-city-bowl/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "starting QB; Larry Vaught (Vaughts' Views, X post Dec 29, time unknown; Nation of Blue 18:29 UTC) says he confirmed Minchey will not play the Music City Bowl and expects a transfer; KSR/On3 sources Dec 29: expected to enter the portal; Will Stein Dec 29 presser: 'cleared to play, so we'll see', no starter named; Matt Ponatoski took first-team reps (On3). Recheck: remove if he plays"
     }
   ]
 }

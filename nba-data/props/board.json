@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 8:49 PM ET",
+"updated": "Mon Dec 28, 8:59 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -545,7 +545,7 @@
 ],
 "line": 6.5,
 "odds": -120.0,
-"book": "FanDuel",
+"book": "Fanatics",
 "model": {
 "proj": 7.4,
 "min": 33.4,
@@ -789,6 +789,36 @@
 }
 },
 {
+"player": "Jaden McDaniels",
+"team": "Minnesota Timberwolves",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"src": "Action Network",
+"rec": "212-148-3",
+"units": 30.7,
+"line": 18.5,
+"odds": -105.0,
+"posted": "8:48 PM"
+}
+],
+"line": 18.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 17.4,
+"min": 34.7,
+"p": 0.405,
+"push": 0.0,
+"ev": -0.258
+}
+},
+{
 "player": "Nikola Jokic",
 "team": "Denver Nuggets",
 "stat": "Reb+Ast",
@@ -808,14 +838,14 @@
 }
 ],
 "line": 19.5,
-"odds": -125.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.3,
 "min": 33.0,
 "p": 0.307,
 "push": 0.0,
-"ev": -0.447
+"ev": -0.453
 }
 },
 {

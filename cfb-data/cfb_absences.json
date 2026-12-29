@@ -1341,6 +1341,33 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-28T18:57:00Z",
       "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Jacob Kauwe",
+      "pos": "K",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/music-city-bowl-opt-outs-175555068.html",
+      "first_seen": "2026-12-17T17:55:00Z",
+      "note": "Tennessean Dec 17: will enter the portal; Kooga Props Dec 28 lists him questionable, no word on the bowl"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Nasir Addison",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/music-city-bowl-opt-outs-175555068.html",
+      "first_seen": "2026-12-17T17:55:00Z",
+      "note": "reported to enter the portal when it opens; Kooga Props Dec 28 lists him questionable; not a regular"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Malachi Wood",
+      "pos": "OT",
+      "reason": "injury",
+      "source": "https://www.koogaprops.com/college-football/kentucky-bowl-opt-outs",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "starting RT; missed the regular-season finale (Nov 28), no bowl status given (Kooga Props Dec 28)"
     }
   ],
   "absences": [

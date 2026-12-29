@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 4:21 PM ET",
+"updated": "Tue Dec 29, 4:31 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -112,7 +112,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Orlando Magic @ Charlotte Hornets",
@@ -492,7 +492,7 @@
 ],
 "line": 3.5,
 "odds": -125.0,
-"book": "Fanatics",
+"book": "theScore Bet",
 "model": {
 "proj": 4.0,
 "min": 21.8,
@@ -796,14 +796,14 @@
 }
 ],
 "line": 31.5,
-"odds": -105.0,
-"book": "theScore Bet",
+"odds": -108.0,
+"book": "FanDuel",
 "model": {
 "proj": 31.8,
 "min": 35.4,
 "p": 0.476,
 "push": 0.0,
-"ev": -0.07
+"ev": -0.083
 }
 },
 {
@@ -826,14 +826,14 @@
 }
 ],
 "line": 2.5,
-"odds": -110.0,
+"odds": -115.0,
 "book": "BetMGM",
 "model": {
 "proj": 2.0,
 "min": 34.6,
 "p": 0.276,
 "push": 0.0,
-"ev": -0.473
+"ev": -0.484
 }
 },
 {
@@ -877,6 +877,38 @@
 "tip_et": "Tue Dec 29, 10:30 PM ET",
 "started": false,
 "props": [
+{
+"player": "Luka Doncic",
+"team": "Los Angeles Lakers",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 4.5,
+"odds": -140.0,
+"posted": "4:24 PM"
+}
+],
+"line": 4.5,
+"odds": -140.0,
+"book": "BetMGM",
+"model": {
+"proj": 4.2,
+"min": 32.8,
+"p": 0.667,
+"push": 0.0,
+"ev": 0.143
+},
+"logged": "Dec 29 4:31 PM",
+"src": "Action Network"
+},
 {
 "player": "Walker Kessler",
 "team": "Los Angeles Lakers",

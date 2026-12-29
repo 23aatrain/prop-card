@@ -50,3 +50,10 @@ date,week,player,team,side,line,stat,game,odds,book,actual,result,units
 2026-12-20,15,Jacoby Brissett,BAL,Under,3.5,Rushing Yards,BAL @ PIT,-113,FanDuel,1,Win,0.5
 2026-12-20,15,Javonte Williams,DAL,Under,59.5,Rushing Yards,DAL @ LA,-113,NoVig,65,Loss,-0.56
 2026-12-20,15,DEN -6.5,DEN,DEN,-6.5,Spread,LV @ DEN,-108,Novig,,Loss,-1.08
+2026-12-24,16,Dalton Schultz,HOU,Under,23.5,Receiving Yards,HOU @ PHI,-113,FanDuel,0,Win,0.5
+2026-12-25,16,Jonah Coleman,DEN,Under,49.5,Rushing Yards,BUF @ DEN,-107,NoVig,30,Win,0.5
+2026-12-25,16,AJ Barner,SEA,Under,19.5,Receiving Yards,LA @ SEA,-104,NoVig,12,Win,0.5
+2026-12-25,16,Parlay: SEA ML + LAR +14.5,,Parlay,0,Parlay,LAR @ SEA + LAR @ SEA,132.6,Caesars,,Win,0.66
+2026-12-27,16,Kenneth Walker III,KC,Under,80.5,Rushing Yards,SF @ KC,-110,NoVig,65,Win,0.5
+2026-12-27,16,Parlay: NE +8.5 + KC +8.5,,Parlay,0,Parlay,NE @ NYJ + SF @ KC,-120,Sportsbook RI,,Loss,-1.2
+2026-12-27,16,Parlay: TEN +8.5 + KC +7.5,,Parlay,0,Parlay,TEN @ LV + SF @ KC,-120,,,Win,1

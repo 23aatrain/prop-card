@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 5:43 PM ET",
+"updated": "Tue Dec 29, 5:54 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -43,14 +43,55 @@
 "src": "Action Network"
 },
 {
+"player": "Aaron Nesmith",
+"team": "Indiana Pacers",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 15.5,
+"odds": -120.0,
+"posted": "5:44 PM"
+}
+],
+"line": 15.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 14.8,
+"min": 30.4,
+"p": 0.577,
+"push": 0.0,
+"ev": 0.101
+},
+"logged": "Dec 29 5:54 PM",
+"src": "Action Network"
+},
+{
 "player": "Baba Miller",
 "team": "LA Clippers",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 2,
+"n_experts": 3,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 5.5,
+"odds": -108.0,
+"posted": "5:43 PM"
+},
 {
 "name": "Jim Turvey",
 "src": "Action Network",
@@ -71,14 +112,14 @@
 }
 ],
 "line": 5.5,
-"odds": -125.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.0,
 "min": 21.7,
 "p": 0.381,
 "push": 0.0,
-"ev": -0.315
+"ev": -0.297
 }
 },
 {
@@ -299,7 +340,7 @@
 ],
 "line": 13.5,
 "odds": -115.0,
-"book": "FanDuel",
+"book": "BetMGM",
 "model": {
 "proj": 13.7,
 "min": 33.1,
@@ -493,14 +534,14 @@
 }
 ],
 "line": 18.5,
-"odds": -100.0,
+"odds": -102.0,
 "book": "FanDuel",
 "model": {
 "proj": 20.0,
 "min": 31.5,
 "p": 0.532,
 "push": 0.0,
-"ev": 0.064
+"ev": 0.054
 }
 },
 {
@@ -523,14 +564,14 @@
 }
 ],
 "line": 3.5,
-"odds": -125.0,
+"odds": -120.0,
 "book": "theScore Bet",
 "model": {
 "proj": 4.0,
 "min": 21.8,
 "p": 0.539,
 "push": 0.0,
-"ev": -0.03
+"ev": -0.012
 }
 },
 {
@@ -605,6 +646,36 @@
 "started": false,
 "props": [
 {
+"player": "Bobby Portis",
+"team": "Miami Heat",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 7.5,
+"odds": -140.0,
+"posted": "5:48 PM"
+}
+],
+"line": 6.5,
+"odds": 100.0,
+"book": "Caesars",
+"model": {
+"proj": 7.1,
+"min": 17.2,
+"p": 0.497,
+"push": 0.0,
+"ev": -0.005
+}
+},
+{
 "player": "Cooper Flagg",
 "team": "Dallas Mavericks",
 "stat": "Points",
@@ -623,15 +694,15 @@
 "posted": "10:42 AM"
 }
 ],
-"line": 29.5,
-"odds": -120.0,
-"book": "BetMGM",
+"line": 30.5,
+"odds": -100.0,
+"book": "FanDuel",
 "model": {
 "proj": 29.7,
 "min": 36.6,
-"p": 0.467,
+"p": 0.429,
 "push": 0.0,
-"ev": -0.144
+"ev": -0.143
 }
 }
 ],
@@ -676,6 +747,36 @@
 },
 "logged": "Dec 29 2:59 PM",
 "src": "Action Network"
+},
+{
+"player": "Damian Lillard",
+"team": "Portland Trail Blazers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 2.5,
+"odds": 116.0,
+"posted": "5:45 PM"
+}
+],
+"line": 2.5,
+"odds": 110.0,
+"book": "BetMGM",
+"model": {
+"proj": 2.6,
+"min": 26.1,
+"p": 0.478,
+"push": 0.0,
+"ev": 0.003
+}
 },
 {
 "player": "Donovan Clingan",
@@ -727,14 +828,14 @@
 }
 ],
 "line": 5.5,
-"odds": -132.0,
+"odds": -136.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 31.1,
 "p": 0.46,
 "push": 0.0,
-"ev": -0.191
+"ev": -0.201
 }
 },
 {
@@ -839,6 +940,36 @@
 }
 },
 {
+"player": "Precious Achiuwa",
+"team": "Sacramento Kings",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 1.5,
+"odds": -135.0,
+"posted": "5:43 PM"
+}
+],
+"line": 1.5,
+"odds": -150.0,
+"book": "theScore Bet",
+"model": {
+"proj": 1.4,
+"min": 29.3,
+"p": 0.579,
+"push": 0.0,
+"ev": -0.035
+}
+},
+{
 "player": "Darius Acuff Jr.",
 "team": "Sacramento Kings",
 "stat": "Pts+Ast",
@@ -888,14 +1019,14 @@
 }
 ],
 "line": 2.5,
-"odds": -110.0,
+"odds": -115.0,
 "book": "Fanatics",
 "model": {
 "proj": 2.0,
 "min": 34.6,
 "p": 0.276,
 "push": 0.0,
-"ev": -0.473
+"ev": -0.484
 }
 },
 {

@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 7:28 PM ET",
+"updated": "Mon Dec 28, 7:38 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Toronto Raptors",
 "start": "2026-12-29T00:30:00.000Z",
 "tip_et": "Mon Dec 28, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Saddiq Bey",
@@ -43,43 +43,13 @@
 "src": "Action Network"
 },
 {
-"player": "Allen Graves",
-"team": "Toronto Raptors",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 5.5,
-"odds": 118.0,
-"posted": "10:50 AM"
-}
-],
-"line": 5.5,
-"odds": 122.0,
-"book": "FanDuel",
-"model": {
-"proj": 5.7,
-"min": 25.9,
-"p": 0.483,
-"push": 0.0,
-"ev": 0.072
-}
-},
-{
 "player": "Jamal Shead",
 "team": "Toronto Raptors",
 "stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Buckets Podcast",
@@ -92,14 +62,44 @@
 }
 ],
 "line": 12.5,
-"odds": -120.0,
-"book": "Caesars",
+"odds": -104.0,
+"book": "",
 "model": {
 "proj": 14.1,
 "min": 24.3,
 "p": 0.558,
 "push": 0.0,
-"ev": 0.023
+"ev": 0.094
+}
+},
+{
+"player": "Allen Graves",
+"team": "Toronto Raptors",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 5.5,
+"odds": 118.0,
+"posted": "10:50 AM"
+}
+],
+"line": 5.5,
+"odds": 118.0,
+"book": "",
+"model": {
+"proj": 5.7,
+"min": 25.9,
+"p": 0.483,
+"push": 0.0,
+"ev": 0.053
 }
 },
 {
@@ -108,8 +108,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -122,14 +122,44 @@
 }
 ],
 "line": 22.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": -118.0,
+"book": "",
 "model": {
 "proj": 23.2,
 "min": 34.9,
 "p": 0.512,
 "push": 0.0,
-"ev": -0.043
+"ev": -0.055
+}
+},
+{
+"player": "Immanuel Quickley",
+"team": "Toronto Raptors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 19.5,
+"odds": -120.0,
+"posted": "4:11 PM"
+}
+],
+"line": 19.5,
+"odds": -120.0,
+"book": "",
+"model": {
+"proj": 17.2,
+"min": 31.1,
+"p": 0.347,
+"push": 0.0,
+"ev": -0.364
 }
 },
 {
@@ -138,8 +168,8 @@
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Buckets Podcast",
@@ -152,44 +182,14 @@
 }
 ],
 "line": 2.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -135.0,
+"book": "",
 "model": {
 "proj": 2.3,
 "min": 31.1,
 "p": 0.335,
 "push": 0.0,
-"ev": -0.398
-}
-},
-{
-"player": "Immanuel Quickley",
-"team": "Toronto Raptors",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 19.5,
-"odds": -120.0,
-"posted": "4:11 PM"
-}
-],
-"line": 20.5,
-"odds": -105.0,
-"book": "Fanatics",
-"model": {
-"proj": 17.2,
-"min": 31.1,
-"p": 0.304,
-"push": 0.0,
-"ev": -0.406
+"ev": -0.418
 }
 }
 ],
@@ -377,18 +377,18 @@
 }
 ],
 "line": 23.5,
-"odds": -113.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 23.6,
 "min": 33.2,
 "p": 0.472,
 "push": 0.0,
-"ev": -0.111
+"ev": -0.118
 }
 }
 ],
-"other_picks": 8
+"other_picks": 10
 },
 {
 "game": "Golden State Warriors @ Phoenix Suns",
@@ -544,14 +544,14 @@
 }
 ],
 "line": 17.5,
-"odds": -112.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "theScore Bet",
 "model": {
 "proj": 17.9,
 "min": 34.5,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.098
+"ev": -0.09
 }
 },
 {

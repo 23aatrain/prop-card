@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 11:03 AM ET",
+"updated": "Tue Dec 29, 11:34 AM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -113,14 +113,14 @@
 }
 ],
 "line": 17.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
 "proj": 16.6,
 "min": 29.7,
 "p": 0.416,
 "push": 0.0,
-"ev": -0.222
+"ev": -0.187
 }
 }
 ],
@@ -245,14 +245,14 @@
 }
 ],
 "line": 20.5,
-"odds": -120.0,
-"book": "FanDuel",
+"odds": -115.0,
+"book": "Fanatics",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.167
+"ev": -0.15
 }
 }
 ],
@@ -297,7 +297,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Houston Rockets @ Los Angeles Lakers",

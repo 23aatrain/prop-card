@@ -1,38 +1,8 @@
 {
-"updated": "2026-12-29T09:14:21.859086+00:00",
+"updated": "2026-12-29T17:30:07.091762+00:00",
 "bias": -0.34,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
-{
-"date": "2026-12-29",
-"start": "2026-12-29T17:00Z",
-"home": "Clemson",
-"away": "Virginia",
-"neutral": false,
-"total": 137.1,
-"poss": 66.5,
-"gp_home": 14,
-"gp_away": 13,
-"season_day": 58,
-"ok": true,
-"v2": {
-"p_poss": 66.4636,
-"raw_total": 137.3929,
-"pace_gap": 2.3207,
-"dn": 58.0,
-"neu": 0.0,
-"gp_min": 13.0,
-"tp_sum": 0.7003,
-"otp_sum": 0.6376,
-"tpr_sum": 0.9103,
-"ftr_sum": 0.6791,
-"luck3_h": 0.0158,
-"luck3_a": -0.0285,
-"res3": -35.5833,
-"res5": -33.125,
-"rest_min": 7.0
-}
-},
 {
 "date": "2026-12-29",
 "start": "2026-12-29T19:00Z",

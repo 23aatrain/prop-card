@@ -1326,12 +1326,177 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2026-12-31|Troy|App State",
+   "date": "2026-12-31",
+   "start": "2026-12-31T13:00:00-05:00",
+   "away": "Troy",
+   "home": "App State",
+   "miss_val": 0.342,
+   "away_out": [
+    "Donovan Oday"
+   ],
+   "home_out": [
+    "Eren Banks"
+   ],
+   "model_total": 136.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Southern Miss|Georgia State",
+   "date": "2026-12-31",
+   "start": "2026-12-31T13:00:00-05:00",
+   "away": "Southern Miss",
+   "home": "Georgia State",
+   "miss_val": 0.458,
+   "away_out": [
+    "Isaac Taveras"
+   ],
+   "home_out": [
+    "Eric Parnell",
+    "Jaden Jackson"
+   ],
+   "model_total": 158.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Campbell|UNC Wilmington",
+   "date": "2026-12-31",
+   "start": "2026-12-31T14:00:00-05:00",
+   "away": "Campbell",
+   "home": "UNC Wilmington",
+   "miss_val": 0.516,
+   "away_out": [
+    "Karim Rtail"
+   ],
+   "home_out": [
+    "Patrick Wessler",
+    "Tahlan Pettway"
+   ],
+   "model_total": 163.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Arkansas State|James Madison",
+   "date": "2026-12-31",
+   "start": "2026-12-31T14:00:00-05:00",
+   "away": "Arkansas State",
+   "home": "James Madison",
+   "miss_val": 0.726,
+   "away_out": [
+    "Layne Taylor",
+    "Jordan Pyke",
+    "Aaron McGee",
+    "Tameron Ferguson"
+   ],
+   "home_out": [
+    "Adrian Myers"
+   ],
+   "model_total": 166.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Louisiana|Georgia Southern",
+   "date": "2026-12-31",
+   "start": "2026-12-31T15:00:00-05:00",
+   "away": "Louisiana",
+   "home": "Georgia Southern",
+   "miss_val": 0.323,
+   "away_out": [
+    "Mekhi Cooper"
+   ],
+   "home_out": [
+    "Eltramon Smith"
+   ],
+   "model_total": 142.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|West Georgia|Lipscomb",
+   "date": "2026-12-31",
+   "start": "2026-12-31T15:00:00-05:00",
+   "away": "West Georgia",
+   "home": "Lipscomb",
+   "miss_val": 0.398,
+   "away_out": [
+    "Micah Smith"
+   ],
+   "home_out": [
+    "Devyn Martin"
+   ],
+   "model_total": 166.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Missouri State|Sam Houston",
+   "date": "2026-12-31",
+   "start": "2026-12-31T15:30:00-05:00",
+   "away": "Missouri State",
+   "home": "Sam Houston",
+   "miss_val": 0.461,
+   "away_out": [
+    "Andrej Acimovic",
+    "Trey Williams Jr."
+   ],
+   "home_out": [],
+   "model_total": 140.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|Southern Utah|Eastern Washington",
+   "date": "2026-12-31",
+   "start": "2026-12-31T17:00:00-05:00",
+   "away": "Southern Utah",
+   "home": "Eastern Washington",
+   "miss_val": 0.314,
+   "away_out": [],
+   "home_out": [
+    "Jamil Miller",
+    "Alton Hamilton IV"
+   ],
+   "model_total": 149.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2026-12-31|UC San Diego|Cal State Fullerton",
+   "date": "2026-12-31",
+   "start": "2026-12-31T17:00:00-05:00",
+   "away": "UC San Diego",
+   "home": "Cal State Fullerton",
+   "miss_val": 0.424,
+   "away_out": [
+    "Rahmir Barno",
+    "Treysen Eaglestaff",
+    "Tom Beattie"
+   ],
+   "home_out": [],
+   "model_total": 168.5,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
   "w": 32,
   "l": 29,
   "p": 0,
-  "open": 11
+  "open": 20
  }
 }

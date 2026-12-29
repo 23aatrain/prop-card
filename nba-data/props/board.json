@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 9:30 PM ET",
+"updated": "Mon Dec 28, 9:40 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -718,6 +718,38 @@
 "src": "Action Network"
 },
 {
+"player": "Trey Lyles",
+"team": "Minnesota Timberwolves",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1579-1490-74",
+"units": 86.9,
+"line": 1.5,
+"odds": -104.0,
+"posted": "9:38 PM"
+}
+],
+"line": 1.5,
+"odds": -104.0,
+"book": "FanDuel",
+"model": {
+"proj": 1.5,
+"min": 23.4,
+"p": 0.629,
+"push": 0.0,
+"ev": 0.235
+},
+"logged": "Dec 28 9:40 PM",
+"src": "Action Network"
+},
+{
 "player": "Julian Strawther",
 "team": "Denver Nuggets",
 "stat": "Points",
@@ -757,6 +789,66 @@
 },
 "logged": "Dec 28 5:26 PM",
 "src": "Action Network"
+},
+{
+"player": "Trey Lyles",
+"team": "Minnesota Timberwolves",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1579-1490-74",
+"units": 86.9,
+"line": 5.5,
+"odds": 118.0,
+"posted": "9:38 PM"
+}
+],
+"line": 5.5,
+"odds": 118.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.9,
+"min": 23.4,
+"p": 0.494,
+"push": 0.0,
+"ev": 0.076
+}
+},
+{
+"player": "Derrick Jones Jr.",
+"team": "Denver Nuggets",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1579-1490-74",
+"units": 86.9,
+"line": 4.5,
+"odds": -102.0,
+"posted": "9:38 PM"
+}
+],
+"line": 4.5,
+"odds": -102.0,
+"book": "FanDuel",
+"model": {
+"proj": 4.7,
+"min": 27.2,
+"p": 0.513,
+"push": 0.0,
+"ev": 0.016
+}
 },
 {
 "player": "Rudy Gobert",

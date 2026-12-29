@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 8:59 PM ET",
+"updated": "Mon Dec 28, 9:30 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -426,7 +426,7 @@
 "home": "Phoenix Suns",
 "start": "2026-12-29T02:00:00.000Z",
 "tip_et": "Mon Dec 28, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Brandin Podziemski",
@@ -525,13 +525,43 @@
 "src": "Action Network"
 },
 {
+"player": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "364-310-14",
+"units": 6.7,
+"line": 17.5,
+"odds": -110.0,
+"posted": "7:45 PM"
+}
+],
+"line": 17.5,
+"odds": -110.0,
+"book": "",
+"model": {
+"proj": 17.9,
+"min": 34.5,
+"p": 0.523,
+"push": 0.0,
+"ev": -0.001
+}
+},
+{
 "player": "Yaxel Lendeborg",
 "team": "Golden State Warriors",
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -544,14 +574,14 @@
 }
 ],
 "line": 6.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": -135.0,
+"book": "",
 "model": {
 "proj": 7.4,
 "min": 33.4,
 "p": 0.573,
 "push": 0.0,
-"ev": 0.05
+"ev": -0.003
 }
 },
 {
@@ -560,8 +590,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brad Thomas",
@@ -573,45 +603,15 @@
 "posted": "10:55 AM"
 }
 ],
-"line": 17.5,
-"odds": 102.0,
-"book": "Caesars",
-"model": {
-"proj": 17.9,
-"min": 34.5,
-"p": 0.477,
-"push": 0.0,
-"ev": -0.037
-}
-},
-{
-"player": "Brandin Podziemski",
-"team": "Golden State Warriors",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "364-310-14",
-"units": 6.7,
-"line": 17.5,
-"odds": -110.0,
-"posted": "7:45 PM"
-}
-],
 "line": 16.5,
-"odds": 105.0,
-"book": "BetMGM",
+"odds": -120.0,
+"book": "",
 "model": {
 "proj": 17.9,
 "min": 34.5,
-"p": 0.468,
+"p": 0.532,
 "push": 0.0,
-"ev": -0.04
+"ev": -0.026
 }
 },
 {
@@ -620,8 +620,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -633,15 +633,15 @@
 "posted": "1:23 AM"
 }
 ],
-"line": 5.5,
-"odds": 115.0,
-"book": "BetMGM",
+"line": 4.5,
+"odds": -106.0,
+"book": "",
 "model": {
 "proj": 4.9,
 "min": 33.4,
-"p": 0.338,
+"p": 0.498,
 "push": 0.0,
-"ev": -0.274
+"ev": -0.033
 }
 },
 {
@@ -650,8 +650,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -779,7 +779,7 @@
 ],
 "line": 10.5,
 "odds": -140.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 11.4,
 "min": 34.2,
@@ -808,14 +808,14 @@
 }
 ],
 "line": 18.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": -125.0,
+"book": "BetMGM",
 "model": {
 "proj": 17.4,
 "min": 34.7,
 "p": 0.405,
 "push": 0.0,
-"ev": -0.258
+"ev": -0.271
 }
 },
 {
@@ -838,14 +838,14 @@
 }
 ],
 "line": 19.5,
-"odds": -128.0,
+"odds": -125.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.3,
 "min": 33.0,
 "p": 0.307,
 "push": 0.0,
-"ev": -0.453
+"ev": -0.447
 }
 },
 {

@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 9:00 AM ET",
+"updated": "Tue Dec 29, 9:30 AM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -29,7 +29,38 @@
 "start": "2026-12-30T00:00:00.000Z",
 "tip_et": "Tue Dec 29, 7:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Kingston Flemings",
+"team": "Atlanta Hawks",
+"stat": "Pts+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "478-430-14",
+"units": 0.2,
+"line": 18.5,
+"odds": -102.0,
+"posted": "9:22 AM"
+}
+],
+"line": 18.5,
+"odds": -102.0,
+"book": "FanDuel",
+"model": {
+"proj": 16.6,
+"min": 29.7,
+"p": 0.367,
+"push": 0.0,
+"ev": -0.273
+}
+}
+],
 "other_picks": 0
 },
 {

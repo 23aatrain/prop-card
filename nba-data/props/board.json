@@ -1,5 +1,5 @@
 {
-"updated": "Mon Dec 28, 7:18 PM ET",
+"updated": "Mon Dec 28, 7:28 PM ET",
 "date": "2026-12-28",
 "games": [
 {
@@ -62,14 +62,14 @@
 }
 ],
 "line": 5.5,
-"odds": 120.0,
+"odds": 122.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 25.9,
 "p": 0.483,
 "push": 0.0,
-"ev": 0.062
+"ev": 0.072
 }
 },
 {
@@ -92,14 +92,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -120.0,
+"book": "Caesars",
 "model": {
 "proj": 14.1,
 "min": 24.3,
 "p": 0.558,
 "push": 0.0,
-"ev": 0.043
+"ev": 0.023
 }
 },
 {
@@ -183,7 +183,7 @@
 ],
 "line": 20.5,
 "odds": -105.0,
-"book": "BetMGM",
+"book": "Fanatics",
 "model": {
 "proj": 17.2,
 "min": 31.1,
@@ -377,18 +377,18 @@
 }
 ],
 "line": 23.5,
-"odds": -115.0,
+"odds": -113.0,
 "book": "FanDuel",
 "model": {
 "proj": 23.6,
 "min": 33.2,
 "p": 0.472,
 "push": 0.0,
-"ev": -0.118
+"ev": -0.111
 }
 }
 ],
-"other_picks": 4
+"other_picks": 8
 },
 {
 "game": "Golden State Warriors @ Phoenix Suns",

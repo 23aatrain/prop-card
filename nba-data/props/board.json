@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 2:59 PM ET",
+"updated": "Tue Dec 29, 3:09 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -10,6 +10,38 @@
 "tip_et": "Tue Dec 29, 7:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Aaron Gordon",
+"team": "LA Clippers",
+"stat": "Reb+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 9.5,
+"odds": -112.0,
+"posted": "2:59 PM"
+}
+],
+"line": 9.5,
+"odds": -118.0,
+"book": "Caesars",
+"model": {
+"proj": 7.8,
+"min": 27.4,
+"p": 0.707,
+"push": 0.0,
+"ev": 0.307
+},
+"logged": "Dec 29 3:09 PM",
+"src": "Action Network"
+},
 {
 "player": "Baba Miller",
 "team": "LA Clippers",
@@ -151,6 +183,36 @@
 "push": 0.0,
 "ev": -0.115
 }
+},
+{
+"player": "Moussa Diabate",
+"team": "Charlotte Hornets",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 19.5,
+"odds": -122.0,
+"posted": "3:00 PM"
+}
+],
+"line": 19.5,
+"odds": -122.0,
+"book": "",
+"model": {
+"proj": 18.6,
+"min": 25.7,
+"p": 0.576,
+"push": 0.0,
+"ev": 0.047
+}
 }
 ],
 "other_picks": 0
@@ -215,6 +277,38 @@
 "started": false,
 "props": [
 {
+"player": "Brayden Burries",
+"team": "Milwaukee Bucks",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 3.5,
+"odds": 125.0,
+"posted": "2:58 PM"
+}
+],
+"line": 3.5,
+"odds": 125.0,
+"book": "theScore Bet",
+"model": {
+"proj": 3.4,
+"min": 29.5,
+"p": 0.586,
+"push": 0.0,
+"ev": 0.318
+},
+"logged": "Dec 29 3:09 PM",
+"src": "Action Network"
+},
+{
 "player": "Jared McCain",
 "team": "Oklahoma City Thunder",
 "stat": "Threes",
@@ -247,42 +341,33 @@
 "src": "Action Network"
 },
 {
-"player": "Jared McCain",
-"team": "Oklahoma City Thunder",
-"stat": "Points",
+"player": "Ousmane Dieng",
+"team": "Milwaukee Bucks",
+"stat": "Assists",
 "side": "Over",
-"n_experts": 2,
+"n_experts": 1,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 17.5,
-"odds": -102.0,
-"posted": "8:30 AM"
-},
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 17.5,
-"odds": -102.0,
-"posted": "7:37 AM"
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 3.5,
+"odds": -106.0,
+"posted": "2:59 PM"
 }
 ],
-"line": 18.5,
-"odds": -104.0,
+"line": 3.5,
+"odds": -106.0,
 "book": "FanDuel",
 "model": {
-"proj": 20.0,
-"min": 31.5,
-"p": 0.532,
+"proj": 4.0,
+"min": 21.8,
+"p": 0.539,
 "push": 0.0,
-"ev": 0.044
+"ev": 0.048
 }
 },
 {
@@ -316,6 +401,45 @@
 }
 },
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 17.5,
+"odds": -102.0,
+"posted": "8:30 AM"
+},
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 17.5,
+"odds": -102.0,
+"posted": "7:37 AM"
+}
+],
+"line": 18.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 20.0,
+"min": 31.5,
+"p": 0.532,
+"push": 0.0,
+"ev": 0.039
+}
+},
+{
 "player": "Alex Caruso",
 "team": "Oklahoma City Thunder",
 "stat": "Points",
@@ -335,14 +459,14 @@
 }
 ],
 "line": 8.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -122.0,
+"book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.06
+"ev": -0.05
 }
 },
 {
@@ -479,14 +603,44 @@
 }
 ],
 "line": 20.5,
-"odds": -110.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.132
+"ev": -0.124
+}
+},
+{
+"player": "Mikel Brown Jr.",
+"team": "Brooklyn Nets",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 24.5,
+"odds": -121.0,
+"posted": "2:59 PM"
+}
+],
+"line": 24.5,
+"odds": -121.0,
+"book": "",
+"model": {
+"proj": 23.9,
+"min": 30.3,
+"p": 0.556,
+"push": 0.0,
+"ev": 0.016
 }
 }
 ],

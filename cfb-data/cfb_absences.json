@@ -1314,6 +1314,15 @@
       "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
       "first_seen": "2026-12-26T22:37:00Z",
       "note": "Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
+    },
+    {
+      "team": "Penn State",
+      "player": "Caleb Bacon",
+      "pos": "DE",
+      "reason": "injury, questionable",
+      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "first_seen": "2026-12-28T17:00:00Z",
+      "note": "SBD tracker (updated Dec 29): questionable, missed the final three regular-season games (old injury); no word on the Music City Bowl"
     }
   ],
   "absences": [

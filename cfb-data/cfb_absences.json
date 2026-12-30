@@ -534,15 +534,6 @@
     },
     {
       "team": "Auburn",
-      "player": "Fred Gaskin III",
-      "pos": "S",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-13T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
-      "team": "Auburn",
       "player": "Locklan Hewlett",
       "pos": "QB",
       "reason": "transfer portal reported",
@@ -1259,7 +1250,7 @@
       "reason": "injury",
       "source": "https://bytewire.news/auburn-enters-gator-bowl-injured-players-transfer-announcements-ahead/",
       "first_seen": "2026-12-28T16:34:00Z",
-      "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found"
+      "note": "Bytewire Dec 28: hurt near the end of the regular season, 'may not play' in the Gator Bowl; not a regular; first_seen is the earliest report found; Auburn Observer Dec 27 had him a full practice participant (back from injury), so likely plays"
     },
     {
       "team": "Houston",
@@ -4763,6 +4754,14 @@
       "source": "https://www.si.com/college/pennstate/football/penn-state-week-3-injury-report-latest-updates-whos-out-whos-up-next",
       "first_seen": "2026-09-15T12:00:00Z",
       "note": "DE; season-ending practice injury in September (old news)"
+    },
+    {
+      "team": "Auburn",
+      "player": "Fred Gaskin III",
+      "reason": "transfer portal",
+      "source": "https://bytewire.news/auburn-edges-injury-depleted-louisville-ahead-wednesday-bowl-game/",
+      "first_seen": "2026-12-13T12:00:00Z",
+      "note": "S; portal first reported ~Dec 13 (bluechipanalytics tracker); Bytewire Dec 27 names him as Auburn's only secondary absence for the Gator Bowl; not a regular"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 4:30 PM ET",
+"updated": "Wed Dec 30, 4:40 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 9.5,
-"odds": -104.0,
+"odds": -102.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.6,
 "min": 20.9,
 "p": 0.461,
 "push": 0.0,
-"ev": -0.095
+"ev": -0.086
 }
 },
 {
@@ -381,7 +381,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "Boston Celtics @ Chicago Bulls",
@@ -525,7 +525,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Philadelphia 76ers @ Phoenix Suns",
@@ -598,7 +598,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "New York Knicks @ Utah Jazz",
@@ -822,6 +822,38 @@
 "src": "Action Network"
 },
 {
+"player": "Amen Thompson",
+"team": "Houston Rockets",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 6.5,
+"odds": 113.0,
+"posted": "3:24 PM"
+}
+],
+"line": 7.5,
+"odds": -110.0,
+"book": "Caesars",
+"model": {
+"proj": 7.1,
+"min": 32.4,
+"p": 0.606,
+"push": 0.0,
+"ev": 0.157
+},
+"logged": "Dec 30 4:40 PM",
+"src": "Action Network"
+},
+{
 "player": "Brandin Podziemski",
 "team": "Golden State Warriors",
 "stat": "Rebounds",
@@ -854,9 +886,9 @@
 "src": "Action Network"
 },
 {
-"player": "Amen Thompson",
+"player": "Alperen Sengun",
 "team": "Houston Rockets",
-"stat": "Rebounds",
+"stat": "Points",
 "side": "Under",
 "n_experts": 1,
 "status": "model disagrees",
@@ -867,20 +899,20 @@
 "src": "Action Network",
 "rec": "1586-1495-74",
 "units": 88.3,
-"line": 6.5,
-"odds": 113.0,
-"posted": "3:24 PM"
+"line": 21.5,
+"odds": -120.0,
+"posted": "9:57 AM"
 }
 ],
-"line": 7.5,
-"odds": -132.0,
-"book": "FanDuel",
+"line": 22.5,
+"odds": -105.0,
+"book": "theScore Bet",
 "model": {
-"proj": 7.1,
-"min": 32.4,
-"p": 0.606,
+"proj": 24.6,
+"min": 34.9,
+"p": 0.446,
 "push": 0.0,
-"ev": 0.065
+"ev": -0.13
 }
 },
 {
@@ -911,36 +943,6 @@
 "p": 0.45,
 "push": 0.0,
 "ev": -0.175
-}
-},
-{
-"player": "Alperen Sengun",
-"team": "Houston Rockets",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -120.0,
-"posted": "9:57 AM"
-}
-],
-"line": 21.5,
-"odds": -122.0,
-"book": "Caesars",
-"model": {
-"proj": 24.6,
-"min": 34.9,
-"p": 0.4,
-"push": 0.0,
-"ev": -0.273
 }
 }
 ],

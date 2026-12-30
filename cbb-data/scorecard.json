@@ -1,75 +1,75 @@
 {
- "updated": "2026-12-29T12:25:21+00:00",
- "games": 953,
- "with_close": 927,
+ "updated": "2026-12-30T12:21:43+00:00",
+ "games": 1008,
+ "with_close": 982,
  "first": "2026-11-30",
- "last": "2026-12-28",
+ "last": "2026-12-29",
  "sd": 11.0,
  "mae": {
-  "model": 9.32,
-  "opener": 9.38,
-  "close": 9.13
+  "model": 9.4,
+  "opener": 9.45,
+  "close": 9.21
  },
  "buckets": [
   {
    "name": "All games",
-   "n": 726,
+   "n": 755,
    "vs_open": {
-    "w": 381,
-    "l": 345,
+    "w": 390,
+    "l": 365,
+    "p": 0,
+    "pct": 51.7
+   },
+   "vs_close": {
+    "w": 380,
+    "l": 375,
+    "p": 0,
+    "pct": 50.3
+   },
+   "move": 0.41,
+   "move_t": 5.37,
+   "toward": 296,
+   "away": 203
+  },
+  {
+   "name": "Model 1-2 pts off the opener",
+   "n": 202,
+   "vs_open": {
+    "w": 106,
+    "l": 96,
     "p": 0,
     "pct": 52.5
    },
    "vs_close": {
-    "w": 370,
-    "l": 356,
-    "p": 0,
-    "pct": 51.0
-   },
-   "move": 0.42,
-   "move_t": 5.39,
-   "toward": 287,
-   "away": 192
-  },
-  {
-   "name": "Model 1-2 pts off the opener",
-   "n": 195,
-   "vs_open": {
-    "w": 106,
-    "l": 89,
-    "p": 0,
-    "pct": 54.4
-   },
-   "vs_close": {
     "w": 109,
-    "l": 86,
+    "l": 93,
     "p": 0,
-    "pct": 55.9
+    "pct": 54.0
    },
-   "move": 0.19,
-   "move_t": 1.75,
-   "toward": 81,
-   "away": 64
+   "move": 0.16,
+   "move_t": 1.53,
+   "toward": 83,
+   "away": 68
   },
   {
    "name": "2-4 pts off",
-   "n": 188,
+   "n": 197,
    "vs_open": {
-    "w": 96,
-    "l": 92,
+    "w": 101,
+    "l": 96,
     "p": 0,
-    "pct": 51.1
+    "pct": 51.3
    },
    "vs_close": {
-    "w": 93,
-    "l": 95,
+    "w": 99,
+    "l": 98,
     "p": 0,
-    "pct": 49.5
+    "pct": 50.3
    },
-   "move": 0.49,
-   "move_t": 4.31,
-   "toward": 78,
-   "away": 39
+   "move": 0.46,
+   "move_t": 4.12,
+   "toward": 80,
+   "away": 44
   },
   {
    "name": "4+ pts off (bet zone)",
@@ -93,34 +93,34 @@
   }
  ],
  "brier": {
-  "n": 927,
-  "model": 0.2582,
+  "n": 982,
+  "model": 0.2585,
   "coin": 0.25,
-  "skill": -0.0328
+  "skill": -0.0341
  },
  "calibration": [
   {
    "said": 52.4,
-   "hit": 48.6,
-   "n": 414,
+   "hit": 48.4,
+   "n": 432,
    "band": "50-55%"
   },
   {
    "said": 57.3,
-   "hit": 51.8,
-   "n": 278,
+   "hit": 51.5,
+   "n": 301,
    "band": "55-60%"
   },
   {
    "said": 62.1,
-   "hit": 50.7,
-   "n": 150,
+   "hit": 49.7,
+   "n": 161,
    "band": "60-65%"
   },
   {
-   "said": 68.8,
-   "hit": 47.1,
-   "n": 85,
+   "said": 68.9,
+   "hit": 47.7,
+   "n": 88,
    "band": "65-100%"
   }
  ]

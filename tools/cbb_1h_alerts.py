@@ -17,13 +17,17 @@ Stale lines (Aidan, Dec 29 2026: "Make sure the lines aren't stale"): the feed i
 away from the rest, before anything is judged: 1H total OFF1+ points over the middle of 3+ other books with none within a point of it, or full-game
 total OFFG+ away on the same terms. Novig is a live exchange price and isn't dropped. Messages give the time the lines were read.
 Backtest with those lines out: moving cutoff 250-162 (60.7%, +12.5%), from 267-169.
-Sent games are kept in halves.json "alerts" (bets), "early" and "fan" so nothing posts twice.       python3 tools/cbb_1h_alerts.py --test"""
+Check this line (Aidan, Dec 29 2026, after NC State-Miami FL at theScore's 74.5: "Yes can you send that type of alert"): once a game, in the LEAD
+window, when dropping a stale-looking book is the only thing that stopped a bet. Says to open that book's app, never calls it a bet. Not for
+Fanatics or Massachusetts teams (Novig only). A real bet message still goes out if the game passes later. CHECKS = False turns it off.
+Sent games are kept in halves.json "alerts" (bets), "check", "early" and "fan" so nothing posts twice.       python3 tools/cbb_1h_alerts.py --test"""
 import sys, os, math, statistics, urllib.parse
 from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
 EXTRAS = False   # early looks and Fanatics-only notices
+CHECKS = True    # "check this line" messages for stale-looking books
 FLAT = False     # flat 48% plays the moving cutoff doesn't send: off since the evening of Dec 29 2026 (-1.3% without stale-looking lines)
 
 
@@ -136,11 +140,34 @@ def text(C, M, g, q, rec, kind='bet', now=None, games=None):
             + f"\n{books_line(q, games)}\n{'Flat 48%' if q.get('flat') else 'Moving cutoff'} paper record: {r.get('w', 0)}-{r.get('l', 0)}\n[Add to bet card](<{add_link(C, g, q)}>)")
 
 
+def suspect(C, M, g, old):
+    """The play a stale-looking book would have made (g has every book's lines), at that book's own number, or None."""
+    q = playable(M, g)
+    if not q or q['fan'] or q.get('ma'): return None
+    O = [(L['u'][0], -C.cost(L['u'][1]), n, L) for b, n in C.BOOKS.items() if n in old and n in q['trig'] and n != SKIP
+         for L in [M.book_lines(C, g['mk'], b)] if L and C.cost(L['u'][1]) <= C.cost(M.MAXP) + 1e-9]
+    if not O: return None
+    l, _, n, L = max(O, key=lambda x: x[:2])
+    return q | dict(l=l, od=L['u'][1], bk=n, by=n, fg=L['fg'], sh=L['sh'], sp=q['sp'] if L['sp'] is None else L['sp'])
+
+
+def check_text(C, M, g, q, now):
+    from cbb_bet_alerts import risk
+    n = lambda v: f'{v:g}'; t = lambda d: d.astimezone(C.ET).strftime('%I:%M %p').lstrip('0')
+    X = [L for b in C.CLOSERS if C.BOOKS.get(b, b) != q['bk'] for L in [M.book_lines(C, g['mk'], b)] if L]
+    h, f = (statistics.median(x['u'][0] for x in X), statistics.median(x['fg'] for x in X))
+    return (f"**Check {q['bk']}, may be an old line: 1st half Under {n(q['l'])} ({q['od']:+d})**\n{g['a']} @ {g['h']}, tip {t(g['t'])} ET\n"
+            f"{q['bk']} shows {n(q['l'])} for the first half and {n(q['fg'])} for the game. The middle of the other books is {n(h)} and {n(f)}.\n"
+            f"Bet it only if {q['bk']}'s app really has 1st half Under {n(floor_line(M, q))} or higher at -130 or better, with the full game at {n(q['fg'])} or lower. If not, skip it.\n"
+            f"If it's there: risk {risk(.5, q['od']):.2f}u to win 0.5u at {q['od']:+d}.\n"
+            f"Lines read {t(now)} ET. No other book makes this a bet.\n[Add to bet card](<{add_link(C, g, q)}>)")
+
+
 def run(C, S, games, now, hook=None):
     import cbb_halves_more as M
     from cbb_bet_alerts import post
     hook = hook or ('dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()); A = S.setdefault('alerts', {}); n = 0
-    for D in (A, S.setdefault('early', {}), S.setdefault('fan', {})):
+    for D in (A, S.setdefault('early', {}), S.setdefault('fan', {}), S.setdefault('check', {})):
         for i in [i for i, x in D.items() if now - C.parse_t(x['t']) > timedelta(days=3)]: del D[i]
     if not hook: print('DISCORD_WEBHOOK is not set'); return 0
     for g in games:
@@ -150,8 +177,13 @@ def run(C, S, games, now, hook=None):
         if not near and (i in S['early'] or now.astimezone(C.ET).hour < 8): continue
         mk, old = fresh(C, M, g['mk'])
         if old: print('looks stale, ignored:', ', '.join(old), g['a'], '@', g['h'])
-        g = g | dict(mk=mk); q = playable(M, g)
+        g0 = g; g = g | dict(mk=mk); q = playable(M, g)
         if FLAT and near and (not q or q['fan']): q = playable(M, g, True) or q          # moving cutoff first; one bet a game
+        if CHECKS and near and old and (not q or q['fan']) and i not in S['check']:
+            try:
+                x = suspect(C, M, g0, old)
+                if x and post(hook, check_text(C, M, g0, x, now)): S['check'][i] = dict(t=C.iso(g['t']), at=C.iso(now), l=x['l'], od=x['od'], bk=x['bk']); n += 1
+            except Exception as e: print('check message failed', g['a'], repr(e))   # never stops the real bets
         if not q: continue
         kind = 'early' if not near else 'fan' if q['fan'] else 'bet'; log = {'early': S['early'], 'fan': S['fan'], 'bet': A}[kind]
         if i in log or (kind != 'bet' and not EXTRAS): continue
@@ -197,9 +229,14 @@ def test():
     n, t, _ = go(gm(fl | {'69': bk(151.5, 74, -25)})); assert n == 1 and 'Under 74 (-110) at FanDuel' in t, t
     # stale: theScore alone at 74.5 with three others at 71.5 is ignored; two books at 74.5, or only two others, count as real
     o3 = {b: bk(153.5, 71.5, -10.5) for b in ('69', '68', '79')}; st = {'4620': bk(153.5, 74.5, -10.5)}
-    n, t, _ = go(gm(st | o3)); assert n == 0 and 'looks stale, ignored: theScore' in t, t
+    n, t, S = go(gm(st | o3)); assert n == 1 and 'looks stale, ignored: theScore' in t and '**CBB bet' not in t and not S['alerts'], t
+    assert '**Check theScore, may be an old line: 1st half Under 74.5 (-110)**' in t and 'middle of the other books is 71.5 and 153.5' in t and 'Under 74.5 or higher' in t and '153.5 or lower' in t and '$' not in t, t
+
+    assert go(gm(st | o3), near, S)[0] == 0 and go(gm(st | o3), tip - timedelta(hours=3))[0] == 0                          # once; only near tip
+    n, t, _ = go(gm(st | o3 | {'75': bk(153.5, 74.5, -10.5)}), near, S); assert n == 1 and '**CBB bet' in t                  # another book passes later: the real bet goes out
+    assert go(gm({'2988': bk(153.5, 74.5, -10.5)} | o3))[0] == 0 and go(gm(st | o3, 'Boston College'))[0] == 0 and go(gm({'4620': bk(153.5, 74.5, -10.5, -140)} | o3))[0] == 0   # Fanatics; Massachusetts; price
     assert go(gm(st | o3 | {'75': bk(153.5, 74.5, -10.5)}))[0] == 1 and go(gm(st | {b: o3[b] for b in ('69', '68')}))[0] == 1
-    assert go(gm({'4620': bk(149, 71.5, -10.5)} | o3))[0] == 0 and 'Lines read 6:30 PM ET' in go(gm(ts))[1]               # old full-game total
+    n, t, _ = go(gm({'4620': bk(147, 71.5, -10.5)} | o3)); assert n == 1 and '**Check theScore' in t and '147 or lower' in t; assert 'Lines read 6:30 PM ET' in go(gm(ts))[1]               # old full-game total
     FLAT = False; assert go(gm(fl))[0] == 0; FLAT = True
     print('cbb_1h_alerts: all checks passed')
 

@@ -326,15 +326,6 @@
       "note": "SBR Dec 22: GTD (ankle); played Penn State's last game; first_seen approximate (before bowl line)"
     },
     {
-      "team": "Penn State",
-      "player": "Carson Hansen",
-      "pos": "RB",
-      "reason": "injury, game-time decision",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBR Dec 22: GTD, practicing as of Dec 15; missed Penn State's last game (old news)"
-    },
-    {
       "team": "Duke",
       "player": "Tyshon Reed",
       "pos": "EDGE",
@@ -585,15 +576,6 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line)"
-    },
-    {
-      "team": "Penn State",
-      "player": "Cam Wallace",
-      "pos": "RB",
-      "reason": "injury, status uncertain",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBD tracker (updated Dec 26): status uncertain; first_seen approximate (before bowl line); not at full strength as of Dec 15"
     },
     {
       "team": "SMU",
@@ -882,15 +864,6 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "SBD lists questionable, no date"
-    },
-    {
-      "team": "Penn State",
-      "player": "Zion Tracy",
-      "pos": "S",
-      "reason": "injury, status uncertain",
-      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
-      "first_seen": "2026-11-21T12:00:00Z",
-      "note": "SI Dec 24: Penn State 'could be without' him; missed the last two regular-season games (old news)"
     },
     {
       "team": "Penn State",
@@ -4078,15 +4051,6 @@
       "source": "https://www.rotowire.com/cfootball/player/evan-boyd-43458",
       "first_seen": "2026-09-15T12:00:00Z",
       "note": "WR; RotoWire Sep 15 (via Des Moines Register): out for the remainder of the 2026 season (old news)"
-    },
-    {
-      "team": "Penn State",
-      "player": "James Peoples",
-      "reason": "injury",
-      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
-      "first_seen": "2026-11-21T20:30:00Z",
-      "out_since": "2026-11-21",
-      "note": "RB hurt vs Rutgers (Nov 21; first_seen set to that kickoff, approximate); missed the finale (old news); SI Dec 24: 'likely will not play' the Music City Bowl"
     },
     {
       "team": "USC",

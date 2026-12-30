@@ -1296,6 +1296,15 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-29T13:11:00Z",
       "note": "Covers tracker (updated Dec 29) lists him in transfer portal; missed SMU's last regular-season game; first report date not found"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Keelan Smith",
+      "pos": "WR",
+      "reason": "transfer portal",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Ozark Edge tracker (updated Dec 29): entered the portal, not expected to play; no dated underlying report found; not a regular"
     }
   ],
   "absences": [
@@ -4850,6 +4859,14 @@
       "source": "https://www.wdrbwave.com/2026/12/30/kickoff-kentucky-vs-penn-state-music-city-bowl-how-watch-what-watch/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "RB; WDRB Dec 30 (8:51 AM ET): 'isn't expected to play Wednesday'; Kooga Props moved him to doubtful Dec 30; injured since the loss at Missouri, missed the regular-season finale (old news); first_seen approximate"
+    },
+    {
+      "team": "Florida",
+      "player": "Emeka Ugorji",
+      "reason": "injury",
+      "source": "https://hailfloridahail.com/florida-not-dealing-with-bowl-opt-out-drama-like-other-programs-shows-a-strong-culture-01mb2mgxpsa1",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "note": "offensive lineman (starting RT before the injury); missed Florida's final two regular-season games (old news); Hail Florida Hail Dec 30 and Ozark Edge tracker Dec 29: out for the ReliaQuest Bowl with injury; first_seen approximate"
     }
   ]
 }

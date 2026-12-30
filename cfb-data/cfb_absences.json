@@ -368,7 +368,7 @@
       "reason": "ankle injuries, status uncertain",
       "source": "https://sports.yahoo.com/college-football/articles/smu-faces-sun-bowl-roster-130004035.html",
       "first_seen": "2026-11-22T12:00:00Z",
-      "note": "starting QB; hurt both ankles vs Notre Dame (Nov 21) but played SMU's last game; On3 Dec 10 and Yahoo/Roundtable Dec 21: back at practice, wants to play, Lashlee not guaranteeing it; Ty Hawkins starts if he sits"
+      "note": "starting QB; hurt both ankles vs Notre Dame (Nov 21) but played SMU's last game; On3 Dec 10 and Yahoo/Roundtable Dec 21: back at practice, wants to play, Lashlee not guaranteeing it; Ty Hawkins starts if he sits; On3 Dec 30 21:15 UTC: will play 'if he can'; Heavy Dec 30 6:01pm: Lashlee says 'not 100 percent', game-time call"
     },
     {
       "team": "James Madison",
@@ -1005,18 +1005,18 @@
       "player": "Edwin Joseph",
       "pos": "DB",
       "reason": "injury (awaiting medical clearance)",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
       "first_seen": "2026-12-28T18:57:00Z",
-      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
+      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time; SuperTalk Dec 30: will try to play, game-time decision"
     },
     {
       "team": "Ole Miss",
       "player": "Keaton Thomas",
       "pos": "LB",
       "reason": "injury (awaiting medical clearance)",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
+      "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
       "first_seen": "2026-12-28T18:57:00Z",
-      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
+      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time; SuperTalk Dec 30: will try to play, game-time decision"
     },
     {
       "team": "Kentucky",
@@ -1241,7 +1241,7 @@
       "reason": "reversed transfer plan; bowl status unclear",
       "source": "https://www.thebiglead.com/luke-wafle-rejoin-usc-football-bowl-game-ole-miss/",
       "first_seen": "2026-12-28T21:39:00Z",
-      "note": "portal plan reported Dec 28; ESPN Dec 30 00:38 ET: returning for 2027, unclear if he joins for the bowl; The Big Lead Dec 30 (citing On3): will rejoin the team in Las Vegas before the bowl"
+      "note": "portal plan reported Dec 28; ESPN Dec 30 00:38 ET: returning for 2027, unclear if he joins for the bowl; The Big Lead Dec 30 (citing On3): will rejoin the team in Las Vegas before the bowl; KOOGA Dec 30: doubtful; SuperTalk Dec 30: bowl status not announced"
     },
     {
       "team": "Missouri",
@@ -1252,6 +1252,42 @@
       "first_seen": "2026-11-28T12:00:00Z",
       "out_since": "2026-11-28",
       "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
+    },
+    {
+      "team": "USC",
+      "player": "Rock Hill",
+      "pos": "CB",
+      "reason": "injury reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-30T13:14:00Z",
+      "note": "Covers tracker (updated Dec 30 8:14 AM ET) lists him injured/out; injury date not found; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Patrick Kutas",
+      "pos": "IOL",
+      "reason": "injury (not played since Week 10)",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-08T12:00:00Z",
+      "note": "offensive lineman, starter before injury; Covers: hasn't played since Week 10 (old news, before last regular-season game); KOOGA Dec 30: questionable; first_seen approximate from Week 10"
+    },
+    {
+      "team": "Baylor",
+      "player": "Devonte Tezino",
+      "pos": "DL",
+      "reason": "doubtful, not expected to play",
+      "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "KOOGA (Dec 30): doubtful, citing a Dec 23 report he is not expected to play; underlying report not read; not a stats regular"
+    },
+    {
+      "team": "Baylor",
+      "player": "Edward Griffin",
+      "pos": "QB",
+      "reason": "transfer portal plans, questionable",
+      "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
+      "first_seen": "2026-12-30T08:45:00Z",
+      "note": "KOOGA added Dec 30 12:45 AM PT as questionable (plans to transfer); backup QB, Nate Bennett likely starter; not a stats regular"
     }
   ],
   "absences": [

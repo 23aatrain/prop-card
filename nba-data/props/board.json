@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 2:23 AM ET",
+"updated": "Wed Dec 30, 2:33 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -195,14 +195,14 @@
 }
 ],
 "line": 21.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -110.0,
+"book": "Caesars",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.075
+"ev": -0.096
 }
 }
 ],
@@ -216,6 +216,38 @@
 "tip_et": "Wed Dec 30, 10:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Marcus Smart",
+"team": "Houston Rockets",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 3.5,
+"odds": 125.0,
+"posted": "2:19 AM"
+}
+],
+"line": 3.5,
+"odds": 115.0,
+"book": "Fanatics",
+"model": {
+"proj": 3.1,
+"min": 22.5,
+"p": 0.633,
+"push": 0.0,
+"ev": 0.361
+},
+"logged": "Dec 30 2:33 AM",
+"src": "Action Network"
+},
 {
 "player": "Brandin Podziemski",
 "team": "Golden State Warriors",
@@ -267,45 +299,15 @@
 "posted": "2:18 AM"
 }
 ],
-"line": 12.5,
-"odds": -100.0,
-"book": "FanDuel",
+"line": 11.5,
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 13.3,
 "min": 18.5,
-"p": 0.506,
+"p": 0.569,
 "push": 0.0,
-"ev": 0.011
-}
-},
-{
-"player": "Marcus Smart",
-"team": "Houston Rockets",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 3.5,
-"odds": 125.0,
-"posted": "2:19 AM"
-}
-],
-"line": 3.5,
-"odds": 125.0,
-"book": "",
-"model": {
-"proj": 3.1,
-"min": 22.5,
-"p": 0.633,
-"push": 0.0,
-"ev": 0.424
+"ev": 0.023
 }
 }
 ],

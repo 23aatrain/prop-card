@@ -736,6 +736,30 @@
 "result": ""
 },
 {
+"key": "2026-12-30|Davidson|Duquesne",
+"rule": "v2",
+"day": "2026-12-29",
+"at": "2026-12-29T23:19:59.689372+00:00",
+"date": "2026-12-30",
+"start": "2026-12-31T00:00Z",
+"away": "Davidson",
+"home": "Duquesne",
+"neutral": false,
+"an_id": 302686,
+"an_side": "home",
+"side": "Duquesne",
+"line": 3.5,
+"odds": -110,
+"book": "Caesars",
+"open_line": 3.5,
+"consensus": 3.5,
+"model_line": 2.4,
+"edge": 1.1,
+"cur_line": 3.6,
+"agree": 0,
+"result": ""
+},
+{
 "key": "2026-12-30|Colorado State|Wisconsin",
 "rule": "v2",
 "day": "2026-12-29",
@@ -813,7 +837,7 @@
 "close_w": 3,
 "close_l": 1,
 "clv_avg": 2.0,
-"open": 3
+"open": 4
 },
 "cur4": {
 "w": 0,
@@ -826,5 +850,5 @@
 "open": 1
 }
 },
-"updated": "2026-12-29T21:50:11.978581+00:00"
+"updated": "2026-12-30T03:37:37.354985+00:00"
 }

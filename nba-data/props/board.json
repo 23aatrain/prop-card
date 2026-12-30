@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 6:22 PM ET",
+"updated": "Wed Dec 30, 6:32 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -210,6 +210,38 @@
 "ev": 0.246
 },
 "logged": "Dec 30 12:56 PM",
+"src": "Action Network"
+},
+{
+"player": "RJ Barrett",
+"team": "Toronto Raptors",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1415-1384-85",
+"units": 138.4,
+"line": 5.5,
+"odds": -160.0,
+"posted": "6:22 PM"
+}
+],
+"line": 4.5,
+"odds": 110.0,
+"book": "theScore Bet",
+"model": {
+"proj": 4.4,
+"min": 33.7,
+"p": 0.581,
+"push": 0.0,
+"ev": 0.221
+},
+"logged": "Dec 30 6:32 PM",
 "src": "Action Network"
 },
 {
@@ -574,14 +606,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "theScore Bet",
 "model": {
 "proj": 12.7,
 "min": 20.3,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.108
+"ev": -0.089
 }
 },
 {
@@ -768,14 +800,14 @@
 }
 ],
 "line": 20.5,
-"odds": -105.0,
+"odds": -110.0,
 "book": "theScore Bet",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.522,
 "push": 0.0,
-"ev": 0.019
+"ev": -0.003
 }
 },
 {
@@ -828,14 +860,14 @@
 }
 ],
 "line": 8.5,
-"odds": -115.0,
+"odds": -113.0,
 "book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.085
+"ev": -0.078
 }
 },
 {
@@ -1025,14 +1057,14 @@
 }
 ],
 "line": 22.5,
-"odds": -108.0,
+"odds": -106.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.142
+"ev": -0.134
 }
 },
 {
@@ -1085,14 +1117,14 @@
 }
 ],
 "line": 15.5,
-"odds": -115.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 12.9,
 "min": 27.4,
 "p": 0.318,
 "push": 0.0,
-"ev": -0.405
+"ev": -0.412
 }
 }
 ],

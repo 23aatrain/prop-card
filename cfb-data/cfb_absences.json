@@ -1260,6 +1260,96 @@
       "source": "https://www.on3.com/teams/kentucky-wildcats/news/kentucky-penn-state-music-city-bowl-ksr-live-blog-score-updates-highlights/",
       "first_seen": "2026-12-30T18:00:00Z",
       "note": "hurt at bowl practice this week; RotoWire Dec 30: not seen in warmups; KSR 1:09 PM ET: is warming up, Stein to decide after warmups"
+    },
+    {
+      "team": "LSU",
+      "player": "Michael Turner Jr.",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists transfer portal; no dated report on the Liberty Bowl; first report date not found; not a stats regular"
+    },
+    {
+      "team": "LSU",
+      "player": "Raycine Guillory Jr.",
+      "pos": "RB",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists transfer portal; no dated report on the Liberty Bowl; first report date not found; not a stats regular"
+    },
+    {
+      "team": "LSU",
+      "player": "Ryan Miret",
+      "pos": "OL",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "offensive lineman, starter status unknown; KOOGA tracker (updated Dec 30) lists transfer portal; no word on the bowl"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Keenan Wilson",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T08:48:00Z",
+      "note": "KOOGA changed questionable to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Marion Moore",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T08:48:00Z",
+      "note": "KOOGA changed questionable to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Reis Kessel",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T08:48:00Z",
+      "note": "KOOGA changed doubtful to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl; missed NDSU's last game"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Alijah Wayne",
+      "pos": "DT",
+      "reason": "injury reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date and bowl status not found; not a stats regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Trell Harris",
+      "pos": "WR",
+      "reason": "injury reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Carter Pabst",
+      "pos": "WR",
+      "reason": "injury reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Jordyn Bailey",
+      "pos": "WR",
+      "reason": "injury reported",
+      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
     }
   ],
   "absences": [

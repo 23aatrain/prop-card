@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 9:22 AM ET",
+"updated": "Wed Dec 30, 9:32 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -131,14 +131,14 @@
 }
 ],
 "line": 4.5,
-"odds": -105.0,
+"odds": 100.0,
 "book": "BetMGM",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.074
+"ev": -0.052
 }
 },
 {
@@ -245,6 +245,36 @@
 },
 "logged": "Dec 30 2:23 AM",
 "src": "Action Network"
+},
+{
+"player": "Mitchell Robinson",
+"team": "Boston Celtics",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "481-430-14",
+"units": 3.0,
+"line": 12.5,
+"odds": -105.0,
+"posted": "9:27 AM"
+}
+],
+"line": 12.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.7,
+"min": 20.3,
+"p": 0.477,
+"push": 0.0,
+"ev": -0.068
+}
 }
 ],
 "other_picks": 0
@@ -277,14 +307,14 @@
 }
 ],
 "line": 3.5,
-"odds": 124.0,
+"odds": 128.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.267
+"ev": -0.254
 }
 }
 ],
@@ -298,6 +328,38 @@
 "tip_et": "Wed Dec 30, 9:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Landry Shamet",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "RoyalsProps",
+"src": "Action Network",
+"rec": "481-430-14",
+"units": 3.0,
+"line": 8.5,
+"odds": -126.0,
+"posted": "9:28 AM"
+}
+],
+"line": 9.5,
+"odds": -105.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.1,
+"min": 28.9,
+"p": 0.627,
+"push": 0.0,
+"ev": 0.224
+},
+"logged": "Dec 30 9:32 AM",
+"src": "Action Network"
+},
 {
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
@@ -453,14 +515,14 @@
 }
 ],
 "line": 12.5,
-"odds": -114.0,
+"odds": -112.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.4,
 "min": 18.5,
 "p": 0.509,
 "push": 0.0,
-"ev": -0.044
+"ev": -0.036
 }
 }
 ],

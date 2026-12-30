@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 12:21 AM ET",
+"updated": "Wed Dec 30, 12:52 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -22,22 +22,22 @@
 {
 "name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1414-1383-85",
-"units": 138.7,
+"rec": "1415-1384-85",
+"units": 138.4,
 "line": 21.5,
 "odds": -110.0,
 "posted": "11:59 PM"
 }
 ],
 "line": 21.5,
-"odds": -125.0,
+"odds": -120.0,
 "book": "Caesars",
 "model": {
 "proj": 21.1,
 "min": 33.4,
 "p": 0.442,
 "push": 0.0,
-"ev": -0.205
+"ev": -0.19
 }
 }
 ],
@@ -63,22 +63,22 @@
 {
 "name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1414-1383-85",
-"units": 138.7,
+"rec": "1415-1384-85",
+"units": 138.4,
 "line": 12.5,
 "odds": -117.0,
 "posted": "12:00 AM"
 }
 ],
 "line": 13.5,
-"odds": -110.0,
+"odds": -115.0,
 "book": "Fanatics",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.341
+"ev": -0.355
 }
 }
 ],
@@ -124,22 +124,22 @@
 {
 "name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1414-1383-85",
-"units": 138.7,
+"rec": "1415-1384-85",
+"units": 138.4,
 "line": 20.5,
 "odds": -111.0,
 "posted": "11:59 PM"
 }
 ],
 "line": 21.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -110.0,
+"book": "Caesars",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.075
+"ev": -0.096
 }
 }
 ],

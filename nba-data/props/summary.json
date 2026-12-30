@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 12:21 AM ET",
+"updated": "Wed Dec 30, 12:52 AM ET",
 "record": {
 "w": 11,
 "l": 13,
@@ -110,10 +110,10 @@
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1414,
-"l": 1383,
+"w": 1415,
+"l": 1384,
 "p": 85,
-"units": 138.7
+"units": 138.4
 },
 {
 "name": "The Propfessor",
@@ -124,10 +124,17 @@
 },
 {
 "name": "Kyle Murray",
-"w": 1498,
-"l": 1401,
+"w": 1499,
+"l": 1402,
 "p": 63,
-"units": 111.4
+"units": 111.2
+},
+{
+"name": "Jim Turvey",
+"w": 649,
+"l": 602,
+"p": 28,
+"units": 89.2
 },
 {
 "name": "Topper",
@@ -135,13 +142,6 @@
 "l": 1493,
 "p": 74,
 "units": 88.7
-},
-{
-"name": "Jim Turvey",
-"w": 648,
-"l": 602,
-"p": 28,
-"units": 87.9
 },
 {
 "name": "Cam Is Money",
@@ -242,18 +242,18 @@
 "units": 12.5
 },
 {
-"name": "Brian Condon",
-"w": 366,
-"l": 310,
-"p": 14,
-"units": 8.5
-},
-{
 "name": "Sandy Plashkes",
 "w": 344,
 "l": 294,
 "p": 30,
 "units": 7.9
+},
+{
+"name": "Brian Condon",
+"w": 366,
+"l": 312,
+"p": 14,
+"units": 6.5
 },
 {
 "name": "The Degenerate",
@@ -271,9 +271,16 @@
 },
 {
 "name": "RoyalsProps",
-"w": 480,
+"w": 481,
 "l": 430,
 "p": 14,
+"units": 3.0
+},
+{
+"name": "Buckets Podcast",
+"w": 449,
+"l": 454,
+"p": 27,
 "units": 2.1
 },
 {
@@ -282,13 +289,6 @@
 "l": 31,
 "p": 4,
 "units": 1.3
-},
-{
-"name": "Buckets Podcast",
-"w": 448,
-"l": 454,
-"p": 27,
-"units": 1.1
 },
 {
 "name": "Calvin Wetzel",

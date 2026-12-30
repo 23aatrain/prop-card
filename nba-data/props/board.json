@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 1:52 AM ET",
+"updated": "Wed Dec 30, 2:23 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -30,14 +30,44 @@
 }
 ],
 "line": 21.5,
-"odds": -124.0,
-"book": "Caesars",
+"odds": -120.0,
+"book": "Fanatics",
 "model": {
 "proj": 21.1,
 "min": 33.4,
 "p": 0.442,
 "push": 0.0,
-"ev": -0.202
+"ev": -0.19
+}
+},
+{
+"player": "Paul Reed",
+"team": "Detroit Pistons",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 24.5,
+"odds": -107.0,
+"posted": "2:16 AM"
+}
+],
+"line": 24.5,
+"odds": -107.0,
+"book": "",
+"model": {
+"proj": 18.4,
+"min": 22.1,
+"p": 0.781,
+"push": 0.0,
+"ev": 0.512
 }
 }
 ],
@@ -71,14 +101,14 @@
 }
 ],
 "line": 13.5,
-"odds": -118.0,
-"book": "FanDuel",
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.363
+"ev": -0.341
 }
 }
 ],
@@ -91,7 +121,40 @@
 "start": "2026-12-31T01:00:00.000Z",
 "tip_et": "Wed Dec 30, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 7.5,
+"odds": -103.0,
+"posted": "2:17 AM"
+}
+],
+"line": 7.5,
+"odds": -103.0,
+"book": "Caesars",
+"model": {
+"proj": 7.3,
+"min": 34.7,
+"p": 0.579,
+"push": 0.0,
+"ev": 0.142
+},
+"logged": "Dec 30 2:23 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -152,7 +215,100 @@
 "start": "2026-12-31T03:00:00.000Z",
 "tip_et": "Wed Dec 30, 10:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Brandin Podziemski",
+"team": "Golden State Warriors",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 4.5,
+"odds": -106.0,
+"posted": "2:19 AM"
+}
+],
+"line": 4.5,
+"odds": -105.0,
+"book": "theScore Bet",
+"model": {
+"proj": 4.2,
+"min": 33.3,
+"p": 0.592,
+"push": 0.0,
+"ev": 0.156
+},
+"logged": "Dec 30 2:23 AM",
+"src": "Action Network"
+},
+{
+"player": "Brandon Williams",
+"team": "Golden State Warriors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 12.5,
+"odds": 100.0,
+"posted": "2:18 AM"
+}
+],
+"line": 12.5,
+"odds": -100.0,
+"book": "FanDuel",
+"model": {
+"proj": 13.3,
+"min": 18.5,
+"p": 0.506,
+"push": 0.0,
+"ev": 0.011
+}
+},
+{
+"player": "Marcus Smart",
+"team": "Houston Rockets",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 3.5,
+"odds": 125.0,
+"posted": "2:19 AM"
+}
+],
+"line": 3.5,
+"odds": 125.0,
+"book": "",
+"model": {
+"proj": 3.1,
+"min": 22.5,
+"p": 0.633,
+"push": 0.0,
+"ev": 0.424
+}
+}
+],
 "other_picks": 0
 }
 ]

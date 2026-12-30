@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 8:31 AM ET",
+"updated": "Wed Dec 30, 8:41 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -10,6 +10,36 @@
 "tip_et": "Wed Dec 30, 7:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Zion Williamson",
+"team": "New Orleans Pelicans",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1415-1384-85",
+"units": 138.4,
+"line": 21.5,
+"odds": -110.0,
+"posted": "11:59 PM"
+}
+],
+"line": 21.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 21.1,
+"min": 33.4,
+"p": 0.442,
+"push": 0.0,
+"ev": -0.137
+}
+},
 {
 "player": "Saddiq Bey",
 "team": "New Orleans Pelicans",
@@ -38,36 +68,6 @@
 "p": 0.459,
 "push": 0.0,
 "ev": -0.143
-}
-},
-{
-"player": "Zion Williamson",
-"team": "New Orleans Pelicans",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 21.5,
-"odds": -110.0,
-"posted": "11:59 PM"
-}
-],
-"line": 21.5,
-"odds": -124.0,
-"book": "Caesars",
-"model": {
-"proj": 21.1,
-"min": 33.4,
-"p": 0.442,
-"push": 0.0,
-"ev": -0.202
 }
 },
 {
@@ -131,14 +131,14 @@
 }
 ],
 "line": 4.5,
-"odds": -114.0,
-"book": "Caesars",
+"odds": -105.0,
+"book": "BetMGM",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.11
+"ev": -0.074
 }
 },
 {
@@ -161,14 +161,14 @@
 }
 ],
 "line": 13.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -110.0,
+"book": "BetMGM",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.355
+"ev": -0.341
 }
 }
 ],
@@ -277,14 +277,14 @@
 }
 ],
 "line": 3.5,
-"odds": 140.0,
-"book": "FanDuel",
+"odds": 125.0,
+"book": "Fanatics",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.214
+"ev": -0.263
 }
 }
 ],
@@ -317,15 +317,15 @@
 "posted": "8:05 AM"
 }
 ],
-"line": 21.5,
-"odds": -121.0,
-"book": "Caesars",
+"line": 20.5,
+"odds": -100.0,
+"book": "FanDuel",
 "model": {
 "proj": 21.8,
 "min": 34.3,
-"p": 0.526,
+"p": 0.478,
 "push": 0.0,
-"ev": -0.039
+"ev": -0.044
 }
 },
 {
@@ -349,7 +349,7 @@
 ],
 "line": 20.5,
 "odds": -125.0,
-"book": "Fanatics",
+"book": "BetMGM",
 "model": {
 "proj": 21.8,
 "min": 34.3,

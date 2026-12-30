@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 5:21 PM ET",
+"updated": "Wed Dec 30, 5:31 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -90,14 +90,14 @@
 }
 ],
 "line": 15.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -115.0,
+"book": "FanDuel",
 "model": {
 "proj": 14.8,
 "min": 28.2,
 "p": 0.423,
 "push": 0.0,
-"ev": -0.239
+"ev": -0.209
 }
 },
 {
@@ -129,14 +129,14 @@
 }
 ],
 "line": 22.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -120.0,
+"book": "Caesars",
 "model": {
 "proj": 21.1,
 "min": 33.4,
 "p": 0.398,
 "push": 0.0,
-"ev": -0.257
+"ev": -0.271
 }
 },
 {
@@ -170,7 +170,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "Washington Wizards @ Toronto Raptors",

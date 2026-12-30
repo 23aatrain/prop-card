@@ -1,6 +1,6 @@
 week,date,matchup,model_home,market_home,side,line,gap,grade,home_qb,away_qb
 17,2027-01-03,MIN @ NYJ,-0.6,-4.5,NYJ,4.5,3.9,B,Geno Smith,Kirk Cousins
-17,2027-01-03,BUF @ MIA,-19.6,-16.5,BUF,-16.5,3.1,B,Kyle McCord,Josh Allen
+17,2027-01-03,BUF @ MIA,-19.6,-17.5,BUF,-17.5,2.1,C,Kyle McCord,Josh Allen
 17,2027-01-02,WAS @ JAX,8.6,6.5,JAX,-6.5,2.1,C,Trevor Lawrence,Jayden Daniels
 17,2026-12-31,BAL @ CIN,8.6,10.5,BAL,10.5,1.9,C,Joe Burrow,Jacoby Brissett
 17,2027-01-03,DET @ CHI,3.6,5.5,DET,5.5,1.9,C,Caleb Williams,Jared Goff

@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 9:18 PM ET",
+"updated": "Tue Dec 29, 9:28 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -758,6 +758,36 @@
 "src": "Action Network"
 },
 {
+"player": "Trey Murphy III",
+"team": "Brooklyn Nets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "366-310-14",
+"units": 8.5,
+"line": 15.5,
+"odds": -110.0,
+"posted": "9:20 PM"
+}
+],
+"line": 15.5,
+"odds": -106.0,
+"book": "FanDuel",
+"model": {
+"proj": 16.6,
+"min": 32.2,
+"p": 0.517,
+"push": 0.0,
+"ev": 0.005
+}
+},
+{
 "player": "Damian Lillard",
 "team": "Portland Trail Blazers",
 "stat": "Rebounds",
@@ -837,14 +867,14 @@
 }
 ],
 "line": 5.5,
-"odds": -130.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 31.1,
 "p": 0.46,
 "push": 0.0,
-"ev": -0.186
+"ev": -0.18
 }
 },
 {
@@ -938,14 +968,44 @@
 }
 ],
 "line": 1.5,
-"odds": -112.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 1.7,
 "min": 33.2,
 "p": 0.542,
 "push": 0.0,
-"ev": 0.027
+"ev": 0.045
+}
+},
+{
+"player": "De'Andre Hunter",
+"team": "Sacramento Kings",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "366-310-14",
+"units": 8.5,
+"line": 12.5,
+"odds": -130.0,
+"posted": "9:21 PM"
+}
+],
+"line": 12.5,
+"odds": -120.0,
+"book": "BetMGM",
+"model": {
+"proj": 13.9,
+"min": 31.7,
+"p": 0.541,
+"push": 0.0,
+"ev": -0.008
 }
 },
 {
@@ -1131,14 +1191,14 @@
 }
 ],
 "line": 5.5,
-"odds": 132.0,
+"odds": 134.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.5,
 "min": 29.2,
 "p": 0.43,
 "push": 0.0,
-"ev": -0.002
+"ev": 0.006
 }
 },
 {
@@ -1199,6 +1259,36 @@
 "p": 0.461,
 "push": 0.0,
 "ev": -0.154
+}
+},
+{
+"player": "Walker Kessler",
+"team": "Los Angeles Lakers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "366-310-14",
+"units": 8.5,
+"line": 10.5,
+"odds": -120.0,
+"posted": "9:22 PM"
+}
+],
+"line": 10.5,
+"odds": -120.0,
+"book": "BetMGM",
+"model": {
+"proj": 10.4,
+"min": 30.4,
+"p": 0.452,
+"push": 0.0,
+"ev": -0.171
 }
 }
 ],

@@ -284,10 +284,25 @@
    "line": 6.5,
    "odds": -116.0,
    "bk": "Kalshi",
-   "upd": "2026-12-30T17:29:16+00:00",
+   "upd": "2026-12-30T20:43:57+00:00",
+   "dk_open": null,
+   "dk_open_odds": null
+  },
+  {
+   "gid": "2026020656",
+   "t": "2027-01-02T18:00:00+00:00",
+   "h": "FLA",
+   "a": "MTL",
+   "both": false,
+   "u": 1.0,
+   "logged": "2026-12-30T20:43:57+00:00",
+   "line": 6.5,
+   "odds": -142.0,
+   "bk": "Kalshi",
+   "upd": "2026-12-30T20:43:57+00:00",
    "dk_open": null,
    "dk_open_odds": null
   }
  ],
- "updated": "Wed Dec 30, 12:29 PM ET"
+ "updated": "Wed Dec 30, 3:43 PM ET"
 }

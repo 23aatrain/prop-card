@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 10:54 AM ET",
+"updated": "Wed Dec 30, 11:24 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -200,44 +200,14 @@
 }
 ],
 "line": 4.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": -118.0,
+"book": "FanDuel",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.131
-}
-},
-{
-"player": "Collin Murray-Boyles",
-"team": "Toronto Raptors",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 22.5,
-"odds": -105.0,
-"posted": "9:55 AM"
-}
-],
-"line": 22.5,
-"odds": -110.0,
-"book": "Fanatics",
-"model": {
-"proj": 19.7,
-"min": 26.9,
-"p": 0.342,
-"push": 0.0,
-"ev": -0.346
+"ev": -0.124
 }
 },
 {
@@ -277,6 +247,36 @@
 "p": 0.345,
 "push": 0.0,
 "ev": -0.352
+}
+},
+{
+"player": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 22.5,
+"odds": -105.0,
+"posted": "9:55 AM"
+}
+],
+"line": 22.5,
+"odds": -115.0,
+"book": "BetMGM",
+"model": {
+"proj": 19.7,
+"min": 26.9,
+"p": 0.342,
+"push": 0.0,
+"ev": -0.36
 }
 },
 {
@@ -455,7 +455,7 @@
 ],
 "line": 3.5,
 "odds": 115.0,
-"book": "Caesars",
+"book": "BetMGM",
 "model": {
 "proj": 2.9,
 "min": 29.8,
@@ -536,14 +536,14 @@
 }
 ],
 "line": 20.5,
-"odds": 102.0,
+"odds": -100.0,
 "book": "FanDuel",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.478,
 "push": 0.0,
-"ev": -0.035
+"ev": -0.044
 }
 },
 {
@@ -710,14 +710,14 @@
 }
 ],
 "line": 21.5,
-"odds": -130.0,
-"book": "Caesars",
+"odds": -132.0,
+"book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.4,
 "push": 0.0,
-"ev": -0.293
+"ev": -0.297
 }
 }
 ],

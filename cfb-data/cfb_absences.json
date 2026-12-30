@@ -633,15 +633,6 @@
     },
     {
       "team": "LSU",
-      "player": "Jhase Thomas",
-      "pos": "S",
-      "reason": "plans to enter transfer portal",
-      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
-      "first_seen": "2026-12-24T18:25:00Z",
-      "note": "starting S; told On3 Dec 24 he will enter the portal; no word on the Liberty Bowl; missed the finale"
-    },
-    {
-      "team": "LSU",
       "player": "Harlem Berry",
       "pos": "RB",
       "reason": "transfer portal reported",
@@ -4867,6 +4858,14 @@
       "source": "https://hailfloridahail.com/florida-not-dealing-with-bowl-opt-out-drama-like-other-programs-shows-a-strong-culture-01mb2mgxpsa1",
       "first_seen": "2026-11-14T12:00:00Z",
       "note": "offensive lineman (starting RT before the injury); missed Florida's final two regular-season games (old news); Hail Florida Hail Dec 30 and Ozark Edge tracker Dec 29: out for the ReliaQuest Bowl with injury; first_seen approximate"
+    },
+    {
+      "team": "LSU",
+      "player": "Jhase Thomas",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/lsu/football/ranking-lsu-thinnest-position-groups-heading-into-the-liberty-bowl",
+      "first_seen": "2026-12-24T18:25:00Z",
+      "note": "S; told On3 Dec 24 he will enter the portal (WAFB, https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/); SI Dec 25: 'LSU will also be without safety Jhase Thomas'; missed LSU's finale"
     }
   ]
 }

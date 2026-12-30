@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 12:46 PM ET",
+"updated": "Wed Dec 30, 12:56 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -181,6 +181,38 @@
 "started": false,
 "props": [
 {
+"player": "AJ Dybantsa",
+"team": "Washington Wizards",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 1.5,
+"odds": -198.0,
+"posted": "9:55 AM"
+}
+],
+"line": 1.5,
+"odds": -150.0,
+"book": "theScore Bet",
+"model": {
+"proj": 1.0,
+"min": 33.4,
+"p": 0.748,
+"push": 0.0,
+"ev": 0.246
+},
+"logged": "Dec 30 12:56 PM",
+"src": "Action Network"
+},
+{
 "player": "Kyshawn George",
 "team": "Washington Wizards",
 "stat": "Rebounds",
@@ -200,14 +232,14 @@
 }
 ],
 "line": 4.5,
-"odds": -118.0,
+"odds": -120.0,
 "book": "FanDuel",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.124
+"ev": -0.131
 }
 },
 {
@@ -277,36 +309,6 @@
 "p": 0.342,
 "push": 0.0,
 "ev": -0.36
-}
-},
-{
-"player": "AJ Dybantsa",
-"team": "Washington Wizards",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 1.5,
-"odds": -198.0,
-"posted": "9:55 AM"
-}
-],
-"line": 1.5,
-"odds": -198.0,
-"book": "",
-"model": {
-"proj": 1.0,
-"min": 33.4,
-"p": 0.748,
-"push": 0.0,
-"ev": 0.125
 }
 }
 ],
@@ -414,7 +416,7 @@
 ],
 "line": 12.5,
 "odds": -115.0,
-"book": "Caesars",
+"book": "Fanatics",
 "model": {
 "proj": 12.7,
 "min": 20.3,

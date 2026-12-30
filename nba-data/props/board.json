@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 7:05 PM ET",
+"updated": "Tue Dec 29, 7:36 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -431,7 +431,7 @@
 "tip_et": "Tue Dec 29, 8:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Milwaukee Bucks @ Oklahoma City Thunder",
@@ -574,7 +574,7 @@
 ],
 "line": 3.5,
 "odds": -120.0,
-"book": "theScore Bet",
+"book": "FanDuel",
 "model": {
 "proj": 4.0,
 "min": 21.8,
@@ -603,14 +603,14 @@
 }
 ],
 "line": 8.5,
-"odds": -130.0,
+"odds": -132.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.076
+"ev": -0.082
 }
 },
 {
@@ -644,7 +644,7 @@
 }
 }
 ],
-"other_picks": 5
+"other_picks": 6
 },
 {
 "game": "Miami Heat @ Dallas Mavericks",
@@ -674,14 +674,14 @@
 }
 ],
 "line": 6.5,
-"odds": 100.0,
-"book": "Caesars",
+"odds": 102.0,
+"book": "FanDuel",
 "model": {
 "proj": 7.1,
 "min": 17.2,
 "p": 0.497,
 "push": 0.0,
-"ev": -0.005
+"ev": 0.004
 }
 },
 {
@@ -837,14 +837,14 @@
 }
 ],
 "line": 5.5,
-"odds": -130.0,
+"odds": -132.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 31.1,
 "p": 0.46,
 "push": 0.0,
-"ev": -0.186
+"ev": -0.191
 }
 },
 {
@@ -938,14 +938,14 @@
 }
 ],
 "line": 1.5,
-"odds": -108.0,
+"odds": -112.0,
 "book": "FanDuel",
 "model": {
 "proj": 1.7,
 "min": 33.2,
 "p": 0.542,
 "push": 0.0,
-"ev": 0.045
+"ev": 0.027
 }
 },
 {
@@ -967,15 +967,15 @@
 "posted": "2:04 PM"
 }
 ],
-"line": 30.5,
-"odds": -125.0,
-"book": "FanDuel",
+"line": 31.5,
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 31.8,
 "min": 35.4,
-"p": 0.517,
+"p": 0.476,
 "push": 0.0,
-"ev": -0.07
+"ev": -0.091
 }
 },
 {

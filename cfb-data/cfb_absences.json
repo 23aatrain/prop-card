@@ -1296,6 +1296,15 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-28T17:00:00Z",
       "note": "SBD tracker (updated Dec 29): questionable, missed the final three regular-season games (old injury); no word on the Music City Bowl"
+    },
+    {
+      "team": "Florida",
+      "player": "LJ McCray",
+      "pos": "EDGE",
+      "reason": "transfer portal reported",
+      "source": "https://www.on3.com/news/florida-edge-lj-mccray-plans-to-enter-ncaa-transfer-portal/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "On3 Dec 29: plans to enter portal; bowl status unknown"
     }
   ],
   "absences": [
@@ -4722,6 +4731,38 @@
       "source": "https://www.centraloregondaily.com/sports/alamo-bowl-opt-outs-whos-in-whos-out-for-oregon-vs-houston/article_edd8b322-096f-5f67-9984-7f20264335f0.html",
       "first_seen": "2026-12-28T12:00:00Z",
       "note": "WR, not a regular; missed the final two regular-season games (reason unknown); USA Today Dec 29 16:17 UTC lists him among Oregon players not playing in the Alamo Bowl; portal plan reported Dec 28"
+    },
+    {
+      "team": "Baylor",
+      "player": "Caden Knighten",
+      "reason": "transfer portal",
+      "source": "https://sicem365.com/s/22690/joe-klanderman-names-likely-starting-qb-discusses-opt-outs-ahead-of-texas-bowl",
+      "first_seen": "2026-12-27T23:22:00Z",
+      "note": "portal plan first reported Dec 27 (si.com/college/baylor); interim HC Klanderman said he won't play in the Texas Bowl per Top Tier tracker citing SicEm365 (Dec 28-29)"
+    },
+    {
+      "team": "Baylor",
+      "player": "Devon Jordan",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/baylor/football/baylor-bears-devon-jordan-to-enter-transfer-portal",
+      "first_seen": "2026-12-27T21:54:00Z",
+      "note": "CB; announced portal Dec 27; Klanderman said he won't play in the Texas Bowl per Top Tier tracker citing SicEm365 (Dec 28-29)"
+    },
+    {
+      "team": "Missouri",
+      "player": "Cameron Keys",
+      "reason": "transfer portal",
+      "source": "https://www.mesabitribune.com/around_the_web/sports/big-game-for-some-texas-bowl-could-be-an-audition-for-mizzous-riley-and-zollers/article_8fc46b68-36ca-57a6-b9ae-f749f64b620f.html",
+      "first_seen": "2026-12-19T12:00:00Z",
+      "note": "CB; Columbia Missourian Dec 19: entering portal, will miss the Texas Bowl"
+    },
+    {
+      "team": "Penn State",
+      "player": "Max Granville",
+      "reason": "injury",
+      "source": "https://www.si.com/college/pennstate/football/penn-state-week-3-injury-report-latest-updates-whos-out-whos-up-next",
+      "first_seen": "2026-09-15T12:00:00Z",
+      "note": "DE; season-ending practice injury in September (old news)"
     }
   ]
 }

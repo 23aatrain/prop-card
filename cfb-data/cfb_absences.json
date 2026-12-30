@@ -678,15 +678,6 @@
     },
     {
       "team": "SMU",
-      "player": "P.J. Williams",
-      "pos": "OL",
-      "reason": "mentioned in bowl opt-out reports",
-      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
-      "first_seen": "2026-12-21T13:00:00Z",
-      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable ; OL, starter status unknown; KOOGA latest changes Dec 29 12:47 AM PT lists him 'opted out' (no underlying dated report found yet)"
-    },
-    {
-      "team": "SMU",
       "player": "Randy Pittman",
       "pos": "TE",
       "reason": "mentioned in bowl opt-out reports",
@@ -4866,6 +4857,14 @@
       "source": "https://www.si.com/college/lsu/football/ranking-lsu-thinnest-position-groups-heading-into-the-liberty-bowl",
       "first_seen": "2026-12-24T18:25:00Z",
       "note": "S; told On3 Dec 24 he will enter the portal (WAFB, https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/); SI Dec 25: 'LSU will also be without safety Jhase Thomas'; missed LSU's finale"
+    },
+    {
+      "team": "SMU",
+      "player": "PJ Williams",
+      "reason": "draft opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/smu-ot-pj-williams-opting-020351902.html",
+      "first_seen": "2026-12-21T13:00:00Z",
+      "note": "offensive tackle (OT); starter status not stated in the report; Dallas Morning News (via Yahoo, Dec 29 02:03 UTC) reports he is opting out of the Sun Bowl for the 2027 draft; opt-out first mentioned in reports Dec 21 (Roundtable)"
     }
   ]
 }

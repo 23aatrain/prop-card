@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 9:49 PM ET",
+"updated": "Tue Dec 29, 10:19 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -723,7 +723,7 @@
 "home": "Portland Trail Blazers",
 "start": "2026-12-30T03:00:00.000Z",
 "tip_et": "Tue Dec 29, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Day'Ron Sharpe",
@@ -763,8 +763,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -777,14 +777,14 @@
 }
 ],
 "line": 2.5,
-"odds": 110.0,
-"book": "theScore Bet",
+"odds": 116.0,
+"book": "",
 "model": {
 "proj": 2.6,
 "min": 26.1,
 "p": 0.478,
 "push": 0.0,
-"ev": 0.003
+"ev": 0.032
 }
 },
 {
@@ -793,8 +793,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brian Condon",
@@ -808,7 +808,7 @@
 ],
 "line": 15.5,
 "odds": -110.0,
-"book": "Caesars",
+"book": "",
 "model": {
 "proj": 16.6,
 "min": 32.2,
@@ -823,8 +823,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -837,14 +837,44 @@
 }
 ],
 "line": 20.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -118.0,
+"book": "",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.124
+"ev": -0.16
+}
+},
+{
+"player": "Toumani Camara",
+"team": "Portland Trail Blazers",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1583-1491-74",
+"units": 89.8,
+"line": 15.5,
+"odds": -112.0,
+"posted": "3:21 PM"
+}
+],
+"line": 15.5,
+"odds": -112.0,
+"book": "",
+"model": {
+"proj": 17.3,
+"min": 35.5,
+"p": 0.436,
+"push": 0.0,
+"ev": -0.175
 }
 },
 {
@@ -853,8 +883,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -867,44 +897,14 @@
 }
 ],
 "line": 5.5,
-"odds": -130.0,
-"book": "FanDuel",
+"odds": -138.0,
+"book": "",
 "model": {
 "proj": 5.7,
 "min": 31.1,
 "p": 0.46,
 "push": 0.0,
-"ev": -0.186
-}
-},
-{
-"player": "Toumani Camara",
-"team": "Portland Trail Blazers",
-"stat": "Pts+Ast",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1583-1491-74",
-"units": 89.8,
-"line": 15.5,
-"odds": -112.0,
-"posted": "3:21 PM"
-}
-],
-"line": 14.5,
-"odds": -115.0,
-"book": "BetMGM",
-"model": {
-"proj": 17.3,
-"min": 35.5,
-"p": 0.384,
-"push": 0.0,
-"ev": -0.283
+"ev": -0.206
 }
 },
 {
@@ -946,106 +946,16 @@
 "home": "Sacramento Kings",
 "start": "2026-12-30T03:00:00.000Z",
 "tip_et": "Tue Dec 29, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
-{
-"player": "De'Andre Hunter",
-"team": "Sacramento Kings",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "366-310-14",
-"units": 8.5,
-"line": 12.5,
-"odds": -130.0,
-"posted": "9:21 PM"
-}
-],
-"line": 12.5,
-"odds": -120.0,
-"book": "BetMGM",
-"model": {
-"proj": 13.9,
-"min": 31.7,
-"p": 0.541,
-"push": 0.0,
-"ev": -0.008
-}
-},
-{
-"player": "Darius Acuff Jr.",
-"team": "Sacramento Kings",
-"stat": "Pts+Ast",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1413-1382-85",
-"units": 139.0,
-"line": 30.5,
-"odds": -114.0,
-"posted": "2:04 PM"
-}
-],
-"line": 31.5,
-"odds": -115.0,
-"book": "Fanatics",
-"model": {
-"proj": 31.8,
-"min": 35.4,
-"p": 0.476,
-"push": 0.0,
-"ev": -0.11
-}
-},
-{
-"player": "Tyrese Maxey",
-"team": "Philadelphia 76ers",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "448-453-27",
-"units": 2.1,
-"line": 2.5,
-"odds": 100.0,
-"posted": "9:51 AM"
-}
-],
-"line": 2.5,
-"odds": -108.0,
-"book": "FanDuel",
-"model": {
-"proj": 2.0,
-"min": 34.6,
-"p": 0.276,
-"push": 0.0,
-"ev": -0.468
-}
-},
 {
 "player": "VJ Edgecombe",
 "team": "Philadelphia 76ers",
 "stat": "Steals",
 "side": "Under",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -1074,8 +984,8 @@
 "stat": "Assists",
 "side": "Under",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -1099,13 +1009,73 @@
 }
 },
 {
+"player": "Darius Acuff Jr.",
+"team": "Sacramento Kings",
+"stat": "Pts+Ast",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1413-1382-85",
+"units": 139.0,
+"line": 30.5,
+"odds": -114.0,
+"posted": "2:04 PM"
+}
+],
+"line": 30.5,
+"odds": -114.0,
+"book": "",
+"model": {
+"proj": 31.8,
+"min": 35.4,
+"p": 0.517,
+"push": 0.0,
+"ev": -0.03
+}
+},
+{
+"player": "De'Andre Hunter",
+"team": "Sacramento Kings",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "366-310-14",
+"units": 8.5,
+"line": 12.5,
+"odds": -130.0,
+"posted": "9:21 PM"
+}
+],
+"line": 12.5,
+"odds": -130.0,
+"book": "",
+"model": {
+"proj": 13.9,
+"min": 31.7,
+"p": 0.541,
+"push": 0.0,
+"ev": -0.043
+}
+},
+{
 "player": "Tyrese Maxey",
 "team": "Philadelphia 76ers",
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -1126,6 +1096,36 @@
 "p": 0.499,
 "push": 0.0,
 "ev": -0.109
+}
+},
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "448-453-27",
+"units": 2.1,
+"line": 2.5,
+"odds": 100.0,
+"posted": "9:51 AM"
+}
+],
+"line": 2.5,
+"odds": 100.0,
+"book": "",
+"model": {
+"proj": 2.0,
+"min": 34.6,
+"p": 0.276,
+"push": 0.0,
+"ev": -0.448
 }
 }
 ],
@@ -1172,6 +1172,36 @@
 "src": "Action Network"
 },
 {
+"player": "Walker Kessler",
+"team": "Los Angeles Lakers",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1497-1398-63",
+"units": 113.5,
+"line": 10.5,
+"odds": -104.0,
+"posted": "10:12 PM"
+}
+],
+"line": 10.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 10.4,
+"min": 30.4,
+"p": 0.548,
+"push": 0.0,
+"ev": 0.069
+}
+},
+{
 "player": "Fred VanVleet",
 "team": "Houston Rockets",
 "stat": "Assists",
@@ -1191,14 +1221,14 @@
 }
 ],
 "line": 5.5,
-"odds": 132.0,
+"odds": 128.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.5,
 "min": 29.2,
 "p": 0.43,
 "push": 0.0,
-"ev": -0.002
+"ev": -0.019
 }
 },
 {
@@ -1292,7 +1322,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 }
 ]
 }

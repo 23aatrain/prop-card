@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 11:51 PM ET",
+"updated": "Wed Dec 30, 12:21 AM ET",
 "record": {
 "w": 11,
 "l": 13,
@@ -104,23 +104,16 @@
 "open": 0
 },
 "sportsline": "last pull Dec 29, 8:00 PM ET",
-"sl_today": 5,
+"sl_today": 0,
 "open": 9,
 "voids": 1,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1413,
-"l": 1382,
+"w": 1414,
+"l": 1383,
 "p": 85,
-"units": 139.0
-},
-{
-"name": "Kyle Murray",
-"w": 1497,
-"l": 1398,
-"p": 63,
-"units": 113.5
+"units": 138.7
 },
 {
 "name": "The Propfessor",
@@ -130,18 +123,25 @@
 "units": 112.7
 },
 {
+"name": "Kyle Murray",
+"w": 1498,
+"l": 1401,
+"p": 63,
+"units": 111.4
+},
+{
 "name": "Topper",
-"w": 1583,
-"l": 1491,
+"w": 1584,
+"l": 1493,
 "p": 74,
-"units": 89.8
+"units": 88.7
 },
 {
 "name": "Jim Turvey",
-"w": 645,
-"l": 600,
+"w": 648,
+"l": 602,
 "p": 28,
-"units": 86.6
+"units": 87.9
 },
 {
 "name": "Cam Is Money",
@@ -222,10 +222,10 @@
 },
 {
 "name": "Austin Pendergrass",
-"w": 144,
+"w": 145,
 "l": 140,
 "p": 8,
-"units": 21.1
+"units": 21.7
 },
 {
 "name": "Brandon Anderson",
@@ -270,10 +270,10 @@
 "units": 3.7
 },
 {
-"name": "Buckets Podcast",
-"w": 448,
-"l": 453,
-"p": 27,
+"name": "RoyalsProps",
+"w": 480,
+"l": 430,
+"p": 14,
 "units": 2.1
 },
 {
@@ -282,6 +282,13 @@
 "l": 31,
 "p": 4,
 "units": 1.3
+},
+{
+"name": "Buckets Podcast",
+"w": 448,
+"l": 454,
+"p": 27,
+"units": 1.1
 },
 {
 "name": "Calvin Wetzel",
@@ -296,13 +303,6 @@
 "l": 27,
 "p": 1,
 "units": 0.5
-},
-{
-"name": "RoyalsProps",
-"w": 478,
-"l": 430,
-"p": 14,
-"units": 0.2
 },
 {
 "name": "Grant Neiffer",

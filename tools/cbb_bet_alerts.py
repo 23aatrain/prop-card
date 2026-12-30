@@ -18,7 +18,7 @@ test 2024-25 and 2025-26: 57.7% at the opener, 52.7% at the close). The older to
 
 usage: python3 tools/cbb_bet_alerts.py <state.json in> <state.json out>   (DRY_RUN=1 prints instead of posting)
        python3 tools/cbb_bet_alerts.py --test   posts one labelled test message with a live count of the analyst picks it can see"""
-import csv, io, json, os, re, sys, time, unicodedata, urllib.request, urllib.parse
+import csv, io, json, math, os, re, sys, time, unicodedata, urllib.request, urllib.parse
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -229,7 +229,7 @@ def kalshi_offers(K, g, team):
     return out
 
 
-def novig_offers(NL, g, team):
+def novig_offers(NL, g, team, ml=False):
     t0 = datetime.fromisoformat(g['start_time'].replace('Z', '+00:00')); ev = None
     for e in NL or []:
         try: dt = abs((datetime.fromisoformat(str(e.get('scheduledStart')).replace('Z', '+00:00')) - t0).total_seconds())
@@ -250,9 +250,10 @@ def novig_offers(NL, g, team):
             out.append(dict(book='Novig', line=float(mm.group(2)), odds=american(float(ask))))
         return out
     for (typ, desc, comp), ask in zip(flat, avail):
-        if typ != 'SPREAD' or ask is None: continue
+        if typ != ('MONEY' if ml else 'SPREAD') or ask is None: continue
         ask = float(ask); c = comps.get(comp) or comps.get(str(comp))
         if not (0 < ask < 1) or not c or team_for(g, c.get('name'), c.get('symbol') or c.get('shortName')) is not team: continue
+        if ml: out.append(dict(book='Novig', odds=american(ask))); continue
         mm = re.search(r'([+-]?\d+(?:\.\d+)?)\s*$', desc or '')
         if mm: out.append(dict(book='Novig', line=float(mm.group(1)), odds=american(ask)))
     return out
@@ -610,6 +611,50 @@ AAT_EDGE = 3.0          # AAtrain's model: the current model's points off the op
 AAT_BT = 'backtest 149-97 (60.6%) in 2024-25 and 2025-26 with stand-in ratings for the team-ratings half; 13-5 at the opener Dec 1-22, 2026'
 
 
+# MONEYLINE INSTEAD OF A SMALL SPREAD (Aidan, Dec 30 2026: "For spread bets of these numbers can you suggest what to look for at the moneyline
+# while sending discord messages?"). Share of games the favorite wins by exactly 1, 2 and 3: 27,507 games, 2021-22 to Dec 2026, close spreads
+# (closing lines within a point of -1.5 to -3.5; steady from line to line). Information only: the spread is still what is tracked and graded.
+WIN_BY, ML_MAX = {1: .029, 2: .041, 3: .043}, 3.5
+
+
+def ml_cutoff(line, odds):
+    """Break-even win rate of the moneyline that is worth the same as this spread and price; None when the spread is 0 or over 3.5."""
+    n = abs(line)
+    if not 0 < n <= ML_MAX: return None
+    push = WIN_BY.get(int(n), 0) if n == int(n) else 0
+    gap = sum(v for k, v in WIN_BY.items() if k < n)
+    p = implied(odds) * (1 - push)
+    return p + push + gap if line < 0 else p - gap
+
+
+def ml_offers(g, an_side, NL, novig_only):
+    """Moneylines for one side at his books (Fanatics left out, its feed lags) and Novig, best price first."""
+    tid = g['home_team_id'] if an_side == 'home' else g['away_team_id']; out = []
+    for b, nm in ({} if novig_only else BOOKS).items():
+        ev = ((g.get('markets') or {}).get(str(b)) or {}).get('event') or {}
+        o = next((o for o in ev.get('moneyline') or [] if nm != 'Fanatics' and not o.get('is_live') and abs(o.get('odds') or 0) >= 100
+                  and (o.get('team_id') == tid if o.get('team_id') is not None else o.get('side') == an_side)), None)
+        if o: out.append(dict(book=nm, odds=o['odds']))
+    try: out += novig_offers(NL, g, next(t for t in g['teams'] if t['id'] == tid), ml=True)[:1]
+    except Exception as e: print('novig moneyline failed', e)
+    return sorted(out, key=lambda o: implied(o['odds']))
+
+
+def ml_note(g, an_side, side, line, odds, NL, novig_only=False):
+    """The moneyline line of a small-spread message ('' when it doesn't apply). A price 8+ points of win rate from the cutoff is left out:
+    the feed sometimes puts a moneyline on the wrong team."""
+    c = ml_cutoff(line, odds)
+    if c is None: return ''
+    ok = [o for o in ml_offers(g, an_side, NL, novig_only) if abs(implied(o['odds']) - c) <= .08]
+    # rounded toward the bettor, so the number shown is never past break-even
+    cut = -int(100 * c / (1 - c)) if c > 100 / 201 else max(100, math.ceil(100 * (1 - c) / c - 1e-9))
+    txt = f"Moneyline: take {side} ML instead of the spread at {cut:+d} or better. "
+    if not ok: return txt + 'No moneyline price found, check Novig first.\n'
+    good = implied(ok[0]['odds']) <= implied(cut) + 1e-12
+    return (txt + 'Now: ' + ' · '.join(f"{o['book']} {int(o['odds']):+d}" for o in ok[:4])
+            + (f". **ML at {ok[0]['book']} is the better price.**\n" if good else '. The spread is the better price.\n'))
+
+
 def spread_v2_watch(state, now, board, ML=(), hook=''):
     """CBB SPREAD TRACKERS, PAPER ONLY (Aidan, Dec 23 2026). Four rules, each pick saved once per rule in state "spread_v2" (field "rule") for
     tools/spreads/paper.py to log and grade. All are opening-line rules:
@@ -693,11 +738,13 @@ def spread_v2_watch(state, now, board, ML=(), hook=''):
                 if r == 'aat':
                     L = lambda z: 'PK' if z == 0 else f"{z:+g}"
                     tip = datetime.fromisoformat(m['start'].replace('Z', '+00:00')).astimezone(ET).strftime('%a %-I:%M %p ET')
+                    try: ml_txt = ml_note(g, an_side, side, b['line'], b['odds'], NL, ma)
+                    except Exception as e: print('moneyline note failed', repr(e)); ml_txt = ''
                     text = (f"**AAtrain's model, CBB spread (paper test): {side} {L(b['line'])}** ({m['away']} {'vs' if m.get('neutral') else '@'} {m['home']}, {tip})\n"
                             f"Opener {side} {L(op_s)}. v3 expects a close near {L(x['model_line'])}. Team ratings say {L(ca)}: {op_s - ca:.1f} pts off the opener.\n"
                             + 'Best now: ' + ' · '.join(f"{o['book']} {L(o['line'])} ({int(o['odds']):+d})" for o in offs[:5]) + ('' if cur_s is None else f" · market {L(cur_s)}") + '.\n'
                             f"Tracked at {b['book']} {L(b['line'])} ({int(b['odds']):+d}). Counts only at {L(op_s)} or better at a price better than -115."
-                            + (' Massachusetts team: Novig only.' if ma else '') + f"\nNot a proven bet yet ({AAT_BT}).\n{PAGE}")
+                            + (' Massachusetts team: Novig only.' if ma else '') + '\n' + ml_txt + f"Not a proven bet yet ({AAT_BT}).\n{PAGE}")
                     if not hook or not post(hook, text): continue   # tracked only once it was sent; tried again in 5 minutes
                     sent += 1
                 state['spread_v2'].append(x); have.add(x['key']); new += 1

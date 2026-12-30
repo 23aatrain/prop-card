@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 9:43 AM ET",
+"updated": "Wed Dec 30, 9:53 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -131,14 +131,14 @@
 }
 ],
 "line": 4.5,
-"odds": -110.0,
-"book": "Fanatics",
+"odds": -111.0,
+"book": "BetMGM",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.095
+"ev": -0.099
 }
 },
 {
@@ -161,14 +161,14 @@
 }
 ],
 "line": 13.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -114.0,
+"book": "FanDuel",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.355
+"ev": -0.352
 }
 }
 ],
@@ -307,14 +307,14 @@
 }
 ],
 "line": 3.5,
-"odds": 126.0,
+"odds": 124.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.26
+"ev": -0.267
 }
 }
 ],
@@ -364,6 +364,36 @@
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
 "stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1415-1384-85",
+"units": 138.4,
+"line": 20.5,
+"odds": -111.0,
+"posted": "11:59 PM"
+}
+],
+"line": 20.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 21.8,
+"min": 34.3,
+"p": 0.522,
+"push": 0.0,
+"ev": -0.043
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Points",
 "side": "Under",
 "n_experts": 1,
 "status": "model disagrees",
@@ -388,36 +418,6 @@
 "p": 0.478,
 "push": 0.0,
 "ev": -0.044
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 20.5,
-"odds": -111.0,
-"posted": "11:59 PM"
-}
-],
-"line": 20.5,
-"odds": -125.0,
-"book": "Caesars",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.522,
-"push": 0.0,
-"ev": -0.06
 }
 }
 ],

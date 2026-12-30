@@ -1091,15 +1091,6 @@
       "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
     },
     {
-      "team": "Nebraska",
-      "player": "Dexter Foster",
-      "pos": "LB",
-      "reason": "injury, questionable",
-      "source": "https://www.on3.com/teams/nebraska-cornhuskers/news/with-key-linebackers-out-rhule-emphasizes-prove-it-time-for-reserves/",
-      "first_seen": "2026-12-27T20:59:00Z",
-      "note": "On3 Dec 27: questionable; Husker Corner Dec 27: still injured, status uncertain; played Nebraska's last game"
-    },
-    {
       "team": "Ole Miss",
       "player": "Will Echoles",
       "pos": "DT",
@@ -4865,6 +4856,23 @@
       "source": "https://sports.yahoo.com/college-football/articles/smu-ot-pj-williams-opting-020351902.html",
       "first_seen": "2026-12-21T13:00:00Z",
       "note": "offensive tackle (OT); starter status not stated in the report; Dallas Morning News (via Yahoo, Dec 29 02:03 UTC) reports he is opting out of the Sun Bowl for the 2027 draft; opt-out first mentioned in reports Dec 21 (Roundtable)"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Dwayne McDougle III",
+      "reason": "injury",
+      "source": "https://www.si.com/college/nebraska/football/huskers-coordinators-rob-aurich-glenn-thomas-talk-florida-reliaquest-bowl-01maz3nnvz5m",
+      "first_seen": "2026-12-28T22:35:00Z",
+      "out_since": "2026-11-27",
+      "note": "S; DC Rob Aurich (Dec 28 presser) listed him among those who will not play; SI Dec 30: unavailable, undisclosed injury; SportsBettingDime says hurt at Iowa Nov 27 (played that game); no earlier report of the injury found"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Dexter Foster",
+      "reason": "injury",
+      "source": "https://www.si.com/college/nebraska/football/huskers-coordinators-rob-aurich-glenn-thomas-talk-florida-reliaquest-bowl-01maz3nnvz5m",
+      "first_seen": "2026-12-27T20:59:00Z",
+      "note": "LB; On3 Dec 27 questionable; DC Rob Aurich Dec 28: 'injured and not expected to play'; played Nebraska's last game"
     }
   ]
 }

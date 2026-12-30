@@ -1145,15 +1145,6 @@
       "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
     },
     {
-      "team": "Oregon",
-      "player": "Iverson Hooks",
-      "pos": "WR",
-      "reason": "plans to enter transfer portal",
-      "source": "https://heavy.com/sports/college-football/oregon-ducks/oregon-suddenly-loses-another-wr-to-transfer-portal-ahead-of-alamo-bowl/",
-      "first_seen": "2026-12-28T12:00:00Z",
-      "note": "portal plan reported Dec 28 (Heavy 15:17 UTC citing an earlier post; time unknown, so 12:00 UTC used); no word on the Alamo Bowl; not a regular"
-    },
-    {
       "team": "Oklahoma",
       "player": "Jeremiah Newcombe",
       "pos": "DB",
@@ -1305,6 +1296,24 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-houston-oregon-alamo-bowl-will-dylan-raiola-conner-weigman-play",
       "first_seen": "2026-12-29T21:00:00Z",
       "note": "OL, starter status unknown; Athlon final injury report Dec 29 4 PM ET: questionable, no reason given"
+    },
+    {
+      "team": "Houston",
+      "player": "Rhett Gray",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
+      "first_seen": "2026-12-26T22:37:00Z",
+      "note": "offensive tackle, starter status unknown; Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
+    },
+    {
+      "team": "Houston",
+      "player": "Jacory Thurman",
+      "pos": "TE",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/oregon-houston-bring-mostly-full-223734907.html",
+      "first_seen": "2026-12-26T22:37:00Z",
+      "note": "Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
     }
   ],
   "absences": [
@@ -4732,6 +4741,14 @@
       "first_seen": "2026-04-04T21:30:00Z",
       "out_since": "2026-04-04",
       "note": "DT, not a regular; out since April 2026 car accident (SI); KOOGA Alamo page (updated Dec 29) lists Out (injury); old news"
+    },
+    {
+      "team": "Oregon",
+      "player": "Iverson Hooks",
+      "reason": "transfer portal",
+      "source": "https://www.centraloregondaily.com/sports/alamo-bowl-opt-outs-whos-in-whos-out-for-oregon-vs-houston/article_edd8b322-096f-5f67-9984-7f20264335f0.html",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "WR, not a regular; missed the final two regular-season games (reason unknown); USA Today Dec 29 16:17 UTC lists him among Oregon players not playing in the Alamo Bowl; portal plan reported Dec 28"
     }
   ]
 }

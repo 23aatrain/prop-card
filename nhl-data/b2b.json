@@ -266,7 +266,22 @@
    "upd": "2026-12-29T22:30:27+00:00",
    "dk_open": 6.5,
    "dk_open_odds": -135.0
+  },
+  {
+   "gid": "2026020654",
+   "t": "2027-01-01T23:00:00+00:00",
+   "h": "PIT",
+   "a": "MIN",
+   "both": false,
+   "u": 1.0,
+   "logged": "2026-12-30T00:06:06+00:00",
+   "line": 6.5,
+   "odds": -126.0,
+   "bk": "Kalshi",
+   "upd": "2026-12-30T00:06:06+00:00",
+   "dk_open": null,
+   "dk_open_odds": null
   }
  ],
- "updated": "Tue Dec 29, 5:30 PM ET"
+ "updated": "Tue Dec 29, 7:06 PM ET"
 }

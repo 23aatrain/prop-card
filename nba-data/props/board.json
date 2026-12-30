@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 5:00 PM ET",
+"updated": "Wed Dec 30, 5:10 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 9.5,
-"odds": -102.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "Fanatics",
 "model": {
 "proj": 9.6,
 "min": 20.9,
 "p": 0.461,
 "push": 0.0,
-"ev": -0.086
+"ev": -0.099
 }
 },
 {
@@ -514,18 +514,18 @@
 }
 ],
 "line": 15.5,
-"odds": -102.0,
+"odds": -104.0,
 "book": "FanDuel",
 "model": {
 "proj": 14.6,
 "min": 29.8,
 "p": 0.409,
 "push": 0.0,
-"ev": -0.191
+"ev": -0.199
 }
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Philadelphia 76ers @ Phoenix Suns",
@@ -691,36 +691,6 @@
 {
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -121.0,
-"posted": "8:05 AM"
-}
-],
-"line": 20.5,
-"odds": -100.0,
-"book": "FanDuel",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.478,
-"push": 0.0,
-"ev": -0.044
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
@@ -746,6 +716,36 @@
 "p": 0.529,
 "push": 0.0,
 "ev": -0.047
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 21.5,
+"odds": -121.0,
+"posted": "8:05 AM"
+}
+],
+"line": 20.5,
+"odds": -102.0,
+"book": "FanDuel",
+"model": {
+"proj": 21.8,
+"min": 34.3,
+"p": 0.478,
+"push": 0.0,
+"ev": -0.054
 }
 },
 {
@@ -906,7 +906,7 @@
 ],
 "line": 22.5,
 "odds": -105.0,
-"book": "theScore Bet",
+"book": "Caesars",
 "model": {
 "proj": 24.6,
 "min": 34.9,
@@ -946,7 +946,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 2
 }
 ]
 }

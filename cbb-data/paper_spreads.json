@@ -1,78 +1,78 @@
 {
 "edge": 1.0,
 "season_check": {
-"games": 840,
-"through": "2026-12-28",
+"games": 894,
+"through": "2026-12-29",
 "at_open": {
-"w": 77,
-"l": 67,
+"w": 81,
+"l": 68,
 "p": 0,
-"pct": 53.5
+"pct": 54.4
 },
 "vs_close": {
-"w": 66,
-"l": 78,
+"w": 70,
+"l": 79,
 "p": 0,
-"pct": 45.8
+"pct": 47.0
 },
-"clv_avg": 1.23,
-"clv_beat": 101,
-"clv_against": 19,
-"n": 144,
+"clv_avg": 1.26,
+"clv_beat": 105,
+"clv_against": 20,
+"n": 149,
 "split": {
 "agree": {
 "at_open": {
-"w": 55,
-"l": 44,
+"w": 58,
+"l": 45,
 "p": 0,
-"pct": 55.6
+"pct": 56.3
 },
 "vs_close": {
-"w": 46,
-"l": 53,
-"p": 0,
-"pct": 46.5
-},
-"clv_avg": 1.61,
-"clv_beat": 77,
-"clv_against": 7,
-"n": 99
-},
-"disagree": {
-"at_open": {
-"w": 20,
-"l": 22,
+"w": 49,
+"l": 54,
 "p": 0,
 "pct": 47.6
 },
+"clv_avg": 1.62,
+"clv_beat": 80,
+"clv_against": 8,
+"n": 103
+},
+"disagree": {
+"at_open": {
+"w": 21,
+"l": 22,
+"p": 0,
+"pct": 48.8
+},
 "vs_close": {
-"w": 18,
+"w": 19,
 "l": 24,
 "p": 0,
-"pct": 42.9
+"pct": 44.2
 },
-"clv_avg": 0.44,
-"clv_beat": 23,
+"clv_avg": 0.5,
+"clv_beat": 24,
 "clv_against": 11,
-"n": 42
+"n": 43
 },
 "agree2": {
 "at_open": {
-"w": 29,
-"l": 17,
+"w": 32,
+"l": 18,
 "p": 0,
-"pct": 63.0
+"pct": 64.0
 },
 "vs_close": {
-"w": 21,
-"l": 25,
+"w": 24,
+"l": 26,
 "p": 0,
-"pct": 45.7
+"pct": 48.0
 },
-"clv_avg": 1.86,
-"clv_beat": 37,
-"clv_against": 1,
-"n": 46
+"clv_avg": 1.85,
+"clv_beat": 40,
+"clv_against": 2,
+"n": 50
 },
 "agree4": {
 "at_open": {
@@ -112,165 +112,165 @@
 },
 "v3_1.0": {
 "at_open": {
-"w": 65,
-"l": 58,
+"w": 68,
+"l": 60,
 "p": 0,
-"pct": 52.8
+"pct": 53.1
 },
 "vs_close": {
-"w": 61,
-"l": 62,
+"w": 65,
+"l": 63,
 "p": 0,
-"pct": 49.6
+"pct": 50.8
 },
-"clv_avg": 1.31,
-"clv_beat": 85,
-"clv_against": 10,
-"n": 123
+"clv_avg": 1.27,
+"clv_beat": 87,
+"clv_against": 12,
+"n": 128
 },
 "v2u20_1.0": {
 "at_open": {
-"w": 56,
-"l": 50,
+"w": 58,
+"l": 51,
 "p": 0,
-"pct": 52.8
+"pct": 53.2
 },
 "vs_close": {
-"w": 52,
-"l": 54,
+"w": 54,
+"l": 55,
 "p": 0,
-"pct": 49.1
+"pct": 49.5
 },
-"clv_avg": 1.03,
-"clv_beat": 71,
-"clv_against": 14,
-"n": 106
+"clv_avg": 1.04,
+"clv_beat": 73,
+"clv_against": 15,
+"n": 109
 },
 "v3_1.25": {
 "at_open": {
-"w": 38,
-"l": 28,
+"w": 40,
+"l": 29,
 "p": 0,
-"pct": 57.6
+"pct": 58.0
 },
 "vs_close": {
-"w": 36,
-"l": 30,
+"w": 38,
+"l": 31,
 "p": 0,
-"pct": 54.5
+"pct": 55.1
 },
-"clv_avg": 1.64,
-"clv_beat": 52,
-"clv_against": 4,
-"n": 66
+"clv_avg": 1.63,
+"clv_beat": 54,
+"clv_against": 5,
+"n": 69
 },
 "v2u20_1.25": {
 "at_open": {
-"w": 31,
-"l": 29,
+"w": 33,
+"l": 30,
 "p": 0,
-"pct": 51.7
+"pct": 52.4
 },
 "vs_close": {
-"w": 29,
-"l": 31,
+"w": 31,
+"l": 32,
 "p": 0,
-"pct": 48.3
+"pct": 49.2
 },
-"clv_avg": 1.43,
-"clv_beat": 47,
-"clv_against": 3,
-"n": 60
+"clv_avg": 1.42,
+"clv_beat": 49,
+"clv_against": 4,
+"n": 63
 },
 "v3_1.5": {
 "at_open": {
-"w": 19,
+"w": 21,
 "l": 18,
 "p": 0,
-"pct": 51.4
+"pct": 53.8
 },
 "vs_close": {
-"w": 18,
+"w": 20,
 "l": 19,
 "p": 0,
-"pct": 48.6
+"pct": 51.3
 },
-"clv_avg": 2.11,
-"clv_beat": 34,
-"clv_against": 0,
-"n": 37
+"clv_avg": 2.03,
+"clv_beat": 35,
+"clv_against": 1,
+"n": 39
 },
 "v2u20_1.5": {
 "at_open": {
-"w": 15,
+"w": 16,
 "l": 17,
 "p": 0,
-"pct": 46.9
+"pct": 48.5
 },
 "vs_close": {
-"w": 14,
+"w": 15,
 "l": 18,
 "p": 0,
-"pct": 43.8
+"pct": 45.5
 },
 "clv_avg": 1.95,
-"clv_beat": 28,
+"clv_beat": 29,
 "clv_against": 0,
-"n": 32
+"n": 33
 },
 "v3m0": {
 "at_open": {
-"w": 51,
-"l": 38,
+"w": 53,
+"l": 40,
 "p": 0,
-"pct": 57.3
+"pct": 57.0
 },
 "vs_close": {
-"w": 48,
-"l": 41,
+"w": 51,
+"l": 42,
 "p": 0,
-"pct": 53.9
+"pct": 54.8
 },
-"clv_avg": 1.46,
-"clv_beat": 66,
-"clv_against": 6,
-"n": 89
+"clv_avg": 1.42,
+"clv_beat": 68,
+"clv_against": 8,
+"n": 93
 },
 "v3m2": {
 "at_open": {
-"w": 27,
-"l": 13,
-"p": 0,
-"pct": 67.5
-},
-"vs_close": {
-"w": 25,
+"w": 29,
 "l": 15,
 "p": 0,
-"pct": 62.5
+"pct": 65.9
 },
-"clv_avg": 1.65,
-"clv_beat": 29,
-"clv_against": 2,
-"n": 40
+"vs_close": {
+"w": 28,
+"l": 16,
+"p": 0,
+"pct": 63.6
+},
+"clv_avg": 1.55,
+"clv_beat": 31,
+"clv_against": 4,
+"n": 44
 },
 "v3m3": {
 "at_open": {
-"w": 14,
-"l": 6,
+"w": 16,
+"l": 7,
 "p": 0,
-"pct": 70.0
+"pct": 69.6
 },
 "vs_close": {
-"w": 12,
-"l": 8,
+"w": 14,
+"l": 9,
 "p": 0,
-"pct": 60.0
+"pct": 60.9
 },
-"clv_avg": 1.95,
-"clv_beat": 17,
-"clv_against": 1,
-"n": 20
+"clv_avg": 1.87,
+"clv_beat": 19,
+"clv_against": 2,
+"n": 23
 },
 "v3m4": {
 "at_open": {
@@ -291,8 +291,8 @@
 "n": 9
 },
 "r_move": {
-"v2": 0.421,
-"v3": 0.481
+"v2": 0.415,
+"v3": 0.466
 },
 "cur4": {
 "at_open": {
@@ -517,7 +517,13 @@
 "edge": 1.41,
 "cur_line": -8.8,
 "agree": 1,
-"result": ""
+"result": "L",
+"margin": -1,
+"units": -1.1,
+"close": -8.5,
+"clv_pts": 3.0,
+"result_close": "L",
+"units_close": -1.1
 },
 {
 "key": "2026-12-29|Northwestern State|Stephen F. Austin|aat",
@@ -541,7 +547,13 @@
 "edge": 1.37,
 "cur_line": -8.8,
 "agree": 1,
-"result": ""
+"result": "L",
+"margin": -1,
+"units": -1.1,
+"close": -8.5,
+"clv_pts": 3.0,
+"result_close": "L",
+"units_close": -1.1
 },
 {
 "key": "2026-12-29|Northwestern State|Stephen F. Austin|v3",
@@ -565,7 +577,13 @@
 "edge": 1.37,
 "cur_line": -8.8,
 "agree": 1,
-"result": ""
+"result": "L",
+"margin": -1,
+"units": -1.1,
+"close": -8.5,
+"clv_pts": 3.0,
+"result_close": "L",
+"units_close": -1.1
 },
 {
 "key": "2026-12-29|Illinois State|Evansville|v3",
@@ -589,7 +607,13 @@
 "edge": 1.02,
 "cur_line": -4.7,
 "agree": 0,
-"result": ""
+"result": "W",
+"margin": 23,
+"units": 1.0,
+"close": -6.5,
+"clv_pts": 0.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-29|Lamar|Boise State",
@@ -613,7 +637,13 @@
 "edge": 1.36,
 "cur_line": 14.8,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -12,
+"units": 1.0,
+"close": 19.5,
+"clv_pts": -1.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-29|Lamar|Boise State|aat",
@@ -637,7 +667,13 @@
 "edge": 1.59,
 "cur_line": 14.8,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -12,
+"units": 1.0,
+"close": 19.5,
+"clv_pts": -1.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-29|Lamar|Boise State|v3",
@@ -661,7 +697,13 @@
 "edge": 1.59,
 "cur_line": 14.8,
 "agree": 1,
-"result": ""
+"result": "W",
+"margin": -12,
+"units": 1.0,
+"close": 19.5,
+"clv_pts": -1.0,
+"result_close": "W",
+"units_close": 1.0
 },
 {
 "key": "2026-12-30|Chattanooga|Western Carolina|aat",
@@ -810,34 +852,34 @@
 ],
 "records": {
 "aat": {
-"w": 1,
-"l": 0,
+"w": 2,
+"l": 1,
 "p": 0,
-"units": 1.0,
-"close_w": 1,
-"close_l": 0,
-"clv_avg": 5.0,
-"open": 3
+"units": 0.9,
+"close_w": 2,
+"close_l": 1,
+"clv_avg": 2.33,
+"open": 1
 },
 "v3": {
-"w": 1,
-"l": 0,
-"p": 0,
-"units": 1.0,
-"close_w": 1,
-"close_l": 0,
-"clv_avg": 5.0,
-"open": 5
-},
-"v2": {
 "w": 3,
 "l": 1,
 "p": 0,
 "units": 1.9,
 "close_w": 3,
 "close_l": 1,
-"clv_avg": 2.0,
-"open": 4
+"clv_avg": 1.75,
+"open": 2
+},
+"v2": {
+"w": 4,
+"l": 2,
+"p": 0,
+"units": 1.8,
+"close_w": 4,
+"close_l": 2,
+"clv_avg": 1.67,
+"open": 2
 },
 "cur4": {
 "w": 0,
@@ -850,5 +892,5 @@
 "open": 1
 }
 },
-"updated": "2026-12-30T03:37:37.354985+00:00"
+"updated": "2026-12-30T09:09:16.011539+00:00"
 }

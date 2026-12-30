@@ -3,25 +3,25 @@
 "record": {
 "at_open": {
 "w": 27,
-"l": 18,
+"l": 19,
 "p": 0,
-"units": 7.2
+"units": 6.1
 },
 "vs_close": {
 "w": 25,
-"l": 19,
+"l": 20,
 "p": 1,
-"units": 4.1
+"units": 3.0
 },
-"open": 4,
-"clv_n": 45,
-"clv_avg": 1.16,
+"open": 3,
+"clv_n": 46,
+"clv_avg": 1.09,
 "clv_beat": 30,
 "overs": {
 "w": 24,
-"l": 16,
+"l": 17,
 "p": 0,
-"units": 6.4
+"units": 5.3
 },
 "unders": {
 "w": 3,
@@ -1073,11 +1073,11 @@
 "model": "v2",
 "alert_at": "2026-12-29T16:36:43.725584+00:00",
 "logged": "2026-12-29T17:30:48.599798+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 102,
+"close": 136.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": -2.0
 },
 {
 "key": "2026-12-30|Temple|Rice",
@@ -1152,5 +1152,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-29T21:50:11.688596+00:00"
+"updated": "2026-12-30T09:09:15.689761+00:00"
 }

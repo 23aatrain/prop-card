@@ -11,13 +11,13 @@
 },
 "record_v2": {
 "w": 12,
-"l": 11,
+"l": 12,
 "p": 0,
-"units": 0.17,
-"clv_n": 23,
-"clv_avg": 0.41,
+"units": -0.96,
+"clv_n": 24,
+"clv_avg": 0.31,
 "clv_beat": 12,
-"open": 4
+"open": 3
 },
 "bets": [
 {
@@ -888,11 +888,11 @@
 "at": "2026-12-29T16:36:43.725584+00:00",
 "an_id": 298572,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 102,
+"result": "Loss",
+"close": 136.5,
+"clv_pts": -2.0,
+"units_won": -1.13
 },
 {
 "key": "2026-12-30|Temple|Rice",
@@ -977,5 +977,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-29T21:50:11.569724+00:00"
+"updated": "2026-12-30T09:09:15.506893+00:00"
 }

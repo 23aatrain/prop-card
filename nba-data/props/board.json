@@ -1,5 +1,5 @@
 {
-"updated": "Tue Dec 29, 7:46 PM ET",
+"updated": "Tue Dec 29, 8:06 PM ET",
 "date": "2026-12-29",
 "games": [
 {
@@ -429,7 +429,7 @@
 "home": "Memphis Grizzlies",
 "start": "2026-12-30T01:00:00.000Z",
 "tip_et": "Tue Dec 29, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [],
 "other_picks": 3
 },
@@ -439,7 +439,7 @@
 "home": "Oklahoma City Thunder",
 "start": "2026-12-30T01:00:00.000Z",
 "tip_et": "Tue Dec 29, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Brayden Burries",
@@ -520,8 +520,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -542,15 +542,15 @@
 "posted": "7:37 AM"
 }
 ],
-"line": 18.5,
-"odds": -100.0,
-"book": "FanDuel",
+"line": 17.5,
+"odds": -102.0,
+"book": "",
 "model": {
 "proj": 20.0,
 "min": 31.5,
-"p": 0.532,
+"p": 0.583,
 "push": 0.0,
-"ev": 0.064
+"ev": 0.155
 }
 },
 {
@@ -559,8 +559,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -573,14 +573,14 @@
 }
 ],
 "line": 3.5,
-"odds": -122.0,
-"book": "FanDuel",
+"odds": -106.0,
+"book": "",
 "model": {
 "proj": 4.0,
 "min": 21.8,
 "p": 0.539,
 "push": 0.0,
-"ev": -0.019
+"ev": 0.048
 }
 },
 {
@@ -589,8 +589,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -603,14 +603,14 @@
 }
 ],
 "line": 8.5,
-"odds": -128.0,
-"book": "FanDuel",
+"odds": -106.0,
+"book": "",
 "model": {
 "proj": 9.4,
 "min": 22.9,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.07
+"ev": 0.015
 }
 },
 {
@@ -652,7 +652,7 @@
 "home": "Dallas Mavericks",
 "start": "2026-12-30T01:00:00.000Z",
 "tip_et": "Tue Dec 29, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Bobby Portis",
@@ -660,8 +660,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -673,15 +673,15 @@
 "posted": "5:48 PM"
 }
 ],
-"line": 6.5,
-"odds": 100.0,
-"book": "Caesars",
+"line": 7.5,
+"odds": -140.0,
+"book": "",
 "model": {
 "proj": 7.1,
 "min": 17.2,
-"p": 0.497,
+"p": 0.575,
 "push": 0.0,
-"ev": -0.005
+"ev": -0.015
 }
 },
 {
@@ -690,8 +690,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -705,7 +705,7 @@
 ],
 "line": 29.5,
 "odds": -120.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 29.7,
 "min": 36.6,
@@ -807,14 +807,14 @@
 }
 ],
 "line": 20.5,
-"odds": -110.0,
-"book": "BetMGM",
+"odds": -105.0,
+"book": "Fanatics",
 "model": {
 "proj": 20.3,
 "min": 25.9,
 "p": 0.455,
 "push": 0.0,
-"ev": -0.132
+"ev": -0.112
 }
 },
 {
@@ -837,14 +837,14 @@
 }
 ],
 "line": 5.5,
-"odds": -130.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 5.7,
 "min": 31.1,
 "p": 0.46,
 "push": 0.0,
-"ev": -0.186
+"ev": -0.18
 }
 },
 {
@@ -968,14 +968,14 @@
 }
 ],
 "line": 31.5,
-"odds": -110.0,
+"odds": -115.0,
 "book": "Fanatics",
 "model": {
 "proj": 31.8,
 "min": 35.4,
 "p": 0.476,
 "push": 0.0,
-"ev": -0.091
+"ev": -0.11
 }
 },
 {

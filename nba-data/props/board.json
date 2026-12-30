@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 9:01 AM ET",
+"updated": "Wed Dec 30, 9:12 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -453,14 +453,14 @@
 }
 ],
 "line": 12.5,
-"odds": -112.0,
+"odds": -114.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.4,
 "min": 18.5,
 "p": 0.509,
 "push": 0.0,
-"ev": -0.036
+"ev": -0.044
 }
 }
 ],

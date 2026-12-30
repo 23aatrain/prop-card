@@ -1296,6 +1296,33 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
       "first_seen": "2026-12-30T12:30:00Z",
       "note": "questionable on final Gator Bowl injury report"
+    },
+    {
+      "team": "Memphis",
+      "player": "Brady Kluse",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "Yahoo bowl tracker (Dec 14) lists him under transfer portal; no dated word on the First Responder Bowl"
+    },
+    {
+      "team": "Memphis",
+      "player": "JJ Clayton",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
+      "first_seen": "2026-12-14T19:22:00Z",
+      "note": "Yahoo bowl tracker (Dec 14) lists him under transfer portal; no dated word on the First Responder Bowl"
+    },
+    {
+      "team": "SMU",
+      "player": "Yannick Smith",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-29T13:11:00Z",
+      "note": "Covers tracker (updated Dec 29) lists him in transfer portal; missed SMU's last regular-season game; first report date not found"
     }
   ],
   "absences": [

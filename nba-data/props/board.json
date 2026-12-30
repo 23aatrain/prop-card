@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 1:26 PM ET",
+"updated": "Wed Dec 30, 1:57 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -262,14 +262,14 @@
 }
 ],
 "line": 7.5,
-"odds": -140.0,
+"odds": -135.0,
 "book": "Fanatics",
 "model": {
 "proj": 7.3,
 "min": 25.0,
 "p": 0.424,
 "push": 0.0,
-"ev": -0.272
+"ev": -0.261
 }
 },
 {
@@ -301,14 +301,14 @@
 }
 ],
 "line": 22.5,
-"odds": -111.0,
+"odds": -115.0,
 "book": "BetMGM",
 "model": {
 "proj": 19.7,
 "min": 26.9,
 "p": 0.342,
 "push": 0.0,
-"ev": -0.349
+"ev": -0.36
 }
 },
 {
@@ -525,14 +525,14 @@
 }
 ],
 "line": 3.5,
-"odds": 110.0,
+"odds": 116.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.312
+"ev": -0.293
 }
 }
 ],
@@ -586,6 +586,45 @@
 },
 "logged": "Dec 30 9:32 AM",
 "src": "Action Network"
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 2,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Joe Dellera",
+"src": "Action Network",
+"rec": "1415-1384-85",
+"units": 138.4,
+"line": 20.5,
+"odds": -111.0,
+"posted": "11:59 PM"
+},
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 20.5,
+"odds": -115.0,
+"posted": "9:55 AM"
+}
+],
+"line": 21.5,
+"odds": 105.0,
+"book": "BetMGM",
+"model": {
+"proj": 21.8,
+"min": 34.3,
+"p": 0.474,
+"push": 0.0,
+"ev": -0.029
+}
 },
 {
 "player": "Karl-Anthony Towns",
@@ -645,45 +684,6 @@
 "p": 0.529,
 "push": 0.0,
 "ev": -0.047
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 20.5,
-"odds": -111.0,
-"posted": "11:59 PM"
-},
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 20.5,
-"odds": -115.0,
-"posted": "9:55 AM"
-}
-],
-"line": 20.5,
-"odds": -125.0,
-"book": "Caesars",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.522,
-"push": 0.0,
-"ev": -0.06
 }
 }
 ],
@@ -780,15 +780,15 @@
 "posted": "2:18 AM"
 }
 ],
-"line": 12.5,
-"odds": -115.0,
-"book": "Fanatics",
+"line": 13.5,
+"odds": -114.0,
+"book": "FanDuel",
 "model": {
 "proj": 13.4,
 "min": 18.5,
-"p": 0.509,
+"p": 0.45,
 "push": 0.0,
-"ev": -0.047
+"ev": -0.155
 }
 },
 {

@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 6:12 PM ET",
+"updated": "Wed Dec 30, 6:22 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -30,14 +30,14 @@
 }
 ],
 "line": 9.5,
-"odds": -104.0,
+"odds": -102.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.6,
 "min": 20.9,
 "p": 0.461,
 "push": 0.0,
-"ev": -0.095
+"ev": -0.086
 }
 },
 {
@@ -90,14 +90,14 @@
 }
 ],
 "line": 15.5,
-"odds": -110.0,
-"book": "Fanatics",
+"odds": -111.0,
+"book": "BetMGM",
 "model": {
 "proj": 14.8,
 "min": 28.2,
 "p": 0.423,
 "push": 0.0,
-"ev": -0.192
+"ev": -0.196
 }
 },
 {
@@ -128,15 +128,15 @@
 "posted": "9:55 AM"
 }
 ],
-"line": 22.5,
-"odds": -105.0,
+"line": 21.5,
+"odds": -125.0,
 "book": "theScore Bet",
 "model": {
 "proj": 21.1,
 "min": 33.4,
-"p": 0.398,
+"p": 0.442,
 "push": 0.0,
-"ev": -0.224
+"ev": -0.205
 }
 },
 {
@@ -301,14 +301,44 @@
 }
 ],
 "line": 13.5,
-"odds": -106.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.33
+"ev": -0.355
+}
+},
+{
+"player": "Bub Carrington",
+"team": "Washington Wizards",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"src": "Action Network",
+"rec": "213-148-3",
+"units": 31.6,
+"line": 1.5,
+"odds": -113.0,
+"posted": "6:09 PM"
+}
+],
+"line": 1.5,
+"odds": -136.0,
+"book": "FanDuel",
+"model": {
+"proj": 1.4,
+"min": 16.4,
+"p": 0.354,
+"push": 0.0,
+"ev": -0.386
 }
 },
 {
@@ -339,45 +369,15 @@
 "posted": "10:31 AM"
 }
 ],
-"line": 22.5,
-"odds": -115.0,
+"line": 23.5,
+"odds": -110.0,
 "book": "Fanatics",
 "model": {
 "proj": 19.7,
 "min": 26.9,
-"p": 0.342,
+"p": 0.303,
 "push": 0.0,
-"ev": -0.36
-}
-},
-{
-"player": "Bub Carrington",
-"team": "Washington Wizards",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 1.5,
-"odds": -113.0,
-"posted": "6:09 PM"
-}
-],
-"line": 1.5,
-"odds": -138.0,
-"book": "FanDuel",
-"model": {
-"proj": 1.4,
-"min": 16.4,
-"p": 0.354,
-"push": 0.0,
-"ev": -0.39
+"ev": -0.421
 }
 },
 {
@@ -544,14 +544,14 @@
 }
 ],
 "line": 11.5,
-"odds": -108.0,
+"odds": -111.0,
 "book": "FanDuel",
 "model": {
 "proj": 12.3,
 "min": 25.1,
 "p": 0.494,
 "push": 0.0,
-"ev": -0.05
+"ev": -0.062
 }
 },
 {
@@ -615,7 +615,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 5
 },
 {
 "game": "Philadelphia 76ers @ Phoenix Suns",
@@ -828,14 +828,14 @@
 }
 ],
 "line": 8.5,
-"odds": -113.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.078
+"ev": -0.085
 }
 },
 {
@@ -858,14 +858,14 @@
 }
 ],
 "line": 20.5,
-"odds": -115.0,
+"odds": -113.0,
 "book": "FanDuel",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.478,
 "push": 0.0,
-"ev": -0.107
+"ev": -0.099
 }
 },
 {
@@ -1025,14 +1025,14 @@
 }
 ],
 "line": 22.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -108.0,
+"book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.13
+"ev": -0.142
 }
 },
 {
@@ -1085,14 +1085,14 @@
 }
 ],
 "line": 15.5,
-"odds": -118.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 12.9,
 "min": 27.4,
 "p": 0.318,
 "push": 0.0,
-"ev": -0.412
+"ev": -0.405
 }
 }
 ],

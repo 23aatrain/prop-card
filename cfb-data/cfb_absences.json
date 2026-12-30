@@ -317,15 +317,6 @@
       "note": "missed five straight games through the finale (old news; first_seen approximate, early); Covers lists him out; no bowl-specific report"
     },
     {
-      "team": "Penn State",
-      "player": "Chase Sowell",
-      "pos": "WR",
-      "reason": "ankle injury, game-time decision",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SBR Dec 22: GTD (ankle); played Penn State's last game; first_seen approximate (before bowl line)"
-    },
-    {
       "team": "Duke",
       "player": "Tyshon Reed",
       "pos": "EDGE",
@@ -1296,6 +1287,15 @@
       "source": "https://www.on3.com/news/florida-edge-lj-mccray-plans-to-enter-ncaa-transfer-portal/",
       "first_seen": "2026-12-29T12:00:00Z",
       "note": "On3 Dec 29: plans to enter portal; bowl status unknown"
+    },
+    {
+      "team": "Penn State",
+      "player": "Carson Hansen",
+      "pos": "RB",
+      "reason": "injury, game-time decision",
+      "source": "https://www.on3.com/teams/kentucky-wildcats/news/penn-state-opt-out-music-city-bowl-kentucky/",
+      "first_seen": "2026-11-07T12:00:00Z",
+      "note": "On3 Dec 17: game-time decision for the bowl; Covers: hasn't played since Week 11 (missed the last game, old news); first_seen approximate"
     }
   ],
   "absences": [
@@ -4762,6 +4762,14 @@
       "source": "https://bytewire.news/auburn-edges-injury-depleted-louisville-ahead-wednesday-bowl-game/",
       "first_seen": "2026-12-13T12:00:00Z",
       "note": "S; portal first reported ~Dec 13 (bluechipanalytics tracker); Bytewire Dec 27 names him as Auburn's only secondary absence for the Gator Bowl; not a regular"
+    },
+    {
+      "team": "Penn State",
+      "player": "Chase Sowell",
+      "reason": "injury",
+      "source": "https://www.on3.com/teams/penn-state-nittany-lions/news/massive-music-city-bowl-change-kentuckys-starting-qb-is-out-vs-penn-state-report-says/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "WR1; ankle, game-time decision since mid-December (On3 Dec 17, SBR Dec 22); On3 Dec 29: 'not expected to play'; played Penn State's last game; first_seen approximate (earliest injury report)"
     }
   ]
 }

@@ -821,15 +821,6 @@
       "note": "questionable on SBR tracker; missed final 2 regular-season games (old injury)"
     },
     {
-      "team": "Kentucky",
-      "player": "CJ Baxter",
-      "pos": "RB",
-      "reason": "injury",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-12-18T12:00:00Z",
-      "note": "questionable on SBR tracker; missed regular-season finale (old injury)"
-    },
-    {
       "team": "South Carolina",
       "player": "Judge Collier",
       "pos": "CB",
@@ -846,15 +837,6 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-12-21T12:00:00Z",
       "note": "SBD lists questionable, no date"
-    },
-    {
-      "team": "Penn State",
-      "player": "Brett Eskildsen",
-      "pos": "WR",
-      "reason": "injury, status uncertain",
-      "source": "https://www.si.com/college/pennstate/football/penn-state-music-city-bowl-roster-update-opt-outs-replacements-and-changes",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "SI Dec 24: did not play at Maryland, 'could return'; missed Penn State's last game (old news); first_seen approximate"
     },
     {
       "team": "Penn State",
@@ -1278,15 +1260,6 @@
       "source": "https://www.on3.com/news/florida-edge-lj-mccray-plans-to-enter-ncaa-transfer-portal/",
       "first_seen": "2026-12-29T12:00:00Z",
       "note": "On3 Dec 29: plans to enter portal; bowl status unknown"
-    },
-    {
-      "team": "Penn State",
-      "player": "Carson Hansen",
-      "pos": "RB",
-      "reason": "injury, game-time decision",
-      "source": "https://www.on3.com/teams/kentucky-wildcats/news/penn-state-opt-out-music-city-bowl-kentucky/",
-      "first_seen": "2026-11-07T12:00:00Z",
-      "note": "On3 Dec 17: game-time decision for the bowl; Covers: hasn't played since Week 11 (missed the last game, old news); first_seen approximate"
     },
     {
       "team": "Louisville",
@@ -4869,6 +4842,14 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-louisville-auburn-gator-bowl-will-lincoln-kienholz-isaac-brown-play",
       "first_seen": "2026-12-30T12:30:00Z",
       "note": "EDGE; listed OUT on the final Gator Bowl injury report (Athlon, Dec 30); injury date not reported, likely earlier"
+    },
+    {
+      "team": "Kentucky",
+      "player": "CJ Baxter",
+      "reason": "injury",
+      "source": "https://www.wdrbwave.com/2026/12/30/kickoff-kentucky-vs-penn-state-music-city-bowl-how-watch-what-watch/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "RB; WDRB Dec 30 (8:51 AM ET): 'isn't expected to play Wednesday'; Kooga Props moved him to doubtful Dec 30; injured since the loss at Missouri, missed the regular-season finale (old news); first_seen approximate"
     }
   ]
 }

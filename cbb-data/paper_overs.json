@@ -1138,9 +1138,9 @@
     "Boogie Fland"
    ],
    "model_total": 152.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 145.5,
+   "final": 125.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-29|Syracuse|Florida State",
@@ -1158,9 +1158,9 @@
     "Shon Abaev"
    ],
    "model_total": 160.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 152.5,
+   "final": 120.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-29|Chicago State|Northwestern",
@@ -1177,9 +1177,9 @@
     "Jake West"
    ],
    "model_total": 136.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 135.5,
+   "final": 145.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-29|Morgan State|Auburn",
@@ -1196,9 +1196,9 @@
     "Kevin Overton"
    ],
    "model_total": 150.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 155.5,
+   "final": 165.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-29|South Dakota State|Nevada",
@@ -1214,9 +1214,9 @@
    ],
    "home_out": [],
    "model_total": 155.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 150.5,
+   "final": 150.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-29|Yale|San Francisco",
@@ -1232,9 +1232,9 @@
     "Gustav Knudsen"
    ],
    "model_total": 130.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 138.5,
+   "final": 138.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-30|Toledo|Michigan",
@@ -1494,9 +1494,9 @@
   }
  ],
  "record": {
-  "w": 32,
-  "l": 29,
+  "w": 34,
+  "l": 33,
   "p": 0,
-  "open": 20
+  "open": 14
  }
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 8:10 AM ET",
+"updated": "Wed Dec 30, 8:21 AM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -112,6 +112,36 @@
 "started": false,
 "props": [
 {
+"player": "Kyshawn George",
+"team": "Washington Wizards",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "649-602-28",
+"units": 89.2,
+"line": 4.5,
+"odds": 102.0,
+"posted": "8:09 AM"
+}
+],
+"line": 4.5,
+"odds": -105.0,
+"book": "Caesars",
+"model": {
+"proj": 4.6,
+"min": 33.1,
+"p": 0.474,
+"push": 0.0,
+"ev": -0.074
+}
+},
+{
 "player": "Alex Sarr",
 "team": "Washington Wizards",
 "stat": "Points",
@@ -152,6 +182,38 @@
 "tip_et": "Wed Dec 30, 8:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Jordan Walsh",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "649-602-28",
+"units": 89.2,
+"line": 5.5,
+"odds": 110.0,
+"posted": "8:14 AM"
+}
+],
+"line": 5.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 7.2,
+"min": 17.4,
+"p": 0.599,
+"push": 0.0,
+"ev": 0.143
+},
+"logged": "Dec 30 8:21 AM",
+"src": "Action Network"
+},
 {
 "player": "Jayson Tatum",
 "team": "Boston Celtics",
@@ -256,14 +318,14 @@
 }
 ],
 "line": 21.5,
-"odds": -121.0,
-"book": "Caesars",
+"odds": -120.0,
+"book": "theScore Bet",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.526,
 "push": 0.0,
-"ev": -0.039
+"ev": -0.035
 }
 },
 {

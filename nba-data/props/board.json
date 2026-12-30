@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 5:41 PM ET",
+"updated": "Wed Dec 30, 5:51 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -90,14 +90,14 @@
 }
 ],
 "line": 15.5,
-"odds": -110.0,
+"odds": -111.0,
 "book": "BetMGM",
 "model": {
 "proj": 14.8,
 "min": 28.2,
 "p": 0.423,
 "push": 0.0,
-"ev": -0.192
+"ev": -0.196
 }
 },
 {
@@ -130,7 +130,7 @@
 ],
 "line": 22.5,
 "odds": -120.0,
-"book": "Caesars",
+"book": "Fanatics",
 "model": {
 "proj": 21.1,
 "min": 33.4,
@@ -273,45 +273,6 @@
 }
 },
 {
-"player": "Collin Murray-Boyles",
-"team": "Toronto Raptors",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 22.5,
-"odds": -105.0,
-"posted": "9:55 AM"
-},
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 22.5,
-"odds": -114.0,
-"posted": "10:31 AM"
-}
-],
-"line": 22.5,
-"odds": -113.0,
-"book": "FanDuel",
-"model": {
-"proj": 19.7,
-"min": 26.9,
-"p": 0.342,
-"push": 0.0,
-"ev": -0.354
-}
-},
-{
 "player": "Alex Sarr",
 "team": "Washington Wizards",
 "stat": "Points",
@@ -340,14 +301,53 @@
 }
 ],
 "line": 13.5,
-"odds": -125.0,
-"book": "Fanatics",
+"odds": -110.0,
+"book": "theScore Bet",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
-"ev": -0.379
+"ev": -0.341
+}
+},
+{
+"player": "Collin Murray-Boyles",
+"team": "Toronto Raptors",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 2,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 22.5,
+"odds": -105.0,
+"posted": "9:55 AM"
+},
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 22.5,
+"odds": -114.0,
+"posted": "10:31 AM"
+}
+],
+"line": 22.5,
+"odds": -115.0,
+"book": "FanDuel",
+"model": {
+"proj": 19.7,
+"min": 26.9,
+"p": 0.342,
+"push": 0.0,
+"ev": -0.36
 }
 },
 {
@@ -514,14 +514,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "theScore Bet",
 "model": {
 "proj": 12.7,
 "min": 20.3,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.108
+"ev": -0.089
 }
 },
 {
@@ -617,14 +617,14 @@
 }
 ],
 "line": 3.5,
-"odds": -132.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.425
+"ev": -0.417
 }
 }
 ],
@@ -749,36 +749,6 @@
 }
 },
 {
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -121.0,
-"posted": "8:05 AM"
-}
-],
-"line": 20.5,
-"odds": -110.0,
-"book": "Fanatics",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.478,
-"push": 0.0,
-"ev": -0.088
-}
-},
-{
 "player": "Josh Hart",
 "team": "New York Knicks",
 "stat": "Points",
@@ -798,14 +768,44 @@
 }
 ],
 "line": 8.5,
-"odds": -120.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.103
+"ev": -0.085
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 21.5,
+"odds": -121.0,
+"posted": "8:05 AM"
+}
+],
+"line": 20.5,
+"odds": -113.0,
+"book": "FanDuel",
+"model": {
+"proj": 21.8,
+"min": 34.3,
+"p": 0.478,
+"push": 0.0,
+"ev": -0.099
 }
 },
 {
@@ -966,7 +966,7 @@
 ],
 "line": 22.5,
 "odds": -105.0,
-"book": "Fanatics",
+"book": "theScore Bet",
 "model": {
 "proj": 24.6,
 "min": 34.9,
@@ -1003,6 +1003,36 @@
 "p": 0.45,
 "push": 0.0,
 "ev": -0.19
+}
+},
+{
+"player": "Jabari Smith Jr.",
+"team": "Houston Rockets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "367-312-14",
+"units": 7.3,
+"line": 14.5,
+"odds": -164.0,
+"posted": "5:40 PM"
+}
+],
+"line": 15.5,
+"odds": -118.0,
+"book": "FanDuel",
+"model": {
+"proj": 12.9,
+"min": 27.4,
+"p": 0.318,
+"push": 0.0,
+"ev": -0.412
 }
 }
 ],

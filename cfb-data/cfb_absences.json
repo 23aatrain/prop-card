@@ -101,15 +101,6 @@
       "note": "KPTV Dec 18 5:52 PM PST citing ESPN's Max Olson: expected to enter the portal; back from a right-hand injury (missed last game) and practicing; no report found on whether he plays the Poinsettia Bowl; CBS/Field Level Media Dec 22: status 'in limbo', coach hedged; Stanford notebook Dec 20: 'unlikely' to play; KLCC Dec 22: coach confirmed he is practicing, declined to say if he starts"
     },
     {
-      "team": "Nebraska",
-      "player": "Riley Van Poppel",
-      "pos": "DL",
-      "reason": "plans to enter transfer portal",
-      "source": "https://heavy.com/sports/college-football/nebraska-cornhuskers/nebraska-losing-39-game-player-transfer-portal/",
-      "first_seen": "2026-12-21T12:00:00Z",
-      "note": "On3 (citing his agents) reported Monday Dec 21 he will enter the portal and 'likely won't be playing' the ReliaQuest Bowl; no confirmation from Nebraska"
-    },
-    {
       "team": "Miami (OH)",
       "player": "OJ Alexander",
       "pos": "DL",
@@ -189,15 +180,6 @@
       "source": "https://sports.yahoo.com/college-football/articles/2026-college-football-bowl-news-170047705.html",
       "first_seen": "2026-12-14T19:22:00Z",
       "note": "safety; listed under UTSA transfer portal in Yahoo bowl tracker (updated Dec 14); StatsAlt Dec 19 and Journal Arta Dec 21 say entering the portal; interim coach Loepp says portal players may still play; no Armed Forces Bowl ruling found"
-    },
-    {
-      "team": "LSU",
-      "player": "Ty Benefield",
-      "pos": "S",
-      "reason": "declared for NFL draft",
-      "source": "https://www.espn.co.uk/nfl/story/_/id/50851834/top-safety-prospect-benefield-declares-nfl-draft",
-      "first_seen": "2026-12-21T22:40:31Z",
-      "note": "told ESPN Dec 21 he is declaring; ESPN and CBS do not say whether he plays the Liberty Bowl; Covers tracker lists him as an opt-out with no dated source"
     },
     {
       "team": "North Carolina",
@@ -623,42 +605,6 @@
       "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
     },
     {
-      "team": "LSU",
-      "player": "Harlem Berry",
-      "pos": "RB",
-      "reason": "transfer portal reported",
-      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
-      "first_seen": "2026-12-24T20:56:00Z",
-      "note": "WAFB Dec 24 lists him entering the portal; bowl status not reported (first report date may be earlier)"
-    },
-    {
-      "team": "LSU",
-      "player": "Landen Clark",
-      "pos": "QB",
-      "reason": "transfer portal reported",
-      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
-      "first_seen": "2026-12-24T20:56:00Z",
-      "note": "WAFB Dec 24 lists him entering the portal; bowl status not reported (first report date may be earlier)"
-    },
-    {
-      "team": "LSU",
-      "player": "Solomon Thomas",
-      "pos": "OL",
-      "reason": "transfer portal reported",
-      "source": "https://www.wafb.com/2026/12/24/lsu-safety-enters-transfer-portal/",
-      "first_seen": "2026-12-24T20:56:00Z",
-      "note": "OL; WAFB Dec 24 lists him entering the portal; starter status unknown; bowl status not reported"
-    },
-    {
-      "team": "LSU",
-      "player": "TJ Dottery",
-      "pos": "LB",
-      "reason": "declared for NFL Draft",
-      "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
-      "first_seen": "2026-12-25T12:00:00Z",
-      "note": "tracker says declared Dec 25; bowl status unknown"
-    },
-    {
       "team": "Missouri",
       "player": "Robert Woodyard Jr.",
       "pos": "LB",
@@ -830,15 +776,6 @@
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-26; no word on the bowl"
     },
     {
-      "team": "USC",
-      "player": "Desman Stephens II",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-27T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-27; no word on the bowl"
-    },
-    {
       "team": "Wisconsin",
       "player": "Matthew Traynor",
       "pos": "S",
@@ -936,15 +873,6 @@
       "source": "https://cfbrosterwatch.com/opt-outs",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-23; no word on the bowl; offensive lineman, starter status unknown (not a stats regular)"
-    },
-    {
-      "team": "LSU",
-      "player": "Ja'Mard Jones Jr.",
-      "pos": "IOL",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-24T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-24; no word on the bowl; offensive lineman, starter status unknown (not a stats regular)"
     },
     {
       "team": "Duke",
@@ -1074,15 +1002,6 @@
     },
     {
       "team": "Ole Miss",
-      "player": "Will Echoles",
-      "pos": "DT",
-      "reason": "injury (awaiting medical clearance)",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-28T18:57:00Z",
-      "note": "SBD tracker (updated Dec 28 1:57 PM ET): awaiting medical clearance for the Las Vegas Bowl; injury date not found, first_seen is the tracker time"
-    },
-    {
-      "team": "Ole Miss",
       "player": "Edwin Joseph",
       "pos": "DB",
       "reason": "injury (awaiting medical clearance)",
@@ -1143,15 +1062,6 @@
       "source": "https://www.koogaprops.com/college-football/alamo-bowl-opt-outs",
       "first_seen": "2026-12-26T12:00:00Z",
       "note": "KOOGA (Dec 28, citing Register-Guard Dec 26) lists questionable; SI Dec 25: played vs Washington after missing three games, trending positive"
-    },
-    {
-      "team": "LSU",
-      "player": "Princewill Umanmielen",
-      "pos": "EDGE",
-      "reason": "declared for NFL draft",
-      "source": "https://www.toptierstate.net/articles/princewill-umanmielen-lsu-nfl-draft",
-      "first_seen": "2026-12-28T21:29:00Z",
-      "note": "declared Dec 28 (The Advocate 3:29 pm CT); no word on the Liberty Bowl as of Dec 28"
     },
     {
       "team": "SMU",
@@ -1262,33 +1172,6 @@
       "note": "hurt at bowl practice this week; RotoWire Dec 30: not seen in warmups; KSR 1:09 PM ET: is warming up, Stein to decide after warmups"
     },
     {
-      "team": "LSU",
-      "player": "Michael Turner Jr.",
-      "pos": "CB",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists transfer portal; no dated report on the Liberty Bowl; first report date not found; not a stats regular"
-    },
-    {
-      "team": "LSU",
-      "player": "Raycine Guillory Jr.",
-      "pos": "RB",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists transfer portal; no dated report on the Liberty Bowl; first report date not found; not a stats regular"
-    },
-    {
-      "team": "LSU",
-      "player": "Ryan Miret",
-      "pos": "OL",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "offensive lineman, starter status unknown; KOOGA tracker (updated Dec 30) lists transfer portal; no word on the bowl"
-    },
-    {
       "team": "North Dakota State",
       "player": "Keenan Wilson",
       "pos": "DT",
@@ -1350,6 +1233,25 @@
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
+    },
+    {
+      "team": "USC",
+      "player": "Luke Wafle",
+      "pos": "EDGE",
+      "reason": "reversed transfer plan; bowl status unclear",
+      "source": "https://www.thebiglead.com/luke-wafle-rejoin-usc-football-bowl-game-ole-miss/",
+      "first_seen": "2026-12-28T21:39:00Z",
+      "note": "portal plan reported Dec 28; ESPN Dec 30 00:38 ET: returning for 2027, unclear if he joins for the bowl; The Big Lead Dec 30 (citing On3): will rejoin the team in Las Vegas before the bowl"
+    },
+    {
+      "team": "Missouri",
+      "player": "Jamal Roberts",
+      "pos": "RB",
+      "reason": "injury (exited regular-season finale)",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "out_since": "2026-11-28",
+      "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
     }
   ],
   "absences": [
@@ -4641,14 +4543,6 @@
       "note": "CB; portal plan first listed Dec 13 (Blue Chip tracker); USA Today Dec 29 16:17 UTC: won't play in the Alamo Bowl"
     },
     {
-      "team": "USC",
-      "player": "Luke Wafle",
-      "reason": "transfer portal",
-      "source": "https://www.toptierstate.net/articles/luke-wafle-usc-transfer-portal",
-      "first_seen": "2026-12-28T21:39:00Z",
-      "note": "DE/edge; portal plan first reported by ESPN's Pete Thamel Dec 28 3:39 pm CT; The Athletic (Feldman) and On3: did not travel to Las Vegas for the bowl"
-    },
-    {
       "team": "Clemson",
       "player": "Christopher Vizzina",
       "reason": "injury",
@@ -5089,6 +4983,102 @@
       "source": "https://www.on3.com/teams/kentucky-wildcats/news/kentucky-penn-state-music-city-bowl-ksr-live-blog-score-updates-highlights/",
       "first_seen": "2026-12-22T19:30:00Z",
       "note": "DT; declared for the draft Dec 22 (CBS/RotoWire); KSR live blog Dec 30 12:31 PM ET: not dressed out for the Music City Bowl"
+    },
+    {
+      "team": "LSU",
+      "player": "Ty Benefield",
+      "reason": "draft opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-21T22:40:31Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; WAFB via 1033thegoat Dec 30: expected to miss; declared Dec 21"
+    },
+    {
+      "team": "LSU",
+      "player": "Princewill Umanmielen",
+      "reason": "draft opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-28T21:29:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; WAFB via 1033thegoat Dec 30: expected to miss; declared Dec 28"
+    },
+    {
+      "team": "LSU",
+      "player": "TJ Dottery",
+      "reason": "draft opt-out",
+      "source": "https://1033thegoat.com/two-lafayette-players-are-on-lsus-roster-for-saturdays-liberty-bowl/",
+      "first_seen": "2026-12-25T12:00:00Z",
+      "note": "WAFB via 1033thegoat (Dec 30): one of five draft-bound Tigers expected to miss the Liberty Bowl; declared ~Dec 25"
+    },
+    {
+      "team": "LSU",
+      "player": "Harlem Berry",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate"
+    },
+    {
+      "team": "LSU",
+      "player": "Landen Clark",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; backup QB"
+    },
+    {
+      "team": "LSU",
+      "player": "Solomon Thomas",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-24T20:56:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; OL, starter status unknown"
+    },
+    {
+      "team": "LSU",
+      "player": "Ja'Mard Jones Jr.",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; IOL, starter status unknown"
+    },
+    {
+      "team": "LSU",
+      "player": "Michael Turner Jr.",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-29T13:49:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate"
+    },
+    {
+      "team": "LSU",
+      "player": "Raycine Guillory Jr.",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-29T13:49:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate"
+    },
+    {
+      "team": "LSU",
+      "player": "Ryan Miret",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-29T13:49:00Z",
+      "note": "Des Moines Register Liberty Bowl tracker (Dec 29 13:49 UTC) lists him among players who won't participate; C, starter status unknown"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Riley Van Poppel",
+      "reason": "transfer portal",
+      "source": "https://tldrdailynews.com/news/sports/sports/nebraska-florida-set-for-reliaquest-bowl-clash-amid-roster-turbulence-colh7bdex5",
+      "first_seen": "2026-12-21T12:00:00Z",
+      "note": "On3 Dec 21: will enter portal, likely won't play; tldr Dec 30 lists him missing for the ReliaQuest Bowl"
+    },
+    {
+      "team": "USC",
+      "player": "Desman Stephens II",
+      "reason": "transfer portal",
+      "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
+      "first_seen": "2026-12-27T12:00:00Z",
+      "note": "SuperTalk Mississippi Dec 30: named among Trojans not suiting up because they plan to transfer"
     }
   ]
 }

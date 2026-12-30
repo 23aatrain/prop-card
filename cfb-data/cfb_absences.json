@@ -1217,15 +1217,6 @@
       "note": "Express-News Dec 26 lists him as a portal entrant; no word on the Alamo Bowl; not on Athlon's final injury report"
     },
     {
-      "team": "Penn State",
-      "player": "Caleb Bacon",
-      "pos": "DE",
-      "reason": "injury, questionable",
-      "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
-      "first_seen": "2026-12-28T17:00:00Z",
-      "note": "SBD tracker (updated Dec 29): questionable, missed the final three regular-season games (old injury); no word on the Music City Bowl"
-    },
-    {
       "team": "Florida",
       "player": "LJ McCray",
       "pos": "EDGE",
@@ -4873,6 +4864,142 @@
       "source": "https://www.si.com/college/nebraska/football/huskers-coordinators-rob-aurich-glenn-thomas-talk-florida-reliaquest-bowl-01maz3nnvz5m",
       "first_seen": "2026-12-27T20:59:00Z",
       "note": "LB; On3 Dec 27 questionable; DC Rob Aurich Dec 28: 'injured and not expected to play'; played Nebraska's last game"
+    },
+    {
+      "team": "Penn State",
+      "player": "Caleb Bacon",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "note": "LB/DE; ruled out on Athlon's final Music City Bowl injury report (Dec 30); missed the final three regular-season games (old news); first_seen approximate"
+    },
+    {
+      "team": "Penn State",
+      "player": "Zion Tracy",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "CB; ruled out on Athlon's final injury report Dec 30 (Inquirer Dec 29 had said he would return); missed the final two regular-season games (old news); first_seen approximate"
+    },
+    {
+      "team": "Penn State",
+      "player": "Mason Robinson",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "DE; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Donnie Harbour",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "OL, not listed as a starter (starting OL losses reported were Riker, Cousins, Donkoh); ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Will Tompkins",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "OL, not listed as a starter (starting OL losses reported were Riker, Cousins, Donkoh); ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Tyler Armstead",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "CB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Cooper Alexander",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "TE; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Christian Askew",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "CB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Liam Andrews",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "DT; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Omarion Davis",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "S; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Lucas Tenbrock",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "P; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Penn State",
+      "player": "Alex Tatsch",
+      "reason": "injury",
+      "source": "https://www.on3.com/teams/penn-state-nittany-lions/news/kentucky-sack-leader-wont-opt-out-of-music-city-bowl-matchup-with-penn-state/",
+      "first_seen": "2026-12-18T12:00:00Z",
+      "note": "LB; out all season (On3 Dec 18); ruled out on Athlon final report Dec 30; not a regular"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Tovani Mizell",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "RB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Kevin Thomas",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "DB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Grant Grayton",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "DB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Quintavion Norman",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "LB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
+    },
+    {
+      "team": "Kentucky",
+      "player": "Antwan Smith",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-penn-state-kentucky-music-city-bowl-will-chase-sowell-carson-hansen-play",
+      "first_seen": "2026-12-30T16:00:00Z",
+      "note": "LB; ruled out on Athlon's final Music City Bowl injury report (Dec 30 11 AM ET); not a stats regular; earliest report found, injury likely older"
     }
   ]
 }

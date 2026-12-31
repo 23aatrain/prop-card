@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 10:26 PM ET",
+"updated": "Wed Dec 30, 10:57 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -77,36 +77,6 @@
 "p": 0.442,
 "push": 0.0,
 "ev": -0.137
-}
-},
-{
-"player": "Saddiq Bey",
-"team": "New Orleans Pelicans",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 1.5,
-"odds": -115.0,
-"posted": "8:05 AM"
-}
-],
-"line": 1.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 1.8,
-"min": 26.6,
-"p": 0.459,
-"push": 0.0,
-"ev": -0.143
 }
 },
 {

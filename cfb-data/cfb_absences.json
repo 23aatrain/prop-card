@@ -983,15 +983,6 @@
       "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
     },
     {
-      "team": "Oklahoma",
-      "player": "Xavier Robinson",
-      "pos": "RB",
-      "reason": "transfer portal",
-      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
-      "first_seen": "2026-12-16T20:10:00Z",
-      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
-    },
-    {
       "team": "Ole Miss",
       "player": "Edwin Joseph",
       "pos": "DB",
@@ -1281,33 +1272,6 @@
       "note": "USC Trojans On SI Dec 30 lists him among portal departures; no word on the Las Vegas Bowl; not a stats regular"
     },
     {
-      "team": "Oklahoma",
-      "player": "Isaiah Sategna III",
-      "pos": "WR",
-      "reason": "not at practice, expected to miss",
-      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
-      "first_seen": "2026-12-29T19:23:00Z",
-      "note": "Sooners On SI Dec 29: not seen at Tuesday practice; ByteWire Dec 30 says expected to miss; not confirmed by Oklahoma"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Kip Lewis",
-      "pos": "LB",
-      "reason": "not at practice, may have played final game",
-      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
-      "first_seen": "2026-12-29T19:23:00Z",
-      "note": "Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): may have played final game, 'Nothing has been confirmed yet'"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Owen Heinecke",
-      "pos": "LB",
-      "reason": "not at practice, may have played final game",
-      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
-      "first_seen": "2026-12-29T19:23:00Z",
-      "note": "Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): may have played final game, 'Nothing has been confirmed yet'"
-    },
-    {
       "team": "Florida",
       "player": "DJ Coleman",
       "pos": "S",
@@ -1549,6 +1513,87 @@
       "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
       "first_seen": "2026-12-31T05:04:06Z",
       "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Rocky Beers",
+      "pos": "TE",
+      "reason": "possible opt-out",
+      "source": "https://sports.yahoo.com/college-football/articles/three-oklahoma-players-may-see-210002241.html",
+      "first_seen": "2026-12-28T21:00:00Z",
+      "note": "Sooners On SI via Yahoo Dec 28: may opt out, 'yet to be determined or shared publicly'; not named out in Dec 30 reports; major regular, recheck"
+    },
+    {
+      "team": "LSU",
+      "player": "Zach Weeks",
+      "pos": "LB",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/liberty-bowl-game-opt-outs",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Kooga (Dec 30) questionable citing SI/On3 Dec 29"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Connor Moberly",
+      "pos": "QB",
+      "reason": "questionable",
+      "source": "https://www.koogaprops.com/college-football/liberty-bowl-game-opt-outs",
+      "first_seen": "2026-12-23T12:00:00Z",
+      "note": "Kooga (Dec 30) undecided/questionable citing SBR Dec 23; backup QB"
+    },
+    {
+      "team": "Ohio",
+      "player": "Matt Vezza",
+      "pos": "QB",
+      "reason": "transfer portal",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "Ozark Edge (Dec 30): portal entry reported Dec 16, not expected to play the Arizona Bowl; no dated underlying report read; backup QB"
+    },
+    {
+      "team": "Ohio",
+      "player": "DJ Walker",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "Ozark Edge (Dec 30): portal entry reported Dec 16; no word on the bowl"
+    },
+    {
+      "team": "Ohio",
+      "player": "James Kelly",
+      "pos": "RB",
+      "reason": "transfer portal plans",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "Ozark Edge (Dec 30): plans to enter portal; no word on the bowl; earliest report not found"
+    },
+    {
+      "team": "Ohio",
+      "player": "Xavier Williams",
+      "pos": "DB",
+      "reason": "transfer portal plans",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "Ozark Edge (Dec 30): plans to enter portal; no word on the bowl; earliest report not found"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "DJ Voltz",
+      "pos": "CB",
+      "reason": "questionable",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-14T12:00:00Z",
+      "note": "Ozark Edge: questionable per Action Network tracker Dec 14"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Logan Conklin",
+      "pos": "WR",
+      "reason": "questionable",
+      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "Ozark Edge (Dec 30): questionable for the Arizona Bowl; injury date not found"
     }
   ],
   "absences": [
@@ -5432,6 +5477,46 @@
       "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
       "first_seen": "2026-12-31T05:04:06Z",
       "note": "OnlyGators Dec 31 preview lists WR Justin Williams out (undisclosed); earliest report not found; not a stats regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Xavier Robinson",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "reason": "transfer portal",
+      "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
+      "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (S)"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Isaiah Sategna III",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "reason": "expected to miss (not at practice)",
+      "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
+      "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Sooners On SI Dec 29: not seen at Tuesday practice; ByteWire Dec 30 says expected to miss; not confirmed by Oklahoma)"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Kip Lewis",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "reason": "expected to sit out",
+      "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
+      "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): m)"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Owen Heinecke",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "reason": "expected to sit out",
+      "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
+      "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): m)"
+    },
+    {
+      "team": "LSU",
+      "player": "JaMard Jones",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
+      "first_seen": "2026-12-29T13:49:00Z",
+      "note": "Des Moines Register Dec 29 Liberty Bowl tracker lists OL JaMard Jones as transferring; offensive lineman, starter status unknown; earliest portal report not found"
     }
   ]
 }

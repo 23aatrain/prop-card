@@ -1288,6 +1288,15 @@
       "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
       "first_seen": "2026-12-30T08:45:00Z",
       "note": "KOOGA added Dec 30 12:45 AM PT as questionable (plans to transfer); backup QB, Nate Bennett likely starter; not a stats regular"
+    },
+    {
+      "team": "USC",
+      "player": "Luc Weaver",
+      "pos": "unknown",
+      "reason": "transfer portal reported",
+      "source": "https://sports.yahoo.com/college-football/articles/usc-trojans-injuries-opt-outs-140058458.html",
+      "first_seen": "2026-12-30T14:00:00Z",
+      "note": "USC Trojans On SI Dec 30 lists him among portal departures; no word on the Las Vegas Bowl; not a stats regular"
     }
   ],
   "absences": [
@@ -5115,6 +5124,14 @@
       "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
       "first_seen": "2026-12-27T12:00:00Z",
       "note": "SuperTalk Mississippi Dec 30: named among Trojans not suiting up because they plan to transfer"
+    },
+    {
+      "team": "USC",
+      "player": "Alani Noa",
+      "reason": "did not travel (reason not given)",
+      "source": "https://sports.yahoo.com/college-football/articles/two-key-usc-trojans-questions-190137588.html",
+      "first_seen": "2026-12-30T19:01:00Z",
+      "note": "offensive lineman, starter status unknown; USC Trojans On SI Dec 30: left off the Las Vegas Bowl media-guide roster and did not travel with the team"
     }
   ]
 }

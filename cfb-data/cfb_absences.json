@@ -1142,7 +1142,7 @@
       "reason": "transfer portal",
       "source": "https://www.theozarkedge.com/cfb/opt-outs/",
       "first_seen": "2026-12-29T12:00:00Z",
-      "note": "Ozark Edge tracker (updated Dec 29): entered the portal, not expected to play; no dated underlying report found; not a regular"
+      "note": "Ozark Edge tracker (updated Dec 29): entered the portal, not expected to play; no dated underlying report found; not a regular; Hail Varsity Dec 29 (spelled Keelen Smith): indicated he is entering the portal, no bowl status"
     },
     {
       "team": "Kentucky",
@@ -1326,15 +1326,6 @@
       "note": "KOOGA and Covers list him questionable/injured; missed Florida's last game; no dated team report found"
     },
     {
-      "team": "Nebraska",
-      "player": "Anthony Jones Jr.",
-      "pos": "LB",
-      "reason": "injury",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-11-01T12:00:00Z",
-      "note": "Covers tracker (updated Dec 30): injured, hasn't played since Week 7; first_seen = first game missed (no injury report found); undated tracker only, needs a dated bowl report"
-    },
-    {
       "team": "SMU",
       "player": "Addison Nichols",
       "pos": "OG",
@@ -1470,15 +1461,6 @@
       "note": "Covers/Yahoo: injured, missed the conference title game; KOOGA Dec 30 questionable; no bowl status found"
     },
     {
-      "team": "Ole Miss",
-      "player": "Will Echoles",
-      "pos": "DT",
-      "reason": "injury (awaiting medical clearance)",
-      "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
-      "first_seen": "2026-12-14T20:05:00Z",
-      "note": "SBD: awaiting medical clearance per Golding Dec 14; SuperTalk Dec 30 says he will play; KOOGA Dec 30 questionable"
-    },
-    {
       "team": "LSU",
       "player": "Jackson Harris",
       "pos": "WR",
@@ -1486,6 +1468,87 @@
       "source": "https://www.si.com/college/lsu/football/jackson-harris-is-75-yards-from-giving-lsu-liberty-bowl-milestone",
       "first_seen": "2026-12-25T23:00:00Z",
       "note": "Covers lists NFL draft opt-out (no date); SI Dec 25: has not confirmed whether he plays the Liberty Bowl"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Blye Hill",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://hurrdatsports.com/hailvarsity/football/nebraska-football-looks-to-take-step-forward-in-reliaquest-bowl/",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "Hail Varsity Dec 29: indicated he is entering the portal; no bowl status; not a stats regular; earliest portal report not found"
+    },
+    {
+      "team": "Florida",
+      "player": "Fletcher Westphal",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular; offensive lineman, starter status unknown"
+    },
+    {
+      "team": "Florida",
+      "player": "CJ Hester",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "CJ Bronaugh",
+      "pos": "CB",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "Kaiden Hall",
+      "pos": "DB",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "Kendall Guervil",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "Davian Groce",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
+    },
+    {
+      "team": "Florida",
+      "player": "Javarii Luckas",
+      "pos": "OT",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular; offensive lineman, starter status unknown"
+    },
+    {
+      "team": "Florida",
+      "player": "JaReylan McCoy",
+      "pos": "DL",
+      "reason": "transfer portal reported",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
     }
   ],
   "absences": [
@@ -5361,6 +5424,14 @@
       "source": "https://www.si.com/college/smu/football/smu-bowl-game-preview-as-smu-faces-no-15-ucla-in-el-paso-sun-bowl",
       "first_seen": "2026-12-29T13:11:00Z",
       "note": "WR; missed SMU's last regular-season game; SI Dec 31 01:15 UTC Sun Bowl preview: opted out, also transferring"
+    },
+    {
+      "team": "Florida",
+      "player": "Justin Williams",
+      "reason": "undisclosed (listed out)",
+      "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
+      "first_seen": "2026-12-31T05:04:06Z",
+      "note": "OnlyGators Dec 31 preview lists WR Justin Williams out (undisclosed); earliest report not found; not a stats regular"
     }
   ]
 }

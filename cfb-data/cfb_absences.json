@@ -1191,15 +1191,6 @@
       "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
     },
     {
-      "team": "Ole Miss",
-      "player": "Patrick Kutas",
-      "pos": "IOL",
-      "reason": "injury (not played since Week 10)",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-11-08T12:00:00Z",
-      "note": "offensive lineman, starter before injury; Covers: hasn't played since Week 10 (old news, before last regular-season game); KOOGA Dec 30: questionable; first_seen approximate from Week 10"
-    },
-    {
       "team": "Baylor",
       "player": "Devonte Tezino",
       "pos": "DL",
@@ -5582,6 +5573,94 @@
       "source": "https://collegefootballnetwork.com/las-vegas-bowl-opt-outs-and-injury-report-top-players-not-participating/",
       "first_seen": "2026-12-30T13:14:00Z",
       "note": "CB; CFN (Dec 31 12:20 PM ET): out for the season, surgery slated Dec 21; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Kervin Johnson Jr.",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "WR; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Izaiah Hartrup",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "WR; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Carius Curne",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "OL, not a starter per available reports; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Ant Davis Jr.",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "LB; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Brady Prieskorn",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "TE; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "MJ Preston",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "S; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Gerald Lacy Jr.",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-27T12:00:00Z",
+      "note": "S; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "USC",
+      "player": "Kendarius Reddick",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "S; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "USC",
+      "player": "Roman Marchetti",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "USC",
+      "player": "Taylor Johnson",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "LB; Athlon final injury report (Dec 31 11:00 AM ET) lists him out for the Las Vegas Bowl; KickoffStatus lists him out of the regular-season finale too (old news); first_seen set to the finale, exact injury date unknown; not a stats regular"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Patrick Kutas",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
+      "first_seen": "2026-11-08T12:00:00Z",
+      "note": "IOL, starter before injury; hasn't played since Week 10 (old news); Athlon final injury report Dec 31 lists him out for the Las Vegas Bowl"
     }
   ]
 }

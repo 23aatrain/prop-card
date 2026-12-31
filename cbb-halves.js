@@ -47,7 +47,7 @@ const fanOnly=g=>{const t=((g&&g.now&&g.now.trig)||(g&&g.trig)||[]);return t.len
 let last='',lastS=null,FORM=null;
 // Add a moving-cutoff 1H Under to the CBB bet card (Aidan, Dec 23 2026: "give an option to add it to bet card"), from the button on a play or
 // the link in its Discord message (#add1h=start~away~home~line~odds~book~full game~1H share). Only on a device connected in the Line Shop.
-const LS=k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},conn=()=>LS('lineshop.cfbUrl')&&LS('lineshop.cfbKey');
+const LS=k=>{try{return localStorage.getItem(k)||''}catch(_){return ''}},LJ=k=>{const v=LS(k);try{const j=JSON.parse(v);return typeof j==='string'?j:v}catch(_){return v}},conn=()=>LJ('lineshop.cfbUrl')&&LJ('lineshop.cfbKey');   // the Line Shop saves these as JSON, so they come with quotes
 const BK=['FanDuel','BetMGM','Caesars','Fanatics','theScore Bet','Novig'],AK='cbb1h:added',added=k=>{try{return (JSON.parse(LS(AK)||'{}'))[k]||''}catch(_){return ''}};
 const fromHash=()=>{const m=/#add1h=(.+)$/.exec(location.hash);if(!m)return;try{const v=m[1].split('~').map(decodeURIComponent);if(v.length<8||isNaN(Date.parse(v[0])))return;FORM={link:1,t:v[0],a:v[1],h:v[2],line:v[3],odds:v[4],book:v[5]==='theScore'?'theScore Bet':v[5],fg:v[6],sh:v[7],u:'0.5',flat:v[8]==='flat'}}catch(_){}};
 const fkey=f=>f.t+'|'+f.a+'|'+f.h;
@@ -67,8 +67,8 @@ el.addEventListener('click',async ev=>{const b=ev.target.closest('button[data-hv
  if(!(line>=40&&line<=110)||isNaN(o)||Math.abs(o)<100)return say('Enter the 1st half total (e.g. 72.5) and American odds (e.g. -110).');
  b.disabled=true;b.textContent='Saving…';
  const ds=new Intl.DateTimeFormat('en-CA',{timeZone:ET}).format(new Date(f.t)).replace(/-/g,''),os=(o>0?'+':'')+o,risk=u*(o<0?-o/100:100/o);
- try{const v=await (await fetch(LS('lineshop.cfbUrl'))).json();if(!v||!v.cbb)throw new Error('update your Apps Script first');
-  const r=await fetch(LS('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:LS('lineshop.cfbKey'),date:ds,kickoff:tm(f.t),matchup:`${f.a} at ${f.h}`,away:f.a,home:f.h,bet:`1H Under ${line}`,type:'1H total',side:'Under',line:String(line),odds:os,book:f.book,note:`risk ${risk.toFixed(2)}u to win ${u.toFixed(2)}u`,
+ try{const v=await (await fetch(LJ('lineshop.cfbUrl'))).json();if(!v||!v.cbb)throw new Error('update your Apps Script first');
+  const r=await fetch(LJ('lineshop.cfbUrl'),{method:'POST',body:JSON.stringify({sport:'ncaab',key:LJ('lineshop.cfbKey'),date:ds,kickoff:tm(f.t),matchup:`${f.a} at ${f.h}`,away:f.a,home:f.h,bet:`1H Under ${line}`,type:'1H total',side:'Under',line:String(line),odds:os,book:f.book,note:`risk ${risk.toFixed(2)}u to win ${u.toFixed(2)}u`,
    why:f.flat?`1st half Under, flat 48% rule. The first half was priced at ${f.sh}% of the ${f.fg} full-game total. Plays only this rule likes went 243-215 (53.1%) in the backtest, about break-even. Graded on first-half points only.`:`1st half Under, moving cutoff. The first half was priced at ${f.sh}% of the ${f.fg} full-game total, too high for the spread. These went 267-169 (61.2%) in the backtest. Graded on first-half points only.`})}),j=await r.json();
   if(!j.ok)throw new Error(j.error||'not added');
   try{const m=JSON.parse(LS(AK)||'{}');m[fkey(f)]=`1H Under ${line} ${os} ${f.book}, ${u}u`;localStorage.setItem(AK,JSON.stringify(m))}catch(_){}

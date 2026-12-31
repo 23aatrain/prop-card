@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 6:06 PM ET",
+"updated": "Thu Dec 31, 6:36 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -859,6 +859,36 @@
 }
 },
 {
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "370-312-14",
+"units": 9.7,
+"line": 17.5,
+"odds": -111.0,
+"posted": "6:20 PM"
+}
+],
+"line": 18.5,
+"odds": -125.0,
+"book": "BetMGM",
+"model": {
+"proj": 19.5,
+"min": 31.3,
+"p": 0.49,
+"push": 0.0,
+"ev": -0.118
+}
+},
+{
 "player": "Alex Caruso",
 "team": "Oklahoma City Thunder",
 "stat": "Pts+Ast",
@@ -950,6 +980,36 @@
 "started": false,
 "props": [
 {
+"player": "Devin Booker",
+"team": "Phoenix Suns",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "370-312-14",
+"units": 9.7,
+"line": 28.5,
+"odds": -125.0,
+"posted": "6:23 PM"
+}
+],
+"line": 28.5,
+"odds": -121.0,
+"book": "Caesars",
+"model": {
+"proj": 28.7,
+"min": 36.4,
+"p": 0.536,
+"push": 0.0,
+"ev": -0.021
+}
+},
+{
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
 "stat": "Rebounds",
@@ -980,7 +1040,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 }
 ]
 }

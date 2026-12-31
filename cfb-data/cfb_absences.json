@@ -1191,15 +1191,6 @@
       "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
     },
     {
-      "team": "Baylor",
-      "player": "Devonte Tezino",
-      "pos": "DL",
-      "reason": "doubtful, not expected to play",
-      "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
-      "first_seen": "2026-12-23T12:00:00Z",
-      "note": "KOOGA (Dec 30): doubtful, citing a Dec 23 report he is not expected to play; underlying report not read; not a stats regular"
-    },
-    {
       "team": "USC",
       "player": "Luc Weaver",
       "pos": "unknown",
@@ -5670,6 +5661,22 @@
       "source": "https://sports.yahoo.com/college-football/articles/final-injury-report-usc-ole-160000357.html",
       "first_seen": "2026-11-08T12:00:00Z",
       "note": "IOL, starter before injury; hasn't played since Week 10 (old news); Athlon final injury report Dec 31 lists him out for the Las Vegas Bowl"
+    },
+    {
+      "team": "Baylor",
+      "player": "Devonte Tezino",
+      "reason": "injury",
+      "source": "https://www.on3.com/sites/mizzou-today/news/whos-not-playing-for-mizzou-today/",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "DL, not a stats regular; On3 Dec 31 lists him among Baylor's long-term injury absences; already out for Baylor's Nov 28 finale (old news)"
+    },
+    {
+      "team": "Missouri",
+      "player": "Jadon Frick",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/texas-bowl-opt-outs-whos-194429633.html",
+      "first_seen": "2026-12-23T18:15:52Z",
+      "note": "DT, one game in three seasons (not a regular); announced portal plans Dec 23 (On3); USA Today Dec 31 lists him (as 'Jadon Trick') among Texas Bowl opt-outs"
     }
   ]
 }

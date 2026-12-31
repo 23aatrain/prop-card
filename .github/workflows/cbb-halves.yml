@@ -4,7 +4,6 @@ name: CBB 1H Unders paper tracker
 # alive while a game is within 90 minutes of tip (a pass every 10 minutes), and every 5 minutes while a paper play is in its first half
 # so it grades at halftime (Dec 19 2026). Publishes to the cbb-halves-data branch.
 # Dec 23 2026 ("Send bet in discord when bettable"): moving-cutoff 1H Unders go to the CBB Discord channel near tip (tools/cbb_1h_alerts.py).
-# Dec 31 2026 ("Turn off alerts for 1h CBB bets"): those messages are off (ON = False there). Paper tracking only for the rest of the season.
 on:
   schedule:
     - cron: '11,41 * * 11,12,1,2,3,4 *'   # twice an hour since Dec 23 2026: GitHub starts some runs 40+ minutes late, and the Discord plays go out near tip

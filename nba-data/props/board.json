@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 4:14 PM ET",
+"updated": "Thu Dec 31, 4:45 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -887,18 +887,18 @@
 }
 ],
 "line": 13.5,
-"odds": -114.0,
-"book": "FanDuel",
+"odds": -115.0,
+"book": "Caesars",
 "model": {
 "proj": 12.8,
 "min": 23.4,
 "p": 0.421,
 "push": 0.0,
-"ev": -0.21
+"ev": -0.213
 }
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Los Angeles Lakers @ New Orleans Pelicans",
@@ -938,14 +938,14 @@
 }
 ],
 "line": 13.5,
-"odds": -135.0,
-"book": "Fanatics",
+"odds": -139.0,
+"book": "Caesars",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.553,
 "push": 0.0,
-"ev": -0.037
+"ev": -0.048
 }
 }
 ],

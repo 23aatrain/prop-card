@@ -1,5 +1,5 @@
 {
-"updated": "2026-12-31T09:06:55.361109+00:00",
+"updated": "2026-12-31T17:30:00.138814+00:00",
 "bias": -0.21,
 "rule": "Bet when the model total is 4+ points off the opening total, from December on (season day 30+), both teams 8+ games, and only within half a point of the opener. Backtest 2024-25 and 2025-26: 554-468 (54.2%) at the opener, 53.2% half a point worse, 52.1% a point worse.",
 "games": [
@@ -1145,36 +1145,6 @@
 },
 {
 "date": "2026-12-31",
-"start": "2027-01-01T01:00Z",
-"home": "Idaho",
-"away": "Utah Tech",
-"neutral": false,
-"total": 155.3,
-"poss": 69.3,
-"gp_home": 14,
-"gp_away": 14,
-"season_day": 60,
-"ok": true,
-"v2": {
-"p_poss": 69.3233,
-"raw_total": 155.499,
-"pace_gap": 3.0183,
-"dn": 60.0,
-"neu": 0.0,
-"gp_min": 14.0,
-"tp_sum": 0.6772,
-"otp_sum": 0.651,
-"tpr_sum": 0.8312,
-"ftr_sum": 0.6225,
-"luck3_h": 0.0271,
-"luck3_a": 0.0514,
-"res3": -2.0,
-"res5": 7.6667,
-"rest_min": 8.0
-}
-},
-{
-"date": "2026-12-31",
 "start": "2027-01-01T01:30Z",
 "home": "Southern Indiana",
 "away": "Tennessee State",
@@ -1231,6 +1201,36 @@
 "res3": 8.6667,
 "res5": -1.2,
 "rest_min": 9.0
+}
+},
+{
+"date": "2026-12-31",
+"start": "2027-01-01T02:00Z",
+"home": "Idaho",
+"away": "Utah Tech",
+"neutral": false,
+"total": 155.3,
+"poss": 69.3,
+"gp_home": 14,
+"gp_away": 14,
+"season_day": 60,
+"ok": true,
+"v2": {
+"p_poss": 69.3233,
+"raw_total": 155.499,
+"pace_gap": 3.0183,
+"dn": 60.0,
+"neu": 0.0,
+"gp_min": 14.0,
+"tp_sum": 0.6772,
+"otp_sum": 0.651,
+"tpr_sum": 0.8312,
+"ftr_sum": 0.6225,
+"luck3_h": 0.0271,
+"luck3_a": 0.0514,
+"res3": -2.0,
+"res5": 7.6667,
+"rest_min": 8.0
 }
 },
 {
@@ -2548,8 +2548,8 @@
 "ftr_sum": 0.7066,
 "luck3_h": -0.0237,
 "luck3_a": -0.0059,
-"res3": 6.0,
-"res5": 3.5,
+"res3": 6.3333,
+"res5": 3.7,
 "rest_min": 3.0
 }
 },
@@ -3358,8 +3358,8 @@
 "ftr_sum": 0.5676,
 "luck3_h": -0.0755,
 "luck3_a": 0.0184,
-"res3": -27.0,
-"res5": -14.925,
+"res3": -26.6667,
+"res5": -14.725,
 "rest_min": 3.0
 }
 },

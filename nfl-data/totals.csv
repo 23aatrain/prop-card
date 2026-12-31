@@ -1,6 +1,6 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
 17,2027-01-03,IND @ CLE,44.9,40.5,Over,4.4,B,20.8,24.1,"42F, wind 8 mph",1.9
-17,2026-12-31,BAL @ CIN,47.7,51.5,Under,3.8,B,19.6,28.1,"33F, wind 3 mph",1.5
+17,2026-12-31,BAL @ CIN,47.6,51.5,Under,3.9,B,19.5,28.0,"32F, wind 2 mph",1.5
 17,2027-01-03,DET @ CHI,47.6,50.5,Under,2.9,C,22.0,25.6,"42F, wind 12 mph",1.6
 17,2027-01-03,MIN @ NYJ,40.7,38.5,Over,2.2,C,20.7,19.9,"42F, wind 12 mph",1.7
 17,2027-01-03,NO @ ATL,43.4,45.5,Under,2.1,C,23.7,19.7,indoors,1.3

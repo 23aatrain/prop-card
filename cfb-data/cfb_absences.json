@@ -1297,6 +1297,51 @@
       "source": "https://sports.yahoo.com/college-football/articles/usc-trojans-injuries-opt-outs-140058458.html",
       "first_seen": "2026-12-30T14:00:00Z",
       "note": "USC Trojans On SI Dec 30 lists him among portal departures; no word on the Las Vegas Bowl; not a stats regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Isaiah Sategna III",
+      "pos": "WR",
+      "reason": "not at practice, expected to miss",
+      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "note": "Sooners On SI Dec 29: not seen at Tuesday practice; ByteWire Dec 30 says expected to miss; not confirmed by Oklahoma"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Kip Lewis",
+      "pos": "LB",
+      "reason": "not at practice, may have played final game",
+      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "note": "Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): may have played final game, 'Nothing has been confirmed yet'"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Owen Heinecke",
+      "pos": "LB",
+      "reason": "not at practice, may have played final game",
+      "source": "https://sports.yahoo.com/college-football/articles/observations-oklahomas-tuesday-citrus-bowl-192333269.html",
+      "first_seen": "2026-12-29T19:23:00Z",
+      "note": "Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): may have played final game, 'Nothing has been confirmed yet'"
+    },
+    {
+      "team": "Florida",
+      "player": "DJ Coleman",
+      "pos": "S",
+      "reason": "questionable (injury)",
+      "source": "https://www.koogaprops.com/college-football/florida-bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA and Covers list him questionable/injured; missed Florida's last game; no dated team report found"
+    },
+    {
+      "team": "Florida",
+      "player": "Lacota Dippre",
+      "pos": "TE",
+      "reason": "questionable (injury)",
+      "source": "https://www.koogaprops.com/college-football/florida-bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "KOOGA and Covers list him questionable/injured; missed Florida's last game; no dated team report found"
     }
   ],
   "absences": [

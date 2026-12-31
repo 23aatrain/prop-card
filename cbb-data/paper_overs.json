@@ -1249,9 +1249,9 @@
     "Moustapha Thiam"
    ],
    "model_total": 163.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 168.5,
+   "final": 147.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-30|USC|Purdue",
@@ -1268,9 +1268,9 @@
     "Luke Ertel"
    ],
    "model_total": 148.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 145.5,
+   "final": 157.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-30|The Citadel|UNC Greensboro",
@@ -1287,9 +1287,9 @@
     "Zavier Fitch"
    ],
    "model_total": 144.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 142.5,
+   "final": 146.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-30|Duke|Georgia Tech",
@@ -1305,9 +1305,9 @@
     "Colby Garland"
    ],
    "model_total": 153.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 149.5,
+   "final": 140.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-30|VCU|St. Bonaventure",
@@ -1323,9 +1323,9 @@
     "Benjamin Bill"
    ],
    "model_total": 149.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 144.5,
+   "final": 142.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-31|Troy|App State",
@@ -1491,12 +1491,543 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2027-01-02|New Hampshire|UMass Lowell",
+   "date": "2027-01-02",
+   "start": "2027-01-02T12:00:00-05:00",
+   "away": "New Hampshire",
+   "home": "UMass Lowell",
+   "miss_val": 0.538,
+   "away_out": [
+    "John Squire",
+    "Myles Blackley"
+   ],
+   "home_out": [
+    "Jayden Harris",
+    "Victor Okojie"
+   ],
+   "model_total": 133.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Colgate|Lafayette",
+   "date": "2027-01-02",
+   "start": "2027-01-02T13:00:00-05:00",
+   "away": "Colgate",
+   "home": "Lafayette",
+   "miss_val": 0.351,
+   "away_out": [
+    "Andrew Alekseyenko"
+   ],
+   "home_out": [
+    "Owen Kelly"
+   ],
+   "model_total": 140.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Louisiana|Georgia State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T13:00:00-05:00",
+   "away": "Louisiana",
+   "home": "Georgia State",
+   "miss_val": 0.404,
+   "away_out": [
+    "Mekhi Cooper"
+   ],
+   "home_out": [
+    "Eric Parnell",
+    "Jaden Jackson"
+   ],
+   "model_total": 134.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|West Virginia|Kansas",
+   "date": "2027-01-02",
+   "start": "2027-01-02T13:30:00-05:00",
+   "away": "West Virginia",
+   "home": "Kansas",
+   "miss_val": 0.344,
+   "away_out": [
+    "Finley Bizjack",
+    "Brenen Lorient",
+    "Javan Buchanan"
+   ],
+   "home_out": [],
+   "model_total": 148.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Le Moyne|Long Island University",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Le Moyne",
+   "home": "Long Island University",
+   "miss_val": 0.466,
+   "away_out": [
+    "Leandro Gysel"
+   ],
+   "home_out": [
+    "Daquan Davis",
+    "Vasean Allette",
+    "Justin Johnson"
+   ],
+   "model_total": 143.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Central Connecticut|Chicago State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Central Connecticut",
+   "home": "Chicago State",
+   "miss_val": 0.373,
+   "away_out": [],
+   "home_out": [
+    "Mike Price",
+    "Kameron Foman",
+    "Malek Robinson"
+   ],
+   "model_total": 128.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Vermont|Binghamton",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Vermont",
+   "home": "Binghamton",
+   "miss_val": 0.382,
+   "away_out": [
+    "Darrel Yepdo"
+   ],
+   "home_out": [
+    "Demetrius Lilley"
+   ],
+   "model_total": 140.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Troy|James Madison",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Troy",
+   "home": "James Madison",
+   "miss_val": 0.4,
+   "away_out": [
+    "Donovan Oday"
+   ],
+   "home_out": [
+    "Adrian Myers"
+   ],
+   "model_total": 145.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Ohio|Bowling Green",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Ohio",
+   "home": "Bowling Green",
+   "miss_val": 0.505,
+   "away_out": [
+    "Javan Simmons"
+   ],
+   "home_out": [
+    "Preston Squire",
+    "Tristan Beckford"
+   ],
+   "model_total": 165.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Washington|Michigan",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Washington",
+   "home": "Michigan",
+   "miss_val": 0.308,
+   "away_out": [
+    "Wesley Yates III"
+   ],
+   "home_out": [
+    "J.P. Estrella"
+   ],
+   "model_total": 161.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Oregon|Penn State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T14:00:00-05:00",
+   "away": "Oregon",
+   "home": "Penn State",
+   "miss_val": 0.345,
+   "away_out": [
+    "Jasper Johnson"
+   ],
+   "home_out": [
+    "Ivan Juric"
+   ],
+   "model_total": 156.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Mississippi Valley State|Alabama State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T15:00:00-05:00",
+   "away": "Mississippi Valley State",
+   "home": "Alabama State",
+   "miss_val": 0.512,
+   "away_out": [
+    "Tymias Williams"
+   ],
+   "home_out": [
+    "Paul McMillan IV",
+    "Trey Miller"
+   ],
+   "model_total": 140.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Southern Miss|Georgia Southern",
+   "date": "2027-01-02",
+   "start": "2027-01-02T15:00:00-05:00",
+   "away": "Southern Miss",
+   "home": "Georgia Southern",
+   "miss_val": 0.376,
+   "away_out": [
+    "Isaac Taveras"
+   ],
+   "home_out": [
+    "Eltramon Smith"
+   ],
+   "model_total": 166.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Bethune-Cookman|Florida A&M",
+   "date": "2027-01-02",
+   "start": "2027-01-02T15:30:00-05:00",
+   "away": "Bethune-Cookman",
+   "home": "Florida A&M",
+   "miss_val": 0.564,
+   "away_out": [
+    "Daniel Perez-Rouzan"
+   ],
+   "home_out": [
+    "Antonio Baker Jr.",
+    "Ben Ndour"
+   ],
+   "model_total": 145.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Arkansas State|Marshall",
+   "date": "2027-01-02",
+   "start": "2027-01-02T16:00:00-05:00",
+   "away": "Arkansas State",
+   "home": "Marshall",
+   "miss_val": 0.565,
+   "away_out": [
+    "Layne Taylor",
+    "Jordan Pyke",
+    "Aaron McGee",
+    "Tameron Ferguson"
+   ],
+   "home_out": [],
+   "model_total": 171.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Missouri State|New Mexico State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T16:00:00-05:00",
+   "away": "Missouri State",
+   "home": "New Mexico State",
+   "miss_val": 0.461,
+   "away_out": [
+    "Andrej Acimovic",
+    "Trey Williams Jr."
+   ],
+   "home_out": [],
+   "model_total": 131.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Arkansas-Pine Bluff|Alabama A&M",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:00:00-05:00",
+   "away": "Arkansas-Pine Bluff",
+   "home": "Alabama A&M",
+   "miss_val": 0.444,
+   "away_out": [
+    "Creed Williamson",
+    "Jai'chaunn Hayes",
+    "Harrison Pickett"
+   ],
+   "home_out": [
+    "Sami Pissis",
+    "Bilal Abdur-Rahman"
+   ],
+   "model_total": 147.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Western Kentucky|Jacksonville State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:00:00-05:00",
+   "away": "Western Kentucky",
+   "home": "Jacksonville State",
+   "miss_val": 0.341,
+   "away_out": [
+    "Teagan Moore"
+   ],
+   "home_out": [
+    "Naas Cunningham"
+   ],
+   "model_total": 152.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|East Tennessee State|Samford",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:00:00-05:00",
+   "away": "East Tennessee State",
+   "home": "Samford",
+   "miss_val": 0.376,
+   "away_out": [],
+   "home_out": [
+    "Will Shaver",
+    "Cade Norris"
+   ],
+   "model_total": 147.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Utah Tech|Eastern Washington",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:00:00-05:00",
+   "away": "Utah Tech",
+   "home": "Eastern Washington",
+   "miss_val": 0.314,
+   "away_out": [],
+   "home_out": [
+    "Jamil Miller",
+    "Alton Hamilton IV"
+   ],
+   "model_total": 158.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|SE Louisiana|Stephen F. Austin",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:30:00-05:00",
+   "away": "SE Louisiana",
+   "home": "Stephen F. Austin",
+   "miss_val": 0.352,
+   "away_out": [
+    "Tyler Rolison",
+    "Garrett Shoemaker"
+   ],
+   "home_out": [],
+   "model_total": 147.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Grambling|Prairie View A&M",
+   "date": "2027-01-02",
+   "start": "2027-01-02T17:30:00-05:00",
+   "away": "Grambling",
+   "home": "Prairie View A&M",
+   "miss_val": 0.405,
+   "away_out": [
+    "Isaiah Miranda",
+    "Antonio Shannon"
+   ],
+   "home_out": [
+    "Davian Williams"
+   ],
+   "model_total": 152.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Alabama|Mississippi State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T18:00:00-05:00",
+   "away": "Alabama",
+   "home": "Mississippi State",
+   "miss_val": 0.332,
+   "away_out": [
+    "Amari Allen"
+   ],
+   "home_out": [
+    "King Grace"
+   ],
+   "model_total": 166.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Stanford|Louisville",
+   "date": "2027-01-02",
+   "start": "2027-01-02T18:00:00-05:00",
+   "away": "Stanford",
+   "home": "Louisville",
+   "miss_val": 0.309,
+   "away_out": [
+    "Austin Maurer"
+   ],
+   "home_out": [
+    "Seth Trimble"
+   ],
+   "model_total": 138.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Nicholls|East Texas A&M",
+   "date": "2027-01-02",
+   "start": "2027-01-02T18:00:00-05:00",
+   "away": "Nicholls",
+   "home": "East Texas A&M",
+   "miss_val": 0.368,
+   "away_out": [
+    "Christian Winborne",
+    "Hunter Carter"
+   ],
+   "home_out": [
+    "Gasper Skorjanc",
+    "Thomas Duchamp"
+   ],
+   "model_total": 149.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Denver|San Francisco",
+   "date": "2027-01-02",
+   "start": "2027-01-02T19:00:00-05:00",
+   "away": "Denver",
+   "home": "San Francisco",
+   "miss_val": 0.431,
+   "away_out": [],
+   "home_out": [
+    "Ndewedo Newbury",
+    "Ben Oosterbaan",
+    "Gustav Knudsen"
+   ],
+   "model_total": 135.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|Northeastern|UNC Wilmington",
+   "date": "2027-01-02",
+   "start": "2027-01-02T19:00:00-05:00",
+   "away": "Northeastern",
+   "home": "UNC Wilmington",
+   "miss_val": 0.41,
+   "away_out": [],
+   "home_out": [
+    "Patrick Wessler",
+    "Tahlan Pettway"
+   ],
+   "model_total": 165.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|North Dakota|UNLV",
+   "date": "2027-01-02",
+   "start": "2027-01-02T20:00:00-05:00",
+   "away": "North Dakota",
+   "home": "UNLV",
+   "miss_val": 0.33,
+   "away_out": [],
+   "home_out": [
+    "Tyrin Jones",
+    "Dontrez Williams"
+   ],
+   "model_total": 161.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-02|UC San Diego|Long Beach State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T21:00:00-05:00",
+   "away": "UC San Diego",
+   "home": "Long Beach State",
+   "miss_val": 0.424,
+   "away_out": [
+    "Rahmir Barno",
+    "Treysen Eaglestaff",
+    "Tom Beattie"
+   ],
+   "home_out": [],
+   "model_total": 154.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 34,
-  "l": 33,
+  "w": 36,
+  "l": 36,
   "p": 0,
-  "open": 14
+  "open": 38
  }
 }

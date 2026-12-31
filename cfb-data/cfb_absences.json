@@ -1567,6 +1567,69 @@
       "source": "https://www.theozarkedge.com/cfb/opt-outs/",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "Ozark Edge (Dec 30): questionable for the Arizona Bowl; injury date not found"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Darius Afalava",
+      "pos": "IOL",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "offensive lineman, starter status unknown; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Gabe Sawchuk",
+      "pos": "RB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "has not played this season; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jett Niu",
+      "pos": "QB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "has not played this season; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Ace Hodges",
+      "pos": "IOL",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "offensive lineman, has not played this season (not a starter); Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Memphis",
+      "player": "Philippe LaForge",
+      "pos": "K",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Ty Jones",
+      "pos": "S",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Harrison Williams",
+      "pos": "RB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
     }
   ],
   "absences": [

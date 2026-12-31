@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 2:22 PM ET",
+"updated": "Thu Dec 31, 2:32 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -174,6 +174,63 @@
 "started": false,
 "props": [
 {
+"player": "Zuby Ejiofor",
+"team": "Atlanta Hawks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 4,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 7.5,
+"odds": 300.0,
+"posted": "2:28 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 5.5,
+"odds": 115.0,
+"posted": "2:27 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 6.5,
+"odds": 200.0,
+"posted": "2:28 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 9.5,
+"odds": 950.0,
+"posted": "2:28 PM"
+}
+],
+"line": 5.5,
+"odds": 115.0,
+"book": "BetMGM",
+"model": {
+"proj": 5.5,
+"min": 22.2,
+"p": 0.447,
+"push": 0.0,
+"ev": -0.038
+}
+},
+{
 "player": "Kingston Flemings",
 "team": "Atlanta Hawks",
 "stat": "Pts+Ast",
@@ -193,14 +250,14 @@
 }
 ],
 "line": 18.5,
-"odds": -118.0,
+"odds": -112.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.8,
 "min": 30.2,
 "p": 0.429,
 "push": 0.0,
-"ev": -0.207
+"ev": -0.187
 }
 },
 {
@@ -284,7 +341,7 @@
 }
 }
 ],
-"other_picks": 0
+"other_picks": 1
 },
 {
 "game": "LA Clippers @ Cleveland Cavaliers",
@@ -332,14 +389,14 @@
 }
 ],
 "line": 7.5,
-"odds": 116.0,
+"odds": 118.0,
 "book": "FanDuel",
 "model": {
 "proj": 7.1,
 "min": 34.5,
 "p": 0.383,
 "push": 0.0,
-"ev": -0.173
+"ev": -0.166
 }
 }
 ],
@@ -374,7 +431,7 @@
 ],
 "line": 18.5,
 "odds": -125.0,
-"book": "BetMGM",
+"book": "FanDuel",
 "model": {
 "proj": 17.5,
 "min": 33.9,

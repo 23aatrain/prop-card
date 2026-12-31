@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 3:13 PM ET",
+"updated": "Thu Dec 31, 3:44 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -531,6 +531,98 @@
 "started": false,
 "props": [
 {
+"player": "Nikola Jokic",
+"team": "Denver Nuggets",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 8.5,
+"odds": -108.0,
+"posted": "3:34 PM"
+}
+],
+"line": 8.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 8.1,
+"min": 33.6,
+"p": 0.612,
+"push": 0.0,
+"ev": 0.168
+},
+"logged": "Dec 31 3:44 PM",
+"src": "Action Network"
+},
+{
+"player": "Julian Strawther",
+"team": "Denver Nuggets",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 11.5,
+"odds": -125.0,
+"posted": "3:33 PM"
+}
+],
+"line": 11.5,
+"odds": -125.0,
+"book": "BetMGM",
+"model": {
+"proj": 13.0,
+"min": 22.4,
+"p": 0.553,
+"push": 0.0,
+"ev": -0.005
+}
+},
+{
+"player": "Marvin Bagley III",
+"team": "Denver Nuggets",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 4.5,
+"odds": 115.0,
+"posted": "3:34 PM"
+}
+],
+"line": 4.5,
+"odds": 120.0,
+"book": "theScore Bet",
+"model": {
+"proj": 4.0,
+"min": 15.3,
+"p": 0.374,
+"push": 0.0,
+"ev": -0.178
+}
+},
+{
 "player": "Rudy Gobert",
 "team": "Minnesota Timberwolves",
 "stat": "Rebounds",
@@ -580,14 +672,14 @@
 }
 ],
 "line": 18.5,
-"odds": -111.0,
+"odds": -115.0,
 "book": "BetMGM",
 "model": {
 "proj": 17.5,
 "min": 33.9,
 "p": 0.41,
 "push": 0.0,
-"ev": -0.22
+"ev": -0.233
 }
 }
 ],
@@ -845,15 +937,15 @@
 "posted": "12:40 PM"
 }
 ],
-"line": 12.5,
-"odds": -105.0,
-"book": "Fanatics",
+"line": 13.5,
+"odds": -140.0,
+"book": "theScore Bet",
 "model": {
 "proj": 13.5,
 "min": 34.7,
-"p": 0.457,
+"p": 0.553,
 "push": 0.0,
-"ev": -0.108
+"ev": -0.051
 }
 }
 ],

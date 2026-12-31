@@ -1188,7 +1188,7 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "out_since": "2026-11-28",
-      "note": "starting RB; left hand/wrist injury in finale vs Oklahoma; Missouri On SI Dec 27: healthy, not opted out; Athlon Dec 31 3:30 PM ET 'final injury report': questionable; SEC availability report not yet posted; recheck at kickoff"
+      "note": "starting RB; left hand/wrist injury in finale vs Oklahoma; Missouri On SI Dec 27: healthy, not opted out; Athlon Dec 31 3:30 PM ET 'final injury report': questionable; SEC availability report not yet posted; recheck at kickoff; still questionable at 6:30 PM ET Dec 31, no update found"
     },
     {
       "team": "USC",
@@ -1585,6 +1585,15 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-31T13:51:00Z",
       "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists him under transfer portal, no date or source; no dated report found yet; first_seen is only when we first saw it, news may be older; bowl status unknown"
+    },
+    {
+      "team": "Missouri",
+      "player": "Santana Banner",
+      "pos": "S",
+      "reason": "injury (questionable)",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-12-31T20:30:00Z",
+      "note": "leading tackler; Athlon Dec 31 3:30 PM ET final injury report: questionable, no injury detail; no SEC report found"
     }
   ],
   "absences": [
@@ -5668,6 +5677,87 @@
       "source": "https://sports.yahoo.com/college-football/articles/texas-bowl-opt-outs-whos-194429633.html",
       "first_seen": "2026-12-23T18:15:52Z",
       "note": "DT, one game in three seasons (not a regular); announced portal plans Dec 23 (On3); USA Today Dec 31 lists him (as 'Jadon Trick') among Texas Bowl opt-outs"
+    },
+    {
+      "team": "Missouri",
+      "player": "Josh Atkins",
+      "reason": "injury",
+      "source": "https://cfb.thesportswire.net/missouri.html",
+      "first_seen": "2026-09-26T12:00:00Z",
+      "note": "OL, not a starter this season (out every game since Sep 26 per SEC reports); Athlon Dec 31 final injury report: out for Texas Bowl"
+    },
+    {
+      "team": "Missouri",
+      "player": "Gavin Hoffman",
+      "reason": "injury",
+      "source": "https://cfb.thesportswire.net/missouri.html",
+      "first_seen": "2026-09-26T12:00:00Z",
+      "note": "TE; out every game since Sep 26 per SEC reports; Athlon Dec 31: out"
+    },
+    {
+      "team": "Missouri",
+      "player": "DJ Jones",
+      "reason": "injury",
+      "source": "https://cfb.thesportswire.net/missouri.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "OL, not a starter (on school's out-for-season list before the finale); Athlon Dec 31: out"
+    },
+    {
+      "team": "Missouri",
+      "player": "Brett Le Blanc",
+      "reason": "injury",
+      "source": "https://cfb.thesportswire.net/missouri.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "out_since": "2026-11-28",
+      "note": "long snapper; out on Nov 28 SEC report; Athlon Dec 31: out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Colin Peacock",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "S; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Jacob Redding",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "S; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Jamarion Richardson",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "CB; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Ashton Jones",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "WR; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Cayden Tone",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "OL, start status not reported; already out for the Nov 28 finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Baylor",
+      "player": "Quinn Murphy",
+      "reason": "injury",
+      "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "QB; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
     }
   ]
 }

@@ -1188,7 +1188,7 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "out_since": "2026-11-28",
-      "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
+      "note": "starting RB; left hand/wrist injury in finale vs Oklahoma; Missouri On SI Dec 27: healthy, not opted out; Athlon Dec 31 3:30 PM ET 'final injury report': questionable; SEC availability report not yet posted; recheck at kickoff"
     },
     {
       "team": "USC",
@@ -1441,15 +1441,6 @@
       "source": "https://www.onlygators.com/12/31/2026/florida-vs-nebraska-prediction-pick-and-preview-for-reliaquest-bowl-where-to-watch-odds-time/",
       "first_seen": "2026-12-31T05:04:06Z",
       "note": "OnlyGators Dec 31 preview lists him under Florida transfer portal departures; earliest portal report not found; not a stats regular"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Rocky Beers",
-      "pos": "TE",
-      "reason": "possible opt-out",
-      "source": "https://sports.yahoo.com/college-football/articles/three-oklahoma-players-may-see-210002241.html",
-      "first_seen": "2026-12-28T21:00:00Z",
-      "note": "Sooners On SI via Yahoo Dec 28: may opt out, 'yet to be determined or shared publicly'; not named out in Dec 30 reports; major regular, recheck"
     },
     {
       "team": "LSU",

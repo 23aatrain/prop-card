@@ -5509,6 +5509,14 @@
       "reason": "expected to sit out",
       "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
       "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): m)"
+    },
+    {
+      "team": "Missouri",
+      "player": "Brett Norfleet",
+      "reason": "injury",
+      "source": "https://www.si.com/college/missouri/football/texas-bowl-preview-matt-zollers-mizzou-face-a-disruptive-baylor-pass-rush-",
+      "first_seen": "2026-12-31T12:00:00Z",
+      "note": "TE; SI Texas Bowl preview Dec 31: 'out due to injury'; played Missouri's finale; no earlier 2026 report of the injury found"
     }
   ]
 }

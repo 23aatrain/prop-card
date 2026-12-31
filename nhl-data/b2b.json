@@ -282,11 +282,11 @@
    "u": 1.0,
    "logged": "2026-12-30T00:06:06+00:00",
    "line": 6.5,
-   "odds": -116.0,
-   "bk": "Novig",
-   "upd": "2026-12-31T09:57:43+00:00",
-   "dk_open": null,
-   "dk_open_odds": null
+   "odds": -109.0,
+   "bk": "Caesars",
+   "upd": "2026-12-31T17:30:45+00:00",
+   "dk_open": 6.5,
+   "dk_open_odds": -112.0
   },
   {
    "gid": "2026020656",
@@ -297,9 +297,9 @@
    "u": 1.0,
    "logged": "2026-12-30T20:43:57+00:00",
    "line": 6.5,
-   "odds": -154.0,
-   "bk": "Kalshi",
-   "upd": "2026-12-31T09:57:43+00:00",
+   "odds": -131.0,
+   "bk": "Novig",
+   "upd": "2026-12-31T17:30:45+00:00",
    "dk_open": null,
    "dk_open_odds": null
   },
@@ -314,7 +314,7 @@
    "line": 6.5,
    "odds": -126.0,
    "bk": "Kalshi",
-   "upd": "2026-12-31T09:57:43+00:00",
+   "upd": "2026-12-31T17:30:45+00:00",
    "dk_open": null,
    "dk_open_odds": null
   },
@@ -327,12 +327,12 @@
    "u": 1.0,
    "logged": "2026-12-31T09:57:43+00:00",
    "line": 6.5,
-   "odds": -131.0,
+   "odds": -126.0,
    "bk": "Kalshi",
-   "upd": "2026-12-31T09:57:43+00:00",
+   "upd": "2026-12-31T17:30:45+00:00",
    "dk_open": null,
    "dk_open_odds": null
   }
  ],
- "updated": "Thu Dec 31, 4:57 AM ET"
+ "updated": "Thu Dec 31, 12:30 PM ET"
 }

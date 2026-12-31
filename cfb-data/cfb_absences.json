@@ -1594,6 +1594,69 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
       "first_seen": "2026-12-31T20:30:00Z",
       "note": "leading tackler; Athlon Dec 31 3:30 PM ET final injury report: questionable, no injury detail; no SEC report found"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Dillan Johnson",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "Blue Chip Dec 20 portal; Kooga (Milwaukee Journal Sentinel Dec 24): questionable for Citrus"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Jon Jon Kamara",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "Covers lists portal; Kooga (Milwaukee Journal Sentinel Dec 24): questionable"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Thomas Heiberger",
+      "pos": "LB",
+      "reason": "plans to transfer",
+      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "Kooga cites Badgers On SI/ESPN Dec 28; questionable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Courtland Guillory",
+      "pos": "CB",
+      "reason": "unknown (doubtful)",
+      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "Kooga Dec 30 doubtful (cites Action Network); Covers: unlikely to play"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jacobe Johnson",
+      "pos": "CB",
+      "reason": "unknown (questionable)",
+      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "Kooga Dec 28 questionable (cites Action Network)"
+    },
+    {
+      "team": "LSU",
+      "player": "Jordan Seaton",
+      "pos": "OL",
+      "reason": "unknown (questionable)",
+      "source": "https://www.koogaprops.com/college-football/liberty-bowl-game-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "starting left tackle; Kooga Dec 30 questionable (cites Tiger Rag)"
+    },
+    {
+      "team": "Memphis",
+      "player": "Stonka Burnside",
+      "pos": "WR",
+      "reason": "transfer portal reported",
+      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
+      "first_seen": "2026-12-20T12:00:00Z",
+      "note": "Blue Chip Dec 20; bowl status not confirmed"
     }
   ],
   "absences": [

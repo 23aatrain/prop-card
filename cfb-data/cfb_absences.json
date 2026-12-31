@@ -5509,14 +5509,6 @@
       "reason": "expected to sit out",
       "source": "https://bytewire.news/oklahomas-doug-deakin-replace-five-regulars-citrus-bowl/",
       "note": "ByteWire Dec 30 7:08 PM ET and News USA Today Dec 30 21:43 UTC: will miss / expected not to play the Citrus Bowl; first_seen kept from first report (Sooners On SI Dec 30 (https://sports.yahoo.com/college-football/articles/expects-see-field-lb-starter-150004650.html): m)"
-    },
-    {
-      "team": "LSU",
-      "player": "JaMard Jones",
-      "reason": "transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/tracking-iowa-state-football-lsu-134943163.html",
-      "first_seen": "2026-12-29T13:49:00Z",
-      "note": "Des Moines Register Dec 29 Liberty Bowl tracker lists OL JaMard Jones as transferring; offensive lineman, starter status unknown; earliest portal report not found"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 3:54 PM ET",
+"updated": "Thu Dec 31, 4:14 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -528,7 +528,7 @@
 "home": "Minnesota Timberwolves",
 "start": "2026-12-31T21:00:00.000Z",
 "tip_et": "Thu Dec 31, 4:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Nikola Jokic",
@@ -568,8 +568,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -583,7 +583,7 @@
 ],
 "line": 11.5,
 "odds": -125.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 13.0,
 "min": 22.4,
@@ -593,43 +593,13 @@
 }
 },
 {
-"player": "Marvin Bagley III",
-"team": "Denver Nuggets",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1505-1405-63",
-"units": 114.2,
-"line": 4.5,
-"odds": 115.0,
-"posted": "3:34 PM"
-}
-],
-"line": 4.5,
-"odds": 120.0,
-"book": "theScore Bet",
-"model": {
-"proj": 4.0,
-"min": 15.3,
-"p": 0.374,
-"push": 0.0,
-"ev": -0.178
-}
-},
-{
 "player": "Rudy Gobert",
 "team": "Minnesota Timberwolves",
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -642,14 +612,44 @@
 }
 ],
 "line": 11.5,
-"odds": -135.0,
-"book": "Fanatics",
+"odds": -122.0,
+"book": "",
 "model": {
 "proj": 11.7,
 "min": 33.4,
 "p": 0.469,
 "push": 0.0,
-"ev": -0.183
+"ev": -0.146
+}
+},
+{
+"player": "Marvin Bagley III",
+"team": "Denver Nuggets",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 4.5,
+"odds": 115.0,
+"posted": "3:34 PM"
+}
+],
+"line": 4.5,
+"odds": 115.0,
+"book": "",
+"model": {
+"proj": 4.0,
+"min": 15.3,
+"p": 0.374,
+"push": 0.0,
+"ev": -0.196
 }
 },
 {
@@ -658,8 +658,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Buckets Podcast",
@@ -672,14 +672,14 @@
 }
 ],
 "line": 18.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -110.0,
+"book": "",
 "model": {
 "proj": 17.5,
 "min": 33.9,
 "p": 0.41,
 "push": 0.0,
-"ev": -0.233
+"ev": -0.217
 }
 }
 ],
@@ -938,14 +938,14 @@
 }
 ],
 "line": 13.5,
-"odds": -130.0,
-"book": "BetMGM",
+"odds": -135.0,
+"book": "Fanatics",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.553,
 "push": 0.0,
-"ev": -0.021
+"ev": -0.037
 }
 }
 ],

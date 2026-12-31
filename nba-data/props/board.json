@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 7:54 AM ET",
+"updated": "Thu Dec 31, 8:25 AM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -20,7 +20,7 @@
 "tip_et": "Thu Dec 31, 3:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 0
+"other_picks": 2
 },
 {
 "game": "Orlando Magic @ Indiana Pacers",
@@ -81,7 +81,7 @@
 "tip_et": "Thu Dec 31, 4:00 PM ET",
 "started": false,
 "props": [],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Brooklyn Nets @ Sacramento Kings",
@@ -121,14 +121,14 @@
 }
 ],
 "line": 13.5,
-"odds": -121.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "BetMGM",
 "model": {
 "proj": 12.8,
 "min": 23.4,
 "p": 0.421,
 "push": 0.0,
-"ev": -0.231
+"ev": -0.197
 }
 }
 ],

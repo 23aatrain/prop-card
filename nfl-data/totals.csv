@@ -1,5 +1,5 @@
 week,date,matchup,model_total,market_total,side,gap,grade,proj_away,proj_home,weather,home_field
-17,2026-12-31,BAL @ CIN,48.2,51.5,Under,3.3,B,19.4,28.8,"31F, wind 2 mph",1.5
+17,2026-12-31,BAL @ CIN,48.3,51.5,Under,3.2,B,19.5,28.8,"32F, wind 2 mph",1.5
 17,2027-01-03,IND @ CLE,44.2,41.5,Over,2.7,C,20.4,23.9,"43F, wind 5 mph",1.9
 17,2027-01-02,KC @ LAC,42.3,44.5,Under,2.2,C,25.4,17.0,indoors,1.8
 17,2027-01-03,MIN @ NYJ,40.5,38.5,Over,2.0,C,20.8,19.8,"43F, wind 12 mph",1.7

@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 8:14 PM ET",
+"updated": "Wed Dec 30, 8:24 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -739,14 +739,14 @@
 }
 ],
 "line": 3.5,
-"odds": -125.0,
+"odds": -122.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.411
+"ev": -0.404
 }
 }
 ],
@@ -920,14 +920,14 @@
 }
 ],
 "line": 20.5,
-"odds": -115.0,
+"odds": -111.0,
 "book": "FanDuel",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.478,
 "push": 0.0,
-"ev": -0.107
+"ev": -0.092
 }
 },
 {
@@ -1068,6 +1068,36 @@
 "src": "Action Network"
 },
 {
+"player": "Brandon Williams",
+"team": "Golden State Warriors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 12.5,
+"odds": 100.0,
+"posted": "2:18 AM"
+}
+],
+"line": 12.5,
+"odds": -115.0,
+"book": "theScore Bet",
+"model": {
+"proj": 13.4,
+"min": 18.5,
+"p": 0.509,
+"push": 0.0,
+"ev": -0.047
+}
+},
+{
 "player": "Alperen Sengun",
 "team": "Houston Rockets",
 "stat": "Points",
@@ -1087,44 +1117,14 @@
 }
 ],
 "line": 22.5,
-"odds": -113.0,
+"odds": -111.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.16
-}
-},
-{
-"player": "Brandon Williams",
-"team": "Golden State Warriors",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 12.5,
-"odds": 100.0,
-"posted": "2:18 AM"
-}
-],
-"line": 13.5,
-"odds": -125.0,
-"book": "Fanatics",
-"model": {
-"proj": 13.4,
-"min": 18.5,
-"p": 0.45,
-"push": 0.0,
-"ev": -0.19
+"ev": -0.153
 }
 },
 {

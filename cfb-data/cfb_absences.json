@@ -620,7 +620,7 @@
       "reason": "mentioned in bowl opt-out reports",
       "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
       "first_seen": "2026-12-21T13:00:00Z",
-      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable"
+      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable | Dec 31 check: RotoWire/Fox (Dec 28) says he will enter the portal per On3; toptierstate (Dec 30) says not with team; SI Dec 31 preview names him as heading to the portal without bowl status"
     },
     {
       "team": "Duke",
@@ -1378,6 +1378,114 @@
       "source": "https://www.si.com/college/smu/football/smu-bowl-game-preview-as-smu-faces-no-15-ucla-in-el-paso-sun-bowl",
       "first_seen": "2026-12-31T01:15:42Z",
       "note": "SI Dec 31 Sun Bowl preview lists him as a portal entrant with unclear bowl status; missed SMU's last game; earliest portal report not found"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "E'Marion Harris",
+      "pos": "OT",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury; offensive tackle, starting RT before the injury per Yahoo/KOOGA"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Reggie Powers III",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "Wisconsin",
+      "player": "Javan Robinson",
+      "pos": "CB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 11; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "Memphis",
+      "player": "Ahmere Foster",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "Memphis",
+      "player": "Hunter Tipton",
+      "pos": "TE",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "Memphis",
+      "player": "Aaron Karas",
+      "pos": "OT",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-10-24T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 8; KOOGA (Dec 30) questionable; no dated bowl report found; old injury; offensive tackle, starting RT before the injury per Yahoo/KOOGA"
+    },
+    {
+      "team": "Ohio",
+      "player": "Michael Molnar",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Jaylin Crumby",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-21T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 12; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "LSU",
+      "player": "Winston Watkins",
+      "pos": "WR",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-14T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured, out since Week 11; KOOGA (Dec 30) questionable; no dated bowl report found; old injury"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "DJ Scott",
+      "pos": "RB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-05T12:00:00Z",
+      "note": "Covers/Yahoo: injured, missed the conference title game; KOOGA Dec 30 questionable; no bowl status found"
+    },
+    {
+      "team": "Ole Miss",
+      "player": "Will Echoles",
+      "pos": "DT",
+      "reason": "injury (awaiting medical clearance)",
+      "source": "https://www.supertalk.fm/las-vegas-bowl-opt-outs-whos-in-whos-out-for-ole-miss-vs-usc/",
+      "first_seen": "2026-12-14T20:05:00Z",
+      "note": "SBD: awaiting medical clearance per Golding Dec 14; SuperTalk Dec 30 says he will play; KOOGA Dec 30 questionable"
+    },
+    {
+      "team": "LSU",
+      "player": "Jackson Harris",
+      "pos": "WR",
+      "reason": "draft opt-out reported",
+      "source": "https://www.si.com/college/lsu/football/jackson-harris-is-75-yards-from-giving-lsu-liberty-bowl-milestone",
+      "first_seen": "2026-12-25T23:00:00Z",
+      "note": "Covers lists NFL draft opt-out (no date); SI Dec 25: has not confirmed whether he plays the Liberty Bowl"
     }
   ],
   "absences": [

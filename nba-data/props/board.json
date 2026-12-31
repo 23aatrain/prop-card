@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 7:03 PM ET",
+"updated": "Wed Dec 30, 7:13 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -275,6 +275,36 @@
 }
 },
 {
+"player": "Jakob Poeltl",
+"team": "Toronto Raptors",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 7.5,
+"odds": -125.0,
+"posted": "8:28 AM"
+}
+],
+"line": 8.5,
+"odds": 110.0,
+"book": "Fanatics",
+"model": {
+"proj": 7.3,
+"min": 25.0,
+"p": 0.31,
+"push": 0.0,
+"ev": -0.349
+}
+},
+{
 "player": "Alex Sarr",
 "team": "Washington Wizards",
 "stat": "Points",
@@ -304,43 +334,13 @@
 ],
 "line": 13.5,
 "odds": -115.0,
-"book": "Fanatics",
+"book": "FanDuel",
 "model": {
 "proj": 11.6,
 "min": 29.1,
 "p": 0.345,
 "push": 0.0,
 "ev": -0.355
-}
-},
-{
-"player": "Jakob Poeltl",
-"team": "Toronto Raptors",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 7.5,
-"odds": -125.0,
-"posted": "8:28 AM"
-}
-],
-"line": 8.5,
-"odds": 100.0,
-"book": "Caesars",
-"model": {
-"proj": 7.3,
-"min": 25.0,
-"p": 0.31,
-"push": 0.0,
-"ev": -0.38
 }
 },
 {
@@ -443,7 +443,7 @@
 }
 }
 ],
-"other_picks": 4
+"other_picks": 6
 },
 {
 "game": "Boston Celtics @ Chicago Bulls",
@@ -636,14 +636,14 @@
 }
 ],
 "line": 15.5,
-"odds": -108.0,
+"odds": -104.0,
 "book": "FanDuel",
 "model": {
 "proj": 14.6,
 "min": 29.8,
 "p": 0.409,
 "push": 0.0,
-"ev": -0.213
+"ev": -0.199
 }
 }
 ],
@@ -709,14 +709,14 @@
 }
 ],
 "line": 3.5,
-"odds": -122.0,
+"odds": -125.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.404
+"ev": -0.411
 }
 }
 ],
@@ -860,14 +860,14 @@
 }
 ],
 "line": 8.5,
-"odds": -118.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.096
+"ev": -0.085
 }
 },
 {
@@ -1057,14 +1057,14 @@
 }
 ],
 "line": 22.5,
-"odds": -115.0,
+"odds": -113.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.167
+"ev": -0.16
 }
 },
 {

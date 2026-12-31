@@ -1,39 +1,39 @@
 {
-"updated": "Thu Dec 31, 7:24 AM ET",
+"updated": "Thu Dec 31, 7:54 AM ET",
 "record": {
-"w": 14,
-"l": 19,
+"w": 20,
+"l": 22,
 "p": 0,
-"units": -6.97,
-"roi": -19.2,
-"n": 33
+"units": -4.03,
+"roi": -8.8,
+"n": 42
 },
 "by_month": {
 "2026-12": {
-"w": 14,
-"l": 19,
+"w": 20,
+"l": 22,
 "p": 0,
-"units": -6.97,
-"roi": -19.2,
-"n": 33
+"units": -4.03,
+"roi": -8.8,
+"n": 42
 }
 },
 "by_stat": {
 "Assists": {
-"w": 3,
-"l": 3,
+"w": 4,
+"l": 4,
 "p": 0,
-"units": -0.05,
-"roi": -0.9,
-"n": 6
+"units": 0.04,
+"roi": 0.5,
+"n": 8
 },
 "Points": {
 "w": 4,
-"l": 5,
+"l": 7,
 "p": 0,
-"units": -1.44,
-"roi": -14.5,
-"n": 9
+"units": -3.59,
+"roi": -29.7,
+"n": 11
 },
 "Pts+Ast": {
 "w": 2,
@@ -60,30 +60,30 @@
 "n": 5
 },
 "Rebounds": {
-"w": 2,
+"w": 5,
 "l": 1,
 "p": 0,
-"units": 1.05,
-"roi": 32.3,
-"n": 3
+"units": 4.05,
+"roi": 63.0,
+"n": 6
 },
 "Threes": {
-"w": 1,
+"w": 3,
 "l": 4,
 "p": 0,
-"units": -4.24,
-"roi": -62.9,
-"n": 5
+"units": -2.24,
+"roi": -24.4,
+"n": 7
 }
 },
 "by_src": {
 "Action Network": {
-"w": 14,
-"l": 16,
+"w": 20,
+"l": 19,
 "p": 0,
-"units": -3.52,
-"roi": -10.7,
-"n": 30
+"units": -0.58,
+"roi": -1.4,
+"n": 39
 },
 "SportsLine": {
 "w": 0,
@@ -105,7 +105,7 @@
 },
 "sportsline": "connected, nothing pulled yet",
 "sl_today": 0,
-"open": 9,
+"open": 0,
 "voids": 1,
 "analysts": [
 {

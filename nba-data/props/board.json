@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 7:23 PM ET",
+"updated": "Wed Dec 30, 7:54 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -178,7 +178,7 @@
 "home": "Toronto Raptors",
 "start": "2026-12-31T00:30:00.000Z",
 "tip_et": "Wed Dec 30, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "AJ Dybantsa",
@@ -250,8 +250,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -264,14 +264,14 @@
 }
 ],
 "line": 4.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": 102.0,
+"book": "",
 "model": {
 "proj": 4.6,
 "min": 33.1,
 "p": 0.474,
 "push": 0.0,
-"ev": -0.131
+"ev": -0.042
 }
 },
 {
@@ -280,8 +280,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Mike Barner",
@@ -293,45 +293,15 @@
 "posted": "8:28 AM"
 }
 ],
-"line": 8.5,
-"odds": 110.0,
-"book": "Fanatics",
+"line": 7.5,
+"odds": -125.0,
+"book": "",
 "model": {
 "proj": 7.3,
 "min": 25.0,
-"p": 0.31,
+"p": 0.424,
 "push": 0.0,
-"ev": -0.349
-}
-},
-{
-"player": "Bub Carrington",
-"team": "Washington Wizards",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 1.5,
-"odds": -113.0,
-"posted": "6:09 PM"
-}
-],
-"line": 1.5,
-"odds": -120.0,
-"book": "FanDuel",
-"model": {
-"proj": 1.4,
-"min": 16.4,
-"p": 0.354,
-"push": 0.0,
-"ev": -0.351
+"ev": -0.236
 }
 },
 {
@@ -340,8 +310,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -362,45 +332,15 @@
 "posted": "9:55 AM"
 }
 ],
-"line": 13.5,
-"odds": -115.0,
-"book": "theScore Bet",
+"line": 12.5,
+"odds": -120.0,
+"book": "",
 "model": {
 "proj": 11.6,
 "min": 29.1,
-"p": 0.345,
+"p": 0.403,
 "push": 0.0,
-"ev": -0.355
-}
-},
-{
-"player": "Alijah Martin",
-"team": "Toronto Raptors",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 7.5,
-"odds": -115.0,
-"posted": "7:09 PM"
-}
-],
-"line": 7.5,
-"odds": -120.0,
-"book": "theScore Bet",
-"model": {
-"proj": 6.1,
-"min": 17.4,
-"p": 0.347,
-"push": 0.0,
-"ev": -0.364
+"ev": -0.261
 }
 },
 {
@@ -409,8 +349,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Buckets Podcast",
@@ -431,15 +371,75 @@
 "posted": "10:31 AM"
 }
 ],
-"line": 23.5,
-"odds": -120.0,
-"book": "BetMGM",
+"line": 22.5,
+"odds": -105.0,
+"book": "",
 "model": {
 "proj": 19.7,
 "min": 26.9,
-"p": 0.303,
+"p": 0.342,
 "push": 0.0,
-"ev": -0.444
+"ev": -0.331
+}
+},
+{
+"player": "Bub Carrington",
+"team": "Washington Wizards",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"src": "Action Network",
+"rec": "213-148-3",
+"units": 31.6,
+"line": 1.5,
+"odds": -113.0,
+"posted": "6:09 PM"
+}
+],
+"line": 1.5,
+"odds": -113.0,
+"book": "",
+"model": {
+"proj": 1.4,
+"min": 16.4,
+"p": 0.354,
+"push": 0.0,
+"ev": -0.333
+}
+},
+{
+"player": "Alijah Martin",
+"team": "Toronto Raptors",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"src": "Action Network",
+"rec": "213-148-3",
+"units": 31.6,
+"line": 7.5,
+"odds": -115.0,
+"posted": "7:09 PM"
+}
+],
+"line": 7.5,
+"odds": -115.0,
+"book": "",
+"model": {
+"proj": 6.1,
+"min": 17.4,
+"p": 0.347,
+"push": 0.0,
+"ev": -0.351
 }
 },
 {
@@ -577,7 +577,7 @@
 ],
 "line": 27.5,
 "odds": -115.0,
-"book": "BetMGM",
+"book": "FanDuel",
 "model": {
 "proj": 27.0,
 "min": 34.7,
@@ -606,14 +606,14 @@
 }
 ],
 "line": 11.5,
-"odds": -106.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 12.3,
 "min": 25.1,
 "p": 0.494,
 "push": 0.0,
-"ev": -0.041
+"ev": -0.05
 }
 },
 {
@@ -636,14 +636,14 @@
 }
 ],
 "line": 12.5,
-"odds": 100.0,
-"book": "BetMGM",
+"odds": -115.0,
+"book": "Caesars",
 "model": {
 "proj": 12.7,
 "min": 20.3,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.045
+"ev": -0.108
 }
 },
 {
@@ -666,14 +666,14 @@
 }
 ],
 "line": 15.5,
-"odds": -106.0,
+"odds": -104.0,
 "book": "FanDuel",
 "model": {
 "proj": 14.6,
 "min": 29.8,
 "p": 0.409,
 "push": 0.0,
-"ev": -0.206
+"ev": -0.199
 }
 }
 ],
@@ -860,14 +860,14 @@
 }
 ],
 "line": 12.5,
-"odds": -125.0,
+"odds": -115.0,
 "book": "BetMGM",
 "model": {
 "proj": 13.3,
 "min": 34.3,
 "p": 0.529,
 "push": 0.0,
-"ev": -0.047
+"ev": -0.01
 }
 },
 {
@@ -949,15 +949,15 @@
 "posted": "3:24 PM"
 }
 ],
-"line": 13.5,
-"odds": 100.0,
+"line": 12.5,
+"odds": 130.0,
 "book": "BetMGM",
 "model": {
 "proj": 15.7,
 "min": 31.0,
-"p": 0.415,
+"p": 0.358,
 "push": 0.0,
-"ev": -0.171
+"ev": -0.177
 }
 }
 ],
@@ -1148,7 +1148,7 @@
 ],
 "line": 15.5,
 "odds": -125.0,
-"book": "Fanatics",
+"book": "FanDuel",
 "model": {
 "proj": 12.9,
 "min": 27.4,

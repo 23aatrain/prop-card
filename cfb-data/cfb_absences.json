@@ -1342,6 +1342,51 @@
       "source": "https://www.koogaprops.com/college-football/florida-bowl-opt-outs",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "KOOGA and Covers list him questionable/injured; missed Florida's last game; no dated team report found"
+    },
+    {
+      "team": "Nebraska",
+      "player": "Anthony Jones Jr.",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-01T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30): injured, hasn't played since Week 7; first_seen = first game missed (no injury report found); undated tracker only, needs a dated bowl report"
+    },
+    {
+      "team": "SMU",
+      "player": "Addison Nichols",
+      "pos": "OG",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-30T13:14:00Z",
+      "note": "Covers tracker (updated Dec 30 8:14 AM ET) lists injured; no dated report found yet; injury date unknown"
+    },
+    {
+      "team": "SMU",
+      "player": "Tyren Polley Jr.",
+      "pos": "S",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-30T13:14:00Z",
+      "note": "Covers tracker (updated Dec 30 8:14 AM ET) lists injured; no dated report found yet; injury date unknown"
+    },
+    {
+      "team": "UCLA",
+      "player": "Jalen Woods",
+      "pos": "LB",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "note": "Covers tracker (updated Dec 30) lists injured; missed UCLA's last regular-season game, so first_seen set to then; needs a dated bowl report"
+    },
+    {
+      "team": "UCLA",
+      "player": "Hall Schmidt",
+      "pos": "OT",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-30T13:14:00Z",
+      "note": "Covers tracker (updated Dec 30 8:14 AM ET) lists injured; OT, starter status unknown; no dated report found yet"
     }
   ],
   "absences": [

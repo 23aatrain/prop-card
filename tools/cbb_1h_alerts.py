@@ -1,4 +1,7 @@
-"""Discord: moving-cutoff CBB 1H Unders when he can bet them (Aidan, Dec 23 2026: "Yes. Send bet in discord when bettable").
+"""OFF since Dec 31 2026 (Aidan: "Turn off alerts for 1h CBB bets and let's track it as paper for rest of season"). ON = False: nothing below is
+sent (bets, check messages, early looks, Fanatics only, flat 48%). The paper records in halves.json go on as before.
+
+Discord: moving-cutoff CBB 1H Unders when he can bet them (Aidan, Dec 23 2026: "Yes. Send bet in discord when bettable").
 
 One message a game, sent in the last LEAD minutes before tip, because the backtest used the last pregame lines and openers lost. A play is
 sent when FanDuel, BetMGM, Caesars or theScore passes the moving cutoff on its own lines and the best number is -130 or better. Those
@@ -26,6 +29,7 @@ from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 LEAD, SKIP, UNITS = 45, 'Fanatics', '0.5 unit'
+ON = False       # every 1H message: off for the rest of the 2026-27 season, paper only (Dec 31 2026)
 EXTRAS = False   # early looks and Fanatics-only notices
 CHECKS = True    # "check this line" messages for stale-looking books
 FLAT = False     # flat 48% plays the moving cutoff doesn't send: off since the evening of Dec 29 2026 (-1.3% without stale-looking lines)
@@ -164,6 +168,7 @@ def check_text(C, M, g, q, now):
 
 
 def run(C, S, games, now, hook=None):
+    if not ON: return 0
     import cbb_halves_more as M
     from cbb_bet_alerts import post
     hook = hook or ('dry' if os.environ.get('DRY_RUN') else os.environ.get('DISCORD_WEBHOOK', '').strip()); A = S.setdefault('alerts', {}); n = 0
@@ -192,7 +197,8 @@ def run(C, S, games, now, hook=None):
 
 
 def test():
-    global EXTRAS, FLAT
+    global EXTRAS, FLAT, ON
+    live, ON = ON, True
     EXTRAS = FLAT = True
     import cbb_halves as C, cbb_halves_more as M, cbb_novig as V, io, contextlib
     from datetime import datetime, timezone
@@ -238,6 +244,7 @@ def test():
     assert go(gm(st | o3 | {'75': bk(153.5, 74.5, -10.5)}))[0] == 1 and go(gm(st | {b: o3[b] for b in ('69', '68')}))[0] == 1
     n, t, _ = go(gm({'4620': bk(147, 71.5, -10.5)} | o3)); assert n == 1 and '**Check theScore' in t and '147 or lower' in t; assert 'Lines read 6:30 PM ET' in go(gm(ts))[1]               # old full-game total
     FLAT = False; assert go(gm(fl))[0] == 0; FLAT = True
+    ON = False; assert go(gm(ts))[:2] == (0, '') and go(gm(st | o3))[:2] == (0, ''); ON = live                                 # switched off: no bets, no check messages
     print('cbb_1h_alerts: all checks passed')
 
 

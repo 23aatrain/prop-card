@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 2:42 PM ET",
+"updated": "Thu Dec 31, 3:13 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -171,7 +171,7 @@
 "home": "Atlanta Hawks",
 "start": "2026-12-31T20:00:00.000Z",
 "tip_et": "Thu Dec 31, 3:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Zuby Ejiofor",
@@ -179,8 +179,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 4,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -219,15 +219,15 @@
 "posted": "2:28 PM"
 }
 ],
-"line": 5.5,
-"odds": 115.0,
-"book": "BetMGM",
+"line": 9.5,
+"odds": 950.0,
+"book": "",
 "model": {
 "proj": 5.5,
 "min": 22.2,
-"p": 0.447,
+"p": 0.084,
 "push": 0.0,
-"ev": -0.038
+"ev": -0.114
 }
 },
 {
@@ -236,8 +236,8 @@
 "stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -250,14 +250,14 @@
 }
 ],
 "line": 18.5,
-"odds": -114.0,
-"book": "FanDuel",
+"odds": -122.0,
+"book": "",
 "model": {
 "proj": 17.8,
 "min": 30.2,
 "p": 0.429,
 "push": 0.0,
-"ev": -0.194
+"ev": -0.219
 }
 },
 {
@@ -266,8 +266,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -280,14 +280,14 @@
 }
 ],
 "line": 10.5,
-"odds": -115.0,
-"book": "FanDuel",
+"odds": -118.0,
+"book": "",
 "model": {
 "proj": 10.2,
 "min": 30.7,
 "p": 0.418,
 "push": 0.0,
-"ev": -0.218
+"ev": -0.228
 }
 },
 {
@@ -296,8 +296,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Adam Thompson",
@@ -309,15 +309,15 @@
 "posted": "11:48 AM"
 }
 ],
-"line": 13.5,
-"odds": -124.0,
-"book": "Caesars",
+"line": 14.5,
+"odds": -106.0,
+"book": "",
 "model": {
 "proj": 11.2,
 "min": 21.6,
-"p": 0.332,
+"p": 0.283,
 "push": 0.0,
-"ev": -0.4
+"ev": -0.451
 }
 },
 {
@@ -368,7 +368,7 @@
 "home": "Indiana Pacers",
 "start": "2026-12-31T20:00:00.000Z",
 "tip_et": "Thu Dec 31, 3:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Anthony Black",
@@ -376,8 +376,8 @@
 "stat": "Assists",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Collin Whitchurch",
@@ -390,14 +390,14 @@
 }
 ],
 "line": 4.5,
-"odds": 115.0,
-"book": "Fanatics",
+"odds": 125.0,
+"book": "",
 "model": {
 "proj": 5.0,
 "min": 32.6,
 "p": 0.475,
 "push": 0.0,
-"ev": 0.02
+"ev": 0.068
 }
 }
 ],
@@ -409,7 +409,7 @@
 "home": "Cleveland Cavaliers",
 "start": "2026-12-31T20:00:00.000Z",
 "tip_et": "Thu Dec 31, 3:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Keaton Wagler",
@@ -417,8 +417,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Zack Cimini",
@@ -431,14 +431,44 @@
 }
 ],
 "line": 11.5,
-"odds": -120.0,
-"book": "Fanatics",
+"odds": -118.0,
+"book": "",
 "model": {
 "proj": 12.9,
 "min": 23.2,
 "p": 0.545,
 "push": 0.0,
-"ev": -0.001
+"ev": 0.007
+}
+},
+{
+"player": "Jarrett Allen",
+"team": "Cleveland Cavaliers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Zack Cimini",
+"src": "SportsLine",
+"rec": "147-149-0",
+"units": -18.8,
+"line": 12.5,
+"odds": -120.0,
+"posted": "2:06 PM"
+}
+],
+"line": 12.5,
+"odds": -120.0,
+"book": "",
+"model": {
+"proj": 12.9,
+"min": 28.0,
+"p": 0.481,
+"push": 0.0,
+"ev": -0.118
 }
 },
 {
@@ -447,8 +477,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 3,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -480,43 +510,13 @@
 ],
 "line": 6.5,
 "odds": -150.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 7.1,
 "min": 34.5,
 "p": 0.525,
 "push": 0.0,
 "ev": -0.125
-}
-},
-{
-"player": "Jarrett Allen",
-"team": "Cleveland Cavaliers",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Zack Cimini",
-"src": "SportsLine",
-"rec": "147-149-0",
-"units": -18.8,
-"line": 12.5,
-"odds": -120.0,
-"posted": "2:06 PM"
-}
-],
-"line": 12.5,
-"odds": -125.0,
-"book": "BetMGM",
-"model": {
-"proj": 12.9,
-"min": 28.0,
-"p": 0.481,
-"push": 0.0,
-"ev": -0.134
 }
 }
 ],
@@ -846,14 +846,14 @@
 }
 ],
 "line": 12.5,
-"odds": 100.0,
-"book": "Caesars",
+"odds": -105.0,
+"book": "Fanatics",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.457,
 "push": 0.0,
-"ev": -0.086
+"ev": -0.108
 }
 }
 ],

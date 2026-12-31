@@ -10,14 +10,14 @@
 "open": 0
 },
 "record_v2": {
-"w": 12,
-"l": 12,
+"w": 13,
+"l": 14,
 "p": 0,
-"units": -0.96,
-"clv_n": 24,
-"clv_avg": 0.31,
-"clv_beat": 12,
-"open": 4
+"units": -2.16,
+"clv_n": 27,
+"clv_avg": 0.46,
+"clv_beat": 14,
+"open": 1
 },
 "bets": [
 {
@@ -914,11 +914,11 @@
 "at": "2026-12-29T20:10:31.109214+00:00",
 "an_id": 302889,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 119,
+"result": "Loss",
+"close": 150.5,
+"clv_pts": 0.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-30|Northern Illinois|Youngstown State",
@@ -940,11 +940,11 @@
 "at": "2026-12-29T20:41:56.181926+00:00",
 "an_id": 298597,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 151,
+"result": "Win",
+"close": 145.5,
+"clv_pts": 3.0,
+"units_won": 1
 },
 {
 "key": "2026-12-30|Colgate|Bucknell",
@@ -966,11 +966,11 @@
 "at": "2026-12-29T20:57:45.389049+00:00",
 "an_id": 298595,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 113,
+"result": "Loss",
+"close": 139.5,
+"clv_pts": 2.0,
+"units_won": -1.1
 },
 {
 "key": "2026-12-31|Eastern Kentucky|West Florida",
@@ -1003,5 +1003,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-31T03:35:47.844594+00:00"
+"updated": "2026-12-31T09:07:36.059158+00:00"
 }

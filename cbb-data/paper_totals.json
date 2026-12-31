@@ -2,26 +2,26 @@
 "rule": "Totals model v2 (no player-absence inputs): pace, efficiency, 3-point rate and shooting, free-throw rate, recent results vs the close, rest and schedule, predicting where the opening total is off. Pick = 3+ points off the opener, December on, both teams 8+ games. Tested blind on 2024-25 and 2025-26: 57.7% at the opener, 52.7% against the close, line moved its way 2.0 pts on average. Tracked only when one of your books had the opener's number or better at a price better than -115 (the Discord alert), at that number and price. Paper only, not a bet.",
 "record": {
 "at_open": {
-"w": 27,
-"l": 19,
+"w": 28,
+"l": 21,
 "p": 0,
-"units": 6.1
+"units": 4.9
 },
 "vs_close": {
-"w": 25,
-"l": 20,
+"w": 26,
+"l": 22,
 "p": 1,
-"units": 3.0
+"units": 1.8
 },
-"open": 4,
-"clv_n": 46,
-"clv_avg": 1.09,
-"clv_beat": 30,
+"open": 1,
+"clv_n": 49,
+"clv_avg": 1.12,
+"clv_beat": 32,
 "overs": {
-"w": 24,
-"l": 17,
+"w": 25,
+"l": 19,
 "p": 0,
-"units": 5.3
+"units": 4.1
 },
 "unders": {
 "w": 3,
@@ -1097,11 +1097,11 @@
 "model": "v2",
 "alert_at": "2026-12-29T20:10:31.109214+00:00",
 "logged": "2026-12-29T21:50:11.688596+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 119,
+"close": 150.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 0.0
 },
 {
 "key": "2026-12-30|Northern Illinois|Youngstown State",
@@ -1121,11 +1121,11 @@
 "model": "v2",
 "alert_at": "2026-12-29T20:41:56.181926+00:00",
 "logged": "2026-12-29T21:50:11.688596+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 151,
+"close": 145.5,
+"result": "Win",
+"result_close": "Win",
+"clv_pts": 3.0
 },
 {
 "key": "2026-12-30|Colgate|Bucknell",
@@ -1145,11 +1145,11 @@
 "model": "v2",
 "alert_at": "2026-12-29T20:57:45.389049+00:00",
 "logged": "2026-12-29T21:50:11.688596+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 113,
+"close": 139.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": 2.0
 },
 {
 "key": "2026-12-31|Eastern Kentucky|West Florida",
@@ -1176,5 +1176,5 @@
 "clv_pts": null
 }
 ],
-"updated": "2026-12-31T03:35:47.973972+00:00"
+"updated": "2026-12-31T09:07:36.189918+00:00"
 }

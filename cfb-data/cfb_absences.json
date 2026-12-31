@@ -570,15 +570,6 @@
     },
     {
       "team": "USC",
-      "player": "Ta'Mere Robinson",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-23T11:00:00Z",
-      "note": "Kooga Props (Dec 26) lists him among 14 USC portal entrants out; EssentiallySports Dec 23 says 14 portal entrants out but does not name him; no dated report naming him found"
-    },
-    {
-      "team": "USC",
       "player": "Braeden Jones",
       "pos": "DL",
       "reason": "transfer portal reported",
@@ -612,15 +603,6 @@
       "source": "https://www.toptierstate.net/articles/bowl-opt-out-tracker-2026",
       "first_seen": "2026-12-25T12:00:00Z",
       "note": "tracker says declared Christmas Day; bowl status unknown"
-    },
-    {
-      "team": "SMU",
-      "player": "Randy Pittman",
-      "pos": "TE",
-      "reason": "mentioned in bowl opt-out reports",
-      "source": "https://roundtable.io/sports/ncaa/smu/football/smu-faces-sun-bowl-roster-shakeup-with-kevin-jennings-uncertain",
-      "first_seen": "2026-12-21T13:00:00Z",
-      "note": "Roundtable Dec 21: mentioned in opt-out reports but not confirmed unavailable | Dec 31 check: RotoWire/Fox (Dec 28) says he will enter the portal per On3; toptierstate (Dec 30) says not with team; SI Dec 31 preview names him as heading to the portal without bowl status"
     },
     {
       "team": "Duke",
@@ -1252,15 +1234,6 @@
       "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
       "first_seen": "2026-12-23T12:00:00Z",
       "note": "KOOGA (Dec 30): doubtful, citing a Dec 23 report he is not expected to play; underlying report not read; not a stats regular"
-    },
-    {
-      "team": "Baylor",
-      "player": "Edward Griffin",
-      "pos": "QB",
-      "reason": "transfer portal plans, questionable",
-      "source": "https://www.koogaprops.com/college-football/baylor-bowl-opt-outs",
-      "first_seen": "2026-12-30T08:45:00Z",
-      "note": "KOOGA added Dec 30 12:45 AM PT as questionable (plans to transfer); backup QB, Nate Bennett likely starter; not a stats regular"
     },
     {
       "team": "USC",
@@ -5517,6 +5490,46 @@
       "source": "https://www.si.com/college/missouri/football/texas-bowl-preview-matt-zollers-mizzou-face-a-disruptive-baylor-pass-rush-",
       "first_seen": "2026-12-31T12:00:00Z",
       "note": "TE; SI Texas Bowl preview Dec 31: 'out due to injury'; played Missouri's finale; no earlier 2026 report of the injury found"
+    },
+    {
+      "team": "SMU",
+      "player": "Randy Pittman",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/teams/smu-mustangs/news/smu-te-randy-pittman-entering-transfer-portal/",
+      "first_seen": "2026-12-21T13:00:00Z",
+      "note": "TE Randy Pittman Jr.; On3 Dec 28 (via Kooga Props): entering portal, not with SMU in El Paso; first mentioned in opt-out reports Dec 21"
+    },
+    {
+      "team": "Baylor",
+      "player": "Edward Griffin",
+      "reason": "transfer portal",
+      "source": "https://www.si.com/college/baylor/football/baylor-qb-edward-griffin-makes-transfer-portal-decision",
+      "first_seen": "2026-12-29T12:00:00Z",
+      "note": "backup QB; Baylor On SI Dec 29: entering the portal, effectively opting out of the Texas Bowl; Nate Bennett starts"
+    },
+    {
+      "team": "USC",
+      "player": "Ta'Mere Robinson",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/las-vegas-bowl-opt-outs-173721199.html",
+      "first_seen": "2026-12-23T11:00:00Z",
+      "note": "LB; USA Today Dec 31 Las Vegas Bowl opt-out list names him out (transfer portal); portal plan first seen Dec 23"
+    },
+    {
+      "team": "UCLA",
+      "player": "Robert James III",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/old-el-paso-sun-bowl-162526849.html",
+      "first_seen": "2026-12-31T16:25:00Z",
+      "note": "DL, not a regular; El Paso Times (via Yahoo) Dec 31 lists him out, entered the portal; no earlier dated report found"
+    },
+    {
+      "team": "UCLA",
+      "player": "Chase Coleman",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/old-el-paso-sun-bowl-162526849.html",
+      "first_seen": "2026-12-31T16:25:00Z",
+      "note": "DB, not a regular; El Paso Times (via Yahoo) Dec 31 lists him out, entered the portal; no earlier dated report found"
     }
   ]
 }

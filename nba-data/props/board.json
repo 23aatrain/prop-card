@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 7:54 PM ET",
+"updated": "Wed Dec 30, 8:14 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -481,7 +481,7 @@
 "home": "Chicago Bulls",
 "start": "2026-12-31T01:00:00.000Z",
 "tip_et": "Wed Dec 30, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Jordan Walsh",
@@ -557,43 +557,13 @@
 "src": "Action Network"
 },
 {
-"player": "Jayson Tatum",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "367-312-14",
-"units": 7.3,
-"line": 26.5,
-"odds": -106.0,
-"posted": "5:32 PM"
-}
-],
-"line": 27.5,
-"odds": -115.0,
-"book": "FanDuel",
-"model": {
-"proj": 27.0,
-"min": 34.7,
-"p": 0.561,
-"push": 0.0,
-"ev": 0.049
-}
-},
-{
 "player": "Neemias Queta",
 "team": "Boston Celtics",
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Prop Bomb \ud83c\udfdd",
@@ -605,15 +575,45 @@
 "posted": "6:10 PM"
 }
 ],
-"line": 11.5,
-"odds": -108.0,
-"book": "FanDuel",
+"line": 12.5,
+"odds": -122.0,
+"book": "",
 "model": {
 "proj": 12.3,
 "min": 25.1,
-"p": 0.494,
+"p": 0.555,
 "push": 0.0,
-"ev": -0.05
+"ev": 0.01
+}
+},
+{
+"player": "Jayson Tatum",
+"team": "Boston Celtics",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "367-312-14",
+"units": 7.3,
+"line": 26.5,
+"odds": -106.0,
+"posted": "5:32 PM"
+}
+],
+"line": 26.5,
+"odds": -106.0,
+"book": "",
+"model": {
+"proj": 27.0,
+"min": 34.7,
+"p": 0.519,
+"push": 0.0,
+"ev": 0.009
 }
 },
 {
@@ -622,8 +622,8 @@
 "stat": "Pts+Reb",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -636,14 +636,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": -105.0,
+"book": "",
 "model": {
 "proj": 12.7,
 "min": 20.3,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.108
+"ev": -0.068
 }
 },
 {
@@ -652,8 +652,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Larry Hartstein",
@@ -665,15 +665,15 @@
 "posted": "1:41 PM"
 }
 ],
-"line": 15.5,
-"odds": -104.0,
-"book": "FanDuel",
+"line": 14.5,
+"odds": -135.0,
+"book": "",
 "model": {
 "proj": 14.6,
 "min": 29.8,
-"p": 0.409,
+"p": 0.463,
 "push": 0.0,
-"ev": -0.199
+"ev": -0.194
 }
 }
 ],
@@ -739,14 +739,14 @@
 }
 ],
 "line": 3.5,
-"odds": -128.0,
+"odds": -125.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.417
+"ev": -0.411
 }
 }
 ],
@@ -831,7 +831,7 @@
 ],
 "line": 20.5,
 "odds": -105.0,
-"book": "theScore Bet",
+"book": "BetMGM",
 "model": {
 "proj": 21.8,
 "min": 34.3,
@@ -860,14 +860,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 13.3,
 "min": 34.3,
 "p": 0.529,
 "push": 0.0,
-"ev": -0.01
+"ev": -0.047
 }
 },
 {
@@ -949,15 +949,15 @@
 "posted": "3:24 PM"
 }
 ],
-"line": 12.5,
-"odds": 130.0,
+"line": 13.5,
+"odds": 100.0,
 "book": "BetMGM",
 "model": {
 "proj": 15.7,
 "min": 31.0,
-"p": 0.358,
+"p": 0.415,
 "push": 0.0,
-"ev": -0.177
+"ev": -0.171
 }
 }
 ],
@@ -1087,14 +1087,14 @@
 }
 ],
 "line": 22.5,
-"odds": -111.0,
+"odds": -113.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.153
+"ev": -0.16
 }
 },
 {
@@ -1148,7 +1148,7 @@
 ],
 "line": 15.5,
 "odds": -125.0,
-"book": "FanDuel",
+"book": "Fanatics",
 "model": {
 "proj": 12.9,
 "min": 27.4,

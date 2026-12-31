@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 7:13 PM ET",
+"updated": "Wed Dec 30, 7:23 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -305,6 +305,36 @@
 }
 },
 {
+"player": "Bub Carrington",
+"team": "Washington Wizards",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bomb \ud83c\udfdd",
+"src": "Action Network",
+"rec": "213-148-3",
+"units": 31.6,
+"line": 1.5,
+"odds": -113.0,
+"posted": "6:09 PM"
+}
+],
+"line": 1.5,
+"odds": -120.0,
+"book": "FanDuel",
+"model": {
+"proj": 1.4,
+"min": 16.4,
+"p": 0.354,
+"push": 0.0,
+"ev": -0.351
+}
+},
+{
 "player": "Alex Sarr",
 "team": "Washington Wizards",
 "stat": "Points",
@@ -334,7 +364,7 @@
 ],
 "line": 13.5,
 "odds": -115.0,
-"book": "FanDuel",
+"book": "theScore Bet",
 "model": {
 "proj": 11.6,
 "min": 29.1,
@@ -344,9 +374,9 @@
 }
 },
 {
-"player": "Bub Carrington",
-"team": "Washington Wizards",
-"stat": "Threes",
+"player": "Alijah Martin",
+"team": "Toronto Raptors",
+"stat": "Points",
 "side": "Over",
 "n_experts": 1,
 "status": "model disagrees",
@@ -357,20 +387,20 @@
 "src": "Action Network",
 "rec": "213-148-3",
 "units": 31.6,
-"line": 1.5,
-"odds": -113.0,
-"posted": "6:09 PM"
+"line": 7.5,
+"odds": -115.0,
+"posted": "7:09 PM"
 }
 ],
-"line": 1.5,
-"odds": -138.0,
-"book": "FanDuel",
+"line": 7.5,
+"odds": -120.0,
+"book": "theScore Bet",
 "model": {
-"proj": 1.4,
-"min": 16.4,
-"p": 0.354,
+"proj": 6.1,
+"min": 17.4,
+"p": 0.347,
 "push": 0.0,
-"ev": -0.39
+"ev": -0.364
 }
 },
 {
@@ -636,18 +666,18 @@
 }
 ],
 "line": 15.5,
-"odds": -104.0,
+"odds": -106.0,
 "book": "FanDuel",
 "model": {
 "proj": 14.6,
 "min": 29.8,
 "p": 0.409,
 "push": 0.0,
-"ev": -0.199
+"ev": -0.206
 }
 }
 ],
-"other_picks": 5
+"other_picks": 9
 },
 {
 "game": "Philadelphia 76ers @ Phoenix Suns",
@@ -709,14 +739,14 @@
 }
 ],
 "line": 3.5,
-"odds": -125.0,
+"odds": -128.0,
 "book": "FanDuel",
 "model": {
 "proj": 2.9,
 "min": 29.8,
 "p": 0.327,
 "push": 0.0,
-"ev": -0.411
+"ev": -0.417
 }
 }
 ],
@@ -1057,14 +1087,14 @@
 }
 ],
 "line": 22.5,
-"odds": -113.0,
+"odds": -111.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.16
+"ev": -0.153
 }
 },
 {
@@ -1117,14 +1147,14 @@
 }
 ],
 "line": 15.5,
-"odds": -113.0,
-"book": "FanDuel",
+"odds": -125.0,
+"book": "Fanatics",
 "model": {
 "proj": 12.9,
 "min": 27.4,
 "p": 0.318,
 "push": 0.0,
-"ev": -0.4
+"ev": -0.427
 }
 }
 ],

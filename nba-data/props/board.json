@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 8:55 PM ET",
+"updated": "Wed Dec 30, 9:05 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -685,7 +685,7 @@
 "home": "Phoenix Suns",
 "start": "2026-12-31T02:00:00.000Z",
 "tip_et": "Wed Dec 30, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "VJ Edgecombe",
@@ -720,13 +720,43 @@
 "src": "Action Network"
 },
 {
+"player": "Ryan Dunn",
+"team": "Phoenix Suns",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 4.5,
+"odds": -115.0,
+"posted": "8:58 PM"
+}
+],
+"line": 4.5,
+"odds": -115.0,
+"book": "",
+"model": {
+"proj": 5.3,
+"min": 21.8,
+"p": 0.563,
+"push": 0.0,
+"ev": 0.052
+}
+},
+{
 "player": "Jaylen Brown",
 "team": "Philadelphia 76ers",
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Jim Turvey",
@@ -738,15 +768,45 @@
 "posted": "8:00 AM"
 }
 ],
-"line": 3.5,
-"odds": -128.0,
-"book": "FanDuel",
+"line": 2.5,
+"odds": -188.0,
+"book": "",
 "model": {
 "proj": 2.9,
 "min": 29.8,
-"p": 0.327,
+"p": 0.528,
 "push": 0.0,
-"ev": -0.417
+"ev": -0.191
+}
+},
+{
+"player": "Dominick Barlow",
+"team": "Philadelphia 76ers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 4.5,
+"odds": -120.0,
+"posted": "8:58 PM"
+}
+],
+"line": 4.5,
+"odds": -120.0,
+"book": "",
+"model": {
+"proj": 4.4,
+"min": 22.4,
+"p": 0.43,
+"push": 0.0,
+"ev": -0.212
 }
 }
 ],
@@ -758,7 +818,7 @@
 "home": "Utah Jazz",
 "start": "2026-12-31T02:00:00.000Z",
 "tip_et": "Wed Dec 30, 9:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Landry Shamet",
@@ -802,13 +862,73 @@
 "src": "Action Network"
 },
 {
+"player": "Keyonte George",
+"team": "Utah Jazz",
+"stat": "Pts+Ast",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1499-1403-63",
+"units": 110.2,
+"line": 28.5,
+"odds": -115.0,
+"posted": "8:59 PM"
+}
+],
+"line": 28.5,
+"odds": -115.0,
+"book": "",
+"model": {
+"proj": 27.4,
+"min": 34.9,
+"p": 0.583,
+"push": 0.0,
+"ev": 0.089
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 12.5,
+"odds": -112.0,
+"posted": "8:35 AM"
+}
+],
+"line": 12.5,
+"odds": -112.0,
+"book": "",
+"model": {
+"proj": 13.3,
+"min": 34.3,
+"p": 0.529,
+"push": 0.0,
+"ev": 0.002
+}
+},
+{
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
 "stat": "Points",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -830,44 +950,44 @@
 }
 ],
 "line": 20.5,
-"odds": -105.0,
-"book": "BetMGM",
+"odds": -115.0,
+"book": "",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.522,
 "push": 0.0,
-"ev": 0.019
+"ev": -0.024
 }
 },
 {
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
-"stat": "Rebounds",
-"side": "Over",
+"stat": "Points",
+"side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 12.5,
-"odds": -112.0,
-"posted": "8:35 AM"
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 21.5,
+"odds": -121.0,
+"posted": "8:05 AM"
 }
 ],
-"line": 12.5,
-"odds": -125.0,
-"book": "Fanatics",
+"line": 21.5,
+"odds": -121.0,
+"book": "",
 "model": {
-"proj": 13.3,
+"proj": 21.8,
 "min": 34.3,
-"p": 0.529,
+"p": 0.526,
 "push": 0.0,
-"ev": -0.047
+"ev": -0.039
 }
 },
 {
@@ -876,8 +996,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brian Condon",
@@ -890,44 +1010,14 @@
 }
 ],
 "line": 8.5,
-"odds": -120.0,
-"book": "FanDuel",
+"odds": -125.0,
+"book": "",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.103
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -121.0,
-"posted": "8:05 AM"
-}
-],
-"line": 20.5,
-"odds": -115.0,
-"book": "FanDuel",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.478,
-"push": 0.0,
-"ev": -0.107
+"ev": -0.119
 }
 },
 {
@@ -936,8 +1026,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -951,7 +1041,7 @@
 ],
 "line": 13.5,
 "odds": 100.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 15.7,
 "min": 31.0,

@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 5:05 PM ET",
+"updated": "Thu Dec 31, 5:25 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -969,14 +969,14 @@
 }
 ],
 "line": 13.5,
-"odds": -139.0,
-"book": "Caesars",
+"odds": -140.0,
+"book": "theScore Bet",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.553,
 "push": 0.0,
-"ev": -0.048
+"ev": -0.051
 }
 }
 ],

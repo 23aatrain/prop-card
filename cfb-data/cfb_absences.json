@@ -749,15 +749,6 @@
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-26; no word on the bowl"
     },
     {
-      "team": "USC",
-      "player": "Jadyn Walker",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-26T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-26; no word on the bowl"
-    },
-    {
       "team": "Wisconsin",
       "player": "Matthew Traynor",
       "pos": "S",
@@ -1190,15 +1181,6 @@
       "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
     },
     {
-      "team": "USC",
-      "player": "Luke Wafle",
-      "pos": "EDGE",
-      "reason": "reversed transfer plan; bowl status unclear",
-      "source": "https://www.thebiglead.com/luke-wafle-rejoin-usc-football-bowl-game-ole-miss/",
-      "first_seen": "2026-12-28T21:39:00Z",
-      "note": "portal plan reported Dec 28; ESPN Dec 30 00:38 ET: returning for 2027, unclear if he joins for the bowl; The Big Lead Dec 30 (citing On3): will rejoin the team in Las Vegas before the bowl; KOOGA Dec 30: doubtful; SuperTalk Dec 30: bowl status not announced"
-    },
-    {
       "team": "Missouri",
       "player": "Jamal Roberts",
       "pos": "RB",
@@ -1207,15 +1189,6 @@
       "first_seen": "2026-11-28T12:00:00Z",
       "out_since": "2026-11-28",
       "note": "starting RB; SBR tracker: questionable, exited finale vs Oklahoma; El-Balad Dec 30: expected to suit up, recheck on game day"
-    },
-    {
-      "team": "USC",
-      "player": "Rock Hill",
-      "pos": "CB",
-      "reason": "injury reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-30T13:14:00Z",
-      "note": "Covers tracker (updated Dec 30 8:14 AM ET) lists him injured/out; injury date not found; not a stats regular"
     },
     {
       "team": "Ole Miss",
@@ -5593,6 +5566,22 @@
       "source": "https://sports.yahoo.com/college-football/articles/old-el-paso-sun-bowl-162526849.html",
       "first_seen": "2026-12-31T16:25:00Z",
       "note": "DB, not a regular; El Paso Times (via Yahoo) Dec 31 lists him out, entered the portal; no earlier dated report found"
+    },
+    {
+      "team": "USC",
+      "player": "Jadyn Walker",
+      "reason": "transfer portal",
+      "source": "https://collegefootballnetwork.com/las-vegas-bowl-opt-outs-and-injury-report-top-players-not-participating/",
+      "first_seen": "2026-12-26T12:00:00Z",
+      "note": "LB; CFN Las Vegas Bowl opt-out/injury report (Dec 31 12:20 PM ET) lists him out (transfer portal); Kickoff Status agrees; portal entry Dec 26"
+    },
+    {
+      "team": "USC",
+      "player": "Rock Hill",
+      "reason": "injury",
+      "source": "https://collegefootballnetwork.com/las-vegas-bowl-opt-outs-and-injury-report-top-players-not-participating/",
+      "first_seen": "2026-12-30T13:14:00Z",
+      "note": "CB; CFN (Dec 31 12:20 PM ET): out for the season, surgery slated Dec 21; not a stats regular"
     }
   ]
 }

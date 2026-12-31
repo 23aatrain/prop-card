@@ -16,7 +16,7 @@
    "total_grade": "B",
    "proj_away": 19.4,
    "proj_home": 28.8,
-   "weather": "31F, wind 1 mph",
+   "weather": "31F, wind 2 mph",
    "home_field": 1.5,
    "home_qb": "Joe Burrow",
    "away_qb": "Jacoby Brissett"
@@ -97,7 +97,7 @@
    "model_home": -3.7,
    "tue_home": -5.5,
    "model_total": 47.9,
-   "tue_total": 50.5,
+   "tue_total": 49.5,
    "total_grade": "C",
    "proj_away": 22.1,
    "proj_home": 25.8,

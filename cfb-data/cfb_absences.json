@@ -1594,6 +1594,15 @@
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-31T13:51:00Z",
       "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Donovan Woolen",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists him under transfer portal, no date or source; no dated report found yet; first_seen is only when we first saw it, news may be older; bowl status unknown"
     }
   ],
   "absences": [

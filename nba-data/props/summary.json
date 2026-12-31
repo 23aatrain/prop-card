@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 11:58 PM ET",
+"updated": "Thu Dec 31, 12:28 AM ET",
 "record": {
 "w": 14,
 "l": 19,
@@ -110,10 +110,10 @@
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1415,
-"l": 1384,
+"w": 1416,
+"l": 1387,
 "p": 85,
-"units": 138.4
+"units": 136.3
 },
 {
 "name": "The Propfessor",
@@ -124,24 +124,24 @@
 },
 {
 "name": "Kyle Murray",
-"w": 1499,
-"l": 1403,
+"w": 1502,
+"l": 1405,
 "p": 63,
-"units": 110.2
-},
-{
-"name": "Jim Turvey",
-"w": 649,
-"l": 602,
-"p": 28,
-"units": 89.2
+"units": 111.0
 },
 {
 "name": "Topper",
-"w": 1586,
+"w": 1589,
 "l": 1495,
 "p": 74,
-"units": 88.3
+"units": 90.9
+},
+{
+"name": "Jim Turvey",
+"w": 650,
+"l": 603,
+"p": 29,
+"units": 88.7
 },
 {
 "name": "Cam Is Money",
@@ -194,10 +194,10 @@
 },
 {
 "name": "Prop Bomb \ud83c\udfdd",
-"w": 213,
-"l": 148,
+"w": 214,
+"l": 150,
 "p": 3,
-"units": 31.6
+"units": 30.5
 },
 {
 "name": "PvB Bets",
@@ -242,18 +242,18 @@
 "units": 12.5
 },
 {
+"name": "Brian Condon",
+"w": 369,
+"l": 312,
+"p": 14,
+"units": 9.1
+},
+{
 "name": "Sandy Plashkes",
 "w": 344,
 "l": 294,
 "p": 30,
 "units": 7.9
-},
-{
-"name": "Brian Condon",
-"w": 367,
-"l": 312,
-"p": 14,
-"units": 7.3
 },
 {
 "name": "The Degenerate",
@@ -270,18 +270,18 @@
 "units": 3.7
 },
 {
-"name": "RoyalsProps",
-"w": 481,
-"l": 430,
-"p": 14,
-"units": 3.0
+"name": "Buckets Podcast",
+"w": 453,
+"l": 457,
+"p": 27,
+"units": 2.3
 },
 {
-"name": "Buckets Podcast",
-"w": 449,
-"l": 454,
-"p": 27,
-"units": 2.1
+"name": "RoyalsProps",
+"w": 482,
+"l": 432,
+"p": 14,
+"units": 1.8
 },
 {
 "name": "MoneyLineWixted",

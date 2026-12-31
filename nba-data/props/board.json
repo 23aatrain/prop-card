@@ -1,1224 +1,158 @@
 {
-"updated": "Wed Dec 30, 11:58 PM ET",
-"date": "2026-12-30",
+"updated": "Thu Dec 31, 12:28 AM ET",
+"date": "2026-12-31",
 "games": [
 {
-"game": "New Orleans Pelicans @ Detroit Pistons",
-"away": "New Orleans Pelicans",
-"home": "Detroit Pistons",
-"start": "2026-12-31T00:00:00.000Z",
-"tip_et": "Wed Dec 30, 7:00 PM ET",
-"started": true,
+"game": "San Antonio Spurs @ Charlotte Hornets",
+"away": "San Antonio Spurs",
+"home": "Charlotte Hornets",
+"start": "2026-12-31T18:00:00.000Z",
+"tip_et": "Thu Dec 31, 1:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Milwaukee Bucks @ Atlanta Hawks",
+"away": "Milwaukee Bucks",
+"home": "Atlanta Hawks",
+"start": "2026-12-31T20:00:00.000Z",
+"tip_et": "Thu Dec 31, 3:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Orlando Magic @ Indiana Pacers",
+"away": "Orlando Magic",
+"home": "Indiana Pacers",
+"start": "2026-12-31T20:00:00.000Z",
+"tip_et": "Thu Dec 31, 3:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "LA Clippers @ Cleveland Cavaliers",
+"away": "LA Clippers",
+"home": "Cleveland Cavaliers",
+"start": "2026-12-31T20:00:00.000Z",
+"tip_et": "Thu Dec 31, 3:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Derik Queen",
-"team": "New Orleans Pelicans",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "RoyalsProps",
-"src": "Action Network",
-"rec": "481-430-14",
-"units": 3.0,
-"line": 8.5,
-"odds": -115.0,
-"posted": "10:19 AM"
-}
-],
-"line": 8.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 9.6,
-"min": 20.9,
-"p": 0.534,
-"push": 0.0,
-"ev": -0.002
-}
-},
-{
-"player": "Zion Williamson",
-"team": "New Orleans Pelicans",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 21.5,
-"odds": -110.0,
-"posted": "11:59 PM"
-},
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 21.5,
-"odds": -105.0,
-"posted": "9:55 AM"
-}
-],
-"line": 21.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 21.1,
-"min": 33.4,
-"p": 0.442,
-"push": 0.0,
-"ev": -0.137
-}
-},
-{
-"player": "Isaiah Joe",
-"team": "Detroit Pistons",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 15.5,
-"odds": -117.0,
-"posted": "9:55 AM"
-}
-],
-"line": 15.5,
-"odds": -117.0,
-"book": "",
-"model": {
-"proj": 14.8,
-"min": 28.2,
-"p": 0.423,
-"push": 0.0,
-"ev": -0.215
-}
-},
-{
-"player": "Paul Reed",
-"team": "Detroit Pistons",
-"stat": "PRA",
-"side": "Under",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 24.5,
-"odds": -107.0,
-"posted": "2:16 AM"
-}
-],
-"line": 24.5,
-"odds": -107.0,
-"book": "",
-"model": {
-"proj": 18.4,
-"min": 22.1,
-"p": 0.781,
-"push": 0.0,
-"ev": 0.512
-}
-}
-],
-"other_picks": 1
-},
-{
-"game": "Washington Wizards @ Toronto Raptors",
-"away": "Washington Wizards",
-"home": "Toronto Raptors",
-"start": "2026-12-31T00:30:00.000Z",
-"tip_et": "Wed Dec 30, 7:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "AJ Dybantsa",
-"team": "Washington Wizards",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 1.5,
-"odds": -198.0,
-"posted": "9:55 AM"
-}
-],
-"line": 1.5,
-"odds": -150.0,
-"book": "theScore Bet",
-"model": {
-"proj": 1.0,
-"min": 33.4,
-"p": 0.748,
-"push": 0.0,
-"ev": 0.246
-},
-"logged": "Dec 30 12:56 PM",
-"src": "Action Network"
-},
-{
-"player": "RJ Barrett",
-"team": "Toronto Raptors",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 5.5,
-"odds": -160.0,
-"posted": "6:22 PM"
-}
-],
-"line": 4.5,
-"odds": 110.0,
-"book": "theScore Bet",
-"model": {
-"proj": 4.4,
-"min": 33.7,
-"p": 0.581,
-"push": 0.0,
-"ev": 0.221
-},
-"logged": "Dec 30 6:32 PM",
-"src": "Action Network"
-},
-{
-"player": "Kyshawn George",
-"team": "Washington Wizards",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "649-602-28",
-"units": 89.2,
-"line": 4.5,
-"odds": 102.0,
-"posted": "8:09 AM"
-}
-],
-"line": 4.5,
-"odds": 102.0,
-"book": "",
-"model": {
-"proj": 4.6,
-"min": 33.1,
-"p": 0.474,
-"push": 0.0,
-"ev": -0.042
-}
-},
-{
-"player": "Jakob Poeltl",
-"team": "Toronto Raptors",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 7.5,
-"odds": -125.0,
-"posted": "8:28 AM"
-}
-],
-"line": 7.5,
-"odds": -125.0,
-"book": "",
-"model": {
-"proj": 7.3,
-"min": 25.0,
-"p": 0.424,
-"push": 0.0,
-"ev": -0.236
-}
-},
-{
-"player": "Alex Sarr",
-"team": "Washington Wizards",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 12.5,
-"odds": -117.0,
-"posted": "12:00 AM"
-},
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 12.5,
-"odds": -120.0,
-"posted": "9:55 AM"
-}
-],
-"line": 12.5,
-"odds": -120.0,
-"book": "",
-"model": {
-"proj": 11.6,
-"min": 29.1,
-"p": 0.403,
-"push": 0.0,
-"ev": -0.261
-}
-},
-{
-"player": "Collin Murray-Boyles",
-"team": "Toronto Raptors",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 22.5,
-"odds": -105.0,
-"posted": "9:55 AM"
-},
-{
-"name": "Prop Bet Guy",
-"src": "SportsLine",
-"rec": "527-481-0",
-"units": -23.1,
-"line": 22.5,
-"odds": -114.0,
-"posted": "10:31 AM"
-}
-],
-"line": 22.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 19.7,
-"min": 26.9,
-"p": 0.342,
-"push": 0.0,
-"ev": -0.331
-}
-},
-{
-"player": "Bub Carrington",
-"team": "Washington Wizards",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 1.5,
-"odds": -113.0,
-"posted": "6:09 PM"
-}
-],
-"line": 1.5,
-"odds": -113.0,
-"book": "",
-"model": {
-"proj": 1.4,
-"min": 16.4,
-"p": 0.354,
-"push": 0.0,
-"ev": -0.333
-}
-},
-{
-"player": "Alijah Martin",
-"team": "Toronto Raptors",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 7.5,
-"odds": -115.0,
-"posted": "7:09 PM"
-}
-],
-"line": 7.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 6.1,
-"min": 17.4,
-"p": 0.347,
-"push": 0.0,
-"ev": -0.351
-}
-},
-{
-"player": "Alex Sarr",
-"team": "Washington Wizards",
-"stat": "PRA",
-"side": "Over",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Eric Cohen",
-"src": "SportsLine",
-"rec": "15-11-0",
-"units": 2.0,
-"line": 22.5,
-"odds": -112.0,
-"posted": "12:47 AM"
-}
-],
-"line": 22.5,
-"odds": -112.0,
-"book": "",
-"model": {
-"proj": 19.4,
-"min": 29.1,
-"p": 0.33,
-"push": 0.0,
-"ev": -0.375
-}
-}
-],
-"other_picks": 6
-},
-{
-"game": "Boston Celtics @ Chicago Bulls",
-"away": "Boston Celtics",
-"home": "Chicago Bulls",
-"start": "2026-12-31T01:00:00.000Z",
-"tip_et": "Wed Dec 30, 8:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Jordan Walsh",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "649-602-28",
-"units": 89.2,
-"line": 5.5,
-"odds": 110.0,
-"posted": "8:14 AM"
-}
-],
-"line": 5.5,
-"odds": -110.0,
-"book": "Fanatics",
-"model": {
-"proj": 7.2,
-"min": 17.4,
-"p": 0.599,
-"push": 0.0,
-"ev": 0.143
-},
-"logged": "Dec 30 8:21 AM",
-"src": "Action Network"
-},
-{
-"player": "Jayson Tatum",
-"team": "Boston Celtics",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 2,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 7.5,
-"odds": -103.0,
-"posted": "2:17 AM"
-},
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 7.5,
-"odds": -114.0,
-"posted": "9:57 AM"
-}
-],
-"line": 7.5,
-"odds": -103.0,
-"book": "Caesars",
-"model": {
-"proj": 7.3,
-"min": 34.7,
-"p": 0.579,
-"push": 0.0,
-"ev": 0.142
-},
-"logged": "Dec 30 2:23 AM",
-"src": "Action Network"
-},
-{
-"player": "Neemias Queta",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "213-148-3",
-"units": 31.6,
-"line": 12.5,
-"odds": -122.0,
-"posted": "6:10 PM"
-}
-],
-"line": 12.5,
-"odds": -122.0,
-"book": "",
-"model": {
-"proj": 12.3,
-"min": 25.1,
-"p": 0.555,
-"push": 0.0,
-"ev": 0.01
-}
-},
-{
-"player": "Jayson Tatum",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "367-312-14",
-"units": 7.3,
-"line": 26.5,
-"odds": -106.0,
-"posted": "5:32 PM"
-}
-],
-"line": 26.5,
-"odds": -106.0,
-"book": "",
-"model": {
-"proj": 27.0,
-"min": 34.7,
-"p": 0.519,
-"push": 0.0,
-"ev": 0.009
-}
-},
-{
-"player": "Mitchell Robinson",
-"team": "Boston Celtics",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "RoyalsProps",
-"src": "Action Network",
-"rec": "481-430-14",
-"units": 3.0,
-"line": 12.5,
-"odds": -105.0,
-"posted": "9:27 AM"
-}
-],
-"line": 12.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 12.7,
-"min": 20.3,
-"p": 0.477,
-"push": 0.0,
-"ev": -0.068
-}
-},
-{
-"player": "Payton Pritchard",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Larry Hartstein",
-"src": "SportsLine",
-"rec": "286-243-0",
-"units": -3.4,
-"line": 14.5,
-"odds": -135.0,
-"posted": "1:41 PM"
-}
-],
-"line": 14.5,
-"odds": -135.0,
-"book": "",
-"model": {
-"proj": 14.6,
-"min": 29.8,
-"p": 0.463,
-"push": 0.0,
-"ev": -0.194
-}
-}
-],
-"other_picks": 9
-},
-{
-"game": "Philadelphia 76ers @ Phoenix Suns",
-"away": "Philadelphia 76ers",
-"home": "Phoenix Suns",
-"start": "2026-12-31T02:00:00.000Z",
-"tip_et": "Wed Dec 30, 9:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "VJ Edgecombe",
-"team": "Philadelphia 76ers",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 1.5,
-"odds": -107.0,
-"posted": "3:24 PM"
-}
-],
-"line": 1.5,
-"odds": 105.0,
-"book": "BetMGM",
-"model": {
-"proj": 1.5,
-"min": 33.2,
-"p": 0.554,
-"push": 0.0,
-"ev": 0.135
-},
-"logged": "Dec 30 3:59 PM",
-"src": "Action Network"
-},
-{
-"player": "Ryan Dunn",
-"team": "Phoenix Suns",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 4.5,
-"odds": -115.0,
-"posted": "8:58 PM"
-}
-],
-"line": 4.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 5.3,
-"min": 21.8,
-"p": 0.563,
-"push": 0.0,
-"ev": 0.052
-}
-},
-{
-"player": "Jaylen Brown",
-"team": "Philadelphia 76ers",
+"player": "James Harden",
+"team": "Cleveland Cavaliers",
 "stat": "Assists",
 "side": "Over",
 "n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "649-602-28",
-"units": 89.2,
-"line": 2.5,
-"odds": -188.0,
-"posted": "8:00 AM"
-}
-],
-"line": 2.5,
-"odds": -188.0,
-"book": "",
-"model": {
-"proj": 2.9,
-"min": 29.8,
-"p": 0.528,
-"push": 0.0,
-"ev": -0.191
-}
-},
-{
-"player": "Dominick Barlow",
-"team": "Philadelphia 76ers",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 4.5,
-"odds": -120.0,
-"posted": "8:58 PM"
-}
-],
-"line": 4.5,
-"odds": -120.0,
-"book": "",
-"model": {
-"proj": 4.4,
-"min": 22.4,
-"p": 0.43,
-"push": 0.0,
-"ev": -0.212
-}
-}
-],
-"other_picks": 4
-},
-{
-"game": "New York Knicks @ Utah Jazz",
-"away": "New York Knicks",
-"home": "Utah Jazz",
-"start": "2026-12-31T02:00:00.000Z",
-"tip_et": "Wed Dec 30, 9:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Landry Shamet",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "RoyalsProps",
-"src": "Action Network",
-"rec": "481-430-14",
-"units": 3.0,
-"line": 8.5,
-"odds": -126.0,
-"posted": "9:28 AM"
-},
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 9.5,
-"odds": -110.0,
-"posted": "9:55 AM"
-}
-],
-"line": 9.5,
-"odds": -105.0,
-"book": "Fanatics",
-"model": {
-"proj": 12.1,
-"min": 28.9,
-"p": 0.627,
-"push": 0.0,
-"ev": 0.224
-},
-"logged": "Dec 30 9:32 AM",
-"src": "Action Network"
-},
-{
-"player": "Keyonte George",
-"team": "Utah Jazz",
-"stat": "Pts+Ast",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 28.5,
-"odds": -115.0,
-"posted": "8:59 PM"
-}
-],
-"line": 28.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 27.4,
-"min": 34.9,
-"p": 0.583,
-"push": 0.0,
-"ev": 0.089
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Mike Barner",
-"src": "SportsLine",
-"rec": "694-596-0",
-"units": -21.9,
-"line": 12.5,
-"odds": -112.0,
-"posted": "8:35 AM"
-}
-],
-"line": 12.5,
-"odds": -112.0,
-"book": "",
-"model": {
-"proj": 13.3,
-"min": 34.3,
-"p": 0.529,
-"push": 0.0,
-"ev": 0.002
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
 "name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1415-1384-85",
-"units": 138.4,
-"line": 20.5,
-"odds": -111.0,
-"posted": "11:59 PM"
-},
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 20.5,
-"odds": -115.0,
-"posted": "9:55 AM"
+"rec": "1416-1387-85",
+"units": 136.3,
+"line": 6.5,
+"odds": -151.0,
+"posted": "11:53 PM"
 }
 ],
-"line": 20.5,
-"odds": -115.0,
-"book": "",
+"line": 7.5,
+"odds": 118.0,
+"book": "FanDuel",
 "model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.522,
+"proj": 7.1,
+"min": 34.5,
+"p": 0.382,
 "push": 0.0,
-"ev": -0.024
-}
-},
-{
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -121.0,
-"posted": "8:05 AM"
-}
-],
-"line": 21.5,
-"odds": -121.0,
-"book": "",
-"model": {
-"proj": 21.8,
-"min": 34.3,
-"p": 0.526,
-"push": 0.0,
-"ev": -0.039
-}
-},
-{
-"player": "Josh Hart",
-"team": "New York Knicks",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "367-312-14",
-"units": 7.3,
-"line": 8.5,
-"odds": -125.0,
-"posted": "5:33 PM"
-}
-],
-"line": 8.5,
-"odds": -125.0,
-"book": "",
-"model": {
-"proj": 8.9,
-"min": 33.9,
-"p": 0.489,
-"push": 0.0,
-"ev": -0.119
-}
-},
-{
-"player": "Ace Bailey",
-"team": "Utah Jazz",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 13.5,
-"odds": 100.0,
-"posted": "3:24 PM"
-}
-],
-"line": 13.5,
-"odds": 100.0,
-"book": "",
-"model": {
-"proj": 15.7,
-"min": 31.0,
-"p": 0.415,
-"push": 0.0,
-"ev": -0.171
+"ev": -0.167
 }
 }
 ],
 "other_picks": 0
 },
 {
-"game": "Houston Rockets @ Golden State Warriors",
-"away": "Houston Rockets",
-"home": "Golden State Warriors",
-"start": "2026-12-31T03:00:00.000Z",
-"tip_et": "Wed Dec 30, 10:00 PM ET",
-"started": true,
+"game": "Denver Nuggets @ Minnesota Timberwolves",
+"away": "Denver Nuggets",
+"home": "Minnesota Timberwolves",
+"start": "2026-12-31T21:00:00.000Z",
+"tip_et": "Thu Dec 31, 4:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 1
+},
+{
+"game": "Brooklyn Nets @ Sacramento Kings",
+"away": "Brooklyn Nets",
+"home": "Sacramento Kings",
+"start": "2026-12-31T23:00:00.000Z",
+"tip_et": "Thu Dec 31, 6:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Miami Heat @ Oklahoma City Thunder",
+"away": "Miami Heat",
+"home": "Oklahoma City Thunder",
+"start": "2027-01-01T01:00:00.000Z",
+"tip_et": "Thu Dec 31, 8:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Marcus Smart",
-"team": "Houston Rockets",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 3.5,
-"odds": 125.0,
-"posted": "2:19 AM"
-}
-],
-"line": 3.5,
-"odds": 115.0,
-"book": "Fanatics",
-"model": {
-"proj": 3.1,
-"min": 21.8,
-"p": 0.633,
-"push": 0.0,
-"ev": 0.361
-},
-"logged": "Dec 30 2:33 AM",
-"src": "Action Network"
-},
-{
-"player": "Amen Thompson",
-"team": "Houston Rockets",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 6.5,
-"odds": 113.0,
-"posted": "3:24 PM"
-}
-],
-"line": 7.5,
-"odds": -110.0,
-"book": "Caesars",
-"model": {
-"proj": 7.1,
-"min": 32.4,
-"p": 0.606,
-"push": 0.0,
-"ev": 0.157
-},
-"logged": "Dec 30 4:40 PM",
-"src": "Action Network"
-},
-{
-"player": "Brandin Podziemski",
-"team": "Golden State Warriors",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
-"line": 4.5,
-"odds": -106.0,
-"posted": "2:19 AM"
-}
-],
-"line": 4.5,
-"odds": -105.0,
-"book": "theScore Bet",
-"model": {
-"proj": 4.2,
-"min": 33.3,
-"p": 0.592,
-"push": 0.0,
-"ev": 0.156
-},
-"logged": "Dec 30 2:23 AM",
-"src": "Action Network"
-},
-{
-"player": "Brandon Williams",
-"team": "Golden State Warriors",
-"stat": "Points",
+"player": "Alex Caruso",
+"team": "Oklahoma City Thunder",
+"stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
-"name": "Kyle Murray",
+"name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1499-1403-63",
-"units": 110.2,
+"rec": "1416-1387-85",
+"units": 136.3,
 "line": 12.5,
-"odds": 100.0,
-"posted": "2:18 AM"
+"odds": -120.0,
+"posted": "11:53 PM"
 }
 ],
-"line": 12.5,
-"odds": 100.0,
-"book": "",
+"line": 13.5,
+"odds": -120.0,
+"book": "FanDuel",
 "model": {
-"proj": 13.4,
-"min": 18.5,
-"p": 0.509,
+"proj": 12.8,
+"min": 23.4,
+"p": 0.42,
 "push": 0.0,
-"ev": 0.019
+"ev": -0.229
 }
+}
+],
+"other_picks": 0
 },
 {
-"player": "Alperen Sengun",
-"team": "Houston Rockets",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 21.5,
-"odds": -120.0,
-"posted": "9:57 AM"
-}
-],
-"line": 21.5,
-"odds": -120.0,
-"book": "",
-"model": {
-"proj": 24.6,
-"min": 34.9,
-"p": 0.4,
-"push": 0.0,
-"ev": -0.267
-}
+"game": "Los Angeles Lakers @ New Orleans Pelicans",
+"away": "Los Angeles Lakers",
+"home": "New Orleans Pelicans",
+"start": "2027-01-01T01:00:00.000Z",
+"tip_et": "Thu Dec 31, 8:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 },
 {
-"player": "Jabari Smith Jr.",
-"team": "Houston Rockets",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "367-312-14",
-"units": 7.3,
-"line": 14.5,
-"odds": -164.0,
-"posted": "5:40 PM"
-}
-],
-"line": 14.5,
-"odds": -164.0,
-"book": "",
-"model": {
-"proj": 12.9,
-"min": 27.4,
-"p": 0.369,
-"push": 0.0,
-"ev": -0.405
-}
-}
-],
-"other_picks": 2
+"game": "New York Knicks @ Phoenix Suns",
+"away": "New York Knicks",
+"home": "Phoenix Suns",
+"start": "2027-01-01T02:00:00.000Z",
+"tip_et": "Thu Dec 31, 9:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
 }
 ]
 }

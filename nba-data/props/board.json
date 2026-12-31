@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 6:52 PM ET",
+"updated": "Wed Dec 30, 7:03 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Detroit Pistons",
 "start": "2026-12-31T00:00:00.000Z",
 "tip_et": "Wed Dec 30, 7:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Derik Queen",
@@ -16,8 +16,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "RoyalsProps",
@@ -29,75 +29,15 @@
 "posted": "10:19 AM"
 }
 ],
-"line": 9.5,
-"odds": -104.0,
-"book": "FanDuel",
+"line": 8.5,
+"odds": -115.0,
+"book": "",
 "model": {
 "proj": 9.6,
 "min": 20.9,
-"p": 0.461,
+"p": 0.534,
 "push": 0.0,
-"ev": -0.095
-}
-},
-{
-"player": "Saddiq Bey",
-"team": "New Orleans Pelicans",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1586-1495-74",
-"units": 88.3,
-"line": 1.5,
-"odds": -115.0,
-"posted": "8:05 AM"
-}
-],
-"line": 1.5,
-"odds": -125.0,
-"book": "Fanatics",
-"model": {
-"proj": 1.8,
-"min": 26.6,
-"p": 0.459,
-"push": 0.0,
-"ev": -0.174
-}
-},
-{
-"player": "Isaiah Joe",
-"team": "Detroit Pistons",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Buckets Podcast",
-"src": "Action Network",
-"rec": "449-454-27",
-"units": 2.1,
-"line": 15.5,
-"odds": -117.0,
-"posted": "9:55 AM"
-}
-],
-"line": 15.5,
-"odds": -110.0,
-"book": "BetMGM",
-"model": {
-"proj": 14.8,
-"min": 28.2,
-"p": 0.423,
-"push": 0.0,
-"ev": -0.192
+"ev": -0.002
 }
 },
 {
@@ -106,8 +46,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -128,15 +68,75 @@
 "posted": "9:55 AM"
 }
 ],
-"line": 22.5,
+"line": 21.5,
 "odds": -105.0,
-"book": "BetMGM",
+"book": "",
 "model": {
 "proj": 21.1,
 "min": 33.4,
-"p": 0.398,
+"p": 0.442,
 "push": 0.0,
-"ev": -0.224
+"ev": -0.137
+}
+},
+{
+"player": "Saddiq Bey",
+"team": "New Orleans Pelicans",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1586-1495-74",
+"units": 88.3,
+"line": 1.5,
+"odds": -115.0,
+"posted": "8:05 AM"
+}
+],
+"line": 1.5,
+"odds": -115.0,
+"book": "",
+"model": {
+"proj": 1.8,
+"min": 26.6,
+"p": 0.459,
+"push": 0.0,
+"ev": -0.143
+}
+},
+{
+"player": "Isaiah Joe",
+"team": "Detroit Pistons",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Buckets Podcast",
+"src": "Action Network",
+"rec": "449-454-27",
+"units": 2.1,
+"line": 15.5,
+"odds": -117.0,
+"posted": "9:55 AM"
+}
+],
+"line": 15.5,
+"odds": -117.0,
+"book": "",
+"model": {
+"proj": 14.8,
+"min": 28.2,
+"p": 0.423,
+"push": 0.0,
+"ev": -0.215
 }
 },
 {
@@ -443,7 +443,7 @@
 }
 }
 ],
-"other_picks": 3
+"other_picks": 4
 },
 {
 "game": "Boston Celtics @ Chicago Bulls",
@@ -547,7 +547,7 @@
 ],
 "line": 27.5,
 "odds": -115.0,
-"book": "FanDuel",
+"book": "BetMGM",
 "model": {
 "proj": 27.0,
 "min": 34.7,
@@ -606,14 +606,14 @@
 }
 ],
 "line": 12.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": 100.0,
+"book": "BetMGM",
 "model": {
 "proj": 12.7,
 "min": 20.3,
 "p": 0.477,
 "push": 0.0,
-"ev": -0.108
+"ev": -0.045
 }
 },
 {
@@ -800,14 +800,14 @@
 }
 ],
 "line": 20.5,
-"odds": -110.0,
+"odds": -105.0,
 "book": "theScore Bet",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.522,
 "push": 0.0,
-"ev": -0.003
+"ev": 0.019
 }
 },
 {
@@ -860,14 +860,14 @@
 }
 ],
 "line": 8.5,
-"odds": -113.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 33.9,
 "p": 0.489,
 "push": 0.0,
-"ev": -0.078
+"ev": -0.096
 }
 },
 {
@@ -890,14 +890,14 @@
 }
 ],
 "line": 20.5,
-"odds": -113.0,
+"odds": -115.0,
 "book": "FanDuel",
 "model": {
 "proj": 21.8,
 "min": 34.3,
 "p": 0.478,
 "push": 0.0,
-"ev": -0.099
+"ev": -0.107
 }
 },
 {

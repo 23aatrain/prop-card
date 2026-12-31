@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 9:15 PM ET",
+"updated": "Wed Dec 30, 9:26 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -1207,14 +1207,14 @@
 }
 ],
 "line": 22.5,
-"odds": -105.0,
+"odds": -110.0,
 "book": "theScore Bet",
 "model": {
 "proj": 24.6,
 "min": 34.9,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.13
+"ev": -0.149
 }
 },
 {

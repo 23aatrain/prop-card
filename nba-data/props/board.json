@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 2:32 PM ET",
+"updated": "Thu Dec 31, 2:42 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -250,14 +250,74 @@
 }
 ],
 "line": 18.5,
-"odds": -112.0,
+"odds": -114.0,
 "book": "FanDuel",
 "model": {
 "proj": 17.8,
 "min": 30.2,
 "p": 0.429,
 "push": 0.0,
-"ev": -0.187
+"ev": -0.194
+}
+},
+{
+"player": "Kel'el Ware",
+"team": "Milwaukee Bucks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Larry Hartstein",
+"src": "SportsLine",
+"rec": "286-243-0",
+"units": -3.4,
+"line": 10.5,
+"odds": -118.0,
+"posted": "9:32 AM"
+}
+],
+"line": 10.5,
+"odds": -115.0,
+"book": "FanDuel",
+"model": {
+"proj": 10.2,
+"min": 30.7,
+"p": 0.418,
+"push": 0.0,
+"ev": -0.218
+}
+},
+{
+"player": "Nate Ament",
+"team": "Milwaukee Bucks",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Adam Thompson",
+"src": "SportsLine",
+"rec": "57-54-0",
+"units": -5.7,
+"line": 14.5,
+"odds": -106.0,
+"posted": "11:48 AM"
+}
+],
+"line": 13.5,
+"odds": -124.0,
+"book": "Caesars",
+"model": {
+"proj": 11.2,
+"min": 21.6,
+"p": 0.332,
+"push": 0.0,
+"ev": -0.4
 }
 },
 {
@@ -352,6 +412,36 @@
 "started": false,
 "props": [
 {
+"player": "Keaton Wagler",
+"team": "LA Clippers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Zack Cimini",
+"src": "SportsLine",
+"rec": "147-149-0",
+"units": -18.8,
+"line": 11.5,
+"odds": -118.0,
+"posted": "2:32 PM"
+}
+],
+"line": 11.5,
+"odds": -120.0,
+"book": "Fanatics",
+"model": {
+"proj": 12.9,
+"min": 23.2,
+"p": 0.545,
+"push": 0.0,
+"ev": -0.001
+}
+},
+{
 "player": "James Harden",
 "team": "Cleveland Cavaliers",
 "stat": "Assists",
@@ -388,15 +478,45 @@
 "posted": "10:24 AM"
 }
 ],
-"line": 7.5,
-"odds": 118.0,
-"book": "FanDuel",
+"line": 6.5,
+"odds": -150.0,
+"book": "BetMGM",
 "model": {
 "proj": 7.1,
 "min": 34.5,
-"p": 0.383,
+"p": 0.525,
 "push": 0.0,
-"ev": -0.166
+"ev": -0.125
+}
+},
+{
+"player": "Jarrett Allen",
+"team": "Cleveland Cavaliers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Zack Cimini",
+"src": "SportsLine",
+"rec": "147-149-0",
+"units": -18.8,
+"line": 12.5,
+"odds": -120.0,
+"posted": "2:06 PM"
+}
+],
+"line": 12.5,
+"odds": -125.0,
+"book": "BetMGM",
+"model": {
+"proj": 12.9,
+"min": 28.0,
+"p": 0.481,
+"push": 0.0,
+"ev": -0.134
 }
 }
 ],
@@ -410,6 +530,36 @@
 "tip_et": "Thu Dec 31, 4:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Rudy Gobert",
+"team": "Minnesota Timberwolves",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 11.5,
+"odds": -122.0,
+"posted": "11:32 AM"
+}
+],
+"line": 11.5,
+"odds": -135.0,
+"book": "Fanatics",
+"model": {
+"proj": 11.7,
+"min": 33.4,
+"p": 0.469,
+"push": 0.0,
+"ev": -0.183
+}
+},
 {
 "player": "Jaden McDaniels",
 "team": "Minnesota Timberwolves",
@@ -430,14 +580,14 @@
 }
 ],
 "line": 18.5,
-"odds": -125.0,
-"book": "FanDuel",
+"odds": -111.0,
+"book": "BetMGM",
 "model": {
 "proj": 17.5,
 "min": 33.9,
 "p": 0.41,
 "push": 0.0,
-"ev": -0.261
+"ev": -0.22
 }
 }
 ],
@@ -451,6 +601,68 @@
 "tip_et": "Thu Dec 31, 6:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Keegan Murray",
+"team": "Sacramento Kings",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1505-1405-63",
+"units": 114.2,
+"line": 3.5,
+"odds": 130.0,
+"posted": "2:30 PM"
+}
+],
+"line": 3.5,
+"odds": 128.0,
+"book": "FanDuel",
+"model": {
+"proj": 4.0,
+"min": 27.3,
+"p": 0.537,
+"push": 0.0,
+"ev": 0.224
+},
+"logged": "Dec 31 2:42 PM",
+"src": "Action Network"
+},
+{
+"player": "Darius Acuff Jr.",
+"team": "Sacramento Kings",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Mike Barner",
+"src": "SportsLine",
+"rec": "694-596-0",
+"units": -21.9,
+"line": 23.5,
+"odds": -106.0,
+"posted": "11:20 AM"
+}
+],
+"line": 23.5,
+"odds": -105.0,
+"book": "BetMGM",
+"model": {
+"proj": 23.5,
+"min": 35.1,
+"p": 0.457,
+"push": 0.0,
+"ev": -0.108
+}
+},
 {
 "player": "Domantas Sabonis",
 "team": "Sacramento Kings",
@@ -492,6 +704,38 @@
 "tip_et": "Thu Dec 31, 8:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 2.5,
+"odds": -132.0,
+"posted": "9:30 AM"
+}
+],
+"line": 2.5,
+"odds": -135.0,
+"book": "BetMGM",
+"model": {
+"proj": 3.3,
+"min": 31.3,
+"p": 0.672,
+"push": 0.0,
+"ev": 0.17
+},
+"logged": "Dec 31 2:42 PM",
+"src": "SportsLine"
+},
 {
 "player": "Aday Mara",
 "team": "Oklahoma City Thunder",

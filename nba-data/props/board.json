@@ -1,5 +1,5 @@
 {
-"updated": "Wed Dec 30, 9:56 PM ET",
+"updated": "Wed Dec 30, 10:26 PM ET",
 "date": "2026-12-30",
 "games": [
 {
@@ -1059,7 +1059,7 @@
 "home": "Golden State Warriors",
 "start": "2026-12-31T03:00:00.000Z",
 "tip_et": "Wed Dec 30, 10:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Marcus Smart",
@@ -1163,8 +1163,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -1176,15 +1176,15 @@
 "posted": "2:18 AM"
 }
 ],
-"line": 13.5,
-"odds": -105.0,
-"book": "Fanatics",
+"line": 12.5,
+"odds": 100.0,
+"book": "",
 "model": {
 "proj": 13.4,
 "min": 18.5,
-"p": 0.45,
+"p": 0.509,
 "push": 0.0,
-"ev": -0.121
+"ev": 0.019
 }
 },
 {
@@ -1193,8 +1193,8 @@
 "stat": "Points",
 "side": "Under",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -1206,15 +1206,15 @@
 "posted": "9:57 AM"
 }
 ],
-"line": 22.5,
-"odds": -110.0,
-"book": "BetMGM",
+"line": 21.5,
+"odds": -120.0,
+"book": "",
 "model": {
 "proj": 24.6,
 "min": 34.9,
-"p": 0.446,
+"p": 0.4,
 "push": 0.0,
-"ev": -0.149
+"ev": -0.267
 }
 },
 {
@@ -1223,8 +1223,8 @@
 "stat": "Points",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Brian Condon",
@@ -1236,15 +1236,15 @@
 "posted": "5:40 PM"
 }
 ],
-"line": 15.5,
-"odds": -125.0,
-"book": "theScore Bet",
+"line": 14.5,
+"odds": -164.0,
+"book": "",
 "model": {
 "proj": 12.9,
 "min": 27.4,
-"p": 0.318,
+"p": 0.369,
 "push": 0.0,
-"ev": -0.427
+"ev": -0.405
 }
 }
 ],

@@ -36,6 +36,15 @@
    "final": true,
    "status": "Final",
    "start": "2026-12-20T00:30:00.000Z"
+  },
+  {
+   "home": "Utah",
+   "away": "Miami",
+   "home_points": "35",
+   "away_points": "18",
+   "final": true,
+   "status": "Final",
+   "start": "2026-12-31T00:30Z"
   }
  ]
 }

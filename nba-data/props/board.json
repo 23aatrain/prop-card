@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 1:51 PM ET",
+"updated": "Thu Dec 31, 2:22 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -193,14 +193,14 @@
 }
 ],
 "line": 18.5,
-"odds": -120.0,
-"book": "Caesars",
+"odds": -118.0,
+"book": "FanDuel",
 "model": {
 "proj": 17.8,
 "min": 30.2,
 "p": 0.429,
 "push": 0.0,
-"ev": -0.213
+"ev": -0.207
 }
 },
 {
@@ -252,7 +252,38 @@
 "start": "2026-12-31T20:00:00.000Z",
 "tip_et": "Thu Dec 31, 3:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Anthony Black",
+"team": "Orlando Magic",
+"stat": "Assists",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Collin Whitchurch",
+"src": "Action Network",
+"rec": "439-367-13",
+"units": 24.7,
+"line": 4.5,
+"odds": 125.0,
+"posted": "2:15 PM"
+}
+],
+"line": 4.5,
+"odds": 115.0,
+"book": "Fanatics",
+"model": {
+"proj": 5.0,
+"min": 32.6,
+"p": 0.475,
+"push": 0.0,
+"ev": 0.02
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -300,15 +331,15 @@
 "posted": "10:24 AM"
 }
 ],
-"line": 6.5,
-"odds": -150.0,
-"book": "BetMGM",
+"line": 7.5,
+"odds": 116.0,
+"book": "FanDuel",
 "model": {
 "proj": 7.1,
 "min": 34.5,
-"p": 0.525,
+"p": 0.383,
 "push": 0.0,
-"ev": -0.125
+"ev": -0.173
 }
 }
 ],
@@ -463,14 +494,14 @@
 }
 ],
 "line": 13.5,
-"odds": -105.0,
-"book": "Fanatics",
+"odds": -114.0,
+"book": "FanDuel",
 "model": {
 "proj": 12.8,
 "min": 23.4,
 "p": 0.421,
 "push": 0.0,
-"ev": -0.178
+"ev": -0.21
 }
 }
 ],

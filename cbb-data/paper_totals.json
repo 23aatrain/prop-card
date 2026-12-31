@@ -13,7 +13,7 @@
 "p": 1,
 "units": 3.0
 },
-"open": 3,
+"open": 4,
 "clv_n": 46,
 "clv_avg": 1.09,
 "clv_beat": 30,
@@ -1150,7 +1150,31 @@
 "result": "",
 "result_close": "",
 "clv_pts": null
+},
+{
+"key": "2026-12-31|Eastern Kentucky|West Florida",
+"date": "2026-12-31",
+"start": "2026-12-31T22:00:00.000Z",
+"away": "Eastern Kentucky",
+"home": "West Florida",
+"neutral": false,
+"an_id": 303561,
+"side": "Over",
+"line": 148.5,
+"odds": -110,
+"book": "BetMGM",
+"open_total": 148.5,
+"model_total": 152.7,
+"edge": 4.2,
+"model": "v2",
+"alert_at": "2026-12-31T02:45:40.620970+00:00",
+"logged": "2026-12-31T03:35:47.973972+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2026-12-30T09:09:15.689761+00:00"
+"updated": "2026-12-31T03:35:47.973972+00:00"
 }

@@ -946,6 +946,78 @@
 "result": ""
 },
 {
+"key": "2026-12-31|North Florida|Abilene Christian",
+"rule": "v2",
+"day": "2026-12-30",
+"at": "2026-12-31T02:04:22.849820+00:00",
+"date": "2026-12-31",
+"start": "2026-12-31T21:00Z",
+"away": "North Florida",
+"home": "Abilene Christian",
+"neutral": false,
+"an_id": 298624,
+"an_side": "home",
+"side": "Abilene Christian",
+"line": -5.5,
+"odds": -110,
+"book": "Caesars",
+"open_line": -5.5,
+"consensus": -5.5,
+"model_line": -7.0,
+"edge": 1.47,
+"cur_line": -6.3,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-31|North Florida|Abilene Christian|v3",
+"rule": "v3",
+"day": "2026-12-30",
+"at": "2026-12-31T02:04:22.849820+00:00",
+"date": "2026-12-31",
+"start": "2026-12-31T21:00Z",
+"away": "North Florida",
+"home": "Abilene Christian",
+"neutral": false,
+"an_id": 298624,
+"an_side": "home",
+"side": "Abilene Christian",
+"line": -5.5,
+"odds": -110,
+"book": "Caesars",
+"open_line": -5.5,
+"consensus": -5.5,
+"model_line": -6.6,
+"edge": 1.14,
+"cur_line": -6.3,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2026-12-31|Northern Arizona|Weber State|v3",
+"rule": "v3",
+"day": "2026-12-30",
+"at": "2026-12-31T02:45:40.620970+00:00",
+"date": "2026-12-31",
+"start": "2026-12-31T21:00Z",
+"away": "Northern Arizona",
+"home": "Weber State",
+"neutral": false,
+"an_id": 298633,
+"an_side": "home",
+"side": "Weber State",
+"line": 3.5,
+"odds": 102,
+"book": "Novig",
+"open_line": 3.5,
+"consensus": 3.5,
+"model_line": 2.4,
+"edge": 1.1,
+"cur_line": 1.1,
+"agree": 1,
+"result": ""
+},
+{
 "key": "2026-12-31|UConn|Butler",
 "rule": "v2",
 "day": "2026-12-30",
@@ -1013,7 +1085,7 @@
 "close_w": 3,
 "close_l": 1,
 "clv_avg": 1.75,
-"open": 5
+"open": 7
 },
 "v2": {
 "w": 4,
@@ -1023,7 +1095,7 @@
 "close_w": 4,
 "close_l": 2,
 "clv_avg": 1.67,
-"open": 5
+"open": 6
 },
 "cur4": {
 "w": 0,
@@ -1036,5 +1108,5 @@
 "open": 1
 }
 },
-"updated": "2026-12-30T22:28:12.947124+00:00"
+"updated": "2026-12-31T03:35:48.276280+00:00"
 }

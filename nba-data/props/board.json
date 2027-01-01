@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 8:27 AM ET",
+"updated": "Fri Jan 1, 8:38 AM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -19,7 +19,40 @@
 "start": "2027-01-02T00:30:00.000Z",
 "tip_et": "Fri Jan 1, 7:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Anthony Black",
+"team": "Orlando Magic",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 3.5,
+"odds": -150.0,
+"posted": "8:28 AM"
+}
+],
+"line": 4.5,
+"odds": 132.0,
+"book": "FanDuel",
+"model": {
+"proj": 5.3,
+"min": 31.0,
+"p": 0.57,
+"push": 0.0,
+"ev": 0.323
+},
+"logged": "Jan 1 8:38 AM",
+"src": "Action Network"
+}
+],
 "other_picks": 0
 },
 {
@@ -39,7 +72,65 @@
 "start": "2027-01-02T01:00:00.000Z",
 "tip_et": "Fri Jan 1, 8:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Kel'el Ware",
+"team": "Milwaukee Bucks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 4,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 13.5,
+"odds": 420.0,
+"posted": "8:31 AM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 9.5,
+"odds": -125.0,
+"posted": "8:30 AM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 11.5,
+"odds": 176.0,
+"posted": "8:31 AM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 15.5,
+"odds": 900.0,
+"posted": "8:32 AM"
+}
+],
+"line": 9.5,
+"odds": -135.0,
+"book": "Fanatics",
+"model": {
+"proj": 10.9,
+"min": 31.6,
+"p": 0.606,
+"push": 0.0,
+"ev": 0.054
+}
+}
+],
 "other_picks": 0
 },
 {

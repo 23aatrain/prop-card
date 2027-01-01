@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 10:19 AM ET",
+"updated": "Fri Jan 1, 10:50 AM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -56,10 +56,19 @@
 "team": "Orlando Magic",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 1,
+"n_experts": 2,
 "status": "paper",
 "why": "",
 "experts": [
+{
+"name": "Collin Whitchurch",
+"src": "Action Network",
+"rec": "441-368-13",
+"units": 26.1,
+"line": 3.5,
+"odds": -162.0,
+"posted": "10:46 AM"
+},
 {
 "name": "Jim Turvey",
 "src": "Action Network",
@@ -109,10 +118,19 @@
 "team": "Milwaukee Bucks",
 "stat": "Rebounds",
 "side": "Over",
-"n_experts": 4,
+"n_experts": 5,
 "status": "model disagrees",
 "why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
+{
+"name": "Collin Whitchurch",
+"src": "Action Network",
+"rec": "441-368-13",
+"units": 26.1,
+"line": 9.5,
+"odds": 101.0,
+"posted": "10:49 AM"
+},
 {
 "name": "Jim Turvey",
 "src": "Action Network",

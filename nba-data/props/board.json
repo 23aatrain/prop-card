@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 4:59 PM ET",
+"updated": "Fri Jan 1, 5:09 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -8,7 +8,7 @@
 "home": "Washington Wizards",
 "start": "2027-01-01T22:00:00.000Z",
 "tip_et": "Fri Jan 1, 5:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Devin Vassell",
@@ -16,8 +16,8 @@
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Austin Pendergrass",
@@ -29,15 +29,15 @@
 "posted": "10:15 AM"
 }
 ],
-"line": 2.5,
-"odds": 145.0,
-"book": "BetMGM",
+"line": 1.5,
+"odds": -162.0,
+"book": "",
 "model": {
 "proj": 1.9,
 "min": 30.8,
-"p": 0.265,
+"p": 0.598,
 "push": 0.0,
-"ev": -0.35
+"ev": -0.033
 }
 }
 ],
@@ -103,7 +103,7 @@
 "tip_et": "Fri Jan 1, 7:30 PM ET",
 "started": false,
 "props": [],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Philadelphia 76ers @ Milwaukee Bucks",

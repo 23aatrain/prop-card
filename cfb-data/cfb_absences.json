@@ -303,18 +303,9 @@
       "player": "Nick Poulos",
       "pos": "QB",
       "reason": "injury, questionable",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
       "first_seen": "2026-11-28T12:00:00Z",
-      "note": "starting QB; exited the regular-season finale; SBR: starter TBD with Levi Davis for Arizona Bowl"
-    },
-    {
-      "team": "Ohio",
-      "player": "Kendall Bannister",
-      "pos": "DB",
-      "reason": "transfer portal reported",
-      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
-      "first_seen": "2026-12-16T12:00:00Z",
-      "note": "SBR lists transfer portal; Ozark Edge: plans to enter portal, questionable; no bowl ruling found"
+      "note": "starting QB; lower-body injury from the regular-season finale; Athens Messenger (Dec 30): Davis starts if Poulos cannot go; RotoWire (Dec 30) says Davis will start; VSiN (Dec 31) Davis appears to start; no report rules Poulos out"
     },
     {
       "team": "South Carolina",
@@ -1471,15 +1462,6 @@
     },
     {
       "team": "Ohio",
-      "player": "DJ Walker",
-      "pos": "S",
-      "reason": "transfer portal reported",
-      "source": "https://www.theozarkedge.com/cfb/opt-outs/",
-      "first_seen": "2026-12-16T12:00:00Z",
-      "note": "Ozark Edge (Dec 30): portal entry reported Dec 16; no word on the bowl"
-    },
-    {
-      "team": "Ohio",
       "player": "James Kelly",
       "pos": "RB",
       "reason": "transfer portal plans",
@@ -1657,6 +1639,24 @@
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-20T12:00:00Z",
       "note": "Blue Chip Dec 20; bowl status not confirmed"
+    },
+    {
+      "team": "Ohio",
+      "player": "Riley Neer",
+      "pos": "WR",
+      "reason": "transfer portal",
+      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
+      "first_seen": "2026-12-30T21:31:00Z",
+      "note": "Athens Messenger (Dec 30): portal entrant but still on the two-deep; may play; earliest portal report not found"
+    },
+    {
+      "team": "Ohio",
+      "player": "Jarian Shelby",
+      "pos": "",
+      "reason": "transfer portal",
+      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
+      "first_seen": "2026-12-30T21:31:00Z",
+      "note": "Athens Messenger (Dec 30): portal entrant but still on the two-deep; may play; earliest portal report not found"
     }
   ],
   "absences": [
@@ -5821,6 +5821,22 @@
       "source": "https://athlonsports.com/college-football/final-injury-report-for-baylor-missouri-texas-bowl-will-austin-simmons-dj-lagway-play",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "QB; already out for the Nov 28 regular-season finale (KickoffStatus); Athlon Dec 31: ruled out"
+    },
+    {
+      "team": "Ohio",
+      "player": "Kendall Bannister",
+      "reason": "transfer portal",
+      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "Athens Messenger (Dec 30): entered the portal and removed from the roster; not playing the Arizona Bowl"
+    },
+    {
+      "team": "Ohio",
+      "player": "DJ Walker",
+      "reason": "transfer portal",
+      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "Athens Messenger (Dec 30): entered the portal and removed from the roster; not playing the Arizona Bowl"
     }
   ]
 }

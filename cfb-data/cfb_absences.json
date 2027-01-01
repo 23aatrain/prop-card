@@ -1335,15 +1335,6 @@
       "note": "Covers/Yahoo: injured, missed the conference title game; KOOGA Dec 30 questionable; no bowl status found"
     },
     {
-      "team": "LSU",
-      "player": "Jackson Harris",
-      "pos": "WR",
-      "reason": "draft opt-out reported",
-      "source": "https://www.si.com/college/lsu/football/jackson-harris-is-75-yards-from-giving-lsu-liberty-bowl-milestone",
-      "first_seen": "2026-12-25T23:00:00Z",
-      "note": "Covers lists NFL draft opt-out (no date); SI Dec 25: has not confirmed whether he plays the Liberty Bowl"
-    },
-    {
       "team": "Nebraska",
       "player": "Blye Hill",
       "pos": "DB",
@@ -5881,6 +5872,14 @@
       "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
       "first_seen": "2026-12-20T12:00:00Z",
       "note": "LB, Sun Belt-leading 11.5 sacks; portal first reported Dec 20 (Blue Chip tracker); 92.1 The Ticket (Dec 31): La Tech will try to replace him for the bowl game"
+    },
+    {
+      "team": "LSU",
+      "player": "Jackson Harris",
+      "reason": "draft opt-out",
+      "source": "https://ats.io/college-football/iowa-state-vs-lsu-liberty-bowl-prediction-2027/",
+      "first_seen": "2026-12-25T23:00:00Z",
+      "note": "WR, LSU's leading receiver; ATS.io Liberty Bowl preview (Dec 31 12:00 UTC) says he is out, 'leaving the Tigers without their leading receiver in Memphis'; Covers lists NFL draft opt-out; first_seen kept from the earliest report (SI Dec 25)"
     }
   ]
 }

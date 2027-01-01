@@ -12,21 +12,12 @@
     },
     {
       "team": "Louisiana Tech",
-      "player": "Sam Fongang",
-      "pos": "S",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-11T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
-      "team": "Louisiana Tech",
       "player": "Jordan McRae",
       "pos": "CB",
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-11T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed)"
     },
     {
       "team": "Louisiana Tech",
@@ -71,16 +62,7 @@
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
-    },
-    {
-      "team": "Louisiana Tech",
-      "player": "Janard Lockhardt",
-      "pos": "CB",
-      "reason": "transfer portal reported",
-      "source": "https://bluechipanalytics.com/college-football/opt-outs/",
-      "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed)"
     },
     {
       "team": "Oregon State",
@@ -747,15 +729,6 @@
       "source": "https://cfbrosterwatch.com/opt-outs",
       "first_seen": "2026-12-25T12:00:00Z",
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-25; no word on the bowl"
-    },
-    {
-      "team": "Louisiana Tech",
-      "player": "Zheric Hill",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-22T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-22; no word on the bowl"
     },
     {
       "team": "Memphis",
@@ -1647,7 +1620,7 @@
       "reason": "reported out (unnamed)",
       "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
-      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal"
+      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal; 640 WXSM/FLM (Dec 31 7:55 PM) repeats 'top five receivers won't play', still unnamed; On3 depth chart (Dec 30) is an image, names not readable"
     },
     {
       "team": "Louisiana Tech",
@@ -1656,7 +1629,7 @@
       "reason": "reported out (unnamed)",
       "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
-      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal"
+      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal; 640 WXSM/FLM (Dec 31 7:55 PM) repeats 'top five receivers won't play', still unnamed; On3 depth chart (Dec 30) is an image, names not readable"
     },
     {
       "team": "Oklahoma",
@@ -5879,6 +5852,30 @@
       "source": "https://sports.yahoo.com/college-football/articles/memphis-vs-louisiana-tech-prediction-083447942.html",
       "first_seen": "2026-12-31T08:34:00Z",
       "note": "CFN/Yahoo (Dec 31 08:34 UTC) names him as in the portal; Field Level Media (Dec 31 evening, https://www.640wxsm.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/): La Tech's 'top five receivers won't play Saturday'; no earlier dated portal report found"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Sam Fongang",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/bleed-tech-blue/news/freshmen-step-into-spotlight-on-offense-as-louisiana-tech-releases-first-responder-bowl-depth-chart/",
+      "first_seen": "2026-12-11T12:00:00Z",
+      "note": "Covers (Dec 31) lists transfer portal; On3 depth chart story (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; first_seen = earliest tracker listing"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Janard Lockhardt",
+      "reason": "transfer portal",
+      "source": "https://vsin.com/college-football/memphis-vs-louisiana-tech-prediction-first-responder-bowl-january-2-2027/",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "Covers (Dec 31) lists transfer portal; VSiN (Dec 31): 'Both starting corners look to be out'; On3 (Dec 30): Kam Carter lone returning secondary starter; first_seen = earliest tracker listing"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Zheric Hill",
+      "reason": "transfer portal",
+      "source": "https://www.on3.com/sites/bleed-tech-blue/news/freshmen-step-into-spotlight-on-offense-as-louisiana-tech-releases-first-responder-bowl-depth-chart/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "On3 bowl depth chart story (Dec 30): front seven intact 'with the exception of Zheric Hill'; VSiN (Dec 31) names him among portal defenders out; first_seen = portal entry per CFB Roster Watch"
     }
   ]
 }

@@ -1497,15 +1497,6 @@
       "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
     },
     {
-      "team": "North Dakota State",
-      "player": "Donovan Woolen",
-      "pos": "LB",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists him under transfer portal, no date or source; no dated report found yet; first_seen is only when we first saw it, news may be older; bowl status unknown"
-    },
-    {
       "team": "Missouri",
       "player": "Santana Banner",
       "pos": "S",
@@ -5882,6 +5873,14 @@
       "source": "https://bossierpress.com/college-football-depleted-louisiana-tech-to-face-memphis-saturday-in-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
       "note": "WR; Bossier Press (Jan 1 17:34 UTC) names him among key players who have entered the portal; 92.1 The Ticket/WBBW (Dec 31 6:55 PM CT): La Tech's 'top five receivers won't play Saturday'; first portal report date not found, first_seen = first report the receivers are out"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Donovan Woolen",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/articles/ndsu-star-makes-transfer-decision-194503706.html",
+      "first_seen": "2026-12-30T20:52:25Z",
+      "note": "LB, team's leading tackler; Heavy (Dec 30 20:52 UTC) first reported he had not practiced for some time and may leave; Heavy/Yahoo (Dec 31 19:45 UTC, citing On3's Pete Nakos) says he is transferring and won't be available for the Arizona Bowl"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 4:05 PM ET",
+"updated": "Fri Jan 1, 4:38 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -16,8 +16,8 @@
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
-"status": "no price",
-"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
 "name": "Austin Pendergrass",
@@ -29,15 +29,15 @@
 "posted": "10:15 AM"
 }
 ],
-"line": 1.5,
-"odds": -162.0,
-"book": "",
+"line": 2.5,
+"odds": 145.0,
+"book": "BetMGM",
 "model": {
 "proj": 1.9,
 "min": 30.8,
-"p": 0.598,
+"p": 0.265,
 "push": 0.0,
-"ev": -0.033
+"ev": -0.35
 }
 }
 ],
@@ -393,14 +393,14 @@
 }
 ],
 "line": 9.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 9.8,
 "min": 15.8,
 "p": 0.486,
 "push": 0.0,
-"ev": -0.092
+"ev": -0.073
 }
 },
 {

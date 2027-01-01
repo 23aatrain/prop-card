@@ -1675,6 +1675,24 @@
       "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
       "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jacob Henry",
+      "pos": "DT",
+      "reason": "transfer portal reported",
+      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "note": "indicated plans to move on, expected to step away from bowl prep (Roundtable Dec 24); not confirmed"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Lexington Matthews",
+      "pos": "P",
+      "reason": "transfer portal reported",
+      "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
+      "first_seen": "2026-12-16T12:00:00Z",
+      "note": "listed as portal exit on one undated tracker line; bowl status unknown"
     }
   ],
   "absences": [

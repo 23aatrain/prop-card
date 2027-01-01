@@ -17,7 +17,7 @@
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-11T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed)"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed); Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl"
     },
     {
       "team": "Louisiana Tech",
@@ -26,7 +26,7 @@
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker)"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl"
     },
     {
       "team": "Louisiana Tech",
@@ -62,7 +62,7 @@
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed)"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); On3 (Dec 30): Kam Carter 'is the lone returning starter in the secondary'; VSiN (Dec 31): both starting corners look to be out (unnamed); Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl"
     },
     {
       "team": "Oregon State",
@@ -1485,7 +1485,7 @@
       "reason": "transfer portal reported",
       "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
       "first_seen": "2026-12-31T13:51:00Z",
-      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
+      "note": "Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences; Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl"
     },
     {
       "team": "Louisiana Tech",
@@ -1597,15 +1597,6 @@
     },
     {
       "team": "Louisiana Tech",
-      "player": "Talyn Shettron",
-      "pos": "WR",
-      "reason": "reported out (unnamed)",
-      "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
-      "first_seen": "2027-01-01T00:55:00Z",
-      "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal; 640 WXSM/FLM (Dec 31 7:55 PM) repeats 'top five receivers won't play', still unnamed; On3 depth chart (Dec 30) is an image, names not readable"
-    },
-    {
-      "team": "Louisiana Tech",
       "player": "Dylone Brooks",
       "pos": "WR",
       "reason": "reported out (unnamed)",
@@ -1630,6 +1621,15 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-12-16T12:00:00Z",
       "note": "listed as portal exit on one undated tracker line; bowl status unknown"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Jeremiah Smith",
+      "pos": "LB",
+      "reason": "transfer portal reported",
+      "source": "https://bossierpress.com/college-football-depleted-louisiana-tech-to-face-memphis-saturday-in-first-responder-bowl/",
+      "first_seen": "2027-01-01T17:34:00Z",
+      "note": "Bossier Press (Jan 1) names him among players who have entered the portal; no word on the bowl; not a stats regular; earliest report not found"
     }
   ],
   "absences": [
@@ -5874,6 +5874,14 @@
       "source": "https://collegefootballnetwork.com/liberty-bowl-opt-outs-injury-report-lsu-iowa-state/",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "CFN Liberty Bowl injury report (Jan 1 2027, 11:55 AM ET) lists him injured, out; first injury report date not found (KOOGA Dec 30); not a stats regular"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Talyn Shettron",
+      "reason": "transfer portal",
+      "source": "https://bossierpress.com/college-football-depleted-louisiana-tech-to-face-memphis-saturday-in-first-responder-bowl/",
+      "first_seen": "2027-01-01T00:55:00Z",
+      "note": "WR; Bossier Press (Jan 1 17:34 UTC) names him among key players who have entered the portal; 92.1 The Ticket/WBBW (Dec 31 6:55 PM CT): La Tech's 'top five receivers won't play Saturday'; first portal report date not found, first_seen = first report the receivers are out"
     }
   ]
 }

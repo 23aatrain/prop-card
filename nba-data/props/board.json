@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 3:35 PM ET",
+"updated": "Fri Jan 1, 3:55 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -113,6 +113,74 @@
 "tip_et": "Fri Jan 1, 8:00 PM ET",
 "started": false,
 "props": [
+{
+"player": "Joel Embiid",
+"team": "Philadelphia 76ers",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 5,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 3.5,
+"odds": 115.0,
+"posted": "3:47 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 4.5,
+"odds": 240.0,
+"posted": "3:47 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 5.5,
+"odds": 520.0,
+"posted": "3:48 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 6.5,
+"odds": 950.0,
+"posted": "3:48 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 7.5,
+"odds": 1750.0,
+"posted": "3:48 PM"
+}
+],
+"line": 3.5,
+"odds": 112.0,
+"book": "Caesars",
+"model": {
+"proj": 4.2,
+"min": 30.3,
+"p": 0.577,
+"push": 0.0,
+"ev": 0.223
+},
+"logged": "Jan 1 3:55 PM",
+"src": "Action Network"
+},
 {
 "player": "Joel Embiid",
 "team": "Philadelphia 76ers",
@@ -287,6 +355,54 @@
 "tip_et": "Fri Jan 1, 9:30 PM ET",
 "started": false,
 "props": [
+{
+"player": "Jordan Walsh",
+"team": "Boston Celtics",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 3,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 14.5,
+"odds": 425.0,
+"posted": "3:46 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 8.5,
+"odds": -103.0,
+"posted": "3:45 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 11.5,
+"odds": 150.0,
+"posted": "3:47 PM"
+}
+],
+"line": 9.5,
+"odds": -110.0,
+"book": "Fanatics",
+"model": {
+"proj": 9.8,
+"min": 15.8,
+"p": 0.486,
+"push": 0.0,
+"ev": -0.073
+}
+},
 {
 "player": "Baylor Scheierman",
 "team": "Boston Celtics",

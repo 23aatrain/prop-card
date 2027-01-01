@@ -13,7 +13,7 @@
 "p": 1,
 "units": 0.7
 },
-"open": 0,
+"open": 1,
 "clv_n": 50,
 "clv_avg": 1.08,
 "clv_beat": 32,
@@ -1174,7 +1174,31 @@
 "result": "Loss",
 "result_close": "Loss",
 "clv_pts": -1.0
+},
+{
+"key": "2027-01-02|Kansas State|Baylor",
+"date": "2027-01-02",
+"start": "2027-01-02T17:00:00.000Z",
+"away": "Kansas State",
+"home": "Baylor",
+"neutral": false,
+"an_id": 301846,
+"side": "Over",
+"line": 151.5,
+"odds": -106,
+"book": "FanDuel",
+"open_total": 151.5,
+"model_total": 154.6,
+"edge": 3.1,
+"model": "v2",
+"alert_at": "2027-01-01T17:37:27.351957+00:00",
+"logged": "2027-01-01T22:22:46.153211+00:00",
+"final": null,
+"close": null,
+"result": "",
+"result_close": "",
+"clv_pts": null
 }
 ],
-"updated": "2027-01-01T09:08:48.619244+00:00"
+"updated": "2027-01-01T22:22:46.153211+00:00"
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 7:58 PM ET",
+"updated": "Thu Dec 31, 8:18 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -794,7 +794,7 @@
 "home": "Oklahoma City Thunder",
 "start": "2027-01-01T01:00:00.000Z",
 "tip_et": "Thu Dec 31, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Jared McCain",
@@ -829,73 +829,13 @@
 "src": "SportsLine"
 },
 {
-"player": "Aday Mara",
-"team": "Oklahoma City Thunder",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1591-1496-74",
-"units": 91.7,
-"line": 8.5,
-"odds": -131.0,
-"posted": "12:41 PM"
-}
-],
-"line": 8.5,
-"odds": 104.0,
-"book": "FanDuel",
-"model": {
-"proj": 8.9,
-"min": 27.6,
-"p": 0.498,
-"push": 0.0,
-"ev": 0.015
-}
-},
-{
-"player": "Jared McCain",
-"team": "Oklahoma City Thunder",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "370-312-14",
-"units": 9.7,
-"line": 17.5,
-"odds": -111.0,
-"posted": "6:20 PM"
-}
-],
-"line": 18.5,
-"odds": -125.0,
-"book": "BetMGM",
-"model": {
-"proj": 19.5,
-"min": 31.3,
-"p": 0.49,
-"push": 0.0,
-"ev": -0.118
-}
-},
-{
 "player": "Alex Caruso",
 "team": "Oklahoma City Thunder",
 "stat": "Pts+Ast",
 "side": "Over",
 "n_experts": 2,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -916,15 +856,75 @@
 "posted": "10:24 AM"
 }
 ],
-"line": 13.5,
+"line": 12.5,
 "odds": -110.0,
-"book": "Fanatics",
+"book": "",
 "model": {
 "proj": 12.8,
 "min": 23.4,
-"p": 0.421,
+"p": 0.482,
 "push": 0.0,
-"ev": -0.197
+"ev": -0.079
+}
+},
+{
+"player": "Aday Mara",
+"team": "Oklahoma City Thunder",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1591-1496-74",
+"units": 91.7,
+"line": 8.5,
+"odds": -131.0,
+"posted": "12:41 PM"
+}
+],
+"line": 8.5,
+"odds": -131.0,
+"book": "",
+"model": {
+"proj": 8.9,
+"min": 27.6,
+"p": 0.498,
+"push": 0.0,
+"ev": -0.122
+}
+},
+{
+"player": "Jared McCain",
+"team": "Oklahoma City Thunder",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "370-312-14",
+"units": 9.7,
+"line": 17.5,
+"odds": -111.0,
+"posted": "6:20 PM"
+}
+],
+"line": 17.5,
+"odds": -111.0,
+"book": "",
+"model": {
+"proj": 19.5,
+"min": 31.3,
+"p": 0.437,
+"push": 0.0,
+"ev": -0.17
 }
 }
 ],
@@ -936,7 +936,7 @@
 "home": "New Orleans Pelicans",
 "start": "2027-01-01T01:00:00.000Z",
 "tip_et": "Thu Dec 31, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Luka Doncic",
@@ -944,8 +944,8 @@
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Joe Dellera",
@@ -958,14 +958,14 @@
 }
 ],
 "line": 4.5,
-"odds": -115.0,
-"book": "BetMGM",
+"odds": -100.0,
+"book": "",
 "model": {
 "proj": 4.5,
 "min": 33.3,
 "p": 0.447,
 "push": 0.0,
-"ev": -0.164
+"ev": -0.106
 }
 }
 ],
@@ -979,36 +979,6 @@
 "tip_et": "Thu Dec 31, 9:00 PM ET",
 "started": false,
 "props": [
-{
-"player": "Devin Booker",
-"team": "Phoenix Suns",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "370-312-14",
-"units": 9.7,
-"line": 28.5,
-"odds": -125.0,
-"posted": "6:23 PM"
-}
-],
-"line": 28.5,
-"odds": -110.0,
-"book": "Fanatics",
-"model": {
-"proj": 28.7,
-"min": 36.4,
-"p": 0.536,
-"push": 0.0,
-"ev": 0.023
-}
-},
 {
 "player": "Karl-Anthony Towns",
 "team": "New York Knicks",
@@ -1029,14 +999,74 @@
 }
 ],
 "line": 13.5,
-"odds": -125.0,
+"odds": -120.0,
 "book": "BetMGM",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.553,
 "push": 0.0,
-"ev": -0.004
+"ev": 0.015
+}
+},
+{
+"player": "Devin Booker",
+"team": "Phoenix Suns",
+"stat": "Points",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Brian Condon",
+"src": "Action Network",
+"rec": "370-312-14",
+"units": 9.7,
+"line": 28.5,
+"odds": -125.0,
+"posted": "6:23 PM"
+}
+],
+"line": 28.5,
+"odds": -113.0,
+"book": "Caesars",
+"model": {
+"proj": 28.7,
+"min": 36.4,
+"p": 0.536,
+"push": 0.0,
+"ev": 0.01
+}
+},
+{
+"player": "Jose Alvarado",
+"team": "New York Knicks",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Prop Bet Guy",
+"src": "SportsLine",
+"rec": "527-481-0",
+"units": -23.1,
+"line": 7.5,
+"odds": -120.0,
+"posted": "7:35 PM"
+}
+],
+"line": 7.5,
+"odds": -120.0,
+"book": "theScore Bet",
+"model": {
+"proj": 6.2,
+"min": 16.9,
+"p": 0.352,
+"push": 0.0,
+"ev": -0.355
 }
 }
 ],

@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 10:50 AM ET",
+"updated": "Fri Jan 1, 11:00 AM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -169,14 +169,14 @@
 }
 ],
 "line": 9.5,
-"odds": -130.0,
-"book": "theScore Bet",
+"odds": -135.0,
+"book": "BetMGM",
 "model": {
 "proj": 10.9,
 "min": 31.6,
 "p": 0.606,
 "push": 0.0,
-"ev": 0.072
+"ev": 0.054
 }
 }
 ],

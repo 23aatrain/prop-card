@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 6:41 PM ET",
+"updated": "Fri Jan 1, 6:51 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -145,6 +145,56 @@
 "src": "Action Network"
 },
 {
+"player": "Gradey Dick",
+"team": "LA Clippers",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 3,
+"status": "paper",
+"why": "",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 6.5,
+"odds": 1400.0,
+"posted": "6:45 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 5.5,
+"odds": 900.0,
+"posted": "6:45 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 3.5,
+"odds": 200.0,
+"posted": "6:44 PM"
+}
+],
+"line": 2.5,
+"odds": -107.0,
+"book": "Caesars",
+"model": {
+"proj": 3.6,
+"min": 18.9,
+"p": 0.646,
+"push": 0.0,
+"ev": 0.25
+},
+"logged": "Jan 1 6:51 PM",
+"src": "Action Network"
+},
+{
 "player": "RJ Barrett",
 "team": "Toronto Raptors",
 "stat": "Rebounds",
@@ -164,14 +214,14 @@
 }
 ],
 "line": 5.5,
-"odds": -120.0,
-"book": "Caesars",
+"odds": -122.0,
+"book": "FanDuel",
 "model": {
 "proj": 6.1,
 "min": 34.7,
 "p": 0.533,
 "push": 0.0,
-"ev": -0.022
+"ev": -0.03
 }
 },
 {
@@ -346,6 +396,54 @@
 "src": "SportsLine"
 },
 {
+"player": "Ousmane Dieng",
+"team": "Milwaukee Bucks",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 3,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 4.5,
+"odds": 132.0,
+"posted": "6:39 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 7.5,
+"odds": 830.0,
+"posted": "6:39 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 5.5,
+"odds": 250.0,
+"posted": "6:39 PM"
+}
+],
+"line": 4.5,
+"odds": 130.0,
+"book": "FanDuel",
+"model": {
+"proj": 4.4,
+"min": 22.4,
+"p": 0.426,
+"push": 0.0,
+"ev": -0.02
+}
+},
+{
 "player": "Kel'el Ware",
 "team": "Milwaukee Bucks",
 "stat": "Rebounds",
@@ -401,14 +499,14 @@
 }
 ],
 "line": 10.5,
-"odds": -105.0,
+"odds": -110.0,
 "book": "Fanatics",
 "model": {
 "proj": 10.9,
 "min": 31.6,
 "p": 0.496,
 "push": 0.0,
-"ev": -0.031
+"ev": -0.053
 }
 },
 {

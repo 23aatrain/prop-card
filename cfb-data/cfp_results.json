@@ -45,6 +45,33 @@
    "final": true,
    "status": "Final",
    "start": "2026-12-31T00:30Z"
+  },
+  {
+   "home": "Notre Dame",
+   "away": "Iowa",
+   "home_points": "34",
+   "away_points": "21",
+   "final": true,
+   "status": "Final",
+   "start": "2027-01-01T17:00Z"
+  },
+  {
+   "home": "Georgia",
+   "away": "BYU",
+   "home_points": "0",
+   "away_points": "0",
+   "final": false,
+   "status": "1/1 - 4:00 PM EST",
+   "start": "2027-01-01T21:00Z"
+  },
+  {
+   "home": "Wake Forest",
+   "away": "Texas",
+   "home_points": "0",
+   "away_points": "0",
+   "final": false,
+   "status": "1/2 - 4:00 PM EST",
+   "start": "2027-01-02T21:00Z"
   }
  ]
 }

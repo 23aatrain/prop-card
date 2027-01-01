@@ -1154,6 +1154,78 @@
 "clv_pts": 1.5,
 "result_close": "W",
 "units_close": 1.0
+},
+{
+"key": "2027-01-02|BYU|Arizona State",
+"rule": "v2",
+"day": "2027-01-01",
+"at": "2027-01-01T15:39:03.232900+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T03:00Z",
+"away": "BYU",
+"home": "Arizona State",
+"neutral": false,
+"an_id": 301848,
+"an_side": "away",
+"side": "BYU",
+"line": -1.5,
+"odds": -112,
+"book": "FanDuel",
+"open_line": -1.5,
+"consensus": -1.5,
+"model_line": -2.7,
+"edge": 1.19,
+"cur_line": -5.2,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2027-01-02|BYU|Arizona State|aat",
+"rule": "aat",
+"day": "2027-01-01",
+"at": "2027-01-01T15:39:03.232900+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T03:00Z",
+"away": "BYU",
+"home": "Arizona State",
+"neutral": false,
+"an_id": 301848,
+"an_side": "away",
+"side": "BYU",
+"line": -1.5,
+"odds": -112,
+"book": "FanDuel",
+"open_line": -1.5,
+"consensus": -1.5,
+"model_line": -2.6,
+"edge": 1.06,
+"cur_line": -5.2,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2027-01-02|BYU|Arizona State|v3",
+"rule": "v3",
+"day": "2027-01-01",
+"at": "2027-01-01T15:39:03.232900+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T03:00Z",
+"away": "BYU",
+"home": "Arizona State",
+"neutral": false,
+"an_id": 301848,
+"an_side": "away",
+"side": "BYU",
+"line": -1.5,
+"odds": -112,
+"book": "FanDuel",
+"open_line": -1.5,
+"consensus": -1.5,
+"model_line": -2.6,
+"edge": 1.06,
+"cur_line": -5.2,
+"agree": 1,
+"result": ""
 }
 ],
 "records": {
@@ -1165,7 +1237,7 @@
 "close_w": 2,
 "close_l": 2,
 "clv_avg": 1.75,
-"open": 0
+"open": 1
 },
 "v3": {
 "w": 6,
@@ -1175,7 +1247,7 @@
 "close_w": 5,
 "close_l": 6,
 "clv_avg": 1.14,
-"open": 0
+"open": 1
 },
 "v2": {
 "w": 7,
@@ -1185,7 +1257,7 @@
 "close_w": 6,
 "close_l": 6,
 "clv_avg": 1.29,
-"open": 0
+"open": 1
 },
 "cur4": {
 "w": 1,
@@ -1198,5 +1270,5 @@
 "open": 0
 }
 },
-"updated": "2027-01-01T09:08:48.928399+00:00"
+"updated": "2027-01-01T17:27:18.723499+00:00"
 }

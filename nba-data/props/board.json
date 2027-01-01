@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 5:39 PM ET",
+"updated": "Fri Jan 1, 5:50 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -232,14 +232,14 @@
 }
 ],
 "line": 24.5,
-"odds": -104.0,
-"book": "FanDuel",
+"odds": -105.0,
+"book": "Caesars",
 "model": {
 "proj": 24.1,
 "min": 30.3,
 "p": 0.556,
 "push": 0.0,
-"ev": 0.09
+"ev": 0.085
 }
 },
 {

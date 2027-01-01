@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 8:18 PM ET",
+"updated": "Thu Dec 31, 8:49 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -980,36 +980,6 @@
 "started": false,
 "props": [
 {
-"player": "Karl-Anthony Towns",
-"team": "New York Knicks",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1591-1496-74",
-"units": 91.7,
-"line": 13.5,
-"odds": -152.0,
-"posted": "12:40 PM"
-}
-],
-"line": 13.5,
-"odds": -120.0,
-"book": "BetMGM",
-"model": {
-"proj": 13.5,
-"min": 34.7,
-"p": 0.553,
-"push": 0.0,
-"ev": 0.015
-}
-},
-{
 "player": "Devin Booker",
 "team": "Phoenix Suns",
 "stat": "Points",
@@ -1029,14 +999,44 @@
 }
 ],
 "line": 28.5,
-"odds": -113.0,
-"book": "Caesars",
+"odds": 102.0,
+"book": "FanDuel",
 "model": {
 "proj": 28.7,
 "min": 36.4,
 "p": 0.536,
 "push": 0.0,
-"ev": 0.01
+"ev": 0.083
+}
+},
+{
+"player": "Karl-Anthony Towns",
+"team": "New York Knicks",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1591-1496-74",
+"units": 91.7,
+"line": 13.5,
+"odds": -152.0,
+"posted": "12:40 PM"
+}
+],
+"line": 13.5,
+"odds": -130.0,
+"book": "theScore Bet",
+"model": {
+"proj": 13.5,
+"min": 34.7,
+"p": 0.553,
+"push": 0.0,
+"ev": -0.021
 }
 },
 {
@@ -1059,14 +1059,14 @@
 }
 ],
 "line": 7.5,
-"odds": -120.0,
+"odds": -105.0,
 "book": "theScore Bet",
 "model": {
 "proj": 6.2,
 "min": 16.9,
 "p": 0.352,
 "push": 0.0,
-"ev": -0.355
+"ev": -0.314
 }
 }
 ],

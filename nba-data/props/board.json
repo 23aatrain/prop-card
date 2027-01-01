@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 6:20 PM ET",
+"updated": "Fri Jan 1, 6:31 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -264,14 +264,14 @@
 }
 ],
 "line": 24.5,
-"odds": -102.0,
+"odds": -104.0,
 "book": "FanDuel",
 "model": {
 "proj": 24.1,
 "min": 30.3,
 "p": 0.556,
 "push": 0.0,
-"ev": 0.1
+"ev": 0.09
 }
 },
 {
@@ -330,14 +330,14 @@
 }
 ],
 "line": 10.5,
-"odds": 105.0,
-"book": "BetMGM",
+"odds": -105.0,
+"book": "Fanatics",
 "model": {
 "proj": 10.9,
 "min": 31.6,
 "p": 0.496,
 "push": 0.0,
-"ev": 0.017
+"ev": -0.031
 }
 },
 {

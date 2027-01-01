@@ -1118,24 +1118,6 @@
       "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
     },
     {
-      "team": "Iowa State",
-      "player": "Carter Pabst",
-      "pos": "WR",
-      "reason": "injury reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
-    },
-    {
-      "team": "Iowa State",
-      "player": "Jordyn Bailey",
-      "pos": "WR",
-      "reason": "injury reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
-    },
-    {
       "team": "Missouri",
       "player": "Jamal Roberts",
       "pos": "RB",
@@ -1395,7 +1377,7 @@
       "reason": "questionable",
       "source": "https://www.koogaprops.com/college-football/liberty-bowl-game-opt-outs",
       "first_seen": "2026-12-29T12:00:00Z",
-      "note": "Kooga (Dec 30) questionable citing SI/On3 Dec 29"
+      "note": "Kooga (Dec 30) questionable citing SI/On3 Dec 29; CFN (Jan 1 11:55 AM ET): doubtful, transfer portal"
     },
     {
       "team": "Iowa State",
@@ -5876,6 +5858,22 @@
       "source": "https://www.on3.com/sites/bleed-tech-blue/news/freshmen-step-into-spotlight-on-offense-as-louisiana-tech-releases-first-responder-bowl-depth-chart/",
       "first_seen": "2026-12-22T12:00:00Z",
       "note": "On3 bowl depth chart story (Dec 30): front seven intact 'with the exception of Zheric Hill'; VSiN (Dec 31) names him among portal defenders out; first_seen = portal entry per CFB Roster Watch"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Carter Pabst",
+      "reason": "injury",
+      "source": "https://collegefootballnetwork.com/liberty-bowl-opt-outs-injury-report-lsu-iowa-state/",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "CFN Liberty Bowl injury report (Jan 1 2027, 11:55 AM ET) lists him injured, out; first injury report date not found (KOOGA Dec 30); not a stats regular"
+    },
+    {
+      "team": "Iowa State",
+      "player": "Jordyn Bailey",
+      "reason": "injury",
+      "source": "https://collegefootballnetwork.com/liberty-bowl-opt-outs-injury-report-lsu-iowa-state/",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "CFN Liberty Bowl injury report (Jan 1 2027, 11:55 AM ET) lists him injured, out; first injury report date not found (KOOGA Dec 30); not a stats regular"
     }
   ]
 }

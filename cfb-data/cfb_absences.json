@@ -1092,15 +1092,6 @@
     },
     {
       "team": "North Dakota State",
-      "player": "Reis Kessel",
-      "pos": "TE",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T08:48:00Z",
-      "note": "KOOGA changed doubtful to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl; missed NDSU's last game"
-    },
-    {
-      "team": "North Dakota State",
       "player": "Alijah Wayne",
       "pos": "DT",
       "reason": "injury reported",
@@ -5980,6 +5971,14 @@
       "source": "https://sports.yahoo.com/college-football/articles/ndsu-star-makes-transfer-decision-194503706.html",
       "first_seen": "2026-12-30T20:52:25Z",
       "note": "LB, team's leading tackler; Heavy (Dec 30 20:52 UTC) first reported he had not practiced for some time and may leave; Heavy/Yahoo (Dec 31 19:45 UTC, citing On3's Pete Nakos) says he is transferring and won't be available for the Arizona Bowl"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Reis Kessel",
+      "reason": "transfer portal",
+      "source": "https://heavy.com/sports/college-football/north-dakota-state-bison/reiss-kessel-transfer-portal-drew-kessel/",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "note": "TE; portal entry announced Tue Dec 22 by his agency (10F1); Heavy (Dec 23 20:30 UTC) relays WDAY's Dom Izzo: likely won't play the Arizona Bowl; missed NDSU's last game"
     }
   ]
 }

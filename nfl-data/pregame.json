@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-30T22:00-05:00",
- "updated_et": "Wed Dec 30, 10:00 PM ET",
- "note": "Team grades as of Wed Dec 30 2026, 6:54 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-31T19:06-05:00",
+ "updated_et": "Thu Dec 31, 7:06 PM ET",
+ "note": "Team grades as of Thu Dec 31 2026, 6:39 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
  "games": [
   {
    "id": 291069,
@@ -160,7 +160,7 @@
      "injury": "",
      "status": "negative",
      "why": [
-      "Prop Bet Guy: FanDuel. Justice Hill actually outsnapped the struggling Derrick Henry in Week 16, despite the Ravens leading or tied the entire game. Regardless of who gets the carries, more Hill on the field will mean more chances for what he does best:  catch passes. He\u2019s cleared this line in 8 of the last 10 games, including 4/6 with Jacoby Brissett. He\u2019s third on the Ravens in both target share"
+      "Prop Bet Guy: FanDuel. Justice Hill actually outsnapped the struggling Derrick Henry in Week 16, despite the Ravens leading or tied the entire game. Regardless of who gets the carries, more Hill on the field will mean more chances for what he does best:  catch passes. He’s cleared this line in 8 of the last 10 games, including 4/6 with Jacoby Brissett. He’s third on the Ravens in both target share"
      ],
      "venues": {
       "novig": {
@@ -643,7 +643,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -8.2,
+   "model_home": -8.4,
    "teaser": {
     "spread_home": -7.5,
     "total": 43.5,
@@ -684,52 +684,27 @@
    "kick_et": "Sun Jan 3, 1:00 PM ET",
    "props": [],
    "other_props": [],
-   "lines": [
-    {
-     "src": "Team model",
-     "expert": "Your team model",
-     "user": "",
-     "market": "spread",
-     "side": "BUF",
-     "value": -15.5,
-     "play": "BUF -15.5",
-     "odds": -110,
-     "units": 1,
-     "record": "",
-     "note": "",
-     "grade": {
-      "p": 0.551,
-      "be": 0.524,
-      "edge": 0.027,
-      "odds": -110.0,
-      "status": "profitable",
-      "note": "Your team model has this side by 4.2 points (grade B: its side covered 55.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
-      "model": -19.7
-     },
-     "model_pick": true,
-     "tier": "B"
-    }
-   ],
-   "model_home": -19.7,
+   "lines": [],
+   "model_home": -19.4,
    "teaser": {
-    "spread_home": -15.5,
+    "spread_home": -16.5,
     "total": 43.5,
     "legs": [
      {
       "team": "BUF",
-      "line": -15.5,
-      "teased": -9.5,
+      "line": -16.5,
+      "teased": -10.5,
       "kind": null,
       "profitable": false,
-      "note": "-15.5 to -9.5 crosses neither key number: not a classic teaser leg."
+      "note": "-16.5 to -10.5 crosses neither key number: not a classic teaser leg."
      },
      {
       "team": "MIA",
-      "line": 15.5,
-      "teased": 21.5,
+      "line": 16.5,
+      "teased": 22.5,
       "kind": null,
       "profitable": false,
-      "note": "+15.5 to +21.5 crosses neither key number: not a classic teaser leg."
+      "note": "+16.5 to +22.5 crosses neither key number: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -752,30 +727,30 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": 3.3,
+   "model_home": 3.5,
    "teaser": {
-    "spread_home": 6.0,
-    "total": 40.5,
+    "spread_home": 6.5,
+    "total": 41.5,
     "legs": [
      {
       "team": "IND",
-      "line": 6.0,
-      "teased": 12.0,
+      "line": 6.5,
+      "teased": 12.5,
       "kind": null,
       "profitable": false,
-      "note": "+6 to +12 crosses the 7, not both: not a classic teaser leg."
+      "note": "+6.5 to +12.5 crosses the 7, not both: not a classic teaser leg."
      },
      {
       "team": "CLE",
-      "line": -6.0,
-      "teased": 0.0,
+      "line": -6.5,
+      "teased": -0.5,
       "kind": null,
       "profitable": false,
-      "note": "-6 to +0 crosses the 3, not both: not a classic teaser leg."
+      "note": "-6.5 to -0.5 crosses the 3, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 40.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -794,7 +769,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -3.7,
+   "model_home": -3.8,
    "teaser": {
     "spread_home": -3.5,
     "total": 40.5,
@@ -835,52 +810,27 @@
    "kick_et": "Sun Jan 3, 1:00 PM ET",
    "props": [],
    "other_props": [],
-   "lines": [
-    {
-     "src": "Team model",
-     "expert": "Your team model",
-     "user": "",
-     "market": "spread",
-     "side": "NYJ",
-     "value": 4.5,
-     "play": "NYJ +4.5",
-     "odds": -110,
-     "units": 1,
-     "record": "",
-     "note": "",
-     "grade": {
-      "p": 0.551,
-      "be": 0.524,
-      "edge": 0.027,
-      "odds": -110.0,
-      "status": "profitable",
-      "note": "Your team model has this side by 3.7 points (grade B: its side covered 55.1% vs closing lines, 2016-2026). Graded at -110 here; the board re-prices it at Novig and your books.",
-      "model": -0.8
-     },
-     "model_pick": true,
-     "tier": "B"
-    }
-   ],
-   "model_home": -0.8,
+   "lines": [],
+   "model_home": -1.0,
    "teaser": {
-    "spread_home": -4.5,
+    "spread_home": -3.5,
     "total": 38.5,
     "legs": [
      {
       "team": "MIN",
-      "line": -4.5,
-      "teased": 1.5,
+      "line": -3.5,
+      "teased": 2.5,
       "kind": null,
       "profitable": false,
-      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-3.5 to +2.5 crosses the 3, not both: not a classic teaser leg."
      },
      {
       "team": "NYJ",
-      "line": 4.5,
-      "teased": 10.5,
+      "line": 3.5,
+      "teased": 9.5,
       "kind": null,
       "profitable": false,
-      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+3.5 to +9.5 crosses the 7, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -903,7 +853,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -4.0,
+   "model_home": -2.9,
    "teaser": {
     "spread_home": -2.5,
     "total": 45.5,
@@ -955,12 +905,12 @@
      "n_experts": 1,
      "model_proj": 68.8,
      "best": {
-      "book": "BetMGM",
-      "line": 72.5,
-      "odds": -120,
-      "edge": -0.194,
-      "p": 0.352,
-      "stake": 60.0
+      "book": "FanDuel",
+      "line": 75.5,
+      "odds": -114,
+      "edge": -0.204,
+      "p": 0.329,
+      "stake": 57.0
      },
      "price_ok": true,
      "injury": "",
@@ -972,26 +922,26 @@
       "novig": {
        "book": "Novig",
        "line": 75.5,
-       "odds": -125,
-       "edge": -0.226,
+       "odds": -115,
+       "edge": -0.206,
        "p": 0.329,
-       "stake": 62.5
+       "stake": 57.5
       },
       "kalshi": {
        "book": "Kalshi",
        "line": 74.5,
-       "odds": -126,
-       "edge": -0.221,
+       "odds": -131,
+       "edge": -0.23,
        "p": 0.337,
-       "stake": 63.0
+       "stake": 65.5
       },
       "book": {
-       "book": "BetMGM",
-       "line": 72.5,
-       "odds": -120,
-       "edge": -0.194,
-       "p": 0.352,
-       "stake": 60.0
+       "book": "FanDuel",
+       "line": 75.5,
+       "odds": -114,
+       "edge": -0.204,
+       "p": 0.329,
+       "stake": 57.0
       }
      },
      "p_lines": [
@@ -1104,7 +1054,7 @@
    ],
    "other_props": [],
    "lines": [],
-   "model_home": 3.1,
+   "model_home": 2.4,
    "qb_note": "NYG: Jameis Winston starts (J.J. McCarthy out (ESPN: Out)); your team grade and spread use Jameis Winston (-0.3 pts for NYG)",
    "teaser": {
     "spread_home": 3.0,
@@ -1147,7 +1097,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -1.1,
+   "model_home": -1.0,
    "teaser": {
     "spread_home": -2.5,
     "total": 38.5,
@@ -1189,7 +1139,7 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -3.8,
+   "model_home": -4.1,
    "teaser": {
     "spread_home": -3.5,
     "total": 45.5,
@@ -1231,26 +1181,26 @@
    "props": [],
    "other_props": [],
    "lines": [],
-   "model_home": -4.3,
+   "model_home": -4.7,
    "teaser": {
-    "spread_home": -5.5,
+    "spread_home": -4.5,
     "total": 46.5,
     "legs": [
      {
       "team": "LV",
-      "line": -5.5,
-      "teased": 0.5,
+      "line": -4.5,
+      "teased": 1.5,
       "kind": null,
       "profitable": false,
-      "note": "-5.5 to +0.5 crosses the 3, not both: not a classic teaser leg."
+      "note": "-4.5 to +1.5 crosses the 3, not both: not a classic teaser leg."
      },
      {
       "team": "ARI",
-      "line": 5.5,
-      "teased": 11.5,
+      "line": 4.5,
+      "teased": 10.5,
       "kind": null,
       "profitable": false,
-      "note": "+5.5 to +11.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "+4.5 to +10.5 crosses the 7, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -1287,7 +1237,7 @@
      "injury": "",
      "status": "no price",
      "why": [
-      "Prop Bet Guy: DraftKings (1.5u). D\u2019Andre Swift should function as the true number 1 back for the Bears in a pivotal, winner-take-all NFC north clash on Sunday. Kyle Monangai will miss some time with a knee injury, meaning Swift should see a bump in his snap share. While (the productive) Salvon Ahmed will mix in, Swift should dominate the passing downs against a Lions defense that forces teams into"
+      "Prop Bet Guy: DraftKings (1.5u). D’Andre Swift should function as the true number 1 back for the Bears in a pivotal, winner-take-all NFC north clash on Sunday. Kyle Monangai will miss some time with a knee injury, meaning Swift should see a bump in his snap share. While (the productive) Salvon Ahmed will mix in, Swift should dominate the passing downs against a Lions defense that forces teams into"
      ],
      "venues": {
       "novig": null,
@@ -1350,7 +1300,7 @@
    "model_home": 3.7,
    "teaser": {
     "spread_home": 5.5,
-    "total": 50.5,
+    "total": 49.5,
     "legs": [
      {
       "team": "DET",
@@ -1370,7 +1320,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 50.5 (over 49: in higher-scoring games 6 points is worth a little less)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 49.5 (over 49: in higher-scoring games 6 points is worth a little less)."
    },
    "parlays": {
     "pairs": [],
@@ -1407,10 +1357,10 @@
       "stake": 67.5
      },
      "price_ok": true,
-     "injury": "",
-     "status": "no edge",
+     "injury": "ESPN: Doubtful",
+     "status": "ruled out",
      "why": [
-      "Derek Carty: There is a value opportunity on Christian McCaffrey's rush attempts prop. THE BLITZ is projecting 17.79 rush attempts for him with a 68% chance that he exceeds 13.5 rush attempts. If you can get the over at -102 or better, there is some great value here. This play is good down to at least -144.\n\nLove THE BLITZ? Get all of Carty\u2019s sports betting projections at EV Analytics: https://eva"
+      "Derek Carty: There is a value opportunity on Christian McCaffrey's rush attempts prop. THE BLITZ is projecting 17.79 rush attempts for him with a 68% chance that he exceeds 13.5 rush attempts. If you can get the over at -102 or better, there is some great value here. This play is good down to at least -144.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://eva"
      ],
      "venues": {
       "novig": null,
@@ -1487,11 +1437,11 @@
    ],
    "other_props": [],
    "lines": [],
-   "model_home": 14.9,
+   "model_home": 15.4,
    "qb_note": "PHI: Tanner McKee starts (Joe Milton III out (roster: RES)); your team grade and spread use Tanner McKee (-0.8 pts for PHI)",
    "teaser": {
     "spread_home": 16.5,
-    "total": 41.5,
+    "total": 40.5,
     "legs": [
      {
       "team": "PHI",
@@ -1511,7 +1461,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 40.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],
@@ -1612,7 +1562,7 @@
    ],
    "other_props": [],
    "lines": [],
-   "model_home": -3.1,
+   "model_home": -3.8,
    "teaser": {
     "spread_home": -2.5,
     "total": 38.5,
@@ -1651,13 +1601,145 @@
    "home": "GB",
    "start": "2027-01-05T01:15:00.000Z",
    "kick_et": "Mon Jan 4, 8:15 PM ET",
-   "props": [],
+   "props": [
+    {
+     "player": "Nico Collins",
+     "team": "HOU",
+     "stat": "receiving yards",
+     "side": "Over",
+     "expert_line": 49.5,
+     "experts": [
+      "Charlie DiSturco (Action Network)"
+     ],
+     "n_experts": 1,
+     "model_proj": 53.6,
+     "best": {
+      "book": "BetMGM",
+      "line": 48.5,
+      "odds": -115,
+      "edge": -0.069,
+      "p": 0.466,
+      "stake": 57.5
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 49.5,
+       "odds": -117,
+       "edge": -0.083,
+       "p": 0.456,
+       "stake": 58.5
+      },
+      "kalshi": {
+       "book": "Kalshi",
+       "line": 49.5,
+       "odds": -126,
+       "edge": -0.101,
+       "p": 0.456,
+       "stake": 63.0
+      },
+      "book": {
+       "book": "BetMGM",
+       "line": 48.5,
+       "odds": -115,
+       "edge": -0.069,
+       "p": 0.466,
+       "stake": 57.5
+      }
+     },
+     "p_lines": [
+      [
+       47.5,
+       0.4813
+      ],
+      [
+       48.0,
+       0.4738
+      ],
+      [
+       48.5,
+       0.4663
+      ],
+      [
+       49.0,
+       0.4589
+      ],
+      [
+       49.5,
+       0.4564
+      ],
+      [
+       50.0,
+       0.4539
+      ],
+      [
+       50.5,
+       0.4514
+      ],
+      [
+       51.0,
+       0.4439
+      ],
+      [
+       51.5,
+       0.4389
+      ]
+     ],
+     "q": [
+      -4.83,
+      0.0,
+      2.76,
+      7.72,
+      11.39,
+      14.17,
+      16.0,
+      18.65,
+      21.22,
+      23.21,
+      25.26,
+      27.51,
+      29.47,
+      31.41,
+      33.95,
+      35.84,
+      37.43,
+      39.14,
+      41.39,
+      43.91,
+      45.83,
+      47.86,
+      50.57,
+      52.88,
+      55.11,
+      57.03,
+      59.74,
+      62.23,
+      64.84,
+      67.81,
+      70.74,
+      74.9,
+      79.4,
+      83.5,
+      88.15,
+      94.01,
+      103.27,
+      107.67,
+      117.21,
+      131.9,
+      211.54
+     ]
+    }
+   ],
    "other_props": [],
    "lines": [],
-   "model_home": 3.6,
+   "model_home": 3.4,
    "teaser": {
     "spread_home": 3.5,
-    "total": 41.5,
+    "total": 40.5,
     "legs": [
      {
       "team": "HOU",
@@ -1677,7 +1759,7 @@
      }
     ],
     "teaserable": false,
-    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 41.5 (49 or under, where teasers do best)."
+    "note": "Not teaserable: neither side is a profitable teaser leg at this spread. Total 40.5 (49 or under, where teasers do best)."
    },
    "parlays": {
     "pairs": [],

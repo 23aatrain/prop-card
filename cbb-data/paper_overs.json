@@ -1341,9 +1341,9 @@
     "Eren Banks"
    ],
    "model_total": 136.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 136.5,
+   "final": 160.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|Southern Miss|Georgia State",
@@ -1360,9 +1360,9 @@
     "Jaden Jackson"
    ],
    "model_total": 158.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 146.5,
+   "final": 146.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-31|Campbell|UNC Wilmington",
@@ -1379,9 +1379,9 @@
     "Tahlan Pettway"
    ],
    "model_total": 163.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 152.5,
+   "final": 163.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|Arkansas State|James Madison",
@@ -1400,9 +1400,9 @@
     "Adrian Myers"
    ],
    "model_total": 166.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 165.5,
+   "final": 189.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|Louisiana|Georgia Southern",
@@ -1418,9 +1418,9 @@
     "Eltramon Smith"
    ],
    "model_total": 142.0,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 138.5,
+   "final": 151.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|West Georgia|Lipscomb",
@@ -1436,9 +1436,9 @@
     "Devyn Martin"
    ],
    "model_total": 166.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 163.5,
+   "final": 157.0,
+   "result": "Loss"
   },
   {
    "key": "2026-12-31|Missouri State|Sam Houston",
@@ -1453,9 +1453,9 @@
    ],
    "home_out": [],
    "model_total": 140.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 145.5,
+   "final": 146.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|Southern Utah|Eastern Washington",
@@ -1470,9 +1470,9 @@
     "Alton Hamilton IV"
    ],
    "model_total": 149.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 148.5,
+   "final": 177.0,
+   "result": "Win"
   },
   {
    "key": "2026-12-31|UC San Diego|Cal State Fullerton",
@@ -1488,9 +1488,9 @@
    ],
    "home_out": [],
    "model_total": 168.5,
-   "close": null,
-   "final": null,
-   "result": null
+   "close": 165.5,
+   "final": 193.0,
+   "result": "Win"
   },
   {
    "key": "2027-01-02|New Hampshire|UMass Lowell",
@@ -2022,12 +2022,67 @@
    "close": null,
    "final": null,
    "result": null
+  },
+  {
+   "key": "2027-01-02|Cal State Bakersfield|Sacramento State",
+   "date": "2027-01-02",
+   "start": "2027-01-02T22:00:00-05:00",
+   "away": "Cal State Bakersfield",
+   "home": "Sacramento State",
+   "miss_val": 0.45,
+   "away_out": [
+    "Kjay Bradley"
+   ],
+   "home_out": [
+    "Mikey Williams",
+    "Larry Hughes II"
+   ],
+   "model_total": 152.0,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-03|Villanova|Georgetown",
+   "date": "2027-01-03",
+   "start": "2027-01-03T12:00:00-05:00",
+   "away": "Villanova",
+   "home": "Georgetown",
+   "miss_val": 0.33,
+   "away_out": [
+    "Devin Royal"
+   ],
+   "home_out": [
+    "Elmarko Jackson"
+   ],
+   "model_total": 153.5,
+   "close": null,
+   "final": null,
+   "result": null
+  },
+  {
+   "key": "2027-01-03|Canisius|Sacred Heart",
+   "date": "2027-01-03",
+   "start": "2027-01-03T14:00:00-05:00",
+   "away": "Canisius",
+   "home": "Sacred Heart",
+   "miss_val": 0.313,
+   "away_out": [
+    "Preist Ryan"
+   ],
+   "home_out": [
+    "Jojo Wallace"
+   ],
+   "model_total": 155.0,
+   "close": null,
+   "final": null,
+   "result": null
   }
  ],
  "record": {
-  "w": 36,
-  "l": 36,
+  "w": 43,
+  "l": 38,
   "p": 0,
-  "open": 38
+  "open": 32
  }
 }

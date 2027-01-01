@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 9:49 AM ET",
+"updated": "Fri Jan 1, 10:19 AM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -9,7 +9,38 @@
 "start": "2027-01-01T22:00:00.000Z",
 "tip_et": "Fri Jan 1, 5:00 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Devin Vassell",
+"team": "San Antonio Spurs",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Austin Pendergrass",
+"src": "Action Network",
+"rec": "145-140-8",
+"units": 21.7,
+"line": 1.5,
+"odds": -162.0,
+"posted": "10:15 AM"
+}
+],
+"line": 1.5,
+"odds": -150.0,
+"book": "BetMGM",
+"model": {
+"proj": 1.9,
+"min": 30.8,
+"p": 0.598,
+"push": 0.0,
+"ev": -0.003
+}
+}
+],
 "other_picks": 0
 },
 {

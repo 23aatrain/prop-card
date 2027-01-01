@@ -614,15 +614,6 @@
       "note": "KOOGA tracker: questionable (Dec 17); OL, starter status unknown"
     },
     {
-      "team": "Oklahoma",
-      "player": "Tory Blaylock",
-      "pos": "RB",
-      "reason": "plans to enter transfer portal",
-      "source": "https://sports.yahoo.com/college-football/articles/oklahoma-sooners-citrus-bowl-opt-210142822.html",
-      "first_seen": "2026-12-15T12:00:00Z",
-      "note": "Roundtable via Yahoo Dec 24: expected absence (portal plan, window opens Jan 4), not confirmed; Ozark Edge lists portal 12/15; Venables won't address individual decisions"
-    },
-    {
       "team": "Oklahoma State",
       "player": "Jaleel Johnson",
       "pos": "EDGE",
@@ -5987,6 +5978,14 @@
       "source": "https://www.sportsbettingdime.com/news/college-football/2026-bowl-opt-out-tracker-players-injuries/",
       "first_seen": "2026-07-30T12:00:00Z",
       "note": "LB; season-ending knee injury (torn ACL per SBD) suffered before the 2026 season (Franchise OK, dated Jul 30, 2026; SI Dec 29: 'injury just before the season'), so old news; SBD (updated Jan 1 4:01 PM ET): Venables said Jan 1 he is medically cleared but won't play vs Wisconsin"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Tory Blaylock",
+      "reason": "transfer portal",
+      "source": "https://sports.yahoo.com/college-football/betting/article/2026-27-college-football-bowl-schedule-odds-betting-picks-best-bets-for-lsu-iowa-state-005205925.html",
+      "first_seen": "2026-12-15T12:00:00Z",
+      "note": "RB; portal plan first listed Dec 15 (Ozark Edge); Yahoo betting preview (Dec 31 9:49 PM UTC) says he 'hits the portal and will not play' in the Citrus Bowl"
     }
   ]
 }

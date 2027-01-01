@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 5:19 PM ET",
+"updated": "Fri Jan 1, 5:39 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -102,7 +102,38 @@
 "start": "2027-01-02T00:30:00.000Z",
 "tip_et": "Fri Jan 1, 7:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Aaron Gordon",
+"team": "LA Clippers",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 23.5,
+"odds": 100.0,
+"posted": "5:17 PM"
+}
+],
+"line": 23.5,
+"odds": 100.0,
+"book": "",
+"model": {
+"proj": 18.1,
+"min": 26.9,
+"p": 0.758,
+"push": 0.0,
+"ev": 0.516
+}
+}
+],
 "other_picks": 2
 },
 {
@@ -278,6 +309,36 @@
 }
 },
 {
+"player": "Brayden Burries",
+"team": "Milwaukee Bucks",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
+"line": 27.5,
+"odds": -114.0,
+"posted": "5:17 PM"
+}
+],
+"line": 27.5,
+"odds": -114.0,
+"book": "",
+"model": {
+"proj": 25.8,
+"min": 30.9,
+"p": 0.6,
+"push": 0.0,
+"ev": 0.127
+}
+},
+{
 "player": "K.Ware",
 "team": "",
 "stat": "Double-Double",
@@ -302,7 +363,7 @@
 "model": null
 }
 ],
-"other_picks": 1
+"other_picks": 2
 },
 {
 "game": "Dallas Mavericks @ Houston Rockets",

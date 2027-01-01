@@ -3,25 +3,25 @@
 "record": {
 "at_open": {
 "w": 28,
-"l": 21,
+"l": 22,
 "p": 0,
-"units": 4.9
+"units": 3.8
 },
 "vs_close": {
 "w": 26,
-"l": 22,
+"l": 23,
 "p": 1,
-"units": 1.8
+"units": 0.7
 },
-"open": 1,
-"clv_n": 49,
-"clv_avg": 1.12,
+"open": 0,
+"clv_n": 50,
+"clv_avg": 1.08,
 "clv_beat": 32,
 "overs": {
 "w": 25,
-"l": 19,
+"l": 20,
 "p": 0,
-"units": 4.1
+"units": 3.0
 },
 "unders": {
 "w": 3,
@@ -1169,12 +1169,12 @@
 "model": "v2",
 "alert_at": "2026-12-31T02:45:40.620970+00:00",
 "logged": "2026-12-31T03:35:47.973972+00:00",
-"final": null,
-"close": null,
-"result": "",
-"result_close": "",
-"clv_pts": null
+"final": 139,
+"close": 147.5,
+"result": "Loss",
+"result_close": "Loss",
+"clv_pts": -1.0
 }
 ],
-"updated": "2026-12-31T09:07:36.189918+00:00"
+"updated": "2027-01-01T09:08:48.619244+00:00"
 }

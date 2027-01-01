@@ -11,13 +11,13 @@
 },
 "record_v2": {
 "w": 13,
-"l": 14,
+"l": 15,
 "p": 0,
-"units": -2.16,
-"clv_n": 27,
-"clv_avg": 0.46,
+"units": -3.26,
+"clv_n": 28,
+"clv_avg": 0.41,
 "clv_beat": 14,
-"open": 1
+"open": 0
 },
 "bets": [
 {
@@ -992,16 +992,16 @@
 "at": "2026-12-31T02:45:40.620970+00:00",
 "an_id": 303561,
 "model": "v2",
-"final": null,
-"result": "",
-"close": null,
-"clv_pts": null,
-"units_won": null
+"final": 139,
+"result": "Loss",
+"close": 147.5,
+"clv_pts": -1.0,
+"units_won": -1.1
 }
 ],
 "removed": [
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2026-12-31T09:07:36.059158+00:00"
+"updated": "2027-01-01T09:08:48.496477+00:00"
 }

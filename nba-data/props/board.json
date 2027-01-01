@@ -1,5 +1,5 @@
 {
-"updated": "Thu Dec 31, 7:17 PM ET",
+"updated": "Thu Dec 31, 7:48 PM ET",
 "date": "2026-12-31",
 "games": [
 {
@@ -848,14 +848,14 @@
 }
 ],
 "line": 8.5,
-"odds": -129.0,
-"book": "Caesars",
+"odds": 108.0,
+"book": "FanDuel",
 "model": {
 "proj": 8.9,
 "min": 27.6,
 "p": 0.498,
 "push": 0.0,
-"ev": -0.116
+"ev": 0.035
 }
 },
 {
@@ -879,7 +879,7 @@
 ],
 "line": 18.5,
 "odds": -125.0,
-"book": "FanDuel",
+"book": "BetMGM",
 "model": {
 "proj": 19.5,
 "min": 31.3,
@@ -917,14 +917,14 @@
 }
 ],
 "line": 13.5,
-"odds": -110.0,
-"book": "Fanatics",
+"odds": -114.0,
+"book": "FanDuel",
 "model": {
 "proj": 12.8,
 "min": 23.4,
 "p": 0.421,
 "push": 0.0,
-"ev": -0.197
+"ev": -0.21
 }
 }
 ],
@@ -969,7 +969,7 @@
 }
 }
 ],
-"other_picks": 1
+"other_picks": 3
 },
 {
 "game": "New York Knicks @ Phoenix Suns",
@@ -999,14 +999,14 @@
 }
 ],
 "line": 28.5,
-"odds": -115.0,
-"book": "Caesars",
+"odds": -110.0,
+"book": "Fanatics",
 "model": {
 "proj": 28.7,
 "min": 36.4,
 "p": 0.536,
 "push": 0.0,
-"ev": 0.002
+"ev": 0.023
 }
 },
 {
@@ -1029,14 +1029,14 @@
 }
 ],
 "line": 13.5,
-"odds": -130.0,
-"book": "theScore Bet",
+"odds": -125.0,
+"book": "BetMGM",
 "model": {
 "proj": 13.5,
 "min": 34.7,
 "p": 0.553,
 "push": 0.0,
-"ev": -0.021
+"ev": -0.004
 }
 }
 ],

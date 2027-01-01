@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-31T19:06-05:00",
- "updated_et": "Thu Dec 31, 7:06 PM ET",
- "note": "Team grades as of Thu Dec 31 2026, 6:39 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app.",
+ "updated": "2026-12-31T19:07-05:00",
+ "updated_et": "Thu Dec 31, 7:07 PM ET",
+ "note": "Team grades as of Thu Dec 31 2026, 6:39 PM ET, automatic: line move. Model edge = the model's chance minus the price's break-even, at the best price among FanDuel, BetMGM, Caesars, Fanatics, theScore Bet and Novig within 5% of the expert's line. \"Bet\" is the one bet per game his rule picks; \"profitable\" is any other expert prop with a positive edge. Prices move; check the app. Left off because analysts disagree (some Over, some Under): Ja'Kobi Lane receiving yards; Justice Hill rushing yards; Derrick Henry rushing yards.",
  "games": [
   {
    "id": 291069,
@@ -12,130 +12,105 @@
    "kick_et": "Thu Dec 31, 8:15 PM ET",
    "props": [
     {
-     "player": "Justice Hill",
-     "team": "BAL",
-     "stat": "rushing yards",
-     "side": "Under",
-     "expert_line": 39.5,
+     "player": "Tee Higgins",
+     "team": "CIN",
+     "stat": "receptions",
+     "side": "Over",
+     "expert_line": 4.5,
      "experts": [
-      "Derek Carty (Action Network)"
+      "Prop Bet Guy (SportsLine)"
      ],
      "n_experts": 1,
-     "model_proj": 43.2,
+     "model_proj": 4.9,
      "best": {
       "book": "Novig",
-      "line": 39.5,
-      "odds": -111,
-      "edge": -0.002,
-      "p": 0.524,
-      "stake": 55.5
+      "line": 4.5,
+      "odds": -113,
+      "edge": -0.047,
+      "p": 0.484,
+      "stake": 56.5
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [
-      "Derek Carty: There may be some value on the rushing yards prop for Justice Hill. THE BLITZ is projecting him to record 32.85 rushing yards, and the oddsmakers are implying 44.21. The model believes there is a 69% chance he records fewer than 39.5 rushing yards.  If you can get the under at -103 or better, there is some great value here. This play is good down to at least -149.\n\nLove THE BLITZ? Get"
+      "Prop Bet Guy: DraftKings. Tee Higgins is averaging 5 catches per game on 7 targets. He’s cleared this line in 8/13 games, but is under in 3 of the last 4 - one was last week in a game where the Bengals were able to actually run well, and there’s a bad weather game mixed in there as well. I’m buying back into Tee tonight against a Ravens secondary that allows the ninth most catches to wideouts, and"
      ],
      "venues": {
       "novig": {
        "book": "Novig",
-       "line": 39.5,
-       "odds": -111,
-       "edge": -0.002,
-       "p": 0.524,
-       "stake": 55.5
+       "line": 4.5,
+       "odds": -113,
+       "edge": -0.047,
+       "p": 0.484,
+       "stake": 56.5
       },
       "kalshi": {
        "book": "Kalshi",
-       "line": 39.5,
-       "odds": -112,
-       "edge": -0.005,
-       "p": 0.524,
-       "stake": 56.0
+       "line": 4.5,
+       "odds": -116,
+       "edge": -0.053,
+       "p": 0.484,
+       "stake": 58.0
       },
       "book": {
-       "book": "theScore Bet",
-       "line": 39.5,
-       "odds": -120,
-       "edge": -0.022,
-       "p": 0.524,
-       "stake": 60.0
+       "book": "FanDuel",
+       "line": 4.5,
+       "odds": -122,
+       "edge": -0.066,
+       "p": 0.484,
+       "stake": 61.0
       }
      },
      "p_lines": [
       [
-       38.0,
-       0.5062
-      ],
-      [
-       38.5,
-       0.5112
-      ],
-      [
-       39.0,
-       0.5162
-      ],
-      [
-       39.5,
-       0.5237
-      ],
-      [
-       40.0,
-       0.5312
-      ],
-      [
-       40.5,
-       0.5337
-      ],
-      [
-       41.0,
-       0.5387
+       4.5,
+       0.4838
       ]
      ],
      "q": [
-      -4.76,
-      2.08,
-      5.0,
-      8.43,
-      10.86,
-      12.6,
-      14.12,
-      15.49,
-      17.82,
-      19.75,
-      21.41,
-      23.04,
-      24.06,
-      25.61,
-      27.06,
-      29.87,
-      31.44,
-      32.67,
-      33.69,
-      35.26,
-      37.23,
-      39.57,
-      41.76,
-      43.72,
-      45.26,
-      47.3,
-      49.14,
-      50.92,
-      53.42,
-      55.9,
-      57.82,
-      61.41,
-      64.17,
-      68.18,
-      72.32,
-      77.76,
-      83.47,
-      89.4,
-      99.51,
-      111.59,
-      179.4
-     ],
-     "any_analyst": true
+      0.0,
+      0.0,
+      1.07,
+      1.13,
+      1.2,
+      2.02,
+      2.12,
+      2.22,
+      2.32,
+      2.41,
+      2.47,
+      3.09,
+      3.22,
+      3.32,
+      3.42,
+      3.52,
+      3.62,
+      3.99,
+      4.13,
+      4.26,
+      4.4,
+      4.55,
+      4.74,
+      4.87,
+      5.04,
+      5.22,
+      5.44,
+      5.7,
+      5.92,
+      6.1,
+      6.28,
+      6.52,
+      6.84,
+      7.17,
+      7.43,
+      8.01,
+      8.35,
+      9.04,
+      9.65,
+      10.59,
+      16.61
+     ]
     },
     {
      "player": "Justice Hill",
@@ -149,12 +124,12 @@
      "n_experts": 1,
      "model_proj": 2.9,
      "best": {
-      "book": "BetMGM",
+      "book": "Novig",
       "line": 2.5,
-      "odds": -125,
-      "edge": -0.039,
+      "odds": -130,
+      "edge": -0.049,
       "p": 0.516,
-      "stake": 62.5
+      "stake": 65.0
      },
      "price_ok": true,
      "injury": "",
@@ -166,10 +141,10 @@
       "novig": {
        "book": "Novig",
        "line": 2.5,
-       "odds": -133,
-       "edge": -0.055,
+       "odds": -130,
+       "edge": -0.049,
        "p": 0.516,
-       "stake": 66.5
+       "stake": 65.0
       },
       "kalshi": {
        "book": "Kalshi",
@@ -180,12 +155,12 @@
        "stake": 71.0
       },
       "book": {
-       "book": "BetMGM",
+       "book": "theScore Bet",
        "line": 2.5,
-       "odds": -125,
-       "edge": -0.039,
+       "odds": -140,
+       "edge": -0.067,
        "p": 0.516,
-       "stake": 62.5
+       "stake": 70.0
       }
      },
      "p_lines": [
@@ -245,17 +220,18 @@
      "side": "Over",
      "expert_line": 89.5,
      "experts": [
+      "Charlie DiSturco (Action Network)",
       "Frank Ammirante (Action Network)"
      ],
-     "n_experts": 1,
+     "n_experts": 2,
      "model_proj": 97.6,
      "best": {
       "book": "Novig",
-      "line": 89.5,
-      "odds": 102,
-      "edge": -0.071,
-      "p": 0.424,
-      "stake": 49.02
+      "line": 87.5,
+      "odds": -104,
+      "edge": -0.073,
+      "p": 0.436,
+      "stake": 52.0
      },
      "price_ok": true,
      "injury": "",
@@ -264,11 +240,11 @@
      "venues": {
       "novig": {
        "book": "Novig",
-       "line": 89.5,
-       "odds": 102,
-       "edge": -0.071,
-       "p": 0.424,
-       "stake": 49.02
+       "line": 87.5,
+       "odds": -104,
+       "edge": -0.073,
+       "p": 0.436,
+       "stake": 52.0
       },
       "kalshi": {
        "book": "Kalshi",
@@ -414,11 +390,11 @@
      "model_proj": 73.2,
      "best": {
       "book": "Novig",
-      "line": 79.5,
-      "odds": 104,
-      "edge": -0.156,
-      "p": 0.334,
-      "stake": 48.08
+      "line": 77.5,
+      "odds": 108,
+      "edge": -0.132,
+      "p": 0.349,
+      "stake": 46.3
      },
      "price_ok": true,
      "injury": "",
@@ -427,11 +403,11 @@
      "venues": {
       "novig": {
        "book": "Novig",
-       "line": 79.5,
-       "odds": 104,
-       "edge": -0.156,
-       "p": 0.334,
-       "stake": 48.08
+       "line": 77.5,
+       "odds": 108,
+       "edge": -0.132,
+       "p": 0.349,
+       "stake": 46.3
       },
       "kalshi": {
        "book": "Kalshi",
@@ -442,12 +418,12 @@
        "stake": 49.5
       },
       "book": {
-       "book": "Caesars",
-       "line": 75.5,
-       "odds": -114,
-       "edge": -0.171,
-       "p": 0.362,
-       "stake": 57.0
+       "book": "FanDuel",
+       "line": 76.5,
+       "odds": -113,
+       "edge": -0.179,
+       "p": 0.352,
+       "stake": 56.5
       }
      },
      "p_lines": [
@@ -555,30 +531,263 @@
       163.17,
       269.32
      ]
+    },
+    {
+     "player": "Jacoby Brissett",
+     "team": "BAL",
+     "stat": "rushing yards",
+     "side": "Over",
+     "expert_line": 8.5,
+     "experts": [
+      "Collin Whitchurch (Action Network)",
+      "Sean Koerner🔮 (Action Network)"
+     ],
+     "n_experts": 2,
+     "model_proj": 9.3,
+     "best": {
+      "book": "Novig",
+      "line": 8.5,
+      "odds": -122,
+      "edge": -0.2,
+      "p": 0.349,
+      "stake": 61.0
+     },
+     "price_ok": true,
+     "injury": "",
+     "status": "negative",
+     "why": [
+      "Sean Koerner🔮: Jacoby Brissett obviously isn’t as mobile or willing to scramble at this stage of his career, but he’s also faced a brutal schedule for QB rushing production lately. His last 3 matchups against TB, PIT and CLE were the 3rd toughest stretch among QBs over the last 3 weeks in terms of rushing yards allowed over expected.\n\nNow he gets the complete opposite matchup against a Bengals def"
+     ],
+     "venues": {
+      "novig": {
+       "book": "Novig",
+       "line": 8.5,
+       "odds": -122,
+       "edge": -0.2,
+       "p": 0.349,
+       "stake": 61.0
+      },
+      "kalshi": null,
+      "book": null
+     },
+     "p_lines": [
+      [
+       8.5,
+       0.3491
+      ]
+     ],
+     "q": [
+      -13.33,
+      -2.53,
+      -1.36,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.32,
+      2.02,
+      2.67,
+      3.3,
+      3.97,
+      4.7,
+      5.78,
+      6.6,
+      7.61,
+      8.49,
+      9.71,
+      10.87,
+      12.71,
+      13.71,
+      15.38,
+      17.16,
+      18.98,
+      21.17,
+      24.84,
+      28.82,
+      33.48,
+      39.17,
+      49.82,
+      152.64
+     ]
     }
    ],
-   "other_props": [],
+   "other_props": [
+    {
+     "src": "Action Network",
+     "expert": "Sean Koerner🔮",
+     "play": "J.Brissett 15+ Rushing Yards Yes",
+     "odds": 213,
+     "note": "🪜 ",
+     "grade": {
+      "p": 0.242,
+      "be": 0.319,
+      "edge": -0.078,
+      "odds": 213.0,
+      "status": "negative",
+      "note": "Model projection 9.3. At the expert's price; not backtested against prices.",
+      "model": null
+     },
+     "bet": {
+      "stat": "Rushing Yards",
+      "side": "Over",
+      "line": 14.5,
+      "type": "core_bet_type_528_1096_player_rushing_yards_milestones_15_or_more",
+      "pid": 7761,
+      "an_side": "noside",
+      "an_value": 15,
+      "name": "Jacoby Brissett",
+      "team": "BAL"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Collin Whitchurch",
+     "play": "M.Hibner Anytime TD Scorer Yes",
+     "odds": 940,
+     "note": "",
+     "grade": {
+      "p": 0.117,
+      "be": 0.096,
+      "edge": 0.021,
+      "odds": 940.0,
+      "status": "no edge",
+      "note": "No backtested edge: betting the model's anytime TD edges lost 25% a bet in a 2023-26 backtest (the price beat the model). Model: 0.05 rush + rec TDs a game (weighted), opponent factor 0.84; calibrated on 2025-2026.",
+      "model": null,
+      "td_bt": true
+     },
+     "bet": {
+      "stat": "Anytime TD",
+      "side": "Over",
+      "line": 0.5,
+      "type": "core_bet_type_62_anytime_touchdown_scorer",
+      "pid": 334144,
+      "an_side": "noside",
+      "an_value": 0,
+      "name": "Matthew Hibner",
+      "team": "BAL"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Charlie DiSturco",
+     "play": "J.Chase 150+ Receiving Yards Yes",
+     "odds": 750,
+     "note": "",
+     "grade": {
+      "p": 0.127,
+      "be": 0.118,
+      "edge": 0.01,
+      "odds": 750.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 97.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 149.5,
+      "type": "core_bet_type_530_1033_player_receiving_yards_milestones_150_or_more",
+      "pid": 166304,
+      "an_side": "noside",
+      "an_value": 150,
+      "name": "Ja'Marr Chase",
+      "team": "CIN"
+     }
+    },
+    {
+     "src": "Action Network",
+     "expert": "Charlie DiSturco",
+     "play": "J.Chase 125+ Receiving Yards Yes",
+     "odds": 350,
+     "note": "",
+     "grade": {
+      "p": 0.242,
+      "be": 0.222,
+      "edge": 0.02,
+      "odds": 350.0,
+      "status": "no edge",
+      "note": "No backtested edge: this market lost or was flat in the every-prop backtest (2023-2026), so it is never marked profitable. Model projection 97.6. At the expert's price; not backtested against prices.",
+      "model": null,
+      "no_bt": true
+     },
+     "bet": {
+      "stat": "Receiving Yards",
+      "side": "Over",
+      "line": 124.5,
+      "type": "core_bet_type_530_1032_player_receiving_yards_milestones_125_or_more",
+      "pid": 166304,
+      "an_side": "noside",
+      "an_value": 125,
+      "name": "Ja'Marr Chase",
+      "team": "CIN"
+     }
+    }
+   ],
    "lines": [],
-   "model_home": 8.5,
+   "model_home": 9.3,
+   "split": [
+    {
+     "player": "Ja'Kobi Lane",
+     "stat": "receiving yards",
+     "over": [
+      "Eric Cohen (SportsLine)"
+     ],
+     "under": [
+      "Kyle Murray (Action Network)"
+     ]
+    },
+    {
+     "player": "Justice Hill",
+     "stat": "rushing yards",
+     "over": [
+      "David Bearman (SportsLine)"
+     ],
+     "under": [
+      "Collin Whitchurch (Action Network)",
+      "Derek Carty (Action Network)"
+     ]
+    },
+    {
+     "player": "Derrick Henry",
+     "stat": "rushing yards",
+     "over": [
+      "Sandy Plashkes (Action Network)"
+     ],
+     "under": [
+      "Doug Kezirian (Action Network)"
+     ]
+    }
+   ],
    "teaser": {
-    "spread_home": 11.5,
+    "spread_home": 10.5,
     "total": 51.5,
     "legs": [
      {
       "team": "BAL",
-      "line": 11.5,
-      "teased": 17.5,
+      "line": 10.5,
+      "teased": 16.5,
       "kind": null,
       "profitable": false,
-      "note": "+11.5 to +17.5 crosses neither key number: not a classic teaser leg."
+      "note": "+10.5 to +16.5 crosses neither key number: not a classic teaser leg."
      },
      {
       "team": "CIN",
-      "line": -11.5,
-      "teased": -5.5,
+      "line": -10.5,
+      "teased": -4.5,
       "kind": null,
       "profitable": false,
-      "note": "-11.5 to -5.5 crosses the 7, not both: not a classic teaser leg."
+      "note": "-10.5 to -4.5 crosses the 7, not both: not a classic teaser leg."
      }
     ],
     "teaserable": false,
@@ -905,12 +1114,12 @@
      "n_experts": 1,
      "model_proj": 68.8,
      "best": {
-      "book": "FanDuel",
-      "line": 75.5,
-      "odds": -114,
-      "edge": -0.204,
-      "p": 0.329,
-      "stake": 57.0
+      "book": "Kalshi",
+      "line": 74.5,
+      "odds": -131,
+      "edge": -0.23,
+      "p": 0.337,
+      "stake": 65.5
      },
      "price_ok": true,
      "injury": "",
@@ -919,14 +1128,7 @@
       "Sia Nejad: An excellent bounce back spot for Malik Nabers coming off a terrible performance against the Lions. Not only does he get a great matchup versus the Cowboys, but he also gets Jameis Winston at QB. Giants fans may see Winston as a downgrade, but as it relates specifically to Malik Nabers, this should be a huge upgrade. Nabers was excellent mid-season with Winston at the helm (26, 112, 121"
      ],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 75.5,
-       "odds": -115,
-       "edge": -0.206,
-       "p": 0.329,
-       "stake": 57.5
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 74.5,
@@ -935,14 +1137,7 @@
        "p": 0.337,
        "stake": 65.5
       },
-      "book": {
-       "book": "FanDuel",
-       "line": 75.5,
-       "odds": -114,
-       "edge": -0.204,
-       "p": 0.329,
-       "stake": 57.0
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1348,31 +1543,17 @@
      ],
      "n_experts": 1,
      "model_proj": 15.8,
-     "best": {
-      "book": "Fanatics",
-      "line": 13.5,
-      "odds": -135,
-      "edge": 0.032,
-      "p": 0.606,
-      "stake": 67.5
-     },
-     "price_ok": true,
+     "best": null,
+     "price_ok": false,
      "injury": "ESPN: Doubtful",
-     "status": "ruled out",
+     "status": "no price",
      "why": [
       "Derek Carty: There is a value opportunity on Christian McCaffrey's rush attempts prop. THE BLITZ is projecting 17.79 rush attempts for him with a 68% chance that he exceeds 13.5 rush attempts. If you can get the over at -102 or better, there is some great value here. This play is good down to at least -144.\n\nLove THE BLITZ? Get all of Carty’s sports betting projections at EV Analytics: https://eva"
      ],
      "venues": {
       "novig": null,
       "kalshi": null,
-      "book": {
-       "book": "Fanatics",
-       "line": 13.5,
-       "odds": -135,
-       "edge": 0.032,
-       "p": 0.606,
-       "stake": 67.5
-      }
+      "book": null
      },
      "p_lines": [
       [
@@ -1467,7 +1648,7 @@
     "pairs": [],
     "stacks": [],
     "clash": [],
-    "unpriced": 0
+    "unpriced": 1
    }
   },
   {
@@ -1614,26 +1795,19 @@
      "n_experts": 1,
      "model_proj": 53.6,
      "best": {
-      "book": "BetMGM",
-      "line": 48.5,
-      "odds": -115,
-      "edge": -0.069,
-      "p": 0.466,
-      "stake": 57.5
+      "book": "Kalshi",
+      "line": 49.5,
+      "odds": -126,
+      "edge": -0.101,
+      "p": 0.456,
+      "stake": 63.0
      },
      "price_ok": true,
      "injury": "",
      "status": "negative",
      "why": [],
      "venues": {
-      "novig": {
-       "book": "Novig",
-       "line": 49.5,
-       "odds": -117,
-       "edge": -0.083,
-       "p": 0.456,
-       "stake": 58.5
-      },
+      "novig": null,
       "kalshi": {
        "book": "Kalshi",
        "line": 49.5,
@@ -1642,14 +1816,7 @@
        "p": 0.456,
        "stake": 63.0
       },
-      "book": {
-       "book": "BetMGM",
-       "line": 48.5,
-       "odds": -115,
-       "edge": -0.069,
-       "p": 0.466,
-       "stake": 57.5
-      }
+      "book": null
      },
      "p_lines": [
       [

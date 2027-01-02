@@ -17,7 +17,7 @@
 "clv_n": 28,
 "clv_avg": 0.41,
 "clv_beat": 14,
-"open": 4
+"open": 6
 },
 "bets": [
 {
@@ -1025,6 +1025,32 @@
 "units_won": null
 },
 {
+"key": "2027-01-02|New Hampshire|UMass Lowell",
+"date": "2027-01-02",
+"start": "2027-01-02T17:00:00.000Z",
+"away": "New Hampshire",
+"home": "UMass Lowell",
+"neutral": false,
+"side": "Over",
+"line": 137.5,
+"odds": -110,
+"book": "Novig",
+"open_total": 138.5,
+"model_total": 143.2,
+"edge": 4.7,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2027-01-02T03:36:58.812590+00:00",
+"an_id": 298674,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
 "key": "2027-01-02|NJIT|UMBC",
 "date": "2027-01-02",
 "start": "2027-01-02T18:00:00.000Z",
@@ -1077,6 +1103,32 @@
 "units_won": null
 },
 {
+"key": "2027-01-02|Incarnate Word|Houston Christian",
+"date": "2027-01-02",
+"start": "2027-01-02T21:30:00.000Z",
+"away": "Incarnate Word",
+"home": "Houston Christian",
+"neutral": false,
+"side": "Over",
+"line": 139.5,
+"odds": -110,
+"book": "Caesars",
+"open_total": 139.5,
+"model_total": 143.0,
+"edge": 3.5,
+"units": 1,
+"analysts": [],
+"against": [],
+"at": "2027-01-02T04:19:17.247483+00:00",
+"an_id": 298685,
+"model": "v2",
+"final": null,
+"result": "",
+"close": null,
+"clv_pts": null,
+"units_won": null
+},
+{
 "key": "2027-01-02|Arkansas-Pine Bluff|Alabama A&M",
 "date": "2027-01-02",
 "start": "2027-01-02T22:00:00.000Z",
@@ -1107,5 +1159,5 @@
 "2026-12-02|Central Arkansas|Houston",
 "2026-12-02|Fresno State|Santa Clara"
 ],
-"updated": "2027-01-02T03:27:56.474890+00:00"
+"updated": "2027-01-02T09:01:27.428792+00:00"
 }

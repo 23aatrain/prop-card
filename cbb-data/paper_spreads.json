@@ -1,42 +1,42 @@
 {
 "edge": 1.0,
 "season_check": {
-"games": 979,
-"through": "2026-12-31",
+"games": 991,
+"through": "2027-01-01",
 "at_open": {
-"w": 86,
+"w": 87,
 "l": 72,
 "p": 0,
-"pct": 54.4
+"pct": 54.7
 },
 "vs_close": {
-"w": 73,
+"w": 74,
 "l": 85,
 "p": 0,
-"pct": 46.2
+"pct": 46.5
 },
-"clv_avg": 1.26,
-"clv_beat": 112,
+"clv_avg": 1.27,
+"clv_beat": 113,
 "clv_against": 20,
-"n": 158,
+"n": 159,
 "split": {
 "agree": {
 "at_open": {
-"w": 62,
+"w": 63,
 "l": 48,
 "p": 0,
-"pct": 56.4
+"pct": 56.8
 },
 "vs_close": {
-"w": 52,
+"w": 53,
 "l": 58,
 "p": 0,
-"pct": 47.3
+"pct": 47.7
 },
-"clv_avg": 1.61,
-"clv_beat": 86,
+"clv_avg": 1.62,
+"clv_beat": 87,
 "clv_against": 8,
-"n": 110
+"n": 111
 },
 "disagree": {
 "at_open": {
@@ -112,93 +112,93 @@
 },
 "v3_1.0": {
 "at_open": {
-"w": 73,
+"w": 74,
 "l": 64,
 "p": 0,
-"pct": 53.3
+"pct": 53.6
 },
 "vs_close": {
-"w": 68,
+"w": 69,
 "l": 69,
-"p": 0,
-"pct": 49.6
-},
-"clv_avg": 1.27,
-"clv_beat": 94,
-"clv_against": 13,
-"n": 137
-},
-"v2u20_1.0": {
-"at_open": {
-"w": 63,
-"l": 54,
-"p": 0,
-"pct": 53.8
-},
-"vs_close": {
-"w": 57,
-"l": 60,
-"p": 0,
-"pct": 48.7
-},
-"clv_avg": 1.06,
-"clv_beat": 79,
-"clv_against": 15,
-"n": 117
-},
-"v3_1.25": {
-"at_open": {
-"w": 42,
-"l": 30,
-"p": 0,
-"pct": 58.3
-},
-"vs_close": {
-"w": 39,
-"l": 33,
-"p": 0,
-"pct": 54.2
-},
-"clv_avg": 1.65,
-"clv_beat": 57,
-"clv_against": 5,
-"n": 72
-},
-"v2u20_1.25": {
-"at_open": {
-"w": 33,
-"l": 32,
-"p": 0,
-"pct": 50.8
-},
-"vs_close": {
-"w": 31,
-"l": 34,
-"p": 0,
-"pct": 47.7
-},
-"clv_avg": 1.42,
-"clv_beat": 51,
-"clv_against": 4,
-"n": 65
-},
-"v3_1.5": {
-"at_open": {
-"w": 22,
-"l": 18,
-"p": 0,
-"pct": 55.0
-},
-"vs_close": {
-"w": 20,
-"l": 20,
 "p": 0,
 "pct": 50.0
 },
-"clv_avg": 2.05,
-"clv_beat": 36,
+"clv_avg": 1.28,
+"clv_beat": 95,
+"clv_against": 13,
+"n": 138
+},
+"v2u20_1.0": {
+"at_open": {
+"w": 64,
+"l": 54,
+"p": 0,
+"pct": 54.2
+},
+"vs_close": {
+"w": 58,
+"l": 60,
+"p": 0,
+"pct": 49.2
+},
+"clv_avg": 1.07,
+"clv_beat": 80,
+"clv_against": 15,
+"n": 118
+},
+"v3_1.25": {
+"at_open": {
+"w": 43,
+"l": 30,
+"p": 0,
+"pct": 58.9
+},
+"vs_close": {
+"w": 40,
+"l": 33,
+"p": 0,
+"pct": 54.8
+},
+"clv_avg": 1.66,
+"clv_beat": 58,
+"clv_against": 5,
+"n": 73
+},
+"v2u20_1.25": {
+"at_open": {
+"w": 34,
+"l": 32,
+"p": 0,
+"pct": 51.5
+},
+"vs_close": {
+"w": 32,
+"l": 34,
+"p": 0,
+"pct": 48.5
+},
+"clv_avg": 1.45,
+"clv_beat": 52,
+"clv_against": 4,
+"n": 66
+},
+"v3_1.5": {
+"at_open": {
+"w": 23,
+"l": 18,
+"p": 0,
+"pct": 56.1
+},
+"vs_close": {
+"w": 21,
+"l": 20,
+"p": 0,
+"pct": 51.2
+},
+"clv_avg": 2.07,
+"clv_beat": 37,
 "clv_against": 1,
-"n": 40
+"n": 41
 },
 "v2u20_1.5": {
 "at_open": {
@@ -220,21 +220,21 @@
 },
 "v3m0": {
 "at_open": {
-"w": 56,
+"w": 57,
 "l": 44,
 "p": 0,
-"pct": 56.0
+"pct": 56.4
 },
 "vs_close": {
-"w": 53,
+"w": 54,
 "l": 47,
 "p": 0,
-"pct": 53.0
+"pct": 53.5
 },
-"clv_avg": 1.41,
-"clv_beat": 73,
+"clv_avg": 1.42,
+"clv_beat": 74,
 "clv_against": 9,
-"n": 100
+"n": 101
 },
 "v3m2": {
 "at_open": {
@@ -291,8 +291,8 @@
 "n": 9
 },
 "r_move": {
-"v2": 0.407,
-"v3": 0.467
+"v2": 0.41,
+"v3": 0.469
 },
 "cur4": {
 "at_open": {
@@ -1492,6 +1492,102 @@
 "result": ""
 },
 {
+"key": "2027-01-02|Florida Gulf Coast|Little Rock|aat",
+"rule": "aat",
+"day": "2027-01-01",
+"at": "2027-01-02T03:47:34.302496+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T01:00Z",
+"away": "Florida Gulf Coast",
+"home": "Little Rock",
+"neutral": false,
+"an_id": 298648,
+"an_side": "away",
+"side": "Florida Gulf Coast",
+"line": 3.5,
+"odds": -113,
+"book": "Novig",
+"open_line": 3.5,
+"consensus": 3.5,
+"model_line": 2.3,
+"edge": 1.16,
+"cur_line": -0.6,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2027-01-02|Florida Gulf Coast|Little Rock|cur4",
+"rule": "cur4",
+"day": "2027-01-01",
+"at": "2027-01-02T03:47:34.302496+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T01:00Z",
+"away": "Florida Gulf Coast",
+"home": "Little Rock",
+"neutral": false,
+"an_id": 298648,
+"an_side": "away",
+"side": "Florida Gulf Coast",
+"line": 3.5,
+"odds": -113,
+"book": "Novig",
+"open_line": 3.5,
+"consensus": 3.5,
+"model_line": -0.6,
+"edge": 4.12,
+"cur_line": -0.6,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2027-01-02|Florida Gulf Coast|Little Rock|v3",
+"rule": "v3",
+"day": "2027-01-01",
+"at": "2027-01-02T03:47:34.302496+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T01:00Z",
+"away": "Florida Gulf Coast",
+"home": "Little Rock",
+"neutral": false,
+"an_id": 298648,
+"an_side": "away",
+"side": "Florida Gulf Coast",
+"line": 3.5,
+"odds": -113,
+"book": "Novig",
+"open_line": 3.5,
+"consensus": 3.5,
+"model_line": 2.3,
+"edge": 1.16,
+"cur_line": -0.6,
+"agree": 1,
+"result": ""
+},
+{
+"key": "2027-01-02|TCU|Houston",
+"rule": "v2",
+"day": "2027-01-01",
+"at": "2027-01-02T04:08:42.043993+00:00",
+"date": "2027-01-02",
+"start": "2027-01-03T01:00Z",
+"away": "TCU",
+"home": "Houston",
+"neutral": false,
+"an_id": 301853,
+"an_side": "home",
+"side": "Houston",
+"line": -13.0,
+"odds": -110,
+"book": "Caesars",
+"open_line": -13.0,
+"consensus": -13.5,
+"model_line": -14.1,
+"edge": 1.12,
+"cur_line": -12.3,
+"agree": 0,
+"result": ""
+},
+{
 "key": "2027-01-02|Nevada|Wyoming|v3",
 "rule": "v3",
 "day": "2027-01-01",
@@ -1597,7 +1693,7 @@
 "close_w": 2,
 "close_l": 2,
 "clv_avg": 1.75,
-"open": 1
+"open": 2
 },
 "v3": {
 "w": 6,
@@ -1607,7 +1703,7 @@
 "close_w": 5,
 "close_l": 6,
 "clv_avg": 1.14,
-"open": 9
+"open": 10
 },
 "v2": {
 "w": 7,
@@ -1617,7 +1713,7 @@
 "close_w": 6,
 "close_l": 6,
 "clv_avg": 1.29,
-"open": 8
+"open": 9
 },
 "cur4": {
 "w": 1,
@@ -1627,8 +1723,8 @@
 "close_w": 1,
 "close_l": 0,
 "clv_avg": 1.0,
-"open": 0
+"open": 1
 }
 },
-"updated": "2027-01-02T03:27:57.018246+00:00"
+"updated": "2027-01-02T09:01:27.978792+00:00"
 }

@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 6:51 PM ET",
+"updated": "Fri Jan 1, 7:01 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -93,7 +93,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 0
+"other_picks": 3
 },
 {
 "game": "LA Clippers @ Toronto Raptors",
@@ -214,14 +214,14 @@
 }
 ],
 "line": 5.5,
-"odds": -122.0,
+"odds": -118.0,
 "book": "FanDuel",
 "model": {
 "proj": 6.1,
 "min": 34.7,
 "p": 0.533,
 "push": 0.0,
-"ev": -0.03
+"ev": -0.015
 }
 },
 {
@@ -433,14 +433,14 @@
 }
 ],
 "line": 4.5,
-"odds": 130.0,
+"odds": 132.0,
 "book": "FanDuel",
 "model": {
 "proj": 4.4,
 "min": 22.4,
 "p": 0.426,
 "push": 0.0,
-"ev": -0.02
+"ev": -0.012
 }
 },
 {
@@ -655,14 +655,14 @@
 }
 ],
 "line": 9.5,
-"odds": -115.0,
-"book": "Fanatics",
+"odds": -125.0,
+"book": "FanDuel",
 "model": {
 "proj": 9.8,
 "min": 15.8,
 "p": 0.486,
 "push": 0.0,
-"ev": -0.092
+"ev": -0.126
 }
 },
 {

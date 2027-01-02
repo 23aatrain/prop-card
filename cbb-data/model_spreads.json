@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T22:22:45.573166+00:00",
+"updated": "2027-01-02T03:27:56.020994+00:00",
 "edge": 1.0,
 "season_check": {
 "games": 979,
@@ -316,33 +316,6 @@
 }
 },
 "games": [
-{
-"date": "2027-01-01",
-"start": "2027-01-02T00:00Z",
-"home": "Rider",
-"away": "Fairfield",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mk3": -6.6221,
-"p_mkt": -5.5724,
-"p_pts": -2.84,
-"p_luck": -4.0024,
-"p_fast": 0.5239,
-"site": 1.0,
-"ats3": -0.3333,
-"ats10": -1.5357,
-"last": -0.3698,
-"lk": 9.7267,
-"rest": 0.0,
-"g7": 0.0,
-"away_run": 0.0,
-"gp": 14.0,
-"mv5": 0.25,
-"mv15": 0.6316,
-"mvc": 0.0
-}
-},
 {
 "date": "2027-01-02",
 "start": "2027-01-02T17:00Z",
@@ -691,6 +664,33 @@
 "gp": 15.0,
 "mv5": -0.5625,
 "mv15": -0.4722,
+"mvc": 0.0
+}
+},
+{
+"date": "2027-01-02",
+"start": "2027-01-02T18:00Z",
+"home": "Long Island University",
+"away": "Le Moyne",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mk3": 5.7554,
+"p_mkt": 5.3407,
+"p_pts": 3.8381,
+"p_luck": 4.9057,
+"p_fast": 4.7723,
+"site": 1.0,
+"ats3": 3.6667,
+"ats10": -2.3929,
+"last": -3.1844,
+"lk": -7.3852,
+"rest": 0.0,
+"g7": 0.0,
+"away_run": 3.0,
+"gp": 15.0,
+"mv5": 0.6875,
+"mv15": 0.2659,
 "mvc": 0.0
 }
 },
@@ -1318,33 +1318,6 @@
 {
 "date": "2027-01-02",
 "start": "2027-01-02T19:00Z",
-"home": "Long Island University",
-"away": "Le Moyne",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mk3": 5.7554,
-"p_mkt": 5.3407,
-"p_pts": 3.8381,
-"p_luck": 4.9057,
-"p_fast": 4.7723,
-"site": 1.0,
-"ats3": 3.6667,
-"ats10": -2.3929,
-"last": -3.1844,
-"lk": -7.3852,
-"rest": 0.0,
-"g7": 0.0,
-"away_run": 3.0,
-"gp": 15.0,
-"mv5": 0.6875,
-"mv15": 0.2659,
-"mvc": 0.0
-}
-},
-{
-"date": "2027-01-02",
-"start": "2027-01-02T19:00Z",
 "home": "Chicago State",
 "away": "Central Connecticut",
 "neutral": false,
@@ -1831,33 +1804,6 @@
 {
 "date": "2027-01-02",
 "start": "2027-01-02T20:00Z",
-"home": "Alabama State",
-"away": "Mississippi Valley State",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mk3": 6.5132,
-"p_mkt": 8.6244,
-"p_pts": 3.4923,
-"p_luck": 2.0194,
-"p_fast": 8.2874,
-"site": 1.0,
-"ats3": 2.3333,
-"ats10": -4.7143,
-"last": 1.6043,
-"lk": 4.65,
-"rest": -1.0,
-"g7": -1.0,
-"away_run": -14.0,
-"gp": 14.0,
-"mv5": -1.25,
-"mv15": -1.725,
-"mvc": 0.0
-}
-},
-{
-"date": "2027-01-02",
-"start": "2027-01-02T20:00Z",
 "home": "Valparaiso",
 "away": "Southern Illinois",
 "neutral": false,
@@ -2074,33 +2020,6 @@
 {
 "date": "2027-01-02",
 "start": "2027-01-02T20:30Z",
-"home": "Wake Forest",
-"away": "Virginia Tech",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mk3": -0.5158,
-"p_mkt": 0.7982,
-"p_pts": 5.841,
-"p_luck": 5.8355,
-"p_fast": 10.1221,
-"site": 1.0,
-"ats3": 2.6667,
-"ats10": 4.5,
-"last": 1.1253,
-"lk": -0.5348,
-"rest": 7.0,
-"g7": -1.0,
-"away_run": 0.0,
-"gp": 14.0,
-"mv5": 0.25,
-"mv15": 0.0947,
-"mvc": 0.0
-}
-},
-{
-"date": "2027-01-02",
-"start": "2027-01-02T20:30Z",
 "home": "Sam Houston",
 "away": "Florida International",
 "neutral": false,
@@ -2284,6 +2203,33 @@
 "gp": 15.0,
 "mv5": -0.375,
 "mv15": 0.05,
+"mvc": 0.0
+}
+},
+{
+"date": "2027-01-02",
+"start": "2027-01-02T21:00Z",
+"home": "Alabama State",
+"away": "Mississippi Valley State",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mk3": 6.5132,
+"p_mkt": 8.6244,
+"p_pts": 3.4923,
+"p_luck": 2.0194,
+"p_fast": 8.2874,
+"site": 1.0,
+"ats3": 2.3333,
+"ats10": -4.7143,
+"last": 1.6043,
+"lk": 4.65,
+"rest": -1.0,
+"g7": -1.0,
+"away_run": -14.0,
+"gp": 14.0,
+"mv5": -1.25,
+"mv15": -1.725,
 "mvc": 0.0
 }
 },
@@ -2668,6 +2614,33 @@
 {
 "date": "2027-01-02",
 "start": "2027-01-02T21:30Z",
+"home": "Coppin State",
+"away": "Delaware State",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mk3": 3.5037,
+"p_mkt": 3.9193,
+"p_pts": 7.3068,
+"p_luck": 6.5229,
+"p_fast": 11.8153,
+"site": 1.0,
+"ats3": 14.3333,
+"ats10": 3.6429,
+"last": 5.0036,
+"lk": 1.815,
+"rest": 0.0,
+"g7": 0.0,
+"away_run": 4.0,
+"gp": 15.0,
+"mv5": -0.5,
+"mv15": -0.0167,
+"mvc": 0.0
+}
+},
+{
+"date": "2027-01-02",
+"start": "2027-01-02T21:30Z",
 "home": "Northwestern State",
 "away": "LSU New Orleans",
 "neutral": false,
@@ -2905,33 +2878,6 @@
 "gp": 14.0,
 "mv5": -0.625,
 "mv15": 0.1354,
-"mvc": 0.0
-}
-},
-{
-"date": "2027-01-02",
-"start": "2027-01-02T22:00Z",
-"home": "Coppin State",
-"away": "Delaware State",
-"neutral": false,
-"ok": true,
-"v2": {
-"p_mk3": 3.5037,
-"p_mkt": 3.9193,
-"p_pts": 7.3068,
-"p_luck": 6.5229,
-"p_fast": 11.8153,
-"site": 1.0,
-"ats3": 14.3333,
-"ats10": 3.6429,
-"last": 5.0036,
-"lk": 1.815,
-"rest": 0.0,
-"g7": 0.0,
-"away_run": 4.0,
-"gp": 15.0,
-"mv5": -0.5,
-"mv15": -0.0167,
 "mvc": 0.0
 }
 },
@@ -4093,6 +4039,33 @@
 "gp": 14.0,
 "mv5": -0.0625,
 "mv15": 0.2986,
+"mvc": 0.0
+}
+},
+{
+"date": "2027-01-02",
+"start": "2027-01-02T20:30Z",
+"home": "Wake Forest",
+"away": "Virginia Tech",
+"neutral": false,
+"ok": true,
+"v2": {
+"p_mk3": -0.5158,
+"p_mkt": 0.7982,
+"p_pts": 5.841,
+"p_luck": 5.8355,
+"p_fast": 10.1221,
+"site": 1.0,
+"ats3": 2.6667,
+"ats10": 4.5,
+"last": 1.1253,
+"lk": -0.5348,
+"rest": 7.0,
+"g7": -1.0,
+"away_run": 0.0,
+"gp": 14.0,
+"mv5": 0.25,
+"mv15": 0.0947,
 "mvc": 0.0
 }
 },

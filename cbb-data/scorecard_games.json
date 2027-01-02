@@ -1,5 +1,5 @@
 {
-"updated": "2027-01-01T12:23:20+00:00",
+"updated": "2027-01-02T12:12:35+00:00",
 "games": [
 {
 "key": "2026-11-30|Montana|Arizona State",
@@ -14232,9 +14232,9 @@
 "model": -0.66,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 12.0,
+"open": 1.5,
+"close": 1.5
 },
 {
 "key": "2027-01-01|Charleston Southern|Longwood",
@@ -14245,9 +14245,9 @@
 "model": -5.77,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -4.0,
+"open": -5.5,
+"close": -4.5
 },
 {
 "key": "2027-01-01|Merrimack|Manhattan",
@@ -14258,9 +14258,9 @@
 "model": 3.8,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -4.0,
+"open": 3.5,
+"close": 4.5
 },
 {
 "key": "2027-01-01|Canisius|Marist",
@@ -14271,9 +14271,9 @@
 "model": -10.67,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 28.0,
+"open": -12.5,
+"close": -13.5
 },
 {
 "key": "2027-01-01|Drake|Murray State",
@@ -14284,9 +14284,9 @@
 "model": -16.66,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 21.0,
+"open": -15.5,
+"close": -15.5
 },
 {
 "key": "2027-01-01|Saint Peter's|Quinnipiac",
@@ -14297,9 +14297,9 @@
 "model": -4.55,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 1.0,
+"open": -4.5,
+"close": -4.5
 },
 {
 "key": "2027-01-01|Presbyterian|Radford",
@@ -14310,9 +14310,9 @@
 "model": -2.26,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 8.0,
+"open": -1.5,
+"close": -1.5
 },
 {
 "key": "2027-01-01|Fairfield|Rider",
@@ -14323,9 +14323,9 @@
 "model": 7.62,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": -20.0,
+"open": 9.5,
+"close": 9.5
 },
 {
 "key": "2027-01-01|Niagara|Sacred Heart",
@@ -14336,9 +14336,9 @@
 "model": -4.43,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 17.0,
+"open": -4.5,
+"close": -6.5
 },
 {
 "key": "2027-01-01|Iona|Siena",
@@ -14349,9 +14349,9 @@
 "model": -7.11,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 13.0,
+"open": -8.5,
+"close": -7.5
 },
 {
 "key": "2027-01-01|UNC Asheville|South Carolina Upstate",
@@ -14362,9 +14362,9 @@
 "model": 1.6,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 8.0,
+"open": -1.5,
+"close": 1.5
 },
 {
 "key": "2027-01-01|Gardner-Webb|Winthrop",
@@ -14375,9 +14375,9 @@
 "model": -7.23,
 "torvik": true,
 "taken": "2026-12-30T13:06:00-05:00",
-"margin": null,
-"open": null,
-"close": null
+"margin": 18.0,
+"open": -5.5,
+"close": -5.5
 },
 {
 "key": "2027-01-02|Jacksonville|Abilene Christian",
@@ -16156,6 +16156,331 @@
 "model": -4.58,
 "torvik": true,
 "taken": "2026-12-31T14:43:42-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|St. John's|Butler",
+"date": "2027-01-03",
+"away": "St. John's",
+"home": "Butler",
+"neutral": false,
+"model": 8.22,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Wichita State|Charlotte",
+"date": "2027-01-03",
+"away": "Wichita State",
+"home": "Charlotte",
+"neutral": false,
+"model": 1.98,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|UConn|Creighton",
+"date": "2027-01-03",
+"away": "UConn",
+"home": "Creighton",
+"neutral": false,
+"model": 2.87,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Green Bay|Detroit Mercy",
+"date": "2027-01-03",
+"away": "Green Bay",
+"home": "Detroit Mercy",
+"neutral": false,
+"model": 4.7,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Washington State|Fresno State",
+"date": "2027-01-03",
+"away": "Washington State",
+"home": "Fresno State",
+"neutral": false,
+"model": 1.04,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Villanova|Georgetown",
+"date": "2027-01-03",
+"away": "Villanova",
+"home": "Georgetown",
+"neutral": false,
+"model": 1.22,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|South Carolina Upstate|High Point",
+"date": "2027-01-03",
+"away": "South Carolina Upstate",
+"home": "High Point",
+"neutral": false,
+"model": -25.81,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Youngstown State|IU Indianapolis",
+"date": "2027-01-03",
+"away": "Youngstown State",
+"home": "IU Indianapolis",
+"neutral": false,
+"model": -2.47,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Fairfield|Iona",
+"date": "2027-01-03",
+"away": "Fairfield",
+"home": "Iona",
+"neutral": false,
+"model": -3.93,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Presbyterian|Longwood",
+"date": "2027-01-03",
+"away": "Presbyterian",
+"home": "Longwood",
+"neutral": false,
+"model": -2.1,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Niagara|Marist",
+"date": "2027-01-03",
+"away": "Niagara",
+"home": "Marist",
+"neutral": false,
+"model": -5.94,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Quinnipiac|Merrimack",
+"date": "2027-01-03",
+"away": "Quinnipiac",
+"home": "Merrimack",
+"neutral": false,
+"model": -8.69,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Manhattan|Mount St. Mary's",
+"date": "2027-01-03",
+"away": "Manhattan",
+"home": "Mount St. Mary's",
+"neutral": false,
+"model": -0.07,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Cleveland State|Northern Kentucky",
+"date": "2027-01-03",
+"away": "Cleveland State",
+"home": "Northern Kentucky",
+"neutral": false,
+"model": -8.21,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Minnesota|Northwestern",
+"date": "2027-01-03",
+"away": "Minnesota",
+"home": "Northwestern",
+"neutral": false,
+"model": 7.23,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Milwaukee|Oakland",
+"date": "2027-01-03",
+"away": "Milwaukee",
+"home": "Oakland",
+"neutral": false,
+"model": -2.4,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Charleston Southern|Radford",
+"date": "2027-01-03",
+"away": "Charleston Southern",
+"home": "Radford",
+"neutral": false,
+"model": -5.79,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Northern Illinois|Robert Morris",
+"date": "2027-01-03",
+"away": "Northern Illinois",
+"home": "Robert Morris",
+"neutral": false,
+"model": 4.46,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Canisius|Sacred Heart",
+"date": "2027-01-03",
+"away": "Canisius",
+"home": "Sacred Heart",
+"neutral": false,
+"model": -9.54,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Rider|Saint Peter's",
+"date": "2027-01-03",
+"away": "Rider",
+"home": "Saint Peter's",
+"neutral": false,
+"model": -7.84,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Memphis|South Florida",
+"date": "2027-01-03",
+"away": "Memphis",
+"home": "South Florida",
+"neutral": false,
+"model": 0.09,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Rice|Tulane",
+"date": "2027-01-03",
+"away": "Rice",
+"home": "Tulane",
+"neutral": false,
+"model": -2.4,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Florida Atlantic|Tulsa",
+"date": "2027-01-03",
+"away": "Florida Atlantic",
+"home": "Tulsa",
+"neutral": false,
+"model": -10.86,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Winthrop|UNC Asheville",
+"date": "2027-01-03",
+"away": "Winthrop",
+"home": "UNC Asheville",
+"neutral": false,
+"model": -2.12,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
+"margin": null,
+"open": null,
+"close": null
+},
+{
+"key": "2027-01-03|Purdue Fort Wayne|Wright State",
+"date": "2027-01-03",
+"away": "Purdue Fort Wayne",
+"home": "Wright State",
+"neutral": false,
+"model": -17.9,
+"torvik": true,
+"taken": "2027-01-01T14:59:21-05:00",
 "margin": null,
 "open": null,
 "close": null

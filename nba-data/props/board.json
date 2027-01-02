@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 7:22 PM ET",
+"updated": "Fri Jan 1, 7:32 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -49,7 +49,7 @@
 "home": "Detroit Pistons",
 "start": "2027-01-02T00:30:00.000Z",
 "tip_et": "Fri Jan 1, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Anthony Black",
@@ -93,7 +93,7 @@
 "src": "Action Network"
 }
 ],
-"other_picks": 3
+"other_picks": 5
 },
 {
 "game": "LA Clippers @ Toronto Raptors",
@@ -101,7 +101,7 @@
 "home": "Toronto Raptors",
 "start": "2027-01-02T00:30:00.000Z",
 "tip_et": "Fri Jan 1, 7:30 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Keaton Wagler",
@@ -200,8 +200,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -214,14 +214,14 @@
 }
 ],
 "line": 5.5,
-"odds": -118.0,
-"book": "FanDuel",
+"odds": -121.0,
+"book": "",
 "model": {
 "proj": 6.1,
 "min": 34.7,
 "p": 0.533,
 "push": 0.0,
-"ev": -0.015
+"ev": -0.026
 }
 },
 {
@@ -230,8 +230,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Topper",
@@ -244,14 +244,14 @@
 }
 ],
 "line": 4.5,
-"odds": -104.0,
-"book": "FanDuel",
+"odds": 102.0,
+"book": "",
 "model": {
 "proj": 4.1,
 "min": 29.2,
 "p": 0.388,
 "push": 0.0,
-"ev": -0.24
+"ev": -0.217
 }
 },
 {
@@ -529,14 +529,14 @@
 }
 ],
 "line": 13.5,
-"odds": -104.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 13.2,
 "min": 30.6,
 "p": 0.43,
 "push": 0.0,
-"ev": -0.156
+"ev": -0.171
 }
 },
 {
@@ -594,7 +594,7 @@
 "model": null
 }
 ],
-"other_picks": 2
+"other_picks": 3
 },
 {
 "game": "Dallas Mavericks @ Houston Rockets",

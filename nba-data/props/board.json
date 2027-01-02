@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 7:53 PM ET",
+"updated": "Fri Jan 1, 8:13 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -293,7 +293,7 @@
 "home": "Milwaukee Bucks",
 "start": "2027-01-02T01:00:00.000Z",
 "tip_et": "Fri Jan 1, 8:00 PM ET",
-"started": false,
+"started": true,
 "props": [
 {
 "player": "Joel Embiid",
@@ -401,8 +401,8 @@
 "stat": "Rebounds",
 "side": "Over",
 "n_experts": 5,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Collin Whitchurch",
@@ -450,15 +450,75 @@
 "posted": "8:32 AM"
 }
 ],
-"line": 10.5,
-"odds": 100.0,
-"book": "BetMGM",
+"line": 9.5,
+"odds": 101.0,
+"book": "",
 "model": {
 "proj": 10.9,
 "min": 31.6,
-"p": 0.496,
+"p": 0.606,
 "push": 0.0,
-"ev": -0.007
+"ev": 0.217
+}
+},
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"stat": "Rebounds",
+"side": "Under",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 3.5,
+"odds": -120.0,
+"posted": "7:54 PM"
+}
+],
+"line": 3.5,
+"odds": -120.0,
+"book": "",
+"model": {
+"proj": 3.3,
+"min": 33.3,
+"p": 0.59,
+"push": 0.0,
+"ev": 0.082
+}
+},
+{
+"player": "Tyrese Maxey",
+"team": "Philadelphia 76ers",
+"stat": "Points",
+"side": "Over",
+"n_experts": 1,
+"status": "closed",
+"why": "Game has started.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 23.5,
+"odds": -112.0,
+"posted": "7:55 PM"
+}
+],
+"line": 23.5,
+"odds": -112.0,
+"book": "",
+"model": {
+"proj": 23.9,
+"min": 33.3,
+"p": 0.474,
+"push": 0.0,
+"ev": -0.103
 }
 },
 {
@@ -467,8 +527,8 @@
 "stat": "Assists",
 "side": "Over",
 "n_experts": 3,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Kyle Murray",
@@ -498,15 +558,15 @@
 "posted": "6:39 PM"
 }
 ],
-"line": 4.5,
-"odds": 120.0,
-"book": "BetMGM",
+"line": 7.5,
+"odds": 830.0,
+"book": "",
 "model": {
 "proj": 4.4,
 "min": 22.4,
-"p": 0.426,
+"p": 0.092,
 "push": 0.0,
-"ev": -0.063
+"ev": -0.148
 }
 },
 {
@@ -515,8 +575,8 @@
 "stat": "Reb+Ast",
 "side": "Over",
 "n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"status": "closed",
+"why": "Game has started.",
 "experts": [
 {
 "name": "Prop Bomb \ud83c\udfdd",
@@ -529,14 +589,14 @@
 }
 ],
 "line": 13.5,
-"odds": -110.0,
-"book": "BetMGM",
+"odds": -120.0,
+"book": "",
 "model": {
 "proj": 13.2,
 "min": 30.6,
 "p": 0.43,
 "push": 0.0,
-"ev": -0.179
+"ev": -0.211
 }
 },
 {
@@ -567,6 +627,36 @@
 "p": 0.6,
 "push": 0.0,
 "ev": 0.127
+}
+},
+{
+"player": "Tyler Herro",
+"team": "Milwaukee Bucks",
+"stat": "PRA",
+"side": "Over",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 29.5,
+"odds": -115.0,
+"posted": "7:55 PM"
+}
+],
+"line": 29.5,
+"odds": -115.0,
+"book": "",
+"model": {
+"proj": 28.5,
+"min": 32.4,
+"p": 0.431,
+"push": 0.0,
+"ev": -0.194
 }
 },
 {
@@ -635,6 +725,156 @@
 },
 "logged": "Jan 1 8:27 AM",
 "src": "Action Network"
+},
+{
+"player": "Fred VanVleet",
+"team": "Houston Rockets",
+"stat": "Threes",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 2.5,
+"odds": 138.0,
+"posted": "7:54 PM"
+}
+],
+"line": 2.5,
+"odds": 136.0,
+"book": "FanDuel",
+"model": {
+"proj": 2.5,
+"min": 28.5,
+"p": 0.45,
+"push": 0.0,
+"ev": 0.061
+}
+},
+{
+"player": "Max Christie",
+"team": "Dallas Mavericks",
+"stat": "Rebounds",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 3.5,
+"odds": 176.0,
+"posted": "7:54 PM"
+}
+],
+"line": 2.5,
+"odds": -108.0,
+"book": "FanDuel",
+"model": {
+"proj": 2.4,
+"min": 19.2,
+"p": 0.429,
+"push": 0.0,
+"ev": -0.174
+}
+},
+{
+"player": "Morez Johnson Jr.",
+"team": "Dallas Mavericks",
+"stat": "Assists",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 2.5,
+"odds": 102.0,
+"posted": "7:55 PM"
+}
+],
+"line": 2.5,
+"odds": -105.0,
+"book": "theScore Bet",
+"model": {
+"proj": 2.0,
+"min": 26.6,
+"p": 0.317,
+"push": 0.0,
+"ev": -0.38
+}
+},
+{
+"player": "Naji Marshall",
+"team": "Dallas Mavericks",
+"stat": "Steals",
+"side": "Over",
+"n_experts": 1,
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 1.5,
+"odds": 136.0,
+"posted": "7:54 PM"
+}
+],
+"line": 1.5,
+"odds": 136.0,
+"book": "",
+"model": {
+"proj": 1.4,
+"min": 19.5,
+"p": 0.389,
+"push": 0.0,
+"ev": -0.081
+}
+},
+{
+"player": "Zaccharie Risacher",
+"team": "Dallas Mavericks",
+"stat": "PRA",
+"side": "Under",
+"n_experts": 1,
+"status": "left out",
+"why": "PRA props are left out: they lost in the backtest.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 19.5,
+"odds": -158.0,
+"posted": "7:55 PM"
+}
+],
+"line": 19.5,
+"odds": -158.0,
+"book": "",
+"model": {
+"proj": 16.0,
+"min": 26.2,
+"p": 0.697,
+"push": 0.0,
+"ev": 0.138
+}
 }
 ],
 "other_picks": 0
@@ -684,15 +924,15 @@
 "posted": "3:47 PM"
 }
 ],
-"line": 9.5,
-"odds": -125.0,
-"book": "FanDuel",
+"line": 10.5,
+"odds": 100.0,
+"book": "Caesars",
 "model": {
 "proj": 9.8,
 "min": 15.8,
-"p": 0.486,
+"p": 0.42,
 "push": 0.0,
-"ev": -0.126
+"ev": -0.159
 }
 },
 {

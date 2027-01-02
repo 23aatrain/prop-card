@@ -58,10 +58,10 @@
   {
    "home": "Georgia",
    "away": "BYU",
-   "home_points": "0",
-   "away_points": "0",
-   "final": false,
-   "status": "1/1 - 4:00 PM EST",
+   "home_points": "31",
+   "away_points": "15",
+   "final": true,
+   "status": "Final",
    "start": "2027-01-01T21:00Z"
   },
   {

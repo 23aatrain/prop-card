@@ -1,5 +1,5 @@
 {
-"updated": "Sat Jan 2, 7:44 AM ET",
+"updated": "Sat Jan 2, 8:15 AM ET",
 "date": "2027-01-02",
 "games": [
 {
@@ -37,7 +37,7 @@
 "min": 28.8,
 "p": 0.602,
 "push": 0.0,
-"ev": 0.003
+"ev": 0.004
 }
 }
 ],
@@ -80,7 +80,38 @@
 "start": "2027-01-03T00:30:00.000Z",
 "tip_et": "Sat Jan 2, 7:30 PM ET",
 "started": false,
-"props": [],
+"props": [
+{
+"player": "Daniel Gafford",
+"team": "Dallas Mavericks",
+"stat": "Pts+Reb",
+"side": "Over",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "653-607-29",
+"units": 87.0,
+"line": 19.5,
+"odds": 100.0,
+"posted": "8:10 AM"
+}
+],
+"line": 19.5,
+"odds": -120.0,
+"book": "FanDuel",
+"model": {
+"proj": 19.5,
+"min": 29.8,
+"p": 0.464,
+"push": 0.0,
+"ev": -0.149
+}
+}
+],
 "other_picks": 0
 },
 {
@@ -116,9 +147,9 @@
 "model": {
 "proj": 34.2,
 "min": 33.6,
-"p": 0.448,
+"p": 0.449,
 "push": 0.0,
-"ev": -0.162
+"ev": -0.161
 }
 }
 ],

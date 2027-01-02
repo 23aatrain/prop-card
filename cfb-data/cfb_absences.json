@@ -1389,15 +1389,6 @@
       "note": "leading tackler; Athlon Dec 31 3:30 PM ET final injury report: questionable, no injury detail; no SEC report found"
     },
     {
-      "team": "Oklahoma",
-      "player": "Courtland Guillory",
-      "pos": "CB",
-      "reason": "unknown (doubtful)",
-      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "Kooga Dec 30 doubtful (cites Action Network); Covers: unlikely to play"
-    },
-    {
       "team": "LSU",
       "player": "Jordan Seaton",
       "pos": "OL",
@@ -6003,6 +5994,14 @@
       "source": "https://www.koogaprops.com/college-football/louisiana-tech-bowl-opt-outs",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "third-string QB (not a stats regular); Louisiana Tech game notes (Dec 30) via Kooga: leaving through the portal and 'not on Tech's depth chart for this game'; freshman Brady Vodicka starts; earliest portal report not found"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Courtland Guillory",
+      "reason": "injury",
+      "source": "https://www.si.com/college/oklahoma/football/what-oklahoma-coach-brent-venables-said-ahead-of-the-citrus-bowl-matchup-vs-wisconsin-01mb8rbv06p1",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "starting CB; injured in a one-car accident in Norman; first listed doubtful Dec 30 (Kooga/Action Network); CBS/FLM Dec 31 no-contact jersey at practice; Sooners on SI Jan 1 14:40 UTC: figures to be out of the Citrus Bowl"
     }
   ]
 }

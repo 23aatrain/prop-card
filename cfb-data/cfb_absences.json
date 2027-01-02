@@ -1398,15 +1398,6 @@
       "note": "Kooga Dec 30 doubtful (cites Action Network); Covers: unlikely to play"
     },
     {
-      "team": "Oklahoma",
-      "player": "Jacobe Johnson",
-      "pos": "CB",
-      "reason": "unknown (questionable)",
-      "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
-      "first_seen": "2026-12-28T12:00:00Z",
-      "note": "Kooga Dec 28 questionable (cites Action Network); Badgers Wire (Jan 1) lists him as an opt-out, Kooga (Jan 1) questionable: conflict"
-    },
-    {
       "team": "LSU",
       "player": "Jordan Seaton",
       "pos": "OL",
@@ -5987,6 +5978,14 @@
       "reason": "transfer portal",
       "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
       "note": "DT; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jacobe Johnson",
+      "reason": "transfer portal",
+      "source": "https://okcfox.com/news/local/key-oklahoma-players-out-for-saturdays-citrus-bowl",
+      "first_seen": "2026-12-28T12:00:00Z",
+      "note": "CB; OKCFox (Jan 1 19:56 UTC) lists him among portal departures leaving the secondary rotation; Badgers Wire (Jan 1) also lists him out; first_seen = earliest tracker mention (Kooga citing Action Network, Dec 28)"
     }
   ]
 }

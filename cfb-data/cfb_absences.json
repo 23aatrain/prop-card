@@ -710,7 +710,7 @@
       "reason": "transfer portal reported",
       "source": "https://cfbrosterwatch.com/opt-outs",
       "first_seen": "2026-12-25T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-25; no word on the bowl"
+      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-25; no word on the bowl; Kooga (Jan 1) lists him under Out only by inference from FLM/WJOX (Dec 31) 'top five receivers won't play' (he is 5th in receiving yards); not on Tech's bowl depth chart; no report names him"
     },
     {
       "team": "Memphis",
@@ -1558,6 +1558,15 @@
       "source": "https://heavy.com/sports/college-football/wisconsin-louisville-deuce-adams-quarterback-transfer-portal/",
       "first_seen": "2026-12-18T17:22:56Z",
       "note": "conflict: Thamel (Dec 18) said he stays through the bowl; Badgers Wire (Jan 1) lists him among Wisconsin opt-outs; did not attempt a pass in 2026"
+    },
+    {
+      "team": "Ohio",
+      "player": "Calvin Moody",
+      "pos": "TE",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/ohio-bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "Athens Messenger (Dec 30): announced Dec 30 he plans to enter the portal; bowl status not reported"
     }
   ],
   "absences": [
@@ -5986,6 +5995,14 @@
       "source": "https://okcfox.com/news/local/key-oklahoma-players-out-for-saturdays-citrus-bowl",
       "first_seen": "2026-12-28T12:00:00Z",
       "note": "CB; OKCFox (Jan 1 19:56 UTC) lists him among portal departures leaving the secondary rotation; Badgers Wire (Jan 1) also lists him out; first_seen = earliest tracker mention (Kooga citing Action Network, Dec 28)"
+    },
+    {
+      "team": "Louisiana Tech",
+      "player": "Jackson Bradley",
+      "reason": "transfer portal",
+      "source": "https://www.koogaprops.com/college-football/louisiana-tech-bowl-opt-outs",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "note": "third-string QB (not a stats regular); Louisiana Tech game notes (Dec 30) via Kooga: leaving through the portal and 'not on Tech's depth chart for this game'; freshman Brady Vodicka starts; earliest portal report not found"
     }
   ]
 }

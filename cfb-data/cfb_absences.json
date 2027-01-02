@@ -272,15 +272,6 @@
       "note": "SBR (Dec 22-23) questionable; Covers lists out; no dated report; played Duke's last game; first_seen approximate"
     },
     {
-      "team": "Ohio",
-      "player": "Nick Poulos",
-      "pos": "QB",
-      "reason": "injury, questionable",
-      "source": "https://www.newsbreak.com/athens-messenger-1590975/5099655285431-bobcats-ready-to-battle-bison-in-snoop-dogg-arizona-bowl",
-      "first_seen": "2026-11-28T12:00:00Z",
-      "note": "starting QB; lower-body injury from the regular-season finale; Athens Messenger (Dec 30): Davis starts if Poulos cannot go; RotoWire (Dec 30) says Davis will start; VSiN (Dec 31) Davis appears to start; no report rules Poulos out; News USA Today (Dec 31 9:39 PM ET): Hauser confirmed Davis starts, said it 'does not rule out' Poulos playing"
-    },
-    {
       "team": "South Carolina",
       "player": "Nitro Tuggle",
       "pos": "WR",
@@ -1026,15 +1017,6 @@
       "source": "https://www.on3.com/teams/kentucky-wildcats/news/kentucky-penn-state-music-city-bowl-ksr-live-blog-score-updates-highlights/",
       "first_seen": "2026-12-30T18:00:00Z",
       "note": "hurt at bowl practice this week; RotoWire Dec 30: not seen in warmups; KSR 1:09 PM ET: is warming up, Stein to decide after warmups"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Trell Harris",
-      "pos": "WR",
-      "reason": "injury reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date not found; not a stats regular"
     },
     {
       "team": "Missouri",
@@ -6002,6 +5984,24 @@
       "source": "https://www.si.com/college/oklahoma/football/what-oklahoma-coach-brent-venables-said-ahead-of-the-citrus-bowl-matchup-vs-wisconsin-01mb8rbv06p1",
       "first_seen": "2026-12-30T12:00:00Z",
       "note": "starting CB; injured in a one-car accident in Norman; first listed doubtful Dec 30 (Kooga/Action Network); CBS/FLM Dec 31 no-contact jersey at practice; Sooners on SI Jan 1 14:40 UTC: figures to be out of the Citrus Bowl"
+    },
+    {
+      "team": "Ohio",
+      "player": "Nick Poulos",
+      "reason": "injury",
+      "source": "https://sports.yahoo.com/college-football/articles/orange-grad-levi-davis-ready-020851544.html",
+      "first_seen": "2026-11-28T12:00:00Z",
+      "out_since": "2026-11-27",
+      "note": "starting QB, hurt in the regular-season finale (Nov 27 vs Toledo), had surgery per InForum (Dec 31); coach John Hauser confirmed Levi Davis starts the Arizona Bowl; Hauser said it doesn't rule out Poulos playing; WCMH (Jan 2): Davis to make first start, Poulos still dealing with leg injury"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Trell Harris",
+      "reason": "injury",
+      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
+      "first_seen": "2026-09-13T12:00:00Z",
+      "out_since": "2026-09-12",
+      "note": "WR; Covers tracker lists him injured, has not played since Week 2 (Sep 12 at Michigan), so first_seen/out_since approximate; Kooga (Jan 1) Out (injury); not a stats regular"
     }
   ]
 }

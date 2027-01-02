@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 10:25 PM ET",
+"updated": "Fri Jan 1, 10:56 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -318,6 +318,15 @@
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
+"line": 6.5,
+"odds": 950.0,
+"posted": "3:48 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
 "line": 4.5,
 "odds": 240.0,
 "posted": "3:47 PM"
@@ -329,15 +338,6 @@
 "units": 123.4,
 "line": 5.5,
 "odds": 520.0,
-"posted": "3:48 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 6.5,
-"odds": 950.0,
 "posted": "3:48 PM"
 },
 {
@@ -418,15 +418,6 @@
 "src": "Action Network",
 "rec": "651-603-29",
 "units": 89.6,
-"line": 13.5,
-"odds": 420.0,
-"posted": "8:31 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
 "line": 9.5,
 "odds": -125.0,
 "posted": "8:30 AM"
@@ -438,6 +429,15 @@
 "units": 89.6,
 "line": 11.5,
 "odds": 176.0,
+"posted": "8:31 AM"
+},
+{
+"name": "Jim Turvey",
+"src": "Action Network",
+"rec": "651-603-29",
+"units": 89.6,
+"line": 13.5,
+"odds": 420.0,
 "posted": "8:31 AM"
 },
 {
@@ -535,6 +535,15 @@
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
+"line": 5.5,
+"odds": 250.0,
+"posted": "6:39 PM"
+},
+{
+"name": "Kyle Murray",
+"src": "Action Network",
+"rec": "1513-1407-63",
+"units": 123.4,
 "line": 4.5,
 "odds": 132.0,
 "posted": "6:39 PM"
@@ -546,15 +555,6 @@
 "units": 123.4,
 "line": 7.5,
 "odds": 830.0,
-"posted": "6:39 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 5.5,
-"odds": 250.0,
 "posted": "6:39 PM"
 }
 ],

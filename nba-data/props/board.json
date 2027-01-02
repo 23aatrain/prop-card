@@ -1,1194 +1,198 @@
 {
-"updated": "Fri Jan 1, 11:57 PM ET",
-"date": "2027-01-01",
+"updated": "Sat Jan 2, 12:27 AM ET",
+"date": "2027-01-02",
 "games": [
 {
-"game": "San Antonio Spurs @ Washington Wizards",
-"away": "San Antonio Spurs",
-"home": "Washington Wizards",
-"start": "2027-01-01T22:00:00.000Z",
-"tip_et": "Fri Jan 1, 5:00 PM ET",
-"started": true,
+"game": "Cleveland Cavaliers @ Charlotte Hornets",
+"away": "Cleveland Cavaliers",
+"home": "Charlotte Hornets",
+"start": "2027-01-02T18:00:00.000Z",
+"tip_et": "Sat Jan 2, 1:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Devin Vassell",
-"team": "San Antonio Spurs",
+"player": "Grayson Allen",
+"team": "Charlotte Hornets",
 "stat": "Threes",
 "side": "Over",
 "n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
-"name": "Austin Pendergrass",
+"name": "Joe Dellera",
 "src": "Action Network",
-"rec": "145-140-8",
-"units": 21.7,
-"line": 1.5,
-"odds": -162.0,
-"posted": "10:15 AM"
+"rec": "1419-1390-85",
+"units": 136.6,
+"line": 2.5,
+"odds": -115.0,
+"posted": "12:04 AM"
 }
 ],
-"line": 1.5,
-"odds": -162.0,
-"book": "",
-"model": {
-"proj": 1.9,
-"min": 30.8,
-"p": 0.598,
-"push": 0.0,
-"ev": -0.033
-}
-}
-],
-"other_picks": 1
-},
-{
-"game": "Orlando Magic @ Detroit Pistons",
-"away": "Orlando Magic",
-"home": "Detroit Pistons",
-"start": "2027-01-02T00:30:00.000Z",
-"tip_et": "Fri Jan 1, 7:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "Anthony Black",
-"team": "Orlando Magic",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 2,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Collin Whitchurch",
-"src": "Action Network",
-"rec": "441-368-13",
-"units": 26.1,
-"line": 3.5,
-"odds": -162.0,
-"posted": "10:46 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 3.5,
+"line": 2.5,
 "odds": -150.0,
-"posted": "8:28 AM"
-}
-],
-"line": 4.5,
-"odds": 132.0,
-"book": "FanDuel",
-"model": {
-"proj": 5.3,
-"min": 31.0,
-"p": 0.57,
-"push": 0.0,
-"ev": 0.323
-},
-"logged": "Jan 1 8:38 AM",
-"src": "Action Network"
-}
-],
-"other_picks": 5
-},
-{
-"game": "LA Clippers @ Toronto Raptors",
-"away": "LA Clippers",
-"home": "Toronto Raptors",
-"start": "2027-01-02T00:30:00.000Z",
-"tip_et": "Fri Jan 1, 7:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "Keaton Wagler",
-"team": "LA Clippers",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 2,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1417-1389-85",
-"units": 135.3,
-"line": 2.5,
-"odds": 128.0,
-"posted": "5:59 PM"
-},
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 2.5,
-"odds": 124.0,
-"posted": "6:35 PM"
-}
-],
-"line": 2.5,
-"odds": 125.0,
-"book": "BetMGM",
-"model": {
-"proj": 2.4,
-"min": 23.8,
-"p": 0.574,
-"push": 0.0,
-"ev": 0.292
-},
-"logged": "Jan 1 6:00 PM",
-"src": "Action Network"
-},
-{
-"player": "Gradey Dick",
-"team": "LA Clippers",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 3,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 6.5,
-"odds": 1400.0,
-"posted": "6:45 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 5.5,
-"odds": 900.0,
-"posted": "6:45 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 3.5,
-"odds": 200.0,
-"posted": "6:44 PM"
-}
-],
-"line": 2.5,
-"odds": -107.0,
 "book": "Caesars",
 "model": {
-"proj": 3.6,
-"min": 18.9,
-"p": 0.646,
+"proj": 3.0,
+"min": 28.8,
+"p": 0.602,
 "push": 0.0,
-"ev": 0.25
-},
-"logged": "Jan 1 6:51 PM",
-"src": "Action Network"
-},
-{
-"player": "RJ Barrett",
-"team": "Toronto Raptors",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 5.5,
-"odds": -121.0,
-"posted": "6:35 PM"
-}
-],
-"line": 5.5,
-"odds": -121.0,
-"book": "",
-"model": {
-"proj": 6.1,
-"min": 34.7,
-"p": 0.533,
-"push": 0.0,
-"ev": -0.026
-}
-},
-{
-"player": "Brandon Ingram",
-"team": "LA Clippers",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 4.5,
-"odds": 102.0,
-"posted": "6:35 PM"
-}
-],
-"line": 4.5,
-"odds": 102.0,
-"book": "",
-"model": {
-"proj": 4.1,
-"min": 29.2,
-"p": 0.388,
-"push": 0.0,
-"ev": -0.217
-}
-},
-{
-"player": "Aaron Gordon",
-"team": "LA Clippers",
-"stat": "PRA",
-"side": "Under",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 23.5,
-"odds": 100.0,
-"posted": "5:17 PM"
-}
-],
-"line": 23.5,
-"odds": 100.0,
-"book": "",
-"model": {
-"proj": 18.1,
-"min": 26.9,
-"p": 0.758,
-"push": 0.0,
-"ev": 0.516
-}
-}
-],
-"other_picks": 2
-},
-{
-"game": "Philadelphia 76ers @ Milwaukee Bucks",
-"away": "Philadelphia 76ers",
-"home": "Milwaukee Bucks",
-"start": "2027-01-02T01:00:00.000Z",
-"tip_et": "Fri Jan 1, 8:00 PM ET",
-"started": true,
-"props": [
-{
-"player": "Joel Embiid",
-"team": "Philadelphia 76ers",
-"stat": "Assists",
-"side": "Over",
-"n_experts": 5,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 3.5,
-"odds": 115.0,
-"posted": "3:47 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 6.5,
-"odds": 950.0,
-"posted": "3:48 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 4.5,
-"odds": 240.0,
-"posted": "3:47 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 7.5,
-"odds": 1750.0,
-"posted": "3:48 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 5.5,
-"odds": 520.0,
-"posted": "3:48 PM"
-}
-],
-"line": 3.5,
-"odds": 112.0,
-"book": "Caesars",
-"model": {
-"proj": 4.2,
-"min": 30.3,
-"p": 0.577,
-"push": 0.0,
-"ev": 0.223
-},
-"logged": "Jan 1 3:55 PM",
-"src": "Action Network"
-},
-{
-"player": "Joel Embiid",
-"team": "Philadelphia 76ers",
-"stat": "Pts+Ast",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Brad Thomas",
-"src": "SportsLine",
-"rec": "20-16-0",
-"units": 0.8,
-"line": 25.5,
-"odds": -125.0,
-"posted": "11:06 AM"
-}
-],
-"line": 25.5,
-"odds": -105.0,
-"book": "theScore Bet",
-"model": {
-"proj": 24.1,
-"min": 30.3,
-"p": 0.599,
-"push": 0.0,
-"ev": 0.17
-},
-"logged": "Jan 1 6:41 PM",
-"src": "SportsLine"
-},
-{
-"player": "Kel'el Ware",
-"team": "Milwaukee Bucks",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 5,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Collin Whitchurch",
-"src": "Action Network",
-"rec": "441-368-13",
-"units": 26.1,
-"line": 9.5,
-"odds": 101.0,
-"posted": "10:49 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 11.5,
-"odds": 176.0,
-"posted": "8:31 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 9.5,
-"odds": -125.0,
-"posted": "8:30 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 13.5,
-"odds": 420.0,
-"posted": "8:31 AM"
-},
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 15.5,
-"odds": 900.0,
-"posted": "8:32 AM"
-}
-],
-"line": 9.5,
-"odds": 101.0,
-"book": "",
-"model": {
-"proj": 10.9,
-"min": 31.6,
-"p": 0.606,
-"push": 0.0,
-"ev": 0.217
-}
-},
-{
-"player": "Tyrese Maxey",
-"team": "Philadelphia 76ers",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 3.5,
-"odds": -120.0,
-"posted": "7:54 PM"
-}
-],
-"line": 3.5,
-"odds": -120.0,
-"book": "",
-"model": {
-"proj": 3.3,
-"min": 33.3,
-"p": 0.59,
-"push": 0.0,
-"ev": 0.082
-}
-},
-{
-"player": "Tyrese Maxey",
-"team": "Philadelphia 76ers",
-"stat": "Points",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 23.5,
-"odds": -112.0,
-"posted": "7:55 PM"
-}
-],
-"line": 23.5,
-"odds": -112.0,
-"book": "",
-"model": {
-"proj": 23.9,
-"min": 33.3,
-"p": 0.474,
-"push": 0.0,
-"ev": -0.103
-}
-},
-{
-"player": "Ousmane Dieng",
-"team": "Milwaukee Bucks",
-"stat": "Assists",
-"side": "Over",
-"n_experts": 3,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 5.5,
-"odds": 250.0,
-"posted": "6:39 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 4.5,
-"odds": 132.0,
-"posted": "6:39 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 7.5,
-"odds": 830.0,
-"posted": "6:39 PM"
-}
-],
-"line": 7.5,
-"odds": 830.0,
-"book": "",
-"model": {
-"proj": 4.4,
-"min": 22.4,
-"p": 0.092,
-"push": 0.0,
-"ev": -0.148
-}
-},
-{
-"player": "LeBron James",
-"team": "Philadelphia 76ers",
-"stat": "Reb+Ast",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Prop Bomb \ud83c\udfdd",
-"src": "Action Network",
-"rec": "214-150-3",
-"units": 30.5,
-"line": 13.5,
-"odds": -120.0,
-"posted": "7:19 PM"
-}
-],
-"line": 13.5,
-"odds": -120.0,
-"book": "",
-"model": {
-"proj": 13.2,
-"min": 30.6,
-"p": 0.43,
-"push": 0.0,
-"ev": -0.211
-}
-},
-{
-"player": "Brayden Burries",
-"team": "Milwaukee Bucks",
-"stat": "PRA",
-"side": "Under",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 27.5,
-"odds": -114.0,
-"posted": "5:17 PM"
-}
-],
-"line": 27.5,
-"odds": -114.0,
-"book": "",
-"model": {
-"proj": 25.8,
-"min": 30.9,
-"p": 0.6,
-"push": 0.0,
-"ev": 0.127
-}
-},
-{
-"player": "Tyler Herro",
-"team": "Milwaukee Bucks",
-"stat": "PRA",
-"side": "Over",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 29.5,
-"odds": -115.0,
-"posted": "7:55 PM"
-}
-],
-"line": 29.5,
-"odds": -115.0,
-"book": "",
-"model": {
-"proj": 28.5,
-"min": 32.4,
-"p": 0.431,
-"push": 0.0,
-"ev": -0.194
-}
-},
-{
-"player": "K.Ware",
-"team": "",
-"stat": "Double-Double",
-"side": "Yes",
-"n_experts": 1,
-"status": "no model",
-"why": "No model for this prop (too few games, player not matched, or a market the model doesn\u2019t cover).",
-"experts": [
-{
-"name": "Joe Dellera",
-"src": "Action Network",
-"rec": "1417-1389-85",
-"units": 135.3,
-"line": 0.0,
-"odds": -100.0,
-"posted": "12:40 PM"
-}
-],
-"line": 0.0,
-"odds": -100.0,
-"book": "",
-"model": null
-}
-],
-"other_picks": 6
-},
-{
-"game": "Dallas Mavericks @ Houston Rockets",
-"away": "Dallas Mavericks",
-"home": "Houston Rockets",
-"start": "2027-01-02T01:30:00.000Z",
-"tip_et": "Fri Jan 1, 8:30 PM ET",
-"started": true,
-"props": [
-{
-"player": "Santi Aldama",
-"team": "Dallas Mavericks",
-"stat": "Assists",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Jim Turvey",
-"src": "Action Network",
-"rec": "651-603-29",
-"units": 89.6,
-"line": 3.5,
-"odds": -148.0,
-"posted": "8:23 AM"
-}
-],
-"line": 3.5,
-"odds": -148.0,
-"book": "Caesars",
-"model": {
-"proj": 2.0,
-"min": 23.9,
-"p": 0.836,
-"push": 0.0,
-"ev": 0.401
-},
-"logged": "Jan 1 8:27 AM",
-"src": "Action Network"
-},
-{
-"player": "Fred VanVleet",
-"team": "Houston Rockets",
-"stat": "Threes",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 2.5,
-"odds": 138.0,
-"posted": "7:54 PM"
-}
-],
-"line": 2.5,
-"odds": 138.0,
-"book": "",
-"model": {
-"proj": 2.5,
-"min": 28.5,
-"p": 0.45,
-"push": 0.0,
-"ev": 0.07
-}
-},
-{
-"player": "Naji Marshall",
-"team": "Dallas Mavericks",
-"stat": "Steals",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 1.5,
-"odds": 136.0,
-"posted": "7:54 PM"
-}
-],
-"line": 1.5,
-"odds": 136.0,
-"book": "",
-"model": {
-"proj": 1.4,
-"min": 19.5,
-"p": 0.389,
-"push": 0.0,
-"ev": -0.081
-}
-},
-{
-"player": "Max Christie",
-"team": "Dallas Mavericks",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 3.5,
-"odds": 176.0,
-"posted": "7:54 PM"
-}
-],
-"line": 3.5,
-"odds": 176.0,
-"book": "",
-"model": {
-"proj": 2.4,
-"min": 19.2,
-"p": 0.257,
-"push": 0.0,
-"ev": -0.29
-}
-},
-{
-"player": "Morez Johnson Jr.",
-"team": "Dallas Mavericks",
-"stat": "Assists",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 2.5,
-"odds": 102.0,
-"posted": "7:55 PM"
-}
-],
-"line": 2.5,
-"odds": 102.0,
-"book": "",
-"model": {
-"proj": 2.0,
-"min": 26.6,
-"p": 0.317,
-"push": 0.0,
-"ev": -0.359
-}
-},
-{
-"player": "Zaccharie Risacher",
-"team": "Dallas Mavericks",
-"stat": "PRA",
-"side": "Under",
-"n_experts": 1,
-"status": "left out",
-"why": "PRA props are left out: they lost in the backtest.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 19.5,
-"odds": -158.0,
-"posted": "7:55 PM"
-}
-],
-"line": 19.5,
-"odds": -158.0,
-"book": "",
-"model": {
-"proj": 16.0,
-"min": 26.2,
-"p": 0.697,
-"push": 0.0,
-"ev": 0.138
+"ev": 0.003
 }
 }
 ],
 "other_picks": 0
 },
 {
-"game": "Boston Celtics @ Utah Jazz",
-"away": "Boston Celtics",
-"home": "Utah Jazz",
-"start": "2027-01-02T02:30:00.000Z",
-"tip_et": "Fri Jan 1, 9:30 PM ET",
-"started": true,
+"game": "New York Knicks @ Denver Nuggets",
+"away": "New York Knicks",
+"home": "Denver Nuggets",
+"start": "2027-01-02T22:00:00.000Z",
+"tip_et": "Sat Jan 2, 5:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 1
+},
+{
+"game": "Minnesota Timberwolves @ Indiana Pacers",
+"away": "Minnesota Timberwolves",
+"home": "Indiana Pacers",
+"start": "2027-01-03T00:00:00.000Z",
+"tip_et": "Sat Jan 2, 7:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Miami Heat @ New Orleans Pelicans",
+"away": "Miami Heat",
+"home": "New Orleans Pelicans",
+"start": "2027-01-03T00:00:00.000Z",
+"tip_et": "Sat Jan 2, 7:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Dallas Mavericks @ Atlanta Hawks",
+"away": "Dallas Mavericks",
+"home": "Atlanta Hawks",
+"start": "2027-01-03T00:30:00.000Z",
+"tip_et": "Sat Jan 2, 7:30 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Los Angeles Lakers @ Chicago Bulls",
+"away": "Los Angeles Lakers",
+"home": "Chicago Bulls",
+"start": "2027-01-03T01:00:00.000Z",
+"tip_et": "Sat Jan 2, 8:00 PM ET",
+"started": false,
 "props": [
 {
-"player": "Payton Pritchard",
-"team": "Boston Celtics",
-"stat": "Points",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Brian Condon",
-"src": "Action Network",
-"rec": "370-314-14",
-"units": 7.7,
-"line": 19.5,
-"odds": -110.0,
-"posted": "9:20 PM"
-}
-],
-"line": 19.5,
-"odds": -118.0,
-"book": "Caesars",
-"model": {
-"proj": 16.0,
-"min": 30.8,
-"p": 0.71,
-"push": 0.0,
-"ev": 0.312
-},
-"logged": "Jan 1 9:24 PM",
-"src": "Action Network"
-},
-{
-"player": "Baylor Scheierman",
-"team": "Boston Celtics",
-"stat": "Rebounds",
-"side": "Under",
-"n_experts": 1,
-"status": "paper",
-"why": "",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 5.5,
-"odds": 101.0,
-"posted": "8:48 PM"
-}
-],
-"line": 5.5,
-"odds": -108.0,
-"book": "Caesars",
-"model": {
-"proj": 5.1,
-"min": 20.8,
-"p": 0.612,
-"push": 0.0,
-"ev": 0.179
-},
-"logged": "Jan 1 8:54 PM",
-"src": "Action Network"
-},
-{
-"player": "Jordan Walsh",
-"team": "Boston Celtics",
-"stat": "Pts+Reb",
-"side": "Over",
-"n_experts": 3,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 14.5,
-"odds": 425.0,
-"posted": "3:46 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 11.5,
-"odds": 150.0,
-"posted": "3:47 PM"
-},
-{
-"name": "Kyle Murray",
-"src": "Action Network",
-"rec": "1513-1407-63",
-"units": 123.4,
-"line": 8.5,
-"odds": -103.0,
-"posted": "3:45 PM"
-}
-],
-"line": 11.5,
-"odds": 150.0,
-"book": "",
-"model": {
-"proj": 9.8,
-"min": 15.8,
-"p": 0.362,
-"push": 0.0,
-"ev": -0.096
-}
-},
-{
-"player": "Lauri Markkanen",
-"team": "Utah Jazz",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 6.5,
-"odds": -105.0,
-"posted": "8:48 PM"
-}
-],
-"line": 6.5,
-"odds": -105.0,
-"book": "",
-"model": {
-"proj": 6.5,
-"min": 34.1,
-"p": 0.451,
-"push": 0.0,
-"ev": -0.12
-}
-},
-{
-"player": "Keyonte George",
-"team": "Utah Jazz",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 3.5,
-"odds": -111.0,
-"posted": "8:48 PM"
-}
-],
-"line": 3.5,
-"odds": -111.0,
-"book": "",
-"model": {
-"proj": 3.5,
-"min": 35.2,
-"p": 0.446,
-"push": 0.0,
-"ev": -0.152
-}
-},
-{
-"player": "Lauri Markkanen",
-"team": "Utah Jazz",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 3.5,
-"odds": -130.0,
-"posted": "8:48 PM"
-}
-],
-"line": 3.5,
-"odds": -130.0,
-"book": "",
-"model": {
-"proj": 4.0,
-"min": 34.1,
-"p": 0.432,
-"push": 0.0,
-"ev": -0.236
-}
-},
-{
-"player": "Baylor Scheierman",
-"team": "Boston Celtics",
+"player": "Luka Doncic",
+"team": "Los Angeles Lakers",
 "stat": "Points",
 "side": "Over",
-"n_experts": 2,
-"status": "closed",
-"why": "Game has started.",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
 "experts": [
 {
 "name": "Joe Dellera",
 "src": "Action Network",
-"rec": "1417-1389-85",
-"units": 135.3,
-"line": 7.2,
-"odds": -114.0,
-"posted": "3:31 PM"
-},
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 9.5,
-"odds": 102.0,
-"posted": "8:48 PM"
+"rec": "1419-1390-85",
+"units": 136.6,
+"line": 33.5,
+"odds": -105.0,
+"posted": "12:04 AM"
 }
 ],
-"line": 9.5,
-"odds": 102.0,
-"book": "",
+"line": 33.5,
+"odds": -120.0,
+"book": "Fanatics",
 "model": {
-"proj": 8.3,
-"min": 20.8,
-"p": 0.377,
+"proj": 34.2,
+"min": 33.6,
+"p": 0.485,
 "push": 0.0,
-"ev": -0.238
+"ev": -0.111
 }
+}
+],
+"other_picks": 2
 },
 {
-"player": "Josh Okogie",
-"team": "Utah Jazz",
-"stat": "Assists",
-"side": "Over",
+"game": "Utah Jazz @ Oklahoma City Thunder",
+"away": "Utah Jazz",
+"home": "Oklahoma City Thunder",
+"start": "2027-01-03T01:00:00.000Z",
+"tip_et": "Sat Jan 2, 8:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
+{
+"game": "Brooklyn Nets @ Golden State Warriors",
+"away": "Brooklyn Nets",
+"home": "Golden State Warriors",
+"start": "2027-01-03T01:30:00.000Z",
+"tip_et": "Sat Jan 2, 8:30 PM ET",
+"started": false,
+"props": [
+{
+"player": "Day'Ron Sharpe",
+"team": "Brooklyn Nets",
+"stat": "Threes",
+"side": "Under",
 "n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
+"status": "no price",
+"why": "Not open within 1 of the analyst\u2019s line, at -150 or better, at your books right now.",
 "experts": [
 {
-"name": "Topper",
+"name": "Jim Turvey",
 "src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 1.5,
-"odds": 146.0,
-"posted": "8:48 PM"
+"rec": "653-607-29",
+"units": 87.0,
+"line": 0.5,
+"odds": -174.0,
+"posted": "11:50 PM"
 }
 ],
-"line": 1.5,
-"odds": 146.0,
+"line": 0.5,
+"odds": -174.0,
 "book": "",
 "model": {
-"proj": 0.9,
-"min": 14.7,
-"p": 0.272,
+"proj": 0.3,
+"min": 27.6,
+"p": 0.677,
 "push": 0.0,
-"ev": -0.33
+"ev": 0.067
 }
+}
+],
+"other_picks": 0
 },
 {
-"player": "Paul George",
-"team": "Boston Celtics",
-"stat": "Rebounds",
-"side": "Over",
-"n_experts": 1,
-"status": "closed",
-"why": "Game has started.",
-"experts": [
+"game": "Sacramento Kings @ Phoenix Suns",
+"away": "Sacramento Kings",
+"home": "Phoenix Suns",
+"start": "2027-01-03T02:00:00.000Z",
+"tip_et": "Sat Jan 2, 9:00 PM ET",
+"started": false,
+"props": [],
+"other_picks": 0
+},
 {
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 5.5,
-"odds": -101.0,
-"posted": "8:48 PM"
-}
-],
-"line": 5.5,
-"odds": -101.0,
-"book": "",
-"model": {
-"proj": 4.7,
-"min": 31.1,
-"p": 0.331,
-"push": 0.0,
-"ev": -0.341
-}
-}
-],
+"game": "Boston Celtics @ Portland Trail Blazers",
+"away": "Boston Celtics",
+"home": "Portland Trail Blazers",
+"start": "2027-01-03T03:00:00.000Z",
+"tip_et": "Sat Jan 2, 10:00 PM ET",
+"started": false,
+"props": [],
 "other_picks": 0
 }
 ]

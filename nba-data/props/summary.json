@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 11:57 PM ET",
+"updated": "Sat Jan 2, 12:27 AM ET",
 "record": {
 "w": 24,
 "l": 22,
@@ -104,23 +104,23 @@
 "open": 0
 },
 "sportsline": "last pull Jan 1, 2:57 PM ET",
-"sl_today": 1,
+"sl_today": 0,
 "open": 8,
 "voids": 1,
 "analysts": [
 {
 "name": "Joe Dellera",
-"w": 1417,
-"l": 1389,
+"w": 1419,
+"l": 1390,
 "p": 85,
-"units": 135.3
+"units": 136.6
 },
 {
 "name": "Kyle Murray",
-"w": 1513,
-"l": 1407,
+"w": 1518,
+"l": 1418,
 "p": 63,
-"units": 123.4
+"units": 121.0
 },
 {
 "name": "The Propfessor",
@@ -131,17 +131,17 @@
 },
 {
 "name": "Topper",
-"w": 1593,
-"l": 1497,
+"w": 1596,
+"l": 1498,
 "p": 74,
-"units": 92.7
+"units": 95.1
 },
 {
 "name": "Jim Turvey",
-"w": 651,
-"l": 603,
+"w": 653,
+"l": 607,
 "p": 29,
-"units": 89.6
+"units": 87.0
 },
 {
 "name": "Cam Is Money",
@@ -194,10 +194,17 @@
 },
 {
 "name": "Prop Bomb \ud83c\udfdd",
-"w": 214,
+"w": 215,
 "l": 150,
 "p": 3,
-"units": 30.5
+"units": 31.3
+},
+{
+"name": "Collin Whitchurch",
+"w": 443,
+"l": 368,
+"p": 13,
+"units": 27.7
 },
 {
 "name": "PvB Bets",
@@ -205,13 +212,6 @@
 "l": 53,
 "p": 6,
 "units": 27.7
-},
-{
-"name": "Collin Whitchurch",
-"w": 441,
-"l": 368,
-"p": 13,
-"units": 26.1
 },
 {
 "name": "MJC",
@@ -222,10 +222,10 @@
 },
 {
 "name": "Austin Pendergrass",
-"w": 145,
+"w": 146,
 "l": 140,
 "p": 8,
-"units": 21.7
+"units": 22.3
 },
 {
 "name": "Brandon Anderson",
@@ -242,18 +242,25 @@
 "units": 12.5
 },
 {
+"name": "Charlie DiSturco",
+"w": 30,
+"l": 63,
+"p": 2,
+"units": 12.4
+},
+{
+"name": "Brian Condon",
+"w": 371,
+"l": 314,
+"p": 14,
+"units": 8.6
+},
+{
 "name": "Sandy Plashkes",
 "w": 344,
 "l": 294,
 "p": 30,
 "units": 7.9
-},
-{
-"name": "Brian Condon",
-"w": 370,
-"l": 314,
-"p": 14,
-"units": 7.7
 },
 {
 "name": "The Degenerate",

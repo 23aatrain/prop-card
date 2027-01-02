@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 8:54 PM ET",
+"updated": "Fri Jan 1, 9:14 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -969,14 +969,14 @@
 }
 ],
 "line": 3.5,
-"odds": -106.0,
+"odds": -108.0,
 "book": "FanDuel",
 "model": {
 "proj": 3.5,
 "min": 35.2,
 "p": 0.446,
 "push": 0.0,
-"ev": -0.133
+"ev": -0.141
 }
 },
 {
@@ -1018,13 +1018,43 @@
 ],
 "line": 10.5,
 "odds": 100.0,
-"book": "theScore Bet",
+"book": "Caesars",
 "model": {
 "proj": 9.8,
 "min": 15.8,
 "p": 0.42,
 "push": 0.0,
 "ev": -0.159
+}
+},
+{
+"player": "Lauri Markkanen",
+"team": "Utah Jazz",
+"stat": "Threes",
+"side": "Under",
+"n_experts": 1,
+"status": "model disagrees",
+"why": "The model\u2019s EV is 10% or less at the best price open now.",
+"experts": [
+{
+"name": "Topper",
+"src": "Action Network",
+"rec": "1593-1497-74",
+"units": 92.7,
+"line": 3.5,
+"odds": -130.0,
+"posted": "8:48 PM"
+}
+],
+"line": 3.5,
+"odds": -130.0,
+"book": "FanDuel",
+"model": {
+"proj": 4.0,
+"min": 34.1,
+"p": 0.432,
+"push": 0.0,
+"ev": -0.236
 }
 },
 {
@@ -1055,45 +1085,15 @@
 "posted": "8:48 PM"
 }
 ],
-"line": 8.5,
-"odds": -130.0,
-"book": "FanDuel",
+"line": 9.5,
+"odds": -105.0,
+"book": "Fanatics",
 "model": {
 "proj": 8.3,
 "min": 20.8,
-"p": 0.445,
+"p": 0.377,
 "push": 0.0,
-"ev": -0.212
-}
-},
-{
-"player": "Lauri Markkanen",
-"team": "Utah Jazz",
-"stat": "Threes",
-"side": "Under",
-"n_experts": 1,
-"status": "model disagrees",
-"why": "The model\u2019s EV is 10% or less at the best price open now.",
-"experts": [
-{
-"name": "Topper",
-"src": "Action Network",
-"rec": "1593-1497-74",
-"units": 92.7,
-"line": 3.5,
-"odds": -130.0,
-"posted": "8:48 PM"
-}
-],
-"line": 3.5,
-"odds": -132.0,
-"book": "Caesars",
-"model": {
-"proj": 4.0,
-"min": 34.1,
-"p": 0.432,
-"push": 0.0,
-"ev": -0.242
+"ev": -0.264
 }
 },
 {

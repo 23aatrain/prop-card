@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 11:26 PM ET",
+"updated": "Fri Jan 1, 11:57 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -336,8 +336,8 @@
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
-"line": 5.5,
-"odds": 520.0,
+"line": 7.5,
+"odds": 1750.0,
 "posted": "3:48 PM"
 },
 {
@@ -345,8 +345,8 @@
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
-"line": 7.5,
-"odds": 1750.0,
+"line": 5.5,
+"odds": 520.0,
 "posted": "3:48 PM"
 }
 ],
@@ -974,18 +974,18 @@
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
-"line": 8.5,
-"odds": -103.0,
-"posted": "3:45 PM"
+"line": 11.5,
+"odds": 150.0,
+"posted": "3:47 PM"
 },
 {
 "name": "Kyle Murray",
 "src": "Action Network",
 "rec": "1513-1407-63",
 "units": 123.4,
-"line": 11.5,
-"odds": 150.0,
-"posted": "3:47 PM"
+"line": 8.5,
+"odds": -103.0,
+"posted": "3:45 PM"
 }
 ],
 "line": 11.5,

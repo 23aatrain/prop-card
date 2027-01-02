@@ -1,5 +1,5 @@
 {
-"updated": "Sat Jan 2, 4:01 AM ET",
+"updated": "Sat Jan 2, 4:31 AM ET",
 "date": "2027-01-02",
 "games": [
 {
@@ -110,15 +110,15 @@
 "posted": "12:04 AM"
 }
 ],
-"line": 33.5,
-"odds": -125.0,
+"line": 34.5,
+"odds": -110.0,
 "book": "Fanatics",
 "model": {
 "proj": 34.2,
 "min": 33.6,
-"p": 0.485,
+"p": 0.448,
 "push": 0.0,
-"ev": -0.127
+"ev": -0.144
 }
 }
 ],

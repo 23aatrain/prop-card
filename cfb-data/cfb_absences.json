@@ -26,7 +26,7 @@
       "reason": "transfer portal reported",
       "source": "https://bluechipanalytics.com/college-football/opt-outs/",
       "first_seen": "2026-12-15T12:00:00Z",
-      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl"
+      "note": "listed as reported, not confirmed; bowl status unknown (one tracker); Bossier Press (Jan 1) names him among players who have entered the portal, no word on the bowl; KickoffStatus (Jan 1) out (transfer portal, citing Covers tracker), Kooga (Jan 1) doubtful"
     },
     {
       "team": "Louisiana Tech",
@@ -731,15 +731,6 @@
       "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-22; no word on the bowl"
     },
     {
-      "team": "North Dakota State",
-      "player": "Matthew Stenbroten",
-      "pos": "EDGE",
-      "reason": "transfer portal reported",
-      "source": "https://cfbrosterwatch.com/opt-outs",
-      "first_seen": "2026-12-22T12:00:00Z",
-      "note": "CFB Roster Watch (updated Dec 27) lists portal entry 2026-12-22; no word on the bowl"
-    },
-    {
       "team": "Iowa State",
       "player": "Arnold Barnes III",
       "pos": "RB",
@@ -873,24 +864,6 @@
       "source": "https://www.sportsbookreview.com/picks/college-football/opt-out-tracker-injuries-transfers-coaching-changes-bowl-games-2026-27/",
       "first_seen": "2026-11-28T12:00:00Z",
       "note": "SBR tracker (updated Dec 23) questionable; missed final 3 regular-season games (old injury, not a regular); first_seen approximate"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Jeremiah Newcombe",
-      "pos": "DB",
-      "reason": "transfer portal",
-      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
-      "first_seen": "2026-12-16T20:10:00Z",
-      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable' for the Citrus Bowl; not confirmed; first portal report date unknown (SBR tracker Dec 16)"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Trent Wilson",
-      "pos": "DT",
-      "reason": "transfer portal",
-      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
-      "first_seen": "2026-12-16T20:10:00Z",
-      "note": "Roundtable Dec 24: portal-bound players 'expected to be unavailable'; not confirmed; first portal report date unknown (SBR tracker Dec 16); missed OU's last game"
     },
     {
       "team": "Ole Miss",
@@ -1053,33 +1026,6 @@
       "source": "https://www.on3.com/teams/kentucky-wildcats/news/kentucky-penn-state-music-city-bowl-ksr-live-blog-score-updates-highlights/",
       "first_seen": "2026-12-30T18:00:00Z",
       "note": "hurt at bowl practice this week; RotoWire Dec 30: not seen in warmups; KSR 1:09 PM ET: is warming up, Stein to decide after warmups"
-    },
-    {
-      "team": "North Dakota State",
-      "player": "Keenan Wilson",
-      "pos": "DT",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T08:48:00Z",
-      "note": "KOOGA changed questionable to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl"
-    },
-    {
-      "team": "North Dakota State",
-      "player": "Marion Moore",
-      "pos": "CB",
-      "reason": "transfer portal reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T08:48:00Z",
-      "note": "KOOGA changed questionable to transfer portal Dec 30 12:48 AM PT; no dated report on the Arizona Bowl"
-    },
-    {
-      "team": "North Dakota State",
-      "player": "Alijah Wayne",
-      "pos": "DT",
-      "reason": "injury reported",
-      "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2026-12-30T12:00:00Z",
-      "note": "KOOGA tracker (updated Dec 30) lists injured; injury date and bowl status not found; not a stats regular"
     },
     {
       "team": "Oklahoma",
@@ -1407,42 +1353,6 @@
       "note": "Ozark Edge (Dec 30): questionable for the Arizona Bowl; injury date not found"
     },
     {
-      "team": "Oklahoma",
-      "player": "Darius Afalava",
-      "pos": "IOL",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "offensive lineman, starter status unknown; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Gabe Sawchuk",
-      "pos": "RB",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "has not played this season; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Jett Niu",
-      "pos": "QB",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "has not played this season; Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Ace Hodges",
-      "pos": "IOL",
-      "reason": "transfer portal reported",
-      "source": "https://www.covers.com/ncaaf/bowl-game-opt-out-tracker",
-      "first_seen": "2026-12-31T13:51:00Z",
-      "note": "offensive lineman, has not played this season (not a starter); Covers tracker (updated Dec 31 8:51 AM ET) lists transfer portal, no date or source; portal news likely earlier, find the first report before moving to absences"
-    },
-    {
       "team": "Memphis",
       "player": "Philippe LaForge",
       "pos": "K",
@@ -1494,7 +1404,7 @@
       "reason": "unknown (questionable)",
       "source": "https://www.koogaprops.com/college-football/citrus-bowl-opt-outs",
       "first_seen": "2026-12-28T12:00:00Z",
-      "note": "Kooga Dec 28 questionable (cites Action Network)"
+      "note": "Kooga Dec 28 questionable (cites Action Network); Badgers Wire (Jan 1) lists him as an opt-out, Kooga (Jan 1) questionable: conflict"
     },
     {
       "team": "LSU",
@@ -1540,15 +1450,6 @@
       "source": "https://www.921theticket.com/2026/12/31/memphis-la-tech-dealing-with-turmoil-ahead-of-first-responder-bowl/",
       "first_seen": "2027-01-01T00:55:00Z",
       "note": "92.1 The Ticket (Dec 31, 6:55 PM CT): La Tech's 'top five receivers won't play Saturday' without naming them; he is one of the team's top pass-catchers; no report names him; still unnamed in CFN, Covers and Kooga (Dec 31); Calwise named in portal; 640 WXSM/FLM (Dec 31 7:55 PM) repeats 'top five receivers won't play', still unnamed; On3 depth chart (Dec 30) is an image, names not readable"
-    },
-    {
-      "team": "Oklahoma",
-      "player": "Jacob Henry",
-      "pos": "DT",
-      "reason": "transfer portal reported",
-      "source": "https://roundtable.io/sports/ncaa/oklahoma/football/oklahoma-sooners-citrus-bowl-opt-outs-who-is-playing-against-wisconsin",
-      "first_seen": "2026-12-24T12:00:00Z",
-      "note": "indicated plans to move on, expected to step away from bowl prep (Roundtable Dec 24); not confirmed"
     },
     {
       "team": "Louisiana Tech",
@@ -1644,19 +1545,19 @@
       "team": "North Dakota State",
       "player": "Mikhale Ford",
       "pos": "S",
-      "reason": "questionable (reason not given)",
+      "reason": "transfer portal reported",
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2027-01-01T20:30:00Z",
-      "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
+      "first_seen": "2026-12-28T18:10:44Z",
+      "note": "Heavy (Dec 28 18:10 UTC) reports he is entering the portal, no word on the bowl; Kooga (Jan 1) questionable; not a stats regular"
     },
     {
       "team": "North Dakota State",
       "player": "S.J. Green",
       "pos": "WR",
-      "reason": "questionable (reason not given)",
+      "reason": "transfer portal reported",
       "source": "https://www.koogaprops.com/college-football/bowl-opt-outs",
-      "first_seen": "2027-01-01T20:30:00Z",
-      "note": "Kooga (updated Jan 1) questionable, no date or source; not a stats regular"
+      "first_seen": "2026-12-28T18:10:44Z",
+      "note": "Heavy (Dec 28 18:10 UTC) reports he is entering the portal, no word on the bowl; Kooga (Jan 1) questionable; not a stats regular"
     },
     {
       "team": "Wisconsin",
@@ -5998,6 +5899,94 @@
       "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
       "first_seen": "2026-12-18T12:00:00Z",
       "note": "QB, did not play in 2026; portal plan first reported by On3 (Pete Nakos) Dec 18 (Heavy, Dec 19); Badgers Wire Jan 1: will not be suiting up"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Matthew Stenbroten",
+      "first_seen": "2026-12-22T12:00:00Z",
+      "source": "https://www.covers.com/ncaaf/ohio-vs-north-dakota-state-prediction-picks-odds-jan-2-2027",
+      "reason": "transfer portal",
+      "note": "EDGE; Covers Arizona Bowl preview (updated Jan 1 11:00 AM ET) lists Out (transfer portal); Kooga (Jan 1) lists transfer portal; portal per On3's Hayes Fawcett (Newsweek)"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jeremiah Newcombe",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "DB; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Trent Wilson",
+      "first_seen": "2026-12-16T20:10:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "DT; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Keenan Wilson",
+      "first_seen": "2026-12-30T08:48:00Z",
+      "source": "https://www.covers.com/ncaaf/ohio-vs-north-dakota-state-prediction-picks-odds-jan-2-2027",
+      "reason": "transfer portal",
+      "note": "DT; Covers Arizona Bowl preview (updated Jan 1 11:00 AM ET) lists Out (transfer portal); Kooga (Jan 1) lists transfer portal"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Marion Moore",
+      "first_seen": "2026-12-28T18:10:44Z",
+      "source": "https://www.covers.com/ncaaf/ohio-vs-north-dakota-state-prediction-picks-odds-jan-2-2027",
+      "reason": "transfer portal",
+      "note": "CB; Covers Arizona Bowl preview (updated Jan 1 11:00 AM ET) lists Out (transfer portal); Kooga (Jan 1) lists transfer portal; portal first reported by Heavy Dec 28 18:10 UTC (https://heavy.com/sports/college-football/north-dakota-state-bison/transfer-portal-sj-green-mikhale-ford/)"
+    },
+    {
+      "team": "North Dakota State",
+      "player": "Alijah Wayne",
+      "first_seen": "2026-12-30T12:00:00Z",
+      "source": "https://www.covers.com/ncaaf/ohio-vs-north-dakota-state-prediction-picks-odds-jan-2-2027",
+      "reason": "injury",
+      "note": "DT; Covers Arizona Bowl preview (updated Jan 1 11:00 AM ET) lists Out (injury); injury date not found; not a stats regular"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Darius Afalava",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "IOL; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable; offensive lineman, starter status unknown; KickoffStatus (Jan 1) also lists him out (transfer portal); Kooga lists questionable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Gabe Sawchuk",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "RB; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jett Niu",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "QB; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Ace Hodges",
+      "first_seen": "2026-12-31T13:51:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "IOL; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable; offensive lineman, has not played this season, not a starter"
+    },
+    {
+      "team": "Oklahoma",
+      "player": "Jacob Henry",
+      "first_seen": "2026-12-24T12:00:00Z",
+      "reason": "transfer portal",
+      "source": "https://badgerswire.usatoday.com/story/sports/college/badgers/football/2027/01/01/every-ethos-citrus-bowl-opt-out-oklahoma-shorthanded-vs-wisconsin/93450218007/",
+      "note": "DT; Badgers Wire (Jan 1 21:42 UTC) 'Every Oklahoma opt-out' lists him; Roundtable (Dec 24) said portal-bound players expected to be unavailable"
     }
   ]
 }

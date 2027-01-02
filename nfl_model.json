@@ -33,7 +33,7 @@
    "total_grade": "D",
    "proj_away": 17.7,
    "proj_home": 25.8,
-   "weather": "59F, wind 5 mph",
+   "weather": "60F, wind 4 mph",
    "home_field": 1.5,
    "home_qb": "Trevor Lawrence",
    "away_qb": "Jayden Daniels"
@@ -199,7 +199,7 @@
    "model_home": -16.2,
    "tue_home": -15.5,
    "model_total": 42.1,
-   "tue_total": 38.5,
+   "tue_total": 37.5,
    "total_grade": "B",
    "proj_away": 12.9,
    "proj_home": 29.2,

@@ -1,5 +1,5 @@
 {
-"updated": "Sat Jan 2, 8:15 AM ET",
+"updated": "Sat Jan 2, 8:36 AM ET",
 "record": {
 "w": 28,
 "l": 26,
@@ -113,7 +113,7 @@
 },
 "sportsline": "last pull Jan 1, 2:57 PM ET",
 "sl_today": 0,
-"open": 0,
+"open": 1,
 "voids": 1,
 "analysts": [
 {
@@ -140,9 +140,9 @@
 {
 "name": "Topper",
 "w": 1598,
-"l": 1500,
+"l": 1502,
 "p": 74,
-"units": 95.5
+"units": 93.5
 },
 {
 "name": "Jim Turvey",

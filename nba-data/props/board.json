@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 7:42 PM ET",
+"updated": "Fri Jan 1, 7:53 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -499,14 +499,14 @@
 }
 ],
 "line": 4.5,
-"odds": 132.0,
-"book": "FanDuel",
+"odds": 120.0,
+"book": "BetMGM",
 "model": {
 "proj": 4.4,
 "min": 22.4,
 "p": 0.426,
 "push": 0.0,
-"ev": -0.012
+"ev": -0.063
 }
 },
 {

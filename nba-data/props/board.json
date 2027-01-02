@@ -1,5 +1,5 @@
 {
-"updated": "Fri Jan 1, 7:32 PM ET",
+"updated": "Fri Jan 1, 7:42 PM ET",
 "date": "2027-01-01",
 "games": [
 {
@@ -499,14 +499,14 @@
 }
 ],
 "line": 4.5,
-"odds": 130.0,
+"odds": 132.0,
 "book": "FanDuel",
 "model": {
 "proj": 4.4,
 "min": 22.4,
 "p": 0.426,
 "push": 0.0,
-"ev": -0.02
+"ev": -0.012
 }
 },
 {
@@ -529,14 +529,14 @@
 }
 ],
 "line": 13.5,
-"odds": -108.0,
-"book": "FanDuel",
+"odds": -110.0,
+"book": "BetMGM",
 "model": {
 "proj": 13.2,
 "min": 30.6,
 "p": 0.43,
 "push": 0.0,
-"ev": -0.171
+"ev": -0.179
 }
 },
 {
@@ -594,7 +594,7 @@
 "model": null
 }
 ],
-"other_picks": 3
+"other_picks": 6
 },
 {
 "game": "Dallas Mavericks @ Houston Rockets",
@@ -685,14 +685,14 @@
 }
 ],
 "line": 9.5,
-"odds": -122.0,
+"odds": -125.0,
 "book": "FanDuel",
 "model": {
 "proj": 9.8,
 "min": 15.8,
 "p": 0.486,
 "push": 0.0,
-"ev": -0.116
+"ev": -0.126
 }
 },
 {
